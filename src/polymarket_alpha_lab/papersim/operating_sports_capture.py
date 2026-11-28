@@ -73,7 +73,45 @@ def operating_identity(info):
                 kickoff=datetime.fromisoformat(info["kickoff"]).astimezone(UTC).isoformat())
 
 
-def lineup_evidence(info, store, clock):
+def _euroleague_lineup(info, identity, kickoff, store, basketball):
+    official = info.get("basketball_official") or {}
+    code = "E" if info["league"] == "euroleague" else "U"
+    ref = re.fullmatch(code + r"([0-9]{4})_([1-9][0-9]{0,3})", identity["fixture_id"])
+    if not ref or official.get("provider") != "euroleague" or official.get("season_year") != int(ref[1]):
+        return None
+    season = code + ref[1]
+    url = f"https://api-live.euroleague.net/v2/competitions/{code}/seasons/{season}/games/{ref[2]}"
+    header = store.fetch(url, max_age=timedelta(seconds=35))
+    game = basketball.models.eurocl_fixture(header.payload)
+    if (not game or game["state"] != "scheduled" or game["season_year"] != int(ref[1])
+            or datetime.fromisoformat(game["kickoff"]) != kickoff or game["id"] != identity["fixture_id"]
+            or game["home_id"] != identity["home_id"] or game["away_id"] != identity["away_id"]
+            or capture_window(kickoff, header.received_at) != "lineup"):
+        return None
+    result = store.fetch(url + "/stats", max_age=timedelta(seconds=35))
+    if capture_window(kickoff, result.received_at) != "lineup":
+        return None
+    starting_players = set()
+    for side, team in (("local", game["home_id"]), ("road", game["away_id"])):
+        starters = []
+        for entry in (result.payload.get(side) or {}).get("players") or []:
+            player, stat = entry.get("player") or {}, entry.get("stats") or {}
+            if stat.get("startFive") is not True:
+                continue
+            key = (player.get("person") or {}).get("code")
+            if (not isinstance(key, str) or not re.fullmatch(r"[A-Z0-9]{1,12}", key)
+                    or (player.get("club") or {}).get("code") != team or player.get("active") is not True
+                    or (player.get("season") or {}).get("code") != season
+                    or stat.get("timePlayed") != 0 or stat.get("points") != 0):
+                return None
+            starters.append(key)
+        if len(starters) != 5:
+            return None
+        starting_players.update(starters)
+    return (header, result) if len(starting_players) == 10 else None
+
+
+def lineup_evidence(info, store, basketball):
     identity = operating_identity(info)
     if identity["fixture_id"].startswith("operating/"):
         return None
@@ -113,13 +151,15 @@ def lineup_evidence(info, store, clock):
                   for athlete in (listed.get(team, {}).get("roster") or listed.get(team, {}).get("athletes") or [])
                   if athlete.get("starter") is True] for team in teams]
         size = 5
+    elif league in ("euroleague", "bkeurocup"):
+        return _euroleague_lineup(info, identity, kickoff, store, basketball)
     else:
         return None
     if (teams != [identity["home_id"], identity["away_id"]] or any(len(side) != size for side in sides)
             or not all(_number(x) for side in sides for x in side)
-            or len(set(sides[0] + sides[1])) != 2 * size or capture_window(kickoff, clock()) != "lineup"):
+            or len(set(sides[0] + sides[1])) != 2 * size or capture_window(kickoff, result.received_at) != "lineup"):
         return None
-    return result
+    return (result,)
 
 
 def event_matches(info, ref, event, football, basketball):
@@ -246,7 +286,7 @@ def capture_fixture(info, store, football, basketball, clock=lambda: datetime.no
     key = NAMESPACE + revisions + "/" + slot
     if store.latest(key) is not None:
         return False
-    lineups = lineup_evidence(info, store, clock) if slot == "lineup" else None
+    lineups = lineup_evidence(info, store, basketball) if slot == "lineup" else ()
     if slot == "lineup" and lineups is None:
         return False
     contracts, sources, gaps = _collect_contracts(info, store, football, basketball)
@@ -262,12 +302,12 @@ def capture_fixture(info, store, football, basketball, clock=lambda: datetime.no
     else:
         gaps.add("no_contract_books")
     received = book.received_at if book else clock()
-    if (capture_window(kickoff, received) != slot or (lineups and received < lineups.received_at)
+    if (capture_window(kickoff, received) != slot or any(received < row.received_at for row in lineups)
             or any(capture_window(kickoff, source.received_at) != slot for source in sources)):
         return False
-    references = [*sources, *([book] if book else []), *([lineups] if lineups else [])]
+    references = [*sources, *([book] if book else []), *lineups]
     store.save(key, game | {"slot": slot, "received_at": received.isoformat(),
-        "book_sha256": book.sha256 if book else None, "lineup_sha256": lineups.sha256 if lineups else None,
+        "book_sha256": book.sha256 if book else None, "lineup_sha256": lineups[-1].sha256 if lineups else None,
         "complete": bool(book and not gaps), "gaps": sorted(gaps), "contracts": contracts,
         "references": [{"sha256": r.sha256, "receipt_sha256": r.receipt_sha256,
                         "received_at": r.received_at.isoformat()} for r in references]})
