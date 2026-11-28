@@ -1,0 +1,34 @@
+{
+  "source_commit": "c07e7296b644a25d270c4b3c21dc2881ad7e9bd2",
+  "candidate_commit": "151f4e4ab913e729b1bf47face6ceb1df285535d",
+  "started_at_utc": "2026-11-28T13:37:37.346748+00:00",
+  "cutover_started_at_utc": "2026-11-28T13:37:37.701589+00:00",
+  "completed_at_utc": "2026-11-28T13:37:37.707410+00:00",
+  "verified_installed_source_files": 10,
+  "public_manifest_files": 10,
+  "site_overlays": [
+    "football_shortlist.py",
+    "sports_portfolio.py"
+  ],
+  "new_archive_table_preexisted": false,
+  "archive_schema_verified": true,
+  "paper_price_basis": "best_ask",
+  "existing_timer_units_reused": true,
+  "historical_positions_written": 0,
+  "specialist_tests": {
+    "passed": 32,
+    "skipped": 0,
+    "failed": 0,
+    "errors": 0,
+    "duration_seconds": 28.86,
+    "exit_code": 0
+  },
+  "readback_and_pricing_tests": {
+    "passed": 33,
+    "skipped": 0,
+    "failed": 0,
+    "errors": 0,
+    "duration_seconds": 30.36,
+    "exit_code": 0
+  }
+}
