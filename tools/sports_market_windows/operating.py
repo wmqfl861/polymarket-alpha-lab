@@ -12,7 +12,9 @@ import json
 import os
 from pathlib import Path
 import sys
+from zoneinfo import ZoneInfo
 
+from polymarket_alpha_lab.papersim import operating_sports_calendars as calendars
 from polymarket_alpha_lab.papersim import operating_sports_capture as capture
 from polymarket_alpha_lab.papersim import snapshots
 from polymarket_alpha_lab.papersim.sports_capture_windows import coverage, week_start
@@ -38,6 +40,22 @@ def inventory(connection, start, end):
 
 
 def scan(root, infos, football, basketball):
+    unbound = [i for i in infos if capture.operating_identity(i)["fixture_id"].startswith("operating/")
+               and (i["league"] in capture.FOOTBALL or i["league"] in capture.ESPN_CODES)]
+    if unbound:
+        with closing(connect_managed(root)) as conn:
+            store = capture.MarketStore(conn)
+            schedules = []
+            weeks = {week_start(datetime.fromisoformat(i["kickoff"])) for i in unbound}
+            for week in sorted(weeks):
+                due = [i for i in unbound if week_start(datetime.fromisoformat(i["kickoff"])) == week]
+                east = ZoneInfo("America/New_York")
+                dates = {datetime.fromisoformat(i["kickoff"]).astimezone(east).date() for i in due}
+                games, _, _ = calendars.for_week(store, week, football, basketball,
+                      leagues={i["league"] for i in due}, espn_days=dates | {d - timedelta(days=1) for d in dates})
+                schedules.extend(games)
+        infos = calendars.bind_inventory(infos, schedules, football, basketball)
+
     def one(info):
         try:
             with closing(connect_managed(root)) as conn:
@@ -54,11 +72,10 @@ def capture_key(row):
 
 
 def weekly(root, infos, week, football, basketball):
-    from polymarket_alpha_lab.papersim import operating_sports_calendars as calendars
-
     with closing(connect_managed(root)) as conn:
         store = capture.MarketStore(conn)
         schedules, sources, unavailable = calendars.for_week(store, week, football, basketball)
+        infos = calendars.bind_inventory(infos, schedules, football, basketball)
         at = datetime.now(UTC)
         docs = [doc for _, doc in store.records(capture.NAMESPACE)
                 if week_start(datetime.fromisoformat(doc["kickoff"])) == week]

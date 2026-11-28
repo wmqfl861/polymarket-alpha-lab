@@ -91,3 +91,31 @@ def test_euroleague_starters_bind_both_originals_and_reject_wrong_or_played_play
     visitor["stats"]["startFive"] = True
     header.received_at = TIP - timedelta(minutes=85)
     assert capture.lineup_evidence(info, store, basketball) is None
+
+
+@pytest.mark.parametrize("league", ["ucl", "cbb"])
+def test_binding_requires_one_exact_match_for_both_sides_time_and_competition(league):
+    from polymarket_alpha_lab.papersim import operating_sports_calendars as calendars
+
+    receipt = {"sha256": "a" * 64, "receipt_sha256": "b" * 64, "received_at": AT.isoformat()}
+    row = {"league": league, "fixture_id": "22", "home_id": "12", "away_id": "13", "kickoff": TIP.isoformat(),
+           "home_names": ["Home Club"], "away_names": ["Visitors"], "calendar_reference": receipt}
+    info = {"league": league, "id": "base", "home": "Home Club", "away": "Visitors", "kickoff": TIP.isoformat()}
+    football = SimpleNamespace(same_team=lambda a, b: a == b)
+    basketball = SimpleNamespace(_side_matches=lambda i, side, name: i[side] == name)
+
+    def bind(schedules, inventory=None):
+        return calendars.bind_inventory(inventory or [info], schedules, football, basketball)
+
+    enriched, = bind([row])
+    assert capture.operating_identity(enriched)["fixture_id"] == "22"
+    assert enriched["calendar_reference"] == receipt
+    assert enriched["prior_identity"] == capture.operating_identity(info)
+    assert "calendar_reference" not in info
+    assert bind([row, row | {"fixture_id": "23"}]) == [info]
+    assert bind([row | {"away_names": ["Home Club", "Visitors"]}]) == [info]
+    assert bind([row | {"kickoff": (TIP + timedelta(seconds=1)).isoformat()}]) == [info]
+    assert bind([row | {"league": "other"}]) == [info]
+    existing = info | {"id": "second", "basketball_official": {"id": "22", "home_id": "12", "away_id": "13"},
+                       "fixture_id": "22", "fotmob_home_id": "12", "fotmob_away_id": "13"}
+    assert bind([row], [info, existing]) == [info, existing]
