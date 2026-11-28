@@ -57,3 +57,37 @@ def test_competition_calendar_ids_cannot_collide_with_unconfirmed_runtime_invent
     assert capture.operating_identity(football)["fixture_id"] == "operating/runtime-event"
     hoops = football | {"league":"nba", "basketball_official":{"id":"765","home_id":"4","away_id":"6"}}
     assert capture.operating_identity(hoops)["fixture_id"] == "765"
+
+
+@pytest.mark.parametrize("league,season_code", [("euroleague", "E2026"), ("bkeurocup", "U2026")])
+def test_euroleague_starters_bind_both_originals_and_reject_wrong_or_played_players(league, season_code):
+    received = TIP - timedelta(minutes=55)
+    official = {"provider": "euroleague", "season_year": 2026, "id": season_code + "_10",
+                "home_id": "FEN", "away_id": "MAD"}
+    info = {"league": league, "kickoff": TIP.isoformat(), "basketball_official": official}
+    header = SimpleNamespace(payload=official | {"state": "scheduled", "kickoff": TIP.isoformat()},
+                             received_at=received)
+
+    def roster(team):
+        return [{"player": {"person": {"code": team + str(i)}, "club": {"code": team},
+                            "season": {"code": season_code}, "active": True},
+                 "stats": {"startFive": True, "timePlayed": 0, "points": 0}} for i in range(5)]
+
+    stats = SimpleNamespace(payload={"local": {"players": roster("FEN")}, "road": {"players": roster("MAD")}},
+                            received_at=received)
+    url = f"https://api-live.euroleague.net/v2/competitions/{season_code[0]}/seasons/{season_code}/games/10"
+    store = SimpleNamespace(fetch=lambda link, **kwargs: {url: header, url + "/stats": stats}[link])
+    basketball = SimpleNamespace(models=SimpleNamespace(eurocl_fixture=lambda raw: raw))
+    assert capture.lineup_evidence(info, store, basketball) == (header, stats)
+    visitor = stats.payload["road"]["players"][0]
+    visitor["stats"]["timePlayed"] = 3
+    assert capture.lineup_evidence(info, store, basketball) is None
+    visitor["stats"]["timePlayed"] = 0
+    visitor["player"]["club"]["code"] = "FEN"
+    assert capture.lineup_evidence(info, store, basketball) is None
+    visitor["player"]["club"]["code"] = "MAD"
+    visitor["stats"]["startFive"] = False
+    assert capture.lineup_evidence(info, store, basketball) is None
+    visitor["stats"]["startFive"] = True
+    header.received_at = TIP - timedelta(minutes=85)
+    assert capture.lineup_evidence(info, store, basketball) is None
