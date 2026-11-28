@@ -1,0 +1,7387 @@
+{
+  "benchmarks": {
+    "all": {
+      "match_winner": {
+        "missing_single_book": 644,
+        "original": {
+          "average_proportional": {
+            "brier": 0.5686113363219714,
+            "calibration": [
+              {
+                "slope": 1.1840932721968755,
+                "slope_minus_one": 0.18409327219687555,
+                "standard_error": 0.09021726343158747
+              },
+              {
+                "slope": 1.516177786438798,
+                "slope_minus_one": 0.516177786438798,
+                "standard_error": 0.27626903732367625
+              },
+              {
+                "slope": 1.2659822412638186,
+                "slope_minus_one": 0.26598224126381864,
+                "standard_error": 0.09624916036018258
+              }
+            ],
+            "log_loss": 0.95678842955054,
+            "model_minus_market_brier": 0.03517447875048241,
+            "model_minus_market_log_loss": 0.05280584726697546
+          },
+          "model": {
+            "brier": 0.6037858150724538,
+            "calibration": [
+              {
+                "slope": 1.5844127682393947,
+                "slope_minus_one": 0.5844127682393947,
+                "standard_error": 0.14353762726217442
+              },
+              {
+                "slope": 1.1885448271465548,
+                "slope_minus_one": 0.18854482714655485,
+                "standard_error": 0.46740594255176854
+              },
+              {
+                "slope": 1.6592313456588597,
+                "slope_minus_one": 0.6592313456588597,
+                "standard_error": 0.15008197694321523
+              }
+            ],
+            "log_loss": 1.0095942768175155
+          }
+        },
+        "paired": {
+          "average_proportional": {
+            "brier": 0.568868503444998,
+            "calibration": [
+              {
+                "slope": 1.3409228168055407,
+                "slope_minus_one": 0.3409228168055407,
+                "standard_error": 0.14105240956919074
+              },
+              {
+                "slope": 1.7385627423390497,
+                "slope_minus_one": 0.7385627423390497,
+                "standard_error": 0.39983089011823164
+              },
+              {
+                "slope": 1.3223431040960334,
+                "slope_minus_one": 0.3223431040960334,
+                "standard_error": 0.14124680182002275
+              }
+            ],
+            "log_loss": 0.9572720511149032,
+            "model_minus_market_brier": 0.042726551003703594,
+            "model_minus_market_log_loss": 0.0632490724892859
+          },
+          "model": {
+            "brier": 0.6115950544487015,
+            "calibration": [
+              {
+                "slope": 1.6834678404602843,
+                "slope_minus_one": 0.6834678404602843,
+                "standard_error": 0.21428914369081506
+              },
+              {
+                "slope": 0.8011932271773077,
+                "slope_minus_one": -0.19880677282269232,
+                "standard_error": 0.6544611290190685
+              },
+              {
+                "slope": 1.7608992794358966,
+                "slope_minus_one": 0.7608992794358966,
+                "standard_error": 0.22179880556387552
+              }
+            ],
+            "log_loss": 1.0205211236041891
+          },
+          "pinnacle_power": {
+            "brier": 0.5711607945838264,
+            "calibration": [
+              {
+                "slope": 1.1833201252304546,
+                "slope_minus_one": 0.1833201252304546,
+                "standard_error": 0.12671624331068979
+              },
+              {
+                "slope": 1.312136454287342,
+                "slope_minus_one": 0.31213645428734194,
+                "standard_error": 0.32468847632078146
+              },
+              {
+                "slope": 1.1769813527570827,
+                "slope_minus_one": 0.1769813527570827,
+                "standard_error": 0.1275582664493775
+              }
+            ],
+            "log_loss": 0.9601243876373492,
+            "model_minus_market_brier": 0.040434259864875144,
+            "model_minus_market_log_loss": 0.06039673596683992
+          }
+        },
+        "paired_n": 581,
+        "published_n": 1225
+      },
+      "total_2_5": {
+        "missing_single_book": 611,
+        "original": {
+          "average_proportional": {
+            "brier": 0.24296584932981807,
+            "calibration": [
+              {
+                "slope": 1.1171187383546166,
+                "slope_minus_one": 0.11711873835461661,
+                "standard_error": 0.21351237457141437
+              }
+            ],
+            "log_loss": 0.6787800272194718,
+            "model_minus_market_brier": 0.004521685694457572,
+            "model_minus_market_log_loss": 0.00930662194011167
+          },
+          "model": {
+            "brier": 0.24748753502427565,
+            "calibration": [
+              {
+                "slope": 0.7130085191699129,
+                "slope_minus_one": -0.2869914808300871,
+                "standard_error": 0.21352827301841676
+              }
+            ],
+            "log_loss": 0.6880866491595835
+          }
+        },
+        "paired": {
+          "average_proportional": {
+            "brier": 0.24597076194942225,
+            "calibration": [
+              {
+                "slope": 0.8685877701293783,
+                "slope_minus_one": -0.13141222987062173,
+                "standard_error": 0.3213410517188798
+              }
+            ],
+            "log_loss": 0.6851119788178924,
+            "model_minus_market_brier": 0.003847070632446964,
+            "model_minus_market_log_loss": 0.007865369020839341
+          },
+          "model": {
+            "brier": 0.2498178325818692,
+            "calibration": [
+              {
+                "slope": 0.5267318425901776,
+                "slope_minus_one": -0.4732681574098224,
+                "standard_error": 0.31595146189697376
+              }
+            ],
+            "log_loss": 0.6929773478387318
+          },
+          "pinnacle_power": {
+            "brier": 0.24622056661915356,
+            "calibration": [
+              {
+                "slope": 0.7803061693742727,
+                "slope_minus_one": -0.21969383062572734,
+                "standard_error": 0.2854798600611383
+              }
+            ],
+            "log_loss": 0.6856797544787574,
+            "model_minus_market_brier": 0.0035972659627156456,
+            "model_minus_market_log_loss": 0.007297593359974375
+          }
+        },
+        "paired_n": 387,
+        "published_n": 998
+      }
+    },
+    "bel1": {
+      "match_winner": {
+        "missing_single_book": 144,
+        "original": {
+          "average_proportional": {
+            "brier": 0.614851292744274,
+            "calibration": [
+              {
+                "slope": 1.2836056044946973,
+                "slope_minus_one": 0.2836056044946973,
+                "standard_error": 0.2623104467071427
+              },
+              {
+                "slope": 2.5673831390049844,
+                "slope_minus_one": 1.5673831390049844,
+                "standard_error": 1.0040776188905172
+              },
+              {
+                "slope": 0.841191781624806,
+                "slope_minus_one": -0.158808218375194,
+                "standard_error": 0.24588528656532235
+              }
+            ],
+            "log_loss": 1.0259957581722445,
+            "model_minus_market_brier": 0.02450158405603542,
+            "model_minus_market_log_loss": 0.0368299822745386
+          },
+          "model": {
+            "brier": 0.6393528768003094,
+            "calibration": [
+              {
+                "slope": 1.6350453501105968,
+                "slope_minus_one": 0.6350453501105968,
+                "standard_error": 0.4095090857397799
+              },
+              {
+                "slope": 1.7390204447111541,
+                "slope_minus_one": 0.7390204447111541,
+                "standard_error": 1.0683713668594832
+              },
+              {
+                "slope": 0.9573654988240807,
+                "slope_minus_one": -0.04263450117591927,
+                "standard_error": 0.40601580538208365
+              }
+            ],
+            "log_loss": 1.0628257404467831
+          }
+        },
+        "paired": {
+          "average_proportional": {
+            "brier": 0.5947358557513629,
+            "calibration": [
+              {
+                "slope": 1.620534440496152,
+                "slope_minus_one": 0.6205344404961519,
+                "standard_error": 0.478995930384646
+              },
+              {
+                "slope": 3.378933468290164,
+                "slope_minus_one": 2.378933468290164,
+                "standard_error": 1.7729937131398394
+              },
+              {
+                "slope": 1.4349085267653297,
+                "slope_minus_one": 0.43490852676532965,
+                "standard_error": 0.4604378967152144
+              }
+            ],
+            "log_loss": 0.9972926093596238,
+            "model_minus_market_brier": 0.04109105769054977,
+            "model_minus_market_log_loss": 0.05883669405720371
+          },
+          "model": {
+            "brier": 0.6358269134419127,
+            "calibration": [
+              {
+                "slope": 1.4067616710282165,
+                "slope_minus_one": 0.4067616710282165,
+                "standard_error": 0.6062780773468747
+              },
+              {
+                "slope": 0.4936196058353791,
+                "slope_minus_one": -0.5063803941646209,
+                "standard_error": 1.5427216346137655
+              },
+              {
+                "slope": 1.4345192452809779,
+                "slope_minus_one": 0.43451924528097785,
+                "standard_error": 0.6597524675739429
+              }
+            ],
+            "log_loss": 1.0561293034168275
+          },
+          "pinnacle_power": {
+            "brier": 0.5955102223365015,
+            "calibration": [
+              {
+                "slope": 1.3163265668908875,
+                "slope_minus_one": 0.31632656689088745,
+                "standard_error": 0.4036324116857458
+              },
+              {
+                "slope": 2.6324364095892787,
+                "slope_minus_one": 1.6324364095892787,
+                "standard_error": 1.3961327103183487
+              },
+              {
+                "slope": 1.2088563240525616,
+                "slope_minus_one": 0.2088563240525616,
+                "standard_error": 0.3946482019000365
+              }
+            ],
+            "log_loss": 0.9986884720450524,
+            "model_minus_market_brier": 0.04031669110541114,
+            "model_minus_market_log_loss": 0.057440831371775136
+          }
+        },
+        "paired_n": 84,
+        "published_n": 228
+      },
+      "total_2_5": {
+        "missing_single_book": 144,
+        "original": {
+          "average_proportional": {
+            "brier": 0.2492729800876313,
+            "calibration": [
+              {
+                "slope": 1.0042656338570481,
+                "slope_minus_one": 0.004265633857048146,
+                "standard_error": 0.5490387909428806
+              }
+            ],
+            "log_loss": 0.6916634369054284,
+            "model_minus_market_brier": -0.0010500552711062427,
+            "model_minus_market_log_loss": -0.0025459971759244082
+          },
+          "model": {
+            "brier": 0.24822292481652505,
+            "calibration": [
+              {
+                "slope": 0.5943398321470834,
+                "slope_minus_one": -0.4056601678529166,
+                "standard_error": 0.382484842211549
+              }
+            ],
+            "log_loss": 0.689117439729504
+          }
+        },
+        "paired": {
+          "average_proportional": {
+            "brier": 0.2576637196970347,
+            "calibration": [
+              {
+                "slope": 0.6691731017704321,
+                "slope_minus_one": -0.3308268982295679,
+                "standard_error": 0.9820864916216676
+              }
+            ],
+            "log_loss": 0.7088504673636374,
+            "model_minus_market_brier": -0.01554832820978408,
+            "model_minus_market_log_loss": -0.032140220948066456
+          },
+          "model": {
+            "brier": 0.24211539148725064,
+            "calibration": [
+              {
+                "slope": 0.948281110964868,
+                "slope_minus_one": -0.051718889035132,
+                "standard_error": 0.6077847402461182
+              }
+            ],
+            "log_loss": 0.676710246415571
+          },
+          "pinnacle_power": {
+            "brier": 0.25929902270119315,
+            "calibration": [
+              {
+                "slope": 0.5807743004024262,
+                "slope_minus_one": -0.41922569959757383,
+                "standard_error": 0.9127189761217502
+              }
+            ],
+            "log_loss": 0.7123106733202959,
+            "model_minus_market_brier": -0.017183631213942507,
+            "model_minus_market_log_loss": -0.03560042690472487
+          }
+        },
+        "paired_n": 84,
+        "published_n": 228
+      }
+    },
+    "nor": {
+      "match_winner": {
+        "missing_single_book": 33,
+        "original": {
+          "average_proportional": {
+            "brier": 0.5345264015328123,
+            "calibration": [
+              {
+                "slope": 1.2296432564065478,
+                "slope_minus_one": 0.2296432564065478,
+                "standard_error": 0.2069445392196741
+              },
+              {
+                "slope": 2.580138314327158,
+                "slope_minus_one": 1.580138314327158,
+                "standard_error": 0.8568899538321744
+              },
+              {
+                "slope": 1.2371875737971627,
+                "slope_minus_one": 0.2371875737971627,
+                "standard_error": 0.21590279508954638
+              }
+            ],
+            "log_loss": 0.9120179223341853,
+            "model_minus_market_brier": 0.04802437343968946,
+            "model_minus_market_log_loss": 0.06784656721464699
+          },
+          "model": {
+            "brier": 0.5825507749725017,
+            "calibration": [
+              {
+                "slope": 2.052758460940666,
+                "slope_minus_one": 1.052758460940666,
+                "standard_error": 0.38101184629941165
+              },
+              {
+                "slope": 2.587778463504611,
+                "slope_minus_one": 1.5877784635046108,
+                "standard_error": 1.5430517172428457
+              },
+              {
+                "slope": 1.934025292014744,
+                "slope_minus_one": 0.934025292014744,
+                "standard_error": 0.4075594281474366
+              }
+            ],
+            "log_loss": 0.9798644895488323
+          }
+        },
+        "paired": {
+          "average_proportional": {
+            "brier": 0.551318488565405,
+            "calibration": [
+              {
+                "slope": 1.2664621397251627,
+                "slope_minus_one": 0.26646213972516275,
+                "standard_error": 0.2337902252018825
+              },
+              {
+                "slope": 2.2499711182609894,
+                "slope_minus_one": 1.2499711182609894,
+                "standard_error": 0.8624875749028469
+              },
+              {
+                "slope": 1.1919920534237505,
+                "slope_minus_one": 0.19199205342375048,
+                "standard_error": 0.23721664641176748
+              }
+            ],
+            "log_loss": 0.934697858974714,
+            "model_minus_market_brier": 0.043228998531396945,
+            "model_minus_market_log_loss": 0.062300026256792984
+          },
+          "model": {
+            "brier": 0.5945474870968019,
+            "calibration": [
+              {
+                "slope": 1.954841495089262,
+                "slope_minus_one": 0.9548414950892621,
+                "standard_error": 0.40774331418128096
+              },
+              {
+                "slope": 2.048292766039559,
+                "slope_minus_one": 1.048292766039559,
+                "standard_error": 1.529893981318841
+              },
+              {
+                "slope": 1.7315449363801092,
+                "slope_minus_one": 0.7315449363801092,
+                "standard_error": 0.4343275790730356
+              }
+            ],
+            "log_loss": 0.996997885231507
+          },
+          "pinnacle_power": {
+            "brier": 0.5552271684259878,
+            "calibration": [
+              {
+                "slope": 1.1205626164114963,
+                "slope_minus_one": 0.12056261641149635,
+                "standard_error": 0.21403841983253288
+              },
+              {
+                "slope": 1.5970977677330112,
+                "slope_minus_one": 0.5970977677330112,
+                "standard_error": 0.7134148330434369
+              },
+              {
+                "slope": 1.0639658626129191,
+                "slope_minus_one": 0.06396586261291914,
+                "standard_error": 0.21645167090365255
+              }
+            ],
+            "log_loss": 0.9394979439345397,
+            "model_minus_market_brier": 0.03932031867081409,
+            "model_minus_market_log_loss": 0.05749994129696734
+          }
+        },
+        "paired_n": 194,
+        "published_n": 227
+      },
+      "total_2_5": {
+        "missing_single_book": 0,
+        "original": {
+          "average_proportional": null,
+          "model": null
+        },
+        "paired": {
+          "average_proportional": null,
+          "model": null,
+          "pinnacle_power": null
+        },
+        "paired_n": 0,
+        "published_n": 0
+      }
+    },
+    "por": {
+      "match_winner": {
+        "missing_single_book": 153,
+        "original": {
+          "average_proportional": {
+            "brier": 0.5383780373063343,
+            "calibration": [
+              {
+                "slope": 1.2617049525598019,
+                "slope_minus_one": 0.26170495255980186,
+                "standard_error": 0.1712334599767105
+              },
+              {
+                "slope": 1.2988276245826809,
+                "slope_minus_one": 0.29882762458268086,
+                "standard_error": 0.429477891874283
+              },
+              {
+                "slope": 1.3041879627474462,
+                "slope_minus_one": 0.3041879627474462,
+                "standard_error": 0.17624532744461968
+              }
+            ],
+            "log_loss": 0.9104026595045797,
+            "model_minus_market_brier": 0.04236472564418259,
+            "model_minus_market_log_loss": 0.06503693937472521
+          },
+          "model": {
+            "brier": 0.5807427629505169,
+            "calibration": [
+              {
+                "slope": 1.79306866362017,
+                "slope_minus_one": 0.79306866362017,
+                "standard_error": 0.2701932851192274
+              },
+              {
+                "slope": 1.3125914098937332,
+                "slope_minus_one": 0.31259140989373324,
+                "standard_error": 0.8686737641599958
+              },
+              {
+                "slope": 1.9451543962388353,
+                "slope_minus_one": 0.9451543962388353,
+                "standard_error": 0.2882538770516265
+              }
+            ],
+            "log_loss": 0.9754395988793049
+          }
+        },
+        "paired": {
+          "average_proportional": {
+            "brier": 0.5330120410745264,
+            "calibration": [
+              {
+                "slope": 1.4155234110133934,
+                "slope_minus_one": 0.4155234110133934,
+                "standard_error": 0.2715027657105612
+              },
+              {
+                "slope": 1.5046951811854767,
+                "slope_minus_one": 0.5046951811854767,
+                "standard_error": 0.6459653885268284
+              },
+              {
+                "slope": 1.4339161167332346,
+                "slope_minus_one": 0.4339161167332346,
+                "standard_error": 0.27165550416600415
+              }
+            ],
+            "log_loss": 0.9026059063465242,
+            "model_minus_market_brier": 0.05293012205831327,
+            "model_minus_market_log_loss": 0.08111723290668371
+          },
+          "model": {
+            "brier": 0.5859421631328396,
+            "calibration": [
+              {
+                "slope": 1.9593368626188106,
+                "slope_minus_one": 0.9593368626188106,
+                "standard_error": 0.41609512660129355
+              },
+              {
+                "slope": 1.3578584242071796,
+                "slope_minus_one": 0.3578584242071796,
+                "standard_error": 1.2473527734607763
+              },
+              {
+                "slope": 2.1080606083641555,
+                "slope_minus_one": 1.1080606083641555,
+                "standard_error": 0.43804446028472477
+              }
+            ],
+            "log_loss": 0.9837231392532079
+          },
+          "pinnacle_power": {
+            "brier": 0.5308239456228637,
+            "calibration": [
+              {
+                "slope": 1.2657712553703062,
+                "slope_minus_one": 0.2657712553703062,
+                "standard_error": 0.24426029036331365
+              },
+              {
+                "slope": 1.1919028835183143,
+                "slope_minus_one": 0.1919028835183143,
+                "standard_error": 0.520715613569221
+              },
+              {
+                "slope": 1.3048020587839826,
+                "slope_minus_one": 0.3048020587839826,
+                "standard_error": 0.2485431550330011
+              }
+            ],
+            "log_loss": 0.898750005995244,
+            "model_minus_market_brier": 0.05511821750997592,
+            "model_minus_market_log_loss": 0.08497313325796385
+          }
+        },
+        "paired_n": 142,
+        "published_n": 295
+      },
+      "total_2_5": {
+        "missing_single_book": 153,
+        "original": {
+          "average_proportional": {
+            "brier": 0.2406979452011401,
+            "calibration": [
+              {
+                "slope": 1.165908608988117,
+                "slope_minus_one": 0.165908608988117,
+                "standard_error": 0.3434103023872213
+              }
+            ],
+            "log_loss": 0.6741027704077384,
+            "model_minus_market_brier": 0.0030073076406688937,
+            "model_minus_market_log_loss": 0.006436006246194781
+          },
+          "model": {
+            "brier": 0.243705252841809,
+            "calibration": [
+              {
+                "slope": 1.2649984961742746,
+                "slope_minus_one": 0.2649984961742746,
+                "standard_error": 0.4263209473529018
+              }
+            ],
+            "log_loss": 0.6805387766539331
+          }
+        },
+        "paired": {
+          "average_proportional": {
+            "brier": 0.23847370236969898,
+            "calibration": [
+              {
+                "slope": 1.4108515938645345,
+                "slope_minus_one": 0.4108515938645345,
+                "standard_error": 0.5176959512760585
+              }
+            ],
+            "log_loss": 0.6697805273591813,
+            "model_minus_market_brier": 0.003445442556396394,
+            "model_minus_market_log_loss": 0.0072471571597519935
+          },
+          "model": {
+            "brier": 0.24191914492609537,
+            "calibration": [
+              {
+                "slope": 1.3679191591014759,
+                "slope_minus_one": 0.3679191591014759,
+                "standard_error": 0.6013411798863342
+              }
+            ],
+            "log_loss": 0.6770276845189332
+          },
+          "pinnacle_power": {
+            "brier": 0.23885898706258993,
+            "calibration": [
+              {
+                "slope": 1.2311558986755182,
+                "slope_minus_one": 0.23115589867551822,
+                "standard_error": 0.46400532379949944
+              }
+            ],
+            "log_loss": 0.6706922165550424,
+            "model_minus_market_brier": 0.0030601578635054416,
+            "model_minus_market_log_loss": 0.0063354679638908395
+          }
+        },
+        "paired_n": 142,
+        "published_n": 295
+      }
+    },
+    "scop": {
+      "match_winner": {
+        "missing_single_book": 143,
+        "original": {
+          "average_proportional": {
+            "brier": 0.5758461067190114,
+            "calibration": [
+              {
+                "slope": 1.0202164654348094,
+                "slope_minus_one": 0.020216465434809372,
+                "standard_error": 0.20628846332817663
+              },
+              {
+                "slope": 1.256606757709561,
+                "slope_minus_one": 0.256606757709561,
+                "standard_error": 0.6869765084575036
+              },
+              {
+                "slope": 1.1889326260090765,
+                "slope_minus_one": 0.18893262600907645,
+                "standard_error": 0.2387737525993633
+              }
+            ],
+            "log_loss": 0.967462562486309,
+            "model_minus_market_brier": 0.02520562165893958,
+            "model_minus_market_log_loss": 0.03931219642469996
+          },
+          "model": {
+            "brier": 0.601051728377951,
+            "calibration": [
+              {
+                "slope": 1.5006247175071175,
+                "slope_minus_one": 0.5006247175071175,
+                "standard_error": 0.34403017959382537
+              },
+              {
+                "slope": 1.391972912350108,
+                "slope_minus_one": 0.3919729123501079,
+                "standard_error": 1.1482624142695548
+              },
+              {
+                "slope": 1.3756924722056105,
+                "slope_minus_one": 0.37569247220561053,
+                "standard_error": 0.3661711503465209
+              }
+            ],
+            "log_loss": 1.006774758911009
+          }
+        },
+        "paired": {
+          "average_proportional": {
+            "brier": 0.6620912944799897,
+            "calibration": [
+              {
+                "slope": 0.4892890564691413,
+                "slope_minus_one": -0.5107109435308588,
+                "standard_error": 0.36056457947996273
+              },
+              {
+                "slope": -0.3023331268998161,
+                "slope_minus_one": -1.3023331268998162,
+                "standard_error": 0.984117030514904
+              },
+              {
+                "slope": 0.9854496663953473,
+                "slope_minus_one": -0.014550333604652743,
+                "standard_error": 0.4313464102941003
+              }
+            ],
+            "log_loss": 1.0846757158025222,
+            "model_minus_market_brier": 0.010126529545014695,
+            "model_minus_market_log_loss": 0.015496592630918293
+          },
+          "model": {
+            "brier": 0.6722178240250044,
+            "calibration": [
+              {
+                "slope": 0.5276662865587642,
+                "slope_minus_one": -0.47233371344123576,
+                "standard_error": 0.6133205886469854
+              },
+              {
+                "slope": -0.640266468176505,
+                "slope_minus_one": -1.6402664681765051,
+                "standard_error": 1.9958684353478626
+              },
+              {
+                "slope": 1.0685874982057364,
+                "slope_minus_one": 0.0685874982057364,
+                "standard_error": 0.682147891539573
+              }
+            ],
+            "log_loss": 1.1001723084334405
+          },
+          "pinnacle_power": {
+            "brier": 0.6774520583296986,
+            "calibration": [
+              {
+                "slope": 0.3996377895286659,
+                "slope_minus_one": -0.6003622104713341,
+                "standard_error": 0.32692862104435616
+              },
+              {
+                "slope": -0.40045988287767603,
+                "slope_minus_one": -1.400459882877676,
+                "standard_error": 0.8479958230429401
+              },
+              {
+                "slope": 0.8508037471296918,
+                "slope_minus_one": -0.14919625287030824,
+                "standard_error": 0.39254739529692173
+              }
+            ],
+            "log_loss": 1.1099683281683297,
+            "model_minus_market_brier": -0.005234234304694163,
+            "model_minus_market_log_loss": -0.009796019734889194
+          }
+        },
+        "paired_n": 44,
+        "published_n": 187
+      },
+      "total_2_5": {
+        "missing_single_book": 143,
+        "original": {
+          "average_proportional": {
+            "brier": 0.25173328781903925,
+            "calibration": [
+              {
+                "slope": 0.4818969622474839,
+                "slope_minus_one": -0.5181030377525161,
+                "standard_error": 0.5693835437969879
+              }
+            ],
+            "log_loss": 0.6970063638454688,
+            "model_minus_market_brier": -0.0029526516323618024,
+            "model_minus_market_log_loss": -0.0062132390767338785
+          },
+          "model": {
+            "brier": 0.24878063618667745,
+            "calibration": [
+              {
+                "slope": 1.1398210049271658,
+                "slope_minus_one": 0.13982100492716576,
+                "standard_error": 0.6765101976163043
+              }
+            ],
+            "log_loss": 0.6907931247687349
+          }
+        },
+        "paired": {
+          "average_proportional": {
+            "brier": 0.27022802754700675,
+            "calibration": [
+              {
+                "slope": -0.9509230317055797,
+                "slope_minus_one": -1.9509230317055797,
+                "standard_error": 1.081542522833899
+              }
+            ],
+            "log_loss": 0.7361805735971285,
+            "model_minus_market_brier": -0.003652988296684201,
+            "model_minus_market_log_loss": -0.0089286184703109
+          },
+          "model": {
+            "brier": 0.26657503925032255,
+            "calibration": [
+              {
+                "slope": -1.3300883577946374,
+                "slope_minus_one": -2.3300883577946374,
+                "standard_error": 1.460188569889258
+              }
+            ],
+            "log_loss": 0.7272519551268176
+          },
+          "pinnacle_power": {
+            "brier": 0.2733480820851612,
+            "calibration": [
+              {
+                "slope": -0.7865501870439503,
+                "slope_minus_one": -1.7865501870439502,
+                "standard_error": 0.932616164355415
+              }
+            ],
+            "log_loss": 0.7434608541168939,
+            "model_minus_market_brier": -0.0067730428348386496,
+            "model_minus_market_log_loss": -0.01620889899007627
+          }
+        },
+        "paired_n": 44,
+        "published_n": 187
+      }
+    },
+    "tur": {
+      "match_winner": {
+        "missing_single_book": 171,
+        "original": {
+          "average_proportional": {
+            "brier": 0.585140819926904,
+            "calibration": [
+              {
+                "slope": 1.0947852729895642,
+                "slope_minus_one": 0.09478527298956418,
+                "standard_error": 0.19363336055715227
+              },
+              {
+                "slope": 0.8477250513619357,
+                "slope_minus_one": -0.15227494863806434,
+                "standard_error": 0.566229835794833
+              },
+              {
+                "slope": 1.6945667103655446,
+                "slope_minus_one": 0.6945667103655446,
+                "standard_error": 0.2435102828495944
+              }
+            ],
+            "log_loss": 0.9778695875954474,
+            "model_minus_market_brier": 0.032603462564235186,
+            "model_minus_market_log_loss": 0.04983152200959251
+          },
+          "model": {
+            "brier": 0.6177442824911392,
+            "calibration": [
+              {
+                "slope": 1.2331315086733992,
+                "slope_minus_one": 0.23313150867339916,
+                "standard_error": 0.29250862466481437
+              },
+              {
+                "slope": -0.43504851572894054,
+                "slope_minus_one": -1.4350485157289405,
+                "standard_error": 1.0939127334441408
+              },
+              {
+                "slope": 1.9515977867045884,
+                "slope_minus_one": 0.9515977867045884,
+                "standard_error": 0.3257948241363973
+              }
+            ],
+            "log_loss": 1.02770110960504
+          }
+        },
+        "paired": {
+          "average_proportional": {
+            "brier": 0.5878570516840901,
+            "calibration": [
+              {
+                "slope": 1.8912359221068835,
+                "slope_minus_one": 0.8912359221068835,
+                "standard_error": 0.4153879263662424
+              },
+              {
+                "slope": 2.44006865618345,
+                "slope_minus_one": 1.44006865618345,
+                "standard_error": 1.0314275030258973
+              },
+              {
+                "slope": 1.521246262101049,
+                "slope_minus_one": 0.521246262101049,
+                "standard_error": 0.34868926129120514
+              }
+            ],
+            "log_loss": 0.9844045100336619,
+            "model_minus_market_brier": 0.04294364905806336,
+            "model_minus_market_log_loss": 0.0642626202832709
+          },
+          "model": {
+            "brier": 0.6308007007421534,
+            "calibration": [
+              {
+                "slope": 2.565719200598581,
+                "slope_minus_one": 1.565719200598581,
+                "standard_error": 0.6272888715056338
+              },
+              {
+                "slope": 0.07935287744422426,
+                "slope_minus_one": -0.9206471225557757,
+                "standard_error": 1.5803225809761854
+              },
+              {
+                "slope": 1.9524311515309793,
+                "slope_minus_one": 0.9524311515309793,
+                "standard_error": 0.4891779544510259
+              }
+            ],
+            "log_loss": 1.0486671303169328
+          },
+          "pinnacle_power": {
+            "brier": 0.5890820637379659,
+            "calibration": [
+              {
+                "slope": 1.6796045863641953,
+                "slope_minus_one": 0.6796045863641953,
+                "standard_error": 0.36913718584911864
+              },
+              {
+                "slope": 1.718144494318739,
+                "slope_minus_one": 0.718144494318739,
+                "standard_error": 0.8000567401977153
+              },
+              {
+                "slope": 1.3546062869079813,
+                "slope_minus_one": 0.35460628690798135,
+                "standard_error": 0.31604412084732986
+              }
+            ],
+            "log_loss": 0.9847754628331932,
+            "model_minus_market_brier": 0.04171863700418754,
+            "model_minus_market_log_loss": 0.06389166748373964
+          }
+        },
+        "paired_n": 117,
+        "published_n": 288
+      },
+      "total_2_5": {
+        "missing_single_book": 171,
+        "original": {
+          "average_proportional": {
+            "brier": 0.23460298442597852,
+            "calibration": [
+              {
+                "slope": 1.9920832105518158,
+                "slope_minus_one": 0.9920832105518158,
+                "standard_error": 0.4535321501030454
+              }
+            ],
+            "log_loss": 0.6615371397264227,
+            "model_minus_market_brier": 0.015336961896302875,
+            "model_minus_market_log_loss": 0.031707464989805145
+          },
+          "model": {
+            "brier": 0.2499399463222814,
+            "calibration": [
+              {
+                "slope": 0.3468534748449508,
+                "slope_minus_one": -0.6531465251550492,
+                "standard_error": 0.4446492526735471
+              }
+            ],
+            "log_loss": 0.6932446047162278
+          }
+        },
+        "paired": {
+          "average_proportional": {
+            "brier": 0.23755242283170885,
+            "calibration": [
+              {
+                "slope": 2.0811955903329187,
+                "slope_minus_one": 1.0811955903329187,
+                "standard_error": 0.753389841377749
+              }
+            ],
+            "log_loss": 0.6674710805188158,
+            "model_minus_market_brier": 0.021079953388244976,
+            "model_minus_market_log_loss": 0.0436533270659083
+          },
+          "model": {
+            "brier": 0.25863237621995383,
+            "calibration": [
+              {
+                "slope": -0.25055736820628066,
+                "slope_minus_one": -1.2505573682062807,
+                "standard_error": 0.623186558241735
+              }
+            ],
+            "log_loss": 0.7111244075847241
+          },
+          "pinnacle_power": {
+            "brier": 0.23556367179553284,
+            "calibration": [
+              {
+                "slope": 1.9999319729124578,
+                "slope_minus_one": 0.9999319729124578,
+                "standard_error": 0.6849300688133414
+              }
+            ],
+            "log_loss": 0.6630204794223499,
+            "model_minus_market_brier": 0.023068704424420994,
+            "model_minus_market_log_loss": 0.04810392816237419
+          }
+        },
+        "paired_n": 117,
+        "published_n": 288
+      }
+    }
+  },
+  "calibration_axis": {
+    "match_winner": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "total_2_5": [
+      "over"
+    ]
+  },
+  "missing_single_book": [
+    {
+      "fixture_id": "4844314",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844314",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844320",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844320",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844317",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844317",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844319",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844319",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844316",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844316",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844321",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844321",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844315",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844315",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844322",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844322",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844318",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844318",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844323",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844323",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844326",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844326",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844329",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844329",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844328",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844328",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844327",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844327",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844330",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844330",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844331",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844331",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844324",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844324",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844325",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844325",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844340",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844340",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844339",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844339",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844333",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844333",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844338",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844338",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844334",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844334",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844332",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844332",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844335",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844335",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844336",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844336",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844337",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844337",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844344",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844344",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844345",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844345",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844346",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844346",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844347",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844347",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844342",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844342",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844349",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844349",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844343",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844343",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844341",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844341",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844348",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844348",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844356",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844356",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844351",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844351",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844352",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844352",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844350",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844350",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844355",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844355",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844358",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844358",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844357",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844357",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844353",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844353",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844354",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844354",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844362",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844362",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844363",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844363",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844364",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844364",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844359",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844359",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844366",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844366",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844367",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844367",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844361",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844361",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844365",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844365",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844360",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844360",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844370",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844370",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844368",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844368",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844375",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844375",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844373",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844373",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844369",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844369",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844372",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844372",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844376",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844376",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844371",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844371",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844374",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844374",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844379",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844379",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844377",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844377",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844382",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844382",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844384",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844384",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844378",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844378",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844381",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844381",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844385",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844385",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844383",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844383",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844380",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844380",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844389",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844389",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844388",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844388",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844393",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844393",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844386",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844386",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844392",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844392",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844387",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844387",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844390",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844390",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844396",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844396",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844397",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844397",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844400",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844400",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844401",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844401",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844403",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844403",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844395",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844395",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844398",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844398",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844399",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844399",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844402",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844402",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844404",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844404",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844412",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844412",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844408",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844408",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844405",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844405",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844406",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844406",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844409",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844409",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844407",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844407",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844411",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844411",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844410",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844410",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844419",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844419",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844415",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844415",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844420",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844420",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844417",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844417",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844418",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844418",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844413",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844413",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844421",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844421",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844416",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844416",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844414",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844414",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844422",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844422",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844424",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844424",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844425",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844425",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844427",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844427",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844428",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844428",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844426",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844426",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844429",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844429",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844430",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844430",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844423",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844423",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844391",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844391",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844437",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844437",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844432",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844432",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844438",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844438",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844439",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844439",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844435",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844435",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844433",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844433",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844436",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844436",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844434",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844434",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844431",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844431",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844394",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844394",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844440",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844440",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844441",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844441",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844447",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844447",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844444",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844444",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844442",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844442",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844446",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844446",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844448",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844448",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844443",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844443",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844445",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844445",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844452",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844452",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844454",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844454",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844449",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844449",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844450",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844450",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844451",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844451",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844453",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844453",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844455",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844455",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844456",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844456",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844457",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844457",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844458",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844458",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844461",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844461",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844463",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844463",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844464",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844464",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844465",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844465",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844466",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844466",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844459",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844459",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844460",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844460",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4844462",
+      "league": "por",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4844462",
+      "league": "por",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818810",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818810",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818812",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818812",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818813",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818813",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818814",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818814",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818815",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818815",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818817",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818817",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818818",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818818",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818845",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818845",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818825",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818825",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818826",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818826",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818822",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818822",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818824",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818824",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818827",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818827",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818823",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818823",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818829",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818829",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818830",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818830",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818831",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818831",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818832",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818832",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818833",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818833",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818828",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818828",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818820",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818820",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818834",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818834",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818838",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818838",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818836",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818836",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818835",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818835",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818839",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818839",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818837",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818837",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818840",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818840",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818841",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818841",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818842",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818842",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818843",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818843",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818844",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818844",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818847",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818847",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818848",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818848",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818850",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818850",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818851",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818851",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818849",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818849",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818846",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818846",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818853",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818853",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818856",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818856",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818871",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818871",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818852",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818852",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818857",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818857",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818816",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818816",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818859",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818859",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818861",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818861",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818862",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818862",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818863",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818863",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818860",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818860",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818858",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818858",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818864",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818864",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818866",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818866",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818867",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818867",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818868",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818868",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818869",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818869",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818865",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818865",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818870",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818870",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818872",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818872",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818873",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818873",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818875",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818875",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818874",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818874",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818876",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818876",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818877",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818877",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818878",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818878",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818879",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818879",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818880",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818880",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818881",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818881",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818821",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818821",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818883",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818883",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818885",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818885",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818886",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818886",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818887",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818887",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818884",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818884",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818882",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818882",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818854",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818854",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818855",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818855",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818819",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818819",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818888",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818888",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818890",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818890",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818892",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818892",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818891",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818891",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818893",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818893",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818897",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818897",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818898",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818898",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818899",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818899",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818895",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818895",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818896",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818896",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818894",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818894",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818905",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818905",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818902",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818902",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818903",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818903",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818904",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818904",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818909",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818909",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818906",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818906",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818908",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818908",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818910",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818910",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818911",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818911",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818912",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818912",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818913",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818913",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818914",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818914",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818915",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818915",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818916",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818916",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818917",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818917",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818918",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818918",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818920",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818920",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818921",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818921",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818923",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818923",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818919",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818919",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818922",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818922",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818907",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818907",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818924",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818924",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818925",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818925",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818926",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818926",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818927",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818927",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818928",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818928",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818929",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818929",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818889",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818889",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818900",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818900",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818901",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818901",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818930",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818930",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818931",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818931",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818933",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818933",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818934",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818934",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818935",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818935",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818932",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818932",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818937",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818937",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818938",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818938",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818939",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818939",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818940",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818940",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818941",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818941",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818936",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818936",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818943",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818943",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818945",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818945",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818946",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818946",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818947",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818947",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818944",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818944",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818942",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818942",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818948",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818948",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818949",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818949",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818950",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818950",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818952",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818952",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818953",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818953",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818951",
+      "league": "scop",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818951",
+      "league": "scop",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818417",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818417",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818419",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818419",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818414",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818414",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818413",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818413",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818420",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818420",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818415",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818415",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818418",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818418",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818416",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818416",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818425",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818425",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818423",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818423",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818424",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818424",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818422",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818422",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818421",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818421",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818428",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818428",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818426",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818426",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818427",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818427",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818435",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818435",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818434",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818434",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818436",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818436",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818430",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818430",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818431",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818431",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818429",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818429",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818433",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818433",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818432",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818432",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818443",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818443",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818440",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818440",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818444",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818444",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818438",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818438",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818439",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818439",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818441",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818441",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818437",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818437",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818442",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818442",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818449",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818449",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818446",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818446",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818450",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818450",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818451",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818451",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818447",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818447",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818452",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818452",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818445",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818445",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818448",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818448",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818459",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818459",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818454",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818454",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818460",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818460",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818453",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818453",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818458",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818458",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818456",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818456",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818455",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818455",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818457",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818457",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818462",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818462",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818464",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818464",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818468",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818468",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818466",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818466",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818463",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818463",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818467",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818467",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818461",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818461",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818465",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818465",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818472",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818472",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818471",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818471",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818476",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818476",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818469",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818469",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818470",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818470",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818475",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818475",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818474",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818474",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818473",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818473",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818478",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818478",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818483",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818483",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818484",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818484",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818481",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818481",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818480",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818480",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818479",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818479",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818477",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818477",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818482",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818482",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818492",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818492",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818491",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818491",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818487",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818487",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818490",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818490",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818486",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818486",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818488",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818488",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818485",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818485",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818489",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818489",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818496",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818496",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818493",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818493",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818500",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818500",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818499",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818499",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818498",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818498",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818494",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818494",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818497",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818497",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818495",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818495",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818508",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818508",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818507",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818507",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818501",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818501",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818504",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818504",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818503",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818503",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818506",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818506",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818502",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818502",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818505",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818505",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818513",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818513",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818514",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818514",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818512",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818512",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818515",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818515",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818511",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818511",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818510",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818510",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818509",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818509",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818516",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818516",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818520",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818520",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818518",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818518",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818517",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818517",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818522",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818522",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818519",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818519",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818521",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818521",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818523",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818523",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818524",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818524",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818531",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818531",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818530",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818530",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818526",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818526",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818525",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818525",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818529",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818529",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818532",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818532",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818528",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818528",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818527",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818527",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818537",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818537",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818536",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818536",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818534",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818534",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818538",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818538",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818533",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818533",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818535",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818535",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818540",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818540",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818539",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818539",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818545",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818545",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818543",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818543",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818547",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818547",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818548",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818548",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818544",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818544",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818541",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818541",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818546",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818546",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818542",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818542",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818549",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818549",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818550",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818550",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818551",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818551",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818552",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818552",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818553",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818553",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818554",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818554",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818555",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818555",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4818556",
+      "league": "bel1",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4818556",
+      "league": "bel1",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4695526",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695500",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695565",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695562",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695563",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695558",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695559",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695560",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695561",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695564",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695572",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695573",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695570",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695566",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695567",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695569",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695571",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695568",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695577",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695580",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695578",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695579",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695574",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695576",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695575",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695582",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695583",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695584",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695585",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695586",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695587",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695588",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4695589",
+      "league": "nor",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842406",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842406",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842410",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842410",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842409",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842409",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842412",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842412",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842411",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842411",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842407",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842407",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842405",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842405",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842408",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842408",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842413",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842413",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842417",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842417",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842416",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842416",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842422",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842422",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842414",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842414",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842419",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842419",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842418",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842418",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842420",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842420",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842415",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842415",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842421",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842421",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842469",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842469",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842471",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842471",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842474",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842474",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842472",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842472",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842475",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842475",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842468",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842468",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842476",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842476",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842470",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842470",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842473",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842473",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842485",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842485",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842482",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842482",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842484",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842484",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842481",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842481",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842480",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842480",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842477",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842477",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842483",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842483",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842479",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842479",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842478",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842478",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842487",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842487",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842493",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842493",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842486",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842486",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842488",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842488",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842489",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842489",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842492",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842492",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842491",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842491",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842490",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842490",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842494",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842494",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842499",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842499",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842503",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842503",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842496",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842496",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842501",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842501",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842502",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842502",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842495",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842495",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842500",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842500",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842497",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842497",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842498",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842498",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842505",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842505",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842507",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842507",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842508",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842508",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842504",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842504",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842512",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842512",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842511",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842511",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842509",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842509",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842506",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842506",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842510",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842510",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842521",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842521",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842515",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842515",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842513",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842513",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842520",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842520",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842519",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842519",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842517",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842517",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842514",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842514",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842518",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842518",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842516",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842516",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842523",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842523",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842530",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842530",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842527",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842527",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842528",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842528",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842524",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842524",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842526",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842526",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842525",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842525",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842522",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842522",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842529",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842529",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842532",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842532",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842533",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842533",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842536",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842536",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842539",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842539",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842538",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842538",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842535",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842535",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842534",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842534",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842531",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842531",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842537",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842537",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842540",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842540",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842544",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842544",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842546",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842546",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842541",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842541",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842543",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842543",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842548",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842548",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842545",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842545",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842542",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842542",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842547",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842547",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842553",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842553",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842549",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842549",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842550",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842550",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842552",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842552",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842555",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842555",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842551",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842551",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842556",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842556",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842561",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842561",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842563",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842563",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842560",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842560",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842566",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842566",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842562",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842562",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842565",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842565",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842558",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842558",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842559",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842559",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842564",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842564",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842554",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842554",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842557",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842557",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842569",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842569",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842568",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842568",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842567",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842567",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842573",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842573",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842574",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842574",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842572",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842572",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842571",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842571",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842570",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842570",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842575",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842575",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842576",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842576",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842577",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842577",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842580",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842580",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842582",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842582",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842579",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842579",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842581",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842581",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842583",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842583",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842584",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842584",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842578",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842578",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842586",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842586",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842588",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842588",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842592",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842592",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842591",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842591",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842590",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842590",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842589",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842589",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842585",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842585",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842587",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842587",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842593",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842593",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842600",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842600",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842596",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842596",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842595",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842595",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842601",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842601",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842602",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842602",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842594",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842594",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842597",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842597",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842598",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842598",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842599",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842599",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842603",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842603",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842604",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842604",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842605",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842605",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842606",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842606",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842607",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842607",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842608",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842608",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842609",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842609",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842610",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842610",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842611",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842611",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842618",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842618",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842615",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842615",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842614",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842614",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842619",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842619",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842617",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842617",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842612",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842612",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842613",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842613",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842616",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842616",
+      "league": "tur",
+      "market": "total_2_5"
+    },
+    {
+      "fixture_id": "4842620",
+      "league": "tur",
+      "market": "match_winner"
+    },
+    {
+      "fixture_id": "4842620",
+      "league": "tur",
+      "market": "total_2_5"
+    }
+  ]
+}
