@@ -1,0 +1,94 @@
+{
+  "league": "nor",
+  "fixture_id": "5105057",
+  "kickoff": "2026-11-28T15:00:00+00:00",
+  "window": {
+    "lineup": {
+      "received_at": "2026-11-28T14:03:13.455050+00:00",
+      "book_sha256": "0ba29c705a15d1579c2256aa400c72f3e62b4e4ee89c00c3993425fff864bc65",
+      "source_sha256s": [
+        "0ba29c705a15d1579c2256aa400c72f3e62b4e4ee89c00c3993425fff864bc65",
+        "22457f9347cc0fa61439ba61ccbcf5251ff5ed45c80b944ac2979c7ebefdfb8b",
+        "454e85c4ad4c9d11db54fc49a60c75375acb2df175b35aac87ced7a6c7605f13",
+        "47d6287017ecd0c4192dded3b8620ca0e317c0701b4b757be4f92f47aba68167",
+        "860dcc95c7c819d28e8c569c6044f4f9cf13da09e17d6766804ab671f2062dae",
+        "a1c971321e5421adbbbd4295d5fb2c3e575ba1ab98dda9a7a5c700e4f007a27b",
+        "d338f0eaccca786512822902ecd784230b870badcb319911fd5256a31f212129"
+      ],
+      "directions": {
+        "match_winner": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "total_2_5": [
+          "over",
+          "under"
+        ]
+      }
+    },
+    "forward": {
+      "received_at": "2026-11-28T14:30:13.086739+00:00",
+      "book_sha256": "133455501f5d9ce6ac85267de442f1be3dec8b6d484275760292db3cdee66497",
+      "source_sha256s": [
+        "133455501f5d9ce6ac85267de442f1be3dec8b6d484275760292db3cdee66497",
+        "47d6287017ecd0c4192dded3b8620ca0e317c0701b4b757be4f92f47aba68167",
+        "4f19d25610393eba9cd24e6d1ad446712fd27e37f8698a2fe3e9499b2b3d0bc3",
+        "80d2bd6bc51239ea7a0947489b701c909ffecf6641d8b524db5d1eca281ab83c",
+        "8b0d1139ce84828172095d119a52b0c83b6f56ce038f1ea2233ff1cac1914eb3"
+      ],
+      "directions": {
+        "match_winner": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "total_2_5": [
+          "over",
+          "under"
+        ]
+      }
+    },
+    "closing": {
+      "received_at": "2026-11-28T14:57:12.831985+00:00",
+      "book_sha256": "774e5875a93b19e85c5597fadf2710052f6d6eda84d34c125b87429fe575cb2c",
+      "source_sha256s": [
+        "2fe52e72dbe529e5c32b5b4b0779ad5b38626716e2623e33bcaa2239689b8583",
+        "57a692a18e0836ed3a10ffb91aaec31c63c62a0520da5e4e8d24438ea1c9cc96",
+        "774e5875a93b19e85c5597fadf2710052f6d6eda84d34c125b87429fe575cb2c",
+        "8ef9013d077b6140f287ce697248193b8511e85151aef861d5b8abe7eb0fb561",
+        "af86b9edb96ab99736ea69477d1afeabe709bdd17e352328e29ee053ad5a1bb8"
+      ],
+      "directions": {
+        "match_winner": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "total_2_5": [
+          "over",
+          "under"
+        ]
+      }
+    }
+  },
+  "verified_original_bytes": {
+    "a1c971321e5421adbbbd4295d5fb2c3e575ba1ab98dda9a7a5c700e4f007a27b": 176385,
+    "47d6287017ecd0c4192dded3b8620ca0e317c0701b4b757be4f92f47aba68167": 689432,
+    "454e85c4ad4c9d11db54fc49a60c75375acb2df175b35aac87ced7a6c7605f13": 505,
+    "22457f9347cc0fa61439ba61ccbcf5251ff5ed45c80b944ac2979c7ebefdfb8b": 31628,
+    "d338f0eaccca786512822902ecd784230b870badcb319911fd5256a31f212129": 512219,
+    "0ba29c705a15d1579c2256aa400c72f3e62b4e4ee89c00c3993425fff864bc65": 14972,
+    "860dcc95c7c819d28e8c569c6044f4f9cf13da09e17d6766804ab671f2062dae": 502,
+    "80d2bd6bc51239ea7a0947489b701c909ffecf6641d8b524db5d1eca281ab83c": 176391,
+    "4f19d25610393eba9cd24e6d1ad446712fd27e37f8698a2fe3e9499b2b3d0bc3": 513420,
+    "8b0d1139ce84828172095d119a52b0c83b6f56ce038f1ea2233ff1cac1914eb3": 502,
+    "133455501f5d9ce6ac85267de442f1be3dec8b6d484275760292db3cdee66497": 17172,
+    "774e5875a93b19e85c5597fadf2710052f6d6eda84d34c125b87429fe575cb2c": 16894,
+    "af86b9edb96ab99736ea69477d1afeabe709bdd17e352328e29ee053ad5a1bb8": 176553,
+    "8ef9013d077b6140f287ce697248193b8511e85151aef861d5b8abe7eb0fb561": 513338,
+    "57a692a18e0836ed3a10ffb91aaec31c63c62a0520da5e4e8d24438ea1c9cc96": 689417,
+    "2fe52e72dbe529e5c32b5b4b0779ad5b38626716e2623e33bcaa2239689b8583": 502
+  },
+  "verified_at_utc": "2026-11-28T15:25:03+00:00"
+}
