@@ -1,0 +1,81 @@
+"""Replay a dated football export against registered history in a read-only transaction."""
+
+import argparse
+import gzip
+import importlib
+import json
+import sys
+from datetime import datetime
+from hashlib import sha256
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+PUBLISHED = ROOT / "docs/paper-sim/research/sports-historical-20261128"
+EXPORTS = {
+    "domestic": ("football-seven-domestic-replay.json.gz", "read_at_utc"),
+    "registered": ("football-five-registered-replay.json.gz", "read_at_utc"),
+    "prematch": ("football-genuine-pregame.json.gz", "read_at_utc"),
+    "totals": ("football-totals-calibration-replay.json", "as_of"),
+    "gaps": ("football-registered-gap-diagnostic.json", "as_of_utc"),
+}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("group", choices=EXPORTS)
+    parser.add_argument("runtime", type=Path, help="Restored release scripts directory")
+    parser.add_argument("output", type=Path, help="Directory for new outputs")
+    parser.add_argument(
+        "--book-dir", type=Path, help="Five sealed closing-price CSVs for totals"
+    )
+    args = parser.parse_args()
+    if args.group == "totals" and args.book_dir is None:
+        parser.error("totals needs --book-dir")
+    sys.path.insert(0, str(args.runtime.resolve()))
+    module = importlib.import_module("football_" + args.group)
+    # The portable runtime release carries only its own files. Its registered
+    # project code and historical model inputs live in this checkout.
+    archive = ROOT / "docs/paper-sim/research/league-admission-20261119"
+    if args.group in ("domestic", "totals"):
+        module.study.PROJECT = ROOT
+        module.study.totals.ARCHIVE = (
+            archive / "europe-football/comparison-inputs.json.gz"
+        )
+    elif args.group == "registered":
+        module.study.ARCHIVE = archive / "new-soccer"
+
+    file, time_field = EXPORTS[args.group]
+    reference = (PUBLISHED / file).read_bytes()
+    previous = json.loads(
+        gzip.decompress(reference) if file.endswith(".gz") else reference
+    )
+    # read_at is the original query cutoff, never a substitute for source data.
+    cutoff = datetime.fromisoformat(previous[time_field])
+    args.output.mkdir(parents=True, exist_ok=True)
+    if args.group == "totals":
+        result = module.replay(cutoff, args.book_dir)
+    elif args.group == "registered":
+        history_digests = {
+            code: row["history_sha256"] for code, row in previous["leagues"].items()
+        }
+        result = module.replay(cutoff, history_digests)
+    else:
+        result = module.replay(cutoff)
+    encoded = (
+        json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+    ).encode()
+    payload = gzip.compress(encoded, 9, mtime=0) if file.endswith(".gz") else encoded
+    with (args.output / file).open("xb") as dest:
+        dest.write(payload)
+    print(f"{sha256(payload).hexdigest()}  {file}")
+    if payload != reference:
+        different = sorted(
+            key
+            for key in previous.keys() | result.keys()
+            if previous.get(key) != result.get(key)
+        )
+        raise SystemExit("Different top-level fields: " + ", ".join(different))
+
+
+if __name__ == "__main__":
+    main()

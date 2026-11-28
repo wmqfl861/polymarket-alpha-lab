@@ -1,0 +1,300 @@
+{
+  "comparison_utc": "2026-11-28T14:00:23.579154+00:00",
+  "python": "3.12.3",
+  "publication": "2fc69b0560b073e05718ea335c05388872756e66",
+  "pinned_new_five_dependencies": "eaf6e8149f83a708d09158529ec774f4fbed8b9d",
+  "exports": {
+    "new-five-fixtures.json.gz": {
+      "published_bytes": 322932,
+      "replayed_bytes": 322932,
+      "published_sha256": "cfd2aefebec960fe2c8adf2e94a894e7d91b9b0bee779b2f1af77d4fc252318e",
+      "replayed_sha256": "cfd2aefebec960fe2c8adf2e94a894e7d91b9b0bee779b2f1af77d4fc252318e",
+      "bytes_equal": true
+    },
+    "new-five.json": {
+      "published_bytes": 21517,
+      "replayed_bytes": 21517,
+      "published_sha256": "84f3d45eaff07086734192374aba6912b90101d83fb58f14e692c1e07f8d9eaa",
+      "replayed_sha256": "84f3d45eaff07086734192374aba6912b90101d83fb58f14e692c1e07f8d9eaa",
+      "bytes_equal": true
+    },
+    "new-five-check.json": {
+      "published_bytes": 309,
+      "replayed_bytes": 309,
+      "published_sha256": "e199bbad5ace2fbc69c027faba9ea4fcce4c54e75ab461d3d4287565e7ccc196",
+      "replayed_sha256": "e199bbad5ace2fbc69c027faba9ea4fcce4c54e75ab461d3d4287565e7ccc196",
+      "bytes_equal": true
+    },
+    "football-seven-domestic-replay.json.gz": {
+      "published_bytes": 18843,
+      "replayed_bytes": 18843,
+      "published_sha256": "7e8cd439aeb3daf232261e4c980b4558019670d0329814424a42b1251b0344c2",
+      "replayed_sha256": "7e8cd439aeb3daf232261e4c980b4558019670d0329814424a42b1251b0344c2",
+      "bytes_equal": true
+    },
+    "football-five-registered-replay.json.gz": {
+      "published_bytes": 25107,
+      "replayed_bytes": 25107,
+      "published_sha256": "1f76665965840a42a3c681c59348d52338f8e7fce0857d3144b0badd22c1a665",
+      "replayed_sha256": "1f76665965840a42a3c681c59348d52338f8e7fce0857d3144b0badd22c1a665",
+      "bytes_equal": true
+    },
+    "football-totals-calibration-replay.json": {
+      "published_bytes": 7426,
+      "replayed_bytes": 7426,
+      "published_sha256": "5b1cbbdd4ebd287ab0c238e300fb8b0942dfcaebb682617b01372b34191ee2ea",
+      "replayed_sha256": "5b1cbbdd4ebd287ab0c238e300fb8b0942dfcaebb682617b01372b34191ee2ea",
+      "bytes_equal": true
+    },
+    "football-registered-gap-diagnostic.json": {
+      "published_bytes": 3278,
+      "replayed_bytes": 3278,
+      "published_sha256": "3d0bef9de94c14b3c8260d5a159d61a7fbd87fa90a570abe55025d635c6bb429",
+      "replayed_sha256": "3d0bef9de94c14b3c8260d5a159d61a7fbd87fa90a570abe55025d635c6bb429",
+      "bytes_equal": true
+    },
+    "basketball.json": {
+      "published_bytes": 95647,
+      "replayed_bytes": 95647,
+      "published_sha256": "fadf868aaef4ab7e4bb7ed5abed4e8602ff2c6d648d024427d42343e4ef082c1",
+      "replayed_sha256": "fadf868aaef4ab7e4bb7ed5abed4e8602ff2c6d648d024427d42343e4ef082c1",
+      "bytes_equal": true
+    },
+    "european-cups.json": {
+      "published_bytes": 6793,
+      "replayed_bytes": 6793,
+      "published_sha256": "5a6fccdef3dd7454969e51381533443e645781b1dfb9b3f7fb74f7dfd6d89b7e",
+      "replayed_sha256": "5a6fccdef3dd7454969e51381533443e645781b1dfb9b3f7fb74f7dfd6d89b7e",
+      "bytes_equal": true
+    },
+    "november-cup-matchdays/results.json": {
+      "published_bytes": 5271,
+      "replayed_bytes": 5271,
+      "published_sha256": "7a5c81bdfc7319555ac2a1cc6675a32a53402f617b91d8e787015257b8c13317",
+      "replayed_sha256": "7a5c81bdfc7319555ac2a1cc6675a32a53402f617b91d8e787015257b8c13317",
+      "bytes_equal": true
+    },
+    "optimizer-and-nations.json": {
+      "published_bytes": 7635,
+      "replayed_bytes": 7635,
+      "published_sha256": "7c12d2a548cdf6f8a9da738b3dd1f3a6f1dda69875573982a97e0f7648af276d",
+      "replayed_sha256": "7c12d2a548cdf6f8a9da738b3dd1f3a6f1dda69875573982a97e0f7648af276d",
+      "bytes_equal": true
+    },
+    "football-archives-byte-check.json": {
+      "published_bytes": 8404,
+      "replayed_bytes": 8404,
+      "published_sha256": "c7d3a27f7077999c0655a25e941528660157b58b102337da4ce52f7eac460493",
+      "replayed_sha256": "e9a4f34b4653b73f677b61d5ce8335e0b9baa62bebc29e8d4f21b2de259577ef",
+      "bytes_equal": false,
+      "only_different_field": {
+        "at_utc": {
+          "published": "2026-11-28T07:34:59.397779+00:00",
+          "replayed": "2026-11-28T13:52:32.159252+00:00"
+        }
+      }
+    },
+    "football-genuine-pregame.json.gz": {
+      "published_bytes": 12710,
+      "replayed_bytes": 12690,
+      "published_sha256": "1c032b55e786bd720ba8e70a86033231b72a383aeccc4a46500d6514e0c798d8",
+      "replayed_sha256": "012be5a35116f9bbd4fc2a0bcac9dc78e8bc147de06e3267533b73d1576c242d",
+      "bytes_equal": false,
+      "only_different_field": {
+        "admission_evaluated_utc": {
+          "published": "2026-11-28T07:24:01.460462Z",
+          "replayed": null
+        }
+      }
+    }
+  },
+  "november_19_archive_components": {
+    "docs/paper-sim/research/league-admission-20261119/new-soccer/holdout_predictions.csv": {
+      "bytes": 4100049,
+      "published_sha256": "2e6669619a236b544347836801ffe683770eb831c4fecdf4cc6d443c990ec053",
+      "replayed_sha256": "2e6669619a236b544347836801ffe683770eb831c4fecdf4cc6d443c990ec053",
+      "bytes_equal": true
+    },
+    "docs/paper-sim/research/league-admission-20261119/new-soccer/metrics.csv": {
+      "bytes": 21393,
+      "published_sha256": "af0e91d11445d3914e97be6af16b7f3d62797411b0d0ea35b37647a325286e75",
+      "replayed_sha256": "af0e91d11445d3914e97be6af16b7f3d62797411b0d0ea35b37647a325286e75",
+      "bytes_equal": true
+    },
+    "docs/paper-sim/research/league-admission-20261119/new-soccer/metrics.json": {
+      "bytes": 51560,
+      "published_sha256": "2497bd95386514f07f9b3590c1ffc5a2d27f842a8d6dbe146b0e5ce14ab1d175",
+      "replayed_sha256": "2497bd95386514f07f9b3590c1ffc5a2d27f842a8d6dbe146b0e5ce14ab1d175",
+      "bytes_equal": true
+    },
+    "docs/paper-sim/research/league-admission-20261119/new-soccer/outcome_metrics.csv": {
+      "bytes": 23963,
+      "published_sha256": "68226e4407e629c828dbd6e41fb99162dbebd982e990734d22ad0e927c73d840",
+      "replayed_sha256": "68226e4407e629c828dbd6e41fb99162dbebd982e990734d22ad0e927c73d840",
+      "bytes_equal": true
+    },
+    "docs/paper-sim/research/league-admission-20261119/europe-football/summary.json": {
+      "bytes": 16100,
+      "published_sha256": "cbed42762971f55bcdbd4a44a4c022808b83540006632c59a726247423573388",
+      "replayed_sha256": "cbed42762971f55bcdbd4a44a4c022808b83540006632c59a726247423573388",
+      "bytes_equal": true
+    }
+  },
+  "new_five_registered_sources": 1637,
+  "new_five_fixture_scores": {
+    "target_rows": 1289,
+    "independently_verified_predictions": 1225,
+    "independent_sums_and_counts": {
+      "match_winner": 1225,
+      "total_2_5": 998
+    },
+    "all_eligible_historical_fixture_sets_exact": true,
+    "registered_rows_sha256": "703e8de552f096f822c4e11ac541e578839a4b348eb468ea4950bf898e54797c"
+  },
+  "norway_price_supplement": {
+    "published_sha256": "749742b37dd329392910938e583703b9cfbcac13631edb291f8f8cf927332f89",
+    "full_export_reproducible_from_original_responses": false,
+    "retained_pairs_verified": 16,
+    "scores_on_same_matches": {
+      "model": {
+        "brier": 0.22818796384044213,
+        "log_loss": 0.6483384429535595,
+        "n": 16
+      },
+      "normalized_two_curve_probability": {
+        "brier": 0.20805,
+        "log_loss": 0.6018642065041283,
+        "n": 16
+      }
+    },
+    "original_curve_bodies_registered": 32,
+    "original_curve_bodies_found_in_managed_research_archive": 0,
+    "original_listing_response_sha256": "a7118fe72abd8de9c6d728654f23c77733c00a388ca12714410882c7b0e06251",
+    "original_listing_bodies_found_in_managed_research_archive": 0,
+    "curves_by_fixture": [
+      {
+        "fixture_id": "4695567",
+        "curve_bodies_sha256": {
+          "Over": "3998e5b33ab54a9a6b32402122a5666ec5bee668769239f040b9e23210abd840",
+          "Under": "ce0d9766e43be77d3d5dcc263fa0524533bce7dd2589273488925a6b26845709"
+        }
+      },
+      {
+        "fixture_id": "4695571",
+        "curve_bodies_sha256": {
+          "Over": "430cc58ec90a09ff587d8298c2fa56af1e30ff868f55bbbe3c5836337252b0ee",
+          "Under": "d92631a934fd6937eb28ab9777ad3dd11907f8d984394effaf29292e91baec20"
+        }
+      },
+      {
+        "fixture_id": "4695574",
+        "curve_bodies_sha256": {
+          "Over": "f7a637b2c6ba720d3441bca0f56f90119b545392bcc89c56f088dc0cd1da8d2f",
+          "Under": "1633b539ef657f9f74b2b4e1cc86f611060f2619a8c486c9a94c32a5f55da0a9"
+        }
+      },
+      {
+        "fixture_id": "4695575",
+        "curve_bodies_sha256": {
+          "Over": "b64cd3606d09308e3ed3cb6b7196a088b9db2414ab5075375f895b7b8b2be268",
+          "Under": "2b7fbad7e42dbedf3ea8f9239e7c08bc2f185247e4b95aa25d44500a2bf5c9db"
+        }
+      },
+      {
+        "fixture_id": "4695576",
+        "curve_bodies_sha256": {
+          "Over": "5fcc4b50d890333e2f8e3bb36467211e6be40834e4467c7202e8c64a90833e0d",
+          "Under": "cc6e8519ddca0273899a2cb414b064143a7459162d1b507ba772245f8a2524eb"
+        }
+      },
+      {
+        "fixture_id": "4695577",
+        "curve_bodies_sha256": {
+          "Over": "888bf409666b3cca5c266dec9ac9727576746e47caf93551955611ec53da75e5",
+          "Under": "65fe5e37c6ca4267e64f51f35ce2758c44e980164ad9aad1257b7053e300b88e"
+        }
+      },
+      {
+        "fixture_id": "4695578",
+        "curve_bodies_sha256": {
+          "Over": "0fa26daa4556993c5b22facc751fe5c2fd6311983795a69be0d1b9126e5bd404",
+          "Under": "ac43003f3f5419aff403be1324a710ddd1ef12d2292692f6b7d8fa02adce5a9e"
+        }
+      },
+      {
+        "fixture_id": "4695580",
+        "curve_bodies_sha256": {
+          "Over": "8e8eb0c33717e74c2e43dbca9c42320c667c44fe11bb4af9db19c582c102e7f9",
+          "Under": "7d3848d6d19080b0cfd3088a1f6ce5c05fba07155d1d105311b45a2aa0af0185"
+        }
+      },
+      {
+        "fixture_id": "4695582",
+        "curve_bodies_sha256": {
+          "Over": "3185cc74fdb30e2ab40104a7eb7582d7b89a6748a1cf88213b7bc07298acdef2",
+          "Under": "a12f5829f71c32bcfefa05a80e3231d214e7f2fa0833d6dbf3585cb2bbdc6bf7"
+        }
+      },
+      {
+        "fixture_id": "4695583",
+        "curve_bodies_sha256": {
+          "Over": "b3167939ff181de429af07b6cf4347cfe1b1679576a70ec9895d78fc6fb8d892",
+          "Under": "28203cb2f63508340ad641e78f7cda7920df68573c5da3e8b63f23f55fbdd0bf"
+        }
+      },
+      {
+        "fixture_id": "4695584",
+        "curve_bodies_sha256": {
+          "Over": "f5f739a896b80c3073f95d4a7b5435e8b40a53ccb423c5d4538d2eb3180ec901",
+          "Under": "56546c75359dcebda5118ff106b62f21bc89f58770a4cca99bfbe83b255ef280"
+        }
+      },
+      {
+        "fixture_id": "4695585",
+        "curve_bodies_sha256": {
+          "Over": "cee92b8937c0113623b85e19062b06a777b17d52e2076967a337c4cecaf50e85",
+          "Under": "9c3d595b285a4801b4df16f5f57343515d25bc76f23f84cdbd44b8dae9d12fad"
+        }
+      },
+      {
+        "fixture_id": "4695586",
+        "curve_bodies_sha256": {
+          "Over": "7adb7e3757b15a21552d1a5b30882cd3b39482b32d9a8504cff8293f85c0421a",
+          "Under": "ebe9972cb9b74f5895d1a37ae10240e456e262ef4196075f97c84fee1031fafe"
+        }
+      },
+      {
+        "fixture_id": "4695587",
+        "curve_bodies_sha256": {
+          "Over": "22f5841fb5171146096a4a49abd0d3bd9be2c9204db3ff982bad6bcab382c3c3",
+          "Under": "361f7aaf9fa4ebc956899e79fa1958b1f1c0ad8496d736882bd6b983dd50a600"
+        }
+      },
+      {
+        "fixture_id": "4695588",
+        "curve_bodies_sha256": {
+          "Over": "342bf3960f2e247e5cd3ac84a3e48a8ae684a7d6e1544fd02ede1d8f55e95628",
+          "Under": "eb92eda1284526a15019d1671a679131d7b0aa736fd91e3b84e619607bb83d83"
+        }
+      },
+      {
+        "fixture_id": "4695589",
+        "curve_bodies_sha256": {
+          "Over": "dd64983ab7dbd174ca4855b2f3ceb294ea6aeba1e3bccaf0ed33c7c3a273c8e7",
+          "Under": "5b15c2292128728bc693e132cabcc394b7bbbc5f3887159dee51b9dc50a8c855"
+        }
+      }
+    ]
+  },
+  "additional_published_inputs": [
+    "new-five-sources.json.gz",
+    "basketball-observations.json.gz",
+    "basketball-contract-scopes.json",
+    "november-cup-matchdays/inputs.json.gz"
+  ],
+  "published_programs_and_inventory": [
+    "verify.py",
+    "november-cup-matchdays/score.py",
+    "MANIFEST.sha256"
+  ]
+}
