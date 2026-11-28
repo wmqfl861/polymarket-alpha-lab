@@ -55,3 +55,35 @@ def test_malformed_json_is_archived_before_decoding_and_storage_failure_returns_
     monkeypatch.setattr(archive.football_store, "connect", unavailable)
     monkeypatch.setattr(feed.pm, "_fetch_bytes", lambda *args, **kwargs: (b'{"asset_id":"2"}', now))
     assert feed._book_single("2", lambda: now, 1000) == ("2", (None, None))
+
+
+def test_readback_follows_first_recorded_portfolio_position_to_wire(account, monkeypatch):
+    from datetime import timedelta
+    import sports_portfolio as portfolio
+    from tools.sports_paper_handoff.fx57_deployed.readback import snapshot
+
+    db, key = account
+    db.execute(archive.SCHEMA)
+    now = datetime.now(UTC)
+    since = now - timedelta(minutes=1)
+    monkeypatch.setattr(archive.football_store, "connect", lambda: nullcontext(db))
+    monkeypatch.setattr(portfolio.store, "db_now", lambda _: now)
+    db.execute("UPDATE football_notify.sports_portfolio_account SET started_at=%s WHERE restart_key=%s", (since, key))
+    raw = b'[{"market":"synthetic","asset_id":"701","bids":[],"asks":[{"price":".4","size":"1"}]}]'
+    book, = archive.retain(raw, now, feed.pm._decode_json)
+    signal = {"price_basis": "best_ask"} | feed.paper_pricing.book_evidence(
+        book, token_id="701", condition_id="synthetic", observed_at=now)
+    quote = portfolio.Quote(sport="football", fixture_key="synthetic-match", market_id="701", token_id="701",
+                            fixture_revision=1, outcome="Yes", model_version="synthetic", condition_id="synthetic",
+                            model_probability=".62", price=".4", fee_rate=".05", observed_at=now,
+                            valid_until=now + timedelta(minutes=5), kickoff=now + timedelta(hours=1),
+                            settlement_evidence={"fixture": {"league": "synthetic"}, "signal": signal})
+    planned = portfolio.plan(db, [quote], restart_key=key)
+    assert len(planned) == 1
+    assert portfolio.enter(db, [quote], restart_key=key, round_key="example", expected=planned) == planned
+    result = snapshot(db, since, key, archive, feed)
+    assert result["formal_positions_since_deployment"] == 1
+    first = result["first_natural_position"]
+    assert first["best_ask_price_size_and_capacity_recomputed"] and first["both_digests_recomputed"]
+    assert first["capacity_group"] == "insufficient"
+    assert first["book_response_sha256"] == result["raw_response_sample"]["response_sha256"]

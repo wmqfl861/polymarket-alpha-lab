@@ -1,0 +1,16 @@
+{
+  "deployment_completed_at_utc": "2026-11-28T13:37:37.707410+00:00",
+  "observed_at_utc": "2026-11-28T13:45:33.356006+00:00",
+  "distinct_raw_responses_received": 52,
+  "raw_response_sample": {
+    "kind": "first_public_response",
+    "received_at_utc": "2026-11-28T13:38:04.345998+00:00",
+    "raw_bytes": 58956,
+    "response_sha256": "9429a1a9b590c9287b09e95c969f99d904948bb38c05720460a35fb9de57eafd",
+    "matches_stored_digest": true,
+    "returned_books": 50
+  },
+  "formal_positions_since_deployment": 0,
+  "first_natural_position": null,
+  "status": "waiting_for_first_natural_position"
+}

@@ -18,3 +18,14 @@ env -i PATH="$PATH" LANG=C.UTF-8 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRIT
 ```
 
 专项回归覆盖单盘口、多盘口、字节级重算、重复响应、解析异常及存储失败。定价沿用机主确认的卖一价，卖一挂量只用于计算容量分组。新表的部署由现有足篮库独立执行一次 `paper_book_archive.SCHEMA`。运行期间的报价读取只执行原文插入。
+
+### 现场回查
+
+在现有足篮运行目录加载 `football_store` 和 `sports_portfolio`，使用受保护的本地 socket。下面的只读命令取部署完成后的第一笔自然人民币模拟单，按原批次下标重算整批响应和选中盘口的 SHA-256，同时复核方向、卖一价、挂量和容量分类。尚未产生自然新单时，输出该状态、已留原文数和第一份原文的重算结果。
+
+```bash
+.venv/bin/python tools/sports_paper_handoff/fx57_deployed/readback.py \
+  --runtime-scripts "$FX57_RUNTIME_SCRIPTS" --since 2026-11-28T13:37:37.707410+00:00
+```
+
+部署完成时保留两处现场适配。足球短名单文件末尾沿用现场空行，账本适配器使用现场已配置的既有模拟账户。其余八个文件与公开还原清单逐字节相同。10 个安装文件均按现场适配后的预期字节核验。部署现场沿用现有定时器和账本。[部署回执](../../../docs/paper-sim/design/fx-57/2026-11-28-evening-deployment.json)
