@@ -72,22 +72,28 @@ def weekly(root, infos, week, football, basketball):
                 declared = unavailable[league]
                 official["leagues"][league] = {"scheduled": None, "schedule_gap": declared,
                         "operating_inventory_only": observed["leagues"][league]}
-            options = [doc for doc in docs if doc["league"] == league and doc["book_sha256"]]
-            if options:
-                doc = max(options, key=lambda r: (r["complete"], r["received_at"]))
-                hashes = {item[key] for item in doc["references"] for key in ("sha256", "receipt_sha256")}
-                verified = {}
-                with conn.transaction():
-                    for digest in sorted(hashes):
-                        raw = snapshots.read_snapshot(conn, digest)["content"]
-                        if hashlib.sha256(raw).hexdigest() != digest:
-                            raise ValueError("raw evidence digest mismatch")
-                        verified[digest] = len(raw)
-                examples[league] = {key: doc[key] for key in ("fixture_id", "slot", "received_at",
-                             "book_sha256", "lineup_sha256", "complete", "gaps")}
-                examples[league]["verified_bytes"] = verified
-                examples[league]["overtime_inclusion"] = dict(Counter(
-                    item["overtime_included"] for item in doc["contracts"] if item["overtime_included"]))
+        selected = {}
+        for doc in docs:
+            if doc["book_sha256"]:
+                key = (doc["league"], doc["slot"])
+                previous = selected.get(key)
+                if previous is None or (doc["complete"], doc["received_at"]) > (previous["complete"], previous["received_at"]):
+                    selected[key] = doc
+        for (league, slot), doc in sorted(selected.items()):
+            hashes = {item[key] for item in doc["references"] for key in ("sha256", "receipt_sha256")}
+            verified = {}
+            with conn.transaction():
+                for digest in sorted(hashes):
+                    raw = snapshots.read_snapshot(conn, digest)["content"]
+                    if hashlib.sha256(raw).hexdigest() != digest:
+                        raise ValueError("raw evidence digest mismatch")
+                    verified[digest] = len(raw)
+            result = {key: doc[key] for key in ("fixture_id", "slot", "kickoff", "received_at",
+                             "book_sha256", "lineup_sha256", "complete", "gaps", "references")}
+            result["verified_bytes"] = verified
+            result["overtime_inclusion"] = dict(Counter(
+                item["overtime_included"] for item in doc["contracts"] if item["overtime_included"]))
+            examples[f"{league}/{slot}"] = result
         official["calendars"], official["examples"] = sources, examples
         unmatched = {}
         for league in sorted(capture.SCOPE - unavailable.keys()):
