@@ -7,5 +7,7 @@ After=pal-euro-soccer-db.service
 Type=oneshot
 WorkingDirectory=%h/.local/share/polymarket-alpha-lab/euro-soccer
 ExecStart=%h/.local/share/polymarket-alpha-lab/euro-soccer/.venv/bin/python -B -m polymarket_alpha_lab.papersim.cli euro-soccer scan --repo-root .
+EnvironmentFile=-%h/.config/polymarket-alpha-lab/market-windows.env
+ExecStartPost=-%h/.local/share/polymarket-alpha-lab/euro-soccer/.venv/bin/python -B tools/sports_market_windows/operating.py scan --repo-root .
 UMask=0077
 TimeoutStartSec=4min

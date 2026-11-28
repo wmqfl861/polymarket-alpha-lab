@@ -71,6 +71,8 @@ def capture_league(store, league, clock=lambda: datetime.now(UTC)):
             "book_sha256": board["book_snapshot_sha256"], "schedule_sha256": response.sha256,
             "lineup_sha256": news.sha256 if news else None,
             "lineup_received_at": news.received_at.isoformat() if news else None,
+            "schedule_receipt_sha256": response.receipt_sha256,
+            "lineup_receipt_sha256": news.receipt_sha256 if news else None,
             "gamma_and_book_sha256s": board["source_sha256s"], "gaps": sorted(gaps),
             "markets": board})
         count += 1

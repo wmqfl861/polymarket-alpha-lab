@@ -179,11 +179,15 @@ def scan_league(store, league, *, clock=utc_now):
 def _scan_managed_league(root, league):
     with closing(connect_managed(root)) as conn:
         store = StudyStore(conn)
-        report = scan_league(store, league)
         try:
-            report["fixed_market_windows"] = euro_soccer_capture.capture_league(store, league)
+            captures = euro_soccer_capture.capture_league(store, league)
         except SOURCE_ERRORS:
+            captures = None
+        report = scan_league(store, league)
+        if captures is None:
             report["gaps"].append("fixed_window_source_unavailable")
+        else:
+            report["fixed_market_windows"] = captures
         return report
 
 
