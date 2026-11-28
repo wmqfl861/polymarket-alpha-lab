@@ -1,0 +1,1251 @@
+{
+  "european_study": {
+    "as_of_utc": "2026-11-28T13:59:23.579060+00:00",
+    "calendars": {
+      "bel1": [
+        {
+          "received_at": "2026-11-28T13:55:15.033954+00:00",
+          "season": "2026/2027",
+          "sha256": "2d496d604bd1f46c41dfea6d0a19b6d8c6a3e3c961d94028ac8d9462b3d3c4e0"
+        }
+      ],
+      "nor": [
+        {
+          "received_at": "2026-11-28T13:55:13.708918+00:00",
+          "season": "2026",
+          "sha256": "47d6287017ecd0c4192dded3b8620ca0e317c0701b4b757be4f92f47aba68167"
+        }
+      ],
+      "por": [
+        {
+          "received_at": "2026-11-28T13:52:12.051899+00:00",
+          "season": "2026/2027",
+          "sha256": "a6f26c6eb333e339e094f028050ea531becc59b36305c7be9c0e0325295ae7c4"
+        }
+      ],
+      "scop": [
+        {
+          "received_at": "2026-11-28T13:56:14.253041+00:00",
+          "season": "2026/2027",
+          "sha256": "319960ac0469435e8463bfb6fb3abc6b418b730086a654478542f960b25c9a82"
+        }
+      ],
+      "tur": [
+        {
+          "received_at": "2026-11-28T13:56:11.068332+00:00",
+          "season": "2026/2027",
+          "sha256": "16b423bd04a4d3d4418896fd1ff3aaa84fbeba8463ef44c395097539cbcdb84e"
+        }
+      ]
+    },
+    "examples": {},
+    "leagues": {
+      "bel1": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {
+          "elapsed_without_qualifying_capture/closing": 1,
+          "elapsed_without_qualifying_capture/forward": 1,
+          "elapsed_without_qualifying_capture/lineup": 1
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 9,
+        "three_window_rate": 0.0,
+        "window_elapsed": {
+          "closing": 1,
+          "forward": 1,
+          "lineup": 1
+        }
+      },
+      "nor": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {},
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 7,
+        "three_window_rate": 0.0,
+        "window_elapsed": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        }
+      },
+      "por": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {
+          "elapsed_without_qualifying_capture/closing": 1,
+          "elapsed_without_qualifying_capture/forward": 1,
+          "elapsed_without_qualifying_capture/lineup": 1
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 7,
+        "three_window_rate": 0.0,
+        "window_elapsed": {
+          "closing": 1,
+          "forward": 1,
+          "lineup": 1
+        }
+      },
+      "scop": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {
+          "elapsed_without_qualifying_capture/closing": 2,
+          "elapsed_without_qualifying_capture/forward": 2,
+          "elapsed_without_qualifying_capture/lineup": 2
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 8,
+        "three_window_rate": 0.0,
+        "window_elapsed": {
+          "closing": 2,
+          "forward": 2,
+          "lineup": 2
+        }
+      },
+      "tur": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {
+          "elapsed_without_qualifying_capture/closing": 4,
+          "elapsed_without_qualifying_capture/forward": 4,
+          "elapsed_without_qualifying_capture/lineup": 4
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 8,
+        "three_window_rate": 0.0,
+        "window_elapsed": {
+          "closing": 4,
+          "forward": 4,
+          "lineup": 4
+        }
+      }
+    },
+    "schedule_source": "FotMob current fixture calendars, all regular-season games",
+    "scope": [
+      "match_winner",
+      "total_2_5"
+    ],
+    "week_start_utc": "2026-11-23"
+  },
+  "initial_partial_week": true,
+  "operating_leagues": {
+    "as_of_utc": "2026-11-28T13:58:55.355355+00:00",
+    "calendars": {
+      "aseanc": [
+        {
+          "receipt_sha256": "ce77d3fb825bc725eb794d375f10e62fe027cca50e5370ec72ef3132a442f453",
+          "received_at": "2026-11-28T13:49:36.196277+00:00",
+          "sha256": "521482b7d1942a73f999422ed9ffbeb39f3975d160f49ea4a84d527adfdce906"
+        }
+      ],
+      "bkeurocup": [
+        {
+          "receipt_sha256": "b18c44ccd3d4b4b5e4bbfd55bfee2d2d021667ed81334d2598c0298b717349a8",
+          "received_at": "2026-11-28T13:49:36.742775+00:00",
+          "sha256": "3f70808e04db5863b570630f12a1ba3c1862f8175651a628f3bc429b0c2995b8"
+        }
+      ],
+      "bkvtb": [
+        {
+          "receipt_sha256": "26db1c344dd8e25865375f31177f112720fed37a1d7fee5cd0a726de8907a026",
+          "received_at": "2026-11-28T13:49:57.104883+00:00",
+          "sha256": "14de3804f9bde6a9ec6fdb24be3b4e0f589252bcbfdeeae9334aa781c8b76d9d"
+        }
+      ],
+      "bra": [
+        {
+          "receipt_sha256": "dc8020035a40a98122b967a63e6813f1c83285ff6f8de883ec578bb4503d25d0",
+          "received_at": "2026-11-28T13:49:58.463490+00:00",
+          "sha256": "174c9c07558b62a5dcc99d4454792aef8f68b17aefb8d4d17dd0b9377423a8d0"
+        }
+      ],
+      "bun": [
+        {
+          "receipt_sha256": "61a27537df8ca9f00114f7b07f7c032ee001123f67eda6abbc0b194ea0f913bf",
+          "received_at": "2026-11-28T13:49:59.461016+00:00",
+          "sha256": "2e1438858bd741f9e1c3a223d62cdb4d9a2004f0ee16975ab44523256e3cee5f"
+        }
+      ],
+      "cbb": [
+        {
+          "receipt_sha256": "34c57da7576dc6219e0f23d15bc818686e7903cb8d5d2332c62d4aceb9039f6d",
+          "received_at": "2026-11-28T13:50:00.108604+00:00",
+          "sha256": "f78bf1b11388fb3e6c0fc884866fa47e705df31e30a3c2274b8bba97d5ffa942"
+        },
+        {
+          "receipt_sha256": "a4635a2d6297c7ccf374d0123ee45ada97cd8bb8287fba7349b4cfa09f25d89a",
+          "received_at": "2026-11-28T13:50:01.358759+00:00",
+          "sha256": "c1b27c6b71cb0c0e3b3be5d5f3921adc1555a9d6411699fdb091335983ac7c94"
+        },
+        {
+          "receipt_sha256": "358f1cd0005fb2c0c508cf54f4860b9b72f1ea9d9ae58a73a68fe2806e93bd9d",
+          "received_at": "2026-11-28T13:50:03.090765+00:00",
+          "sha256": "412da2d6b02ca164f791cf38634b0c1c02b027e2e1c48e7781a4911619e5a0d7"
+        },
+        {
+          "receipt_sha256": "510e7d6df37833a79081c6c38a3820c010a2a0ce9123cabce7e9666b529e1b63",
+          "received_at": "2026-11-28T13:50:04.164823+00:00",
+          "sha256": "ff0a8fa387f7beb42d7ea4437f90326cd1401e820f7eeb2541bf2204dd1dafe0"
+        },
+        {
+          "receipt_sha256": "79b8ae9dc7bf67bf4f99c733f9f9d361d9c8fc5f76acbfefa54832f7bbcf56d0",
+          "received_at": "2026-11-28T13:50:04.833622+00:00",
+          "sha256": "981e6f3d22d31c3a7d3ca5a62ab074f18407193e1deb4be9db75097dce80a225"
+        },
+        {
+          "receipt_sha256": "85439ee8a21327cdf8bf2ec4efd7fefa2768bc2027a0821256018e6b09f015ee",
+          "received_at": "2026-11-28T13:50:05.527102+00:00",
+          "sha256": "eec9d829130deaa65a858a9f5380a96d4a48f81f4ef04662d476506c6a4d6f87"
+        },
+        {
+          "receipt_sha256": "e8a588cb4730307321ea0e77c4974f44af3edebf86a94f058254159d23ba31ae",
+          "received_at": "2026-11-28T13:50:06.422890+00:00",
+          "sha256": "88b8f89af5878d62449c7abf43223980b97c447d9819596055f1209b2f86a178"
+        },
+        {
+          "receipt_sha256": "20d7900bd8f11e2bd74731b7fbd24a606af005a64b86fecbd563a5caf6311cc8",
+          "received_at": "2026-11-28T13:50:07.122779+00:00",
+          "sha256": "124efc43d9828ac1a75d96c3c8b3cbb7cd1f2bfdf0ebca1ef0ff1e5538629484"
+        }
+      ],
+      "col2": [
+        {
+          "receipt_sha256": "932093cd301794832d60246dcbf48e1d1dd32af7fca7f7f2fc00b8f09f04958f",
+          "received_at": "2026-11-28T13:50:08.026795+00:00",
+          "sha256": "b37afd4f4dafc8b8961d67afd82a0bb582f942a46c06684fd0a8b1fae0ca36ea"
+        }
+      ],
+      "cwbb": [
+        {
+          "receipt_sha256": "6599433724c396e41e764d13ba31b7996a18bc0920d81410a69a5cfa86266caa",
+          "received_at": "2026-11-28T13:50:08.721871+00:00",
+          "sha256": "cf101fe1150e1d7fbb01390f5284285d4dadd4a253b7e02a452d59ee1a8a6286"
+        },
+        {
+          "receipt_sha256": "ac00059378389de8fa0937ead84610493604faf9df2bf3c1d69094031f8c02d0",
+          "received_at": "2026-11-28T13:50:09.434952+00:00",
+          "sha256": "59618e2ce9994a78d703c6f8ab41a352349814370981135cbacdbbbdcb77a659"
+        },
+        {
+          "receipt_sha256": "e3c5c66679cda2d5464f0567fff477ee109d9aa2aa284fe04cc92ca95ce9c3ec",
+          "received_at": "2026-11-28T13:50:10.088448+00:00",
+          "sha256": "5ca83881e72450c202263212ce89579b50f165a1f12642a95e40fcec92e8def7"
+        },
+        {
+          "receipt_sha256": "3ba8213791cba26d8945841eb94c833aff52e75cc8eedc29a432da02c8b17db5",
+          "received_at": "2026-11-28T13:50:10.769633+00:00",
+          "sha256": "df55820106f48952f31c2e79524afc76639c7588287bfbbf4f2a0602f3fbec40"
+        },
+        {
+          "receipt_sha256": "0f05482ed8d98f1a8089c3717e32223556cf54d6084590a444cf378a675376f5",
+          "received_at": "2026-11-28T13:50:11.229997+00:00",
+          "sha256": "4eff2367a598ec67addfc2a24f4358ee1fcd2fb1b60e267cbfaf15719010c2ad"
+        },
+        {
+          "receipt_sha256": "1897fd13b8020ecb913a1e250dd15c421c4d3101d499edea94d97d5d8732bd6e",
+          "received_at": "2026-11-28T13:50:11.919486+00:00",
+          "sha256": "7cba38fcf0de1cdb8ec29740d8393e3efff56a581789d7849e25bdc61faa4280"
+        },
+        {
+          "receipt_sha256": "8b00842ab6d18e8531c2c771d30ac26197d646a1b3c077aff63d27c146cc99b8",
+          "received_at": "2026-11-28T13:50:12.534844+00:00",
+          "sha256": "d201d19efb296a78502773f0ce6a01445ade325908977b337c1dc04594570f49"
+        },
+        {
+          "receipt_sha256": "3025b1045e0c68898d5b452370c7f80e486449ca35f83f858115753117efc63c",
+          "received_at": "2026-11-28T13:50:13.350191+00:00",
+          "sha256": "7bcd2f7447e4319a09c42140f3f12e5ba843cd90813d1b4b9528d648660c2ffa"
+        }
+      ],
+      "elc": [
+        {
+          "receipt_sha256": "1a6b6e13a60c2b093fe7460dbacc23914d4e269c2ddc841253d2502681d928e9",
+          "received_at": "2026-11-28T13:50:14.670193+00:00",
+          "sha256": "b4ab8fd7007e85cab992a229fd6db9ca1b1607986707fc2241f8da03e4c94437"
+        }
+      ],
+      "epl": [
+        {
+          "receipt_sha256": "7b0a8932cf4cf1c846b1e21a7a36f29d10f504550aaecb73cdf9c579db7a45b6",
+          "received_at": "2026-11-28T13:50:15.642481+00:00",
+          "sha256": "37532bd6596452d9df38ccb17a9fb248b04b662d66a4054661a03888748ed7a5"
+        }
+      ],
+      "ere": [
+        {
+          "receipt_sha256": "04c566f4cc0ab038f8b46ffc8829d428c82a40996709e86041d2bd5c49132d79",
+          "received_at": "2026-11-28T13:50:16.577218+00:00",
+          "sha256": "e32539bf16289f05e6bec163c4e446c2a01b1641f304f08b32eec81c200c85d5"
+        }
+      ],
+      "euroleague": [
+        {
+          "receipt_sha256": "50c8904462acab2bc4b40a8278e36fe20b07de38cc536eb7caf54072c6af1a34",
+          "received_at": "2026-11-28T13:50:17.104909+00:00",
+          "sha256": "6e5f40376f8ad52ea600f127af57249f586471b11cb3de9569fc8fae24312241"
+        }
+      ],
+      "fl1": [
+        {
+          "receipt_sha256": "b95b84448ff8dfd7dd306958f474c03ac04f41b3eb1fc266818759ecd5904d41",
+          "received_at": "2026-11-28T13:50:18.086825+00:00",
+          "sha256": "06a149f4da559054d738ee4360a6e2228fc4d0729d9ee1f0d04de9997756d58f"
+        }
+      ],
+      "lal": [
+        {
+          "receipt_sha256": "c2d950a3e0e440b42ba12de8d0ccb3949b25573b7f71353f4838c71feef83c40",
+          "received_at": "2026-11-28T13:50:19.132884+00:00",
+          "sha256": "529e1372345302d9f03284f3ddcad53e8f6fb6cb3253c119317d51a9097bf716"
+        }
+      ],
+      "nba": [
+        {
+          "receipt_sha256": "1f3b74713607ae562308d0713aa0ba07cf36c81fa0dc893aba46603e7621da03",
+          "received_at": "2026-11-28T13:50:19.739901+00:00",
+          "sha256": "21a71b2d7f154d097a9b44fa1ee717e6ed0fb18a5ee7224981ad539c6c8d66e7"
+        },
+        {
+          "receipt_sha256": "60d7294a7fdb1130ed8e27deca254a3d4c36700e08456f880b263e0af549117d",
+          "received_at": "2026-11-28T13:50:20.339651+00:00",
+          "sha256": "2eeeffa004817877f6feff7fdc47c9bab51875ebfc4991524feaa895d514fb33"
+        },
+        {
+          "receipt_sha256": "9fb651841f695c9ab15bab325d1ae5714caaa9442f7c7576320ca328e0f4d9ab",
+          "received_at": "2026-11-28T13:50:20.808653+00:00",
+          "sha256": "b7a94ff53c319d0977ac37fb42353ac1090859d054a7b8cec0d38e58768aa907"
+        },
+        {
+          "receipt_sha256": "590dc15fd7725070cc3dd37704751719df49ff246aaccaef1a8b7f5550ee4bc2",
+          "received_at": "2026-11-28T13:50:21.288216+00:00",
+          "sha256": "041e27d245180e67ec4ef4a572754c883ccc2cbf924d4a4227e3161035146e21"
+        },
+        {
+          "receipt_sha256": "87992eab2bf4ee776650eb0bdcaacfccf43b4d2317f6e7432068df2693293391",
+          "received_at": "2026-11-28T13:50:21.566841+00:00",
+          "sha256": "923a4e7356da9b7890628f64258ad737e7eb4f79597cf169eb08b86113102598"
+        },
+        {
+          "receipt_sha256": "d1d52590967e530c8faae1c75f7178f17ab42eefceee634694a0162538243184",
+          "received_at": "2026-11-28T13:50:22.071156+00:00",
+          "sha256": "7ecc2ee8d8b9105ee25b1e1bc9627371fb3e74259a7d67a57451c2db22cddf8a"
+        },
+        {
+          "receipt_sha256": "9b5ea8e23bca9f35f5665780b45388be75d21c47b077a95280fb2e34f3cd4735",
+          "received_at": "2026-11-28T13:50:22.608501+00:00",
+          "sha256": "60c4493047d4ee40af03d6774afc00f5786e0f3923b452ddb984b4ad2a264fb6"
+        },
+        {
+          "receipt_sha256": "b43dfab347d6cd770913213adad09c8955a6034e90b54752f56a8b534509ec58",
+          "received_at": "2026-11-28T13:50:22.954047+00:00",
+          "sha256": "64cb42c579c44c3c9d4e67980bc067cdce8ac4cec8d461ef12dcfac395c82790"
+        }
+      ],
+      "sea": [
+        {
+          "receipt_sha256": "3ea97c8d13bcf94c147195235d80c1bfcd203f8a6980b3681952d7cc920b84db",
+          "received_at": "2026-11-28T13:50:23.834940+00:00",
+          "sha256": "d6683f393392982b5eb9d52328b169f2644eea05c790b23ac245d578ea77205a"
+        }
+      ],
+      "ucl": [
+        {
+          "receipt_sha256": "177d5d5c55a50ea0d1f34aa935bc996239556d3039da76d946364dd25f0c2606",
+          "received_at": "2026-11-28T13:50:24.800333+00:00",
+          "sha256": "743e38de10022d22fce831391ede5a6e3aa6c484209fe1973b54afa144ffbaa9"
+        }
+      ],
+      "uel": [
+        {
+          "receipt_sha256": "0aab6bdc7ec2a5bb1f9be7e41295ef3fca8a0ef912acae1eedeba277c6e3f751",
+          "received_at": "2026-11-28T13:50:25.677449+00:00",
+          "sha256": "ad43417d5505977a8d2bf6a608eb3fa3ff558b3fad8a67a74070aafedc4310f2"
+        }
+      ],
+      "uru1": [
+        {
+          "receipt_sha256": "31373e62260e57b1d8093451fc14ec7593015621525b2191b4e6eeb64b602eba",
+          "received_at": "2026-11-28T13:50:27.065692+00:00",
+          "sha256": "1b125ae9ee7194b519b1737cb4ae7e60a247486bdb77eba90f6c9fbbdd3a336f"
+        }
+      ],
+      "uzb1": [
+        {
+          "receipt_sha256": "25c8284775cba8e8ec7fdaec21fc109013e7dd8140f5d136b7f72996fd56ebe0",
+          "received_at": "2026-11-28T13:50:28.507007+00:00",
+          "sha256": "b7184b415cb520a5625c71b595f7a518400a99d6b04f7a1756929c12dfb0a897"
+        }
+      ]
+    },
+    "examples": {
+      "bun/lineup": {
+        "book_sha256": "6300a635da1eaedfae0653b8367c649e2a66c7d210288e2c4d971478b668e572",
+        "complete": true,
+        "fixture_id": "5881239",
+        "gaps": [],
+        "kickoff": "2026-11-28T14:30:00+00:00",
+        "lineup_sha256": "e08e3b5b0e145dbac9a87c87baea8062caa549855c3019566a86135512e734fd",
+        "overtime_inclusion": {},
+        "received_at": "2026-11-28T13:54:21.252241+00:00",
+        "references": [
+          {
+            "receipt_sha256": "8f05dcb70b71c95929ff2181b108a58372b2b4015e1b2115a7d7112d98882b23",
+            "received_at": "2026-11-28T13:54:19.484435+00:00",
+            "sha256": "7c02d5896cdc69788800b21a8d482f80067b8b23cd58be1ad061c932cc40581f"
+          },
+          {
+            "receipt_sha256": "741bd874cb87c0cc777e28b9d039dc45e0bd3c2c37aed3fc10961ee92ecb51b6",
+            "received_at": "2026-11-28T13:54:20.679701+00:00",
+            "sha256": "145ee1935d903db2700872ef7c333361552a00b337ada2ef3da403b3e99a1f90"
+          },
+          {
+            "receipt_sha256": "d77971dfd864c49979912a9a4ba565c8e8b79b26b3e8052b09a6fe62e0098214",
+            "received_at": "2026-11-28T13:54:21.252241+00:00",
+            "sha256": "6300a635da1eaedfae0653b8367c649e2a66c7d210288e2c4d971478b668e572"
+          },
+          {
+            "receipt_sha256": "7f7f8e557bb6f062d908377fbdbad66f72fb41168a6d6bd62d2f7d1549049df0",
+            "received_at": "2026-11-28T13:54:18.669033+00:00",
+            "sha256": "e08e3b5b0e145dbac9a87c87baea8062caa549855c3019566a86135512e734fd"
+          }
+        ],
+        "slot": "lineup",
+        "verified_bytes": {
+          "145ee1935d903db2700872ef7c333361552a00b337ada2ef3da403b3e99a1f90": 310902,
+          "6300a635da1eaedfae0653b8367c649e2a66c7d210288e2c4d971478b668e572": 85298,
+          "741bd874cb87c0cc777e28b9d039dc45e0bd3c2c37aed3fc10961ee92ecb51b6": 492,
+          "7c02d5896cdc69788800b21a8d482f80067b8b23cd58be1ad061c932cc40581f": 23199,
+          "7f7f8e557bb6f062d908377fbdbad66f72fb41168a6d6bd62d2f7d1549049df0": 505,
+          "8f05dcb70b71c95929ff2181b108a58372b2b4015e1b2115a7d7112d98882b23": 492,
+          "d77971dfd864c49979912a9a4ba565c8e8b79b26b3e8052b09a6fe62e0098214": 5134,
+          "e08e3b5b0e145dbac9a87c87baea8062caa549855c3019566a86135512e734fd": 41271
+        }
+      },
+      "sea/closing": {
+        "book_sha256": "18deccfa252d5a8c575e24ed3c7e916cbf98ec6adcf02ec02599b6831249c5ec",
+        "complete": false,
+        "fixture_id": "5749763",
+        "gaps": [
+          "book_outside_window_or_stale",
+          "executable_levels_missing"
+        ],
+        "kickoff": "2026-11-28T14:00:00+00:00",
+        "lineup_sha256": null,
+        "overtime_inclusion": {},
+        "received_at": "2026-11-28T13:57:17.760010+00:00",
+        "references": [
+          {
+            "receipt_sha256": "6eca12fa2da0dea6763a422fa76ced9a13da104476c5e5fc5b96d2d00146cac3",
+            "received_at": "2026-11-28T13:57:16.346830+00:00",
+            "sha256": "c6b81068d1ded0d0a13d0f7cf8726c9bb707a7a38eee82e039ceaa8c5a25e0cf"
+          },
+          {
+            "receipt_sha256": "ff2b622aae0b2102ecc91c1509c1ceb0296aa198e4d08512ba9a51115b0e9ff9",
+            "received_at": "2026-11-28T13:57:17.415199+00:00",
+            "sha256": "ca0c7e23a086cd661d6ff5bfc44e2eda9269a9a017216bacbf6c2cbb9abb90e7"
+          },
+          {
+            "receipt_sha256": "277bcfb54698dd14832c10df31cb0b9d54ff3a73d0856fdfb93b4d6bfd03888f",
+            "received_at": "2026-11-28T13:57:17.760010+00:00",
+            "sha256": "18deccfa252d5a8c575e24ed3c7e916cbf98ec6adcf02ec02599b6831249c5ec"
+          }
+        ],
+        "slot": "closing",
+        "verified_bytes": {
+          "18deccfa252d5a8c575e24ed3c7e916cbf98ec6adcf02ec02599b6831249c5ec": 100584,
+          "277bcfb54698dd14832c10df31cb0b9d54ff3a73d0856fdfb93b4d6bfd03888f": 5124,
+          "6eca12fa2da0dea6763a422fa76ced9a13da104476c5e5fc5b96d2d00146cac3": 492,
+          "c6b81068d1ded0d0a13d0f7cf8726c9bb707a7a38eee82e039ceaa8c5a25e0cf": 23206,
+          "ca0c7e23a086cd661d6ff5bfc44e2eda9269a9a017216bacbf6c2cbb9abb90e7": 333577,
+          "ff2b622aae0b2102ecc91c1509c1ceb0296aa198e4d08512ba9a51115b0e9ff9": 492
+        }
+      }
+    },
+    "identity_reconciliation": {
+      "aseanc": {
+        "independent_unmatched": 0,
+        "operating_unmatched": 0
+      },
+      "bkeurocup": {
+        "independent_unmatched": 0,
+        "operating_unmatched": 0
+      },
+      "bkvtb": {
+        "independent_unmatched": 0,
+        "operating_unmatched": 0
+      },
+      "bra": {
+        "independent_unmatched": 0,
+        "operating_unmatched": 0
+      },
+      "bun": {
+        "independent_unmatched": 0,
+        "operating_unmatched": 0
+      },
+      "cbb": {
+        "independent_unmatched": 410,
+        "operating_unmatched": 406
+      },
+      "col2": {
+        "independent_unmatched": 0,
+        "operating_unmatched": 2
+      },
+      "cwbb": {
+        "independent_unmatched": 396,
+        "operating_unmatched": 381
+      },
+      "elc": {
+        "independent_unmatched": 0,
+        "operating_unmatched": 0
+      },
+      "epl": {
+        "independent_unmatched": 0,
+        "operating_unmatched": 0
+      },
+      "ere": {
+        "independent_unmatched": 0,
+        "operating_unmatched": 0
+      },
+      "euroleague": {
+        "independent_unmatched": 0,
+        "operating_unmatched": 0
+      },
+      "fl1": {
+        "independent_unmatched": 0,
+        "operating_unmatched": 0
+      },
+      "lal": {
+        "independent_unmatched": 0,
+        "operating_unmatched": 0
+      },
+      "nba": {
+        "independent_unmatched": 0,
+        "operating_unmatched": 0
+      },
+      "sea": {
+        "independent_unmatched": 0,
+        "operating_unmatched": 0
+      },
+      "ucl": {
+        "independent_unmatched": 18,
+        "operating_unmatched": 18
+      },
+      "uel": {
+        "independent_unmatched": 18,
+        "operating_unmatched": 18
+      },
+      "uru1": {
+        "independent_unmatched": 0,
+        "operating_unmatched": 1
+      },
+      "uzb1": {
+        "independent_unmatched": 4,
+        "operating_unmatched": 4
+      }
+    },
+    "leagues": {
+      "aseanc": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {},
+        "operating_fixtures_discovered": 0,
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 0,
+        "three_window_rate": null,
+        "window_elapsed": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        }
+      },
+      "bkbbl": {
+        "operating_inventory_only": {
+          "all_three_complete": 0,
+          "books_received": {
+            "closing": 0,
+            "forward": 0,
+            "lineup": 0
+          },
+          "gaps": {},
+          "same_batch_complete": {
+            "closing": 0,
+            "forward": 0,
+            "lineup": 0
+          },
+          "scheduled": 0,
+          "three_window_rate": null,
+          "window_elapsed": {
+            "closing": 0,
+            "forward": 0,
+            "lineup": 0
+          }
+        },
+        "schedule_gap": "independent_full_week_calendar_not_registered",
+        "scheduled": null
+      },
+      "bkcl": {
+        "operating_inventory_only": {
+          "all_three_complete": 0,
+          "books_received": {
+            "closing": 0,
+            "forward": 0,
+            "lineup": 0
+          },
+          "gaps": {},
+          "same_batch_complete": {
+            "closing": 0,
+            "forward": 0,
+            "lineup": 0
+          },
+          "scheduled": 0,
+          "three_window_rate": null,
+          "window_elapsed": {
+            "closing": 0,
+            "forward": 0,
+            "lineup": 0
+          }
+        },
+        "schedule_gap": "independent_full_week_calendar_not_registered",
+        "scheduled": null
+      },
+      "bkeurocup": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {},
+        "operating_fixtures_discovered": 0,
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 0,
+        "three_window_rate": null,
+        "window_elapsed": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        }
+      },
+      "bkfr1": {
+        "operating_inventory_only": {
+          "all_three_complete": 0,
+          "books_received": {
+            "closing": 0,
+            "forward": 0,
+            "lineup": 0
+          },
+          "gaps": {},
+          "same_batch_complete": {
+            "closing": 0,
+            "forward": 0,
+            "lineup": 0
+          },
+          "scheduled": 0,
+          "three_window_rate": null,
+          "window_elapsed": {
+            "closing": 0,
+            "forward": 0,
+            "lineup": 0
+          }
+        },
+        "schedule_gap": "independent_full_week_calendar_not_registered",
+        "scheduled": null
+      },
+      "bkfr2": {
+        "operating_inventory_only": {
+          "all_three_complete": 0,
+          "books_received": {
+            "closing": 0,
+            "forward": 0,
+            "lineup": 0
+          },
+          "gaps": {},
+          "same_batch_complete": {
+            "closing": 0,
+            "forward": 0,
+            "lineup": 0
+          },
+          "scheduled": 0,
+          "three_window_rate": null,
+          "window_elapsed": {
+            "closing": 0,
+            "forward": 0,
+            "lineup": 0
+          }
+        },
+        "schedule_gap": "independent_full_week_calendar_not_registered",
+        "scheduled": null
+      },
+      "bkligend": {
+        "operating_inventory_only": {
+          "all_three_complete": 0,
+          "books_received": {
+            "closing": 0,
+            "forward": 0,
+            "lineup": 0
+          },
+          "gaps": {},
+          "same_batch_complete": {
+            "closing": 0,
+            "forward": 0,
+            "lineup": 0
+          },
+          "scheduled": 0,
+          "three_window_rate": null,
+          "window_elapsed": {
+            "closing": 0,
+            "forward": 0,
+            "lineup": 0
+          }
+        },
+        "schedule_gap": "independent_full_week_calendar_not_registered",
+        "scheduled": null
+      },
+      "bkseriea": {
+        "operating_inventory_only": {
+          "all_three_complete": 0,
+          "books_received": {
+            "closing": 0,
+            "forward": 0,
+            "lineup": 0
+          },
+          "gaps": {},
+          "same_batch_complete": {
+            "closing": 0,
+            "forward": 0,
+            "lineup": 0
+          },
+          "scheduled": 0,
+          "three_window_rate": null,
+          "window_elapsed": {
+            "closing": 0,
+            "forward": 0,
+            "lineup": 0
+          }
+        },
+        "schedule_gap": "independent_full_week_calendar_not_registered",
+        "scheduled": null
+      },
+      "bkvtb": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {},
+        "operating_fixtures_discovered": 0,
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 0,
+        "three_window_rate": null,
+        "window_elapsed": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        }
+      },
+      "bra": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {
+          "elapsed_without_qualifying_capture/closing": 7,
+          "elapsed_without_qualifying_capture/forward": 7,
+          "elapsed_without_qualifying_capture/lineup": 7
+        },
+        "operating_fixtures_discovered": 14,
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 14,
+        "three_window_rate": 0.0,
+        "window_elapsed": {
+          "closing": 7,
+          "forward": 7,
+          "lineup": 7
+        }
+      },
+      "bun": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 4
+        },
+        "gaps": {
+          "book_outside_window_or_stale": 2,
+          "elapsed_without_qualifying_capture/closing": 1,
+          "elapsed_without_qualifying_capture/forward": 1,
+          "elapsed_without_qualifying_capture/lineup": 1,
+          "executable_levels_missing": 3
+        },
+        "operating_fixtures_discovered": 9,
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 1
+        },
+        "scheduled": 9,
+        "three_window_rate": 0.0,
+        "window_elapsed": {
+          "closing": 1,
+          "forward": 1,
+          "lineup": 1
+        }
+      },
+      "cbb": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {
+          "elapsed_without_qualifying_capture/closing": 286,
+          "elapsed_without_qualifying_capture/forward": 286,
+          "elapsed_without_qualifying_capture/lineup": 286
+        },
+        "operating_fixtures_discovered": 406,
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 410,
+        "three_window_rate": 0.0,
+        "window_elapsed": {
+          "closing": 286,
+          "forward": 286,
+          "lineup": 286
+        }
+      },
+      "col2": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {},
+        "operating_fixtures_discovered": 2,
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 0,
+        "three_window_rate": null,
+        "window_elapsed": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        }
+      },
+      "cwbb": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {
+          "elapsed_without_qualifying_capture/closing": 248,
+          "elapsed_without_qualifying_capture/forward": 248,
+          "elapsed_without_qualifying_capture/lineup": 248
+        },
+        "operating_fixtures_discovered": 381,
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 396,
+        "three_window_rate": 0.0,
+        "window_elapsed": {
+          "closing": 248,
+          "forward": 248,
+          "lineup": 248
+        }
+      },
+      "elc": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {
+          "elapsed_without_qualifying_capture/closing": 16,
+          "elapsed_without_qualifying_capture/forward": 16,
+          "elapsed_without_qualifying_capture/lineup": 16
+        },
+        "operating_fixtures_discovered": 24,
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 24,
+        "three_window_rate": 0.0,
+        "window_elapsed": {
+          "closing": 16,
+          "forward": 16,
+          "lineup": 16
+        }
+      },
+      "epl": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {
+          "elapsed_without_qualifying_capture/closing": 2,
+          "elapsed_without_qualifying_capture/forward": 2,
+          "elapsed_without_qualifying_capture/lineup": 2
+        },
+        "operating_fixtures_discovered": 11,
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 11,
+        "three_window_rate": 0.0,
+        "window_elapsed": {
+          "closing": 2,
+          "forward": 2,
+          "lineup": 2
+        }
+      },
+      "ere": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {
+          "elapsed_without_qualifying_capture/closing": 1,
+          "elapsed_without_qualifying_capture/forward": 1,
+          "elapsed_without_qualifying_capture/lineup": 1
+        },
+        "operating_fixtures_discovered": 9,
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 9,
+        "three_window_rate": 0.0,
+        "window_elapsed": {
+          "closing": 1,
+          "forward": 1,
+          "lineup": 1
+        }
+      },
+      "euroleague": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {
+          "elapsed_without_qualifying_capture/closing": 10,
+          "elapsed_without_qualifying_capture/forward": 10,
+          "elapsed_without_qualifying_capture/lineup": 10
+        },
+        "operating_fixtures_discovered": 10,
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 10,
+        "three_window_rate": 0.0,
+        "window_elapsed": {
+          "closing": 10,
+          "forward": 10,
+          "lineup": 10
+        }
+      },
+      "fl1": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {
+          "elapsed_without_qualifying_capture/closing": 1,
+          "elapsed_without_qualifying_capture/forward": 1,
+          "elapsed_without_qualifying_capture/lineup": 1
+        },
+        "operating_fixtures_discovered": 9,
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 9,
+        "three_window_rate": 0.0,
+        "window_elapsed": {
+          "closing": 1,
+          "forward": 1,
+          "lineup": 1
+        }
+      },
+      "lal": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {
+          "elapsed_without_qualifying_capture/closing": 3,
+          "elapsed_without_qualifying_capture/forward": 3,
+          "elapsed_without_qualifying_capture/lineup": 3
+        },
+        "operating_fixtures_discovered": 10,
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 10,
+        "three_window_rate": 0.0,
+        "window_elapsed": {
+          "closing": 3,
+          "forward": 3,
+          "lineup": 3
+        }
+      },
+      "nba": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {
+          "elapsed_without_qualifying_capture/closing": 38,
+          "elapsed_without_qualifying_capture/forward": 38,
+          "elapsed_without_qualifying_capture/lineup": 38
+        },
+        "operating_fixtures_discovered": 51,
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 51,
+        "three_window_rate": 0.0,
+        "window_elapsed": {
+          "closing": 38,
+          "forward": 38,
+          "lineup": 38
+        }
+      },
+      "sea": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 1,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {
+          "book_outside_window_or_stale": 1,
+          "elapsed_without_qualifying_capture/closing": 2,
+          "elapsed_without_qualifying_capture/forward": 3,
+          "elapsed_without_qualifying_capture/lineup": 3,
+          "executable_levels_missing": 1
+        },
+        "operating_fixtures_discovered": 9,
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 9,
+        "three_window_rate": 0.0,
+        "window_elapsed": {
+          "closing": 2,
+          "forward": 3,
+          "lineup": 3
+        }
+      },
+      "ucl": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {
+          "elapsed_without_qualifying_capture/closing": 18,
+          "elapsed_without_qualifying_capture/forward": 18,
+          "elapsed_without_qualifying_capture/lineup": 18
+        },
+        "operating_fixtures_discovered": 18,
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 18,
+        "three_window_rate": 0.0,
+        "window_elapsed": {
+          "closing": 18,
+          "forward": 18,
+          "lineup": 18
+        }
+      },
+      "uel": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {
+          "elapsed_without_qualifying_capture/closing": 18,
+          "elapsed_without_qualifying_capture/forward": 18,
+          "elapsed_without_qualifying_capture/lineup": 18
+        },
+        "operating_fixtures_discovered": 18,
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 18,
+        "three_window_rate": 0.0,
+        "window_elapsed": {
+          "closing": 18,
+          "forward": 18,
+          "lineup": 18
+        }
+      },
+      "uru1": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {
+          "elapsed_without_qualifying_capture/closing": 2,
+          "elapsed_without_qualifying_capture/forward": 2,
+          "elapsed_without_qualifying_capture/lineup": 2
+        },
+        "operating_fixtures_discovered": 3,
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 2,
+        "three_window_rate": 0.0,
+        "window_elapsed": {
+          "closing": 2,
+          "forward": 2,
+          "lineup": 2
+        }
+      },
+      "uzb1": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "gaps": {
+          "elapsed_without_qualifying_capture/closing": 4,
+          "elapsed_without_qualifying_capture/forward": 4,
+          "elapsed_without_qualifying_capture/lineup": 4
+        },
+        "operating_fixtures_discovered": 8,
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 8,
+        "three_window_rate": 0.0,
+        "window_elapsed": {
+          "closing": 4,
+          "forward": 4,
+          "lineup": 4
+        }
+      }
+    },
+    "week_start_utc": "2026-11-23"
+  },
+  "week_start_utc": "2026-11-23"
+}

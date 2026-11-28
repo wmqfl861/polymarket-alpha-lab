@@ -36,6 +36,7 @@ _GAMMA_PARAMS = frozenset(("tag_id", "sports_market_types", "closed", "active", 
 @dataclass(frozen=True)
 class ArchivedResponse(markets.PublicResponse):
     raw: bytes
+    receipt_sha256: str
 
 
 def _utc_now() -> datetime:
@@ -121,6 +122,8 @@ def _document(key, raw):
 class StudyStore:
     """One verified application connection. Each database block finishes before network I/O."""
 
+    validate_request = staticmethod(_request)
+
     def __init__(self, conn):
         if getattr(conn, "_papersim_managed_root", None) is None:
             raise ValueError("euro_study_managed_connection_required")
@@ -180,12 +183,12 @@ class StudyStore:
                     or datetime.fromisoformat(receipt["requested_at"]) > row[1]
                     or sha256(registered["content"]).hexdigest() != digest):
                 raise ValueError("euro_study_cached_receipt_invalid")
-            return registered["content"], row[1], digest
+            return registered["content"], row[1], digest, sha256(bytes(row[0])).hexdigest()
 
     def fetch(self, url, body=None, *, max_age: timedelta | None = None) -> ArchivedResponse:
         """Register the exact response and a distinct network receipt before decoding."""
         self._require_idle()
-        request = _request(url, body)
+        request = self.validate_request(url, body)
         source = _NAMESPACE + "/requests/" + sha256(_encode(request)).hexdigest()
         requested_at = _utc_now()
         if max_age is not None and (not isinstance(max_age, timedelta) or max_age < timedelta(0)):
@@ -202,11 +205,12 @@ class StudyStore:
                 registered = self._register(_encode(receipt), _RECEIPT, source, received_at)
                 if registered["kind"] != _RECEIPT or registered["source"] != source:
                     raise ValueError("euro_study_receipt_binding_invalid")
+            receipt_digest = registered["content_sha256"]
             if received_at < requested_at:
                 raise ValueError("euro_study_receipt_time_invalid")
         else:
-            raw, received_at, digest = archive
-        return ArchivedResponse(json.loads(raw), received_at, digest, raw)
+            raw, received_at, digest, receipt_digest = archive
+        return ArchivedResponse(json.loads(raw), received_at, digest, raw, receipt_digest)
 
     def _latest(self, key, source):
         row = self.conn.execute(
