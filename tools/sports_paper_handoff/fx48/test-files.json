@@ -1,0 +1,122 @@
+[
+  {
+    "path": "test_basketball_bbl.py",
+    "original_sha256": "bee9d04bcb71a2bb29d3699be2d6bccf757aee9ee9a1fc2986d9fae44d5ae06b",
+    "corrected_sha256": "bee9d04bcb71a2bb29d3699be2d6bccf757aee9ee9a1fc2986d9fae44d5ae06b",
+    "deployed_sha256": "bee9d04bcb71a2bb29d3699be2d6bccf757aee9ee9a1fc2986d9fae44d5ae06b"
+  },
+  {
+    "path": "test_basketball_feed.py",
+    "original_sha256": "064cad5e63979537fe019550433296f5a13f0cfc326e3a0209398f49c5622c36",
+    "corrected_sha256": "064cad5e63979537fe019550433296f5a13f0cfc326e3a0209398f49c5622c36",
+    "deployed_sha256": "064cad5e63979537fe019550433296f5a13f0cfc326e3a0209398f49c5622c36"
+  },
+  {
+    "path": "test_basketball_focus.py",
+    "original_sha256": "7b98cc8b0d766a7befd0e4c3433c54fc489732d508ab6cd41d3e02e4c55829a8",
+    "corrected_sha256": "7b98cc8b0d766a7befd0e4c3433c54fc489732d508ab6cd41d3e02e4c55829a8",
+    "deployed_sha256": "7b98cc8b0d766a7befd0e4c3433c54fc489732d508ab6cd41d3e02e4c55829a8"
+  },
+  {
+    "path": "test_basketball_forward_pg.py",
+    "original_sha256": "d5d763674ecc5831ebd64c448c45ffdf331c511c92519f7d6cb6aebf79f5b835",
+    "corrected_sha256": "d5d763674ecc5831ebd64c448c45ffdf331c511c92519f7d6cb6aebf79f5b835",
+    "deployed_sha256": "d5d763674ecc5831ebd64c448c45ffdf331c511c92519f7d6cb6aebf79f5b835"
+  },
+  {
+    "path": "test_expired_review_refresh.py",
+    "original_sha256": "b4ec186bbb1784601fc37e4837fe04f65fef33683658530e83a21448dd061e46",
+    "corrected_sha256": "b4ec186bbb1784601fc37e4837fe04f65fef33683658530e83a21448dd061e46",
+    "deployed_sha256": "b4ec186bbb1784601fc37e4837fe04f65fef33683658530e83a21448dd061e46"
+  },
+  {
+    "path": "test_football_admission.py",
+    "original_sha256": "553a42565585dbb4f1591cf12d848d0c042d6a019206d1520baa6257ce1e7bbb",
+    "corrected_sha256": "553a42565585dbb4f1591cf12d848d0c042d6a019206d1520baa6257ce1e7bbb",
+    "deployed_sha256": "553a42565585dbb4f1591cf12d848d0c042d6a019206d1520baa6257ce1e7bbb"
+  },
+  {
+    "path": "test_football_domestic_study.py",
+    "original_sha256": "6000e2a7a88faca011b51c759253a25c08ffe86ca878d5ecd2e19a5c2f5a8d91",
+    "corrected_sha256": "6000e2a7a88faca011b51c759253a25c08ffe86ca878d5ecd2e19a5c2f5a8d91",
+    "deployed_sha256": "6000e2a7a88faca011b51c759253a25c08ffe86ca878d5ecd2e19a5c2f5a8d91"
+  },
+  {
+    "path": "test_football_research.py",
+    "original_sha256": "574011e64fe09642810852f27990e708d23692f7b274eae798432af14b5e522c",
+    "corrected_sha256": "574011e64fe09642810852f27990e708d23692f7b274eae798432af14b5e522c",
+    "deployed_sha256": "574011e64fe09642810852f27990e708d23692f7b274eae798432af14b5e522c"
+  },
+  {
+    "path": "test_football_research_shortlist.py",
+    "original_sha256": "5334627559d84d731b14bb23f6044872d75481f572d086c3861c9e906b0db9e7",
+    "corrected_sha256": "5334627559d84d731b14bb23f6044872d75481f572d086c3861c9e906b0db9e7",
+    "deployed_sha256": "5334627559d84d731b14bb23f6044872d75481f572d086c3861c9e906b0db9e7"
+  },
+  {
+    "path": "test_formal_quote_value.py",
+    "original_sha256": "6bafb785f9c64b0f346e6f44261c6899218e324632832343045f156032953ddb",
+    "corrected_sha256": "a58c52568b9ded63a8afbd87cb3a51e549930812fb78bb623c0031afb59b614d",
+    "deployed_sha256": "a58c52568b9ded63a8afbd87cb3a51e549930812fb78bb623c0031afb59b614d"
+  },
+  {
+    "path": "test_owner_focus_delivery.py",
+    "original_sha256": "ec76d7379f6d5e11b915d1cf51bbdd999145994a62e9ef7a8ebdca4fd2d2ba39",
+    "corrected_sha256": "e4729ada1ed252afc3cd330be7de0bd115a56649c28fcff69a8c36319c20c9ee",
+    "deployed_sha256": "e4729ada1ed252afc3cd330be7de0bd115a56649c28fcff69a8c36319c20c9ee"
+  },
+  {
+    "path": "test_sports_best_ask.py",
+    "original_sha256": "00ae8fed7fc4f027586caf5416e4b6fa6de519c7beecd4ee2fe6b1530763eb2f",
+    "corrected_sha256": "00ae8fed7fc4f027586caf5416e4b6fa6de519c7beecd4ee2fe6b1530763eb2f",
+    "deployed_sha256": "00ae8fed7fc4f027586caf5416e4b6fa6de519c7beecd4ee2fe6b1530763eb2f"
+  },
+  {
+    "path": "test_sports_delivery_pg.py",
+    "original_sha256": "168de2c3010afdb4982d5a94e44707f32a35b35bbb4d67957a1382e0ff7b7d22",
+    "corrected_sha256": "072d453cd223c523036433bc0822155770be2e021f41956ddd83dd4c675ebbdb",
+    "deployed_sha256": "072d453cd223c523036433bc0822155770be2e021f41956ddd83dd4c675ebbdb"
+  },
+  {
+    "path": "test_sports_focus.py",
+    "original_sha256": "f5e1759e4f573aac4132415812fb126744b5c8cd07fcc2583870a08f59732103",
+    "corrected_sha256": "f5e1759e4f573aac4132415812fb126744b5c8cd07fcc2583870a08f59732103",
+    "deployed_sha256": "f5e1759e4f573aac4132415812fb126744b5c8cd07fcc2583870a08f59732103"
+  },
+  {
+    "path": "test_sports_portfolio_pg.py",
+    "original_sha256": "c3261eab9ca7af229be017cc2bc2ce39737bd10c780c953a3b34e0008132abcc",
+    "corrected_sha256": "c3261eab9ca7af229be017cc2bc2ce39737bd10c780c953a3b34e0008132abcc",
+    "deployed_sha256": "d4d3d15b962bae6dd939bd1c6c93ba90be353370f83865bdbe9dfa7eeef8c984"
+  },
+  {
+    "path": "test_sports_runtime.py",
+    "original_sha256": "1cf8e8930f77da1856e46959bac6a8a29ec48af698076dc126b9c9916b8b857d",
+    "corrected_sha256": "1cf8e8930f77da1856e46959bac6a8a29ec48af698076dc126b9c9916b8b857d",
+    "deployed_sha256": "1cf8e8930f77da1856e46959bac6a8a29ec48af698076dc126b9c9916b8b857d"
+  },
+  {
+    "path": "test_sports_weixin_format.py",
+    "original_sha256": "78df1b0ca8731b4f917fd8f15cc169ad9d1be061a2bdef29884a89d94ee2137a",
+    "corrected_sha256": "78df1b0ca8731b4f917fd8f15cc169ad9d1be061a2bdef29884a89d94ee2137a",
+    "deployed_sha256": "78df1b0ca8731b4f917fd8f15cc169ad9d1be061a2bdef29884a89d94ee2137a"
+  },
+  {
+    "path": "test_weekend_basketball_model.py",
+    "original_sha256": "0378bbf610308e3f19c734e17ed84825e020bb6ada6ccee6fc733ea2c46bd0f5",
+    "corrected_sha256": "0378bbf610308e3f19c734e17ed84825e020bb6ada6ccee6fc733ea2c46bd0f5",
+    "deployed_sha256": "0378bbf610308e3f19c734e17ed84825e020bb6ada6ccee6fc733ea2c46bd0f5"
+  },
+  {
+    "path": "test_weekend_college_forward.py",
+    "original_sha256": "bc979de038e810811511b1aab01f502b702ee7ab6afe888501e5a644b4707eb2",
+    "corrected_sha256": "bc979de038e810811511b1aab01f502b702ee7ab6afe888501e5a644b4707eb2",
+    "deployed_sha256": "bc979de038e810811511b1aab01f502b702ee7ab6afe888501e5a644b4707eb2"
+  },
+  {
+    "path": "test_weekend_review_coverage.py",
+    "original_sha256": "62be4a793115e88f83235942ce43242fbc9bbcb61dcfda895529d92d3364a680",
+    "corrected_sha256": "a0850291876dcbce4ffbf4fcb78af262b2fce946467b02ad84188731253bbba3",
+    "deployed_sha256": "a0850291876dcbce4ffbf4fcb78af262b2fce946467b02ad84188731253bbba3"
+  }
+]
