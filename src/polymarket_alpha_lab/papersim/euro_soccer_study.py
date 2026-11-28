@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import sys
 
+from . import euro_soccer_capture
 from . import euro_soccer_markets as markets
 from . import euro_soccer_sources as sources
 from .euro_soccer_markets import HORIZON, capture_slot
@@ -177,7 +178,13 @@ def scan_league(store, league, *, clock=utc_now):
 
 def _scan_managed_league(root, league):
     with closing(connect_managed(root)) as conn:
-        return scan_league(StudyStore(conn), league)
+        store = StudyStore(conn)
+        report = scan_league(store, league)
+        try:
+            report["fixed_market_windows"] = euro_soccer_capture.capture_league(store, league)
+        except SOURCE_ERRORS:
+            report["gaps"].append("fixed_window_source_unavailable")
+        return report
 
 
 def _command(action, repo_root):
