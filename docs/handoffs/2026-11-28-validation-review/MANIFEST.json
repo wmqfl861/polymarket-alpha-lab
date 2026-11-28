@@ -8,12 +8,12 @@
   "MANIFEST.sha256"
  ],
  "file_count": 26,
- "total_bytes": 218160,
+ "total_bytes": 218573,
  "files": [
   {
    "path": "docs/handoffs/2026-11-28-validation-review/01-review-report.md",
-   "bytes": 18900,
-   "sha256": "22619a3867f815051ba5f0183452d8351d25009b64a09bc82caf30bf1adb35cc"
+   "bytes": 18921,
+   "sha256": "8babfd8113982ed1420cc4bcb56c14462d3607545544a64de1a8d97ca1efccea"
   },
   {
    "path": "docs/handoffs/2026-11-28-validation-review/02-remediation-and-next-steps.md",
@@ -22,13 +22,13 @@
   },
   {
    "path": "docs/handoffs/2026-11-28-validation-review/03-optimization-plan.md",
-   "bytes": 16802,
-   "sha256": "10d685ef33a93acf14dcdfa3aadfa61cf4fc2a5265a4e675c3980c086368adb9"
+   "bytes": 16832,
+   "sha256": "ee9caf67f6c5c8aabcbfcd3b6bdd8a2334d15f32f7c15fd1b6bb5e733603183a"
   },
   {
    "path": "docs/handoffs/2026-11-28-validation-review/README.md",
-   "bytes": 4517,
-   "sha256": "aeeba7d64c57402134d79574888bd02c04f2715fa2e602e66689d2a435678340"
+   "bytes": 4879,
+   "sha256": "ab0a1c200e878a836c0755c746fecd4f6b6d8e55c6355bbd83c0a6cd9dcd306c"
   },
   {
    "path": "docs/handoffs/2026-11-28-validation-review/evidence/README.md",
