@@ -1,0 +1,29 @@
+--- a/docs/paper-sim/runtime/scripts/football_feed.py
++++ b/docs/paper-sim/runtime/scripts/football_feed.py
+@@ -18,4 +18,5 @@
+ from zoneinfo import ZoneInfo
+
++import paper_book_archive
+ import sports_paper_pricing as paper_pricing
+ from polymarket_alpha_lab.papersim import fees, fotmob, gates, soccer_model
+@@ -159,4 +160,6 @@
+ def _public(url, budget, clock, opener=None):
+     raw, fetched = pm._fetch_bytes(url, opener=opener or pm.BoundedPublicOpener(), budget=budget, now_utc=clock)
++    if url == pm.CLOB_BASE_URL + "/books" or url.startswith(pm.CLOB_BOOK_URL + "?"):
++        return paper_book_archive.retain(raw, fetched, pm._decode_json), fetched
+     return pm._decode_json(raw), fetched
+
+--- a/docs/paper-sim/runtime/scripts/sports_paper_pricing.py
++++ b/docs/paper-sim/runtime/scripts/sports_paper_pricing.py
+@@ -29,4 +29,5 @@
+ BOOK_EVIDENCE_FIELDS = (
+     "best_ask_price", "best_ask_size", "book_snapshot_sha256", "book_snapshot_encoding",
++    "book_response_sha256", "book_response_index",
+     "book_token_id", "book_condition_id", "book_observed_at", "currency_rate",
+ )
+@@ -93,4 +94,5 @@
+         "book_snapshot_sha256": hashlib.sha256(canonical.encode("utf-8")).hexdigest(),
+         "book_snapshot_encoding": "canonical_json",
++        **getattr(raw_book, "response_reference", {"book_response_sha256": None, "book_response_index": None}),
+         "book_token_id": token_id,
+         "book_condition_id": condition_id,
