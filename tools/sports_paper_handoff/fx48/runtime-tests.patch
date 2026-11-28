@@ -1,0 +1,41 @@
+--- a/test_formal_quote_value.py
++++ b/test_formal_quote_value.py
+@@ -10,0 +11 @@
++import local_weixin_delivery
+@@ -126 +127 @@
+-    deliver = weixin_delivery.deliver
++    deliver = local_weixin_delivery.deliver
+@@ -133 +134 @@
+-    monkeypatch.setattr(weixin_delivery, "deliver", delay_first)
++    monkeypatch.setattr(local_weixin_delivery, "deliver", delay_first)
+--- a/test_owner_focus_delivery.py
++++ b/test_owner_focus_delivery.py
+@@ -14 +14 @@
+-import weixin_delivery
++import local_weixin_delivery
+@@ -156 +156 @@
+-    monkeypatch.setattr(weixin_delivery, "deliver", transport)
++    monkeypatch.setattr(local_weixin_delivery, "deliver", transport)
+--- a/test_sports_delivery_pg.py
++++ b/test_sports_delivery_pg.py
+@@ -16,0 +17 @@
++import local_weixin_delivery
+@@ -122 +123 @@
+-    monkeypatch.setattr(weixin_delivery, "deliver", deliver)
++    monkeypatch.setattr(local_weixin_delivery, "deliver", deliver)
+--- a/test_weekend_review_coverage.py
++++ b/test_weekend_review_coverage.py
+@@ -78,2 +78,6 @@
+-    first_scan = daily.scan(connection)
+-    assert first_scan["confirmed_lineups"] == {"eligible": 1, "captured": 1}
++    monkeypatch.setattr(daily, "start_workers", daily.worker_units)
++    assert daily.scan(connection)["state"] == "complete"
++    first = daily.plan_tick(connection)["confirmed_lineups"]
++    assert first["attempted"] == 1
++    assert first["captured"] == 1
++    assert first["rejected"] == {}
+@@ -85 +89,3 @@
+-    assert daily.scan(connection)["confirmed_lineups"] == {"eligible": 0, "captured": 0}
++    assert daily.scan(connection)["state"] == "complete"
++    final = daily.plan_tick(connection)["confirmed_lineups"]
++    assert final == {"attempted": 0, "captured": 0, "rejected": {}}

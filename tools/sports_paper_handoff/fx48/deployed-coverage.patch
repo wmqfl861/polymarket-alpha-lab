@@ -1,0 +1,18 @@
+--- a/test_sports_portfolio_pg.py
++++ b/test_sports_portfolio_pg.py
+@@ -218,0 +219,3 @@
++    expected = replace(better, settlement_evidence=better.settlement_evidence | {
++        "best_ask_coverage": {"status": "unknown", "reason": "missing_snapshot"}
++    })
+@@ -220 +223 @@
+-    assert [entry.quote for entry in preview] == [better]
++    assert [entry.quote for entry in preview] == [expected]
+@@ -222 +225 @@
+-    assert [entry.quote for entry in committed] == [better] and committed[0].stake_fen == 15_000
++    assert [entry.quote for entry in committed] == [expected] and committed[0].stake_fen == 15_000
+@@ -246 +249,4 @@
+-        assert planned.quote == better and planned.stake_fen == 100
++        expected = replace(better, settlement_evidence=better.settlement_evidence | {
++            "best_ask_coverage": {"status": "unknown", "reason": "missing_snapshot"}
++        })
++        assert planned.quote == expected and planned.stake_fen == 100

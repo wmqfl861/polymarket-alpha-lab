@@ -1,0 +1,231 @@
+{
+  "scope": "The archived 20-module paper-runtime suite exercised against its November 27 runtime mirror and the November 28 deployed runtime on an isolated native PostgreSQL cluster.",
+  "project_dependency_checkout": "5e279a7b01536e8bdce86bfbcfaa58d6e33cca9b",
+  "project_dependency_note": "The archived mirror links to the project checkout. The timestamped reruns used the project checkout above.",
+  "historical_runs": {
+    "base": {
+      "passed": 102,
+      "skipped": 2,
+      "failed": 22,
+      "errors": 0,
+      "original_output_sha256": "f1d547268582f2e2fae4f58ac5f219c73c26d1280ca366fd9bd36584cc293c4b"
+    },
+    "candidate": {
+      "passed": 111,
+      "skipped": 2,
+      "failed": 22,
+      "errors": 0,
+      "original_output_sha256": "98b969e9b478506199edf0726507293965af57ae9cbee56995cf02f712cd1e7e"
+    }
+  },
+  "original_suite_size_note": "The historical candidate log reports 135 collected outcomes. The retained stage tests have 136 outcomes. The last write of test_sports_best_ask.py is later than the historical log. The preserved summary does not identify every historical pass. The comparison below uses the 22 explicitly recorded failed node IDs.",
+  "product_module_hash_method": "SHA-256 of lines, <hex> + two spaces + basename + newline, ordered by filename for the Python modules in the runtime scripts directory except the two personal delivery adapters.",
+  "old_candidate": {
+    "started_at_utc": "2026-11-28T14:54:57.285136+00:00",
+    "ended_at_utc": "2026-11-28T14:56:27.157447+00:00",
+    "python": "3.12.3",
+    "pytest": "9.1.1",
+    "exit_code": 0,
+    "passed": 134,
+    "skipped": 2,
+    "failed": 0,
+    "errors": 0,
+    "pricing_source_commit": "a56b7d03f73c405685446c475919f63879ed7aaf",
+    "product_modules_sha256": "25570cb08d7b270d5b4cdba991dfc20ec21cbb2371a311758ba8acf83a22b61e"
+  },
+  "deployed_before_coverage_expectations": {
+    "started_at_utc": "2026-11-28T14:54:57.199615+00:00",
+    "ended_at_utc": "2026-11-28T14:56:27.161998+00:00",
+    "python": "3.12.3",
+    "pytest": "9.1.1",
+    "exit_code": 1,
+    "passed": 132,
+    "skipped": 2,
+    "failed": 2,
+    "errors": 0,
+    "two_new_failures": [
+      "test_sports_portfolio_pg.py::test_allocation_ranks_value_before_limit_and_same_fixture_deduplication",
+      "test_sports_portfolio_pg.py::test_higher_value_gets_remaining_cash_ahead_of_higher_probability"
+    ]
+  },
+  "deployed_after_coverage_expectations": {
+    "started_at_utc": "2026-11-28T14:58:08.783033+00:00",
+    "ended_at_utc": "2026-11-28T14:59:28.453583+00:00",
+    "python": "3.12.3",
+    "pytest": "9.1.1",
+    "exit_code": 0,
+    "passed": 134,
+    "skipped": 2,
+    "failed": 0,
+    "errors": 0,
+    "pricing_source_commit": "c07e7296b644a25d270c4b3c21dc2881ad7e9bd2",
+    "product_modules_sha256": "310c13bec09da4e09051699baa417d14f9846bca49c871b08a6bdba454fbd7cc"
+  },
+  "skip_reasons": {
+    "test_sports_weixin_format.py::test_each_integration_sends_all_details_in_one_bubble[repo0-venv]": "The existing two optional formatter checkout environments are absent.",
+    "test_sports_weixin_format.py::test_each_integration_sends_all_details_in_one_bubble[repo1-.venv]": "The existing two optional formatter checkout environments are absent."
+  },
+  "historical_failure_resolution": [
+    {
+      "node_id": "test_expired_review_refresh.py::test_expired_peer_can_join_a_live_quote_in_the_same_worker_round",
+      "cause": "paper_transport_test_double",
+      "candidate": "passed",
+      "deployed": "passed"
+    },
+    {
+      "node_id": "test_expired_review_refresh.py::test_short_live_alternative_sends_first_and_expired_peer_retries_next_minute",
+      "cause": "paper_transport_test_double",
+      "candidate": "passed",
+      "deployed": "passed"
+    },
+    {
+      "node_id": "test_expired_review_refresh.py::test_booking_during_refresh_is_deduplicated_before_submit",
+      "cause": "paper_transport_test_double",
+      "candidate": "passed",
+      "deployed": "passed"
+    },
+    {
+      "node_id": "test_formal_quote_value.py::test_formal_ranks_all_directions_by_conservative_then_expected_roi",
+      "cause": "paper_transport_test_double",
+      "candidate": "passed",
+      "deployed": "passed"
+    },
+    {
+      "node_id": "test_formal_quote_value.py::test_claim_rebuilds_for_same_fixture_when_best_value_expires",
+      "cause": "paper_transport_test_double",
+      "candidate": "passed",
+      "deployed": "passed"
+    },
+    {
+      "node_id": "test_formal_quote_value.py::test_nonpositive_conservative_roi_rechecks_then_admits_fresh_quote",
+      "cause": "paper_transport_test_double",
+      "candidate": "passed",
+      "deployed": "passed"
+    },
+    {
+      "node_id": "test_owner_focus_delivery.py::test_focus_preview_claim_receipt_and_idempotency[True]",
+      "cause": "paper_transport_test_double",
+      "candidate": "passed",
+      "deployed": "passed"
+    },
+    {
+      "node_id": "test_owner_focus_delivery.py::test_focus_preview_claim_receipt_and_idempotency[False]",
+      "cause": "paper_transport_test_double",
+      "candidate": "passed",
+      "deployed": "passed"
+    },
+    {
+      "node_id": "test_owner_focus_delivery.py::test_focus_rechecks_fixture_and_ledger_at_durable_claim[revision]",
+      "cause": "paper_transport_test_double",
+      "candidate": "passed",
+      "deployed": "passed"
+    },
+    {
+      "node_id": "test_owner_focus_delivery.py::test_focus_rechecks_fixture_and_ledger_at_durable_claim[already_booked]",
+      "cause": "paper_transport_test_double",
+      "candidate": "passed",
+      "deployed": "passed"
+    },
+    {
+      "node_id": "test_sports_delivery_pg.py::test_preview_and_normal_worker_share_funded_mixed_shortlist",
+      "cause": "paper_transport_test_double",
+      "candidate": "passed",
+      "deployed": "passed"
+    },
+    {
+      "node_id": "test_sports_delivery_pg.py::test_a_wallet_change_at_booking_rolls_back_and_rebuilds_message[66-1]",
+      "cause": "paper_transport_test_double",
+      "candidate": "passed",
+      "deployed": "passed"
+    },
+    {
+      "node_id": "test_sports_delivery_pg.py::test_a_wallet_change_at_booking_rolls_back_and_rebuilds_message[1-5]",
+      "cause": "paper_transport_test_double",
+      "candidate": "passed",
+      "deployed": "passed"
+    },
+    {
+      "node_id": "test_sports_delivery_pg.py::test_revoked_scope_after_entry_rolls_back_atomic_claim",
+      "cause": "paper_transport_test_double",
+      "candidate": "passed",
+      "deployed": "passed"
+    },
+    {
+      "node_id": "test_sports_delivery_pg.py::test_research_only_basketball_bypasses_quotes_and_preserves_football",
+      "cause": "paper_transport_test_double",
+      "candidate": "passed",
+      "deployed": "passed"
+    },
+    {
+      "node_id": "test_sports_delivery_pg.py::test_saved_basketball_contract_settles_with_espn_overtime_and_gamma",
+      "cause": "paper_transport_test_double",
+      "candidate": "passed",
+      "deployed": "passed"
+    },
+    {
+      "node_id": "test_sports_focus.py::test_correction_uses_current_quotes_and_issues_only_one_submitted_notice",
+      "cause": "paper_transport_test_double",
+      "candidate": "passed",
+      "deployed": "passed"
+    },
+    {
+      "node_id": "test_sports_focus.py::test_correction_keeps_an_unknown_receipt_and_requotes_when_the_book_expires",
+      "cause": "paper_transport_test_double",
+      "candidate": "passed",
+      "deployed": "passed"
+    },
+    {
+      "node_id": "test_weekend_review_coverage.py::test_preopening_confirmation_reaches_regular_review",
+      "cause": "scheduled_lineup_collection",
+      "candidate": "passed",
+      "deployed": "passed"
+    },
+    {
+      "node_id": "test_weekend_review_coverage.py::test_zero_round_then_late_arrival_and_restart_get_fresh_prices",
+      "cause": "paper_transport_test_double",
+      "candidate": "passed",
+      "deployed": "passed"
+    },
+    {
+      "node_id": "test_weekend_review_coverage.py::test_overlapping_eligible_fixtures_get_two_ranked_rounds_and_single_entries",
+      "cause": "paper_transport_test_double",
+      "candidate": "passed",
+      "deployed": "passed"
+    },
+    {
+      "node_id": "test_weekend_review_coverage.py::test_ready_quote_is_submitted_before_its_expiry_while_others_wait",
+      "cause": "paper_transport_test_double",
+      "candidate": "passed",
+      "deployed": "passed"
+    }
+  ],
+  "deployed_coverage_resolution": [
+    {
+      "node_id": "test_sports_portfolio_pg.py::test_allocation_ranks_value_before_limit_and_same_fixture_deduplication",
+      "expected_additional_evidence": {
+        "best_ask_coverage": {
+          "status": "unknown",
+          "reason": "missing_snapshot"
+        }
+      },
+      "whole_object_equality_preserved": true,
+      "outcome": "passed"
+    },
+    {
+      "node_id": "test_sports_portfolio_pg.py::test_higher_value_gets_remaining_cash_ahead_of_higher_probability",
+      "expected_additional_evidence": {
+        "best_ask_coverage": {
+          "status": "unknown",
+          "reason": "missing_snapshot"
+        }
+      },
+      "whole_object_equality_preserved": true,
+      "outcome": "passed"
+    }
+  ],
+  "original_tests": 20,
+  "historical_failures_verified": 22,
+  "test_nodes_removed": 0,
+  "new_skips": 0,
+  "runtime_data_access": "Temporary native PostgreSQL over a private local socket. Product database access, actual delivery calls, network connections and external worker launches were blocked by the harness."
+}
