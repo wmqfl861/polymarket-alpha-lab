@@ -1,0 +1,226 @@
+{
+  "receipts": {
+    "055cbbeb7e860c615c5acb0fff07173ee47f9c39a3264e2cfc85fabee61b4da3": [
+      {
+        "receipt_sha256": "af263a70e304200a66bc2093ee4bc3ea75b8370c2061b9310e5d82f1d6240b61",
+        "received_at": "2026-11-28T15:06:23.971810+00:00",
+        "sha256": "5c3e9c785a7d605671606c97f0bd2e88a73fb732c62d0e28502b83fe25b4839b"
+      }
+    ],
+    "a0fdea2686a51955699336b54da04d8be414f79b632143f2b6346b646f85404a": [
+      {
+        "receipt_sha256": "9ccaf2eb2763af101006a6a3e8e2bd61b351bd707cfc4babc9b78cc030c4cac9",
+        "received_at": "2026-11-28T15:06:26.529270+00:00",
+        "sha256": "341684c4461a7f53b7b941781f2eb00d224b4c3f751a869e346bbf02be8e84ef"
+      }
+    ],
+    "bad15be94bdafc8763df9f1ce9b983bd86c3f16e7e0786488078c585304d345a": [
+      {
+        "receipt_sha256": "00b1bd15e6d629be24f02223df19e66253f398a79753887ea9de741bc2c1d425",
+        "received_at": "2026-11-28T15:06:27.365452+00:00",
+        "sha256": "7ac672b87c62e5193904dc7da7bbf78ee66f2942c135d76d0407275e66757178"
+      },
+      {
+        "receipt_sha256": "e5fd5dca13e7b06e11b8e6c0ac6b2c1b718a220af19712392ca2e4447777be17",
+        "received_at": "2026-11-28T15:06:27.724843+00:00",
+        "sha256": "1474d29c9f381ee983a30598fffd4723a590568c205d32803b8112ac5036ef91"
+      },
+      {
+        "receipt_sha256": "b003b033137b4b0b3fb153edbe4a2c1f454605ddb58bb65c72f25d9b4543d0bf",
+        "received_at": "2026-11-28T15:06:28.084806+00:00",
+        "sha256": "0455174626d630b65ad2006935814fd18e4d9c4b17f7293a67384004ece7269f"
+      },
+      {
+        "receipt_sha256": "75de5b98c39cdc3aa89f244a45865065e07a9bf06f48f083f2fabde2853a488c",
+        "received_at": "2026-11-28T15:06:28.498223+00:00",
+        "sha256": "3afa0495aa001d06d03eeb92bb4eb07c4fb62f5a8a8a55a9586f35152124a58f"
+      },
+      {
+        "receipt_sha256": "6eb1c2e957dde1397c21b6c3441959f7d86f5ee4c6de6045e8d6e547940241b6",
+        "received_at": "2026-11-28T15:06:28.984806+00:00",
+        "sha256": "989a0f98906189115f18b9e2fe6f1e84c92bcff8c414cc2f61fc04ad72e45e39"
+      },
+      {
+        "receipt_sha256": "a21f4baf5aad91f60f09d6631b3f6c8b89e38a9f174a79eeafca1d74026bacf5",
+        "received_at": "2026-11-28T15:06:29.406695+00:00",
+        "sha256": "047bfda8d83609f4ceb3400dc3f24410d29951cfdffcea8c586b68dd9a5c68e6"
+      },
+      {
+        "receipt_sha256": "eb3c70666b4f3cbfaba7575d35012f8cee2c6079e184ee91c1f9b8a2ac1d11f7",
+        "received_at": "2026-11-28T15:06:29.791033+00:00",
+        "sha256": "b4ab073d9bb7ba24855da585b28b0897b4493475ac631db35e1931deaff74d70"
+      },
+      {
+        "receipt_sha256": "436f7f05316738118cd471c49cbefe791c5020677082baa0ab8267791df8b9ad",
+        "received_at": "2026-11-28T15:06:30.171287+00:00",
+        "sha256": "a18eecb3c6f057893cbbd20bbaee76651733b647c2df8ecc684be22e1f230d94"
+      },
+      {
+        "receipt_sha256": "eb192c0c75206bbb5e75eacf4851d13cc7b42cd56efc33561b257eeb8eefb6d9",
+        "received_at": "2026-11-28T15:06:30.548913+00:00",
+        "sha256": "7ad5a3ccc10a243c8d3e93da9d7a6094d29e90e60ec1c26919aca02001cfca6d"
+      },
+      {
+        "receipt_sha256": "9af690d4d7612ae14c8a8fb3c6fc7b6681bf6d7952176b2e80d1baa2171dd26c",
+        "received_at": "2026-11-28T15:06:30.899451+00:00",
+        "sha256": "c70d91f877d8560065462ad7d79d97c7361abd5f074480bb2eb308c705d6572e"
+      },
+      {
+        "receipt_sha256": "3514f1fd77f16c11083668807f72465e8fbcb611460e93b4877017b0c6656634",
+        "received_at": "2026-11-28T15:06:31.197939+00:00",
+        "sha256": "1474d29c9f381ee983a30598fffd4723a590568c205d32803b8112ac5036ef91"
+      },
+      {
+        "receipt_sha256": "c1c5894579b01ba5009955ed997daa9e75980b5f9feb9c90932a49dbe83e662b",
+        "received_at": "2026-11-28T15:06:31.542670+00:00",
+        "sha256": "54400f8fbca80210e33fd568ccbb11609c8cba130634a3e6f6c6ecf238aa655f"
+      },
+      {
+        "receipt_sha256": "dfc943c9a8d1d1a197601bcbf147e5d60d2e45bbe343fd9e3d95695e81e36624",
+        "received_at": "2026-11-28T15:06:31.883592+00:00",
+        "sha256": "a8598da1ba8d6281dfb79ef103a662e14257f740cdf9cb35a63639e3e5f3f995"
+      },
+      {
+        "receipt_sha256": "ceb42f026733512815b20b397fc8742362f969831d25ae541a009a2e9d3462ee",
+        "received_at": "2026-11-28T15:06:32.245977+00:00",
+        "sha256": "5815eb016c1b17400ae27c4870ef434c0b6d654ed07bb4701e2062157eefbf3d"
+      },
+      {
+        "receipt_sha256": "734d86ce8e4b3b433fd658805e21310eff53c833921c814983fcc32ff4af9e08",
+        "received_at": "2026-11-28T15:06:32.628304+00:00",
+        "sha256": "e417fbe89e399deb87e3c62f1889aa798212de4a9505990a6e0732941633a579"
+      },
+      {
+        "receipt_sha256": "f64a6394cef0b902eefd209ea6999f0931ed8779cfaeedc348a8b757038a12fc",
+        "received_at": "2026-11-28T15:06:32.957463+00:00",
+        "sha256": "5320169f2e32c5df4381a646359de04506d39bc2592cb46334115b504e7f06ba"
+      },
+      {
+        "receipt_sha256": "f1bdebed349619ed8087fb3b3c857fedd161d965b89963d926207a91aeb31a25",
+        "received_at": "2026-11-28T15:06:33.282395+00:00",
+        "sha256": "4925e6f19d47d8a5c24738e5589c7bcefccc77475e021247b0784f9e7c359c96"
+      },
+      {
+        "receipt_sha256": "f47122f1e165c893da242186690258db45f443548122624c9ed1512fafd4bc11",
+        "received_at": "2026-11-28T15:06:33.651333+00:00",
+        "sha256": "0bcafcc524bb4b080c4e8f00fa0645c5362e0ccc98b32628aefe1bfec85c4f66"
+      },
+      {
+        "receipt_sha256": "37d6cad38ba6b16a9e47780ac79de84e72925d61e2deccc59454c4867f613bf1",
+        "received_at": "2026-11-28T15:06:34.060773+00:00",
+        "sha256": "1754b4fb5d43b9dd3a292a450fe3c13c704ac016853849f2ab5e433cf0b9531e"
+      },
+      {
+        "receipt_sha256": "2a5a22ee38459a72a63eb7ba4d434764a63369666d7f1d6553479eae8c7497da",
+        "received_at": "2026-11-28T15:06:34.535931+00:00",
+        "sha256": "87280f14fae84256e4450ffaaaa632b9d010514ec1851115dbd52db9ed660906"
+      },
+      {
+        "receipt_sha256": "ecb34f94ec67355dbfc142f7e0cd5713a6299a9c8b5f84e69338119b9a05f6a3",
+        "received_at": "2026-11-28T15:06:34.888855+00:00",
+        "sha256": "3fc5d52224875f6e8039f61e8a9b6a7bea04c3309f04f4b2263a2cb1dbbba651"
+      },
+      {
+        "receipt_sha256": "b0ed3a44a2073844c5d3b3a7f99a8de2d00deca67eea7832d369af425019544c",
+        "received_at": "2026-11-28T15:06:35.357608+00:00",
+        "sha256": "5d2808ba55ce5b71914c12c0867562f05ccbf213f1bf7d0fd7e32e4e90b087b3"
+      },
+      {
+        "receipt_sha256": "1a025856a63f5686c7203067b4a6cf70c11f59d123dbfef2a1dfb4db625c6b8a",
+        "received_at": "2026-11-28T15:06:35.707687+00:00",
+        "sha256": "a5dbdfa367d7178dd01df76a6bb0e83a476e291606e0c8a32c518c1a0224d8cf"
+      },
+      {
+        "receipt_sha256": "427e235a9a6cc26217157773f3d82d495f7ac646ab0c34863ff97a03cfe9eabb",
+        "received_at": "2026-11-28T15:06:36.055491+00:00",
+        "sha256": "b398801ebf0f34a091aa4618ad8c25aa4bf55b98e8b88a27ee4d226346339418"
+      },
+      {
+        "receipt_sha256": "a8ec7e63c89675a4454003e691c33a30566e695f5b24286e0711f5e575c2246d",
+        "received_at": "2026-11-28T15:06:36.418264+00:00",
+        "sha256": "385bb0c5aa8884876de505ec95ca79f32e95f4674ce70a5a753f13b2027413d7"
+      },
+      {
+        "receipt_sha256": "4e3ff6a88ffd984ca42e7497c38bfb002ac9d6dc701ee3c12d4eeefb5e53b7dd",
+        "received_at": "2026-11-28T15:06:36.792280+00:00",
+        "sha256": "5b17caa8349e9551b74748a2e748ecd13c1c1443fc19ed9633a0f92c3b623fbb"
+      },
+      {
+        "receipt_sha256": "1f97b56cb3dabb146986c0cdd6a329379da9baa44f456e973dd06aed7511e5c2",
+        "received_at": "2026-11-28T15:06:37.173852+00:00",
+        "sha256": "94b0e052e2a4c14ab6a0359b4b74a035215cf70b936ad907ffddfe7a09336cea"
+      },
+      {
+        "receipt_sha256": "fbe46b03d617d8b2670ff6440531b5a081177df8acac31179758f35766c10bb5",
+        "received_at": "2026-11-28T15:06:37.513520+00:00",
+        "sha256": "d77cc204f6d4d27e5e557bed3c195aaa6943340b40346c720710d0729b295f61"
+      },
+      {
+        "receipt_sha256": "31275a1a003fdc42e10f8ac6b9c71fc8efea3026643e4fb5400d89bb91c0e208",
+        "received_at": "2026-11-28T15:06:37.912211+00:00",
+        "sha256": "13577b9bcf0a993b8a84218c46ba1f73ddba6f60f4a21033de062ae9e5491998"
+      },
+      {
+        "receipt_sha256": "0594698955cae1e2803bffaa3f1e51727e814ea6f5c6368331808a7f11298c77",
+        "received_at": "2026-11-28T15:06:38.284037+00:00",
+        "sha256": "e7f12971ade78a05a56ae0b3dfb7f8de18f3a1e9c31b20e63301758f151041e1"
+      },
+      {
+        "receipt_sha256": "567524e0b7839e41a3f0c68e149bf57dd6cd56e2f3aeaa505007b2ba193ca081",
+        "received_at": "2026-11-28T15:06:38.642102+00:00",
+        "sha256": "1d2241df188bc7c2d5bcac90662839688403d5238cd78e9147d3f4839882c38e"
+      },
+      {
+        "receipt_sha256": "9bc473f4be398631e660e4d2f946f879bc591b55c1b69a9082c04e492cf7ad17",
+        "received_at": "2026-11-28T15:06:39.003558+00:00",
+        "sha256": "53a7f228c883b98454faa5826199be461baa573e65fd4425a8894ac7a8044faf"
+      }
+    ]
+  },
+  "schema": 1,
+  "week_basis": "UTC Monday",
+  "weeks": {
+    "2026-11-23": {
+      "bkcl": {
+        "expected": 0,
+        "source_set_sha256": "055cbbeb7e860c615c5acb0fff07173ee47f9c39a3264e2cfc85fabee61b4da3"
+      },
+      "bkligend": {
+        "expected": 0,
+        "source_set_sha256": "a0fdea2686a51955699336b54da04d8be414f79b632143f2b6346b646f85404a"
+      },
+      "bkseriea": {
+        "expected": 0,
+        "source_set_sha256": "bad15be94bdafc8763df9f1ce9b983bd86c3f16e7e0786488078c585304d345a"
+      }
+    },
+    "2026-11-30": {
+      "bkcl": {
+        "expected": 0,
+        "source_set_sha256": "055cbbeb7e860c615c5acb0fff07173ee47f9c39a3264e2cfc85fabee61b4da3"
+      },
+      "bkligend": {
+        "expected": 9,
+        "source_set_sha256": "a0fdea2686a51955699336b54da04d8be414f79b632143f2b6346b646f85404a"
+      },
+      "bkseriea": {
+        "expected": 7,
+        "source_set_sha256": "bad15be94bdafc8763df9f1ce9b983bd86c3f16e7e0786488078c585304d345a"
+      }
+    },
+    "2026-12-07": {
+      "bkcl": {
+        "expected": 8,
+        "source_set_sha256": "055cbbeb7e860c615c5acb0fff07173ee47f9c39a3264e2cfc85fabee61b4da3"
+      },
+      "bkligend": {
+        "expected": 18,
+        "source_set_sha256": "a0fdea2686a51955699336b54da04d8be414f79b632143f2b6346b646f85404a"
+      },
+      "bkseriea": {
+        "expected": 9,
+        "source_set_sha256": "bad15be94bdafc8763df9f1ce9b983bd86c3f16e7e0786488078c585304d345a"
+      }
+    }
+  }
+}

@@ -7,6 +7,7 @@ from datetime import UTC, datetime, time, timedelta
 from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 
+from . import basketball_league_calendars as official
 from . import euro_soccer_sources as european
 from . import operating_sports_capture as operating
 
@@ -194,7 +195,7 @@ def bind_inventory(infos, schedules, football, basketball):
                 data.update(fixture_id=row["fixture_id"], fotmob_home_id=row["home_id"], fotmob_away_id=row["away_id"])
             else:
                 data["basketball_official"] = {"id": row["fixture_id"], "home_id": row["home_id"],
-                                               "away_id": row["away_id"], "provider": "espn"}
+                                               "away_id": row["away_id"], "provider": row.get("provider", "espn")}
             info = info | data
         results.append(info)
     return results
@@ -210,6 +211,14 @@ def for_week(store, week, football, basketball, *, leagues=None, espn_days=None)
                 fixtures, evidence = _espn(store, league, week, basketball, espn_days)
             elif league in {"euroleague", "bkeurocup", "bkvtb"}:
                 fixtures, evidence = _europe_basketball(store, league, week, basketball)
+            elif league in official.READERS:
+                games_in_week, evidence = official.READERS[league](store, week)
+                fixtures = []
+                for value, response in games_in_week:
+                    item = _fixture(league, value["id"], value["home_id"], value["away_id"], value["tip"])
+                    item.update(home_names=value["home_names"], away_names=value["away_names"],
+                                provider=official.PROVIDERS[league], calendar_reference=_reference(response))
+                    fixtures.append(item)
             else:
                 missing[league] = "independent_full_week_calendar_not_registered"
                 continue

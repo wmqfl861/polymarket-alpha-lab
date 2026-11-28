@@ -88,14 +88,19 @@ def _request(url, body):
 
 def _download(request) -> bytes:
     data = _encode(request["body"]) if request["body"] is not None else None
-    headers = {"Accept": "application/json", "Accept-Encoding": "identity", "User-Agent": fotmob.USER_AGENT}
+    media_type = request.get("response_media_type", "application/json")
+    headers = {"Accept": media_type, "Accept-Encoding": "identity", "User-Agent": fotmob.USER_AGENT}
     if data is not None:
         headers["Content-Type"] = "application/json"
     message = Request(request["url"], method=request["method"], data=data, headers=headers)
     opener = build_opener(ProxyHandler({}), pm._NoRedirect())
     try:
         with opener.open(message, timeout=contracts.DEFAULT_REQUEST_TIMEOUT_SECONDS) as response:
-            pm._verify_public_response(response, request["url"])
+            if media_type == "application/json":
+                pm._verify_public_response(response, request["url"])
+            elif (response.status != 200 or response.geturl() != request["url"]
+                  or response.headers.get_content_type() != media_type):
+                raise ValueError("euro_study_public_response_invalid")
             return read_public_body(response, contracts.HARD_MAX_RESPONSE_BYTES)
     except HTTPError as exc:
         exc.close()
@@ -210,7 +215,8 @@ class StudyStore:
                 raise ValueError("euro_study_receipt_time_invalid")
         else:
             raw, received_at, digest, receipt_digest = archive
-        return ArchivedResponse(json.loads(raw), received_at, digest, raw, receipt_digest)
+        payload = json.loads(raw) if request.get("response_media_type", "application/json") == "application/json" else None
+        return ArchivedResponse(payload, received_at, digest, raw, receipt_digest)
 
     def _latest(self, key, source):
         row = self.conn.execute(

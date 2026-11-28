@@ -14,6 +14,7 @@ from pathlib import Path
 import sys
 from zoneinfo import ZoneInfo
 
+from polymarket_alpha_lab.papersim import basketball_league_calendars
 from polymarket_alpha_lab.papersim import operating_sports_calendars as calendars
 from polymarket_alpha_lab.papersim import operating_sports_capture as capture
 from polymarket_alpha_lab.papersim import snapshots
@@ -41,7 +42,8 @@ def inventory(connection, start, end):
 
 def scan(root, infos, football, basketball):
     unbound = [i for i in infos if capture.operating_identity(i)["fixture_id"].startswith("operating/")
-               and (i["league"] in capture.FOOTBALL or i["league"] in capture.ESPN_CODES)]
+               and (i["league"] in capture.FOOTBALL or i["league"] in capture.ESPN_CODES
+                    or i["league"] in basketball_league_calendars.READERS)]
     if unbound:
         with closing(connect_managed(root)) as conn:
             store = capture.MarketStore(conn)
