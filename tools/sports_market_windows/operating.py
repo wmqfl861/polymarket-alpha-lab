@@ -14,14 +14,16 @@ from pathlib import Path
 import sys
 from zoneinfo import ZoneInfo
 
+from polymarket_alpha_lab.papersim import euro_soccer_sources as european_sources
 from polymarket_alpha_lab.papersim import operating_sports_calendars as calendars
 from polymarket_alpha_lab.papersim import operating_sports_capture as capture
 from polymarket_alpha_lab.papersim import snapshots
+from polymarket_alpha_lab.papersim.euro_soccer_coverage import read_coverage
 from polymarket_alpha_lab.papersim.sports_capture_windows import coverage, week_start
 from polymarket_alpha_lab.papersim.store_psycopg import connect_managed
 
 
-def inventory(connection, start, end):
+def inventory(connection, start, end, leagues=capture.SCOPE):
     # Select fixture discovery fields alone. Stored model scores, recommendations and ledgers are irrelevant.
     rows = connection.execute("""
         SELECT id, kickoff, info->>'league' AS league,
@@ -35,7 +37,7 @@ def inventory(connection, start, end):
                info->>'fotmob_away_id' AS fotmob_away_id, info->'basketball_official' AS basketball_official
         FROM football_notify.fixture WHERE kickoff >= %s AND kickoff < %s AND legacy_id IS NULL
         AND fixture_state NOT IN ('cancelled', 'postponed') AND info->>'league' = ANY(%s)
-        ORDER BY kickoff, id""", (start, end, sorted(capture.SCOPE))).fetchall()
+        ORDER BY kickoff, id""", (start, end, sorted(leagues))).fetchall()
     return [dict(row, kickoff=row["kickoff"].astimezone(UTC).isoformat()) for row in rows]
 
 
@@ -71,18 +73,18 @@ def capture_key(row):
     return row["fixture_id"], row["home_id"], row["away_id"], row["kickoff"]
 
 
-def weekly(root, infos, week, football, basketball):
+def weekly(root, infos, week, football, basketball, leagues=capture.SCOPE):
     with closing(connect_managed(root)) as conn:
         store = capture.MarketStore(conn)
-        schedules, sources, unavailable = calendars.for_week(store, week, football, basketball)
+        schedules, sources, unavailable = calendars.for_week(store, week, football, basketball, leagues=leagues)
         infos = calendars.bind_inventory(infos, schedules, football, basketball)
         at = datetime.now(UTC)
-        docs = [doc for _, doc in store.records(capture.NAMESPACE)
+        docs = [doc for league in sorted(leagues) for _, doc in store.records(capture.NAMESPACE + league + "/")
                 if week_start(datetime.fromisoformat(doc["kickoff"])) == week]
-        official = coverage(schedules, docs, week, at, capture.SCOPE)
-        observed = coverage([capture.operating_identity(i) for i in infos], docs, week, at, capture.SCOPE)
+        official = coverage(schedules, docs, week, at, leagues)
+        observed = coverage([capture.operating_identity(i) for i in infos], docs, week, at, leagues)
         examples = {}
-        for league in sorted(capture.SCOPE):
+        for league in sorted(leagues):
             row = official["leagues"][league]
             row["operating_fixtures_discovered"] = observed["leagues"][league]["scheduled"]
             if league in unavailable:
@@ -113,7 +115,7 @@ def weekly(root, infos, week, football, basketball):
             examples[f"{league}/{slot}"] = result
         official["calendars"], official["examples"] = sources, examples
         unmatched = {}
-        for league in sorted(capture.SCOPE - unavailable.keys()):
+        for league in sorted(set(leagues) - unavailable.keys()):
             expected = {capture_key(row) for row in schedules if row["league"] == league}
             actual = {capture_key(capture.operating_identity(info)) for info in infos if info["league"] == league}
             unmatched[league] = {"independent_unmatched": len(expected - actual), "operating_unmatched": len(actual - expected)}
@@ -121,13 +123,72 @@ def weekly(root, infos, week, football, basketball):
         return official
 
 
+# The first collection week is published as a partial week. Earlier weeks cannot contain observations.
+FIRST_COLLECTION_WEEK = date(2026, 11, 23)
+WEEKLY_PREFIX = "sports-market-coverage-week-v1/"
+
+
+def due_week(sealed_keys, at):
+    last = week_start(at) - timedelta(days=7)
+    candidate = FIRST_COLLECTION_WEEK
+    while candidate <= last:
+        if WEEKLY_PREFIX + candidate.isoformat() not in sealed_keys:
+            return candidate
+        candidate += timedelta(days=7)
+    return None
+
+
+def seal_week(root, football_store, football, basketball, at):
+    """After live capture, compile at most one league from the earliest missing closed week."""
+    if week_start(at) <= FIRST_COLLECTION_WEEK:
+        return None
+    with closing(connect_managed(root)) as connection:
+        archive = capture.MarketStore(connection)
+        week = due_week(archive.keys(WEEKLY_PREFIX), at)
+        if week is None:
+            return None
+        parts_prefix = "sports-market-coverage-league-v1/" + week.isoformat() + "/"
+        saved_parts = archive.keys(parts_prefix)
+        leagues = sorted(capture.SCOPE.union(european_sources.LEAGUES))
+        for league in leagues:
+            key = parts_prefix + league
+            if key in saved_parts:
+                continue
+            if league in capture.SCOPE:
+                start = datetime.combine(week, time.min, tzinfo=UTC)
+                with closing(football_store.connect(read_only=True)) as inventory_connection:
+                    infos = inventory(inventory_connection, start, start + timedelta(days=7), {league})
+                report = weekly(root, infos, week, football, basketball, {league})
+            else:
+                report = read_coverage(root, week, leagues={league})
+            archive.save(key, report)
+            return None
+        # save() keeps the original bytes if two invocations finish the same week.
+        archive.save(WEEKLY_PREFIX + week.isoformat(), {
+            "week_start_utc": week.isoformat(),
+            "sealed_at_utc": at.astimezone(UTC).isoformat(),
+            "first_collection_week_partial": week == FIRST_COLLECTION_WEEK,
+            "leagues": {key.removeprefix(parts_prefix): report for key, report in archive.records(parts_prefix)},
+        })
+        return week.isoformat()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("scan", "coverage"))
+    parser.add_argument("action", choices=("scan", "coverage", "archive"))
     parser.add_argument("--runtime-scripts", type=Path, default=os.environ.get("PAL_OPERATING_SPORTS_SCRIPTS"))
     parser.add_argument("--repo-root", type=Path, required=True)
     parser.add_argument("--week-start", type=date.fromisoformat)
     args = parser.parse_args()
+    if args.action == "archive":
+        if args.week_start is None or args.week_start.weekday() != 0:
+            parser.error("specify the archived UTC Monday with --week-start")
+        with closing(connect_managed(args.repo_root)) as connection:
+            report = capture.MarketStore(connection).latest(WEEKLY_PREFIX + args.week_start.isoformat())
+        if report is None:
+            parser.exit(1, "week has not been sealed\n")
+        print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))
+        return
     if args.runtime_scripts is None and args.action == "scan":
         print('{"status":"operating_inventory_not_configured"}')
         return
@@ -154,6 +215,8 @@ def main():
     else:
         infos = [info for info in infos if capture.capture_window(datetime.fromisoformat(info["kickoff"]), at)]
         result = scan(args.repo_root, infos, football_feed, basketball_feed)
+        if sealed := seal_week(args.repo_root, football_store, football_feed, basketball_feed, datetime.now(UTC)):
+            result["archived_week"] = sealed
     print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2 if args.action == "coverage" else None))
 
 
