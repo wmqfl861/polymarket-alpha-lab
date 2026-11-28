@@ -95,11 +95,17 @@ def _espn(store, league, week, basketball):
                 if str(row["team"]["id"]) != str(row["id"]):
                     raise ValueError("ambiguous scheduled team ID")
             when = datetime.fromisoformat(game["date"])
-            if datetime.fromisoformat(event["date"]) != when or when.astimezone(east).date() != day:
+            if datetime.fromisoformat(event["date"]) != when:
                 raise ValueError("unverified schedule date")
             items.append(_fixture(league, game["id"], sides["home"]["id"], sides["away"]["id"], when))
         day += timedelta(days=1)
-    return items, evidence
+    # Tournaments can list a late game on both adjacent date pages.
+    indexed = {}
+    for game in items:
+        old = indexed.setdefault(game["fixture_id"], game)
+        if old != game:
+            raise ValueError("conflicting ESPN schedule revisions")
+    return list(indexed.values()), evidence
 
 
 def _europe_basketball(store, league, week, basketball):
