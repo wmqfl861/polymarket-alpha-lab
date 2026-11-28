@@ -1,0 +1,372 @@
+{
+  "as_of_utc": "2026-11-28T14:14:33.060743+00:00",
+  "implementation": "811a026c11eba751942caa35ecb6f85230e55bfb",
+  "leagues": {
+    "aseanc": {
+      "calendar_receipts": [
+        {
+          "receipt_sha256": "2084bf4fd3af57b8c5b50b869f4431281bf626613583a0eaaf020407609de793",
+          "received_at": "2026-11-28T14:13:02.699867+00:00",
+          "sha256": "521482b7d1942a73f999422ed9ffbeb39f3975d160f49ea4a84d527adfdce906"
+        }
+      ],
+      "independent_fixtures": 0,
+      "matches": 0,
+      "operating_fixtures": 0,
+      "prior_matches": 0
+    },
+    "bkeurocup": {
+      "calendar_receipts": [
+        {
+          "receipt_sha256": "e4632ab7d28161173ccab948c3f2c1627ef2ee9116c084cacc1b07c57b239c3d",
+          "received_at": "2026-11-28T14:13:03.223959+00:00",
+          "sha256": "3f70808e04db5863b570630f12a1ba3c1862f8175651a628f3bc429b0c2995b8"
+        }
+      ],
+      "independent_fixtures": 0,
+      "matches": 0,
+      "operating_fixtures": 0,
+      "prior_matches": 0
+    },
+    "bkvtb": {
+      "calendar_receipts": [
+        {
+          "receipt_sha256": "ff2ee6977fda0caddad6260d905a88221f9eb259e9358aa0a8d9ddcf7f9a9e4f",
+          "received_at": "2026-11-28T14:13:08.593597+00:00",
+          "sha256": "9b9ee867ebecd00f1039addf113fbdf33c431b5247483efc68d191aba694b49f"
+        }
+      ],
+      "independent_fixtures": 0,
+      "matches": 0,
+      "operating_fixtures": 0,
+      "prior_matches": 0
+    },
+    "bra": {
+      "calendar_receipts": [
+        {
+          "receipt_sha256": "15e472f1daa3cd66f25b3ecc153e5b7b26834f7cf24e074255c12c9698473bf9",
+          "received_at": "2026-11-28T14:13:10.953528+00:00",
+          "sha256": "174c9c07558b62a5dcc99d4454792aef8f68b17aefb8d4d17dd0b9377423a8d0"
+        }
+      ],
+      "independent_fixtures": 14,
+      "matches": 14,
+      "operating_fixtures": 14,
+      "prior_matches": 14
+    },
+    "bun": {
+      "calendar_receipts": [
+        {
+          "receipt_sha256": "3efb32f8b295d71150eb4294cac4744b9c3eb75842b8b0951d571b30c3a1019f",
+          "received_at": "2026-11-28T14:13:11.903926+00:00",
+          "sha256": "2e1438858bd741f9e1c3a223d62cdb4d9a2004f0ee16975ab44523256e3cee5f"
+        }
+      ],
+      "independent_fixtures": 9,
+      "matches": 9,
+      "operating_fixtures": 9,
+      "prior_matches": 9
+    },
+    "cbb": {
+      "calendar_receipts": [
+        {
+          "receipt_sha256": "c4f8ba2ab22b2f82d2dafce30339c23652f7928770ee501ae9121f23454a04aa",
+          "received_at": "2026-11-28T14:13:14.315276+00:00",
+          "sha256": "0de981ce242682603bf40898c4dd9b0047083a08bcd0dc4fac7f9a9b3f21f6e8"
+        },
+        {
+          "receipt_sha256": "54059f124cd7cf38347eb5e4f1a5ce8a04ed64b3c4e68385bcb76bcf4d2436b6",
+          "received_at": "2026-11-28T14:13:15.213515+00:00",
+          "sha256": "98b294cb754dad85363694a04ef3461ffa0680e25b4e82c21782f08e1237ccfe"
+        },
+        {
+          "receipt_sha256": "bfb8ffe4c4d91e8d489bdf82d5a9b8f289811b58ad2013cd60928109a3557aab",
+          "received_at": "2026-11-28T14:13:19.206626+00:00",
+          "sha256": "dfc9ecd963b00fe7f882e72e714a90caa0fd5cab0459c9df6913ffe0f07dc6c7"
+        },
+        {
+          "receipt_sha256": "5ae31558baa28adaa90a27faf844612e60232cf96bd599de34111909518cb0a9",
+          "received_at": "2026-11-28T14:13:23.476645+00:00",
+          "sha256": "298f1965944967ef4659c326bef9da667505f4f23641596d546f9c473d9486d8"
+        },
+        {
+          "receipt_sha256": "0424c272315d7120124b4e178ebd0a2484aaa06327b4b305941d5411503aa243",
+          "received_at": "2026-11-28T14:13:27.952170+00:00",
+          "sha256": "131621759029ec31df3ff27c3c1d742c7b6b91aaff6eb789ae5ab82ae3ee6574"
+        },
+        {
+          "receipt_sha256": "149b35819698b657d1d7f5a546c5956dcb70fe0bc4124b5a923f4cf7e2dc6095",
+          "received_at": "2026-11-28T14:13:31.442531+00:00",
+          "sha256": "0a76cc0cbd5376e4a720c8ec6fb88cffcba09262bc7cc4ff30559a5a45a55945"
+        },
+        {
+          "receipt_sha256": "d27c56658b012c088363658c3ff36554a3ad4e929da3c376a008485ac6315737",
+          "received_at": "2026-11-28T14:13:35.256468+00:00",
+          "sha256": "2e92ad582efe457e8badfba1d4c7337a3a60017167eafe6d1402900ecefb1c40"
+        },
+        {
+          "receipt_sha256": "27dbc83e548d478a7299b0bfc673cc756d235689c475468fedfa0446b57d5808",
+          "received_at": "2026-11-28T14:13:37.524352+00:00",
+          "sha256": "73e75b34a61e5515f9517f338bbd1361b8515311c8798b237a286fe2e097311e"
+        }
+      ],
+      "independent_fixtures": 410,
+      "matches": 263,
+      "operating_fixtures": 406,
+      "prior_matches": 0
+    },
+    "col2": {
+      "calendar_receipts": [
+        {
+          "receipt_sha256": "5d03b5e1bc57c9f82e1abe25225b1e04cc749e724a3e7835abe23d407ec80def",
+          "received_at": "2026-11-28T14:13:39.216772+00:00",
+          "sha256": "b37afd4f4dafc8b8961d67afd82a0bb582f942a46c06684fd0a8b1fae0ca36ea"
+        }
+      ],
+      "independent_fixtures": 0,
+      "matches": 0,
+      "operating_fixtures": 2,
+      "prior_matches": 0
+    },
+    "cwbb": {
+      "calendar_receipts": [
+        {
+          "receipt_sha256": "0e8174b81801aad602de0529480d091dd666f028369dac42458e349f7e56abed",
+          "received_at": "2026-11-28T14:13:42.869879+00:00",
+          "sha256": "12ae07c499d209466329d9b74c23600a6401ddb7195ccc83b724b140b1c9383f"
+        },
+        {
+          "receipt_sha256": "9cb69bd8a2893643161845b20a037ea8882fa4f6540d4354e3b855759f0364b8",
+          "received_at": "2026-11-28T14:13:44.040841+00:00",
+          "sha256": "15980b8a2c717a13e5a99451046f06cdf11520729cf829e886dd927086d98a17"
+        },
+        {
+          "receipt_sha256": "78ce9d31f9eff610f19cd5f82dbb4fe10b2a22c1f499ad3d506f08b217b7619e",
+          "received_at": "2026-11-28T14:13:46.895244+00:00",
+          "sha256": "0b3515b48a68331a71bb82ebe175dcff05677ea8f1140e4ed496c9597aa7ceb0"
+        },
+        {
+          "receipt_sha256": "d60359badfe252c16c59f49b5ada60bd9f57af6d3eef84dcc3729a3cf716ee6f",
+          "received_at": "2026-11-28T14:13:49.337261+00:00",
+          "sha256": "7eb311d34ab002529cf156f23c0405b8abaa12513988f715af9a62e72988de59"
+        },
+        {
+          "receipt_sha256": "2060edabea47b3d846ed41a8102e579c372337166ac5e8ca2afc9237e891dec1",
+          "received_at": "2026-11-28T14:13:51.989641+00:00",
+          "sha256": "4eff2367a598ec67addfc2a24f4358ee1fcd2fb1b60e267cbfaf15719010c2ad"
+        },
+        {
+          "receipt_sha256": "36097fe6fe75cffff998a2ff92926758a792068cf34ee7cdebbff8745cbcbe81",
+          "received_at": "2026-11-28T14:13:55.113112+00:00",
+          "sha256": "7cba38fcf0de1cdb8ec29740d8393e3efff56a581789d7849e25bdc61faa4280"
+        },
+        {
+          "receipt_sha256": "99c686e6834f704322cc5e0d5809f5296dc825fccad6a4f407c8f07bedff0bdb",
+          "received_at": "2026-11-28T14:13:56.357455+00:00",
+          "sha256": "bd8fca52a8cfd9a9bc0dc76cc159605b0410be5fc29d86f1fd35fb0ad57bec86"
+        },
+        {
+          "receipt_sha256": "1e91d4cc680993c0136926352725bf5f816656ff74b60ea702cf617deba978b7",
+          "received_at": "2026-11-28T14:13:57.525997+00:00",
+          "sha256": "97d4253e7f8c319e7fd9455f14f4fefe341119535d2d8847324e1237b6383021"
+        }
+      ],
+      "independent_fixtures": 396,
+      "matches": 240,
+      "operating_fixtures": 381,
+      "prior_matches": 0
+    },
+    "elc": {
+      "calendar_receipts": [
+        {
+          "receipt_sha256": "5793a6c9e0ec7f1da22619db812b09d6a4570883580b43553393761c136815b7",
+          "received_at": "2026-11-28T14:14:00.189062+00:00",
+          "sha256": "0e800aabbc83f37cd41a81f637defa9014a0bdd38eb71902f7fb0f9d9b33b30a"
+        }
+      ],
+      "independent_fixtures": 24,
+      "matches": 24,
+      "operating_fixtures": 24,
+      "prior_matches": 24
+    },
+    "epl": {
+      "calendar_receipts": [
+        {
+          "receipt_sha256": "71dbc30c0c466657638e1f7676e9518dd43c188a90df3be3124a222241ba1783",
+          "received_at": "2026-11-28T14:14:02.871264+00:00",
+          "sha256": "156016ad715bef03b123c78b81a724ff814968b1bccedc3c0c4da947161fcc0a"
+        }
+      ],
+      "independent_fixtures": 11,
+      "matches": 11,
+      "operating_fixtures": 11,
+      "prior_matches": 11
+    },
+    "ere": {
+      "calendar_receipts": [
+        {
+          "receipt_sha256": "c2c2da1fe29a428f87cee992c695b68f096deb0f663b608c2eb7c7ff1386040d",
+          "received_at": "2026-11-28T14:14:05.255267+00:00",
+          "sha256": "e32539bf16289f05e6bec163c4e446c2a01b1641f304f08b32eec81c200c85d5"
+        }
+      ],
+      "independent_fixtures": 9,
+      "matches": 9,
+      "operating_fixtures": 9,
+      "prior_matches": 9
+    },
+    "euroleague": {
+      "calendar_receipts": [
+        {
+          "receipt_sha256": "87db7b661a00eaa0a3d501dd301f26b5a7a94b0dad87631b85f646e68a722307",
+          "received_at": "2026-11-28T14:14:05.783243+00:00",
+          "sha256": "6e5f40376f8ad52ea600f127af57249f586471b11cb3de9569fc8fae24312241"
+        }
+      ],
+      "independent_fixtures": 10,
+      "matches": 10,
+      "operating_fixtures": 10,
+      "prior_matches": 10
+    },
+    "fl1": {
+      "calendar_receipts": [
+        {
+          "receipt_sha256": "4bea05228cd3d36b382a466544059642c678e55037bcb2d50d5ba464daf03ea5",
+          "received_at": "2026-11-28T14:14:08.099397+00:00",
+          "sha256": "06a149f4da559054d738ee4360a6e2228fc4d0729d9ee1f0d04de9997756d58f"
+        }
+      ],
+      "independent_fixtures": 9,
+      "matches": 9,
+      "operating_fixtures": 9,
+      "prior_matches": 9
+    },
+    "lal": {
+      "calendar_receipts": [
+        {
+          "receipt_sha256": "e54521b9eddacad5bbb9ce29d68425be18887b3627c02214ac6423b6fe0cd15d",
+          "received_at": "2026-11-28T14:14:09.110455+00:00",
+          "sha256": "1f892ed4d60ccb2133c4baf60a6d6123495cfa5ca5d46e126810c022ec57290f"
+        }
+      ],
+      "independent_fixtures": 10,
+      "matches": 10,
+      "operating_fixtures": 10,
+      "prior_matches": 10
+    },
+    "nba": {
+      "calendar_receipts": [
+        {
+          "receipt_sha256": "706cc74c6b6243bc3d040e66920cd65b9c8172f819a6e38f9a8031c22b57b7f9",
+          "received_at": "2026-11-28T14:14:11.587262+00:00",
+          "sha256": "6ab93828e9d8cba00c391701858c17a02bf0606eec633c34ce639eff927c4f48"
+        },
+        {
+          "receipt_sha256": "d67e0adb41f3cd00a1a51caae878b7efb7a04f811d88b4f4ee316c63d5cc75cd",
+          "received_at": "2026-11-28T14:14:12.534466+00:00",
+          "sha256": "236f7a74b1b26e8507a207aee290f22bfd0e99c693ea8209ed426c63d9009752"
+        },
+        {
+          "receipt_sha256": "dbaa5d51e96701ea098a786b7dbf393381d94ae32a284b72ed2f249e437089e7",
+          "received_at": "2026-11-28T14:14:13.988236+00:00",
+          "sha256": "b7a94ff53c319d0977ac37fb42353ac1090859d054a7b8cec0d38e58768aa907"
+        },
+        {
+          "receipt_sha256": "65055949e919ecfee18aed708cc203edbf421c16c23355223d70dbc0d6db1484",
+          "received_at": "2026-11-28T14:14:16.311814+00:00",
+          "sha256": "4975ced3d789ee15e4dca0191038cd463467e4f63d1c81b9f5022eb8620c325b"
+        },
+        {
+          "receipt_sha256": "c4c9f5fbb05b87a18fe3833102e70243d0a3ec218fdb9e97fbe5fc0e7fbff16c",
+          "received_at": "2026-11-28T14:14:16.913798+00:00",
+          "sha256": "923a4e7356da9b7890628f64258ad737e7eb4f79597cf169eb08b86113102598"
+        },
+        {
+          "receipt_sha256": "04e8a08649e4dfb4e236a250756f1d6540268bb3e3cd9e9622eb63e147feeb10",
+          "received_at": "2026-11-28T14:14:19.001047+00:00",
+          "sha256": "96722c92dcbf4f2dcf156ed0365aa4480433c31fdd282c2e38eacb2ffaebad15"
+        },
+        {
+          "receipt_sha256": "c29ae760f6fdaced229a40e829270b1b32ebc311074575cd29cbd75accd6a1d6",
+          "received_at": "2026-11-28T14:14:20.372866+00:00",
+          "sha256": "94cd331099bcfd8fa378bcbbe75e770640faa2713b026bae7905b963abd47afb"
+        },
+        {
+          "receipt_sha256": "d0077da01a1e2f0025fdab1e47b90afdc0d39ba8e75174e0f92f15e4a5047907",
+          "received_at": "2026-11-28T14:14:21.988513+00:00",
+          "sha256": "911d4dac2e3063c6e8b767163b0185ee5db7bf77ed01dd6b1a47a65fb2fe07f5"
+        }
+      ],
+      "independent_fixtures": 51,
+      "matches": 51,
+      "operating_fixtures": 51,
+      "prior_matches": 51
+    },
+    "sea": {
+      "calendar_receipts": [
+        {
+          "receipt_sha256": "54d1e1346fb8d8ab2f8db18d4a9056d2a082d5090af0a33c3ccf5bd2f7192832",
+          "received_at": "2026-11-28T14:14:23.023917+00:00",
+          "sha256": "b659e9049dbfab4394f25c7ebbe03ca37bb0f97cf9e42bd942b236399192417a"
+        }
+      ],
+      "independent_fixtures": 9,
+      "matches": 9,
+      "operating_fixtures": 9,
+      "prior_matches": 9
+    },
+    "ucl": {
+      "calendar_receipts": [
+        {
+          "receipt_sha256": "73d166cd17171ef5a15599ccb746a3ee95a93d6ad03da0adf8d38cb5532c5348",
+          "received_at": "2026-11-28T14:14:23.928189+00:00",
+          "sha256": "743e38de10022d22fce831391ede5a6e3aa6c484209fe1973b54afa144ffbaa9"
+        }
+      ],
+      "independent_fixtures": 18,
+      "matches": 12,
+      "operating_fixtures": 18,
+      "prior_matches": 0
+    },
+    "uel": {
+      "calendar_receipts": [
+        {
+          "receipt_sha256": "59ce729ab5100819dc2030f521a010dfb928b2b034c561662dde0ed6e553f4fc",
+          "received_at": "2026-11-28T14:14:25.945952+00:00",
+          "sha256": "ad43417d5505977a8d2bf6a608eb3fa3ff558b3fad8a67a74070aafedc4310f2"
+        }
+      ],
+      "independent_fixtures": 18,
+      "matches": 5,
+      "operating_fixtures": 18,
+      "prior_matches": 0
+    },
+    "uru1": {
+      "calendar_receipts": [
+        {
+          "receipt_sha256": "8634c558669b2c8755c94bbd37c4baf67be1b8e730043bf667c248abb887b8f8",
+          "received_at": "2026-11-28T14:14:28.908457+00:00",
+          "sha256": "1b125ae9ee7194b519b1737cb4ae7e60a247486bdb77eba90f6c9fbbdd3a336f"
+        }
+      ],
+      "independent_fixtures": 2,
+      "matches": 2,
+      "operating_fixtures": 3,
+      "prior_matches": 2
+    },
+    "uzb1": {
+      "calendar_receipts": [
+        {
+          "receipt_sha256": "ceef8fb189efd0eef225ef2a56d185636f9d040c4a35855a48ffde1079fe3dd4",
+          "received_at": "2026-11-28T14:14:31.339098+00:00",
+          "sha256": "b7184b415cb520a5625c71b595f7a518400a99d6b04f7a1756929c12dfb0a897"
+        }
+      ],
+      "independent_fixtures": 8,
+      "matches": 4,
+      "operating_fixtures": 8,
+      "prior_matches": 4
+    }
+  },
+  "prior_cutoff_utc": "2026-11-28T13:58:55.355355+00:00"
+}

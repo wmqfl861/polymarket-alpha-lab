@@ -282,9 +282,13 @@ def capture_fixture(info, store, football, basketball, clock=lambda: datetime.no
     slot = capture_window(kickoff, clock())
     if not slot or info["league"] not in SCOPE:
         return False
-    revisions = "/".join(str(game[k]) for k in ("league", "fixture_id", "home_id", "away_id", "kickoff"))
-    key = NAMESPACE + revisions + "/" + slot
-    if store.latest(key) is not None:
+    def slot_key(revision):
+        fields = (revision[k] for k in ("league", "fixture_id", "home_id", "away_id", "kickoff"))
+        return NAMESPACE + "/".join(str(field) for field in fields) + "/" + slot
+
+    key = slot_key(game)
+    prior = info.get("prior_identity")
+    if store.latest(key) is not None or (prior and store.latest(slot_key(prior)) is not None):
         return False
     lineups = lineup_evidence(info, store, basketball) if slot == "lineup" else ()
     if slot == "lineup" and lineups is None:
@@ -306,9 +310,15 @@ def capture_fixture(info, store, football, basketball, clock=lambda: datetime.no
             or any(capture_window(kickoff, source.received_at) != slot for source in sources)):
         return False
     references = [*sources, *([book] if book else []), *lineups]
+    refs = [{"sha256": r.sha256, "receipt_sha256": r.receipt_sha256,
+             "received_at": r.received_at.isoformat()} for r in references]
+    calendar = info.get("calendar_reference")
+    if calendar is not None:
+        if datetime.fromisoformat(calendar["received_at"]) > received:
+            return False
+        refs.append(calendar)
     store.save(key, game | {"slot": slot, "received_at": received.isoformat(),
         "book_sha256": book.sha256 if book else None, "lineup_sha256": lineups[-1].sha256 if lineups else None,
         "complete": bool(book and not gaps), "gaps": sorted(gaps), "contracts": contracts,
-        "references": [{"sha256": r.sha256, "receipt_sha256": r.receipt_sha256,
-                        "received_at": r.received_at.isoformat()} for r in references]})
+        "calendar_reference": calendar, "references": refs})
     return True

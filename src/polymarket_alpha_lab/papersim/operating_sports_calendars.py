@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import Counter, defaultdict
 from datetime import UTC, datetime, time, timedelta
 from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
@@ -22,6 +23,19 @@ def _fixture(league, identity, home, away, kickoff):
         raise ValueError("ambiguous schedule identity")
     return dict(league=league, fixture_id=ids[0], home_id=ids[1], away_id=ids[2],
                 kickoff=kickoff.astimezone(UTC).isoformat())
+
+
+def _reference(response):
+    return {"sha256": response.sha256, "receipt_sha256": response.receipt_sha256,
+            "received_at": response.received_at.isoformat()}
+
+
+def _named_fixture(row, home, away, fields, response):
+    for side, team in (("home", home), ("away", away)):
+        row[side + "_names"] = sorted({team[field] for field in fields if isinstance(team.get(field), str)
+                                      and team[field].strip()})
+    row["calendar_reference"] = _reference(response)
+    return row
 
 
 def _fotmob(store, league, week):
@@ -54,11 +68,12 @@ def _fotmob(store, league, week):
             if league in football_research.COMPETITIONS and not football_research._in_scope(league, raw.get("round")):
                 continue
             when = datetime.fromisoformat(raw["status"]["utcTime"])
-            games.append(_fixture(league, raw["id"], raw["home"]["id"], raw["away"]["id"], when))
+            row = _fixture(league, raw["id"], raw["home"]["id"], raw["away"]["id"], when)
+            games.append(_named_fixture(row, raw["home"], raw["away"], ("name", "shortName", "longName"), read))
     return games, evidence
 
 
-def _espn(store, league, week, basketball):
+def _espn(store, league, week, basketball, days=None):
     code = operating.ESPN_CODES[league]
     start = datetime.combine(week, time.min, tzinfo=UTC)
     end = start + timedelta(days=7)
@@ -67,6 +82,9 @@ def _espn(store, league, week, basketball):
     last = (end - timedelta(microseconds=1)).astimezone(east).date()
     evidence, items = [], []
     while day <= last:
+        if days is not None and day not in days:
+            day += timedelta(days=1)
+            continue
         params = {"dates": day.strftime("%Y%m%d"), "limit": 1000}
         if league in ("cbb", "cwbb"):
             params["groups"] = 50
@@ -97,13 +115,15 @@ def _espn(store, league, week, basketball):
             when = datetime.fromisoformat(game["date"])
             if datetime.fromisoformat(event["date"]) != when:
                 raise ValueError("unverified schedule date")
-            items.append(_fixture(league, game["id"], sides["home"]["id"], sides["away"]["id"], when))
+            row = _fixture(league, game["id"], sides["home"]["id"], sides["away"]["id"], when)
+            items.append(_named_fixture(row, sides["home"]["team"], sides["away"]["team"],
+                                       ("displayName", "shortDisplayName", "location", "abbreviation"), read))
         day += timedelta(days=1)
     # Tournaments can list a late game on both adjacent date pages.
     indexed = {}
     for game in items:
         old = indexed.setdefault(game["fixture_id"], game)
-        if old != game:
+        if any(old[key] != game[key] for key in ("league", "fixture_id", "home_id", "away_id", "kickoff")):
             raise ValueError("conflicting ESPN schedule revisions")
     return list(indexed.values()), evidence
 
@@ -137,14 +157,57 @@ def _europe_basketball(store, league, week, basketball):
     return out, [read]
 
 
-def for_week(store, week, football, basketball):
+def bind_inventory(infos, schedules, football, basketball):
+    """Resolve only one-to-one, same-league, same-kickoff, ordered two-team calendar matches."""
+    candidates = defaultdict(list)
+    for row in schedules:
+        if "calendar_reference" in row:
+            candidates[row["league"], row["kickoff"]].append(row)
+    proposed = []
+    for info in infos:
+        identity = operating.operating_identity(info)
+        if not identity["fixture_id"].startswith("operating/"):
+            proposed.append(None)
+            continue
+        league = info["league"]
+        matches = []
+        for row in candidates[(league, identity["kickoff"])]:
+            def matches_side(side, names):
+                if league in operating.FOOTBALL:
+                    return any(football.same_team(label, name)
+                               for label in (info[side], info.get(side + "_alias")) if label
+                               for name in names)
+                return any(basketball._side_matches(info, side, name) for name in names)
+            sides = ("home", "away")
+            if all(matches_side(side, row[side + "_names"]) for side in sides) and not any(
+                    matches_side(other, row[side + "_names"]) for side, other in zip(sides, reversed(sides))):
+                matches.append(row)
+        proposed.append(matches[0] if len(matches) == 1 else None)
+    counts = Counter((i["league"], (row or operating.operating_identity(i))["fixture_id"])
+                     for i, row in zip(infos, proposed))
+    results = []
+    for info, row in zip(infos, proposed):
+        if row is not None and counts[info["league"], row["fixture_id"]] == 1:
+            data = {"calendar_reference": row["calendar_reference"],
+                    "prior_identity": operating.operating_identity(info)}
+            if info["league"] in operating.FOOTBALL:
+                data.update(fixture_id=row["fixture_id"], fotmob_home_id=row["home_id"], fotmob_away_id=row["away_id"])
+            else:
+                data["basketball_official"] = {"id": row["fixture_id"], "home_id": row["home_id"],
+                                               "away_id": row["away_id"], "provider": "espn"}
+            info = info | data
+        results.append(info)
+    return results
+
+
+def for_week(store, week, football, basketball, *, leagues=None, espn_days=None):
     games, sources, missing = [], {}, {}
-    for league in sorted(operating.SCOPE):
+    for league in sorted(operating.SCOPE if leagues is None else leagues):
         try:
             if league in operating.FOOTBALL:
                 fixtures, evidence = _fotmob(store, league, week)
             elif league in operating.ESPN_CODES:
-                fixtures, evidence = _espn(store, league, week, basketball)
+                fixtures, evidence = _espn(store, league, week, basketball, espn_days)
             elif league in {"euroleague", "bkeurocup", "bkvtb"}:
                 fixtures, evidence = _europe_basketball(store, league, week, basketball)
             else:
@@ -155,8 +218,7 @@ def for_week(store, week, football, basketball):
             if len({row["fixture_id"] for row in current}) != len(current):
                 raise ValueError("duplicate independent schedule fixture")
             games.extend(current)
-            sources[league] = [{"sha256": read.sha256, "receipt_sha256": read.receipt_sha256,
-                                "received_at": read.received_at.isoformat()} for read in evidence]
+            sources[league] = [_reference(read) for read in evidence]
         except (KeyError, ValueError, OSError, TypeError, AttributeError) as exc:
             missing[league] = "independent_calendar_unavailable_or_incomplete/" + type(exc).__name__
     return games, sources, missing
