@@ -1,0 +1,90 @@
+{
+  "basketball_feed": {
+    "_parsed_book": [
+      [
+        "book = common.pm._parse_order_book(option.token_id, raw)",
+        "book = common.pm._parse_order_book(option.token_id, dict(raw))"
+      ],
+      [
+        "    return {\"asks\": asks, \"bid\": bid, \"ask\": ask, \"midpoint\": midpoint, \"at\": at, \"received\": received,",
+        "    if snapshot is not None:\n        snapshot.update(getattr(raw, \"response_reference\", {\"book_response_sha256\": None, \"book_response_index\": None}))\n    return {\"asks\": asks, \"bid\": bid, \"ask\": ask, \"midpoint\": midpoint, \"at\": at, \"received\": received,"
+      ]
+    ]
+  },
+  "basketball_forward": {
+    "_managed_promotion": [
+      [
+        "    from football_admission import PROJECT_ROOT, _read_managed_promotion",
+        "    from ..football_admission.policy import PROJECT_ROOT, _read_managed_promotion"
+      ],
+      [
+        "    try:\n        with store_psycopg.connect_managed",
+        "    PostgresError = store_psycopg.driver_error_type()\n    try:\n        with store_psycopg.connect_managed"
+      ]
+    ],
+    "status": [
+      [
+        "from football_admission import _scope_document",
+        "from ..football_admission.policy import _scope_document"
+      ]
+    ]
+  },
+  "football_feed": {
+    "_roi_rank": [
+      [
+        "    from sports_portfolio import value_metrics",
+        "    from ..sports_paper_portfolio import value_metrics"
+      ]
+    ]
+  },
+  "sports_runtime": {
+    "basketball_result": [
+      [
+        "    import basketball_feed as basketball",
+        "    from . import basketball"
+      ]
+    ],
+    "college_scan": [
+      [
+        "    import basketball_college_forward as college",
+        "    from . import college_forward as college"
+      ]
+    ],
+    "settle": [
+      [
+        "def settle(connection):",
+        "def settle(connection, *, restart_key):"
+      ],
+      [
+        "    import sports_portfolio as portfolio\n",
+        "    from .. import sports_paper_portfolio as portfolio\n"
+      ],
+      [
+        "portfolio.open_positions(connection, due_before=now)",
+        "portfolio.open_positions(connection, due_before=now, restart_key=restart_key)"
+      ],
+      [
+        "portfolio.settle(connection, **identity",
+        "portfolio.settle(connection, restart_key=restart_key, **identity"
+      ]
+    ],
+    "settle_and_collect": [
+      [
+        "def settle_and_collect(connection):",
+        "def settle_and_collect(connection, *, restart_key):"
+      ],
+      [
+        "    import basketball_forward",
+        "    from . import forward as basketball_forward"
+      ],
+      [
+        "wallet = settle(connection)",
+        "settlement = settle(connection, restart_key=restart_key)"
+      ],
+      [
+        "\"settlement\": wallet",
+        "\"settlement\": settlement"
+      ]
+    ]
+  }
+}

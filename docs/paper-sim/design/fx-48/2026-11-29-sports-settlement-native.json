@@ -1,0 +1,281 @@
+{
+  "base": "a95bc27d4ffff1332f3b51681925a0aebb551940",
+  "database_accounting_scope": "Disposable fixtures only. Each clone starts with the same six positions across two paper scopes.",
+  "implementation": "74f4de4e45e9c758e7d354d572d71022917f9a73",
+  "model_scope": "Portfolio prices, application-model parameters and formal promotion logic retain their registered formulas.",
+  "native_three_way_comparison": {
+    "additional_concurrent_execution_per_entry": 1,
+    "bare_original_and_corrected_all_table_rows_equal_after_each_run": true,
+    "bare_original_and_corrected_three_stage_stdout_bytes_equal": true,
+    "book_metadata": [
+      {
+        "best_ask_price": "0.45",
+        "best_ask_size": "4000",
+        "book_observed_at": "2026-11-28T18:30:00Z",
+        "book_response_index": 0,
+        "book_snapshot_sha256": "86081eb245e53de81f2a2734845614a4df8c01a4b5fb0a711e709e34508bf643"
+      },
+      {
+        "best_ask_price": "0.57",
+        "best_ask_size": "4000",
+        "book_observed_at": "2026-11-28T18:30:00Z",
+        "book_response_index": 1,
+        "book_snapshot_sha256": "517f9871cb9b05cf64ecf647e730be34a63d4d9d8f030352e94fbf311fa6df37"
+      }
+    ],
+    "canonical_table_hashes_after_first_run": {
+      "basketball_forward_result": "18159d4aa7bba2fd632898d10400404ed9779cfbd26d8652c2bebfbda09aed2b",
+      "basketball_forward_result_retry": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "basketball_forward_snapshot": "8f8668a1839a65cba3561306de1dcbd9035bf5cf778edf754fe97146b841fa36",
+      "basketball_forward_study": "34fbbaa0161c6a68f4a7c3cc174cb343a8e6dd7a771b24a2286578db7c3a43e1",
+      "college_basketball_day": "f5f2ac594b39aaefcc419925aceff5fb68ded486ace944afad4de1238ce76555",
+      "college_basketball_forecast": "4f709d2b58b4bcefdbdc5caee207df91817e87b5d5c3ac47b3711e59ef2ccfaa",
+      "paper_book_response": "7605b4a0c506f170680011df7d9edc0e370ed0f4e23e711fceded8add604e674",
+      "source_cache": "be41aaba8aa0c96a56b8a033616dadc66e9b5c13928c66a25af26de163b804da",
+      "sports_portfolio_account": "2aeb2963b3e33f812ac6317aa1f8e4fc49aca98d2a39db68d692b322a8c9dbb0",
+      "sports_portfolio_position": "706f85795171c91528377db08282bd4b2e2eff4989a660acd27f2c19bc1cd8fc"
+    },
+    "college_strict_price_added": 1,
+    "college_strict_prices_on_repeat": 0,
+    "compared_business_tables": [
+      "sports_portfolio_account",
+      "sports_portfolio_position",
+      "basketball_forward_study",
+      "basketball_forward_snapshot",
+      "basketball_forward_result",
+      "basketball_forward_result_retry",
+      "college_basketball_day",
+      "college_basketball_forecast",
+      "paper_book_response",
+      "source_cache"
+    ],
+    "complete_schedule_executions_per_entry": 2,
+    "database_engine": 180006,
+    "first_settlement": {
+      "due": 5,
+      "errors": [
+        {
+          "error": "ValueError",
+          "market": "212"
+        }
+      ],
+      "observed_at": "2026-11-28T18:30:00+00:00",
+      "outcomes": {
+        "awaiting_source": 2,
+        "loss": 1,
+        "win": 1
+      },
+      "state": "needs_retry"
+    },
+    "fixture_databases": 3,
+    "fixture_positions_before_each_schedule": 6,
+    "historical_wrapped_and_corrected_row_differences": [
+      "college_basketball_forecast.market",
+      "source_cache college price-window report",
+      "college_basketball_day catch-up on legacy retry"
+    ],
+    "historical_wrapped_and_corrected_settlement_professional_outputs_equal": true,
+    "ledger_rows_and_versions_preserved_by_repeat": true,
+    "limits": "The independent formal promotion database and a fully observed pregame professional snapshot are outside this pair.",
+    "locks_refused_concurrent_execution_without_changes": true,
+    "missing_bound_scope_failed_before_writes": true,
+    "native_dedicated_role_read_only_schema_preflight": true,
+    "original_response_byte_count": 442,
+    "original_response_sha256": "c2fe5cb9d181c14482cb302ca87078f1b3be471eba9efbf1fdb09a3ac39a862d",
+    "original_with_plain_dict": {
+      "new_strict_prices": 1,
+      "response_reference_available_to_parser": false
+    },
+    "original_with_retention": {
+      "new_strict_prices": 0,
+      "reason": "two_sided_book_unverified"
+    },
+    "professional_gap_added": 1,
+    "professional_results_added": 1,
+    "project_with_retention": {
+      "new_strict_prices": 1,
+      "response_reference_available_to_parser": true
+    },
+    "public_external_requests": 0,
+    "raw_two_sided_response_retained_and_hash_recomputed": true,
+    "repeat_settlement": {
+      "due": 3,
+      "errors": [
+        {
+          "error": "ValueError",
+          "market": "212"
+        }
+      ],
+      "observed_at": "2026-11-28T18:30:00+00:00",
+      "outcomes": {
+        "awaiting_source": 2
+      },
+      "state": "needs_retry"
+    },
+    "settled_fixture_payouts_fen": [
+      [
+        "basketball",
+        "win",
+        32441
+      ],
+      [
+        "football",
+        "loss",
+        0
+      ]
+    ],
+    "source": {
+      "all_normal_globals_resolved": true,
+      "local_declarations": {
+        "basketball": 40,
+        "bbl": 1,
+        "college": 16,
+        "college_forward": 12,
+        "database": 5,
+        "forward": 24,
+        "models": 1,
+        "public_data": 8,
+        "service": 10
+      },
+      "shared_cache_functions": 2,
+      "shared_declarations": {
+        "basketball": 20,
+        "bbl": 5,
+        "college": 0,
+        "college_forward": 0,
+        "database": 4,
+        "forward": 0,
+        "models": 6,
+        "public_data": 15,
+        "service": 1
+      },
+      "source_files": 9
+    },
+    "source_inputs": "Synthetic official score and settlement response plus college schedule, market and two books.",
+    "unrelated_scope_positions_and_versions_unchanged": true
+  },
+  "recorded_at_utc": "2026-11-29T11:08:58.411616+00:00",
+  "service_observation": {
+    "additional_shared_declarations": {
+      "basketball_nba_ratings.py": [
+        "VARIANT_NAMES"
+      ],
+      "football_admission.py": [
+        "_scope_document",
+        "_read_managed_promotion"
+      ],
+      "football_learning.py": [
+        "cached",
+        "save_cache"
+      ]
+    },
+    "field_declarations_match_public_release": true,
+    "field_file_identity": {
+      "basketball_bbl.py": {
+        "checked_declarations": 6,
+        "field_sha256": "b0503ad3193bd46b1ed2c6e36d99cba5510f5acf952e01101945f6f09b508e0d",
+        "public_sha256": "b0503ad3193bd46b1ed2c6e36d99cba5510f5acf952e01101945f6f09b508e0d"
+      },
+      "basketball_college.py": {
+        "checked_declarations": 16,
+        "field_sha256": "6a23310add9edbed393ee6a963656e7111d63e02b094acd9be0b89a009adc4fb",
+        "public_sha256": "15ac365fe02a9765f1ffa977d9c1f8a193ba167c99b82c40d254422ebe34eaa5"
+      },
+      "basketball_college_forward.py": {
+        "checked_declarations": 12,
+        "field_sha256": "7758aed9eb84ecb6eb582a3288fe797dcd0a9f801cf2dfe8ec9493f363d53f0b",
+        "public_sha256": "7758aed9eb84ecb6eb582a3288fe797dcd0a9f801cf2dfe8ec9493f363d53f0b"
+      },
+      "basketball_feed.py": {
+        "checked_declarations": 60,
+        "field_sha256": "509e01e87cc82f04946987c907cabdfe8edafa04b4f238845a837d0427853071",
+        "public_sha256": "509e01e87cc82f04946987c907cabdfe8edafa04b4f238845a837d0427853071"
+      },
+      "basketball_forward.py": {
+        "checked_declarations": 24,
+        "field_sha256": "af7003638209c52ad202640eb4c5616bb69ee3e1063231891f3c2e8479861c0e",
+        "public_sha256": "af7003638209c52ad202640eb4c5616bb69ee3e1063231891f3c2e8479861c0e"
+      },
+      "basketball_models.py": {
+        "checked_declarations": 7,
+        "field_sha256": "b9da4db64fdcc06ee3f467faf7752bce9ef5cb07a8035343cb99e33aee1de48e",
+        "public_sha256": "9eb1da9dc2e56ae41ea69f65070c1139b47e8f42244b7e71ac7c034f2cf9fc5b"
+      },
+      "football_feed.py": {
+        "checked_declarations": 23,
+        "field_sha256": "023692e280bf21bdc6df501e4df51955daed516a6ac5229693c308c1417cd19f",
+        "public_sha256": "023692e280bf21bdc6df501e4df51955daed516a6ac5229693c308c1417cd19f"
+      },
+      "football_store.py": {
+        "checked_declarations": 9,
+        "field_sha256": "334a55b6129ade18725a9f5c2a0e2956caa76fd936c0e23a3bdf7a623ec5465e",
+        "public_sha256": "641968d989a5f647084e11757ab7789037b87c985fde93d17524478c182c3d17"
+      },
+      "sports_runtime.py": {
+        "checked_declarations": 11,
+        "field_sha256": "edd343e960bd56598ea4b30dffb259fa039e4b62a5fca2d67fb01908703a4eab",
+        "public_sha256": "edd343e960bd56598ea4b30dffb259fa039e4b62a5fca2d67fb01908703a4eab"
+      }
+    },
+    "observed_at_utc": "2026-11-29T11:01:46.410465+00:00",
+    "original_entry": "sports_runtime.py settle",
+    "production_changed_by_this_trial": false,
+    "required_declarations": 168,
+    "timer": "pal-sports-paper-settle.timer",
+    "timer_active": true
+  },
+  "tests": [
+    {
+      "ended_at_utc": "2026-11-29T11:07:59.711888+00:00",
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "files": [
+        "tests/test_sports_paper_settlement.py"
+      ],
+      "implementation": "74f4de4e45e9c758e7d354d572d71022917f9a73",
+      "passed": 9,
+      "pytest": "9.1.1",
+      "python": "3.12.3",
+      "scope": "offline",
+      "skipped": 1,
+      "started_at_utc": "2026-11-29T11:07:56.459485+00:00",
+      "summary": "9 passed, 1 skipped in 2.62s"
+    },
+    {
+      "ended_at_utc": "2026-11-29T11:08:11.613227+00:00",
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "files": [
+        "tests/test_sports_paper_settlement.py",
+        "tools/sports_paper_handoff/fx48/settlement/compare_native.py"
+      ],
+      "implementation": "74f4de4e45e9c758e7d354d572d71022917f9a73",
+      "passed": 11,
+      "pytest": "9.1.1",
+      "python": "3.12.3",
+      "scope": "native",
+      "skipped": 0,
+      "started_at_utc": "2026-11-29T11:07:56.464309+00:00",
+      "summary": "11 passed in 14.34s"
+    },
+    {
+      "ended_at_utc": "2026-11-29T11:08:48.227501+00:00",
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "files": [
+        "tests/test_database_persistence_iron_rule.py"
+      ],
+      "implementation": "74f4de4e45e9c758e7d354d572d71022917f9a73",
+      "passed": 19,
+      "pytest": "9.1.1",
+      "python": "3.12.3",
+      "scope": "persistence",
+      "skipped": 0,
+      "started_at_utc": "2026-11-29T11:07:56.455438+00:00",
+      "summary": "19 passed in 48.47s"
+    }
+  ]
+}
