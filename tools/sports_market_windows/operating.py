@@ -222,7 +222,8 @@ def main():
     if args.action == "coverage":
         result = weekly(args.repo_root, infos, week, football_feed, basketball_feed)
     else:
-        infos = [info for info in infos if capture.capture_window(datetime.fromisoformat(info["kickoff"]), at)]
+        infos = [info for info in infos
+                 if capture.scheduled_slot(info["league"], datetime.fromisoformat(info["kickoff"]), at)]
         result = scan(args.repo_root, infos, football_feed, basketball_feed)
         if sealed := seal_week(args.repo_root, football_store, football_feed, basketball_feed, datetime.now(UTC)):
             result["archived_week"] = sealed

@@ -39,3 +39,9 @@
 .venv/bin/python docs/paper-sim/research/market-windows-20261128/epl-nba-windows-20261129/verify.py \
     --study-root "$RESEARCH_REPO_ROOT"
 ```
+
+## 英超的下一次前向采集
+
+英超的前向盘口改在开球前 25 分钟后的第一个可用分钟任务中请求。登记的前向窗到开球前 20 分钟截止。该时刻能让最近五分钟内更新过的报价落在窗口内。采集器逐方向核验实际的来源时间、买卖两侧及完整条款，并封存本次收到的整批盘口。
+
+11 月 29 日 15:02 UTC，研究按既有独立赛历登记阿森纳主场对曼城。开球为 16:30 UTC，目标采集时刻是 16:05 UTC，窗口在 16:10 UTC 结束。收取时逐项核验当时公开条款、价格、两侧挂量和时效，实际结果按原件登记。[赛前登记和赛历回执](arsenal-city-preregistration.json)

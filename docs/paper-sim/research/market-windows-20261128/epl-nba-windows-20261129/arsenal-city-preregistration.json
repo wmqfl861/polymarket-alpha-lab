@@ -1,0 +1,30 @@
+{
+  "registered_utc": "2026-11-29T15:02:03.362852+00:00",
+  "league": "epl",
+  "fixture_id": "5795525",
+  "home": {
+    "id": "9825",
+    "name": "Arsenal"
+  },
+  "away": {
+    "id": "8456",
+    "name": "Manchester City"
+  },
+  "kickoff_utc": "2026-11-29T16:30:00+00:00",
+  "registered_forward_window_start_inclusive": "2026-11-29T16:00:00+00:00",
+  "prospective_target_utc": "2026-11-29T16:05:00+00:00",
+  "registered_forward_window_end_exclusive": "2026-11-29T16:10:00+00:00",
+  "official_source": "independent study store operating-market-windows-v1/epl",
+  "first_read_utc": "2026-11-29T16:11:00+00:00",
+  "independent_read_utc": "2026-11-29T16:12:00+00:00",
+  "calendar_table": "docs/paper-sim/research/market-windows-20261128/coverage-2026-W48-20261129T1420Z.json",
+  "calendar_table_sha256": "59eaacb51e25e95d0fd46dbd62cd77e40feff9168a2bff421e7dae05bce2bdb5",
+  "calendar_reference": {
+    "receipt_sha256": "f5dbc2da755a23fbc274aaab0ae0ae6e7de0e2090e569846c96e6381f997d0c7",
+    "received_at": "2026-11-29T05:14:01.274648+00:00",
+    "sha256": "ced4ed56500c1d9d6ac2362746fabcc710a8056a9d9e952049c8c14111b23aa1"
+  },
+  "acceptance": "Keep the first official study seal. Validate its exact contract and direction set, raw response, contemporary Gamma terms and fees, positive executable bid/ask and original source time. Record actual code and actual receipt time, including a seal before the prospective target, a recorded failure, or no seal. Comparative operating archives do not enter the weekly numerator.",
+  "expected_outcome": "unknown",
+  "measured_checkout_commit": "pending natural observations"
+}

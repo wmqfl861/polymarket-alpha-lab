@@ -288,10 +288,20 @@ def validate_batch(contracts, response, kickoff, slot):
     return gaps
 
 
+def scheduled_slot(league, kickoff, at):
+    """Start the single EPL forward book at the first tick on or after the window midpoint."""
+    slot = capture_window(kickoff, at)
+    if league == "epl" and slot == "forward":
+        midpoint_lead = timedelta(minutes=sum(LEAD_MINUTES[slot]) / 2)
+        if at < kickoff - midpoint_lead:
+            return None
+    return slot
+
+
 def capture_fixture(info, store, football, basketball, clock=lambda: datetime.now(UTC)):
     game = operating_identity(info)
     kickoff = datetime.fromisoformat(game["kickoff"])
-    slot = capture_window(kickoff, clock())
+    slot = scheduled_slot(game["league"], kickoff, clock())
     if not slot or info["league"] not in SCOPE:
         return False
     def slot_key(revision):
