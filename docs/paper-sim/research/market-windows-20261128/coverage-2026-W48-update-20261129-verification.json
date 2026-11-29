@@ -1,0 +1,1457 @@
+{
+  "all_three_complete": 9,
+  "calendar_references_by_league": {
+    "aseanc": [
+      {
+        "receipt_sha256": "001536207d382578785e35686be6e882d48abc27ab56439aa079bdbcdac22332",
+        "received_at": "2026-11-29T01:09:40.010788+00:00",
+        "sha256": "521482b7d1942a73f999422ed9ffbeb39f3975d160f49ea4a84d527adfdce906"
+      }
+    ],
+    "bel1": [
+      {
+        "receipt_sha256": "1b9003dc6e99c374d8f0336b42860b26eb1ded3a4e310dbe5f5aee4addf7b2f2",
+        "received_at": "2026-11-29T01:09:40.988492+00:00",
+        "season": "2026/2027",
+        "sha256": "c73e25485a4c8803efca04d93c4ef4869cab313ee9efb48fd9fa0c30e3fe727d"
+      }
+    ],
+    "bkbbl": [
+      {
+        "receipt_sha256": "c8d4ac9788845dfdff52a11c6fcae3b465aa6c49baf12822e3b331fe5197d1c2",
+        "received_at": "2026-11-29T01:09:42.028995+00:00",
+        "sha256": "c8f60539f91d1ea141c2ccfd5b27701cb1956b56152b9672c5688d7159c363e0"
+      },
+      {
+        "receipt_sha256": "fbfe04eac21144a11df2bacde83de01667156919df5b749b0dedcb16c213d754",
+        "received_at": "2026-11-29T01:09:43.981772+00:00",
+        "sha256": "aa1c298987fce6c554787f2378ff7e2bf48b39a758dedaf782e005fd05b0d139"
+      },
+      {
+        "receipt_sha256": "f9361e7b6f7f5a716e7760194a98d66acc26a743d669b70a81b5d27991ad5097",
+        "received_at": "2026-11-29T01:09:46.217138+00:00",
+        "sha256": "b1a373eb11a637c86bc080a4d2e8e069b93300a5a470cc65a7c3cdd44d3f2e51"
+      },
+      {
+        "receipt_sha256": "4c3141df9e62ead1364ac2bd59af51cf3b064e47d4ad4e78bdbe4582d1e0b555",
+        "received_at": "2026-11-29T01:09:48.249462+00:00",
+        "sha256": "dd1ffc7d6529b40460fd2ac6979b758aec27fe1e8747ed4d0bf38177186d38be"
+      },
+      {
+        "receipt_sha256": "4a90bbe82264da65122b228c5b03fe825825e4da02996efbabe5997d84f78aa8",
+        "received_at": "2026-11-29T01:09:50.468810+00:00",
+        "sha256": "9794f630f31a1385556d3c8a0836bf59683beb49c3476dc716a679e21ab09fe3"
+      },
+      {
+        "receipt_sha256": "c72f0e3fbf234a97d12b8745a58fa9a852c659a8e058d91ca03df63dc09a8934",
+        "received_at": "2026-11-29T01:09:52.770105+00:00",
+        "sha256": "3149155b62c5e526e7b5ac6975745fb27fd09fa0e77f050f1223b3c979a1e4e9"
+      },
+      {
+        "receipt_sha256": "54f500f7009b6039a1bb63a81c7610dea4f633a4aaa63f03ba792b24bbd734ac",
+        "received_at": "2026-11-29T01:09:54.673913+00:00",
+        "sha256": "fc4e35614c4f246c8968d90201263e66e14f21c8e23ba2962aaf8bf98b7df12e"
+      },
+      {
+        "receipt_sha256": "ac5239a8c5ea56bcee695f779594af075c24054765ff498c88204b606a7bff88",
+        "received_at": "2026-11-29T01:09:56.413478+00:00",
+        "sha256": "a21f0f99958de70a30770bfeabff0671ac65d303bb38722252811d79bfca3c99"
+      },
+      {
+        "receipt_sha256": "f45d5cde15b57bfbe2782a6f965d66e272694f6ab534ee83988002805e785029",
+        "received_at": "2026-11-29T01:09:58.679929+00:00",
+        "sha256": "00a9235078014fdbeb6fe05c04278230287997f7e8b1f13ed52acb15c7fefc23"
+      },
+      {
+        "receipt_sha256": "8f594aebe15e12b076429163b9e2d5dd1bdb3ff266d19ac39f203a1b8f384f0d",
+        "received_at": "2026-11-29T01:10:00.925156+00:00",
+        "sha256": "c398852a92877ad8fc804a02a30b3731ee5b83455e9b19bae4959088015f5be5"
+      },
+      {
+        "receipt_sha256": "d48762c72527633fbc7c76f273be2c30a37891af0377577863a51ffb9bf894f1",
+        "received_at": "2026-11-29T01:10:03.168263+00:00",
+        "sha256": "0e66e237235edc59eda38dbac5f0312866f61434f44a270365253b7068c3a812"
+      },
+      {
+        "receipt_sha256": "20e0d8f1672b75db8817a635245eeaf208f2131007fe9a3156d5f3eb9a543152",
+        "received_at": "2026-11-29T01:10:05.455236+00:00",
+        "sha256": "8a960ff7d1798a2f2e9c6144baad39d307df7277c8fa2bab8793a5c79ba2f996"
+      },
+      {
+        "receipt_sha256": "435760a34d5cf477068973cfd9911e9ea8cf3326f4b0e86366fca03813e588a0",
+        "received_at": "2026-11-29T01:10:07.789219+00:00",
+        "sha256": "8b1c9d8368528467cdee378c05497acddf7db7263a1f1c81ab301604553d60d0"
+      },
+      {
+        "receipt_sha256": "c8b776e99f2ceaa77eab6b98613e45000d63ec3fe0a8b55b806b17182930c8fb",
+        "received_at": "2026-11-29T01:10:09.545337+00:00",
+        "sha256": "7cdbc069a7b1f9383a5cc283143d806a0be79208a89064a77a585b653057fc49"
+      },
+      {
+        "receipt_sha256": "2ab0f39faa77c37f73742163eec120325bbf8e5e6849626d41a41c26eb76f960",
+        "received_at": "2026-11-29T01:10:11.423305+00:00",
+        "sha256": "f096c7e56ea9aec6a3e4874e68336d844f77b466d17e976daf216849cc8d36e0"
+      },
+      {
+        "receipt_sha256": "a62ea1a6b231040d1bbd88cc6dc96e42f26df31e0ebc766ad3c9e98f0e74698a",
+        "received_at": "2026-11-29T01:10:13.675281+00:00",
+        "sha256": "115c0e31794ecfbae236b8fdb933057e489ab60bc3072e340a92994de1bb6661"
+      },
+      {
+        "receipt_sha256": "bf6b83959a14d1e9b99b15e309c790e9d2c1d306b01acaa3bcac1f6a0c4d14fe",
+        "received_at": "2026-11-29T01:10:15.965592+00:00",
+        "sha256": "bed2e46eb9303c7f981a0dcdd19f262102e9bc4b8f929668ca4737656f1a7418"
+      },
+      {
+        "receipt_sha256": "e7e130a347f2be0c9e1e47a492ccfe8f852fa6f6f2db3efb17d81dcca6e193a5",
+        "received_at": "2026-11-29T01:10:18.302082+00:00",
+        "sha256": "590c993f26db796e47ad82f1a27dc4eccf1f303b79523f45f6f2722e0ef59de0"
+      },
+      {
+        "receipt_sha256": "17d5d4b39b8f6355381cbf71b2ab6654bec1e95e6cc86b7288c128e2f6a88422",
+        "received_at": "2026-11-29T01:10:20.021244+00:00",
+        "sha256": "2cf1c83a1d40635d71d40993164e50b52153b3eeadcd693385f31b1e841ca47d"
+      },
+      {
+        "receipt_sha256": "cf8b2af6246549a456d23664caceba493d90481c5b4783c72955da02e9dc6d56",
+        "received_at": "2026-11-29T01:10:22.335080+00:00",
+        "sha256": "81bca2c84c98311dc662b847b2121d9433e793ca2fbb27fa0b8f136f68b44bb0"
+      }
+    ],
+    "bkcl": [
+      {
+        "receipt_sha256": "09545899ed1a041cfbff404046091a1db531126386c2d2b577518185ceefa69a",
+        "received_at": "2026-11-29T01:10:23.916690+00:00",
+        "sha256": "2ee9112242f521ea0df64c6c39746ccf82bcf121733472e7abfea9c086453bf7"
+      }
+    ],
+    "bkeurocup": [
+      {
+        "receipt_sha256": "99665ab99d062fabd79cc947cbf466bdb8a883e007a9ca46498eb1eb18fb62f7",
+        "received_at": "2026-11-29T01:10:24.386864+00:00",
+        "sha256": "3f70808e04db5863b570630f12a1ba3c1862f8175651a628f3bc429b0c2995b8"
+      }
+    ],
+    "bkfr1": [
+      {
+        "receipt_sha256": "b9daf7a0032917728274a35731b2cc78a1ff484241095c5eeedd3d952d7d40e5",
+        "received_at": "2026-11-29T01:08:24.229335+00:00",
+        "sha256": "2258e2206e4c8569fa1bcef7bc955dc276e85eea900c35f73006da6193dcb475"
+      }
+    ],
+    "bkfr2": [
+      {
+        "receipt_sha256": "436f601032b7211b558ee2f3bdfada50434f7b15618076472ece641e794190cc",
+        "received_at": "2026-11-29T01:06:24.489943+00:00",
+        "sha256": "1a5374ce4b1ed959cba19a1d1ae9303d38f5d93609c4408824cd5641a8c591d1"
+      },
+      {
+        "receipt_sha256": "92e08d64eeffab556e259590ded7e334a1e39941db96cdeb2780ab16d9628b80",
+        "received_at": "2026-11-29T01:07:13.919776+00:00",
+        "sha256": "b65c46b775718a36b725a41c0021ea75642e61b6ce3dd55f8c1e0336da231b08"
+      },
+      {
+        "receipt_sha256": "faed560987bb298c6a5aef8b79347b1661a1b991bc39d678e9f861fe6cf15ef5",
+        "received_at": "2026-11-29T01:07:15.384339+00:00",
+        "sha256": "cae28b051b43feeb4d1717e1dae81386767bfcbc6308106d8712da09821d4a5b"
+      },
+      {
+        "receipt_sha256": "337ef32f45ba2beae57e49c65c5ca793eea80d366f8a85ed08ed8b9dac53980f",
+        "received_at": "2026-11-29T01:07:16.838571+00:00",
+        "sha256": "660fb1e21091f6c855c276ca4bcfc90451f47f7d1824b857d3fcbf8bf6ffcc36"
+      },
+      {
+        "receipt_sha256": "0d1a03c8c1a265b228148bc294ba58ed7decf59e7e795cb6ea182becf1d6bfb7",
+        "received_at": "2026-11-29T01:07:18.464498+00:00",
+        "sha256": "f33ee6281c3d0699de87d966205e3a7f2fbae7c97fbc986ab9ee2ad45344e746"
+      },
+      {
+        "receipt_sha256": "25fa702e3291a16b08bb81917651173fd78a73ada1271c9e70ab627a5e8dd25c",
+        "received_at": "2026-11-29T01:07:19.868614+00:00",
+        "sha256": "68bb8e418132627ded3e14068dfdc1799f8e3701b579bff5b7f636ee5ab2a036"
+      },
+      {
+        "receipt_sha256": "8927bb40ec72a5bfd65bd060d1b9450193efe2a0a71dd1008979a52974f9997e",
+        "received_at": "2026-11-29T01:07:21.346356+00:00",
+        "sha256": "7df9735bc4d9a968ef310149a0891135d09ffaf270c07cc8a09765c91a074006"
+      },
+      {
+        "receipt_sha256": "257a8e1c272767cd05d65ebfcb315cc593211c2b7c9f97da307fde7db13226d5",
+        "received_at": "2026-11-29T01:07:22.824769+00:00",
+        "sha256": "cd632235b66e587db7d003cbc2211e903a3f75c719547cc65ccd90177696a9e4"
+      },
+      {
+        "receipt_sha256": "756d1e03bcf4dd1aa9ae3005a2006092326503d51e716cbf4fa7e193d7c64066",
+        "received_at": "2026-11-29T01:07:24.192702+00:00",
+        "sha256": "944c0305015c816cc7d694d8cd1030cf4f1deebce9dfbc50d8627af8448c2376"
+      },
+      {
+        "receipt_sha256": "21b90d16d891bf51b8c718522507eb6e18d92bb66f40ea33e8b460e311e17c2e",
+        "received_at": "2026-11-29T01:07:25.580680+00:00",
+        "sha256": "7945ac47e0fff64d2d64130fe80ac367f70ab4f8d4ca746c761a194f6ac3eece"
+      },
+      {
+        "receipt_sha256": "736064fca5bebb91e653f68226c985791542f86ba7a38c257af5630e4cd3ac71",
+        "received_at": "2026-11-29T01:07:27.016067+00:00",
+        "sha256": "0d12cc6daae4a7ffd17d4ef96d1bb4062e83a869123dec04c4d560671062e23f"
+      },
+      {
+        "receipt_sha256": "8805ce2e8e5181ad99ee8e0c9d60386963d6a668928bbd174d924af4cebbc480",
+        "received_at": "2026-11-29T01:03:53.625331+00:00",
+        "sha256": "47020d927c019d7ed556878bec0041e9bc405dfef698f3dfb8f8bc89fda83f09"
+      },
+      {
+        "receipt_sha256": "eb89267394aee82b7d32e233516bf974ecc3078a1f69ceb0a9eb7f5ab3905257",
+        "received_at": "2026-11-29T01:07:28.445081+00:00",
+        "sha256": "16a74a96f7f99583811eba08ca25a381499fb9ec540696a90c8989dbb1648759"
+      },
+      {
+        "receipt_sha256": "60435951f0d766e11bb2902c252e0fd3351af40af064d6793aacce9eefca0583",
+        "received_at": "2026-11-29T01:07:29.899226+00:00",
+        "sha256": "9468f32cf0f47c874c20f305caf8457d654442c8359a3eeff89257bd90fa223a"
+      },
+      {
+        "receipt_sha256": "f9ff5ae38365c94ed2b19853c006105f4db93fd7b4b6d6ebbe90083ec7b5dd9f",
+        "received_at": "2026-11-29T01:07:31.007633+00:00",
+        "sha256": "51a6bc18d76d4d99884e3c3ccb3a6b72e240e6846e2501e61880b30e24e50b56"
+      },
+      {
+        "receipt_sha256": "b691ea680a522d2395df59aeacb50867df427758f6c9f1e6891827ab9d872ca3",
+        "received_at": "2026-11-29T01:07:32.104367+00:00",
+        "sha256": "efa08af93a9677e2b547e1eb57fb70353f76d5029ebe3f073f9a259ac34318f6"
+      },
+      {
+        "receipt_sha256": "f89a53b08fc9016999b2776d6a0e9ee93c64e3b52a21e36b44993c00cf5c77d2",
+        "received_at": "2026-11-29T01:07:33.204635+00:00",
+        "sha256": "099568c6e60fb9cce3c351ade3ba53a27c7a8c29b0399d7bfbc56b19d0a7d96e"
+      },
+      {
+        "receipt_sha256": "fccf1d163055d8e0e6f9816085b9a5abb58eaa32d499e091a24040bf8b4540c9",
+        "received_at": "2026-11-29T01:07:34.320390+00:00",
+        "sha256": "3d2d664d6ae0c800a091937dfed90ef0f8d8674a04da66a0ae65ecb5b133dbd9"
+      },
+      {
+        "receipt_sha256": "77a0a003616e3787bf4bac36573c95006fc60c7b76ccc22ad7fc77b26ce1c2c1",
+        "received_at": "2026-11-29T01:07:35.384860+00:00",
+        "sha256": "2060f9fbbfd912667e3181c8eae3ea7eda8ad01f1f3bf6d423706d4e87fa66a7"
+      },
+      {
+        "receipt_sha256": "dd5274ee599d1b17f9b4abdda7a408bbf2b5a3c71fccee75c2d7c544b37ae3c3",
+        "received_at": "2026-11-29T01:07:36.481413+00:00",
+        "sha256": "954f7ad95a2100e04cefafa126e061ec0ce19a3078d6bbcd1bbcf47e13595c12"
+      },
+      {
+        "receipt_sha256": "8300ea95856b9914477815e4482ad374162e66ca0a04e3e5974349960374eca7",
+        "received_at": "2026-11-29T01:07:37.540285+00:00",
+        "sha256": "4245ea015617525767eaff2475384b27404ec655c8fe4dc9b397c156456faff5"
+      },
+      {
+        "receipt_sha256": "35ffc74bb45b9b7ed67694b13e0190801594c104502b4679298a2f9d5bb2ba1d",
+        "received_at": "2026-11-29T01:07:38.664488+00:00",
+        "sha256": "61d5249a8aa655967a8d492d304ea1c83fc6ab17f408911f3980fd98d5fa6520"
+      },
+      {
+        "receipt_sha256": "39c51c6764f5f0703565f25a4320cdb1999adebe648cac0b6717cdc49934e637",
+        "received_at": "2026-11-29T01:07:39.726271+00:00",
+        "sha256": "464b5a8b8eabc61310a6d1264c5846ac6361e480c0868e552e8b191f0e44acc4"
+      },
+      {
+        "receipt_sha256": "6c72b17d9d24ab80eb513811705a2fed897e655d2c0f8984353a8c48e336935d",
+        "received_at": "2026-11-29T01:07:40.851499+00:00",
+        "sha256": "18865a4c3d98e1b951fc789cb2880d2e8582cc0cd4bb2c9a3d6658acc95635b0"
+      },
+      {
+        "receipt_sha256": "ec18f898dcdfbae521c0fe3a7d8777bd0a2a16d82e467520a70f350bf13b59d1",
+        "received_at": "2026-11-29T01:07:41.937187+00:00",
+        "sha256": "2752b408673452ada8697f9cfc8cf707cee0e97970d09971d58fbe9532724b29"
+      },
+      {
+        "receipt_sha256": "414aed29c7ed022ec16292e21f6fbfca508930b3f765d0f1c5ec4c009a22d483",
+        "received_at": "2026-11-29T01:07:43.093155+00:00",
+        "sha256": "9489cb59d2ed740b50c711530708700f5d4407e09d6e99fb81bd27fd74939c5f"
+      },
+      {
+        "receipt_sha256": "9e3d62a45c5e374e10ade78b8dbd113dbf90a07baf64e4852b055f9a7eb32d40",
+        "received_at": "2026-11-29T01:07:44.163345+00:00",
+        "sha256": "fac76029a738cf89558d46619c06fc1d1397fe60187f7dd3aea561fceaa556d4"
+      },
+      {
+        "receipt_sha256": "45b8a343e4f687aecf2ce2509b95782aece8836b28b53beb65b15681360a23e6",
+        "received_at": "2026-11-29T01:07:45.253656+00:00",
+        "sha256": "1705be7c101f814fe4ae028b69b1505d13b6609998858762eac27ec1c1471dff"
+      },
+      {
+        "receipt_sha256": "ff2ecf9b07c842b83d9d8c1919144148841ece77224d0e446f6ac9baa2ca4336",
+        "received_at": "2026-11-29T01:07:46.364233+00:00",
+        "sha256": "32167c4e5f516c0cefb62c63bad6f5bb845fd518fd62540b8fd83b3a88217f4b"
+      },
+      {
+        "receipt_sha256": "791bed1e2d6577710c2d6781ae5ebbc49daa394e3dd4b517034cfca0392863b3",
+        "received_at": "2026-11-29T01:07:47.475434+00:00",
+        "sha256": "2467d16696e1cb03456285bb896e7a985b3f418757ed544ca1963605eef9a836"
+      },
+      {
+        "receipt_sha256": "fc8595fcc76af96b96aa7140f021df0bede60e9940c72c08442b1629265d1433",
+        "received_at": "2026-11-29T01:07:48.599377+00:00",
+        "sha256": "57ee604f00db25106b8b76c97d2d48f0831f3c6cc36a38726bb7516e2c44d912"
+      },
+      {
+        "receipt_sha256": "53a6c42a3c6febc1606c4051d3ac724dacede8432897f3c0d6657135a823bc36",
+        "received_at": "2026-11-29T01:07:49.744023+00:00",
+        "sha256": "491688b3719062e468f28685bdbb342582b794ad103b6effcb3fba9c53d28958"
+      },
+      {
+        "receipt_sha256": "129b798522cf94779a7c17d2160ae1e4b182fc3a086bfa6a8dc7c6bc24afd1d2",
+        "received_at": "2026-11-29T01:07:50.862770+00:00",
+        "sha256": "c44a9334b6d167fa93d9834fe559c5b3bff6bffcae18310a9804128c80d77562"
+      },
+      {
+        "receipt_sha256": "898b53384a35db3ceb0f5e1026500e674e4a4a7fad18fe4b9ad0453fe2a6d427",
+        "received_at": "2026-11-29T01:07:52.027943+00:00",
+        "sha256": "57ef90ce547e0f84a98c96652835f06b72ad7592dafb0f98a7402f61e72f2e7c"
+      },
+      {
+        "receipt_sha256": "ec38ebfb6653df9e4d01c3f08194c1d24f495595a3c92f0c795953e0974b04f5",
+        "received_at": "2026-11-29T01:07:53.126447+00:00",
+        "sha256": "ba7c03f2e3a48444539c850523708e1953fd606d0a09d3ff8e78d1748079f7fc"
+      },
+      {
+        "receipt_sha256": "1ee1de794c68e27346fa5ed70ef9bdc1ce96f51727f73da199e768be4d7e11c5",
+        "received_at": "2026-11-29T01:07:54.224615+00:00",
+        "sha256": "9e4c9901dadb28d1f4dae1cf7eb2faed52e4f68bf10ebf67890d6c26c2c24aab"
+      },
+      {
+        "receipt_sha256": "39aec6ae9723d8f81b1231c07a0dedbcf3741e37acfc4a5b84d80c854761e0c4",
+        "received_at": "2026-11-29T01:07:55.308215+00:00",
+        "sha256": "4517c97238740fd78cfb471de21820b128fd08b31cd35c97090165898eb87342"
+      },
+      {
+        "receipt_sha256": "1a81947a3c2448bde483acf85141eef0e361f850eed9587b3a0898ce9b2a4cd1",
+        "received_at": "2026-11-29T01:07:56.386571+00:00",
+        "sha256": "f828d56b87bb8fb0832077f7681b53f9be8f3f3d235949bd1fe53ad669a24d03"
+      }
+    ],
+    "bkligend": [
+      {
+        "receipt_sha256": "92321e8a99377444faf44cc3727969f392ce4953afbc714ae6d6affbf39f0200",
+        "received_at": "2026-11-29T01:10:28.619443+00:00",
+        "sha256": "9a7f1d48ce8dd594612bbd52f466caf08972295fede22348e0e30b50e24ec2ff"
+      }
+    ],
+    "bkseriea": [
+      {
+        "receipt_sha256": "ebd924cfa729ad27a4d07ea3d1b2d801ef5caee0085c691e9f22df9df6abfa5e",
+        "received_at": "2026-11-29T01:10:29.487358+00:00",
+        "sha256": "7ac672b87c62e5193904dc7da7bbf78ee66f2942c135d76d0407275e66757178"
+      },
+      {
+        "receipt_sha256": "84830249d93a40c164bcc49a910ae0de33939cf58dc38acbce5e09b60ebe064c",
+        "received_at": "2026-11-29T01:10:29.846211+00:00",
+        "sha256": "5e5d1547ac37606dba5ac7b0daf80362c3113c8ac46cd78b9a0e182b7f6cffb4"
+      },
+      {
+        "receipt_sha256": "78c57ed4dacfa15af2ada6b58293f1e3aafcd539bda33c1a3ec5d190ccb0a7a0",
+        "received_at": "2026-11-29T01:10:30.203037+00:00",
+        "sha256": "99cabc3e35b07eb3f5326b628ebb9ee24543db0c55036f8123dff1f84633cf4a"
+      },
+      {
+        "receipt_sha256": "11f161cb71c9cf370a3afb3d40e82fba2516fb5e58ee48429e8c7c43c05caed4",
+        "received_at": "2026-11-29T01:10:30.583883+00:00",
+        "sha256": "4c8ea0a67e079a77c9cc197296c97d063daff3b0176fe7eb4e432365311cd4ca"
+      },
+      {
+        "receipt_sha256": "d04a471b5dac69cb2482acb51cb9dcb270930a22fc3a32b7b2cd3b9e7091ee36",
+        "received_at": "2026-11-29T01:10:30.938869+00:00",
+        "sha256": "b900844b5a5b54b4bc7d8560c506832a56ce8777cf7b7593a3ad88039ebec389"
+      },
+      {
+        "receipt_sha256": "7714967ff3a3fe8257b279fd90b48a5d99b87a325ab6fd956cd042bac01c1461",
+        "received_at": "2026-11-29T01:10:31.332902+00:00",
+        "sha256": "79f91914195306793a172e52eb21cd5981f623b43b00c4ae2796f1869e5f43ca"
+      },
+      {
+        "receipt_sha256": "7863eb6bdb7c35db107d2fcfd9ebeb644da92f4718bf3d01560777c6221c7b11",
+        "received_at": "2026-11-29T01:10:31.722776+00:00",
+        "sha256": "bd8c90ac1e563c7da05206108a0dd5fc77a3580f5738e9d6c20423fb2c8ae704"
+      },
+      {
+        "receipt_sha256": "643816605d80acd21da15b166dcb0fa886b7f8c3d3e98ac3b91b3042875654ef",
+        "received_at": "2026-11-29T01:10:32.097303+00:00",
+        "sha256": "44ad55b1f17a118641b22e8f647b112679ff86ea42144cc3eeea00b9cf6d1939"
+      },
+      {
+        "receipt_sha256": "76d767061a0020fe815c47e44587f1c75fcd615506d6d5e295ea6b286964a3bd",
+        "received_at": "2026-11-29T01:10:32.447020+00:00",
+        "sha256": "1e48bc79d82c8423c4b2686889cf093c128c40b23f997ae54de41b3d3bc26a55"
+      },
+      {
+        "receipt_sha256": "ff19ed20dd12b4183c139fc6ac397e667d38033f0bd938720075283702522fa5",
+        "received_at": "2026-11-29T01:10:32.819988+00:00",
+        "sha256": "b230ce2fd4a1e75ff2a23c652f80298b4486fcbf7ac696c7882b1c2fc984048e"
+      },
+      {
+        "receipt_sha256": "438bbe3f5815b2d5561b3119a3c830d789ff1b0072f7a7f60debcaa17460b0f7",
+        "received_at": "2026-11-29T01:10:33.191801+00:00",
+        "sha256": "5e5d1547ac37606dba5ac7b0daf80362c3113c8ac46cd78b9a0e182b7f6cffb4"
+      },
+      {
+        "receipt_sha256": "068fc43548c033d446173a0bda760ec3cdcffca9d9ffb2b202c557863179c5ef",
+        "received_at": "2026-11-29T01:10:33.578804+00:00",
+        "sha256": "11c3ab849c424f457f10b67001a78022a453848ac0dca1f111ab5fe5d0c38bf2"
+      },
+      {
+        "receipt_sha256": "98f3e4390f94dd498ccd6538f16c5c4a339f1a5d2a958314b7befda122fedd73",
+        "received_at": "2026-11-29T01:10:34.000353+00:00",
+        "sha256": "8bd78aaaecf1f62d21f905b84955fabcede98f25f90d45b9e2d86f1ae17b5a22"
+      },
+      {
+        "receipt_sha256": "cd6579faaf21ab21185e47ceb56dc100630c2a2f110176b59a0dff031c39c4ac",
+        "received_at": "2026-11-29T01:10:34.360901+00:00",
+        "sha256": "8efdcefc3c9a9c2248f321d46646fa85287515e1555a25b67d35cf45d0d5341d"
+      },
+      {
+        "receipt_sha256": "2697d7843c850455c8daf77369d98435799407c8f43c09e4413de5f852ab015a",
+        "received_at": "2026-11-29T01:10:34.709367+00:00",
+        "sha256": "dc3cc4c33f82c58ece70688b545c4899d8ec59d4097bb8357f1347474c10a5ed"
+      },
+      {
+        "receipt_sha256": "ebb256f3d43f4c0dcc8c9ed340cf0eb1537264439e609dbab4a58f1e6fc0694d",
+        "received_at": "2026-11-29T01:10:35.060574+00:00",
+        "sha256": "1a2f270dfc9d3ad32e74173c66d572ef536a22699bbaff0667ea266bcd7ee764"
+      },
+      {
+        "receipt_sha256": "4ad319b956beb9ae6c236928b81aa01e12bece4393899e9931a69474fd79420b",
+        "received_at": "2026-11-29T01:10:35.465595+00:00",
+        "sha256": "f10d02de4f63f1f8b12ce56bd316d0b2e363e373cd21d4db0449b5edc8f4845c"
+      },
+      {
+        "receipt_sha256": "4dc04f2acc30c0573e4e6274c31fc0b5c5b5463324a9c50b06845bc7a6aa9b7e",
+        "received_at": "2026-11-29T01:10:35.819079+00:00",
+        "sha256": "48c4234e2c9e67dd8b3d428747db9406531abfb28b8b61e69be3c8e4b6e93c83"
+      },
+      {
+        "receipt_sha256": "ff674aa51bf97ba5542a4db5bb46dc3609c0bf62dafde500e294fc4e89daf563",
+        "received_at": "2026-11-29T01:10:36.180400+00:00",
+        "sha256": "9ae8ba5adc0dbead15b1cd587a8d45d2a16bc7743e4463a3e2ab31270323372a"
+      },
+      {
+        "receipt_sha256": "5ca772352c9adb9a6cffee7d86ffbcf944d8956db66ebcc63c3a8172bc4ba5b6",
+        "received_at": "2026-11-29T01:10:36.529902+00:00",
+        "sha256": "a2f2048b3e06cee3a61f6fbca05a92c410c4c6d31e60fd0f010f7980e216f5d7"
+      },
+      {
+        "receipt_sha256": "b338d2ef41166b695e59bb3760b854d32f38314d2bdf8c3fb7a260be4e4e7628",
+        "received_at": "2026-11-29T01:10:36.891139+00:00",
+        "sha256": "63999da53fcbd012043412271e23ff05fa5aa65714bb148c9a6cdd29188aad1d"
+      },
+      {
+        "receipt_sha256": "858300c65e4837237603e703532c06edb62755d957010ef03daf82db9d43602c",
+        "received_at": "2026-11-29T01:10:37.236010+00:00",
+        "sha256": "150e9763c343d6a02c7ac75c4f6dee34d0b7c998389155c1227f6f772e29ce5d"
+      },
+      {
+        "receipt_sha256": "3c1399f80fdef39b4097489709b54f9d78fc182ff1e40eb45d1b5e719ebe2c9e",
+        "received_at": "2026-11-29T01:10:37.587264+00:00",
+        "sha256": "38d1adbcc7110ea0e37b3ca3448d5394eb8db6c57e6c09f7954b5f778c076045"
+      },
+      {
+        "receipt_sha256": "6a32b857d36a82b8acffede1d382367699543f1b723b3e2e6a7fe84c058b241b",
+        "received_at": "2026-11-29T01:10:37.935866+00:00",
+        "sha256": "30afe7fcf68c1e3c23c37c21f42d7ac7394ea3ebcf53b380d1f3145e11adea44"
+      },
+      {
+        "receipt_sha256": "264403e9c67efd9c85a4f2a9a05572ed029ffe507c37104fe59e83fc63d07c5b",
+        "received_at": "2026-11-29T01:10:38.287769+00:00",
+        "sha256": "286cedcb5291312606bc25707f82c2b4311230a5679536256fac6be17978223c"
+      },
+      {
+        "receipt_sha256": "405c6b135505ec6f62eb81052d646b5909d57f46aecd3345968957c5112e1391",
+        "received_at": "2026-11-29T01:10:38.651787+00:00",
+        "sha256": "fa22656efb3dc9b0ded5b5479cfb72ba884f7b9f17d664a00c3ecdb176568fb2"
+      },
+      {
+        "receipt_sha256": "1445a66086cb07d1ce709ad9c7ac28ebfbb32531077c67685215e3707b1e97c5",
+        "received_at": "2026-11-29T01:10:39.001323+00:00",
+        "sha256": "9dc0c5945ba9a8ef3104579c9f6ab2f1bd4a00b4b494483c445005a943d6ad72"
+      },
+      {
+        "receipt_sha256": "f2f4ff73762aaf48367685718f24bdfe7807023f3eedc8a4f545031762c0a2ee",
+        "received_at": "2026-11-29T01:10:39.389919+00:00",
+        "sha256": "bb2d272401651a3bd1ffa79538972c0a8617f0179adc3078e07d2b9973820604"
+      },
+      {
+        "receipt_sha256": "08656ab4f26081c8b63ae6638fe70ac6666e0bff4a1c3e1ada8db8d17619af20",
+        "received_at": "2026-11-29T01:10:39.776042+00:00",
+        "sha256": "a80eba1172e95ee15d9fadcdeac5d2d4bd589f3db5ac899e25107a73368049dd"
+      },
+      {
+        "receipt_sha256": "a414d8e86599ceb014d612f2bb0a800331befb98753f329aeb54e1c2535f0b88",
+        "received_at": "2026-11-29T01:10:40.147462+00:00",
+        "sha256": "bdf8743dccab5e04aae97ae0b94f09ebb2dff66148cdbfee50aa9d4e611df9f0"
+      },
+      {
+        "receipt_sha256": "9b154861f6f582a9412087b04a8f3b581fb4666f2deab9d9ad02eb42be2304cb",
+        "received_at": "2026-11-29T01:10:40.549855+00:00",
+        "sha256": "c244aa4f84c1c5c80fe2020e22372ee03c1e0dba92a62b100e83ab20b899b4c5"
+      },
+      {
+        "receipt_sha256": "f7b0f7042cc4404efcd994eeab82abdacb21e34cd56b87fd0731e099127ac54f",
+        "received_at": "2026-11-29T01:10:40.918115+00:00",
+        "sha256": "2d7ceed81fed19532acc4470d1e06859ccfa1ce7cf4c4bd614761a24dcaa7806"
+      }
+    ],
+    "bkvtb": [
+      {
+        "receipt_sha256": "0ec5b3b00209e5a9d9d379efb3465ac04670d8a23d27d7a47412922ba6f7fd84",
+        "received_at": "2026-11-29T01:10:43.020339+00:00",
+        "sha256": "f4f1475dcac7efa49a6021ae10740716113ac9240e7c9f567c1184001d331dcf"
+      }
+    ],
+    "bra": [
+      {
+        "receipt_sha256": "28b71fda6d0737107d79f066153ffb09d336c288456d43366d66985a38c65e11",
+        "received_at": "2026-11-29T01:10:43.971802+00:00",
+        "sha256": "6b191ab9dcac6d3ec80fbb6370197202996bd8edf25f23b2a6380d76232a8fe9"
+      }
+    ],
+    "bun": [
+      {
+        "receipt_sha256": "e2466dc3aec62e07692e5de65808c6dc8e9fd76a0feb6b6b50ccd357ee33f99e",
+        "received_at": "2026-11-29T01:10:44.854807+00:00",
+        "sha256": "d628dca1d985c913ce0a71e77494a05d697da173e2dba8ee9830617d3e52eefd"
+      }
+    ],
+    "cbb": [
+      {
+        "receipt_sha256": "297996d7175398655dae1cabcd14438e05f5058d2ee9037964ddf799a909ca50",
+        "received_at": "2026-11-29T01:10:45.767267+00:00",
+        "sha256": "ab4a36ff6866fe25e41ba3c623553cfd47efc47b1d5221b5420cf42f7d5f591d"
+      },
+      {
+        "receipt_sha256": "e13590ca65a799859511f329e5587f6a31329e43fe96f187a2be06c62b052362",
+        "received_at": "2026-11-29T01:10:46.558498+00:00",
+        "sha256": "8f0986a5101cf6815d9024b1488b535ec4b22e19edd496bb99441678e77a7c93"
+      },
+      {
+        "receipt_sha256": "a11cc2a41cb859a46e53a7e694e758bc2bf99b5e0db83740ad32e2189e64fbc0",
+        "received_at": "2026-11-29T01:10:47.452777+00:00",
+        "sha256": "a4c34e2a5f7ab779700ff788f1c3b2ad822a7aa53783a7942311bac0c3c8671d"
+      },
+      {
+        "receipt_sha256": "c099a3bf46051b50357338ffb01d7e4742a5267cbf93e02bf45423cf1ec39726",
+        "received_at": "2026-11-29T01:10:48.351686+00:00",
+        "sha256": "3aa594ba20914256d86059d28cb05ceb4c844ad039ad84db5c97f61e10d6e82e"
+      },
+      {
+        "receipt_sha256": "d396a98952f6d77f2d79517069667d8a7ad3a0056784f2fee37b8906bba82854",
+        "received_at": "2026-11-29T01:10:49.135064+00:00",
+        "sha256": "e4993bc4eb20d5bc7d2af1943a33a71bfcbda887b9c28af02bfdef5400ef1f55"
+      },
+      {
+        "receipt_sha256": "1200084eabdc47e0f4c749d25a93f07783a733401767531fb6c8e0eb23b0a775",
+        "received_at": "2026-11-29T00:57:12.303228+00:00",
+        "sha256": "8f15fc463b11e11d316370034ac9bad34ae00e54e93cfc811c5936f9e12b7a0e"
+      },
+      {
+        "receipt_sha256": "98fb4b5693cc5960e08a6f87d58ba6240646505591482387a6f032ca8b90100e",
+        "received_at": "2026-11-29T00:57:13.164412+00:00",
+        "sha256": "626c30b09e93532a9fec984c47b618279aa822ae51ae44190b83f2059554511f"
+      },
+      {
+        "receipt_sha256": "57aad68fe43160e221732d29a459e989f96b92ddd8898cb8ca8026bea34b3e8e",
+        "received_at": "2026-11-29T01:10:50.156940+00:00",
+        "sha256": "a5a43c768da86f69639feb57224fd22e72d2178215242fecc69f4725c7d7f13e"
+      }
+    ],
+    "col2": [
+      {
+        "receipt_sha256": "bd0818848724c37dfd595863ac62fc6ea2ac89ecef69b1165944503b98bf64de",
+        "received_at": "2026-11-29T01:10:52.149118+00:00",
+        "sha256": "2ecc10e9310233991f37ee70de92bb5300b027aaa3b0684fa97746d0f0266c1b"
+      }
+    ],
+    "cwbb": [
+      {
+        "receipt_sha256": "a7326ef987099555498eed9cf434be94d782f436e81f72654cf7529ddffb576d",
+        "received_at": "2026-11-29T01:10:53.026100+00:00",
+        "sha256": "beb04865a3a17286ef27d8971cd9c7390869c88d77beb0e8cd2b2a4eeb01a5bb"
+      },
+      {
+        "receipt_sha256": "f6b3175c8946ed35710741107fd56a5c7608474559fa075215463da90a5c7c3e",
+        "received_at": "2026-11-29T01:10:53.963172+00:00",
+        "sha256": "c911fc9bfe8c6b1164ada9a27ac4801ecbeec9e5727b428b1d58253167891e4c"
+      },
+      {
+        "receipt_sha256": "d7a558fa4151267bd56cb69e456129d64add3dbe96fb1fc7459ead5472344e01",
+        "received_at": "2026-11-29T01:10:54.829388+00:00",
+        "sha256": "db04b1a5150d2cbe9d3a68eb7cde96f6826b2698a72447cbdaaa1fa06a821e82"
+      },
+      {
+        "receipt_sha256": "55417cf360f7e65145db8b70b52e7484176289eeef76c0bfb97599bb875e0d5d",
+        "received_at": "2026-11-29T01:10:55.688587+00:00",
+        "sha256": "df55820106f48952f31c2e79524afc76639c7588287bfbbf4f2a0602f3fbec40"
+      },
+      {
+        "receipt_sha256": "f07ff266c781586792317869781825b88cd2301a9a753b18a5e802b9b5c1ac81",
+        "received_at": "2026-11-29T01:10:56.441003+00:00",
+        "sha256": "7ac182adfed354b5655d1f82bdd2efdda73474fd4c534089e5fe12747baa2871"
+      },
+      {
+        "receipt_sha256": "f7abe4f05717941603cc83362a1ac9a8211271bc0a3c3610bc25633c51bb428f",
+        "received_at": "2026-11-29T00:57:13.958454+00:00",
+        "sha256": "a7295c31762a70ff6451d1d297508131277c04064727f04d0044f5313a006d92"
+      },
+      {
+        "receipt_sha256": "8b136242ff024e2f9d867794c0b75e9d4675039d1b7c5d7b6b0e761366a18645",
+        "received_at": "2026-11-29T00:57:14.802782+00:00",
+        "sha256": "9bd4e27a16e484717bcbc1ebfef07f840eed71316d58474b4dfc19afeed7241a"
+      },
+      {
+        "receipt_sha256": "654f3a86cb0732e507ed1594a2065e9f95485beb58c9503968f35421613e9f43",
+        "received_at": "2026-11-29T01:10:57.446635+00:00",
+        "sha256": "d6ef3cf85d494b7a9d6c3ee9344dde1b221b88b3bd88b0b247ab8653494138be"
+      }
+    ],
+    "elc": [
+      {
+        "receipt_sha256": "2ac58fb934f0688d6b5ac251b82a6cd3a82dd68a6e20d59f72d09a0564d51681",
+        "received_at": "2026-11-29T01:10:57.752648+00:00",
+        "sha256": "359a60d67f9773e4839f0f581402e2c2cc497eb32a1d819733a986a7a914c416"
+      }
+    ],
+    "epl": [
+      {
+        "receipt_sha256": "5644006d0ee63cf84de4d32a825b70dca24deff5ddf1cdd577cd4b0b45a9d4b1",
+        "received_at": "2026-11-29T01:10:59.138007+00:00",
+        "sha256": "ced4ed56500c1d9d6ac2362746fabcc710a8056a9d9e952049c8c14111b23aa1"
+      }
+    ],
+    "ere": [
+      {
+        "receipt_sha256": "82c8c0e865e65149d95eed1bee732c94e914e4b851cb6bd1ed14ae772458f329",
+        "received_at": "2026-11-29T01:10:59.419026+00:00",
+        "sha256": "2c3b9cdf6045706b42b12952a17e928e3582223896c368315ad89b8735b4a618"
+      }
+    ],
+    "euroleague": [
+      {
+        "receipt_sha256": "4de5d5c4b96cb72220c4ae073998dbb844d6943893306abe99af92024d9142f6",
+        "received_at": "2026-11-29T01:10:59.670065+00:00",
+        "sha256": "6e5f40376f8ad52ea600f127af57249f586471b11cb3de9569fc8fae24312241"
+      }
+    ],
+    "fl1": [
+      {
+        "receipt_sha256": "aea30384c5fbda84fd0eae6a0bcc65280280d61dee6e4a72190814dc99c80d0a",
+        "received_at": "2026-11-29T01:10:59.910408+00:00",
+        "sha256": "4b28593c9a257fb56c4a33b706ad26a1a927c4ac0d80cedc9c034d1005be9436"
+      }
+    ],
+    "lal": [
+      {
+        "receipt_sha256": "339865b408866bd7522b16876925f49ec1992feba44bb8c6f6cd3a0837bf4f41",
+        "received_at": "2026-11-29T01:11:00.180274+00:00",
+        "sha256": "f95eea85e96062c581e09e901cd0d8580ff4169311d211bbf4fa8ef277a2cb10"
+      }
+    ],
+    "nba": [
+      {
+        "receipt_sha256": "9f07c60ee0fbaf6c672554441e647b08f41cc6b9e84976baf7864e08b5e4d510",
+        "received_at": "2026-11-29T01:11:01.065904+00:00",
+        "sha256": "dc7bd5a45d535d345250ed06cea88388fec1168daf3a5fb50d68a428825210da"
+      },
+      {
+        "receipt_sha256": "aa812311ccab2cec61683566fc2d7539a796c8e1f4fe8c9af39261d9e29fc3de",
+        "received_at": "2026-11-29T01:11:01.645876+00:00",
+        "sha256": "201500b373af1679141bf80d09d56c1bacb7ba100c1baee16e1f7dde06303e98"
+      },
+      {
+        "receipt_sha256": "455540ce40bb0456086cfd56b97fdf038857da8748a9baad5698c103e923e9de",
+        "received_at": "2026-11-29T01:11:02.042070+00:00",
+        "sha256": "599846f0b150506342cd7e50be205ddc2e96af67cce2dbfedeb8776fb53ba6ba"
+      },
+      {
+        "receipt_sha256": "10e8051c02abf2e28ab55b0139d0ba61e75fc590c83cb3ff4883dfe909d23e3c",
+        "received_at": "2026-11-29T01:11:03.165790+00:00",
+        "sha256": "60ca429bedc2944ff6cf24990ff6c4a955663f674b8677824baac72d750597d1"
+      },
+      {
+        "receipt_sha256": "5aeafd45303a71ddf3138f9facb4494fb874d38b8d91f2d6fa7a99f1433dacb0",
+        "received_at": "2026-11-29T01:11:03.675627+00:00",
+        "sha256": "4264d79d629a19d3e321f0ec9052cf40df1c78814fb4ccfc68837aaf4cc84637"
+      },
+      {
+        "receipt_sha256": "c637076c8fe09535bb3953bf9d315ef93c96e2039a2352078cf10b1b3aca424e",
+        "received_at": "2026-11-29T01:11:04.123286+00:00",
+        "sha256": "dacdeab79bede476b674266227a2535a71787e867a4cb75476db8c7e13c2626b"
+      },
+      {
+        "receipt_sha256": "9d51e5d3b47858f0e652310cd00f881d72adbbfbe2dedb624d038b037e7b045f",
+        "received_at": "2026-11-29T01:11:04.540108+00:00",
+        "sha256": "041c92f959ff0992cf046b2a118045b4f5c0cd97f39023a5ce266629ab8a2eda"
+      },
+      {
+        "receipt_sha256": "08ddd668cb526d5278a23207b3ed2050d5c1ef77ada807e6ddf5d77b4dc701a7",
+        "received_at": "2026-11-29T01:11:04.911757+00:00",
+        "sha256": "eeeafe9a4065422163a0003131a7ee73ab581d5f5e425e41665fddee4c0e2d4d"
+      }
+    ],
+    "nor": [
+      {
+        "receipt_sha256": "103e2b4b7027b5d069496615f15f5b378ea75a6de697f9c184d7e2b04cbef610",
+        "received_at": "2026-11-29T01:06:11.996872+00:00",
+        "season": "2026",
+        "sha256": "3a40405fb10c71d139ad3081e3193d1d3db3d3e4b81926747523f4f6d54a10ba"
+      }
+    ],
+    "por": [
+      {
+        "receipt_sha256": "b73f2d68a6b23445b1937f3d99554d188084651ffc57e850d678b1cd307ee5cd",
+        "received_at": "2026-11-29T01:09:42.955566+00:00",
+        "season": "2026/2027",
+        "sha256": "3c86e731e9a4f3f0a9b2d34809723828aafdab44182e7dd8867b5b96cc9a1d1a"
+      }
+    ],
+    "scop": [
+      {
+        "receipt_sha256": "c5bccddaa89cb5bc0a79cdfd868620d83c4071de90e08d11082c041b6a43b204",
+        "received_at": "2026-11-29T01:05:12.126560+00:00",
+        "season": "2026/2027",
+        "sha256": "6dcdf781a87d453f4c055ea17eba581a1fc7624cd62c3e43781efbcc4f0a8ba5"
+      }
+    ],
+    "sea": [
+      {
+        "receipt_sha256": "18a817e4990083be595cd3d45b927ed1bf4f32ee7080bc133d53a867f959e30d",
+        "received_at": "2026-11-29T01:11:05.273201+00:00",
+        "sha256": "d42148ab34ca21ef11545137d59fcdc697496806309fa05c6d989d1de1f3c71b"
+      }
+    ],
+    "tur": [
+      {
+        "receipt_sha256": "cfbd04383373906935c5100528140f0910e57bb78937a9424c683ca2c9a020af",
+        "received_at": "2026-11-29T01:04:11.748810+00:00",
+        "season": "2026/2027",
+        "sha256": "40bf75ffb429ab9edcd540c66ab1408a6fea78947f2e691187e144926b98a6de"
+      }
+    ],
+    "ucl": [
+      {
+        "receipt_sha256": "3aa683151ea49e11ee3ab219ed56b006f86a1441e3d811b5d259008a7384f117",
+        "received_at": "2026-11-29T01:11:06.281813+00:00",
+        "sha256": "743e38de10022d22fce831391ede5a6e3aa6c484209fe1973b54afa144ffbaa9"
+      }
+    ],
+    "uel": [
+      {
+        "receipt_sha256": "e4821c3e1758b476c5264be2d4ad10e28767ec52058a68036f5556ac57f639c8",
+        "received_at": "2026-11-29T01:11:07.120254+00:00",
+        "sha256": "2349ac51f45a6f95d7ebfecf53d997a679a5275a21a33981bf2a6c250a5658db"
+      }
+    ],
+    "uru1": [
+      {
+        "receipt_sha256": "92a7cfb250f25a457406338e9eff48bd2252af025cb2184e6029b5d5bb1099f5",
+        "received_at": "2026-11-29T01:11:09.006063+00:00",
+        "sha256": "6e68689dea1cd8a031f8f6946baf0d982bd07115797491c610305976614610ca"
+      }
+    ],
+    "uzb1": [
+      {
+        "receipt_sha256": "a62296c1ffd13e3e26d4f907b97889a174cd543166636fa15d046aa2fced2c4d",
+        "received_at": "2026-11-29T01:11:09.799901+00:00",
+        "sha256": "977a794565f7639986bf9c642151aebbdf07f9fff8d2097dbf41243e9ffc02a2"
+      }
+    ]
+  },
+  "checked_at_utc": "2026-11-29T01:15:55+00:00",
+  "checks": [
+    "Rehashed each independent schedule body and HTTP receipt, including the recorded request and as-of time, before deriving fixture membership.",
+    "Joined immutable slot records by league, fixture ID, ordered team IDs and UTC kickoff, using the two report cutoffs.",
+    "Rehashed each distinct retained book in these joined records and counted slot receipt, single-batch completeness, and the three-slot intersection independently."
+  ],
+  "cutoffs": {
+    "european": "2026-11-29T01:09:43.188611+00:00",
+    "operating": "2026-11-29T01:11:11.666344+00:00"
+  },
+  "cwbb_revision": {
+    "added_to_snapshot": [
+      [
+        "401906109",
+        "2026-11-28T19:00:00+00:00"
+      ],
+      [
+        "401906987",
+        "2026-11-29T00:00:00+00:00"
+      ],
+      [
+        "401912972",
+        "2026-11-28T21:30:00+00:00"
+      ],
+      [
+        "401913041",
+        "2026-11-28T17:00:00+00:00"
+      ],
+      [
+        "401913750",
+        "2026-11-28T23:30:00+00:00"
+      ],
+      [
+        "401915879",
+        "2026-11-28T16:00:00+00:00"
+      ],
+      [
+        "401915880",
+        "2026-11-28T18:15:00+00:00"
+      ],
+      [
+        "401915882",
+        "2026-11-28T22:45:00+00:00"
+      ],
+      [
+        "401918545",
+        "2026-11-28T16:00:00+00:00"
+      ],
+      [
+        "401918786",
+        "2026-11-28T23:00:00+00:00"
+      ],
+      [
+        "401919063",
+        "2026-11-28T18:15:00+00:00"
+      ],
+      [
+        "401920501",
+        "2026-11-28T22:00:00+00:00"
+      ],
+      [
+        "401921212",
+        "2026-11-28T17:30:00+00:00"
+      ],
+      [
+        "401921213",
+        "2026-11-28T22:30:00+00:00"
+      ],
+      [
+        "401921214",
+        "2026-11-29T01:00:00+00:00"
+      ],
+      [
+        "401921549",
+        "2026-11-28T22:30:00+00:00"
+      ],
+      [
+        "401926030",
+        "2026-11-28T16:00:00+00:00"
+      ],
+      [
+        "401927048",
+        "2026-11-28T18:52:00+00:00"
+      ],
+      [
+        "401927960",
+        "2026-11-28T17:00:00+00:00"
+      ],
+      [
+        "401929184",
+        "2026-11-28T18:30:00+00:00"
+      ],
+      [
+        "401929637",
+        "2026-11-29T19:30:00+00:00"
+      ],
+      [
+        "401930116",
+        "2026-11-28T18:30:00+00:00"
+      ],
+      [
+        "401930979",
+        "2026-11-29T17:00:00+00:00"
+      ],
+      [
+        "401930980",
+        "2026-11-29T19:30:00+00:00"
+      ],
+      [
+        "401936135",
+        "2026-11-28T17:30:00+00:00"
+      ]
+    ],
+    "cancellation": {
+      "initial": {
+        "calendar_sha256": "d201d19efb296a78502773f0ce6a01445ade325908977b337c1dc04594570f49",
+        "event_id": "401913670",
+        "kickoff_utc": "2026-11-28T19:00Z",
+        "receipt_sha256": "8b00842ab6d18e8531c2c771d30ac26197d646a1b3c077aff63d27c146cc99b8",
+        "status": "STATUS_SCHEDULED"
+      },
+      "update": {
+        "calendar_sha256": "9bd4e27a16e484717bcbc1ebfef07f840eed71316d58474b4dfc19afeed7241a",
+        "event_id": "401913670",
+        "kickoff_utc": "2026-11-28T19:00Z",
+        "receipt_sha256": "8b136242ff024e2f9d867794c0b75e9d4675039d1b7c5d7b6b0e761366a18645",
+        "status": "STATUS_CANCELED"
+      }
+    },
+    "current": 395,
+    "previous": 396,
+    "removed_from_snapshot": [
+      [
+        "401906109",
+        "2026-11-28T19:00:00+00:00"
+      ],
+      [
+        "401906987",
+        "2026-11-29T00:00:00+00:00"
+      ],
+      [
+        "401912972",
+        "2026-11-28T21:30:00+00:00"
+      ],
+      [
+        "401913041",
+        "2026-11-28T17:00:00+00:00"
+      ],
+      [
+        "401913670",
+        "2026-11-28T19:00:00+00:00"
+      ],
+      [
+        "401913750",
+        "2026-11-28T23:30:00+00:00"
+      ],
+      [
+        "401915879",
+        "2026-11-28T16:00:00+00:00"
+      ],
+      [
+        "401915880",
+        "2026-11-28T18:15:00+00:00"
+      ],
+      [
+        "401915882",
+        "2026-11-28T22:45:00+00:00"
+      ],
+      [
+        "401918545",
+        "2026-11-28T16:00:00+00:00"
+      ],
+      [
+        "401918786",
+        "2026-11-28T23:00:00+00:00"
+      ],
+      [
+        "401919063",
+        "2026-11-28T18:15:00+00:00"
+      ],
+      [
+        "401920501",
+        "2026-11-28T22:00:00+00:00"
+      ],
+      [
+        "401921212",
+        "2026-11-28T17:30:00+00:00"
+      ],
+      [
+        "401921213",
+        "2026-11-28T22:30:00+00:00"
+      ],
+      [
+        "401921214",
+        "2026-11-29T01:00:00+00:00"
+      ],
+      [
+        "401921549",
+        "2026-11-28T22:30:00+00:00"
+      ],
+      [
+        "401926030",
+        "2026-11-28T16:00:00+00:00"
+      ],
+      [
+        "401927048",
+        "2026-11-28T18:30:00+00:00"
+      ],
+      [
+        "401927960",
+        "2026-11-28T17:00:00+00:00"
+      ],
+      [
+        "401929184",
+        "2026-11-28T18:30:00+00:00"
+      ],
+      [
+        "401929637",
+        "2026-11-29T17:00:00+00:00"
+      ],
+      [
+        "401930116",
+        "2026-11-28T18:30:00+00:00"
+      ],
+      [
+        "401930979",
+        "2026-11-29T18:00:00+00:00"
+      ],
+      [
+        "401930980",
+        "2026-11-29T20:30:00+00:00"
+      ],
+      [
+        "401936135",
+        "2026-11-28T17:30:00+00:00"
+      ]
+    ]
+  },
+  "distinct_calendar_body_hashes": 138,
+  "distinct_calendar_receipt_hashes": 139,
+  "distinct_matched_window_books_rehashed": 319,
+  "france_field_readback": {
+    "ended_utc": "2026-11-29T01:09:14.963809+00:00",
+    "source_commit": "66f0a0cd575ea6308ef4acb459d331c69dc7cee5",
+    "started_utc": "2026-11-29T01:09:08.477468+00:00"
+  },
+  "independent_calendar_references": 139,
+  "leagues": {
+    "aseanc": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 0
+    },
+    "bel1": {
+      "all_three_complete": 2,
+      "received": {
+        "closing": 4,
+        "forward": 4,
+        "lineup": 2
+      },
+      "same_batch_complete": {
+        "closing": 4,
+        "forward": 4,
+        "lineup": 2
+      },
+      "scheduled": 9
+    },
+    "bkbbl": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 0
+    },
+    "bkcl": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 0
+    },
+    "bkeurocup": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 0
+    },
+    "bkfr1": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 0
+    },
+    "bkfr2": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 0
+    },
+    "bkligend": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 0
+    },
+    "bkseriea": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 0
+    },
+    "bkvtb": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 0
+    },
+    "bra": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 1,
+        "forward": 1,
+        "lineup": 1
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 14
+    },
+    "bun": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 5,
+        "forward": 5,
+        "lineup": 5
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 1
+      },
+      "scheduled": 9
+    },
+    "cbb": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 58,
+        "forward": 57,
+        "lineup": 0
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 410
+    },
+    "col2": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 0
+    },
+    "cwbb": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 34,
+        "forward": 32,
+        "lineup": 0
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 395
+    },
+    "elc": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 7,
+        "forward": 7,
+        "lineup": 7
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 24
+    },
+    "epl": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 3,
+        "forward": 3,
+        "lineup": 3
+      },
+      "same_batch_complete": {
+        "closing": 2,
+        "forward": 0,
+        "lineup": 1
+      },
+      "scheduled": 11
+    },
+    "ere": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 3,
+        "forward": 3,
+        "lineup": 3
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 9
+    },
+    "euroleague": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 10
+    },
+    "fl1": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 5,
+        "forward": 5,
+        "lineup": 5
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 9
+    },
+    "lal": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 3,
+        "forward": 3,
+        "lineup": 3
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 10
+    },
+    "nba": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 4,
+        "forward": 5,
+        "lineup": 0
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 51
+    },
+    "nor": {
+      "all_three_complete": 2,
+      "received": {
+        "closing": 2,
+        "forward": 2,
+        "lineup": 2
+      },
+      "same_batch_complete": {
+        "closing": 2,
+        "forward": 2,
+        "lineup": 2
+      },
+      "scheduled": 7
+    },
+    "por": {
+      "all_three_complete": 4,
+      "received": {
+        "closing": 4,
+        "forward": 4,
+        "lineup": 4
+      },
+      "same_batch_complete": {
+        "closing": 4,
+        "forward": 4,
+        "lineup": 4
+      },
+      "scheduled": 7
+    },
+    "scop": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 5,
+        "forward": 5,
+        "lineup": 5
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 5,
+        "lineup": 5
+      },
+      "scheduled": 8
+    },
+    "sea": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 3,
+        "forward": 2,
+        "lineup": 2
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 9
+    },
+    "tur": {
+      "all_three_complete": 1,
+      "received": {
+        "closing": 1,
+        "forward": 1,
+        "lineup": 1
+      },
+      "same_batch_complete": {
+        "closing": 1,
+        "forward": 1,
+        "lineup": 1
+      },
+      "scheduled": 8
+    },
+    "ucl": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 18
+    },
+    "uel": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 18
+    },
+    "uru1": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 2
+    },
+    "uzb1": {
+      "all_three_complete": 0,
+      "received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 8
+    }
+  },
+  "scheduled": 1046,
+  "source_commit": "66f0a0cd575ea6308ef4acb459d331c69dc7cee5",
+  "source_exports_sha256": {
+    "european": "7d55c145307f766f326c89d391fe64d68c0db02494d969dfe7546cb9dba42382",
+    "operating": "bc2125765087936818c1840aea1d0e9099e75dc765620c5ec7838c77bc20f1d3"
+  },
+  "verified_registered_leagues": 31
+}
