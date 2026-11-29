@@ -1,0 +1,881 @@
+{
+  "calendar_receipts": {
+    "0d1a03c8c1a265b228148bc294ba58ed7decf59e7e795cb6ea182becf1d6bfb7": {
+      "content_bytes": 109992,
+      "content_sha256": "f33ee6281c3d0699de87d966205e3a7f2fbae7c97fbc986ab9ee2ad45344e746"
+    },
+    "129b798522cf94779a7c17d2160ae1e4b182fc3a086bfa6a8dc7c6bc24afd1d2": {
+      "content_bytes": 109697,
+      "content_sha256": "c44a9334b6d167fa93d9834fe559c5b3bff6bffcae18310a9804128c80d77562"
+    },
+    "1a81947a3c2448bde483acf85141eef0e361f850eed9587b3a0898ce9b2a4cd1": {
+      "content_bytes": 109698,
+      "content_sha256": "f828d56b87bb8fb0832077f7681b53f9be8f3f3d235949bd1fe53ad669a24d03"
+    },
+    "1ee1de794c68e27346fa5ed70ef9bdc1ce96f51727f73da199e768be4d7e11c5": {
+      "content_bytes": 109700,
+      "content_sha256": "9e4c9901dadb28d1f4dae1cf7eb2faed52e4f68bf10ebf67890d6c26c2c24aab"
+    },
+    "21b90d16d891bf51b8c718522507eb6e18d92bb66f40ea33e8b460e311e17c2e": {
+      "content_bytes": 109974,
+      "content_sha256": "7945ac47e0fff64d2d64130fe80ac367f70ab4f8d4ca746c761a194f6ac3eece"
+    },
+    "257a8e1c272767cd05d65ebfcb315cc593211c2b7c9f97da307fde7db13226d5": {
+      "content_bytes": 109989,
+      "content_sha256": "cd632235b66e587db7d003cbc2211e903a3f75c719547cc65ccd90177696a9e4"
+    },
+    "25fa702e3291a16b08bb81917651173fd78a73ada1271c9e70ab627a5e8dd25c": {
+      "content_bytes": 110016,
+      "content_sha256": "68bb8e418132627ded3e14068dfdc1799f8e3701b579bff5b7f636ee5ab2a036"
+    },
+    "337ef32f45ba2beae57e49c65c5ca793eea80d366f8a85ed08ed8b9dac53980f": {
+      "content_bytes": 109969,
+      "content_sha256": "660fb1e21091f6c855c276ca4bcfc90451f47f7d1824b857d3fcbf8bf6ffcc36"
+    },
+    "35ffc74bb45b9b7ed67694b13e0190801594c104502b4679298a2f9d5bb2ba1d": {
+      "content_bytes": 109702,
+      "content_sha256": "61d5249a8aa655967a8d492d304ea1c83fc6ab17f408911f3980fd98d5fa6520"
+    },
+    "39aec6ae9723d8f81b1231c07a0dedbcf3741e37acfc4a5b84d80c854761e0c4": {
+      "content_bytes": 109697,
+      "content_sha256": "4517c97238740fd78cfb471de21820b128fd08b31cd35c97090165898eb87342"
+    },
+    "39c51c6764f5f0703565f25a4320cdb1999adebe648cac0b6717cdc49934e637": {
+      "content_bytes": 109699,
+      "content_sha256": "464b5a8b8eabc61310a6d1264c5846ac6361e480c0868e552e8b191f0e44acc4"
+    },
+    "414aed29c7ed022ec16292e21f6fbfca508930b3f765d0f1c5ec4c009a22d483": {
+      "content_bytes": 109699,
+      "content_sha256": "9489cb59d2ed740b50c711530708700f5d4407e09d6e99fb81bd27fd74939c5f"
+    },
+    "436f601032b7211b558ee2f3bdfada50434f7b15618076472ece641e794190cc": {
+      "content_bytes": 109989,
+      "content_sha256": "1a5374ce4b1ed959cba19a1d1ae9303d38f5d93609c4408824cd5641a8c591d1"
+    },
+    "45b8a343e4f687aecf2ce2509b95782aece8836b28b53beb65b15681360a23e6": {
+      "content_bytes": 109699,
+      "content_sha256": "1705be7c101f814fe4ae028b69b1505d13b6609998858762eac27ec1c1471dff"
+    },
+    "53a6c42a3c6febc1606c4051d3ac724dacede8432897f3c0d6657135a823bc36": {
+      "content_bytes": 109699,
+      "content_sha256": "491688b3719062e468f28685bdbb342582b794ad103b6effcb3fba9c53d28958"
+    },
+    "60435951f0d766e11bb2902c252e0fd3351af40af064d6793aacce9eefca0583": {
+      "content_bytes": 109749,
+      "content_sha256": "9468f32cf0f47c874c20f305caf8457d654442c8359a3eeff89257bd90fa223a"
+    },
+    "6c72b17d9d24ab80eb513811705a2fed897e655d2c0f8984353a8c48e336935d": {
+      "content_bytes": 109703,
+      "content_sha256": "18865a4c3d98e1b951fc789cb2880d2e8582cc0cd4bb2c9a3d6658acc95635b0"
+    },
+    "736064fca5bebb91e653f68226c985791542f86ba7a38c257af5630e4cd3ac71": {
+      "content_bytes": 110019,
+      "content_sha256": "0d12cc6daae4a7ffd17d4ef96d1bb4062e83a869123dec04c4d560671062e23f"
+    },
+    "756d1e03bcf4dd1aa9ae3005a2006092326503d51e716cbf4fa7e193d7c64066": {
+      "content_bytes": 109975,
+      "content_sha256": "944c0305015c816cc7d694d8cd1030cf4f1deebce9dfbc50d8627af8448c2376"
+    },
+    "77a0a003616e3787bf4bac36573c95006fc60c7b76ccc22ad7fc77b26ce1c2c1": {
+      "content_bytes": 109702,
+      "content_sha256": "2060f9fbbfd912667e3181c8eae3ea7eda8ad01f1f3bf6d423706d4e87fa66a7"
+    },
+    "791bed1e2d6577710c2d6781ae5ebbc49daa394e3dd4b517034cfca0392863b3": {
+      "content_bytes": 109696,
+      "content_sha256": "2467d16696e1cb03456285bb896e7a985b3f418757ed544ca1963605eef9a836"
+    },
+    "8300ea95856b9914477815e4482ad374162e66ca0a04e3e5974349960374eca7": {
+      "content_bytes": 109702,
+      "content_sha256": "4245ea015617525767eaff2475384b27404ec655c8fe4dc9b397c156456faff5"
+    },
+    "8805ce2e8e5181ad99ee8e0c9d60386963d6a668928bbd174d924af4cebbc480": {
+      "content_bytes": 109780,
+      "content_sha256": "47020d927c019d7ed556878bec0041e9bc405dfef698f3dfb8f8bc89fda83f09"
+    },
+    "8927bb40ec72a5bfd65bd060d1b9450193efe2a0a71dd1008979a52974f9997e": {
+      "content_bytes": 109996,
+      "content_sha256": "7df9735bc4d9a968ef310149a0891135d09ffaf270c07cc8a09765c91a074006"
+    },
+    "898b53384a35db3ceb0f5e1026500e674e4a4a7fad18fe4b9ad0453fe2a6d427": {
+      "content_bytes": 109700,
+      "content_sha256": "57ef90ce547e0f84a98c96652835f06b72ad7592dafb0f98a7402f61e72f2e7c"
+    },
+    "92e08d64eeffab556e259590ded7e334a1e39941db96cdeb2780ab16d9628b80": {
+      "content_bytes": 109992,
+      "content_sha256": "b65c46b775718a36b725a41c0021ea75642e61b6ce3dd55f8c1e0336da231b08"
+    },
+    "9e3d62a45c5e374e10ade78b8dbd113dbf90a07baf64e4852b055f9a7eb32d40": {
+      "content_bytes": 109696,
+      "content_sha256": "fac76029a738cf89558d46619c06fc1d1397fe60187f7dd3aea561fceaa556d4"
+    },
+    "b691ea680a522d2395df59aeacb50867df427758f6c9f1e6891827ab9d872ca3": {
+      "content_bytes": 109701,
+      "content_sha256": "efa08af93a9677e2b547e1eb57fb70353f76d5029ebe3f073f9a259ac34318f6"
+    },
+    "b9daf7a0032917728274a35731b2cc78a1ff484241095c5eeedd3d952d7d40e5": {
+      "content_bytes": 387836,
+      "content_sha256": "2258e2206e4c8569fa1bcef7bc955dc276e85eea900c35f73006da6193dcb475"
+    },
+    "dd5274ee599d1b17f9b4abdda7a408bbf2b5a3c71fccee75c2d7c544b37ae3c3": {
+      "content_bytes": 109702,
+      "content_sha256": "954f7ad95a2100e04cefafa126e061ec0ce19a3078d6bbcd1bbcf47e13595c12"
+    },
+    "eb89267394aee82b7d32e233516bf974ecc3078a1f69ceb0a9eb7f5ab3905257": {
+      "content_bytes": 109700,
+      "content_sha256": "16a74a96f7f99583811eba08ca25a381499fb9ec540696a90c8989dbb1648759"
+    },
+    "ec18f898dcdfbae521c0fe3a7d8777bd0a2a16d82e467520a70f350bf13b59d1": {
+      "content_bytes": 109698,
+      "content_sha256": "2752b408673452ada8697f9cfc8cf707cee0e97970d09971d58fbe9532724b29"
+    },
+    "ec38ebfb6653df9e4d01c3f08194c1d24f495595a3c92f0c795953e0974b04f5": {
+      "content_bytes": 109700,
+      "content_sha256": "ba7c03f2e3a48444539c850523708e1953fd606d0a09d3ff8e78d1748079f7fc"
+    },
+    "f89a53b08fc9016999b2776d6a0e9ee93c64e3b52a21e36b44993c00cf5c77d2": {
+      "content_bytes": 109704,
+      "content_sha256": "099568c6e60fb9cce3c351ade3ba53a27c7a8c29b0399d7bfbc56b19d0a7d96e"
+    },
+    "f9ff5ae38365c94ed2b19853c006105f4db93fd7b4b6d6ebbe90083ec7b5dd9f": {
+      "content_bytes": 109704,
+      "content_sha256": "51a6bc18d76d4d99884e3c3ccb3a6b72e240e6846e2501e61880b30e24e50b56"
+    },
+    "faed560987bb298c6a5aef8b79347b1661a1b991bc39d678e9f861fe6cf15ef5": {
+      "content_bytes": 109991,
+      "content_sha256": "cae28b051b43feeb4d1717e1dae81386767bfcbc6308106d8712da09821d4a5b"
+    },
+    "fc8595fcc76af96b96aa7140f021df0bede60e9940c72c08442b1629265d1433": {
+      "content_bytes": 109699,
+      "content_sha256": "57ee604f00db25106b8b76c97d2d48f0831f3c6cc36a38726bb7516e2c44d912"
+    },
+    "fccf1d163055d8e0e6f9816085b9a5abb58eaa32d499e091a24040bf8b4540c9": {
+      "content_bytes": 109701,
+      "content_sha256": "3d2d664d6ae0c800a091937dfed90ef0f8d8674a04da66a0ae65ecb5b133dbd9"
+    },
+    "ff2ecf9b07c842b83d9d8c1919144148841ece77224d0e446f6ac9baa2ca4336": {
+      "content_bytes": 109699,
+      "content_sha256": "32167c4e5f516c0cefb62c63bad6f5bb845fd518fd62540b8fd83b3a88217f4b"
+    }
+  },
+  "ended_utc": "2026-11-29T01:09:14.963809+00:00",
+  "existing_research_timer": {
+    "active": true,
+    "enabled": true,
+    "last_service_exit_code": 0,
+    "last_service_exit_utc": "Sun 2026-11-29 01:15:12 UTC",
+    "last_service_start_utc": "Sun 2026-11-29 01:15:08 UTC",
+    "observed_utc": "2026-11-29T01:16:03.250729+00:00"
+  },
+  "scheduled_time_comparison": {
+    "all_home_away_and_utc_equal": true,
+    "independent_club_census_sha256": "7811531f709ad9c0ef662b5c76458db443f4339b7b7a0d685fab144b01982756",
+    "scheduled_fixtures_compared": 44
+  },
+  "source_commit": "66f0a0cd575ea6308ef4acb459d331c69dc7cee5",
+  "started_utc": "2026-11-29T01:09:08.477468+00:00",
+  "weeks": {
+    "2026-11-23": {
+      "bkfr1": {
+        "expected": 0,
+        "fixtures": [],
+        "receipt_sha256": [
+          "b9daf7a0032917728274a35731b2cc78a1ff484241095c5eeedd3d952d7d40e5"
+        ]
+      },
+      "bkfr2": {
+        "expected": 0,
+        "fixtures": [],
+        "receipt_sha256": [
+          "0d1a03c8c1a265b228148bc294ba58ed7decf59e7e795cb6ea182becf1d6bfb7",
+          "129b798522cf94779a7c17d2160ae1e4b182fc3a086bfa6a8dc7c6bc24afd1d2",
+          "1a81947a3c2448bde483acf85141eef0e361f850eed9587b3a0898ce9b2a4cd1",
+          "1ee1de794c68e27346fa5ed70ef9bdc1ce96f51727f73da199e768be4d7e11c5",
+          "21b90d16d891bf51b8c718522507eb6e18d92bb66f40ea33e8b460e311e17c2e",
+          "257a8e1c272767cd05d65ebfcb315cc593211c2b7c9f97da307fde7db13226d5",
+          "25fa702e3291a16b08bb81917651173fd78a73ada1271c9e70ab627a5e8dd25c",
+          "337ef32f45ba2beae57e49c65c5ca793eea80d366f8a85ed08ed8b9dac53980f",
+          "35ffc74bb45b9b7ed67694b13e0190801594c104502b4679298a2f9d5bb2ba1d",
+          "39aec6ae9723d8f81b1231c07a0dedbcf3741e37acfc4a5b84d80c854761e0c4",
+          "39c51c6764f5f0703565f25a4320cdb1999adebe648cac0b6717cdc49934e637",
+          "414aed29c7ed022ec16292e21f6fbfca508930b3f765d0f1c5ec4c009a22d483",
+          "436f601032b7211b558ee2f3bdfada50434f7b15618076472ece641e794190cc",
+          "45b8a343e4f687aecf2ce2509b95782aece8836b28b53beb65b15681360a23e6",
+          "53a6c42a3c6febc1606c4051d3ac724dacede8432897f3c0d6657135a823bc36",
+          "60435951f0d766e11bb2902c252e0fd3351af40af064d6793aacce9eefca0583",
+          "6c72b17d9d24ab80eb513811705a2fed897e655d2c0f8984353a8c48e336935d",
+          "736064fca5bebb91e653f68226c985791542f86ba7a38c257af5630e4cd3ac71",
+          "756d1e03bcf4dd1aa9ae3005a2006092326503d51e716cbf4fa7e193d7c64066",
+          "77a0a003616e3787bf4bac36573c95006fc60c7b76ccc22ad7fc77b26ce1c2c1",
+          "791bed1e2d6577710c2d6781ae5ebbc49daa394e3dd4b517034cfca0392863b3",
+          "8300ea95856b9914477815e4482ad374162e66ca0a04e3e5974349960374eca7",
+          "8805ce2e8e5181ad99ee8e0c9d60386963d6a668928bbd174d924af4cebbc480",
+          "8927bb40ec72a5bfd65bd060d1b9450193efe2a0a71dd1008979a52974f9997e",
+          "898b53384a35db3ceb0f5e1026500e674e4a4a7fad18fe4b9ad0453fe2a6d427",
+          "92e08d64eeffab556e259590ded7e334a1e39941db96cdeb2780ab16d9628b80",
+          "9e3d62a45c5e374e10ade78b8dbd113dbf90a07baf64e4852b055f9a7eb32d40",
+          "b691ea680a522d2395df59aeacb50867df427758f6c9f1e6891827ab9d872ca3",
+          "dd5274ee599d1b17f9b4abdda7a408bbf2b5a3c71fccee75c2d7c544b37ae3c3",
+          "eb89267394aee82b7d32e233516bf974ecc3078a1f69ceb0a9eb7f5ab3905257",
+          "ec18f898dcdfbae521c0fe3a7d8777bd0a2a16d82e467520a70f350bf13b59d1",
+          "ec38ebfb6653df9e4d01c3f08194c1d24f495595a3c92f0c795953e0974b04f5",
+          "f89a53b08fc9016999b2776d6a0e9ee93c64e3b52a21e36b44993c00cf5c77d2",
+          "f9ff5ae38365c94ed2b19853c006105f4db93fd7b4b6d6ebbe90083ec7b5dd9f",
+          "faed560987bb298c6a5aef8b79347b1661a1b991bc39d678e9f861fe6cf15ef5",
+          "fc8595fcc76af96b96aa7140f021df0bede60e9940c72c08442b1629265d1433",
+          "fccf1d163055d8e0e6f9816085b9a5abb58eaa32d499e091a24040bf8b4540c9",
+          "ff2ecf9b07c842b83d9d8c1919144148841ece77224d0e446f6ac9baa2ca4336"
+        ]
+      }
+    },
+    "2026-11-30": {
+      "bkfr1": {
+        "expected": 8,
+        "fixtures": [
+          {
+            "away_names": [
+              "Chalon/Saône"
+            ],
+            "fixture_id": "roanne-elite/2026/118eac0b548fa7bc75ecee34347b4a600dad231e10a99013c76ab543d708db07",
+            "home_names": [
+              "Gravelines-Dunkerque"
+            ],
+            "kickoff": "2026-12-05T17:00:00+00:00",
+            "provider": "chorale-roanne"
+          },
+          {
+            "away_names": [
+              "Nanterre"
+            ],
+            "fixture_id": "roanne-elite/2026/9aef9d4718776cbe87e9563b805973387abf997650194fb3b4fbfa5f3a725ecb",
+            "home_names": [
+              "Saint-Quentin"
+            ],
+            "kickoff": "2026-12-05T17:00:00+00:00",
+            "provider": "chorale-roanne"
+          },
+          {
+            "away_names": [
+              "Nancy"
+            ],
+            "fixture_id": "roanne-elite/2026/fe79481b020543c636c6ba9d8c71881b925c2ff3f52bc45653673c16be7ee20a",
+            "home_names": [
+              "Boulazac"
+            ],
+            "kickoff": "2026-12-05T17:30:00+00:00",
+            "provider": "chorale-roanne"
+          },
+          {
+            "away_names": [
+              "Roanne"
+            ],
+            "fixture_id": "roanne-elite/2026/ed7725022b42c193dbae1c8ed19d908c12dfb996b29f30af78cdb64f4dd39dc0",
+            "home_names": [
+              "Le Mans"
+            ],
+            "kickoff": "2026-12-05T17:30:00+00:00",
+            "provider": "chorale-roanne"
+          },
+          {
+            "away_names": [
+              "Cholet"
+            ],
+            "fixture_id": "roanne-elite/2026/07387131d0d9e279a6c0fc02c15ac3bdb4306b4e11884f6cedc59fb6ab1f872a",
+            "home_names": [
+              "Limoges"
+            ],
+            "kickoff": "2026-12-05T18:00:00+00:00",
+            "provider": "chorale-roanne"
+          },
+          {
+            "away_names": [
+              "Dijon"
+            ],
+            "fixture_id": "roanne-elite/2026/74e667da7c0e676c3d34d2a57bb40dc18f41eee010b4ecbef833832ba860921f",
+            "home_names": [
+              "Bourg-en-Bresse"
+            ],
+            "kickoff": "2026-12-05T19:30:00+00:00",
+            "provider": "chorale-roanne"
+          },
+          {
+            "away_names": [
+              "Lyon-Villeurbanne"
+            ],
+            "fixture_id": "roanne-elite/2026/064a73000083f59aa1da3b5cb49a24a1aa19d243372b98e056024c172fdcbeb3",
+            "home_names": [
+              "Strasbourg"
+            ],
+            "kickoff": "2026-12-06T15:30:00+00:00",
+            "provider": "chorale-roanne"
+          },
+          {
+            "away_names": [
+              "Paris"
+            ],
+            "fixture_id": "roanne-elite/2026/02ead0f564a68c4f992389e0773bbf785737884d184e169e326fc8e2298ea04a",
+            "home_names": [
+              "Pau-Lacq-Orthez"
+            ],
+            "kickoff": "2026-12-06T18:00:00+00:00",
+            "provider": "chorale-roanne"
+          }
+        ],
+        "receipt_sha256": [
+          "b9daf7a0032917728274a35731b2cc78a1ff484241095c5eeedd3d952d7d40e5"
+        ]
+      },
+      "bkfr2": {
+        "expected": 9,
+        "fixtures": [
+          {
+            "away_names": [
+              "Caen",
+              "CAE"
+            ],
+            "fixture_id": "bkfr2/2026-2027/EVR-CAE",
+            "home_names": [
+              "Evreux",
+              "EVR"
+            ],
+            "kickoff": "2026-12-03T18:00:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Quimper",
+              "QUI"
+            ],
+            "fixture_id": "bkfr2/2026-2027/CHA-QUI",
+            "home_names": [
+              "Châlons-Reims",
+              "CHA"
+            ],
+            "kickoff": "2026-12-04T19:00:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Hyères-Toulon",
+              "HYE"
+            ],
+            "fixture_id": "bkfr2/2026-2027/DEN-HYE",
+            "home_names": [
+              "Denain",
+              "DEN"
+            ],
+            "kickoff": "2026-12-04T19:00:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Le Havre",
+              "LEH"
+            ],
+            "fixture_id": "bkfr2/2026-2027/NAN-LEH",
+            "home_names": [
+              "Nantes",
+              "NAN"
+            ],
+            "kickoff": "2026-12-04T19:00:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Antibes",
+              "ANT"
+            ],
+            "fixture_id": "bkfr2/2026-2027/ROU-ANT",
+            "home_names": [
+              "Rouen",
+              "ROU"
+            ],
+            "kickoff": "2026-12-04T19:00:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Orléans",
+              "ORL"
+            ],
+            "fixture_id": "bkfr2/2026-2027/SR-ORL",
+            "home_names": [
+              "La Rochelle",
+              "SR"
+            ],
+            "kickoff": "2026-12-04T19:00:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Aix-Maurienne",
+              "AIX"
+            ],
+            "fixture_id": "bkfr2/2026-2027/SAI-AIX",
+            "home_names": [
+              "Saint-Chamond",
+              "SAI"
+            ],
+            "kickoff": "2026-12-04T19:30:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Alliance Sport Alsace",
+              "ALL"
+            ],
+            "fixture_id": "bkfr2/2026-2027/VIC-ALL",
+            "home_names": [
+              "Vichy",
+              "VIC"
+            ],
+            "kickoff": "2026-12-04T19:30:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Fos-sur-Mer",
+              "FOS"
+            ],
+            "fixture_id": "bkfr2/2026-2027/BLO-FOS",
+            "home_names": [
+              "Blois",
+              "BLO"
+            ],
+            "kickoff": "2026-12-05T19:00:00+00:00",
+            "provider": "stade-rochelais"
+          }
+        ],
+        "receipt_sha256": [
+          "0d1a03c8c1a265b228148bc294ba58ed7decf59e7e795cb6ea182becf1d6bfb7",
+          "129b798522cf94779a7c17d2160ae1e4b182fc3a086bfa6a8dc7c6bc24afd1d2",
+          "1a81947a3c2448bde483acf85141eef0e361f850eed9587b3a0898ce9b2a4cd1",
+          "1ee1de794c68e27346fa5ed70ef9bdc1ce96f51727f73da199e768be4d7e11c5",
+          "21b90d16d891bf51b8c718522507eb6e18d92bb66f40ea33e8b460e311e17c2e",
+          "257a8e1c272767cd05d65ebfcb315cc593211c2b7c9f97da307fde7db13226d5",
+          "25fa702e3291a16b08bb81917651173fd78a73ada1271c9e70ab627a5e8dd25c",
+          "337ef32f45ba2beae57e49c65c5ca793eea80d366f8a85ed08ed8b9dac53980f",
+          "35ffc74bb45b9b7ed67694b13e0190801594c104502b4679298a2f9d5bb2ba1d",
+          "39aec6ae9723d8f81b1231c07a0dedbcf3741e37acfc4a5b84d80c854761e0c4",
+          "39c51c6764f5f0703565f25a4320cdb1999adebe648cac0b6717cdc49934e637",
+          "414aed29c7ed022ec16292e21f6fbfca508930b3f765d0f1c5ec4c009a22d483",
+          "436f601032b7211b558ee2f3bdfada50434f7b15618076472ece641e794190cc",
+          "45b8a343e4f687aecf2ce2509b95782aece8836b28b53beb65b15681360a23e6",
+          "53a6c42a3c6febc1606c4051d3ac724dacede8432897f3c0d6657135a823bc36",
+          "60435951f0d766e11bb2902c252e0fd3351af40af064d6793aacce9eefca0583",
+          "6c72b17d9d24ab80eb513811705a2fed897e655d2c0f8984353a8c48e336935d",
+          "736064fca5bebb91e653f68226c985791542f86ba7a38c257af5630e4cd3ac71",
+          "756d1e03bcf4dd1aa9ae3005a2006092326503d51e716cbf4fa7e193d7c64066",
+          "77a0a003616e3787bf4bac36573c95006fc60c7b76ccc22ad7fc77b26ce1c2c1",
+          "791bed1e2d6577710c2d6781ae5ebbc49daa394e3dd4b517034cfca0392863b3",
+          "8300ea95856b9914477815e4482ad374162e66ca0a04e3e5974349960374eca7",
+          "8805ce2e8e5181ad99ee8e0c9d60386963d6a668928bbd174d924af4cebbc480",
+          "8927bb40ec72a5bfd65bd060d1b9450193efe2a0a71dd1008979a52974f9997e",
+          "898b53384a35db3ceb0f5e1026500e674e4a4a7fad18fe4b9ad0453fe2a6d427",
+          "92e08d64eeffab556e259590ded7e334a1e39941db96cdeb2780ab16d9628b80",
+          "9e3d62a45c5e374e10ade78b8dbd113dbf90a07baf64e4852b055f9a7eb32d40",
+          "b691ea680a522d2395df59aeacb50867df427758f6c9f1e6891827ab9d872ca3",
+          "dd5274ee599d1b17f9b4abdda7a408bbf2b5a3c71fccee75c2d7c544b37ae3c3",
+          "eb89267394aee82b7d32e233516bf974ecc3078a1f69ceb0a9eb7f5ab3905257",
+          "ec18f898dcdfbae521c0fe3a7d8777bd0a2a16d82e467520a70f350bf13b59d1",
+          "ec38ebfb6653df9e4d01c3f08194c1d24f495595a3c92f0c795953e0974b04f5",
+          "f89a53b08fc9016999b2776d6a0e9ee93c64e3b52a21e36b44993c00cf5c77d2",
+          "f9ff5ae38365c94ed2b19853c006105f4db93fd7b4b6d6ebbe90083ec7b5dd9f",
+          "faed560987bb298c6a5aef8b79347b1661a1b991bc39d678e9f861fe6cf15ef5",
+          "fc8595fcc76af96b96aa7140f021df0bede60e9940c72c08442b1629265d1433",
+          "fccf1d163055d8e0e6f9816085b9a5abb58eaa32d499e091a24040bf8b4540c9",
+          "ff2ecf9b07c842b83d9d8c1919144148841ece77224d0e446f6ac9baa2ca4336"
+        ]
+      }
+    },
+    "2026-12-07": {
+      "bkfr1": {
+        "expected": 8,
+        "fixtures": [
+          {
+            "away_names": [
+              "Pau-Lacq-Orthez"
+            ],
+            "fixture_id": "roanne-elite/2026/dc9ab180390732368b17166ca773d33fea2bb2abdddcdeea2aa5927e4613f172",
+            "home_names": [
+              "Roanne"
+            ],
+            "kickoff": "2026-12-11T19:00:00+00:00",
+            "provider": "chorale-roanne"
+          },
+          {
+            "away_names": [
+              "Bourg-en-Bresse"
+            ],
+            "fixture_id": "roanne-elite/2026/cf0ee9b6ead8b69e7cdf10d48ea042ca30ff0d26acbbc87051ff000707a2279b",
+            "home_names": [
+              "Cholet"
+            ],
+            "kickoff": "2026-12-12T17:00:00+00:00",
+            "provider": "chorale-roanne"
+          },
+          {
+            "away_names": [
+              "Gravelines-Dunkerque"
+            ],
+            "fixture_id": "roanne-elite/2026/b520718b994de620a162a0542f99844c2ad2a0192d6e69e7eb11603b4113d67d",
+            "home_names": [
+              "Strasbourg"
+            ],
+            "kickoff": "2026-12-12T17:00:00+00:00",
+            "provider": "chorale-roanne"
+          },
+          {
+            "away_names": [
+              "Le Mans"
+            ],
+            "fixture_id": "roanne-elite/2026/8afd20e8a025943487ae04299efebb2f178b929dbad36c8a497f677b65ce761f",
+            "home_names": [
+              "Chalon/Saône"
+            ],
+            "kickoff": "2026-12-12T17:30:00+00:00",
+            "provider": "chorale-roanne"
+          },
+          {
+            "away_names": [
+              "Saint-Quentin"
+            ],
+            "fixture_id": "roanne-elite/2026/7bb18cd0b0a7e3790433017ab8fd63bbb1ea90e8c0541e76f71bab45cc0aafdb",
+            "home_names": [
+              "Nancy"
+            ],
+            "kickoff": "2026-12-12T17:30:00+00:00",
+            "provider": "chorale-roanne"
+          },
+          {
+            "away_names": [
+              "Limoges"
+            ],
+            "fixture_id": "roanne-elite/2026/d222bdd4eec5265ade3913e0346a7ade5f319e4849fd540e5fc498635ccf717f",
+            "home_names": [
+              "Nanterre"
+            ],
+            "kickoff": "2026-12-12T19:30:00+00:00",
+            "provider": "chorale-roanne"
+          },
+          {
+            "away_names": [
+              "Boulazac"
+            ],
+            "fixture_id": "roanne-elite/2026/91d0c9c019b808a902acb65e7feac03d2ae3b0feb41e15b127749f294ed01a59",
+            "home_names": [
+              "Dijon"
+            ],
+            "kickoff": "2026-12-13T15:30:00+00:00",
+            "provider": "chorale-roanne"
+          },
+          {
+            "away_names": [
+              "Paris"
+            ],
+            "fixture_id": "roanne-elite/2026/cbbcd5c89dd403215a6741763570ed274b78901dbc18c8ab055110dceadb610d",
+            "home_names": [
+              "Lyon-Villeurbanne"
+            ],
+            "kickoff": "2026-12-13T18:00:00+00:00",
+            "provider": "chorale-roanne"
+          }
+        ],
+        "receipt_sha256": [
+          "b9daf7a0032917728274a35731b2cc78a1ff484241095c5eeedd3d952d7d40e5"
+        ]
+      },
+      "bkfr2": {
+        "expected": 19,
+        "fixtures": [
+          {
+            "away_names": [
+              "Vichy",
+              "VIC"
+            ],
+            "fixture_id": "bkfr2/2026-2027/AIX-VIC",
+            "home_names": [
+              "Aix-Maurienne",
+              "AIX"
+            ],
+            "kickoff": "2026-12-08T19:00:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Le Havre",
+              "LEH"
+            ],
+            "fixture_id": "bkfr2/2026-2027/BLO-LEH",
+            "home_names": [
+              "Blois",
+              "BLO"
+            ],
+            "kickoff": "2026-12-08T19:00:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Nantes",
+              "NAN"
+            ],
+            "fixture_id": "bkfr2/2026-2027/CAE-NAN",
+            "home_names": [
+              "Caen",
+              "CAE"
+            ],
+            "kickoff": "2026-12-08T19:00:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "La Rochelle",
+              "SR"
+            ],
+            "fixture_id": "bkfr2/2026-2027/FOS-SR",
+            "home_names": [
+              "Fos-sur-Mer",
+              "FOS"
+            ],
+            "kickoff": "2026-12-08T19:00:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Evreux",
+              "EVR"
+            ],
+            "fixture_id": "bkfr2/2026-2027/HYE-EVR",
+            "home_names": [
+              "Hyères-Toulon",
+              "HYE"
+            ],
+            "kickoff": "2026-12-08T19:00:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Denain",
+              "DEN"
+            ],
+            "fixture_id": "bkfr2/2026-2027/ORL-DEN",
+            "home_names": [
+              "Orléans",
+              "ORL"
+            ],
+            "kickoff": "2026-12-08T19:00:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Alliance Sport Alsace",
+              "ALL"
+            ],
+            "fixture_id": "bkfr2/2026-2027/POI-ALL",
+            "home_names": [
+              "Poitiers",
+              "POI"
+            ],
+            "kickoff": "2026-12-08T19:00:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Rouen",
+              "ROU"
+            ],
+            "fixture_id": "bkfr2/2026-2027/QUI-ROU",
+            "home_names": [
+              "Quimper",
+              "QUI"
+            ],
+            "kickoff": "2026-12-08T19:00:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Châlons-Reims",
+              "CHA"
+            ],
+            "fixture_id": "bkfr2/2026-2027/ANT-CHA",
+            "home_names": [
+              "Antibes",
+              "ANT"
+            ],
+            "kickoff": "2026-12-08T19:30:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Levallois",
+              "LEV"
+            ],
+            "fixture_id": "bkfr2/2026-2027/SAI-LEV",
+            "home_names": [
+              "Saint-Chamond",
+              "SAI"
+            ],
+            "kickoff": "2026-12-08T19:30:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Quimper",
+              "QUI"
+            ],
+            "fixture_id": "bkfr2/2026-2027/AIX-QUI",
+            "home_names": [
+              "Aix-Maurienne",
+              "AIX"
+            ],
+            "kickoff": "2026-12-11T19:00:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Rouen",
+              "ROU"
+            ],
+            "fixture_id": "bkfr2/2026-2027/EVR-ROU",
+            "home_names": [
+              "Evreux",
+              "EVR"
+            ],
+            "kickoff": "2026-12-11T19:00:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Saint-Chamond",
+              "SAI"
+            ],
+            "fixture_id": "bkfr2/2026-2027/HYE-SAI",
+            "home_names": [
+              "Hyères-Toulon",
+              "HYE"
+            ],
+            "kickoff": "2026-12-11T19:00:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Caen",
+              "CAE"
+            ],
+            "fixture_id": "bkfr2/2026-2027/LEH-CAE",
+            "home_names": [
+              "Le Havre",
+              "LEH"
+            ],
+            "kickoff": "2026-12-11T19:00:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Fos-sur-Mer",
+              "FOS"
+            ],
+            "fixture_id": "bkfr2/2026-2027/NAN-FOS",
+            "home_names": [
+              "Nantes",
+              "NAN"
+            ],
+            "kickoff": "2026-12-11T19:00:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Levallois",
+              "LEV"
+            ],
+            "fixture_id": "bkfr2/2026-2027/SR-LEV",
+            "home_names": [
+              "La Rochelle",
+              "SR"
+            ],
+            "kickoff": "2026-12-11T19:00:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Orléans",
+              "ORL"
+            ],
+            "fixture_id": "bkfr2/2026-2027/ALL-ORL",
+            "home_names": [
+              "Alliance Sport Alsace",
+              "ALL"
+            ],
+            "kickoff": "2026-12-11T19:30:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Antibes",
+              "ANT"
+            ],
+            "fixture_id": "bkfr2/2026-2027/VIC-ANT",
+            "home_names": [
+              "Vichy",
+              "VIC"
+            ],
+            "kickoff": "2026-12-11T19:30:00+00:00",
+            "provider": "stade-rochelais"
+          },
+          {
+            "away_names": [
+              "Poitiers",
+              "POI"
+            ],
+            "fixture_id": "bkfr2/2026-2027/DEN-POI",
+            "home_names": [
+              "Denain",
+              "DEN"
+            ],
+            "kickoff": "2026-12-12T19:00:00+00:00",
+            "provider": "stade-rochelais"
+          }
+        ],
+        "receipt_sha256": [
+          "0d1a03c8c1a265b228148bc294ba58ed7decf59e7e795cb6ea182becf1d6bfb7",
+          "129b798522cf94779a7c17d2160ae1e4b182fc3a086bfa6a8dc7c6bc24afd1d2",
+          "1a81947a3c2448bde483acf85141eef0e361f850eed9587b3a0898ce9b2a4cd1",
+          "1ee1de794c68e27346fa5ed70ef9bdc1ce96f51727f73da199e768be4d7e11c5",
+          "21b90d16d891bf51b8c718522507eb6e18d92bb66f40ea33e8b460e311e17c2e",
+          "257a8e1c272767cd05d65ebfcb315cc593211c2b7c9f97da307fde7db13226d5",
+          "25fa702e3291a16b08bb81917651173fd78a73ada1271c9e70ab627a5e8dd25c",
+          "337ef32f45ba2beae57e49c65c5ca793eea80d366f8a85ed08ed8b9dac53980f",
+          "35ffc74bb45b9b7ed67694b13e0190801594c104502b4679298a2f9d5bb2ba1d",
+          "39aec6ae9723d8f81b1231c07a0dedbcf3741e37acfc4a5b84d80c854761e0c4",
+          "39c51c6764f5f0703565f25a4320cdb1999adebe648cac0b6717cdc49934e637",
+          "414aed29c7ed022ec16292e21f6fbfca508930b3f765d0f1c5ec4c009a22d483",
+          "436f601032b7211b558ee2f3bdfada50434f7b15618076472ece641e794190cc",
+          "45b8a343e4f687aecf2ce2509b95782aece8836b28b53beb65b15681360a23e6",
+          "53a6c42a3c6febc1606c4051d3ac724dacede8432897f3c0d6657135a823bc36",
+          "60435951f0d766e11bb2902c252e0fd3351af40af064d6793aacce9eefca0583",
+          "6c72b17d9d24ab80eb513811705a2fed897e655d2c0f8984353a8c48e336935d",
+          "736064fca5bebb91e653f68226c985791542f86ba7a38c257af5630e4cd3ac71",
+          "756d1e03bcf4dd1aa9ae3005a2006092326503d51e716cbf4fa7e193d7c64066",
+          "77a0a003616e3787bf4bac36573c95006fc60c7b76ccc22ad7fc77b26ce1c2c1",
+          "791bed1e2d6577710c2d6781ae5ebbc49daa394e3dd4b517034cfca0392863b3",
+          "8300ea95856b9914477815e4482ad374162e66ca0a04e3e5974349960374eca7",
+          "8805ce2e8e5181ad99ee8e0c9d60386963d6a668928bbd174d924af4cebbc480",
+          "8927bb40ec72a5bfd65bd060d1b9450193efe2a0a71dd1008979a52974f9997e",
+          "898b53384a35db3ceb0f5e1026500e674e4a4a7fad18fe4b9ad0453fe2a6d427",
+          "92e08d64eeffab556e259590ded7e334a1e39941db96cdeb2780ab16d9628b80",
+          "9e3d62a45c5e374e10ade78b8dbd113dbf90a07baf64e4852b055f9a7eb32d40",
+          "b691ea680a522d2395df59aeacb50867df427758f6c9f1e6891827ab9d872ca3",
+          "dd5274ee599d1b17f9b4abdda7a408bbf2b5a3c71fccee75c2d7c544b37ae3c3",
+          "eb89267394aee82b7d32e233516bf974ecc3078a1f69ceb0a9eb7f5ab3905257",
+          "ec18f898dcdfbae521c0fe3a7d8777bd0a2a16d82e467520a70f350bf13b59d1",
+          "ec38ebfb6653df9e4d01c3f08194c1d24f495595a3c92f0c795953e0974b04f5",
+          "f89a53b08fc9016999b2776d6a0e9ee93c64e3b52a21e36b44993c00cf5c77d2",
+          "f9ff5ae38365c94ed2b19853c006105f4db93fd7b4b6d6ebbe90083ec7b5dd9f",
+          "faed560987bb298c6a5aef8b79347b1661a1b991bc39d678e9f861fe6cf15ef5",
+          "fc8595fcc76af96b96aa7140f021df0bede60e9940c72c08442b1629265d1433",
+          "fccf1d163055d8e0e6f9816085b9a5abb58eaa32d499e091a24040bf8b4540c9",
+          "ff2ecf9b07c842b83d9d8c1919144148841ece77224d0e446f6ac9baa2ca4336"
+        ]
+      }
+    }
+  }
+}

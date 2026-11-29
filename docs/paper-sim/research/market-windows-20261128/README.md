@@ -46,11 +46,25 @@
 
 三周的数字使用同一批公开赛程。赛前报价的覆盖由各窗口实际收到的盘口另计。既有独立研究库留存并读回了 34 份请求回执和对应原文。[按周分母和双哈希](basketball-calendars.json) · [ACB 联赛日历](https://acb.com/es/liga/calendario) · [BCL 全部赛程](https://www.championsleague.basketball/en/games) · [LBA 联赛日历](https://www.legabasket.it/calendario/1/serie-a)
 
-德国 BBL 的订阅原文含 305 个常规赛对阵和 20 场杯赛。该赛季 18 队完整双循环应有 306 场。缺 Bayern 主场对 Frankfurt，联盟 8 月预排表曾把这场列在 4 月。法国两个成年男子级别均能从联盟官网识别，完整赛历的数据请求返回 HTTP 403。上述三项需要继续取得可核实的整周分母。[德国 BBL 赛程](https://www.easycredit-bbl.de/saison/spielplaene_liga-pokalspiele/hauptrunde) · [法国 LNB 联赛日历](https://lnb.fr/fr/calendar/betclicelite?did=1&abbrev=PROA&yid=2026&cid=317)
+德国 BBL 的订阅原文含 305 个常规赛对阵和 20 场杯赛。该赛季 18 队完整双循环应有 306 场。缺 Bayern 主场对 Frankfurt，联盟 8 月预排表曾把这场列在 4 月。法国两个成年男子级别均能从联盟官网识别，完整赛历的数据请求返回 HTTP 403。11 月 28 日首轮核对时，这三项缺可核实的整周分母。[德国 BBL 赛程](https://www.easycredit-bbl.de/saison/spielplaene_liga-pokalspiele/hauptrunde) · [法国 LNB 联赛日历](https://lnb.fr/fr/calendar/betclicelite?did=1&abbrev=PROA&yid=2026&cid=317)
 
-德国 BBL 的补查使用 18 队官网逐队赛历和联盟订阅核对当周边界、主客队及开赛时刻。在 11 月 28 日取得的原文中，11 月 23 日、11 月 30 日、12 月 7 日开始的三个 UTC 周分别有 0、9、1 场排定常规赛。复算时将留存原文的目录传给同目录的 `verify_german_calendar_readback.py`。现有采集入口已对这三周逐场复算，通过两队与联盟订阅核对全部 10 场的身份和 UTC 开球时间。后续使用同一入口实时取得该周的联盟赛历、18 队赛历和订阅原文，缺其中任一项就保留缺口。法国两级继续缺可核验的分母。[采集入口复算回执](german-calendar-readback.json) [23 份原件的清单和逐场依据](german-french-calendar-investigation.json)
+德国 BBL 的补查使用 18 队官网逐队赛历和联盟订阅核对当周边界、主客队及开赛时刻。在 11 月 28 日取得的原文中，11 月 23 日、11 月 30 日、12 月 7 日开始的三个 UTC 周分别有 0、9、1 场排定常规赛。复算时将留存原文的目录传给同目录的 `verify_german_calendar_readback.py`。现有采集入口已对这三周逐场复算，通过两队与联盟订阅核对全部 10 场的身份和 UTC 开球时间。后续使用同一入口实时取得该周的联盟赛历、18 队赛历和订阅原文，缺其中任一项就保留缺口。德国补查时，法国两级仍缺可核验的分母。[采集入口复算回执](german-calendar-readback.json) [23 份原件的清单和逐场依据](german-french-calendar-investigation.json)
 
 11 月 29 日 00:18 UTC，欧洲研究已取得 9 场三窗齐全。其他运行赛事已有 169 份前向窗口记录，三窗齐全为 0。固定周报用各周结束后的独立赛历和封存值计算。[部分周现场读回](partial-week-readback-20261129.json)
+
+## 法国篮球赛历与本周覆盖
+
+11 月 29 日 01:09 UTC，既有研究检出 `66f0a0cd` 从俱乐部公开的联赛赛历读回法国篮甲 30 轮、篮乙 38 轮。研究库中的 39 份页面回执及其对应原文逐一通过哈希复核。下表 44 场的主队、客队和排定 UTC 开赛时刻均与独立提取的赛表相符。01:15 UTC 原有研究定时器自然触发，任务退出码为 0。[部署版本、逐场赛历和原文回执](french-calendars-deployment.json)
+
+| UTC 周一 | 法国篮甲 | 法国篮乙 |
+| --- | ---: | ---: |
+| 2026-11-23 | 0 | 0 |
+| 2026-11-30 | 8 | 9 |
+| 2026-12-07 | 8 | 19 |
+
+法国篮乙按排定比赛日期归周。第 12 轮的 Levallois–Poitiers 已提前至 11 月 3 日，第 14 轮的 Châlons-Reims–Blois 排在 12 月 15 日。赛后页面有时只留下当地日期和比分。缺少可验证的准确时间时，涉及该周的分母仍可能变为未知。[La Rochelle 轮次赛历](https://basket.staderochelais.com/les-equipes/elite-2/calendrier-elite-2) · [Poitiers 俱乐部的改期说明](https://www.pb86.fr/novembre-demarre-a-levallois/)
+
+11 月 29 日的部分周覆盖表取得 31 个独立赛程分母，合计应采 1,046 场。首发后、前向和收盘分别有 43、139、142 场收到同批盘口，其中 16、16、13 场当窗齐全。以同一场为单位核对，9 场三窗均齐全。[逐联赛覆盖表](coverage-2026-W48-update-20261129.md) · [原件复算](coverage-2026-W48-update-20261129-verification.json)
 
 ## 两个完整周的验收
 
