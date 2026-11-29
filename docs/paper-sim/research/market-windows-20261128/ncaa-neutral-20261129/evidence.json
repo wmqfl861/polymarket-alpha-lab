@@ -1,0 +1,204 @@
+{
+  "as_of_utc": "2026-11-29T03:06:56.863656+00:00",
+  "earlier_w48_aggregate": {
+    "cbb_reversed_at_same_time": 43,
+    "coverage": "Earlier summary saved counts and one example per class, without a complete per-event list.",
+    "cwbb_reversed_at_same_time": 39,
+    "observation_utc": "2026-11-29T03:06:56.863656+00:00",
+    "source_summary_sha256": "bfde222000fe7c2f2e2b77cf2d0e3d182a5bdbac2f26a5d4658a917bc4ce66a8"
+  },
+  "observations": {
+    "cbb": {
+      "calendar_body_sha256": "88b8f89af5878d62449c7abf43223980b97c447d9819596055f1209b2f86a178",
+      "calendar_receipt_sha256": "e8a588cb4730307321ea0e77c4974f44af3edebf86a94f058254159d23ba31ae",
+      "espn_event": "401919787",
+      "market_event": "1384452",
+      "market_game": "76164",
+      "windows": {
+        "closing": {
+          "market_body_sha256": "17e7d78291c84901ea1743bd22886bdaa4ab840bdc65f8717e32af5e7bb0c17b",
+          "market_receipt_sha256": "16970ecd7ef3c56c3d38a254bb7acacd40b9c20148b7d585ef1e90f5bac154bc",
+          "window_record_sha256": "776bc28519d807f9a6bf40a44931933047fdb143c9a7a2b2ba27ef41171d22f2"
+        },
+        "forward": {
+          "market_body_sha256": "7e097cb660746a1197c8ff6195ff67f449fed0013700dc649c3c7bdc1c62592b",
+          "market_receipt_sha256": "d2953f34b1ca74c330e3aa4b0bc7b018f72a80c19f9e177bc644c82f0aaaa249",
+          "window_record_sha256": "18f31e66ba45edc38c625df90cb31b096bd079b810c823a03dad6cf6aa995987"
+        }
+      }
+    },
+    "cwbb": {
+      "calendar_body_sha256": "d201d19efb296a78502773f0ce6a01445ade325908977b337c1dc04594570f49",
+      "calendar_receipt_sha256": "8b00842ab6d18e8531c2c771d30ac26197d646a1b3c077aff63d27c146cc99b8",
+      "espn_event": "401921074",
+      "market_event": "1384601",
+      "market_game": "152682",
+      "windows": {
+        "closing": {
+          "market_body_sha256": "db1b87511b9a5116a6c69c06089a2066da0552a403fdd0bdcb6cedd010c418c1",
+          "market_receipt_sha256": "13e6a5b302d2b268ee3ac0e8bc052d778717e74cbbe022a1b60f5a26e5e989eb",
+          "window_record_sha256": "e3e419c4ac1b624f7493080e0585f6607dcd7d9677371fc7ea18e6c969b5e604"
+        },
+        "forward": {
+          "market_body_sha256": "01f23e3e078d29d58e9421dab8f435640d1813a16ae064813adde67d0e282ec6",
+          "market_receipt_sha256": "2630794b0387747e9784cad5b6f647acc75f92d932ecf3418a7e21a854571f00",
+          "window_record_sha256": "4aef21144364223953a2046e23f0bd7276132dfdb5b587d01301849a7e18e80b"
+        }
+      }
+    }
+  },
+  "verified_cases": {
+    "cbb": {
+      "calendar_received_utc": "2026-11-28T13:50:06.422890+00:00",
+      "kickoff_utc": "2026-11-28T19:00:00+00:00",
+      "neutral_on_calendar": true,
+      "official_away": [
+        "Le Moyne Dolphins",
+        "2330"
+      ],
+      "official_home": [
+        "Niagara Purple Eagles",
+        "315"
+      ],
+      "venue_id": "2132",
+      "windows": {
+        "closing": {
+          "both_directions_have_named_terms": true,
+          "gamma_received_utc": "2026-11-28T18:57:19.889001+00:00",
+          "market_away": "Niagara Purple Eagles",
+          "market_event_id_equals_espn": false,
+          "market_home": "Le Moyne Dolphins",
+          "market_rules_sha256": "feb23cc254cdbc6cb85b40aeac8aadacccaaed9125d4b1f69750c1beff0ec04e",
+          "matching_named_win_clauses": [
+            "If the Le Moyne Dolphins win, the market will resolve to \"Le Moyne Dolphins\".",
+            "If the Niagara Purple Eagles win, the market will resolve to \"Niagara Purple Eagles\"."
+          ],
+          "outcome_token_sha256": {
+            "Le Moyne Dolphins": "e16cac4533c50ddb81abf6ea389049d3f22ae4e4e715dac3c603287226402bd4",
+            "Niagara Purple Eagles": "d44eb5364891e439293cd2d7f4944c8f27694092bf4cf51617ae936af9a4bbeb"
+          },
+          "paired_team_provider_ids_equal_espn": false,
+          "recorded_complete": false,
+          "window_closed_utc": "2026-11-28T18:57:20.407065+00:00"
+        },
+        "forward": {
+          "both_directions_have_named_terms": true,
+          "gamma_received_utc": "2026-11-28T18:30:15.647979+00:00",
+          "market_away": "Niagara Purple Eagles",
+          "market_event_id_equals_espn": false,
+          "market_home": "Le Moyne Dolphins",
+          "market_rules_sha256": "feb23cc254cdbc6cb85b40aeac8aadacccaaed9125d4b1f69750c1beff0ec04e",
+          "matching_named_win_clauses": [
+            "If the Le Moyne Dolphins win, the market will resolve to \"Le Moyne Dolphins\".",
+            "If the Niagara Purple Eagles win, the market will resolve to \"Niagara Purple Eagles\"."
+          ],
+          "outcome_token_sha256": {
+            "Le Moyne Dolphins": "e16cac4533c50ddb81abf6ea389049d3f22ae4e4e715dac3c603287226402bd4",
+            "Niagara Purple Eagles": "d44eb5364891e439293cd2d7f4944c8f27694092bf4cf51617ae936af9a4bbeb"
+          },
+          "paired_team_provider_ids_equal_espn": false,
+          "recorded_complete": false,
+          "window_closed_utc": "2026-11-28T18:30:16.390896+00:00"
+        }
+      }
+    },
+    "cwbb": {
+      "calendar_received_utc": "2026-11-28T13:50:12.534844+00:00",
+      "kickoff_utc": "2026-11-28T19:30:00+00:00",
+      "neutral_on_calendar": true,
+      "official_away": [
+        "Dayton Flyers",
+        "2168"
+      ],
+      "official_home": [
+        "St. John's Red Storm",
+        "2599"
+      ],
+      "venue_id": "7569",
+      "windows": {
+        "closing": {
+          "both_directions_have_named_terms": false,
+          "gamma_received_utc": "2026-11-28T19:27:15.528022+00:00",
+          "market_away": "St. John's Red Storm",
+          "market_event_id_equals_espn": false,
+          "market_home": "Dayton Flyers",
+          "market_rules_sha256": "ffeb05ffce5d8866286c11a606994d442bfab69df41827183ba95f8f07f3a04a",
+          "matching_named_win_clauses": [],
+          "outcome_token_sha256": {
+            "Dayton Flyers": "869aed02d471bfc1ba318b503ce5b1098ee51f6fe9a2f2c8ee924fb5a449f807",
+            "St. John's Red Storm": "44dbdd8e967c23477d2b8d0adc1b69b940eb134f45c911e13439bea282404daa"
+          },
+          "paired_team_provider_ids_equal_espn": false,
+          "recorded_complete": false,
+          "window_closed_utc": "2026-11-28T19:27:15.998464+00:00"
+        },
+        "forward": {
+          "both_directions_have_named_terms": false,
+          "gamma_received_utc": "2026-11-28T19:00:15.897478+00:00",
+          "market_away": "St. John's Red Storm",
+          "market_event_id_equals_espn": false,
+          "market_home": "Dayton Flyers",
+          "market_rules_sha256": "ffeb05ffce5d8866286c11a606994d442bfab69df41827183ba95f8f07f3a04a",
+          "matching_named_win_clauses": [],
+          "outcome_token_sha256": {
+            "Dayton Flyers": "869aed02d471bfc1ba318b503ce5b1098ee51f6fe9a2f2c8ee924fb5a449f807",
+            "St. John's Red Storm": "44dbdd8e967c23477d2b8d0adc1b69b940eb134f45c911e13439bea282404daa"
+          },
+          "paired_team_provider_ids_equal_espn": false,
+          "recorded_complete": false,
+          "window_closed_utc": "2026-11-28T19:00:16.389367+00:00"
+        }
+      }
+    }
+  },
+  "week49": {
+    "cbb": {
+      "archived_calendar_count": 2,
+      "archived_calendar_dates_eastern": [
+        "20261122",
+        "20261123",
+        "20261124",
+        "20261125",
+        "20261126",
+        "20261127",
+        "20261128",
+        "20261129"
+      ],
+      "archived_gamma_count": 0,
+      "archived_neutral_count": 0,
+      "season_projection": {
+        "count": 363,
+        "gzip_sha256": "c4c3d172b6d21242bd6640e5aab6628c1aef2305a916d09a12ca5a6e576ec70a",
+        "neutral": 18,
+        "projected_csv_sha256": "4ac5401197132eeb3f5bcfb3178834535f950e928e300f49fa7e3e92d44af63e",
+        "reported_full_upstream_sha256_unverified": "a3af2c4f3f4526f3c458bc297efef58d52d0e34a286ced451e9fdaa9b2a73047",
+        "source_lineage": "ESPN via sportsdataverse; same source family as ESPN scoreboard",
+        "wire_received_at_proven": false
+      }
+    },
+    "cwbb": {
+      "archived_calendar_count": 0,
+      "archived_calendar_dates_eastern": [
+        "20261122",
+        "20261123",
+        "20261124",
+        "20261125",
+        "20261126",
+        "20261127",
+        "20261128",
+        "20261129"
+      ],
+      "archived_gamma_count": 0,
+      "archived_neutral_count": 0,
+      "season_projection": {
+        "count": 347,
+        "gzip_sha256": "75cb07655a2134105a15d02fca821c1974f759d2182f3c4a396a1ff2b5db095a",
+        "neutral": 6,
+        "projected_csv_sha256": "fa5d6ca7f2e2ea7b5e01c0c60044843146e0773afcf39b50a10148c0a4cb1cc4",
+        "reported_full_upstream_sha256_unverified": "07c11bb2619bb8cba9472725beb13c1fda7febb0cc0a9e3fe6126cd713280e25",
+        "source_lineage": "ESPN via sportsdataverse; same source family as ESPN scoreboard",
+        "wire_received_at_proven": false
+      }
+    }
+  }
+}
