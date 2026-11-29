@@ -1,0 +1,211 @@
+{
+  "business_jobs_manually_started": 0,
+  "cutover_finished_utc": "2026-11-29T13:47:23.783238+00:00",
+  "installed_main_checkout": "63ceddf8a56f0424a33c615e8e979e04fa2ec7cf",
+  "jobs": {
+    "basketball-scan": {
+      "business_readback": {
+        "begin_utc": "2026-11-29T13:48:00.723890+00:00",
+        "business": {
+          "cache_matches_job": true,
+          "college_state": "complete",
+          "scan_counts": {
+            "fixtures": 270,
+            "matched": 25,
+            "modeled": 25,
+            "rejected": 0
+          },
+          "scan_observed_utc": "2026-11-29T13:48:11.530428+00:00",
+          "scan_sha256": "f08106c2d9050a1d788089cd02b52ce3ed31add79899b554524b1e3841349ef3",
+          "state": "complete"
+        },
+        "end_utc": "2026-11-29T13:48:36.784825+00:00",
+        "exit_code": 0,
+        "first_run": true,
+        "natural_trigger_utc": "2026-11-29T13:48:00+00:00",
+        "read_only": true,
+        "result": "success"
+      },
+      "first_completed_natural_run": {
+        "begin_utc": "2026-11-29T13:48:00.723890+00:00",
+        "end_utc": "2026-11-29T13:48:36.784825+00:00",
+        "manager_result": "done"
+      }
+    },
+    "basketball-study": {
+      "business_readback": {
+        "begin_utc": "2026-11-29T14:04:20.028206+00:00",
+        "business": {
+          "both_cache_rows_in_same_transaction": true,
+          "business_day": "2026-11-29",
+          "daily_report_matches": true,
+          "daily_report_written_at": "2026-11-29T14:04:27.852965+00:00",
+          "latest_cache_matches_job": true,
+          "latest_cache_time": "2026-11-29T14:04:27.852965+00:00"
+        },
+        "end_utc": "2026-11-29T14:04:28.148178+00:00",
+        "exit_code": 0,
+        "first_run": true,
+        "natural_trigger_utc": "2026-11-29T14:04:20+00:00",
+        "read_only": true,
+        "result": "success"
+      },
+      "first_completed_natural_run": {
+        "begin_utc": "2026-11-29T14:04:20.028206+00:00",
+        "end_utc": "2026-11-29T14:04:28.148178+00:00",
+        "manager_result": "done"
+      }
+    },
+    "football-admission": {
+      "business_readback": {
+        "begin_utc": "2026-11-29T13:54:00.723903+00:00",
+        "business": {
+          "registry_counts_match_job_and_cache": true,
+          "summary": {
+            "admitted": 0,
+            "counts": {
+              "conditional": 2,
+              "existing_approved": 159,
+              "shadow": 83
+            },
+            "evaluated": "2026-11-29T13:54:02.218461Z",
+            "newly_admitted": 0,
+            "studies": 3
+          }
+        },
+        "end_utc": "2026-11-29T13:54:03.773180+00:00",
+        "exit_code": 0,
+        "first_run": true,
+        "natural_trigger_utc": "2026-11-29T13:54:00+00:00",
+        "read_only": true,
+        "result": "success"
+      },
+      "first_completed_natural_run": {
+        "begin_utc": "2026-11-29T13:54:00.723903+00:00",
+        "end_utc": "2026-11-29T13:54:03.773180+00:00",
+        "manager_result": "done"
+      }
+    },
+    "football-evidence": {
+      "business_readback": {
+        "begin_utc": "2026-11-29T13:50:12.040339+00:00",
+        "business": {
+          "counters": {
+            "closing_fixtures": 0,
+            "closing_quotes": 0,
+            "forecast_fixtures": 0,
+            "observations": 0,
+            "recommendation_contracts": 0,
+            "results": 0,
+            "settling_fixtures": 0
+          },
+          "counts_match": true,
+          "service_cache_time": "2026-11-29T13:50:13.596183+00:00",
+          "state": "collected"
+        },
+        "end_utc": "2026-11-29T13:50:13.753000+00:00",
+        "exit_code": 0,
+        "first_run": false,
+        "natural_trigger_utc": "2026-11-29T13:50:12+00:00",
+        "read_only": true,
+        "result": "success"
+      },
+      "first_completed_natural_run": {
+        "begin_utc": "2026-11-29T13:48:12.042412+00:00",
+        "end_utc": "2026-11-29T13:48:13.962744+00:00",
+        "manager_result": "done"
+      }
+    },
+    "football-scan": {
+      "business_readback": {
+        "begin_utc": "2026-11-29T13:50:00.710415+00:00",
+        "business": {
+          "counts": {
+            "fixtures": 217,
+            "highlighted": 4,
+            "leagues": 60,
+            "matched": 23,
+            "modeled": 23,
+            "rejected": 0
+          },
+          "scan_state_matches_job": true,
+          "scanner_finished_utc": "2026-11-29T13:51:07.702485+00:00",
+          "scanner_started_utc": "2026-11-29T13:50:02.299918+00:00",
+          "state": "complete"
+        },
+        "end_utc": "2026-11-29T13:51:09.127781+00:00",
+        "exit_code": 0,
+        "first_run": true,
+        "natural_trigger_utc": "2026-11-29T13:50:00+00:00",
+        "read_only": true,
+        "result": "success"
+      },
+      "first_completed_natural_run": {
+        "begin_utc": "2026-11-29T13:50:00.710415+00:00",
+        "end_utc": "2026-11-29T13:51:09.127781+00:00",
+        "manager_result": "done"
+      }
+    },
+    "football-study": {
+      "business_readback": {
+        "begin_utc": "2026-11-29T13:52:00.711789+00:00",
+        "business": {
+          "business_day": "2026-11-29",
+          "domestic_report_sha256": "19c48f0dae9eb77d90cd6fcddec5172a8ca5107219a3ad30494942b3aec80be0",
+          "job": {
+            "domestic_study": "already_recorded",
+            "fixtures": 487,
+            "scope_fixtures": 6,
+            "state": "complete",
+            "study": "already_recorded"
+          },
+          "main_report_sha256": "228b015d5a7a0b17ec247989d165bb49947fedcce3cca6d3744063f42dd0b6d3"
+        },
+        "end_utc": "2026-11-29T13:52:04.522324+00:00",
+        "exit_code": 0,
+        "first_run": true,
+        "natural_trigger_utc": "2026-11-29T13:52:00+00:00",
+        "read_only": true,
+        "result": "success"
+      },
+      "first_completed_natural_run": {
+        "begin_utc": "2026-11-29T13:52:00.711789+00:00",
+        "end_utc": "2026-11-29T13:52:04.522324+00:00",
+        "manager_result": "done"
+      }
+    },
+    "settlement": {
+      "business_readback": {
+        "begin_utc": "2026-11-29T13:49:43.715238+00:00",
+        "business": {
+          "cache": {
+            "due": 0,
+            "errors": 0,
+            "observed_at": "2026-11-29T13:49:44.942389+00:00",
+            "outcomes": {},
+            "state": "complete"
+          },
+          "journal_and_timed_business_counts_match": true,
+          "professional_and_college": {
+            "captures": 0,
+            "college": 0
+          }
+        },
+        "end_utc": "2026-11-29T13:49:45.700507+00:00",
+        "exit_code": 0,
+        "first_run": false,
+        "natural_trigger_utc": "2026-11-29T13:49:43+00:00",
+        "read_only": true,
+        "result": "success"
+      },
+      "first_completed_natural_run": {
+        "begin_utc": "2026-11-29T13:47:43.711236+00:00",
+        "end_utc": "2026-11-29T13:47:45.552398+00:00",
+        "manager_result": "done"
+      }
+    }
+  },
+  "managed_instances": 7,
+  "natural_business_cache_readbacks": 7,
+  "successful_first_natural_jobs": 7
+}

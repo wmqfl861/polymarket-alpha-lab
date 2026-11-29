@@ -1,0 +1,88 @@
+{
+  "cutover_finished_utc": "2026-11-29T13:47:23.783238+00:00",
+  "deployed_main": "63ceddf8a56f0424a33c615e8e979e04fa2ec7cf",
+  "first_forward_quote": {
+    "ask": 0.64,
+    "batch_membership": "all_persisted_directions_plus_unpersisted_batch_members",
+    "bid": 0.63,
+    "canonical_digest_origin": "computed_from_selected_raw_member",
+    "canonical_member_bytes": 2932,
+    "canonical_member_sha256": "569f1311ec79088e06c519e153cb46c7b5be96dc8288c1f1000435ac6aedeaf1",
+    "captured_utc": "2026-11-29T14:00:19.090558+00:00",
+    "cohort": "official",
+    "entry": 0.64,
+    "exact_receive_time_matches": true,
+    "extra_raw_members_unattributed_to_persisted_observations": 4,
+    "fixture_contract_directions": 46,
+    "fixture_id": "5881235",
+    "kickoff": "2026-11-29T14:30:00+00:00",
+    "league": "bun",
+    "matching_originals": 1,
+    "member_index": 35,
+    "observed_direction_identities_matched": 46,
+    "received_utc": "2026-11-29T14:00:15.676554+00:00",
+    "response_bytes": 111967,
+    "response_first_received_utc": "2026-11-29T14:00:15.676554+00:00",
+    "response_sha256": "bd476202697205fc56a2f8d15bfb08839b1d5d75c39db9993816a420b32fdd77",
+    "source_batch_contract_directions": 50,
+    "source_timestamp_utc": "2026-11-29T14:00:14.344000+00:00",
+    "state": "matched_unique_original",
+    "stored_quote_identity_bid_ask_time_match": true
+  },
+  "independent_original_check": {
+    "canonical_member_sha256": "569f1311ec79088e06c519e153cb46c7b5be96dc8288c1f1000435ac6aedeaf1",
+    "independent_member_encoding_hash_verified": true,
+    "positive_size_raw_bid_ask_recomputed": true,
+    "read_only": true,
+    "readback_source_sha256": "e8f11f5d350486db0aa04204698f4171ed9e6b2865a1fba11b8b248dac742628",
+    "receipt_timestamp_matches_exactly": true,
+    "response_sha256": "bd476202697205fc56a2f8d15bfb08839b1d5d75c39db9993816a420b32fdd77",
+    "source_timestamp_recomputed": true,
+    "stored_rows_with_complete_identity_and_values": 1,
+    "whole_raw_bytes_hash_verified": true
+  },
+  "ledger_since_cutover": {
+    "new_positions": 0
+  },
+  "observations_by_cohort_and_disposition": {
+    "cohorts": {
+      "official": 50,
+      "shadow": 6
+    },
+    "database_read_only": true,
+    "decisions": {
+      "rejected": 56
+    },
+    "fixture_id": "5881235",
+    "flags": {
+      "ask_without_complete_registered_depth": 2,
+      "book_timestamp_present": 56,
+      "has_complete_depth": 52,
+      "has_model_probability": 56,
+      "received_book_with_no_ask": 2
+    },
+    "gate_or_evidence_reason_row_counts": {
+      "entry_window": 10,
+      "exec_edge": 52,
+      "fill_250": 4,
+      "liq": 6,
+      "shadow_policy": 6,
+      "variant_spread": 10,
+      "worst_edge": 52
+    },
+    "reason_rows_can_overlap": true,
+    "rows": 56,
+    "through_utc": "2026-11-29T14:02:04.525415+00:00"
+  },
+  "raw_books_since_cutover": {
+    "new_response_bodies": 61,
+    "sha_mismatches": 0
+  },
+  "read_only": true,
+  "source_receipts_sha256": {
+    "first-football-dispositions.json": "39d234fd920bd8e50fc94b58d6a2aab33e8ff9838ad79c4003a00ac48a8f35ea",
+    "first-natural-verified.json": "e8f11f5d350486db0aa04204698f4171ed9e6b2865a1fba11b8b248dac742628",
+    "independent-first-book.json": "4cb1f92449611fe6c95f219dd578dfe8108d62cebc2ca1d01148e284c8965307"
+  },
+  "through_utc": "2026-11-29T14:02:04.525415+00:00"
+}
