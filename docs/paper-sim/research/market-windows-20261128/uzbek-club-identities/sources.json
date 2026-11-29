@@ -1,0 +1,167 @@
+{
+  "clubs": {
+    "3284177": {
+      "corroborating_root_events": [
+        "1284163",
+        "1325803",
+        "1425323"
+      ],
+      "fotmob_id": "102155",
+      "gamma_name": "Navbahor",
+      "provider_id": "40263",
+      "published_alias": "Navbahor Namangan"
+    },
+    "3284183": {
+      "corroborating_root_events": [
+        "1165341",
+        "1278575",
+        "1431615"
+      ],
+      "fotmob_id": "115129",
+      "gamma_name": "PFC Sogdiana",
+      "provider_id": "48614",
+      "published_alias": "Sogdiana"
+    },
+    "3285097": {
+      "corroborating_root_events": [
+        "1246132",
+        "1289642",
+        "1333607",
+        "1424710"
+      ],
+      "fotmob_id": "115128",
+      "gamma_name": "AGMK FC",
+      "provider_id": "40268",
+      "published_alias": "AGMK"
+    },
+    "3285239": {
+      "corroborating_root_events": [
+        "1200448",
+        "1333611"
+      ],
+      "fotmob_id": "102153",
+      "gamma_name": "PFC Nasaf",
+      "provider_id": "34017",
+      "published_alias": "Nasaf Qarshi"
+    }
+  },
+  "fotmob_league_id": "540",
+  "gamma_league_tag_id": "105247",
+  "gamma_series_id": "11868",
+  "league": "uzb1",
+  "registered_at_utc": "2026-11-29T12:25:06.972496+00:00",
+  "sources": {
+    "fotmob-season": {
+      "bytes": 533993,
+      "receipt_sha256": "589835fe840443766590bea7d1915c6fceb2a599daf4e717e06da93d94c6550c",
+      "received_at": "2026-11-29T11:12:12.770801+00:00",
+      "requested_at": "2026-11-29T11:12:11.649045+00:00",
+      "sha256": "faa0608d814fbf9a79cf3d9d376475706da6e474e080bfde78c1d63b507947fe",
+      "url": "https://www.fotmob.com/api/data/leagues?id=540&season=2026"
+    },
+    "gamma-official-tag-0": {
+      "bytes": 115577,
+      "received_at": "2026-11-29T12:20:13.484761+00:00",
+      "requested_at": "2026-11-29T12:20:12.070815+00:00",
+      "sha256": "a22cf2ebfa20195c2d810243c9ee0b49f43e49cc192ba065a04bd284c12fed68",
+      "url": "https://gamma-api.polymarket.com/events?series_id=11868&tag_id=105247&closed=true&order=startTime&ascending=false&limit=25&offset=0&include_markets=false"
+    },
+    "gamma-official-tag-100": {
+      "bytes": 124044,
+      "received_at": "2026-11-29T12:22:08.616183+00:00",
+      "requested_at": "2026-11-29T12:22:07.527055+00:00",
+      "sha256": "70ed203dd95e099b5f215c81688680dad3ec4c7b9fdd1de3ac5f9fdcc00d181b",
+      "url": "https://gamma-api.polymarket.com/events?series_id=11868&tag_id=105247&closed=true&order=startTime&ascending=false&limit=25&offset=100&include_markets=false"
+    },
+    "gamma-official-tag-125": {
+      "bytes": 107012,
+      "received_at": "2026-11-29T12:22:08.528438+00:00",
+      "requested_at": "2026-11-29T12:22:07.528280+00:00",
+      "sha256": "a80bd98e7ba89ae55a890e44076d163544db6e44833318079a41fe7e680cfbdd",
+      "url": "https://gamma-api.polymarket.com/events?series_id=11868&tag_id=105247&closed=true&order=startTime&ascending=false&limit=25&offset=125&include_markets=false"
+    },
+    "gamma-official-tag-150": {
+      "bytes": 105889,
+      "received_at": "2026-11-29T12:22:08.582890+00:00",
+      "requested_at": "2026-11-29T12:22:07.529412+00:00",
+      "sha256": "90c9b0a4d467c1f1e34a8655a8089271c6c4a86421f21fef903f9596d7880725",
+      "url": "https://gamma-api.polymarket.com/events?series_id=11868&tag_id=105247&closed=true&order=startTime&ascending=false&limit=25&offset=150&include_markets=false"
+    },
+    "gamma-official-tag-175": {
+      "bytes": 106747,
+      "received_at": "2026-11-29T12:22:08.556119+00:00",
+      "requested_at": "2026-11-29T12:22:07.532227+00:00",
+      "sha256": "ae1f34ee95b39abdfb019c3b4dc3e7c3fdb374588ac05ef6202241f129a889a2",
+      "url": "https://gamma-api.polymarket.com/events?series_id=11868&tag_id=105247&closed=true&order=startTime&ascending=false&limit=25&offset=175&include_markets=false"
+    },
+    "gamma-official-tag-200": {
+      "bytes": 107022,
+      "received_at": "2026-11-29T12:22:08.580465+00:00",
+      "requested_at": "2026-11-29T12:22:07.532934+00:00",
+      "sha256": "823d14ddce1fe079a4b40278520d6027baa3a05bc7b18c9a4d4370050ca51ba4",
+      "url": "https://gamma-api.polymarket.com/events?series_id=11868&tag_id=105247&closed=true&order=startTime&ascending=false&limit=25&offset=200&include_markets=false"
+    },
+    "gamma-official-tag-225": {
+      "bytes": 112259,
+      "received_at": "2026-11-29T12:22:09.401189+00:00",
+      "requested_at": "2026-11-29T12:22:08.530634+00:00",
+      "sha256": "469645cafc194929be95b0230235f3d27d20b7747df010e4d5aa22550726084b",
+      "url": "https://gamma-api.polymarket.com/events?series_id=11868&tag_id=105247&closed=true&order=startTime&ascending=false&limit=25&offset=225&include_markets=false"
+    },
+    "gamma-official-tag-25": {
+      "bytes": 111181,
+      "received_at": "2026-11-29T12:21:10.795297+00:00",
+      "requested_at": "2026-11-29T12:21:09.765447+00:00",
+      "sha256": "863ad31fbc80bbbbed44a3c09378e8fefc719348425bf619f3970ee1542cd3d5",
+      "url": "https://gamma-api.polymarket.com/events?series_id=11868&tag_id=105247&closed=true&order=startTime&ascending=false&limit=25&offset=25&include_markets=false"
+    },
+    "gamma-official-tag-50": {
+      "bytes": 123397,
+      "received_at": "2026-11-29T12:21:10.785275+00:00",
+      "requested_at": "2026-11-29T12:21:09.767314+00:00",
+      "sha256": "3709eebdc8f7225c5383addbfa7fa0b0510e9620894b382167ec039849680c4c",
+      "url": "https://gamma-api.polymarket.com/events?series_id=11868&tag_id=105247&closed=true&order=startTime&ascending=false&limit=25&offset=50&include_markets=false"
+    },
+    "gamma-official-tag-75": {
+      "bytes": 124494,
+      "received_at": "2026-11-29T12:21:10.794446+00:00",
+      "requested_at": "2026-11-29T12:21:09.769095+00:00",
+      "sha256": "efdf2f155fbf1848e49302d3023cd78b40870009b6d8a343daa65cf19ffabfec",
+      "url": "https://gamma-api.polymarket.com/events?series_id=11868&tag_id=105247&closed=true&order=startTime&ascending=false&limit=25&offset=75&include_markets=false"
+    },
+    "gamma-target-1472867": {
+      "bytes": 21936,
+      "receipt_sha256": "eb47f3abcc9a2180283017326a285af04a30d79a2ee161c19a168b382eb2b502",
+      "received_at": "2026-11-29T10:30:13.367136+00:00",
+      "requested_at": "2026-11-29T10:30:12.404392+00:00",
+      "sha256": "7580754aa581adb7f13caf20d3f54f13d2909903185d48296b007a4cf0571d49",
+      "url": "https://gamma-api.polymarket.com/events/1472867"
+    },
+    "gamma-target-1472869": {
+      "bytes": 21736,
+      "receipt_sha256": "7fc4b0f3cc4c057c22a4a8166fe7971f9d880a1d20fb3f72a7264f0fe163f240",
+      "received_at": "2026-11-29T10:45:12.494972+00:00",
+      "requested_at": "2026-11-29T10:45:11.585476+00:00",
+      "sha256": "42f27d28a50eb551c93d907f4c2bb7ec5e7aa5cef1fca00f1541d09c00513a23",
+      "url": "https://gamma-api.polymarket.com/events/1472869"
+    },
+    "gamma-uzb1": {
+      "bytes": 4597,
+      "received_at": "2026-11-29T12:09:19.931952+00:00",
+      "requested_at": "2026-11-29T12:09:18.515402+00:00",
+      "sha256": "cccb600557b41313fdf8f72e726e3e374c63ef409422fd8e36fced697947f9e1",
+      "url": "https://gamma-api.polymarket.com/teams?league=uzb1&limit=100&offset=0"
+    },
+    "gamma-uzb1-last": {
+      "bytes": 3,
+      "received_at": "2026-11-29T12:09:19.481277+00:00",
+      "requested_at": "2026-11-29T12:09:18.516430+00:00",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "url": "https://gamma-api.polymarket.com/teams?league=uzb1&limit=100&offset=100"
+    }
+  },
+  "targets": {
+    "1472867": "5200709",
+    "1472869": "5200712"
+  }
+}

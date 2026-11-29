@@ -1,4 +1,4 @@
-"""Published aliases for verified Gamma and FotMob men's cup club identities."""
+"""Published aliases for verified Gamma and FotMob men's football club identities."""
 from datetime import datetime
 from typing import NamedTuple
 
@@ -27,6 +27,19 @@ CLUBS = {
 }
 
 
+# Each Uzbek identity is corroborated by separate historical fixtures against distinct known opponents.
+# Recompute the source manifest digest and fixtures with uzbek-club-identities/verify.py.
+UZBEK_REGISTERED_AT = datetime.fromisoformat("2026-11-29T12:25:06.972496+00:00")
+UZBEK_EVIDENCE = "6b76de9a6498ba93cb57a728b4b3aecfd9e28877ac797b6ee65f9042db412546"
+UZBEK_CLUBS = {
+    ("uzb1", "3284177"): Club("Navbahor", "40263", "102155", "Navbahor Namangan", UZBEK_EVIDENCE),
+    ("uzb1", "3284183"): Club("PFC Sogdiana", "48614", "115129", "Sogdiana", UZBEK_EVIDENCE),
+    ("uzb1", "3285097"): Club("AGMK FC", "40268", "115128", "AGMK", UZBEK_EVIDENCE),
+    ("uzb1", "3285239"): Club("PFC Nasaf", "34017", "102153", "Nasaf Qarshi", UZBEK_EVIDENCE),
+}
+REGISTRATION_TIMES = {"ucl": REGISTERED_AT, "uel": REGISTERED_AT, "uzb1": UZBEK_REGISTERED_AT}
+
+
 def _positive_id(value):
     if type(value) not in (int, str):
         return None
@@ -38,9 +51,10 @@ def registered_sides(info):
     ids = [_positive_id(info.get(side + "_id")) for side in ("home", "away")]
     if None in ids or ids[0] == ids[1] or not info.get("home") or not info.get("away") or info["home"] == info["away"]:
         return {}
+    clubs = UZBEK_CLUBS if info["league"] == "uzb1" else CLUBS
     by_side = {}
     for side in ("home", "away"):
-        club = CLUBS.get((info["league"], _positive_id(info.get(side + "_id"))))
+        club = clubs.get((info["league"], _positive_id(info.get(side + "_id"))))
         if club is not None and club.gamma_name == info[side]:
             by_side[side] = club
     return by_side

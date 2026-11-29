@@ -157,3 +157,62 @@ def test_offline_registration_rejects_ambiguous_names_other_sports_wrong_ids_and
     for page, tail in invalid:
         with pytest.raises(AssertionError):
             checked_rows(page, tail, "AS Roma", AWAY)
+
+
+def test_uzbek_clubs_match_in_forward_windows_and_require_both_provider_identities():
+    clubs = [
+        ("3284183", "PFC Sogdiana", "115129", "Sogdiana", "48614"),
+        ("3284177", "Navbahor", "102155", "Navbahor Namangan", "40263"),
+    ]
+    game = dict(id="current", league="uzb1", kickoff=TIP.isoformat())
+    scheduled = dict(league="uzb1", fixture_id="current-official", kickoff=TIP.isoformat(), calendar_reference={})
+    teams = []
+    for side, (gid, name, fid, observed_name, provider) in zip(("home", "away"), clubs):
+        game.update({side: name, side + "_id": gid})
+        scheduled.update({side + "_id": fid, side + "_names": [observed_name]})
+        teams.append({"id": gid, "name": name, "league": "uzb1", "ordering": side, "providerId": provider})
+    current = bind([scheduled], game)
+    assert current["fixture_id"] == "current-official"
+    assert set(current["club_identity_evidence"]) == {"home", "away"}
+    assert directory.ordered_event_teams({"teams": teams}, current)
+    for idx in range(2):
+        wrong = list(teams)
+        wrong[idx] = wrong[idx] | {"providerId": "1"}
+        assert not directory.ordered_event_teams({"teams": wrong}, current)
+    reversed_teams = [teams[0] | {"ordering": "away"}, teams[1] | {"ordering": "home"}]
+    assert not directory.ordered_event_teams({"teams": reversed_teams}, current)
+    for wrong_schedule in [
+        {"kickoff": (TIP + timedelta(seconds=1)).isoformat()}, {"home_id": "123"},
+        {"away_names": ["Navbahor Women"]}, {"league": "uel"}, {"home_names": ["Sogdiana U19"]},
+    ]:
+        assert bind([scheduled | wrong_schedule], game) == game
+    assert bind([scheduled, scheduled | {"fixture_id": "duplicate"}], game) == game
+    assert bind([scheduled], game, when=None) == game
+
+
+def test_uzbek_registration_has_its_own_start_and_cannot_relabel_the_target_games():
+    tip = datetime(2026, 11, 29, 11, tzinfo=UTC)
+    game = dict(id="market", league="uzb1", kickoff=tip.isoformat(), home="PFC Nasaf", home_id="3285239",
+                away="AGMK FC", away_id="3285097")
+    row = dict(league="uzb1", kickoff=tip.isoformat(), fixture_id="5200709", home_names=["Nasaf Qarshi"],
+               home_id="102153", away_names=["AGMK"], away_id="115128", calendar_reference={})
+    assert directory.REGISTERED_AT < tip < directory.UZBEK_REGISTERED_AT
+    assert bind([row], game, when=tip - timedelta(minutes=2)) == game
+    assert bind([row], game, when=directory.UZBEK_REGISTERED_AT) == game
+    future_game = game | {"kickoff": TIP.isoformat()}
+    future_row = row | {"kickoff": TIP.isoformat()}
+    current = bind([future_row], future_game)
+    assert {side: info["fotmob_id"] for side, info in current["club_identity_evidence"].items()} == {
+        "home": "102153", "away": "115128"
+    }
+
+
+def test_published_uzbek_opponents_and_two_target_fixtures_reproduce():
+    from pathlib import Path
+    from runpy import run_path
+
+    path = Path(__file__).resolve().parents[1] / "docs/paper-sim/research/market-windows-20261128/uzbek-club-identities/verify.py"
+    assert run_path(str(path))["verify"]() == {
+        "clubs": 4, "distinct_historical_root_games": 51, "independent_comparisons": 12,
+        "historical_target_fixtures": 2, "new_historical_windows": 0,
+    }
