@@ -5163,6 +5163,8 @@ OD-AG 先完成第 0 阶段，以现有模型、联赛、盘口取得证据。OD
 
 11 月 29 日 04:38 UTC，第 0 阶段的双套全量固定于已发布并部署的 `7fca81cafc8e742c35bf712ad99552b024d7180d`。该版给各联赛的封存表附上独立赛历、逐场三窗及其原件引用。旧版可以接受“首发窗齐全 0 场、三窗均齐全 9 场”的矛盾输入，已修正。首个完整周从 11 月 30 日起。[部署、运行与冻结项](docs/paper-sim/research/phase-zero-20261128/deployment-7fca81ca.json) · [复算命令与原件口径](docs/paper-sim/research/market-windows-20261128/closed-week-evidence.md)
 
+11 月 29 日的修复后正式测点为 `62a3b770`。两套各收集 45,112 项，离线 44,575 过、537 项按环境跳过，原生 45,019 过、93 项按环境跳过。两套均无失败或错误。11:09 UTC，已切到该提交的原独立研究定时器自然运行成功。[完整测试回执](docs/paper-sim/research/phase-zero-20261128/full-tests-62a3b770.json) · [研究任务现场读回](docs/paper-sim/research/phase-zero-20261128/research-checkout-62a3b770.json)
+
 ### 91.5 FX-50 现有运行库结构
 
 11 月 29 日 00:31 UTC，两次独立的只读、可重复读事务从 PostgreSQL 18 的系统目录读回足篮运行库结构。运行范围有 33 张表、1 个视图、2 个序列、50 个索引、391 项约束。每次使用同一 SQL，表、列定义、默认值、约束、索引、序列定义、视图和用户触发器的排序摘要一致。复算时以现有只读连接开启可重复读事务，令事务的 `search_path` 为 `pg_catalog`，再执行登记的 SQL。业务数据、对象所有者和授权不在这项结构摘要之内。此处为接管前的目录清点，完整结构与事务台账见本节 02:59 UTC 的回执。[查询](tools/sports_paper_handoff/fx50/schema-inventory.sql) · [两次只读原件](docs/paper-sim/design/fx-50/2026-11-29-schema-inventory.json)

@@ -1,0 +1,27 @@
+{
+  "deployed_main_commit": "62a3b77060e35512ed35e1aa641f63582ab85975",
+  "existing_service_inactive_before_checkout": true,
+  "finished_utc": "2026-11-29T11:08:12.410338+00:00",
+  "natural_timer_run": {
+    "exit_code": 0,
+    "finished_utc": "2026-11-29T11:09:10+00:00",
+    "result": "success",
+    "started_utc": "2026-11-29T11:09:08+00:00",
+    "triggered_utc": "2026-11-29T11:09:08+00:00"
+  },
+  "observed_utc": "2026-11-29T11:09:12.380655+00:00",
+  "previous_research_checkout": "7fca81cafc8e742c35bf712ad99552b024d7180d",
+  "service_or_timer_started_manually": false,
+  "source_sha256": {
+    "src/polymarket_alpha_lab/papersim/euro_soccer_coverage.py": "dfaa9f95cd02e6394187597d6af2e301aaf9c878825c106cb3fb438f603f0a9b",
+    "src/polymarket_alpha_lab/papersim/euro_soccer_store.py": "4c5f449b8cfbcc051d21daf5511d8ecc77cf98085b3692d1d11baa1865c0a9f8",
+    "src/polymarket_alpha_lab/papersim/sports_capture_windows.py": "794a17d661cd97659f978d50e697d2288cfe67f0dace91a43c03c5defdd9a872",
+    "src/polymarket_alpha_lab/papersim/sports_market_coverage_assessment.py": "9f3c9d03675eb1503711318efd7d15d3403489c7593587c4dc864fb9027f59c4",
+    "tools/sports_market_windows/assess.py": "5e139c0b9e78bfd6d7ddab5b23df09117a376158dd395c7b030b35158d164eb9",
+    "tools/sports_market_windows/operating.py": "4fde8256373995ebf59524c45914cf0765b120ca40957b6bd88ce6feec81917e",
+    "tools/sports_market_windows/weekly_table.py": "2fb453715a55155ec6eae618e078adf17be6ba415d431496a171eb168728296a"
+  },
+  "started_utc": "2026-11-29T11:08:12.292675+00:00",
+  "timer_active": true,
+  "timer_enabled": true
+}
