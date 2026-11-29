@@ -1,55 +1,43 @@
-## $ python3 -I price_move_decomposition.py docs/paper-sim/research/phase-zero-20261128/forward-inputs.json
-## (40 NBA fixtures under two model versions and the first Turkish fixture, frozen 2026-11-28)
+## $ python3 -I price_move_decomposition.py docs/paper-sim/research/phase-zero-20261128/forward-inputs.json docs/paper-sim/research/phase-zero-20261128/forward-20261129/europe-inputs.json docs/paper-sim/research/phase-zero-20261128/forward-20261129/increment-1255.json docs/paper-sim/research/phase-zero-20261128/forward-20261129/increment-1517.json
+## all per-fixture forward inputs published through 2026-11-29 15:17 UTC: 40 NBA fixtures under two model versions and 20 European fixtures under two variants;
+## a fixture, market and model that appears in more than one file is counted once
 group	n	registered	movement	spread	fees	movement_ci95	hold_ask_entry_fee	share_moving_toward_model	perfect_foresight_registered	perfect_foresight_hold
 ALL-LEAGUES/match_winner/wp-nba-ratings-20261122-v1	35	-0.03290	-0.00200	0.01000	0.02090	one week only	-0.01744	7 toward, 18 unchanged, 10 away	-0.02490	-0.00944
-#   mean disagreement (model - market mid, chosen side) 0.05663; movement per unit of disagreement: -0.0467 through the origin, -0.0623 with an intercept (se 0.0313)
+#   mean disagreement (model - market mid, chosen side) 0.05663; movement per unit of disagreement -0.0467 (se 0.0201)
+#   rows that also carry the other side's quotes: 18; entry spread 0.0100..0.0100, closing spread 0.0100..0.0100
 #   mean absolute movement 0.00600; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
 #   movement sd per fixture 0.00920; registered = movement - spread - fees: -0.00200 - 0.01000 - 0.02090 = -0.03290
 ALL-LEAGUES/match_winner/wp-nba-v1	40	-0.03336	-0.00225	0.01000	0.02111	-0.00316..+0.01500	-0.01780	7 toward, 20 unchanged, 13 away	-0.02486	-0.00930
-#   mean disagreement (model - market mid, chosen side) 0.07923; movement per unit of disagreement: -0.0186 through the origin, -0.0087 with an intercept (se 0.0192)
+#   mean disagreement (model - market mid, chosen side) 0.07923; movement per unit of disagreement -0.0186 (se 0.0134)
+#   rows that also carry the other side's quotes: 23; entry spread 0.0100..0.0100, closing spread 0.0100..0.0100
 #   mean absolute movement 0.00625; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
 #   movement sd per fixture 0.00935; registered = movement - spread - fees: -0.00225 - 0.01000 - 0.02111 = -0.03336
-ALL-LEAGUES/total_2_5/euro-soccer-venue-lineups-20261128-v1:baseline	1	-0.04483	-0.01000	0.01000	0.02483	one week only	-0.02745	0 toward, 0 unchanged, 1 away	-0.02483	-0.00746
-#   mean absolute movement 0.01000; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
-#   movement sd per fixture 0.00000; registered = movement - spread - fees: -0.01000 - 0.01000 - 0.02483 = -0.04483
-ALL-LEAGUES/total_2_5/euro-soccer-venue-lineups-20261128-v1:context	1	-0.04483	-0.01000	0.01000	0.02483	one week only	-0.02745	0 toward, 0 unchanged, 1 away	-0.02483	-0.00746
-#   mean absolute movement 0.01000; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
-#   movement sd per fixture 0.00000; registered = movement - spread - fees: -0.01000 - 0.01000 - 0.02483 = -0.04483
+ALL-LEAGUES/total_2_5/euro-soccer-venue-lineups-20261128-v1:baseline	20	-0.03590	-0.00150	0.01100	0.02340	one week only	-0.01874	6 toward, 8 unchanged, 6 away	-0.02690	-0.00974
+#   mean disagreement (model - market mid, chosen side) 0.08127; movement per unit of disagreement -0.0214 (se 0.0241)
+#   mean absolute movement 0.00750; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
+#   movement sd per fixture 0.01062; registered = movement - spread - fees: -0.00150 - 0.01100 - 0.02340 = -0.03590
+ALL-LEAGUES/total_2_5/euro-soccer-venue-lineups-20261128-v1:context	19	-0.03544	-0.00105	0.01105	0.02333	one week only	-0.01829	6 toward, 8 unchanged, 5 away	-0.02702	-0.00987
+#   mean disagreement (model - market mid, chosen side) 0.07871; movement per unit of disagreement -0.0193 (se 0.0254)
+#   mean absolute movement 0.00737; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
+#   movement sd per fixture 0.01071; registered = movement - spread - fees: -0.00105 - 0.01105 - 0.02333 = -0.03544
+bel1/total_2_5/euro-soccer-venue-lineups-20261128-v1:baseline	5	-0.03448	+0.00200	0.01200	0.02449	one week only	-0.01627	2 toward, 2 unchanged, 1 away	-0.03048	-0.01227
+#   mean disagreement (model - market mid, chosen side) 0.04694; movement per unit of disagreement +0.0096 (se 0.0619)
+#   mean absolute movement 0.00600; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
+#   movement sd per fixture 0.00748; registered = movement - spread - fees: +0.00200 - 0.01200 - 0.02449 = -0.03448
+bel1/total_2_5/euro-soccer-venue-lineups-20261128-v1:context	4	-0.03195	+0.00500	0.01250	0.02445	one week only	-0.01349	2 toward, 2 unchanged, 0 away	-0.03195	-0.01349
+#   mean disagreement (model - market mid, chosen side) 0.03415; movement per unit of disagreement +0.1218 (se 0.0469)
+#   mean absolute movement 0.00500; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
+#   movement sd per fixture 0.00500; registered = movement - spread - fees: +0.00500 - 0.01250 - 0.02445 = -0.03195
 nba/match_winner/wp-nba-ratings-20261122-v1	35	-0.03290	-0.00200	0.01000	0.02090	one week only	-0.01744	7 toward, 18 unchanged, 10 away	-0.02490	-0.00944
-#   mean disagreement (model - market mid, chosen side) 0.05663; movement per unit of disagreement: -0.0467 through the origin, -0.0623 with an intercept (se 0.0313)
+#   mean disagreement (model - market mid, chosen side) 0.05663; movement per unit of disagreement -0.0467 (se 0.0201)
+#   rows that also carry the other side's quotes: 18; entry spread 0.0100..0.0100, closing spread 0.0100..0.0100
 #   mean absolute movement 0.00600; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
 #   movement sd per fixture 0.00920; registered = movement - spread - fees: -0.00200 - 0.01000 - 0.02090 = -0.03290
 nba/match_winner/wp-nba-v1	40	-0.03336	-0.00225	0.01000	0.02111	-0.00316..+0.01500	-0.01780	7 toward, 20 unchanged, 13 away	-0.02486	-0.00930
-#   mean disagreement (model - market mid, chosen side) 0.07923; movement per unit of disagreement: -0.0186 through the origin, -0.0087 with an intercept (se 0.0192)
+#   mean disagreement (model - market mid, chosen side) 0.07923; movement per unit of disagreement -0.0186 (se 0.0134)
+#   rows that also carry the other side's quotes: 23; entry spread 0.0100..0.0100, closing spread 0.0100..0.0100
 #   mean absolute movement 0.00625; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
 #   movement sd per fixture 0.00935; registered = movement - spread - fees: -0.00225 - 0.01000 - 0.02111 = -0.03336
-tur/total_2_5/euro-soccer-venue-lineups-20261128-v1:baseline	1	-0.04483	-0.01000	0.01000	0.02483	one week only	-0.02745	0 toward, 0 unchanged, 1 away	-0.02483	-0.00746
-#   mean absolute movement 0.01000; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
-#   movement sd per fixture 0.00000; registered = movement - spread - fees: -0.01000 - 0.01000 - 0.02483 = -0.04483
-tur/total_2_5/euro-soccer-venue-lineups-20261128-v1:context	1	-0.04483	-0.01000	0.01000	0.02483	one week only	-0.02745	0 toward, 0 unchanged, 1 away	-0.02483	-0.00746
-#   mean absolute movement 0.01000; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
-#   movement sd per fixture 0.00000; registered = movement - spread - fees: -0.01000 - 0.01000 - 0.02483 = -0.04483
-# distinct fixture-market pairs over all inputs: 41; absolute movement in cents -> fixtures: {0: 20, 1: 17, 2: 3, 3: 1}; smallest spread-plus-two-fees cost 0.0224; fixtures whose movement exceeds their own cost: 0
-
-## $ python3 -I price_move_decomposition.py docs/paper-sim/research/phase-zero-20261128/forward-20261129/europe-inputs.json
-## (17 European fixtures with a forward quote, a closing quote and a result, frozen 2026-11-29 01:23 UTC)
-group	n	registered	movement	spread	fees	movement_ci95	hold_ask_entry_fee	share_moving_toward_model	perfect_foresight_registered	perfect_foresight_hold
-ALL-LEAGUES/total_2_5/euro-soccer-venue-lineups-20261128-v1:baseline	17	-0.03509	-0.00059	0.01118	0.02332	one week only	-0.01788	6 toward, 6 unchanged, 5 away	-0.02685	-0.00964
-#   mean disagreement (model - market mid, chosen side) 0.07997; movement per unit of disagreement: -0.0021 through the origin, +0.0098 with an intercept (se 0.0510)
-#   mean absolute movement 0.00765; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
-#   movement sd per fixture 0.01056; registered = movement - spread - fees: -0.00059 - 0.01118 - 0.02332 = -0.03509
-ALL-LEAGUES/total_2_5/euro-soccer-venue-lineups-20261128-v1:context	16	-0.03449	+0.00000	0.01125	0.02324	one week only	-0.01728	6 toward, 6 unchanged, 4 away	-0.02699	-0.00978
-#   mean disagreement (model - market mid, chosen side) 0.07772; movement per unit of disagreement: +0.0031 through the origin, +0.0098 with an intercept (se 0.0532)
-#   mean absolute movement 0.00750; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
-#   movement sd per fixture 0.01061; registered = movement - spread - fees: +0.00000 - 0.01125 - 0.02324 = -0.03449
-bel1/total_2_5/euro-soccer-venue-lineups-20261128-v1:baseline	4	-0.03463	+0.00250	0.01250	0.02463	one week only	-0.01608	2 toward, 1 unchanged, 1 away	-0.02963	-0.01108
-#   mean disagreement (model - market mid, chosen side) 0.05739; movement per unit of disagreement: +0.0096 through the origin, -0.0616 with an intercept (se 0.1414)
-#   mean absolute movement 0.00750; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
-#   movement sd per fixture 0.00829; registered = movement - spread - fees: +0.00250 - 0.01250 - 0.02463 = -0.03463
-bel1/total_2_5/euro-soccer-venue-lineups-20261128-v1:context	3	-0.03130	+0.00667	0.01333	0.02463	one week only	-0.01232	2 toward, 1 unchanged, 0 away	-0.03130	-0.01232
-#   mean disagreement (model - market mid, chosen side) 0.04275; movement per unit of disagreement: +0.1227 through the origin, +0.0746 with an intercept (se 0.1098)
-#   mean absolute movement 0.00667; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
-#   movement sd per fixture 0.00471; registered = movement - spread - fees: +0.00667 - 0.01333 - 0.02463 = -0.03130
 nor/total_2_5/euro-soccer-venue-lineups-20261128-v1:baseline	2	-0.03092	-0.00500	0.01000	0.01592	one week only	-0.01817	0 toward, 1 unchanged, 1 away	-0.02092	-0.00817
 #   mean absolute movement 0.00500; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
 #   movement sd per fixture 0.00500; registered = movement - spread - fees: -0.00500 - 0.01000 - 0.01592 = -0.03092
@@ -57,29 +45,27 @@ nor/total_2_5/euro-soccer-venue-lineups-20261128-v1:context	2	-0.03092	-0.00500	
 #   mean absolute movement 0.00500; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
 #   movement sd per fixture 0.00500; registered = movement - spread - fees: -0.00500 - 0.01000 - 0.01592 = -0.03092
 por/total_2_5/euro-soccer-venue-lineups-20261128-v1:baseline	4	-0.03721	+0.00000	0.01250	0.02471	one week only	-0.01860	1 toward, 2 unchanged, 1 away	-0.03221	-0.01360
-#   mean disagreement (model - market mid, chosen side) 0.02011; movement per unit of disagreement: -0.0048 through the origin, -0.0218 with an intercept (se 0.4708)
+#   mean disagreement (model - market mid, chosen side) 0.02011; movement per unit of disagreement -0.0048 (se 0.1795)
 #   mean absolute movement 0.00500; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
 #   movement sd per fixture 0.00707; registered = movement - spread - fees: +0.00000 - 0.01250 - 0.02471 = -0.03721
 por/total_2_5/euro-soccer-venue-lineups-20261128-v1:context	4	-0.03721	+0.00000	0.01250	0.02471	one week only	-0.01860	1 toward, 2 unchanged, 1 away	-0.03221	-0.01360
-#   mean disagreement (model - market mid, chosen side) 0.02097; movement per unit of disagreement: -0.0495 through the origin, -0.1871 with an intercept (se 0.3746)
+#   mean disagreement (model - market mid, chosen side) 0.02097; movement per unit of disagreement -0.0495 (se 0.1644)
 #   mean absolute movement 0.00500; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
 #   movement sd per fixture 0.00707; registered = movement - spread - fees: +0.00000 - 0.01250 - 0.02471 = -0.03721
 scop/total_2_5/euro-soccer-venue-lineups-20261128-v1:baseline	5	-0.02749	+0.00600	0.01000	0.02349	one week only	-0.01077	3 toward, 2 unchanged, 0 away	-0.02749	-0.01077
-#   mean disagreement (model - market mid, chosen side) 0.11615; movement per unit of disagreement: +0.0502 through the origin, +0.0289 with an intercept (se 0.0908)
+#   mean disagreement (model - market mid, chosen side) 0.11615; movement per unit of disagreement +0.0502 (se 0.0203)
 #   mean absolute movement 0.00600; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
 #   movement sd per fixture 0.00490; registered = movement - spread - fees: +0.00600 - 0.01000 - 0.02349 = -0.02749
 scop/total_2_5/euro-soccer-venue-lineups-20261128-v1:context	5	-0.02749	+0.00600	0.01000	0.02349	one week only	-0.01077	3 toward, 2 unchanged, 0 away	-0.02749	-0.01077
-#   mean disagreement (model - market mid, chosen side) 0.11302; movement per unit of disagreement: +0.0519 through the origin, +0.0351 with an intercept (se 0.0916)
+#   mean disagreement (model - market mid, chosen side) 0.11302; movement per unit of disagreement +0.0519 (se 0.0206)
 #   mean absolute movement 0.00600; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
 #   movement sd per fixture 0.00490; registered = movement - spread - fees: +0.00600 - 0.01000 - 0.02349 = -0.02749
-tur/total_2_5/euro-soccer-venue-lineups-20261128-v1:baseline	2	-0.05490	-0.02000	0.01000	0.02490	one week only	-0.03747	0 toward, 0 unchanged, 2 away	-0.01490	+0.00253
-#   mean absolute movement 0.02000; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
-#   movement sd per fixture 0.01000; registered = movement - spread - fees: -0.02000 - 0.01000 - 0.02490 = -0.05489
-tur/total_2_5/euro-soccer-venue-lineups-20261128-v1:context	2	-0.05490	-0.02000	0.01000	0.02490	one week only	-0.03747	0 toward, 0 unchanged, 2 away	-0.01490	+0.00253
-#   mean absolute movement 0.02000; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
-#   movement sd per fixture 0.01000; registered = movement - spread - fees: -0.02000 - 0.01000 - 0.02490 = -0.05489
-# distinct fixture-market pairs over all inputs: 17; absolute movement in cents -> fixtures: {0: 6, 1: 10, 3: 1}; smallest spread-plus-two-fees cost 0.0231; fixtures whose movement exceeds their own cost: 0
-
-## $ python3 -I price_move_decomposition.py docs/paper-sim/research/phase-zero-20261128/forward-inputs.json docs/paper-sim/research/phase-zero-20261128/forward-20261129/europe-inputs.json | tail -1
-## (both inputs together; a fixture and market that appears in both files is counted once)
-# distinct fixture-market pairs over all inputs: 57; absolute movement in cents -> fixtures: {0: 26, 1: 26, 2: 3, 3: 2}; smallest spread-plus-two-fees cost 0.0224; fixtures whose movement exceeds their own cost: 0
+tur/total_2_5/euro-soccer-venue-lineups-20261128-v1:baseline	4	-0.04934	-0.01500	0.01000	0.02434	one week only	-0.03224	0 toward, 1 unchanged, 3 away	-0.01934	-0.00224
+#   mean disagreement (model - market mid, chosen side) 0.10392; movement per unit of disagreement -0.1230 (se 0.0580)
+#   mean absolute movement 0.01500; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
+#   movement sd per fixture 0.01118; registered = movement - spread - fees: -0.01500 - 0.01000 - 0.02434 = -0.04934
+tur/total_2_5/euro-soccer-venue-lineups-20261128-v1:context	4	-0.04934	-0.01500	0.01000	0.02434	one week only	-0.03224	0 toward, 1 unchanged, 3 away	-0.01934	-0.00224
+#   mean disagreement (model - market mid, chosen side) 0.10022; movement per unit of disagreement -0.1248 (se 0.0577)
+#   mean absolute movement 0.01500; largest |entry_fee - rate*ask*(1-ask)| 0.00e+00
+#   movement sd per fixture 0.01118; registered = movement - spread - fees: -0.01500 - 0.01000 - 0.02434 = -0.04934
+# distinct fixture-market pairs over all inputs: 60; absolute movement in cents -> fixtures: {0: 28, 1: 26, 2: 4, 3: 2}; smallest spread-plus-two-fees cost 0.0224; fixtures whose movement exceeds their own cost: 0

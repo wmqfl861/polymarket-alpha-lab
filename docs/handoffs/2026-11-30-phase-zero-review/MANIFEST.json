@@ -8,32 +8,32 @@
   "MANIFEST.sha256"
  ],
  "file_count": 33,
- "total_bytes": 260819,
+ "total_bytes": 263551,
  "files": [
   {
    "path": "docs/handoffs/2026-11-30-phase-zero-review/01-review-report.md",
-   "bytes": 26453,
-   "sha256": "5a237cadf75d5282b0b7b5ae7ed6fd76270ece08e21d32fe84fe8612b417a19a"
+   "bytes": 26899,
+   "sha256": "048bcc4ef4632eb032d4ebb537b2f4d20bf1f2d836bdd6ebe2998c4fb23c9606"
   },
   {
    "path": "docs/handoffs/2026-11-30-phase-zero-review/02-remediation-and-next-steps.md",
-   "bytes": 8036,
-   "sha256": "529c7f8635ad0393fe4c77f27bbfb31d1736a83e0a6983aa00dcb614ff5d9fc1"
+   "bytes": 8413,
+   "sha256": "926324ed656b208e2ce3d865a21ce5c9a92e780074e3bc9a2a425a35886f96ee"
   },
   {
    "path": "docs/handoffs/2026-11-30-phase-zero-review/03-optimization-opinions.md",
-   "bytes": 17904,
-   "sha256": "51a922f3d28d4533046e0dd727e830bd4aa955312a54f56d24812ed138886043"
+   "bytes": 18548,
+   "sha256": "fccce28ce5bb89c0f3dc2c0daa3e3cdfbd6db62f01a12103e33b3da92fccdf32"
   },
   {
    "path": "docs/handoffs/2026-11-30-phase-zero-review/README.md",
-   "bytes": 3755,
-   "sha256": "462ff402428cb775113a5cee8b865b82659dbb67e48303d722d42ef3ed0afd10"
+   "bytes": 5577,
+   "sha256": "5e545993965ca251b826c24c90560cb844df90b8e8c21445b386b45b514029d7"
   },
   {
    "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/README.md",
-   "bytes": 5055,
-   "sha256": "016a6b104591711be450b81d978743a31a964e82ce664b5a5a9d636ad4a96565"
+   "bytes": 5567,
+   "sha256": "c33f6c7544b9f43fd266783f963180d55b4572f002c81d711f0a0e2b66af66b8"
   },
   {
    "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/added_line_sensitive_scan.py",
@@ -117,13 +117,13 @@
   },
   {
    "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/price_move_decomposition.py",
-   "bytes": 8260,
-   "sha256": "c51269ce0a94ce6b4a59bcf61c73a393e5bf0dea8fce270cf8af1d8315b3be4b"
+   "bytes": 9255,
+   "sha256": "983c7d74f913c4ff535650337461a4b79b8c8258cb1f07b2b5e953fc926299fc"
   },
   {
    "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/price_move_decomposition_output.txt",
-   "bytes": 10979,
-   "sha256": "ea6678c2eac3bb0e30fcb095413f96e6c9e772b1a59cb761d924b755749c05cb"
+   "bytes": 8915,
+   "sha256": "b9352f6b1b397c76b70fbe24bc666645b8dcebb7a74af9391291eb1d061e9f37"
   },
   {
    "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/published_archives_scan.py",

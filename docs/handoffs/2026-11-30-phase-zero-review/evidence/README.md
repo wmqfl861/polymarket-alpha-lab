@@ -12,7 +12,7 @@
 | `published_recomputation_run.txt` | 本地发布的五条离线复算命令，由审计方在独立工作树里各跑一次 | 见文件里的命令 |
 | `source_equivalence_run.txt` | 本地给运行层七个包配的逐声明对照程序，由审计方各跑一次 | 见文件里的命令和说明 |
 | `independent_benchmark_check.py`、`independent_benchmark_check_output.txt` | 审计方另写的两种基准复算，加一项对单公司基准的联合检验 | `python3 -I independent_benchmark_check.py <new-five-fixtures.json.gz> <closing-odds.json.gz>`；只用标准库，种子固定 |
-| `price_move_decomposition.py`、`price_move_decomposition_output.txt` | 审计方把登记的价格变动分拆成价格移动、入场价差、手续费三项 | `python3 -I price_move_decomposition.py <forward-inputs.json> [<europe-inputs.json>]`；只用标准库，种子固定 |
+| `price_move_decomposition.py`、`price_move_decomposition_output.txt` | 审计方把登记的价格变动分拆成价格移动、入场价差、手续费三项；输入是到 11-29 15:17 UTC 为止发布的四份逐场文件 | `python3 -I price_move_decomposition.py <forward-inputs.json> <europe-inputs.json> <increment-1255.json> <increment-1517.json>`；只用标准库，种子固定 |
 | `test_weakening_scan_output.txt` | 测试文件有没有被删、被放宽、被跳过 | `python3 -I test_weakening_scan.py <仓库目录> <基线> <main 提交>` |
 | `added_line_sensitive_scan_output.txt` | 新增行里像敏感字符串的命中，只有分类计数 | `python3 -I added_line_sensitive_scan.py <仓库目录> <基线> <main 提交>` |
 | `address_occurrence_output.txt` | 像公网地址的字符串在两个提交里的出现次数，不打印值 | `python3 -I address_occurrence_diff.py <仓库目录> <基线> <main 提交>` |
@@ -21,7 +21,7 @@
 
 ## 几点说明
 
-- **价格变动的拆分。** 登记的分数是"收盘买一 − 前向卖一 − 两端手续费"。逐场输入里同时有所选方向在前向窗口的双边中间价，所以前向买一等于两倍中间价减卖一。于是登记的分数恒等于"收盘买一 − 前向买一"减去"前向卖一 − 前向买一"再减两端手续费，三项分别是价格移动、入场价差、手续费。"每次都押对方向"的上限，假设另一个方向的盘口是这个方向的镜像、价差在两个窗口之间不变，这时它的价格移动就是绝对值。同一场比赛在两份输入里都出现的，合计时只算一次。
+- **价格变动的拆分。** 登记的分数是"收盘买一 − 前向卖一 − 两端手续费"。逐场输入里同时有所选方向在前向窗口的双边中间价，所以前向买一等于两倍中间价减卖一。于是登记的分数恒等于"收盘买一 − 前向买一"减去"前向卖一 − 前向买一"再减两端手续费，三项分别是价格移动、入场价差、手续费。"每次都押对方向"的上限，假设另一个方向的盘口是这个方向的镜像、价差在两个窗口之间不变，这时它的价格移动就是绝对值。逐场输入只带所选方向的收盘买一；其中 41 行同时带着另一个方向的报价，程序打印了这些行在两个窗口的价差，都是 1 分，所以在这批数据里买一对买一和中间价对中间价是同一个数。"每 1 个百分点分歧价格移动多少"用不带截距的最小二乘，换一侧作参照时两个变量同时变号，斜率不变。同一场比赛、同一个盘口和模型在几份输入里都出现的，只算一次。
 - **两种基准的复算。** 单公司赔率用幂次法去水：求一个指数，使各方向赔率倒数的该次幂之和等于 1。校准斜率和联合检验用逻辑回归的最大似然估计，区间按 ISO 周整块重采样 400 次。程序和本地的 `tools/analysis/sports_market_benchmarks.py` 不共用代码。
 - **逐声明对照的运行环境。** 审计方的环境没有装 PostgreSQL 驱动。这七个程序在导入阶段就引用了驱动，审计方放了一个只有一行、没有任何功能的同名替身让导入通过。对照本身只做语法树比较，不连数据库。同一个文件里的原生数据库对照没有跑。
 - **敏感字符串扫描。** 19 处命中，审计方逐处看过：9 处是上一轮审核包里审计方自己沙箱的路径，其余 10 处是测试编号、一个服务单元名、通用字段名和合成的测试值。地址类字符串在两个提交里共 4 个不同的值，位置和次数没有变化。

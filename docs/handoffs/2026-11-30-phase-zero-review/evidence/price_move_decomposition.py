@@ -8,17 +8,26 @@ pair the registered score is
     close_bid - entry_ask - entry_fee - close_fee
 
 The row also carries the two-sided mid of the chosen side at entry
-(directed_market_probability), so the entry bid is 2 * mid - entry_ask and
+(directed_market_probability, or market_probability in the European files), so
+the entry bid is 2 * mid - entry_ask and
 
     registered = (close_bid - entry_bid) - (entry_ask - entry_bid) - fees
                   movement, bid to bid     entry spread            two fees
 
 The first term is the only one that depends on the model.  The other two are
 paid by every purchase that is sold again before the game, whatever the model
-says.  The script prints the mean of each term per registered group, a
-week-block bootstrap interval for the movement term, and what the score would
-be under two other accounting conventions that keep the position to
-settlement (no exit fee, no exit spread).
+says.  With both sides of the closing book the same identity reads
+registered = (closing mid - entry mid) - (entry spread + closing spread) / 2 - fees;
+the two forms coincide when the spread is the same in both windows.  The rows
+publish the closing bid of the chosen side only, so the script uses the first
+form and, where a row also carries the home side's quotes, reports the closing
+spread so that the reader can see whether the two forms differ in this sample.
+
+Printed per registered group and per model over all leagues: the mean of each
+term, a week-block bootstrap interval for the movement term, how often the price
+moved towards the model, the movement per unit of disagreement (least squares
+through the origin, which does not depend on which side is called "chosen"),
+and the score a forecaster would get who always picked the side whose price rises.
 
 Usage: python3 -I price_move_decomposition.py <forward-inputs.json> [more.json ...]
 """
@@ -112,20 +121,24 @@ def main(paths):
             f"{fmean(best_registered):+.5f}", f"{fmean(best_hold):+.5f}",
         )))
         gaps = [(row.get("directed_model_probability") or row["model_probability"]) - mid for row, mid in rows]
-        if len(rows) >= 3 and pstdev(gaps) > 0:
-            # Least-squares slope of the movement on the size of the disagreement, through the
-            # origin and with an intercept.  A slope near 1 would mean the price closes the whole
-            # gap towards the model before kick-off; a slope near 0 means it ignores the model.
-            sxx = sum(g * g for g in gaps)
-            through_origin = sum(g * m for g, m in zip(gaps, movement)) / sxx
-            mean_g, mean_m = fmean(gaps), fmean(movement)
-            var_g = sum((g - mean_g) ** 2 for g in gaps)
-            slope = sum((g - mean_g) * (m - mean_m) for g, m in zip(gaps, movement)) / var_g
-            resid = [m - mean_m - slope * (g - mean_g) for g, m in zip(gaps, movement)]
-            se = (sum(r * r for r in resid) / (len(rows) - 2) / var_g) ** 0.5
-            print(f"#   mean disagreement (model - market mid, chosen side) {mean_g:.5f}; "
-                  f"movement per unit of disagreement: {through_origin:+.4f} through the origin, "
-                  f"{slope:+.4f} with an intercept (se {se:.4f})")
+        sxx = sum(g * g for g in gaps)
+        if len(rows) >= 3 and sxx > 0:
+            # Least squares through the origin: movement = slope * disagreement.  A slope near 1
+            # would mean the price closes the whole gap towards the model before kick-off; a slope
+            # near 0 means it ignores the model.  Flipping the side flips both variables, so the
+            # slope is the same whichever side is taken as the reference.
+            slope = sum(g * m for g, m in zip(gaps, movement)) / sxx
+            resid = [m - slope * g for g, m in zip(gaps, movement)]
+            se = (sum(r * r for r in resid) / (len(rows) - 1) / sxx) ** 0.5
+            print(f"#   mean disagreement (model - market mid, chosen side) {fmean(gaps):.5f}; "
+                  f"movement per unit of disagreement {slope:+.4f} (se {se:.4f})")
+        both = [(row, mid) for row, mid in rows
+                if row.get("direction") == "away" and row.get("fixed_home_price_diagnostic")]
+        if both:
+            closing = [1 - row["fixed_home_price_diagnostic"]["close_bid"] - row["close_bid"] for row, _ in both]
+            entry = [row["entry_ask"] - (1 - row["fixed_home_price_diagnostic"]["entry_ask"]) for row, _ in both]
+            print(f"#   rows that also carry the other side's quotes: {len(both)}; entry spread "
+                  f"{min(entry):.4f}..{max(entry):.4f}, closing spread {min(closing):.4f}..{max(closing):.4f}")
         print(f"#   mean absolute movement {fmean(abs(m) for m in movement):.5f}; "
               f"largest |entry_fee - rate*ask*(1-ask)| {fee_error:.2e}")
         print(f"#   movement sd per fixture {pstdev(movement):.5f}; "

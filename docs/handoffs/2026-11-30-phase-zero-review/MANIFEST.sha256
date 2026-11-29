@@ -1,9 +1,9 @@
-5a237cadf75d5282b0b7b5ae7ed6fd76270ece08e21d32fe84fe8612b417a19a  docs/handoffs/2026-11-30-phase-zero-review/01-review-report.md
-529c7f8635ad0393fe4c77f27bbfb31d1736a83e0a6983aa00dcb614ff5d9fc1  docs/handoffs/2026-11-30-phase-zero-review/02-remediation-and-next-steps.md
-51a922f3d28d4533046e0dd727e830bd4aa955312a54f56d24812ed138886043  docs/handoffs/2026-11-30-phase-zero-review/03-optimization-opinions.md
-a523a0ccda84e3b9ca29a0d7873dfe1f50c317a2382b2cc59686eb379061f497  docs/handoffs/2026-11-30-phase-zero-review/MANIFEST.json
-462ff402428cb775113a5cee8b865b82659dbb67e48303d722d42ef3ed0afd10  docs/handoffs/2026-11-30-phase-zero-review/README.md
-016a6b104591711be450b81d978743a31a964e82ce664b5a5a9d636ad4a96565  docs/handoffs/2026-11-30-phase-zero-review/evidence/README.md
+048bcc4ef4632eb032d4ebb537b2f4d20bf1f2d836bdd6ebe2998c4fb23c9606  docs/handoffs/2026-11-30-phase-zero-review/01-review-report.md
+926324ed656b208e2ce3d865a21ce5c9a92e780074e3bc9a2a425a35886f96ee  docs/handoffs/2026-11-30-phase-zero-review/02-remediation-and-next-steps.md
+fccce28ce5bb89c0f3dc2c0daa3e3cdfbd6db62f01a12103e33b3da92fccdf32  docs/handoffs/2026-11-30-phase-zero-review/03-optimization-opinions.md
+499b5224de90af215adb4dc4af7fcaa97c2a7ba3573f9667c2aef81a691754eb  docs/handoffs/2026-11-30-phase-zero-review/MANIFEST.json
+5e545993965ca251b826c24c90560cb844df90b8e8c21445b386b45b514029d7  docs/handoffs/2026-11-30-phase-zero-review/README.md
+c33f6c7544b9f43fd266783f963180d55b4572f002c81d711f0a0e2b66af66b8  docs/handoffs/2026-11-30-phase-zero-review/evidence/README.md
 0a34fffb6cd4a33fa7d71f5321859a22659731c8b3c923cf8a59e5fdda6309be  docs/handoffs/2026-11-30-phase-zero-review/evidence/added_line_sensitive_scan.py
 5118ab7c189816b82e2cc0c585468f9c579e17c85328de39e1d6062dd635aa9a  docs/handoffs/2026-11-30-phase-zero-review/evidence/added_line_sensitive_scan_output.txt
 1561d5518cd7f36864fe67356ca8a235b98b2190fdf5630917962e0c0e384f3e  docs/handoffs/2026-11-30-phase-zero-review/evidence/address_occurrence_diff.py
@@ -20,8 +20,8 @@ e3c5cdd189a26d475a480ece2af14943ff80d92a344e1311027066b8aa97ec45  docs/handoffs/
 4d9a44e7e54194c13e3da443fccd1c1788dbe6b4b8b8c963b0715cb194643979  docs/handoffs/2026-11-30-phase-zero-review/evidence/offline_suite_results.txt
 f51f110c01cd6f7af81f59b0733cee0c09d7e65f48cacedb0ded3337c5c61d99  docs/handoffs/2026-11-30-phase-zero-review/evidence/opening_checks.txt
 eab5da2e3b1fac88dc4aa23da823f908e2c4ff758e16b79506eb8525aa620fbb  docs/handoffs/2026-11-30-phase-zero-review/evidence/pr_states.tsv
-c51269ce0a94ce6b4a59bcf61c73a393e5bf0dea8fce270cf8af1d8315b3be4b  docs/handoffs/2026-11-30-phase-zero-review/evidence/price_move_decomposition.py
-ea6678c2eac3bb0e30fcb095413f96e6c9e772b1a59cb761d924b755749c05cb  docs/handoffs/2026-11-30-phase-zero-review/evidence/price_move_decomposition_output.txt
+983c7d74f913c4ff535650337461a4b79b8c8258cb1f07b2b5e953fc926299fc  docs/handoffs/2026-11-30-phase-zero-review/evidence/price_move_decomposition.py
+b9352f6b1b397c76b70fbe24bc666645b8dcebb7a74af9391291eb1d061e9f37  docs/handoffs/2026-11-30-phase-zero-review/evidence/price_move_decomposition_output.txt
 76e9ab2ea8a98e916c6221a1089e8326293c32c8499b9191f1f9aa90ea805033  docs/handoffs/2026-11-30-phase-zero-review/evidence/published_archives_scan.py
 12433a690bc4b670042144441434a6ec15770f12de698ceffff56be5b0aa9a5e  docs/handoffs/2026-11-30-phase-zero-review/evidence/published_archives_scan_output.txt
 75920f2fdc7293396b4e3881d7eb17b5c68c294e6d9c8bec658c18339b27d6cb  docs/handoffs/2026-11-30-phase-zero-review/evidence/published_recomputation_run.txt
