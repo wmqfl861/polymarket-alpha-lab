@@ -1,0 +1,30 @@
+--- a/basketball_feed.py
++++ b/basketball_feed.py
+@@ -1220,5 +1220,6 @@
+         return None
+     try:
+-        book = common.pm._parse_order_book(option.token_id, raw)
++        payload = raw.copy() if type(raw) is common.paper_book_archive.RetainedBook else raw
++        book = common.pm._parse_order_book(option.token_id, payload)
+     except (TypeError, ValueError, common.pm._MarketRejected):
+         return None
+--- a/football_feed.py
++++ b/football_feed.py
+@@ -905,5 +905,6 @@
+         return None
+     try:
+-        book = pm._parse_order_book(option.token_id, raw)
++        payload = raw.copy() if type(raw) is paper_book_archive.RetainedBook else raw
++        book = pm._parse_order_book(option.token_id, payload)
+     except (TypeError, ValueError, pm._MarketRejected):
+         return None
+--- a/football_forward.py
++++ b/football_forward.py
+@@ -260,5 +260,6 @@
+         return None
+     try:
+-        parsed = feed.pm._parse_order_book(token, book)
++        payload = book.copy() if type(book) is feed.paper_book_archive.RetainedBook else book
++        parsed = feed.pm._parse_order_book(token, payload)
+     except (TypeError, ValueError, feed.pm._MarketRejected):
+         return None

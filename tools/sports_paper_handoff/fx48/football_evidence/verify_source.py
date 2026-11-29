@@ -7,6 +7,7 @@ from pathlib import Path
 import tempfile
 
 from tools.sports_paper_handoff.fx48.basketball_study.verify_native import restore_reference
+from tools.sports_paper_handoff.fx57_retained.restore import restore as restore_quote_readers
 from tools.sports_paper_handoff.fx48.football_admission.verify_source import verify as verify_admission
 
 
@@ -48,6 +49,10 @@ def declarations(path):
 
 
 def verify(reference):
+    with tempfile.TemporaryDirectory(prefix="fx57-readers-") as tmp:
+        corrected = Path(tmp) / "readers"
+        restore_quote_readers(reference, corrected)
+        quote_source = declarations(corrected / "football_forward.py")[0]["_validated_quote"]
     counts = {}
     reused = 0
     with (HERE / "source-map.json").open() as source_map:
@@ -65,6 +70,8 @@ def verify(reference):
             if output_module == "collect" and name in ("_insert", "_due_contracts"):
                 signature, body = expected.split("\n", 1)
                 expected = signature + "\n    sql = sql_composition()\n" + body
+            if output_module == "collect" and name == "_validated_quote":
+                expected = quote_source
             assert actual == expected, (output_module, name)
         bindings = {
             (node.module, alias.name, alias.asname or alias.name)

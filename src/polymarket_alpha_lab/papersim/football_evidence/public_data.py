@@ -1,6 +1,7 @@
 """Football evidence collection from the registered football_feed source."""
 from __future__ import annotations
 
+from ..basketball_study import book_archive as paper_book_archive
 from ..basketball_study.public_data import _SLUG, _TEAM_TITLE, _clock, _contract_pairs, _gamma_state, _open_market, _public, clean_label, document_digest, number, numeric_id, public_budget, record, rows, stamp, utc_iso
 from ..football_admission.inputs import BOOK_AGE, team_key
 from collections import defaultdict
