@@ -1,0 +1,23 @@
+{
+  "deployed_source_commit": "c07e7296b644a25d270c4b3c21dc2881ad7e9bd2",
+  "deployment_completed_at_utc": "2026-11-28T13:37:37.707410+00:00",
+  "first_new_body": {
+    "first_received_at": "2026-11-29T05:28:23.953999+00:00",
+    "raw_bytes": 54866,
+    "recomputed_sha256": "47515a1945fb76fa13d26aa12482e4b2d204003ec4b804a0e939ebee360f8151",
+    "stored_sha256": "47515a1945fb76fa13d26aa12482e4b2d204003ec4b804a0e939ebee360f8151"
+  },
+  "fixed_cutoff_utc_inclusive": "2026-11-29T12:00:00+00:00",
+  "formal_positions_since_deployment": 0,
+  "new_bodies_sha256_recomputed": 1097,
+  "new_digest_mismatches": 0,
+  "new_missing_body_or_digest": 0,
+  "previous_verification": {
+    "receipt": "2026-11-29-round-dispositions.json",
+    "receipt_sha256": "522a251b562a7fa238c87c08ee8dfb20da671fc609142fbe9d8c34ce9e88cd77",
+    "through_utc": "2026-11-29T05:22:15.120536+00:00",
+    "verified_raw_bodies": 4246
+  },
+  "readback": "repeatable read, read only; all existing paper accounts",
+  "total_verified_raw_bodies": 5343
+}
