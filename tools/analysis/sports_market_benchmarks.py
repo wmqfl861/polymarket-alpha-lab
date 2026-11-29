@@ -2,20 +2,21 @@
 
 Run from the project root with python -m tools.analysis.sports_market_benchmarks.
 The capture subcommand reads the original registered bytes in managed PostgreSQL.
-The report subcommand reproduces the comparison offline from the published extract.
+The report and source-quality subcommands reproduce the original comparison and the
+publisher-warning sensitivity offline from the same frozen extract.
 """
 from __future__ import annotations
 
 import argparse
-from collections import defaultdict
-from contextlib import closing
-from datetime import datetime
 import gzip
-from hashlib import sha256
 import json
 import math
-from pathlib import Path
 import runpy
+from collections import defaultdict
+from contextlib import closing
+from datetime import date, datetime
+from hashlib import sha256
+from pathlib import Path
 from statistics import fmean
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -59,8 +60,8 @@ def power_probabilities(prices):
 
 
 def capture(research_checkout):
-    from tools.historical_replay import new_five
     from polymarket_alpha_lab.papersim.store_psycopg import connect_managed
+    from tools.historical_replay import new_five
 
     manifest = archived("new-five-sources.json.gz")
     fixtures = archived("new-five-fixtures.json.gz")["reconstructed_rows"]
@@ -113,19 +114,18 @@ def scores(rows, family, index, logistic, logit):
             "calibration": deltas}
 
 
-def report(extract):
+def paired_cases(extract):
+    """Apply the same frozen fixture, price, outcome and sample checks to both reports."""
     reference = archived("new-five-fixtures.json.gz")["reconstructed_rows"]
     quotes = {(r["league"], r["fixture_id"]): r["pinnacle_closing_decimal"] for r in extract["rows"]}
     fixture_keys = {(r["league"], r["fixture_id"]) for r in reference}
     if (extract["fixtures_sha256"] != sha256((HISTORY / "new-five-fixtures.json.gz").read_bytes()).hexdigest()
             or len(quotes) != len(extract["rows"]) or set(quotes) != fixture_keys):
         raise ValueError("Quote extract identity mismatch")
-    auditor = runpy.run_path(str(AUDITOR))
-    groups = defaultdict(list)
-    gaps = []
     for row in reference:
         league, fixture = row["league"], row["fixture_id"]
         home, away = row["score"]
+        game_date = datetime.fromisoformat(row["kickoff"]).date()
         for family in FIELDS:
             model = row["probabilities"].get(family)
             average = row["archived_bookmaker_close"].get(family)
@@ -133,15 +133,23 @@ def report(extract):
                 continue
             raw = quotes[league, fixture][family]
             alternate = power_probabilities(raw) if raw else None
-            if alternate is None:
-                gaps.append({"league": league, "fixture_id": fixture, "market": family})
             winner = (0 if home > away else 2 if home < away else 1)
             if family == "total_2_5":
                 winner = int(home + away < 3)
-            for key in (league, "all"):
-                groups[key, family].append((model, average, alternate, winner))
+            yield league, fixture, game_date, family, (model, average, alternate, winner)
+
+
+def report(extract):
+    auditor = runpy.run_path(str(AUDITOR))
+    groups = defaultdict(list)
+    gaps = []
+    for league, fixture, _, family, case in paired_cases(extract):
+        if case[2] is None:
+            gaps.append({"league": league, "fixture_id": fixture, "market": family})
+        for key in (league, "all"):
+            groups[key, family].append(case)
     result = {}
-    for league in ["all", *sorted({r["league"] for r in reference})]:
+    for league in ["all", *sorted({league for league, _ in groups} - {"all"})]:
         result[league] = {}
         for family in FIELDS:
             original = groups[league, family]
@@ -164,18 +172,51 @@ def report(extract):
             "calibration_axis": {"match_winner": ["home", "draw", "away"], "total_2_5": ["over"]}}
 
 
+def source_quality(extract):
+    """Describe availability relative to the publisher's dated feed warning on the frozen sample."""
+    warning = date(2025, 7, 23)
+    counts = {}
+    earlier = defaultdict(list)
+    fixture_ids = defaultdict(list)
+    for league, fixture, day, family, case in paired_cases(extract):
+        state = "missing" if case[2] is None else "quoted"
+        period = "before_notice" if day < warning else "since_notice"
+        for key in (league, "all"):
+            by_market = counts.setdefault(key, {})
+            by_period = by_market.setdefault(family, {})
+            entry = by_period.setdefault(period, {"quoted": 0, "missing": 0})
+            entry[state] += 1
+        if state == "quoted" and day < warning:
+            earlier[family].append(case)
+            fixture_ids[family].append([league, fixture])
+    auditor = runpy.run_path(str(AUDITOR))
+    sensitivity = {}
+    labels = ("model", "average_proportional", "pinnacle_power")
+    for family in FIELDS:
+        sample = earlier[family]
+        sensitivity[family] = {
+            "fixture_ids": sorted(fixture_ids[family]),
+            "paired_n": len(sample),
+            "scores": {label: scores(sample, family, i, auditor["logistic"], auditor["logit"])
+                       for i, label in enumerate(labels)},
+        }
+    return {"league_market_counts": counts, "before_notice_sensitivity": sensitivity,
+            "warning_start_inclusive": warning.isoformat(), "quote_timestamps_available": False}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="mode", required=True)
     capture_parser = modes.add_parser("capture")
     capture_parser.add_argument("research_checkout", type=Path)
-    score_parser = modes.add_parser("report")
-    score_parser.add_argument("extract", type=Path)
+    for name in ("report", "source-quality"):
+        modes.add_parser(name).add_argument("extract", type=Path)
     args = parser.parse_args()
     if args.mode == "capture":
         data = capture(args.research_checkout)
     else:
-        data = report(json.loads(gzip.decompress(args.extract.read_bytes())))
+        extract = json.loads(gzip.decompress(args.extract.read_bytes()))
+        data = report(extract) if args.mode == "report" else source_quality(extract)
     print(json.dumps(data, ensure_ascii=False, allow_nan=False, indent=2, sort_keys=True))
 
 
