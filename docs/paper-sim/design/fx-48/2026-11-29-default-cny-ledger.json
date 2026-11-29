@@ -1,0 +1,110 @@
+{
+  "source_commit": "661bf6bdd974ac9322a5e949fa10bb55ba0fae71",
+  "scope": "Selected CNY paper-ledger cases collected from the default pytest tree in the native profile. The offline command targets the same module.",
+  "ordinary_native": {
+    "collected": 45081,
+    "deselected": 45072,
+    "end_utc": "2026-11-29T04:09:25.243162+00:00",
+    "exit_code": 0,
+    "failed": 0,
+    "native_binary_directory_provided": true,
+    "passed": 9,
+    "per_test": {
+      "tests/test_sports_paper_cny_portfolio.py::test_entry_persists_price_fee_units_and_cash_once": "passed",
+      "tests/test_sports_paper_cny_portfolio.py::test_paper_account_key_required_before_database_access[enter-args3-kwargs3]": "passed",
+      "tests/test_sports_paper_cny_portfolio.py::test_paper_account_key_required_before_database_access[open_positions-args4-kwargs4]": "passed",
+      "tests/test_sports_paper_cny_portfolio.py::test_paper_account_key_required_before_database_access[plan-args2-kwargs2]": "passed",
+      "tests/test_sports_paper_cny_portfolio.py::test_paper_account_key_required_before_database_access[restart-args1-kwargs1]": "passed",
+      "tests/test_sports_paper_cny_portfolio.py::test_paper_account_key_required_before_database_access[settle-args6-kwargs6]": "passed",
+      "tests/test_sports_paper_cny_portfolio.py::test_paper_account_key_required_before_database_access[statement-args5-kwargs5]": "passed",
+      "tests/test_sports_paper_cny_portfolio.py::test_paper_account_key_required_before_database_access[status-args0-kwargs0]": "passed",
+      "tests/test_sports_paper_cny_portfolio.py::test_win_loss_refund_and_half_payout_use_original_contract": "passed"
+    },
+    "profile": "ordinary-native",
+    "pytest": "9.1.1",
+    "pytest_arguments": [
+      "-q",
+      "--tb=no",
+      "-p",
+      "no:cacheprovider",
+      "-k",
+      "test_win_loss_refund_and_half_payout_use_original_contract or test_entry_persists_price_fee_units_and_cash_once or test_paper_account_key_required_before_database_access"
+    ],
+    "python": "3.12.3",
+    "selected": 9,
+    "skipped": 0,
+    "source": "661bf6bdd974ac9322a5e949fa10bb55ba0fae71",
+    "start_utc": "2026-11-29T04:00:50.867208+00:00",
+    "errors": 0
+  },
+  "focused_offline": {
+    "collected": 9,
+    "deselected": 0,
+    "end_utc": "2026-11-29T04:00:53.284082+00:00",
+    "exit_code": 0,
+    "failed": 0,
+    "native_binary_directory_provided": false,
+    "passed": 7,
+    "per_test": {
+      "tests/test_sports_paper_cny_portfolio.py::test_entry_persists_price_fee_units_and_cash_once": "skipped",
+      "tests/test_sports_paper_cny_portfolio.py::test_paper_account_key_required_before_database_access[enter-args3-kwargs3]": "passed",
+      "tests/test_sports_paper_cny_portfolio.py::test_paper_account_key_required_before_database_access[open_positions-args4-kwargs4]": "passed",
+      "tests/test_sports_paper_cny_portfolio.py::test_paper_account_key_required_before_database_access[plan-args2-kwargs2]": "passed",
+      "tests/test_sports_paper_cny_portfolio.py::test_paper_account_key_required_before_database_access[restart-args1-kwargs1]": "passed",
+      "tests/test_sports_paper_cny_portfolio.py::test_paper_account_key_required_before_database_access[settle-args6-kwargs6]": "passed",
+      "tests/test_sports_paper_cny_portfolio.py::test_paper_account_key_required_before_database_access[statement-args5-kwargs5]": "passed",
+      "tests/test_sports_paper_cny_portfolio.py::test_paper_account_key_required_before_database_access[status-args0-kwargs0]": "passed",
+      "tests/test_sports_paper_cny_portfolio.py::test_win_loss_refund_and_half_payout_use_original_contract": "skipped"
+    },
+    "profile": "focused-offline",
+    "pytest": "9.1.1",
+    "pytest_arguments": [
+      "-q",
+      "--tb=no",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_sports_paper_cny_portfolio.py"
+    ],
+    "python": "3.12.3",
+    "selected": 9,
+    "skipped": 2,
+    "source": "661bf6bdd974ac9322a5e949fa10bb55ba0fae71",
+    "start_utc": "2026-11-29T04:00:50.771136+00:00",
+    "errors": 0
+  },
+  "source_identity": {
+    "business_source_block_bytes": 22301,
+    "full_original_test_module_sha256": "d4d3d15b962bae6dd939bd1c6c93ba90be353370f83865bdbe9dfa7eeef8c984",
+    "implementation": "661bf6bdd974ac9322a5e949fa10bb55ba0fae71",
+    "matched_functions_and_classes_after_account_binding": 29,
+    "matching_store_primitives": 5,
+    "old_test_functions_copied_byte_for_byte": [
+      "quote",
+      "test_win_loss_refund_and_half_payout_use_original_contract"
+    ],
+    "original_business_block_sha256": "fd501eddf6ef73aa870b3dae325d4e25c9569c24eded8cdfc195c42db1158563",
+    "package_can_import_without_psycopg_and_without_runtime_bindings": true,
+    "pre_sql_required_key_public_calls": [
+      "enter",
+      "open_positions",
+      "plan",
+      "restart",
+      "settle",
+      "statement",
+      "status"
+    ],
+    "preserved_asserts_in_old_test": 17,
+    "registered_public_portfolio_sha256": "ebcaee9efaf22bd025e92ae27bc3885e87435a71f41f4743d65ddb487b5b9bdd",
+    "registered_public_store_sha256": "641968d989a5f647084e11757ab7789037b87c985fde93d17524478c182c3d17",
+    "shared_business_constants_sha256": "ca0908c489330eeedb08ba2412d612b8b41f3c6f4cf6088d881f2508ee0f7782"
+  },
+  "public_runtime_reconstruction": {
+    "source_files_verified_before_and_after": 8,
+    "business_structure_preserved": true,
+    "started_utc": "2026-11-29T03:59:45.298229+00:00",
+    "finished_utc": "2026-11-29T03:59:49.476598+00:00",
+    "temporary_postgres_server_version": 180006,
+    "public_patch_sha256": "1f1c9a1dfad62c4e3188945c893d4d688888b7bf368a343e7d31423261cf753f",
+    "exit_code": 0
+  }
+}
