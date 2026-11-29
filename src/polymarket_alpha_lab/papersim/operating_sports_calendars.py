@@ -186,9 +186,9 @@ def bind_inventory(infos, schedules, football, basketball, *, forward_at=None):
         club_evidence = {}
         rows = candidates[info["league"], identity["kickoff"]] if identity["fixture_id"].startswith("operating/") else []
         matches = _matching_schedules(rows, info, football, basketball, {})
+        registered_at = soccer_team_directory.REGISTRATION_TIMES.get(info["league"])
         if (rows and len(matches) <= 1 and forward_at is not None and forward_at.utcoffset() is not None
-                and forward_at >= soccer_team_directory.REGISTERED_AT
-                and info["league"] in ("ucl", "uel")
+                and registered_at is not None and forward_at >= registered_at
                 and operating.capture_window(datetime.fromisoformat(identity["kickoff"]), forward_at)):
             clubs = soccer_team_directory.registered_sides(info)
             if clubs:
