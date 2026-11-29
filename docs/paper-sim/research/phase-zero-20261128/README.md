@@ -2,7 +2,9 @@
 
 **第 0 阶段仍在采集。** 首个完整 UTC 周从 11 月 30 日起算，12 月 7 日后可以核对第一张整周表，12 月 14 日后可以首次判定两个完整周。每个有比赛的联赛都须在每周至少 90% 的场次集齐首发后、开赛前 30 至 20 分钟、开赛前 3 分钟内的三份同批盘口。第一周登记了 31 个联赛，其中 23 个有赛，共 944 场，验收使用闭周时的独立赛历。[首个完整周的逐联赛赛程](../market-windows-20261128/schedule-2026-W49-preweek.md) · [覆盖率登记](../../../../DELIVERY_PLAN.md#913-opt-2-逐联赛覆盖率登记)
 
-11 月 29 日 15:09 UTC，研究检出更新为 `0a62290d`。英超三场历史样本用于选择取样时刻，另五场独立样本中，取中点后的首批使报价时效合规的方向从 154/250 增至 246/250，五场均有球队进球数盘口缺买价或卖价。阿森纳对曼城是登记后的首场实测，目标为当天 16:05 UTC。[五场独立复算](../market-windows-20261128/epl-nba-windows-20261129/historical-forward-comparison/heldout.md) · [部署及赛前登记](../market-windows-20261128/epl-nba-windows-20261129/README.md)
+11 月 29 日 16:10 UTC，研究检出更新为 `ca81ed19`。次日 NCAA 首日已挂牌的 14 场中，可与独立赛程对应的从 10 场增至 11 场。欧洲研究和足篮盘口采集在下一次原定时器触发时均成功。[NCAA 首日赛程、市场身份和缺口](../market-windows-20261128/ncaa-w49-20261130/README.md) · [现场部署回执](../market-windows-20261128/ncaa-w49-20261130/deployment.json)
+
+此前的研究检出 `0a62290d` 于 16:05:13 UTC 自然采到阿森纳对曼城的 25 个市场、50 个方向。全部方向的报价时间合规，条款和费率齐全，2 个方向缺买价、2 个方向缺卖价，正式登记为前向盘口不完整。两份独立读回一致。另五场历史留出样本也各有球队进球数盘口缺边，均保留原判。[英超现场双读](../market-windows-20261128/epl-nba-windows-20261129/arsenal-city-forward-result.json) · [五场独立复算](../market-windows-20261128/epl-nba-windows-20261129/historical-forward-comparison/heldout.md)
 
 足篮日常运行的七个入口已用共同检出 `63ceddf8` 自然运行，七项都取得业务回执。14:24 UTC 首笔西甲模拟单按卖一价 0.60 入账 52.07 元。欧洲研究已有 20 场能对上前向、收盘和终场原件，新增正式模拟准入 0 项。[七项自然运行](../../design/fx-48/2026-11-29-retained-quote-natural-jobs.json) · [首笔入账与盘口复核](../../design/fx-57/2026-11-28-deployment-first-natural-position.json) · [20 场评分](forward-20261129/increment-1517.md)
 

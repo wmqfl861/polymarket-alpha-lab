@@ -1,0 +1,42 @@
+{
+  "changed_research_source": {
+    "after_sha256": "10313804b79e26b3fbabacc49756bb5f3387b148a52f9ffe74605170f17f2237",
+    "before_sha256": "4864a6c9fd64dedcd5133be28aad7847196fe109cd8840a3be9ade899e9a5bb6",
+    "path": "src/polymarket_alpha_lab/papersim/operating_sports_calendars.py"
+  },
+  "deployed_main_commit": "ca81ed198ef3724d69651733b77321408c2c8701",
+  "existing_service_inactive_before_checkout": true,
+  "finished_utc": "2026-11-29T16:10:11.838156+00:00",
+  "natural_timer_run": {
+    "business_outputs_observed": [
+      "european_research",
+      "operating_market_windows"
+    ],
+    "command_exit_codes": {
+      "european_research": 0,
+      "operating_market_windows": 0
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-11-29T16:11:12+00:00",
+    "result": "success",
+    "started_utc": "2026-11-29T16:11:08+00:00",
+    "triggered_utc": "2026-11-29T16:11:08+00:00"
+  },
+  "new_units": 0,
+  "observed_utc": "2026-11-29T16:11:12.819564+00:00",
+  "previous_research_checkout": "0a62290d0ee73ab1da136ccdbec14048acedf540",
+  "service_definition_byte_identical": true,
+  "service_or_timer_started_manually": false,
+  "source_sha256": {
+    "deploy/systemd/user/pal-euro-soccer-study.service": "5460676f260910c6446588afa7a5d5aea01201020c4c91a3de7568c38d58f40f",
+    "deploy/systemd/user/pal-euro-soccer-study.timer": "785f96fdfc71b3f0b939c53ce83bd9381a48b5f2fc94b0e05bc9248b46fb0aa7",
+    "src/polymarket_alpha_lab/papersim/operating_sports_capture.py": "258b0607ddc6269999824e660d0b8b5b0b5af928bd2daf1a9fa4cc4838b087a4",
+    "src/polymarket_alpha_lab/papersim/sports_capture_windows.py": "794a17d661cd97659f978d50e697d2288cfe67f0dace91a43c03c5defdd9a872",
+    "tools/sports_market_windows/operating.py": "9ef6eee0cc1f0bed36bc4b1c9f967a3bb4e68ee7a3505859a6df7b1538feedb9",
+    "tools/sports_market_windows/run_scans.py": "c3f10f58181c03b2a583a87f5c6196665decaafd2b359ce5fb6a2ab266a6459a"
+  },
+  "started_utc": "2026-11-29T16:10:11.669496+00:00",
+  "timer_active": true,
+  "timer_definition_byte_identical": true,
+  "timer_enabled": true
+}
