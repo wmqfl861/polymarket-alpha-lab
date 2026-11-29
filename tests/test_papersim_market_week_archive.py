@@ -67,11 +67,54 @@ def test_seal_one_league_per_tick_and_resume_oldest_missing_week(monkeypatch):
         assert operating.seal_week(*args, now) == start.isoformat()
         sealed = documents[operating.WEEKLY_PREFIX + start.isoformat()]
         assert sealed["first_collection_week_partial"] is (offset == 0)
+        assert "two_week_assessment" not in sealed
         assert sealed["leagues"]["bel1"]["leagues"]["bel1"]["scheduled"] is None
         assert sealed["leagues"]["nba"]["leagues"]["nba"]["scheduled"] == 9
     assert operating.seal_week(*args, now + timedelta(minutes=1)) is None
     assert calls == [(week, {league}) for week in (WEEK, MONDAY.date()) for league in ("bel1", "nba")]
     assert [end - start for start, end, _ in inventory_calls] == [timedelta(days=7)] * 2
+
+
+
+@pytest.mark.parametrize(("complete", "expected"), [(9, "PASSED"), (8, "BELOW_TARGET"), (None, "INSUFFICIENT_EVIDENCE")])
+def test_existing_weekly_capture_seals_the_registered_two_week_result(monkeypatch, complete, expected):
+    first = MONDAY.date()
+    second = first + timedelta(weeks=1)
+    observed = MONDAY + timedelta(weeks=2, minutes=1)
+    monkeypatch.setattr(operating.capture, "SCOPE", frozenset({"nba"}))
+    monkeypatch.setattr(operating.european_sources, "LEAGUES", {})
+
+    def part(week, scheduled, count):
+        closed = datetime.combine(week + timedelta(weeks=1), MONDAY.time(), tzinfo=UTC)
+        return {"week_start_utc": week.isoformat(), "as_of_utc": closed.isoformat(),
+                "leagues": {"nba": {"scheduled": scheduled, "all_three_complete": count}}}
+
+    first_report = {"week_start_utc": first.isoformat(), "first_collection_week_partial": False,
+                    "sealed_at_utc": (MONDAY + timedelta(weeks=1, minutes=1)).isoformat(),
+                    "leagues": {"nba": part(first, 10, 9)}}
+    prefix = operating.WEEKLY_PREFIX
+    documents = {
+        prefix + WEEK.isoformat(): {"first_collection_week_partial": True},
+        prefix + first.isoformat(): first_report,
+        "sports-market-coverage-league-v1/" + second.isoformat() + "/nba":
+            part(second, None if complete is None else 10, complete),
+    }
+    store = SimpleNamespace(
+        keys=lambda prefix: {k for k in documents if k.startswith(prefix)},
+        records=lambda prefix: [(k, v) for k, v in documents.items() if k.startswith(prefix)],
+        latest=documents.get,
+        save=documents.setdefault,
+    )
+    monkeypatch.setattr(operating, "connect_managed", lambda root: SimpleNamespace(close=lambda: None))
+    monkeypatch.setattr(operating.capture, "MarketStore", lambda conn: store)
+    assert operating.seal_week(None, None, None, None, observed) == second.isoformat()
+    sealed = documents[prefix + second.isoformat()]
+    measurement = sealed["two_week_assessment"]
+    assert measurement["status"] == expected
+    assert measurement == operating.assess(first, [first_report, sealed], as_of=observed)
+    assert "two_week_assessment" not in first_report
+    assert operating.seal_week(None, None, None, None, observed + timedelta(minutes=1)) is None
+    assert documents[prefix + second.isoformat()] is sealed
 
 
 def test_european_schedule_gap_does_not_hide_other_denominators(monkeypatch):

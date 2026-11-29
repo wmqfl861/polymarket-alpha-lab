@@ -21,6 +21,11 @@ from polymarket_alpha_lab.papersim import operating_sports_capture as capture
 from polymarket_alpha_lab.papersim import snapshots
 from polymarket_alpha_lab.papersim.euro_soccer_coverage import read_coverage
 from polymarket_alpha_lab.papersim.sports_capture_windows import coverage, week_start
+from polymarket_alpha_lab.papersim.sports_market_coverage_assessment import (
+    FIRST_COLLECTION_WEEK,
+    WEEKLY_PREFIX,
+    assess,
+)
 from polymarket_alpha_lab.papersim.store_psycopg import connect_managed
 
 
@@ -125,11 +130,6 @@ def weekly(root, infos, week, football, basketball, leagues=capture.SCOPE):
         return official
 
 
-# The first collection week is published as a partial week. Earlier weeks cannot contain observations.
-FIRST_COLLECTION_WEEK = date(2026, 11, 23)
-WEEKLY_PREFIX = "sports-market-coverage-week-v1/"
-
-
 def due_week(sealed_keys, at):
     last = week_start(at) - timedelta(days=7)
     candidate = FIRST_COLLECTION_WEEK
@@ -166,12 +166,17 @@ def seal_week(root, football_store, football, basketball, at):
             archive.save(key, report)
             return None
         # save() keeps the original bytes if two invocations finish the same week.
-        archive.save(WEEKLY_PREFIX + week.isoformat(), {
+        report = {
             "week_start_utc": week.isoformat(),
             "sealed_at_utc": at.astimezone(UTC).isoformat(),
             "first_collection_week_partial": week == FIRST_COLLECTION_WEEK,
             "leagues": {key.removeprefix(parts_prefix): report for key, report in archive.records(parts_prefix)},
-        })
+        }
+        previous = week - timedelta(weeks=1)
+        if previous > FIRST_COLLECTION_WEEK:
+            prior_report = archive.latest(WEEKLY_PREFIX + previous.isoformat())
+            report["two_week_assessment"] = assess(previous, [prior_report, report], as_of=at)
+        archive.save(WEEKLY_PREFIX + week.isoformat(), report)
         return week.isoformat()
 
 

@@ -81,3 +81,5 @@ PYTHONPATH=src .venv/bin/python docs/paper-sim/research/market-windows-20261128/
 PYTHONPATH=src python -m tools.sports_market_windows.assess \
   --first-week 2026-11-30 --archives week-1.json week-2.json
 ```
+
+从第二个完整 UTC 周结束后，既有采集任务在封存每份周报时，也把该周与前一周的逐联赛验收写入同份原件的 `two_week_assessment` 字段。字段使用上面同一条验收命令的计算方法。读取相应周的 `operating.py archive` 输出即可取得当时的结论和各联赛分母。首个可形成两周结论的周报从 2026-12-07 开始，须等到 2026-12-14 00:00 UTC 之后，且该周全部联赛的原件均已封存。
