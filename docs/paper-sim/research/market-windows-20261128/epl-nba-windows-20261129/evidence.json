@@ -1,0 +1,318 @@
+{
+  "epl": {
+    "coverage_snapshot": "coverage-2026-W48-intraday-20261129.json",
+    "coverage_sha256": "a71361544851cbaa5a50ee4188727c29e9802560fa55405096c19d117a823f0d",
+    "cutoff_utc": "2026-11-29T11:21:03.528983+00:00",
+    "calendar": {
+      "receipt_sha256": "f5dbc2da755a23fbc274aaab0ae0ae6e7de0e2090e569846c96e6381f997d0c7",
+      "received_at": "2026-11-29T05:14:01.274648+00:00",
+      "sha256": "ced4ed56500c1d9d6ac2362746fabcc710a8056a9d9e952049c8c14111b23aa1"
+    },
+    "scheduled_fixtures": 11,
+    "forward_books_received": 3,
+    "forward_books_complete": 0,
+    "fixtures": [
+      {
+        "fixture_id": "5795531",
+        "teams": [
+          "Leeds United",
+          "Coventry City"
+        ],
+        "kickoff_utc": "2026-11-28T15:00:00+00:00",
+        "window_start_utc": "2026-11-28T14:30:00+00:00",
+        "received_utc": "2026-11-28T14:30:30.940681+00:00",
+        "market_count": 25,
+        "directions": 50,
+        "direct_raw_counts": {
+          "before_and_side_missing": 2,
+          "before_window": 18,
+          "crossed_or_locked": 0,
+          "missing_ask": 2,
+          "missing_bid": 2,
+          "older_than_five_minutes": 0,
+          "without_two_sides": 4
+        },
+        "gaps": [
+          "book_outside_window_or_stale",
+          "executable_levels_missing"
+        ],
+        "earliest_book_timestamp_utc": "2026-11-28T14:27:04.278000+00:00",
+        "latest_book_timestamp_utc": "2026-11-28T14:30:30.752000+00:00",
+        "sealed_window_sha256": "aee59304c0b3a9a1c773c2e00d299445c36d77ca3053f2ec68d3b8c5afe40988",
+        "response_sha256": "0d0b85be6e63d2152408b7eabed6ddcbf52a42fccf6687257d693a51d2269434",
+        "receipt_sha256": "aee4a5240b94cde76d53703966f18139f3a32e4b032febf72b7afce9100192e2",
+        "terms_receipt_sha256s": [
+          "5e7eb76f1414c9da8523930e8f1c69734e637a009c56ecbd551940431a6f8331",
+          "ac4414a798bf54104012e8342092227a502686ed7590149b28a0d469f1801cc4"
+        ],
+        "independent_archive_full_request_receipts_in_window": 1
+      },
+      {
+        "fixture_id": "5795532",
+        "teams": [
+          "Manchester United",
+          "Brentford"
+        ],
+        "kickoff_utc": "2026-11-28T15:00:00+00:00",
+        "window_start_utc": "2026-11-28T14:30:00+00:00",
+        "received_utc": "2026-11-28T14:30:29.092067+00:00",
+        "market_count": 25,
+        "directions": 50,
+        "direct_raw_counts": {
+          "before_and_side_missing": 0,
+          "before_window": 16,
+          "crossed_or_locked": 0,
+          "missing_ask": 0,
+          "missing_bid": 0,
+          "older_than_five_minutes": 0,
+          "without_two_sides": 0
+        },
+        "gaps": [
+          "book_outside_window_or_stale"
+        ],
+        "earliest_book_timestamp_utc": "2026-11-28T14:27:47.834000+00:00",
+        "latest_book_timestamp_utc": "2026-11-28T14:30:28.953000+00:00",
+        "sealed_window_sha256": "1f8108d89ae29b355e7215413769459707f6becec74df3d93e7647594f7f8b6e",
+        "response_sha256": "6d2667ca934fcb0aa0964442f8572665209d1590b41ec032c3cab978af860b4d",
+        "receipt_sha256": "6214ff78ac60291b1b9c5d62cedad5916b71eb3db121ed209659a504b08d94ca",
+        "terms_receipt_sha256s": [
+          "ba6e968a9ae8031a9675b9b3af508fc724bfeb70651f81eb8d8b4eda1910df25",
+          "d2014f51a8ac48c287fbe758d9c7a8fe3b1e786c24d4db4efdc4733f9044bbb0"
+        ],
+        "independent_archive_full_request_receipts_in_window": 1
+      },
+      {
+        "fixture_id": "5795530",
+        "teams": [
+          "Ipswich Town",
+          "Aston Villa"
+        ],
+        "kickoff_utc": "2026-11-28T17:30:00+00:00",
+        "window_start_utc": "2026-11-28T17:00:00+00:00",
+        "received_utc": "2026-11-28T17:00:16.871054+00:00",
+        "market_count": 25,
+        "directions": 50,
+        "direct_raw_counts": {
+          "before_and_side_missing": 0,
+          "before_window": 14,
+          "crossed_or_locked": 0,
+          "missing_ask": 0,
+          "missing_bid": 0,
+          "older_than_five_minutes": 0,
+          "without_two_sides": 0
+        },
+        "gaps": [
+          "book_outside_window_or_stale"
+        ],
+        "earliest_book_timestamp_utc": "2026-11-28T16:56:37.471000+00:00",
+        "latest_book_timestamp_utc": "2026-11-28T17:00:15.341000+00:00",
+        "sealed_window_sha256": "c9719bcba3fe10cea960462383989272dcbf4825f46df33107228ad5a875083a",
+        "response_sha256": "3cd4a104553704161e4fcd0837d5b4ce2c7e0a6f8ba05e9b94d0e71b3058ccce",
+        "receipt_sha256": "608392c7633eb44c01cc2dac950a698ce890c2e650ec4018eb45253551c817a2",
+        "terms_receipt_sha256s": [
+          "051720ab25748c5382cd6db06ff30b05c4512a19752e39e3fbab4add476436e9",
+          "06134dfb6703e78d186921d9c7893c74eadc613da2c5c24584c431b6d1c77802"
+        ],
+        "independent_archive_full_request_receipts_in_window": 1
+      }
+    ],
+    "request_count_scope": "Only matching requests in the independent research archive used by the published coverage snapshot."
+  },
+  "nba": {
+    "calendar": {
+      "date": "2026-11-28",
+      "body_sha256": "041c92f959ff0992cf046b2a118045b4f5c0cd97f39023a5ce266629ab8a2eda",
+      "receipt_sha256": "9d51e5d3b47858f0e652310cd00f881d72adbbfbe2dedb624d038b037e7b045f",
+      "received_utc": "2026-11-29T01:11:04.540108+00:00"
+    },
+    "fixtures": [
+      {
+        "fixture_id": "401910046",
+        "home": {
+          "id": "27",
+          "name": "Washington Wizards"
+        },
+        "away": {
+          "id": "19",
+          "name": "Orlando Magic"
+        },
+        "kickoff_utc": "2026-11-28T22:00:00+00:00",
+        "window_start_utc": "2026-11-28T20:45:00+00:00",
+        "window_end_exclusive_utc": "2026-11-28T21:30:00+00:00",
+        "response_receipts": 45,
+        "distinct_bodies": 45,
+        "matching_pregame": 45,
+        "confirmed_both_teams": 0,
+        "roster_rows": 0,
+        "boxscore_player_rows": 0,
+        "observed_minutes": 45,
+        "missing_minutes_utc": [],
+        "first_receipt_utc": "2026-11-28T20:45:13.608240+00:00",
+        "last_receipt_utc": "2026-11-28T21:29:12.075400+00:00",
+        "ordered_receipt_body_pairs_sha256": "41a6bc77df44332a6aca55da64b251205f9712e2226aa087eff6f1be27041a11"
+      },
+      {
+        "fixture_id": "401910047",
+        "home": {
+          "id": "30",
+          "name": "Charlotte Hornets"
+        },
+        "away": {
+          "id": "17",
+          "name": "Brooklyn Nets"
+        },
+        "kickoff_utc": "2026-11-28T23:00:00+00:00",
+        "window_start_utc": "2026-11-28T21:45:00+00:00",
+        "window_end_exclusive_utc": "2026-11-28T22:30:00+00:00",
+        "response_receipts": 45,
+        "distinct_bodies": 45,
+        "matching_pregame": 45,
+        "confirmed_both_teams": 0,
+        "roster_rows": 0,
+        "boxscore_player_rows": 0,
+        "observed_minutes": 45,
+        "missing_minutes_utc": [],
+        "first_receipt_utc": "2026-11-28T21:45:12.823632+00:00",
+        "last_receipt_utc": "2026-11-28T22:29:12.464203+00:00",
+        "ordered_receipt_body_pairs_sha256": "463b68804b3444b65c903313c681a6033bf2b13379a09b3e363715eb4256722d"
+      },
+      {
+        "fixture_id": "401910048",
+        "home": {
+          "id": "4",
+          "name": "Chicago Bulls"
+        },
+        "away": {
+          "id": "11",
+          "name": "Indiana Pacers"
+        },
+        "kickoff_utc": "2026-11-29T01:00:00+00:00",
+        "window_start_utc": "2026-11-28T23:45:00+00:00",
+        "window_end_exclusive_utc": "2026-11-29T00:30:00+00:00",
+        "response_receipts": 34,
+        "distinct_bodies": 34,
+        "matching_pregame": 34,
+        "confirmed_both_teams": 0,
+        "roster_rows": 0,
+        "boxscore_player_rows": 0,
+        "observed_minutes": 34,
+        "missing_minutes_utc": [
+          "2026-11-29T00:00+00:00",
+          "2026-11-29T00:01+00:00",
+          "2026-11-29T00:02+00:00",
+          "2026-11-29T00:03+00:00",
+          "2026-11-29T00:04+00:00",
+          "2026-11-29T00:05+00:00",
+          "2026-11-29T00:06+00:00",
+          "2026-11-29T00:07+00:00",
+          "2026-11-29T00:08+00:00",
+          "2026-11-29T00:09+00:00",
+          "2026-11-29T00:10+00:00"
+        ],
+        "first_receipt_utc": "2026-11-28T23:45:12.690879+00:00",
+        "last_receipt_utc": "2026-11-29T00:29:16.381964+00:00",
+        "ordered_receipt_body_pairs_sha256": "30057501821d005627019a3d98e57c25c9e642f5ae80d2a997b4ccf9631d73a0"
+      },
+      {
+        "fixture_id": "401910049",
+        "home": {
+          "id": "15",
+          "name": "Milwaukee Bucks"
+        },
+        "away": {
+          "id": "25",
+          "name": "Oklahoma City Thunder"
+        },
+        "kickoff_utc": "2026-11-29T01:00:00+00:00",
+        "window_start_utc": "2026-11-28T23:45:00+00:00",
+        "window_end_exclusive_utc": "2026-11-29T00:30:00+00:00",
+        "response_receipts": 34,
+        "distinct_bodies": 33,
+        "matching_pregame": 34,
+        "confirmed_both_teams": 0,
+        "roster_rows": 0,
+        "boxscore_player_rows": 0,
+        "observed_minutes": 34,
+        "missing_minutes_utc": [
+          "2026-11-29T00:00+00:00",
+          "2026-11-29T00:01+00:00",
+          "2026-11-29T00:02+00:00",
+          "2026-11-29T00:03+00:00",
+          "2026-11-29T00:04+00:00",
+          "2026-11-29T00:05+00:00",
+          "2026-11-29T00:06+00:00",
+          "2026-11-29T00:07+00:00",
+          "2026-11-29T00:08+00:00",
+          "2026-11-29T00:09+00:00",
+          "2026-11-29T00:10+00:00"
+        ],
+        "first_receipt_utc": "2026-11-28T23:45:12.041629+00:00",
+        "last_receipt_utc": "2026-11-29T00:29:16.385764+00:00",
+        "ordered_receipt_body_pairs_sha256": "1a9b549258e0ac14db0998e620203a289c64837d0fd811986cbf53e5ae878ff1"
+      },
+      {
+        "fixture_id": "401910050",
+        "home": {
+          "id": "10",
+          "name": "Houston Rockets"
+        },
+        "away": {
+          "id": "20",
+          "name": "Philadelphia 76ers"
+        },
+        "kickoff_utc": "2026-11-29T01:30:00+00:00",
+        "window_start_utc": "2026-11-29T00:15:00+00:00",
+        "window_end_exclusive_utc": "2026-11-29T01:00:00+00:00",
+        "response_receipts": 45,
+        "distinct_bodies": 45,
+        "matching_pregame": 45,
+        "confirmed_both_teams": 0,
+        "roster_rows": 0,
+        "boxscore_player_rows": 0,
+        "observed_minutes": 45,
+        "missing_minutes_utc": [],
+        "first_receipt_utc": "2026-11-29T00:15:12.532935+00:00",
+        "last_receipt_utc": "2026-11-29T00:59:14.177431+00:00",
+        "ordered_receipt_body_pairs_sha256": "c98199968b1b4615e6a66e143cdb8b92e2845e4e47be186138223b3bc5f9c49b"
+      }
+    ],
+    "retrospective_articles": [
+      {
+        "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-11-28/orl-starts-suggs-bane-wagner-carter-bitadze",
+        "published_utc": "2026-11-28T21:36:17.225000+00:00",
+        "received_utc": "2026-11-29T14:25:46.533776+00:00",
+        "body_sha256": "2739ecc81489cce7070823d9752ea081d5b321f105c0b35b5e1aee4d855e4b77",
+        "fixture_id": "401910046",
+        "team": "Orlando Magic",
+        "lead_milliseconds": 1422775
+      },
+      {
+        "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-11-28/chi-starts-jones-hield-okoro-buzelis-smith",
+        "published_utc": "2026-11-29T00:36:19.994000+00:00",
+        "received_utc": "2026-11-29T14:25:47.500162+00:00",
+        "body_sha256": "9613d8854c252420360af7af1e7eef0c3ec5ca6042d1e6ceca324e33b71f9816",
+        "fixture_id": "401910048",
+        "team": "Chicago Bulls",
+        "lead_milliseconds": 1420006
+      },
+      {
+        "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-11-28/mil-starts-rollins-burries-trent-ament-turner",
+        "published_utc": "2026-11-29T00:41:08.063000+00:00",
+        "received_utc": "2026-11-29T14:25:45.975355+00:00",
+        "body_sha256": "b588afab5177e8f2c3a7cfbb06fffb502a75540d3d9f7c42023e2eab318971f0",
+        "fixture_id": "401910049",
+        "team": "Milwaukee Bucks",
+        "lead_milliseconds": 1131937
+      },
+      {
+        "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-11-28/phi-starts-maxey-edgecombe-kcp-walker-bona",
+        "published_utc": "2026-11-29T01:08:16.610000+00:00",
+        "received_utc": "2026-11-29T14:25:46.883293+00:00",
+        "body_sha256": "19c3eba4241fc0bbc9d00a3f695e1b88523c2abdb50b37c548a535ea05ee920c",
+        "fixture_id": "401910050",
+        "team": "Philadelphia 76ers",
+        "lead_milliseconds": 1303390
+      }
+    ]
+  }
+}
