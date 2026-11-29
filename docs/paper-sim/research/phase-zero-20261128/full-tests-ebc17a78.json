@@ -1,0 +1,89 @@
+{
+  "tested_main_commit": "ebc17a78f3eab2d836447aa817ce4f47469be384",
+  "collection": "Full default pytest collection of the pinned source, with no file filters or exclusion overrides.",
+  "profiles": {
+    "offline": {
+      "pytest_started_utc": "2026-11-29T12:35:27+00:00",
+      "pytest_finished_utc": "2026-11-29T13:32:11+00:00",
+      "python_version": "3.12.3",
+      "pytest_version": "9.1.1",
+      "test_command": "python -m pytest -q -ra -p no:cacheprovider --junitxml=<temporary-file>",
+      "postgres_software_directory_provided": false,
+      "psycopg_version": null,
+      "powershell_version": null,
+      "postgres_version": null,
+      "counts": {
+        "passed": 44595,
+        "skipped": 546,
+        "failed": 0,
+        "errors": 0
+      },
+      "collected": 45141,
+      "exit_code": 0,
+      "harness_exit": 0,
+      "runner_sha256": "87367cc51d252b1802bc7528c2335aecbf7af611f946b7c78c97e909eecad8c2",
+      "source_receipt_sha256": "94deb78a3a475b91f80c6f61c7e5d8529d530a135e18c36537e177ada0d53ff1",
+      "environment": {
+        "postgres_software_directory_provided": false,
+        "native_suite_opt_in": false,
+        "shared_database": false,
+        "psycopg_provided": false,
+        "tzdata_standin_from_iana": "2026f",
+        "third_party_plugin_autoload": false
+      },
+      "failed_or_errored_modules": {},
+      "observed_outcome": "passed",
+      "failed_test_names_redacted": {}
+    },
+    "native": {
+      "pytest_started_utc": "2026-11-29T12:35:34+00:00",
+      "pytest_finished_utc": "2026-11-29T15:42:44+00:00",
+      "python_version": "3.12.3",
+      "pytest_version": "9.1.1",
+      "test_command": "python -m pytest -q --tb=no -o cache_dir=/gate/cache/pytest --junitxml=<temporary-file>",
+      "postgres_software_directory_provided": true,
+      "psycopg_version": "3.3.4",
+      "powershell_version": "PowerShell 7.4.22",
+      "postgres_version": "postgres (PostgreSQL) 18.6 (Ubuntu 18.6-1.pgdg24.04+2)",
+      "counts": {
+        "passed": 45047,
+        "skipped": 93,
+        "failed": 1,
+        "errors": 0
+      },
+      "collected": 45141,
+      "exit_code": 1,
+      "harness_exit": 1,
+      "runner_sha256": "87367cc51d252b1802bc7528c2335aecbf7af611f946b7c78c97e909eecad8c2",
+      "source_receipt_sha256": "0745412f52575a6a6bf8ca34bd33b0af26f41fe05ef2fde5e150f25cea10d639",
+      "environment": {
+        "new_empty_cluster": true,
+        "socket_only": false,
+        "unix_socket_verified": true,
+        "private_loopback_tcp_verified": true,
+        "only_loopback_interface": true,
+        "disposable_managed_owner_and_app_driver_verified": true,
+        "private_legacy_archive_loaded": true,
+        "bootstrap_catalog_created": true,
+        "native_project_opt_in": true,
+        "backup_opt_in": true,
+        "distribution_opt_in": true,
+        "psycopg_implementation": "binary"
+      },
+      "failed_or_errored_modules": {
+        "test_sports_paper_basketball_scan": 1
+      },
+      "observed_outcome": "completed_with_test_failures",
+      "failed_test_names_redacted": {
+        "test_sports_paper_basketball_scan.test_registered_basketball_scan_keeps_fixture_queue_and_cache_parity": {
+          "count": 1,
+          "safe_failure_categories": [
+            "CalledProcessError"
+          ],
+          "first_failure_sha256": "9e1f87b61750a44d038c607478f3145c09cb117aaa7419ce3c7f841594b02a7f"
+        }
+      }
+    }
+  },
+  "interpretation": "Counts come from the original output, including partial counts for interrupted runs."
+}
