@@ -1,0 +1,812 @@
+{
+  "added": [
+    {
+      "away": "Genk",
+      "closing": {
+        "ambiguous_gamma_receipt_time_for_unavailable_family": "all recorded times for these identical bytes reproduce the same unavailable result",
+        "archived_at_utc": "2026-11-29T12:27:19.413212Z",
+        "book_directions_received": 8,
+        "book_receipt_sha256": "a5101c4364180ce06aa66c126c34d107e7a28f20ad8b8c8dd3f675fbcc824fc2",
+        "book_received_at": "2026-11-29T12:27:19.387451Z",
+        "book_response_sha256": "dd6b3c6eaab994463ebdf85c4d65f907e839144ee59a90f0bbf424070dadee70",
+        "families": {
+          "match_winner": {
+            "reasons": [
+              "batch_book_missing_stale_or_invalid"
+            ],
+            "status": "unavailable"
+          },
+          "total_2_5": {
+            "reasons": [],
+            "status": "observed"
+          }
+        },
+        "forecast_as_of": "2026-11-29T12:27:19.141451Z",
+        "forecast_input_body_and_receipt_set_sha256": "83d0a3810eaaa3783e1ec679cc700f0b4728b9122bb0bee9ad14726dc1ab2647",
+        "forecast_input_receipts": 13,
+        "gamma_response_to_receipt_sha256": {
+          "260fa8351ef5c59839850a65c6ef0d8755d4bb35d9aa88940abcbdfac7467931": [
+            "1b5ca90479f6acaf967659f6157687dc8d000015b6cb5bb02262dcdbfd8c2e57"
+          ],
+          "64a4eda32add1692978a1f04493c4dacd1a10effcaa8afbcdfc08f1188c2dc15": [
+            "397a1999c7dd798f2f5bf4e40564299603c06766fa18868504ed574979293fa3",
+            "e337b0979fefaf11032e9d4c93137cc6b2ca8a841beb7145f705aa7ec6b7470b"
+          ]
+        },
+        "observed_at": "2026-11-29T12:27:19.396038Z",
+        "sealed_document_sha256": "510306e650492c430ceb14fe365b700ffab82a49bbc60760cb3ad1603e95d7af"
+      },
+      "fixture_id": "5811825",
+      "forward": {
+        "archived_at_utc": "2026-11-29T12:00:16.428811Z",
+        "book_directions_received": 8,
+        "book_receipt_sha256": "22e79f844e442372e9ebb1ddd54eafc0a295485a3515b16797e9ffe5045cabbc",
+        "book_received_at": "2026-11-29T12:00:16.395223Z",
+        "book_response_sha256": "0b9efe891feb2db3a2efb19cc38271ef2bcdd7e1bf8edd2102d1d5ba8e20a81e",
+        "families": {
+          "match_winner": {
+            "reasons": [],
+            "status": "observed"
+          },
+          "total_2_5": {
+            "reasons": [],
+            "status": "observed"
+          }
+        },
+        "forecast_as_of": "2026-11-29T12:00:16.115079Z",
+        "forecast_input_body_and_receipt_set_sha256": "a2f475c61f87c1efd1dfd10af7f93fc378a5f70c7b0638491cac2c07e03cfac1",
+        "forecast_input_receipts": 13,
+        "gamma_response_to_receipt_sha256": {
+          "3a21f3d50a0b1b691097e7faf5ab4ae2afe7b9ecd6052e5dc24a1fc24ffe9594": [
+            "4b63522ee5a6775aa81c204bd1aedfdc84dfc7584ea75e2aeee34f04ddbe5cf1"
+          ],
+          "ec8790e67f4b65a1a62085ca687ca1be6b17e448585dd637a5de18107394bdc0": [
+            "1de01d6dc9eb739a66751a5021c38b09a000096544e36a19904e122b51a8fe27"
+          ]
+        },
+        "observed_at": "2026-11-29T12:00:16.406527Z",
+        "sealed_document_sha256": "47187c5b3e26b62abfb39926cae57a54ee0932ae5e3b8a836ee3543d55ba4f9e"
+      },
+      "home": "St.Truiden",
+      "kickoff": "2026-11-29T12:30:00Z",
+      "league": "bel1",
+      "result": {
+        "archived_at_utc": "2026-11-29T14:36:12.617484Z",
+        "calendar_receipt_sha256": "79c7c817acfdf41a98d8e91fce9c5474b5f789890d9584240f4170596bf6aba1",
+        "calendar_response_sha256": "9afca8bc9cd8466532986a5bb13ff53c099ef18e7efaad971469157c2902e46a",
+        "finalized_document_observation_utc": "2026-11-29T14:36:12.544784Z",
+        "home_draw_away": "draw",
+        "over_under_2_5": "over",
+        "received_utc": "2026-11-29T14:36:12.250927Z",
+        "score": [
+          3,
+          3
+        ],
+        "sealed_document_sha256": "979a7d106dc6847cf725185ffb9e9b8a6588f88baf0672ca1becd6668058db3f"
+      }
+    },
+    {
+      "away": "Başakşehir",
+      "closing": {
+        "archived_at_utc": "2026-11-29T12:57:19.075405Z",
+        "book_directions_received": 8,
+        "book_receipt_sha256": "f4256ce0b0fee87af1e9d12e7caf043c12352b1c9245a41dd438f8b10c7aeda3",
+        "book_received_at": "2026-11-29T12:57:19.042061Z",
+        "book_response_sha256": "a1bb70ee0dc26a16645e138a4c0989e93629658b84dd73c644c7eccb2d4c70c3",
+        "families": {
+          "match_winner": {
+            "reasons": [],
+            "status": "observed"
+          },
+          "total_2_5": {
+            "reasons": [],
+            "status": "observed"
+          }
+        },
+        "forecast_as_of": "2026-11-29T12:57:18.759094Z",
+        "forecast_input_body_and_receipt_set_sha256": "84382554faee1d5cabe7e5fc33395ab29cf49cc33387bdccf21fbc12e55f5447",
+        "forecast_input_receipts": 13,
+        "gamma_response_to_receipt_sha256": {
+          "a5d2b9136aba57e9171822826c17da01ed9843aa15b331909f7bba9c48808339": [
+            "91c02189f996e90f1a1957d22fc0cfd7b9d47c7392e959c288ba2570a267191e"
+          ],
+          "b95cdfcb4c364ea940cd3a90d9d0d7d65705f33289625d17316b990e506f4e3d": [
+            "d12d214d2443b34232285b88056dc36fe01e9ea17851c78bd12d7161745a2766"
+          ]
+        },
+        "observed_at": "2026-11-29T12:57:19.054516Z",
+        "sealed_document_sha256": "34194706a233300014f6916f48bc564a7198c393946d339420af098db1fd863b"
+      },
+      "fixture_id": "5904813",
+      "forward": {
+        "archived_at_utc": "2026-11-29T12:30:18.648116Z",
+        "book_directions_received": 8,
+        "book_receipt_sha256": "4b2bf24e5494bd4e55a5e3ea573f7f12578332df499c79f64251c8ea0acd3593",
+        "book_received_at": "2026-11-29T12:30:18.613997Z",
+        "book_response_sha256": "9577330724a24bea094778f77e1b616a5c468b65dcdb08b97cb7e0572bfddc5d",
+        "families": {
+          "match_winner": {
+            "reasons": [],
+            "status": "observed"
+          },
+          "total_2_5": {
+            "reasons": [],
+            "status": "observed"
+          }
+        },
+        "forecast_as_of": "2026-11-29T12:30:18.320775Z",
+        "forecast_input_body_and_receipt_set_sha256": "0235185b5afd251995d84b9c6033ad76ce5d2c49add5ed836a0f4b67a63d7845",
+        "forecast_input_receipts": 13,
+        "gamma_response_to_receipt_sha256": {
+          "8f82b5c71731743824f934dc43c8ae9802c365e73eca6f6a6ee2e02b757b8fab": [
+            "27c24b62eaa0bcea7fec0ba3b3ce282644882c4c6aaffcb1de69017f8847959b"
+          ],
+          "9d836eb51121a2728c7fadcec8b00d5ac674bdd72258e269201d5c1ea98a317b": [
+            "e7fa85067c7c04584acbd45fdae6dc246e2b1be99cd3650a0d4b2291a8f89358"
+          ]
+        },
+        "observed_at": "2026-11-29T12:30:18.627613Z",
+        "sealed_document_sha256": "04ff5c725fdc9de113ce733ca67f2509404d029cd22586da3922a2069ec3aeee"
+      },
+      "home": "Eyüpspor",
+      "kickoff": "2026-11-29T13:00:00Z",
+      "league": "tur",
+      "result": {
+        "archived_at_utc": "2026-11-29T14:54:15.092502Z",
+        "calendar_receipt_sha256": "a43c413a4b26037aeacd76a1b730c36061bef7e4d97204c27defd209531db376",
+        "calendar_response_sha256": "a3e5b10d37fb79df88e1873d95532e969c6b0287f13e36ddc091a9a6775b1ce0",
+        "finalized_document_observation_utc": "2026-11-29T14:54:15.035567Z",
+        "home_draw_away": "away",
+        "over_under_2_5": "over",
+        "received_utc": "2026-11-29T14:54:14.909793Z",
+        "score": [
+          1,
+          5
+        ],
+        "sealed_document_sha256": "5f54a7f63bb211270b92b682d53ed59200a393d1ac83a840c3ef96cd0bdc4c1f"
+      }
+    }
+  ],
+  "additional_formal_admissions": 0,
+  "as_of_utc": "2026-11-29T15:17:49.551020Z",
+  "coverage": {
+    "closing": 23,
+    "forward": 23,
+    "preview": 37,
+    "result": 20
+  },
+  "coverage_by_league": {
+    "bel1": {
+      "closing": 6,
+      "forward": 6,
+      "preview": 8,
+      "result": 5
+    },
+    "nor": {
+      "closing": 3,
+      "forward": 3,
+      "preview": 8,
+      "result": 2
+    },
+    "por": {
+      "closing": 4,
+      "forward": 4,
+      "preview": 8,
+      "result": 4
+    },
+    "scop": {
+      "closing": 6,
+      "forward": 6,
+      "preview": 6,
+      "result": 5
+    },
+    "tur": {
+      "closing": 4,
+      "forward": 4,
+      "preview": 7,
+      "result": 4
+    }
+  },
+  "cumulative_completed_europe_score_sha256": "ed5f1d756b57f45a10893d3dedd7eb22566c1e4a9df48069e9549610932d0cb7",
+  "current_fixture_index_sha256": "0d5466827dae28fef6a2c6a65b695ca007abe51ad444dc4f7b56fbb27dabb94a",
+  "current_price_pairs": {
+    "baseline": 20,
+    "context": 19
+  },
+  "fully_paired_fixtures": 20,
+  "model_version": "euro-soccer-venue-lineups-20261128-v1",
+  "previous_cumulative_score_sha256": "8c42d5653eaa34ddf8b7e4304504080d3d7af53c9b8c8cee547b1f8404a1897d",
+  "previous_cutoff": "2026-11-29T12:55:28.501671Z",
+  "previous_files_sha256": {
+    "europe-inputs.json": "b3fedca107001bb56a9d590106caf8012bf2b3b1e7e4c32390569abdcde437cd",
+    "europe-scores.json": "e81a36e814dee1c2abb1d1d3296877e61ec1664407fb36b9efcec9134099c9b2",
+    "increment-1255.json": "0fa8441f72c5a3ad7881112fb6643b1887aca8d1b50415d948c8bc0f016667f3"
+  },
+  "previous_fully_paired_fixtures": 18,
+  "previous_price_pairs": {
+    "baseline": 18,
+    "context": 17
+  },
+  "previous_set_and_windows_reverified": true,
+  "remaining_open": [
+    {
+      "fixture_id": "5105061",
+      "kickoff": "2026-11-29T13:30:00Z",
+      "league": "nor",
+      "windows": {
+        "closing": "c9f4d2125db7952c73af5a2af887e1383821e61a1ad4060c4405febcac51aedb",
+        "forward": "5ea7b4348f74bfcbf545e1bea9bb6dd3482bfdf64a17fa40e85e27d4b8ba015c"
+      }
+    },
+    {
+      "fixture_id": "5793984",
+      "kickoff": "2026-11-29T15:00:00Z",
+      "league": "scop",
+      "windows": {
+        "closing": "7f50b10284a9093c13f7f7230b9fb4af4600e101fc7b441613ae3efa7b5d23ea",
+        "forward": "bbad776eab9fa5a0922a1a94a7be233ccc403d6c2ead0f607e356956381350c7"
+      }
+    },
+    {
+      "fixture_id": "5811818",
+      "kickoff": "2026-11-29T15:00:00Z",
+      "league": "bel1",
+      "windows": {
+        "closing": "7ca5b18af2fe230ec18033cb88d7de8fb77f0bf9109d42fd0af0897eabaafdc2",
+        "forward": "62688560ae9face7e4356e405d298d9a47a3eb546cebca7c9e7207bc32c81011"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "close_bid": null,
+      "close_fee": null,
+      "direction": null,
+      "entry_ask": null,
+      "entry_fee": null,
+      "fixture_id": "5811825",
+      "forecast_captured_at": "2026-11-29T12:00:16.115079Z",
+      "forecast_gap": null,
+      "kickoff": "2026-11-29T12:30:00Z",
+      "league": "bel1",
+      "market": "match_winner",
+      "market_distribution": {
+        "away": 0.35784313725490197,
+        "draw": 0.25980392156862747,
+        "home": 0.3823529411764706
+      },
+      "market_probability": null,
+      "model": "euro-soccer-venue-lineups-20261128-v1:baseline",
+      "model_distribution": {
+        "away": 0.3077797620170659,
+        "draw": 0.25699646508879226,
+        "home": 0.4352237728941418
+      },
+      "model_probability": null,
+      "multiclass_brier": {
+        "market": 0.8221357170319109,
+        "model": 0.8362023672900436
+      },
+      "observed_result": "draw",
+      "outcome": null,
+      "price_pair_gap": "multiway_direction_and_tiebreak_unregistered",
+      "raw_book_verified": false,
+      "sample_kind": "historical_description",
+      "variant": "baseline"
+    },
+    {
+      "binary_brier": {
+        "market": 0.15602500000000002,
+        "model": 0.16010729521441652
+      },
+      "close_bid": 0.39,
+      "close_fee": 0.011895000000000001,
+      "close_fee_rate": 0.05,
+      "closing_book_observed_at": "2026-11-29T12:27:00.197000Z",
+      "contract_identity_sha256": "d47cbe6b3dfb759d5d100a72437dfb8072203c00c426f1ea436d755a7938e6a1",
+      "contract_terms_sha256": "c2f201be9099a926d819a3e56d317f21412a6e6f6513a2b5445c1721722eedf4",
+      "direction": "under",
+      "entry_ask": 0.4,
+      "entry_fee": 0.012000000000000002,
+      "entry_fee_rate": 0.05,
+      "fixture_id": "5811825",
+      "forecast_captured_at": "2026-11-29T12:00:16.115079Z",
+      "forecast_gap": null,
+      "forward_book_observed_at": "2026-11-29T12:00:15.550000Z",
+      "kickoff": "2026-11-29T12:30:00Z",
+      "league": "bel1",
+      "market": "total_2_5",
+      "market_probability": 0.395,
+      "model": "euro-soccer-venue-lineups-20261128-v1:baseline",
+      "model_probability": 0.4001340965406679,
+      "observed_result": "over",
+      "outcome": 0,
+      "price_move_per_share": -0.033895000000000015,
+      "raw_book_verified": true,
+      "sample_kind": "historical_description",
+      "variant": "baseline"
+    },
+    {
+      "close_bid": null,
+      "close_fee": null,
+      "direction": null,
+      "entry_ask": null,
+      "entry_fee": null,
+      "fixture_id": "5811825",
+      "forecast_captured_at": "2026-11-29T12:00:16.115079Z",
+      "forecast_gap": null,
+      "kickoff": "2026-11-29T12:30:00Z",
+      "league": "bel1",
+      "market": "match_winner",
+      "market_distribution": {
+        "away": 0.35784313725490197,
+        "draw": 0.25980392156862747,
+        "home": 0.3823529411764706
+      },
+      "market_probability": null,
+      "model": "euro-soccer-venue-lineups-20261128-v1:context",
+      "model_distribution": {
+        "away": 0.30248236067469914,
+        "draw": 0.2572595661518453,
+        "home": 0.4402580731734556
+      },
+      "model_probability": null,
+      "multiclass_brier": {
+        "market": 0.8221357170319109,
+        "model": 0.8369861015866876
+      },
+      "observed_result": "draw",
+      "outcome": null,
+      "price_pair_gap": "multiway_direction_and_tiebreak_unregistered",
+      "raw_book_verified": false,
+      "sample_kind": "historical_description",
+      "variant": "context"
+    },
+    {
+      "binary_brier": {
+        "market": 0.15602500000000002,
+        "model": 0.16270314725185778
+      },
+      "close_bid": 0.39,
+      "close_fee": 0.011895000000000001,
+      "close_fee_rate": 0.05,
+      "closing_book_observed_at": "2026-11-29T12:27:00.197000Z",
+      "contract_identity_sha256": "d47cbe6b3dfb759d5d100a72437dfb8072203c00c426f1ea436d755a7938e6a1",
+      "contract_terms_sha256": "c2f201be9099a926d819a3e56d317f21412a6e6f6513a2b5445c1721722eedf4",
+      "direction": "under",
+      "entry_ask": 0.4,
+      "entry_fee": 0.012000000000000002,
+      "entry_fee_rate": 0.05,
+      "fixture_id": "5811825",
+      "forecast_captured_at": "2026-11-29T12:00:16.115079Z",
+      "forecast_gap": null,
+      "forward_book_observed_at": "2026-11-29T12:00:15.550000Z",
+      "kickoff": "2026-11-29T12:30:00Z",
+      "league": "bel1",
+      "market": "total_2_5",
+      "market_probability": 0.395,
+      "model": "euro-soccer-venue-lineups-20261128-v1:context",
+      "model_probability": 0.40336478186854363,
+      "observed_result": "over",
+      "outcome": 0,
+      "price_move_per_share": -0.033895000000000015,
+      "raw_book_verified": true,
+      "sample_kind": "historical_description",
+      "variant": "context"
+    },
+    {
+      "close_bid": null,
+      "close_fee": null,
+      "direction": null,
+      "entry_ask": null,
+      "entry_fee": null,
+      "fixture_id": "5904813",
+      "forecast_captured_at": "2026-11-29T12:30:18.320775Z",
+      "forecast_gap": null,
+      "kickoff": "2026-11-29T13:00:00Z",
+      "league": "tur",
+      "market": "match_winner",
+      "market_distribution": {
+        "away": 0.7313432835820897,
+        "draw": 0.16417910447761197,
+        "home": 0.10447761194029853
+      },
+      "market_probability": null,
+      "model": "euro-soccer-venue-lineups-20261128-v1:baseline",
+      "model_distribution": {
+        "away": 0.39902897133519744,
+        "draw": 0.2964665351102326,
+        "home": 0.30450449355457004
+      },
+      "model_probability": null,
+      "multiclass_brier": {
+        "market": 0.11004678102027174,
+        "model": 0.5417815703296229
+      },
+      "observed_result": "away",
+      "outcome": null,
+      "price_pair_gap": "multiway_direction_and_tiebreak_unregistered",
+      "raw_book_verified": false,
+      "sample_kind": "historical_description",
+      "variant": "baseline"
+    },
+    {
+      "binary_brier": {
+        "market": 0.126025,
+        "model": 0.3062123756238792
+      },
+      "close_bid": 0.33,
+      "close_fee": 0.011054999999999999,
+      "close_fee_rate": 0.05,
+      "closing_book_observed_at": "2026-11-29T12:57:11.677000Z",
+      "contract_identity_sha256": "724b3ccc493bcc66676d70ca28b6cb6ac6c0e24d4a707750cd87c55c67326a0e",
+      "contract_terms_sha256": "adfc86f5412e2746cbe14e951161b98585ee9728f133c333ef32c554cc8dae15",
+      "direction": "under",
+      "entry_ask": 0.36,
+      "entry_fee": 0.011519999999999999,
+      "entry_fee_rate": 0.05,
+      "fixture_id": "5904813",
+      "forecast_captured_at": "2026-11-29T12:30:18.320775Z",
+      "forecast_gap": null,
+      "forward_book_observed_at": "2026-11-29T12:30:14.789000Z",
+      "kickoff": "2026-11-29T13:00:00Z",
+      "league": "tur",
+      "market": "total_2_5",
+      "market_probability": 0.355,
+      "model": "euro-soccer-venue-lineups-20261128-v1:baseline",
+      "model_probability": 0.5533645955641535,
+      "observed_result": "over",
+      "outcome": 0,
+      "price_move_per_share": -0.05257499999999997,
+      "raw_book_verified": true,
+      "sample_kind": "historical_description",
+      "variant": "baseline"
+    },
+    {
+      "close_bid": null,
+      "close_fee": null,
+      "direction": null,
+      "entry_ask": null,
+      "entry_fee": null,
+      "fixture_id": "5904813",
+      "forecast_captured_at": "2026-11-29T12:30:18.320775Z",
+      "forecast_gap": null,
+      "kickoff": "2026-11-29T13:00:00Z",
+      "league": "tur",
+      "market": "match_winner",
+      "market_distribution": {
+        "away": 0.7313432835820897,
+        "draw": 0.16417910447761197,
+        "home": 0.10447761194029853
+      },
+      "market_probability": null,
+      "model": "euro-soccer-venue-lineups-20261128-v1:context",
+      "model_distribution": {
+        "away": 0.4112173362005196,
+        "draw": 0.2959299431943323,
+        "home": 0.2928527206051481
+      },
+      "model_probability": null,
+      "multiclass_brier": {
+        "market": 0.11004678102027174,
+        "model": 0.5200022724356497
+      },
+      "observed_result": "away",
+      "outcome": null,
+      "price_pair_gap": "multiway_direction_and_tiebreak_unregistered",
+      "raw_book_verified": false,
+      "sample_kind": "historical_description",
+      "variant": "context"
+    },
+    {
+      "binary_brier": {
+        "market": 0.126025,
+        "model": 0.30822933524039664
+      },
+      "close_bid": 0.33,
+      "close_fee": 0.011054999999999999,
+      "close_fee_rate": 0.05,
+      "closing_book_observed_at": "2026-11-29T12:57:11.677000Z",
+      "contract_identity_sha256": "724b3ccc493bcc66676d70ca28b6cb6ac6c0e24d4a707750cd87c55c67326a0e",
+      "contract_terms_sha256": "adfc86f5412e2746cbe14e951161b98585ee9728f133c333ef32c554cc8dae15",
+      "direction": "under",
+      "entry_ask": 0.36,
+      "entry_fee": 0.011519999999999999,
+      "entry_fee_rate": 0.05,
+      "fixture_id": "5904813",
+      "forecast_captured_at": "2026-11-29T12:30:18.320775Z",
+      "forecast_gap": null,
+      "forward_book_observed_at": "2026-11-29T12:30:14.789000Z",
+      "kickoff": "2026-11-29T13:00:00Z",
+      "league": "tur",
+      "market": "total_2_5",
+      "market_probability": 0.355,
+      "model": "euro-soccer-venue-lineups-20261128-v1:context",
+      "model_probability": 0.5551840552829275,
+      "observed_result": "over",
+      "outcome": 0,
+      "price_move_per_share": -0.05257499999999997,
+      "raw_book_verified": true,
+      "sample_kind": "historical_description",
+      "variant": "context"
+    }
+  ],
+  "total_score_groups": 20,
+  "updated_score_groups": [
+    {
+      "brier": {
+        "market_probability": null,
+        "model_minus_market": null,
+        "model_probability": null
+      },
+      "fixtures": 5,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "league": "bel1",
+      "market": "match_winner",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:baseline",
+      "net_price_move_per_share": null,
+      "outcome_pairs": 0,
+      "price_direction_counts": {},
+      "price_pairs": 0,
+      "price_pairs_with_raw_books": 0,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": null,
+        "model_minus_market": null,
+        "model_probability": null
+      },
+      "fixtures": 5,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "league": "bel1",
+      "market": "match_winner",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:context",
+      "net_price_move_per_share": null,
+      "outcome_pairs": 0,
+      "price_direction_counts": {},
+      "price_pairs": 0,
+      "price_pairs_with_raw_books": 0,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": 0.26077999999999996,
+        "model_minus_market": -0.0027346824364811173,
+        "model_probability": 0.25804531756351884
+      },
+      "fixtures": 5,
+      "joint_model_coefficient": -1.3137430837941904,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "league": "bel1",
+      "market": "total_2_5",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:baseline",
+      "net_price_move_per_share": -0.03448499999999999,
+      "outcome_pairs": 5,
+      "price_direction_counts": {
+        "over": 2,
+        "under": 3
+      },
+      "price_pairs": 5,
+      "price_pairs_with_raw_books": 5,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": 0.24896875,
+        "model_minus_market": 0.02112934122470131,
+        "model_probability": 0.2700980912247013
+      },
+      "fixtures": 5,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "league": "bel1",
+      "market": "total_2_5",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:context",
+      "net_price_move_per_share": -0.031948749999999984,
+      "outcome_pairs": 4,
+      "price_direction_counts": {
+        "over": 2,
+        "under": 2
+      },
+      "price_pairs": 4,
+      "price_pairs_with_raw_books": 4,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": null,
+        "model_minus_market": null,
+        "model_probability": null
+      },
+      "fixtures": 4,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "league": "tur",
+      "market": "match_winner",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:baseline",
+      "net_price_move_per_share": null,
+      "outcome_pairs": 0,
+      "price_direction_counts": {},
+      "price_pairs": 0,
+      "price_pairs_with_raw_books": 0,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": null,
+        "model_minus_market": null,
+        "model_probability": null
+      },
+      "fixtures": 4,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "league": "tur",
+      "market": "match_winner",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:context",
+      "net_price_move_per_share": null,
+      "outcome_pairs": 0,
+      "price_direction_counts": {},
+      "price_pairs": 0,
+      "price_pairs_with_raw_books": 0,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": 0.208125,
+        "model_minus_market": 0.03813501558834195,
+        "model_probability": 0.24626001558834196
+      },
+      "fixtures": 4,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "league": "tur",
+      "market": "total_2_5",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:baseline",
+      "net_price_move_per_share": -0.049339999999999995,
+      "outcome_pairs": 4,
+      "price_direction_counts": {
+        "over": 1,
+        "under": 3
+      },
+      "price_pairs": 4,
+      "price_pairs_with_raw_books": 4,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": 0.208125,
+        "model_minus_market": 0.0447976500680089,
+        "model_probability": 0.2529226500680089
+      },
+      "fixtures": 4,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "league": "tur",
+      "market": "total_2_5",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:context",
+      "net_price_move_per_share": -0.049339999999999995,
+      "outcome_pairs": 4,
+      "price_direction_counts": {
+        "over": 1,
+        "under": 3
+      },
+      "price_pairs": 4,
+      "price_pairs_with_raw_books": 4,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "sample_kind": "historical_description"
+    }
+  ],
+  "verification": {
+    "archive_index_sha256": "4fed097ecf41f9c8e24f2a4991a2f09a95080f0643b95ad765e959d2487a4181",
+    "full_offline_original_counts": {
+      "http_receipt": 52,
+      "public_response": 43,
+      "sealed_closing": 2,
+      "sealed_forward": 2,
+      "sealed_result": 2
+    },
+    "portable_contents": "Six original sealed research documents, four full order-book responses and their receipts, two terminal calendars and their receipts.",
+    "portable_file_count": 18,
+    "portable_originals": "increment-1517-originals.json.gz",
+    "portable_originals_sha256": "c92fe64b6332a92d55c258fa34fbf5caadb767f3c9b3cd909a0a8c31495f4288",
+    "previous_two_partial_fixtures_reverified": true
+  }
+}
