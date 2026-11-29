@@ -99,3 +99,5 @@ PYTHONPATH=src python -m tools.sports_market_windows.assess \
 PYTHONPATH=src .venv/bin/python -m tools.sports_market_windows.assess \
   --first-week 2026-11-30 --study-root "$study_checkout" --format markdown
 ```
+
+NCAA 女篮 34 个胜负市场、66 份窗口的挂牌全文都有取消或中止条款，缺少正常完赛时两队分别获胜的结算依据。[同窗盘口和条款复算](cwbb-winner-terms-20261129.md)
