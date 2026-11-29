@@ -1,0 +1,224 @@
+--- a/docs/paper-sim/runtime/scripts/football_store.py
++++ b/docs/paper-sim/runtime/scripts/football_store.py
+@@ -199,6 +199,21 @@
+     """A fixed diagnostic suitable for the service journal."""
+
+
++def require_relations(connection, *, tables=(), views=(), indexes=()):
++    """Require this operation's registered objects in the business schema."""
++    expected = {name: kind for kind, names in (("r", tables), ("v", views), ("i", indexes)) for name in names}
++    rows = connection.execute(
++        """
++        SELECT c.relname::text AS name, c.relkind::text AS kind
++        FROM pg_catalog.pg_class c
++        JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
++        WHERE n.nspname = 'football_notify' AND c.relname::text = ANY(%s::text[])
++        """, (list(expected),),
++    ).fetchall()
++    if {row["name"]: row["kind"] for row in rows} != expected:
++        raise StoreError("runtime_schema_migration_required")
++
++
+ def timestamp(value):
+     if isinstance(value, str):
+         value = datetime.fromisoformat(value)
+@@ -373,7 +388,22 @@
+     with connection.transaction():
+         lock_queue(connection)
+         connection.execute("SET LOCAL synchronous_commit = on")
+-        connection.execute(SCHEMA)
++        require_relations(
++            connection,
++            tables=(
++                "binding", "native_binding", "scan_state", "source_cache", "fixture",
++                "fixture_alias", "digest_day", "attempt", "job", "legacy_acceptance",
++                "pregame_round",
++            ),
++            indexes=(
++                "football_fixture_window", "football_attempt_native_lease", "football_job_due",
++                "football_job_fixture", "football_job_attempt", "football_job_day",
++                "football_round_dispatch", "football_job_round",
++            ),
++        )
++        connection.execute(
++            "SELECT native_session_digest, native_session_verified FROM football_notify.attempt LIMIT 0"
++        )
+         row = connection.execute("SELECT * FROM binding WHERE singleton").fetchone()
+         if connection.execute("SELECT 1 FROM native_binding WHERE singleton").fetchone() is None:
+             target, marker, receipt, session = owner_proof()
+@@ -398,7 +428,11 @@
+ def ensure_round_schema(connection):
+     with connection.transaction():
+         lock_queue(connection)
+-        connection.execute(ROUND_SCHEMA)
++        require_relations(
++            connection,
++            tables=("pregame_round",),
++            indexes=("football_round_dispatch", "football_job_round",),
++        )
+
+
+ def scan_state(connection):
+--- a/docs/paper-sim/runtime/scripts/football_admission.py
++++ b/docs/paper-sim/runtime/scripts/football_admission.py
+@@ -736,8 +736,13 @@
+     """Declare prospective studies and update idempotent paper decisions."""
+     with connection.transaction():
+         connection.execute("SELECT pg_advisory_xact_lock(%s, %s)", (store.LOCK_NAMESPACE, ADMISSION_LOCK))
+-        if not _exists(connection, "football_admission_state"):
+-            connection.execute(SCHEMA)
++        store.require_relations(
++            connection,
++            tables=(
++                "football_admission_study", "football_admission_state",
++                "football_admission_history",
++            ),
++        )
+         now = store.db_now(connection)
+         previously_active = active_scopes(connection)
+         studies = connection.execute(
+--- a/docs/paper-sim/runtime/scripts/football_forward.py
++++ b/docs/paper-sim/runtime/scripts/football_forward.py
+@@ -127,14 +127,17 @@
+
+
+ def ensure_schema(connection):
+-    found = connection.execute(
+-        "SELECT to_regclass('football_notify.football_forward_chat_watch') IS NOT NULL AS ready"
+-    ).fetchone()
+-    if found["ready"]:
+-        return
+-    with connection.transaction():
+-        connection.execute("SELECT pg_advisory_xact_lock(%s, %s)", (store.LOCK_NAMESPACE, SCHEMA_LOCK))
+-        connection.execute(SCHEMA)
++    store.require_relations(
++        connection,
++        tables=(
++            "football_forward_contract", "football_forward_observation",
++            "football_forward_recommendation", "football_forward_chat_watch",
++            "football_forward_close", "football_forward_result", "football_forward_work",
++        ),
++        indexes=(
++            "football_forward_contract_kickoff", "football_forward_recommendation_kickoff",
++        ),
++    )
+
+
+ def _insert(connection, table, row):
+--- a/docs/paper-sim/runtime/scripts/football_learning.py
++++ b/docs/paper-sim/runtime/scripts/football_learning.py
+@@ -131,6 +131,15 @@
+     with model_lock(connection) as owned:
+         if not owned:
+             return {"state": "another_model_update_running"}
++        if study:
++            from football_forward import ensure_schema
++
++            ensure_schema(connection)
++            store.require_relations(
++                connection,
++                tables=("football_learning_study", "football_domestic_study",),
++                views=("football_prediction_feedback",),
++            )
+         now = store.db_now(connection)
+         local_day = (now.astimezone(BEIJING) - timedelta(hours=6)).date()
+         cache = cached(connection, "research/1")
+@@ -144,11 +153,6 @@
+             save_cache(connection, "research/1", cache)
+         result = {"state": "complete", "scope_fixtures": matched, "fixtures": len(rows)}
+         if study:
+-            from football_forward import ensure_schema
+-            ensure_schema(connection)
+-            connection.execute(SCHEMA)
+-            if not connection.execute("SELECT to_regclass('football_prediction_feedback') AS name").fetchone()["name"]:
+-                connection.execute(FEEDBACK_VIEW)
+             existing = connection.execute(
+                 "SELECT 1 FROM football_learning_study WHERE study_day=%s", (local_day,)).fetchone()
+             needs_registry = "model_registry" not in cache.get("research", {})
+--- a/docs/paper-sim/runtime/scripts/basketball_forward.py
++++ b/docs/paper-sim/runtime/scripts/basketball_forward.py
+@@ -97,19 +97,25 @@
+
+
+ def _register(connection):
+-    if _exists(connection):
+-        row = connection.execute("""
+-            SELECT registered_at FROM football_notify.basketball_forward_study WHERE study_key = %s
+-        """, (STUDY,)).fetchone()
+-        if row:
+-            return row["registered_at"]
++    store.require_relations(
++        connection,
++        tables=(
++            "basketball_forward_study", "basketball_forward_snapshot",
++            "basketball_forward_result", "basketball_forward_result_retry",
++        ),
++        indexes=("basketball_forward_fixture_window",),
++    )
++    row = connection.execute("""
++        SELECT registered_at FROM football_notify.basketball_forward_study WHERE study_key = %s
++    """, (STUDY,)).fetchone()
++    if row:
++        return row["registered_at"]
+     protocol = {
+         "markets": {league: {"model_version": version, "families": sorted(families)}
+                     for league, (version, families) in LEAGUE_SCOPES.items()},
+         "lead_minutes": WINDOWS, "settlement_scope": basketball.EXPLICIT_OT,
+     }
+     with connection.transaction():
+-        connection.execute(SCHEMA)
+         return connection.execute("""
+             INSERT INTO football_notify.basketball_forward_study (study_key, registered_at, protocol)
+             VALUES (%s, clock_timestamp(), %s) RETURNING registered_at
+--- a/docs/paper-sim/runtime/scripts/basketball_college_forward.py
++++ b/docs/paper-sim/runtime/scripts/basketball_college_forward.py
+@@ -323,8 +323,11 @@
+     end = now + (timedelta(minutes=30) if window_only else timedelta(hours=72))
+     clock = feed._clock(now)
+     eligible_day = model.season_day(now) - timedelta(days=2)
+-    if not connection.execute("SELECT to_regclass('football_notify.college_basketball_forecast') AS ready").fetchone()["ready"]:
+-        connection.execute(SCHEMA)
++    store.require_relations(
++        connection,
++        tables=("college_basketball_day", "college_basketball_forecast",),
++        indexes=("college_basketball_pending",),
++    )
+     fixtures = connection.execute("""
+         SELECT f.id,f.revision,f.info,f.kickoff,p.fixture_key IS NOT NULL AS predicted,p.market IS NOT NULL AS priced
+         FROM fixture f LEFT JOIN college_basketball_forecast p ON p.model_version=%s
+--- a/docs/paper-sim/runtime/scripts/sports_portfolio.py
++++ b/docs/paper-sim/runtime/scripts/sports_portfolio.py
+@@ -373,7 +373,11 @@
+         raise ValueError("invalid opening cash")
+     with connection.transaction():
+         connection.execute("SELECT pg_advisory_xact_lock(%s, %s)", (store.LOCK_NAMESPACE, SCHEMA_LOCK))
+-        connection.execute(SCHEMA)
++        store.require_relations(
++            connection,
++            tables=("sports_portfolio_account", "sports_portfolio_position",),
++            indexes=("sports_portfolio_open_by_kickoff",),
++        )
+         connection.execute("""
+             INSERT INTO football_notify.sports_portfolio_account (restart_key, started_at, opening_cash_fen)
+             VALUES (%s, clock_timestamp(), %s) ON CONFLICT (restart_key) DO NOTHING
+--- a/docs/paper-sim/runtime/scripts/sports_runtime.py
++++ b/docs/paper-sim/runtime/scripts/sports_runtime.py
+@@ -190,6 +190,10 @@
+     with task_lock(connection, PUBLIC_LOCK) as held:
+         if not held:
+             return {"state": "public_update_running"}
++        store.require_relations(
++            connection,
++            tables=("basketball_daily_study",),
++        )
+         start = store.db_now(connection)
+         previous = cached(connection, CACHE)
+         try:
+@@ -213,7 +217,6 @@
+                                      if key in ratings}
+         with connection.transaction():
+             store.lock_queue(connection)
+-            connection.execute(HISTORY_SQL)
+             connection.execute("""
+                 INSERT INTO basketball_daily_study(study_day,observed_at,report) VALUES (%s,%s,%s)
+                 ON CONFLICT (study_day) DO UPDATE SET observed_at=excluded.observed_at,report=excluded.report
