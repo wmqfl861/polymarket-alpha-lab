@@ -1,0 +1,274 @@
+{
+  "affected_directions": {
+    "after_reception": 0,
+    "before_window": 0,
+    "crossed_or_locked": 0,
+    "missing_ask": 2,
+    "missing_bid": 2,
+    "older_than_5m": 0
+  },
+  "all_open_supported_markets_match": true,
+  "all_rules_and_fees_present": true,
+  "away": {
+    "id": "8456",
+    "name": "Manchester City"
+  },
+  "book_receipt_sha256": "cd66f3004ac8ea05cdaf664fed2cdf4873902d59692ca8c1944701e70f910a42",
+  "book_request_utc": "2026-11-29T16:05:13.426293+00:00",
+  "book_requests_for_exact_token_set": [
+    {
+      "body_sha256": "0aa29806da5f7e05c731b1535de6d24a0108635cbc8261f0afe38897fb1c39c5",
+      "receipt_sha256": "cd66f3004ac8ea05cdaf664fed2cdf4873902d59692ca8c1944701e70f910a42",
+      "received_utc": "2026-11-29T16:05:13.759534+00:00",
+      "requested_utc": "2026-11-29T16:05:13.426293+00:00"
+    }
+  ],
+  "book_sha256": "0aa29806da5f7e05c731b1535de6d24a0108635cbc8261f0afe38897fb1c39c5",
+  "book_verifiers_agree": true,
+  "byte_length": 118149,
+  "contract_terms": [
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "15b17cb69f2bdf85f33727982a214020f86ef7bf9a38f900cb5a7b6f158b06be",
+      "market_id": "7232559",
+      "regulation": true,
+      "terms_sha256": "11a8334ad0829cd52523f7dbb56ec9c5a0d6631137790c52c73df03cc370e174"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "15b17cb69f2bdf85f33727982a214020f86ef7bf9a38f900cb5a7b6f158b06be",
+      "market_id": "7232560",
+      "regulation": true,
+      "terms_sha256": "cbed1656b547e9573abfba7c98004c5a23041b79edb3e3d7ec628089013ac615"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "15b17cb69f2bdf85f33727982a214020f86ef7bf9a38f900cb5a7b6f158b06be",
+      "market_id": "7232561",
+      "regulation": true,
+      "terms_sha256": "df664fae3d58c8a09888da805fadf3a49223c16232043d70d1b6fc5ed6defb94"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+      "market_id": "7233343",
+      "regulation": true,
+      "terms_sha256": "6a03bedf6a0b536747ff749c5145df6d8708f58adf44e1963089953282938a8f"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+      "market_id": "7233344",
+      "regulation": true,
+      "terms_sha256": "414e7b5742ed298cf5c2ff36b729f979936ebc098791d7f2f2f39504c6551bbd"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+      "market_id": "7233345",
+      "regulation": true,
+      "terms_sha256": "77c6de013171fee700939228fc2573819a472e56de63af91632632280972a661"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+      "market_id": "7233346",
+      "regulation": true,
+      "terms_sha256": "0ed736a9f41b167dca630b51d54ff61fdd9921765d9ec3a178bcfbac0047395a"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+      "market_id": "7233347",
+      "regulation": true,
+      "terms_sha256": "7a6f8f2dc0ff12679209b766fd4569b53a76725e3f0801b89540b32f24bebfd1"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+      "market_id": "7233348",
+      "regulation": true,
+      "terms_sha256": "17433f80b9d732fcc32337ee2bc2f85aa77af3c5def0a92b53baafc0416362ca"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+      "market_id": "7233349",
+      "regulation": true,
+      "terms_sha256": "6458e7b64047038adb284a58757d2b71ca5f55a7cb0be55ff3ddcf649baeb305"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+      "market_id": "7233350",
+      "regulation": true,
+      "terms_sha256": "00ea5b53e5e9e812949d677db336e104e33826433a3f945c4418799fed40f6d0"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+      "market_id": "7233351",
+      "regulation": true,
+      "terms_sha256": "4d3cf10a8d4073ffa52ddd679879a5227415f58688b83d6ca72c4356cecdc186"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+      "market_id": "7233352",
+      "regulation": true,
+      "terms_sha256": "a6260e45480610fd2080d0fbed62783397404dc7ba43656c483fc3d55fa3537c"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+      "market_id": "7233359",
+      "regulation": true,
+      "terms_sha256": "842f32bb3324ed77bfdc2585739d7c3f4f8910e88ef8a36aa0a594a1ed43eaa6"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+      "market_id": "7233360",
+      "regulation": true,
+      "terms_sha256": "b8721078bf16cc3f60759ffab67cba718cce9d2303346c23177d8d4a50dbaf99"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+      "market_id": "7233361",
+      "regulation": true,
+      "terms_sha256": "2cb5f6d0546ced2bee6b2f0a0d996c83c9b84e3bfbbdc1f634aef3586d0f889c"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+      "market_id": "7233362",
+      "regulation": true,
+      "terms_sha256": "d85800ced3abcc57471ea2bafa227e24e6f51212fe1a98acad6d07fd6c2b5196"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+      "market_id": "7233363",
+      "regulation": true,
+      "terms_sha256": "2cc5685b4a5d1a0cd99ae1f513321a366cf165635613f4c83e83abee777870bc"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+      "market_id": "7233364",
+      "regulation": true,
+      "terms_sha256": "66f45d858e873bcb9e7dd7d4e487c0cd4c7b072d0f892598b3ef6ecce37537d5"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+      "market_id": "7233365",
+      "regulation": true,
+      "terms_sha256": "e34541dd6eab9cb3f3d45220e8e1bdbe2efc20291f42e1126c8acf623344596c"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+      "market_id": "7233366",
+      "regulation": true,
+      "terms_sha256": "c4a3afafd0f38a6f4db6b746e2aea4f196dba5d65079a2ccb5d2993dd6486bec"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+      "market_id": "7233367",
+      "regulation": true,
+      "terms_sha256": "2e576a1972455f740e9305b083a7c6e6882e20730125abcccd7f6f9d76f123b9"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+      "market_id": "7233368",
+      "regulation": true,
+      "terms_sha256": "52e3006161af42ad124271af9616acca12a1feeaf2c6e596bbd462db77183d58"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+      "market_id": "7233369",
+      "regulation": true,
+      "terms_sha256": "22444ded14b9e43011aab8a6e2f72065b77ae132c2f128b57193733f1765a596"
+    },
+    {
+      "fee_rate": 0.05,
+      "gamma_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+      "market_id": "7233370",
+      "regulation": true,
+      "terms_sha256": "1cde8ff4a9c6e186461934bacb6f0a31b1901e382e7733eb141df7d2bf7b28e7"
+    }
+  ],
+  "contracts": 25,
+  "deployment": {
+    "checkout_at_expected_time": null,
+    "checkout_for_observed_invocation": "0a62290d0ee73ab1da136ccdbec14048acedf540",
+    "natural_service_exit": {
+      "exit_code": 0,
+      "exited_utc": "2026-11-29T16:05:14+00:00",
+      "started_utc": "2026-11-29T16:05:08+00:00"
+    }
+  },
+  "directions": 50,
+  "fixture_gamma_receipts_in_window": [
+    {
+      "body_sha256": "15b17cb69f2bdf85f33727982a214020f86ef7bf9a38f900cb5a7b6f158b06be",
+      "receipt_sha256": "fd1060153ed9cdf83d013dea946047d3234c6edf682efccf46dc264b6ed494a5",
+      "received_utc": "2026-11-29T16:05:12.207800+00:00"
+    },
+    {
+      "body_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+      "receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+      "received_utc": "2026-11-29T16:05:13.368751+00:00"
+    }
+  ],
+  "fixture_id": "5795525",
+  "formal_document_count": 1,
+  "gamma_active": true,
+  "home": {
+    "id": "9825",
+    "name": "Arsenal"
+  },
+  "kickoff_utc": "2026-11-29T16:30:00+00:00",
+  "league": "epl",
+  "official_complete": false,
+  "official_eligibility_reproduced": true,
+  "official_gaps": [
+    "executable_levels_missing"
+  ],
+  "outcome": "FORWARD_INCOMPLETE",
+  "preregistered_calendar_sha256": "ced4ed56500c1d9d6ac2362746fabcc710a8056a9d9e952049c8c14111b23aa1",
+  "preregistration_sha256": "cd76b3ccdc21c71591d06673acde2f5bda99150816bfe6ef28fd45622de97678",
+  "project_book_gaps": [
+    "executable_levels_missing"
+  ],
+  "readbacks": [
+    {
+      "facts_sha256": "cc6c2771374a37edaa81d0d1d5d77404ee0897a9d7b85352f28cec5094c5b8a1",
+      "finished_utc": "2026-11-29T16:11:01.133408+00:00",
+      "method": "exact SQL document key",
+      "readback_sha256": "0791f7ba96e0e3b24f9e3ab100c807d6f089c7c69ff87cf4c7d98da5c0164d73",
+      "started_utc": "2026-11-29T16:11:00.775224+00:00"
+    },
+    {
+      "facts_sha256": "cc6c2771374a37edaa81d0d1d5d77404ee0897a9d7b85352f28cec5094c5b8a1",
+      "finished_utc": "2026-11-29T16:12:01.004403+00:00",
+      "method": "study document index",
+      "readback_sha256": "f9ce2ee95898692f01dde68c0686bd805a093de6c02de266056ec0579f0640df",
+      "started_utc": "2026-11-29T16:12:00.714663+00:00"
+    }
+  ],
+  "received_seconds_after_target": 13.759534,
+  "received_utc": "2026-11-29T16:05:13.759534+00:00",
+  "registered_in_study_utc": "2026-11-29T16:05:13.820370+00:00",
+  "seal_sha256": "7390dc3f29a09dbbf3d3610de142a4f4c20279bdd23d4c5c21b5939efc92275d",
+  "source": "independent study store, operating-market-windows-v1/epl",
+  "target_utc": "2026-11-29T16:05:00+00:00",
+  "verified_market_token_set_available": true,
+  "window_end_exclusive_utc": "2026-11-29T16:10:00+00:00",
+  "window_start_utc": "2026-11-29T16:00:00+00:00"
+}
