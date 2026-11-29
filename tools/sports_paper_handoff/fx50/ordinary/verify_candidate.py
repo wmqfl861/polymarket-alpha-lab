@@ -14,6 +14,7 @@ import tempfile
 from psycopg import sql
 
 from entrypoint_checks import verify_business_calls
+from restore_portfolio import restore_portfolio
 
 
 HERE = Path(__file__).resolve().parent
@@ -150,6 +151,7 @@ def main():
             assert file_hashes(scripts) == {k:v[step] for k,v in manifest["files"].items()}
             if step == "before":
                 subprocess.run(["git", "apply", "--no-index", "--whitespace=error-all", patch], check=True, cwd=release)
+                restore_portfolio(scripts, HERE.parents[3] / "src")
         require, error, requirements = catalog_requirements(scripts)
         objects = collect_objects(requirements)
         snapshot_sha = None
