@@ -1,0 +1,153 @@
+{
+  "cutoff_utc": "2026-11-29T00:18:00+00:00",
+  "partial_week_start_utc": "2026-11-23",
+  "registered_leagues": 26,
+  "leagues_with_any_sealed_window": 12,
+  "sealed_window_documents": 372,
+  "windows": {
+    "closing": {
+      "complete": 2,
+      "documents": 172,
+      "with_book": 170
+    },
+    "forward": {
+      "complete": 0,
+      "documents": 171,
+      "with_book": 169
+    },
+    "lineup": {
+      "complete": 2,
+      "documents": 29,
+      "with_book": 29
+    }
+  },
+  "fixtures_complete_in_all_three": 0,
+  "nonexclusive_stored_gap_counts": {
+    "closing": {
+      "book_outside_window_or_stale": 118,
+      "contract_identity_or_rules_unverified": 69,
+      "event_identity_or_status": 2,
+      "executable_levels_missing": 99,
+      "match_winner_missing": 71,
+      "no_contract_books": 2
+    },
+    "forward": {
+      "book_outside_window_or_stale": 125,
+      "contract_identity_or_rules_unverified": 69,
+      "event_identity_or_status": 2,
+      "executable_levels_missing": 97,
+      "match_winner_missing": 71,
+      "no_contract_books": 2
+    },
+    "lineup": {
+      "book_outside_window_or_stale": 14,
+      "executable_levels_missing": 26
+    }
+  },
+  "forward_mutually_exclusive_groups": {
+    "quote_time_and_missing_executable_side": 96,
+    "quote_time_only": 3,
+    "missing_executable_side_only": 1,
+    "unverified_winner_terms_only": 43,
+    "unverified_winner_terms_and_quote_time": 26,
+    "provider_event_started_no_book": 2
+  },
+  "quote_time_analysis": {
+    "closing": {
+      "flagged_windows": 118,
+      "at_least_one_quote_older_than_five_minutes": 74,
+      "sole_time_reason_is_quote_before_window_but_within_five_minutes": 44,
+      "any_quote_in_future": 0
+    },
+    "forward": {
+      "flagged_windows": 125,
+      "at_least_one_quote_older_than_five_minutes": 96,
+      "sole_time_reason_is_quote_before_window_but_within_five_minutes": 29,
+      "any_quote_in_future": 0
+    },
+    "lineup": {
+      "flagged_windows": 14,
+      "at_least_one_quote_older_than_five_minutes": 14,
+      "sole_time_reason_is_quote_before_window_but_within_five_minutes": 0,
+      "any_quote_in_future": 0
+    }
+  },
+  "book_origins": {
+    "closing": {
+      "missing_bid_tokens": 844,
+      "missing_ask_tokens": 844,
+      "neither_level_tokens": 20,
+      "windows_with_a_missing_bid": 89,
+      "windows_with_a_missing_ask": 89,
+      "windows_with_a_token_without_either_level": 10,
+      "football_incomplete_with_three_way_winner_and_2_5_total_fully_quoted": 28
+    },
+    "forward": {
+      "missing_bid_tokens": 642,
+      "missing_ask_tokens": 642,
+      "neither_level_tokens": 20,
+      "windows_with_a_missing_bid": 87,
+      "windows_with_a_missing_ask": 87,
+      "windows_with_a_token_without_either_level": 10,
+      "football_incomplete_with_three_way_winner_and_2_5_total_fully_quoted": 30
+    },
+    "lineup": {
+      "missing_bid_tokens": 70,
+      "missing_ask_tokens": 70,
+      "neither_level_tokens": 0,
+      "windows_with_a_missing_bid": 26,
+      "windows_with_a_missing_ask": 26,
+      "windows_with_a_token_without_either_level": 0,
+      "football_incomplete_with_three_way_winner_and_2_5_total_fully_quoted": 27
+    }
+  },
+  "gamma_scope_check": {
+    "eligible_but_not_included_contract_instances": 0,
+    "gamma_responses_compared": 458,
+    "included_but_not_eligible_contract_instances": 0,
+    "selected_contract_instances": 9261,
+    "unverified_contract_instances_without_winning_words": 138
+  },
+  "originals_and_case_receipts_verified": 822,
+  "cwbb_listed_moneyline_with_unverified_normal_winner_terms": {
+    "closing": 69,
+    "forward": 69,
+    "lineup": 0
+  },
+  "provider_marked_event_started_and_no_book": {
+    "closing": 2,
+    "forward": 2
+  },
+  "reproducible_public_case": {
+    "book": {
+      "receipt_sha256": "ab778c2afdb1d9bfb5f1897f3426521677fd07839afaa8aea62051d8c3c8da2e",
+      "received_at": "2026-11-28T15:30:21.249527+00:00",
+      "sha256": "0ded8a8ec3e85d46cdfb9b53c6200beaf32c4b266f60da5d31c312f306d73977"
+    },
+    "cancel_fallback_present": true,
+    "captured_utc": "2026-11-28T15:30:21.249527+00:00",
+    "complete": false,
+    "fixture_id": "401903576",
+    "gamma": {
+      "receipt_sha256": "d4300d49df5e859cf767abe6543a56e79a7cd7fb87ca426ede825c027c074a85",
+      "received_at": "2026-11-28T15:30:20.856994+00:00",
+      "sha256": "9ca784b0cc574007990f72df7ed468dd90aae7e4a2b4979d3c6c9ae9d1e2331f"
+    },
+    "gaps": [
+      "contract_identity_or_rules_unverified",
+      "match_winner_missing"
+    ],
+    "kickoff": "2026-11-28T16:00:00+00:00",
+    "league": "cwbb",
+    "listed_open": true,
+    "market_type": "moneyline",
+    "named_win_resolution_clauses": 0,
+    "provider_description_sha256": "be6047991cc7d68ef9af0b518d088329372fab262760ec3aea0675166a40f452",
+    "resolution_source_recognized": true,
+    "slot": "forward",
+    "sports_event": "Colorado Buffaloes vs. Maryland Eastern Shore Hawks (W)",
+    "terms_sha_matches_contract": true,
+    "tokens": 2,
+    "two_sided_and_current_book_tokens": 2
+  }
+}

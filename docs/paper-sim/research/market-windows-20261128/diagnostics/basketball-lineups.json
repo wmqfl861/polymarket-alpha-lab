@@ -1,0 +1,51 @@
+{
+  "cutoff_utc": "2026-11-29T00:18:00+00:00",
+  "partial_week_start_utc": "2026-11-23",
+  "cohort": "Basketball fixtures with a sealed forward document. ESPN summary originals for the same official fixture are counted only in its lineup window.",
+  "by_league": {
+    "cbb": {
+      "forward_fixtures": 68,
+      "without_linked_official_fixture_id": 13,
+      "matched_official_fixtures_with_pregame_summary": 55,
+      "archived_request_receipts": 2474,
+      "distinct_bodies_summed_within_fixtures": 2433,
+      "fixtures_with_pregame_roster_rows": 0,
+      "fixtures_with_pregame_boxscore_player_rows": 0,
+      "fixtures_with_five_verified_starters_each": 0,
+      "fixtures_with_five_each_in_boxscore": 0
+    },
+    "cwbb": {
+      "forward_fixtures": 71,
+      "without_linked_official_fixture_id": 31,
+      "matched_official_fixtures_with_pregame_summary": 40,
+      "archived_request_receipts": 1798,
+      "distinct_bodies_summed_within_fixtures": 1575,
+      "fixtures_with_pregame_roster_rows": 0,
+      "fixtures_with_pregame_boxscore_player_rows": 0,
+      "fixtures_with_five_verified_starters_each": 0,
+      "fixtures_with_five_each_in_boxscore": 0
+    },
+    "nba": {
+      "forward_fixtures": 2,
+      "without_linked_official_fixture_id": 0,
+      "matched_official_fixtures_with_pregame_summary": 2,
+      "archived_request_receipts": 90,
+      "distinct_bodies_summed_within_fixtures": 90,
+      "fixtures_with_pregame_roster_rows": 0,
+      "fixtures_with_pregame_boxscore_player_rows": 0,
+      "fixtures_with_five_verified_starters_each": 0,
+      "fixtures_with_five_each_in_boxscore": 0
+    }
+  },
+  "all_three_leagues": {
+    "forward_fixtures": 141,
+    "without_linked_official_fixture_id": 44,
+    "matched_official_fixtures_with_pregame_summary": 97,
+    "archived_request_receipts": 4362,
+    "distinct_bodies_summed_within_fixtures": 4098,
+    "fixtures_with_pregame_roster_rows": 0,
+    "fixtures_with_pregame_boxscore_player_rows": 0,
+    "fixtures_with_five_verified_starters_each": 0,
+    "fixtures_with_five_each_in_boxscore": 0
+  }
+}
