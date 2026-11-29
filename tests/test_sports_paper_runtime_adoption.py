@@ -11,7 +11,7 @@ from contextlib import contextmanager
 from hashlib import sha256
 from pathlib import Path
 from threading import Event
-from time import monotonic
+from time import monotonic, sleep
 from uuid import uuid4
 
 import pytest
@@ -416,6 +416,18 @@ def test_catalog_lock_excludes_uncoordinated_ddl_while_rows_can_be_written(db):
                         return a.run(b, "adopt", dump)
 
                 duplicate = pool.submit(other_adopter)
+                with connect() as observer:
+                    deadline = monotonic() + 1
+                    while not observer.execute(
+                        "SELECT EXISTS (SELECT FROM pg_locks WHERE locktype='advisory' "
+                        "AND database=(SELECT oid FROM pg_database WHERE datname=current_database()) "
+                        "AND classid=0 AND objid=%s AND objsubid=1 AND NOT granted) AS waiting",
+                        (a.LOCK_KEY,),
+                    ).fetchone()["waiting"]:
+                        assert monotonic() < deadline, (
+                            "second adopter did not queue on the held lock"
+                        )
+                        sleep(0.01)
             finally:
                 release.set()
             results = [adopt.result(timeout=8), duplicate.result(timeout=8)]
