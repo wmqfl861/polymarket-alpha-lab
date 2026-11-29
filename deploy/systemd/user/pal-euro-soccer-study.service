@@ -1,13 +1,12 @@
 [Unit]
-Description=Record European football team, news and market research
+Description=Record European football research and scheduled football and basketball market windows
 Requires=pal-euro-soccer-db.service
 After=pal-euro-soccer-db.service
 
 [Service]
 Type=oneshot
 WorkingDirectory=%h/.local/share/polymarket-alpha-lab/euro-soccer
-ExecStart=%h/.local/share/polymarket-alpha-lab/euro-soccer/.venv/bin/python -B -m polymarket_alpha_lab.papersim.cli euro-soccer scan --repo-root .
+ExecStart=%h/.local/share/polymarket-alpha-lab/euro-soccer/.venv/bin/python -B tools/sports_market_windows/run_scans.py
 EnvironmentFile=-%h/.config/polymarket-alpha-lab/market-windows.env
-ExecStartPost=-%h/.local/share/polymarket-alpha-lab/euro-soccer/.venv/bin/python -B tools/sports_market_windows/operating.py scan --repo-root .
 UMask=0077
 TimeoutStartSec=4min
