@@ -9,6 +9,7 @@ import re
 from urllib.parse import urlencode
 
 from .adapters import polymarket as pm
+from . import basketball_league_calendars as league_calendars
 from .euro_soccer_sources import match_url
 from .euro_soccer_store import StudyStore
 from .sports_capture_windows import LEAD_MINUTES, capture_window
@@ -39,7 +40,11 @@ def _request(url, body):
                         for item in body) and len({item["token_id"] for item in body}) == len(body)):
             return {"method": "POST", "url": url, "body": body}
         raise ValueError("invalid public batch")
+    if url in (league_calendars.ACB, league_calendars.BCL):
+        return {"method": "GET", "url": url, "body": None, "response_media_type": "text/html"}
     paths = (
+        re.escape(league_calendars.LBA_SEASONS),
+        re.escape(league_calendars.LBA_CALENDAR) + r"[1-9][0-9]{0,5}(?:&d=[1-9][0-9]?)?",
         re.escape(pm.GAMMA_EVENTS_URL) + r"/[1-9][0-9]{0,24}",
         r"https://www\.fotmob\.com/api/data/matchDetails\?matchId=[1-9][0-9]{0,18}",
         r"https://www\.fotmob\.com/api/data/leagues\?id=(?:" + "|".join(map(str, FOTMOB_IDS.values()))
