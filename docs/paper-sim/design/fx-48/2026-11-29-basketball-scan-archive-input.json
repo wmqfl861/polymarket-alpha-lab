@@ -1,0 +1,80 @@
+{
+  "archive_missing": {
+    "counts": {
+      "errors": 0,
+      "failed": 1,
+      "passed": 0,
+      "skipped": 0
+    },
+    "exit_code": 1,
+    "finished_utc": "2026-11-29T14:40:38.708541+00:00",
+    "git_commit": "63ceddf8a56f0424a33c615e8e979e04fa2ec7cf",
+    "raw_output_sha256": "aabef889d4ff7afbef1618765b198e51bbe890e3e130620f9876b9cc8245794b",
+    "reference_base_present": false,
+    "requested_utc": "2026-11-29T14:40:31.377788+00:00",
+    "restorer_exit_code": 2
+  },
+  "archive_provided": {
+    "counts": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 1,
+      "skipped": 0
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-11-29T14:40:56.684492+00:00",
+    "git_commit": "63ceddf8a56f0424a33c615e8e979e04fa2ec7cf",
+    "raw_output_sha256": "bb35adfcb6802ab5bfc35610d06704e7a0bf4f1b220b63bb857decd7dcba1bf9",
+    "reference_base_present": true,
+    "requested_utc": "2026-11-29T14:40:49.311382+00:00"
+  },
+  "full_suite": {
+    "counts": {
+      "errors": 0,
+      "failed": 1,
+      "passed": 45044,
+      "skipped": 93
+    },
+    "exit_code": 1,
+    "original_report": "full-tests-04bd76b7.json",
+    "tested_main_commit": "04bd76b793133aeae1fa7f1b51ab7d49f07d0bdb"
+  },
+  "natural_basketball_scan": {
+    "end_utc": "2026-11-29T14:38:50+00:00",
+    "natural_trigger_utc": "2026-11-29T14:38:00+00:00",
+    "observed_utc": "2026-11-29T14:40:35.360327+00:00",
+    "production_checkout": "63ceddf8a56f0424a33c615e8e979e04fa2ec7cf",
+    "service_exit": 0,
+    "service_result": "success",
+    "start_utc": "2026-11-29T14:38:00+00:00",
+    "summary": {
+      "college_study_state": "complete",
+      "fixtures": 270,
+      "league_count": 3,
+      "matched": 25,
+      "modeled": 25,
+      "observed_at": "2026-11-29T14:38:17.714964+00:00",
+      "rejected": 0,
+      "state": "complete"
+    },
+    "timer_enabled": true
+  },
+  "original_test": "tests/test_sports_paper_basketball_scan.py::test_registered_basketball_scan_keeps_fixture_queue_and_cache_parity",
+  "source_control": {
+    "deployed_main_commit": "63ceddf8a56f0424a33c615e8e979e04fa2ec7cf",
+    "retained_branch_commit": "bcce1b17f7263ab89859febfcb56188c295ab371",
+    "unchanged_git_objects": {
+      "src/polymarket_alpha_lab/papersim/basketball_scan": "9f7b30e73d2afce75c15546733672c19671780b5",
+      "tests/test_sports_paper_basketball_scan.py": "98acee7ecfc665dbce769b759e0a2fdb98b5aa0b",
+      "tools/sports_paper_handoff/fx48/basketball_scan": "e7e44dc8415a32cf036b208edf04a6fcde6400c9",
+      "tools/sports_paper_handoff/fx48/basketball_study/verify_native.py": "dd3494b63cd4ec24ecd91abebd0bfeb0a82acd2f",
+      "tools/sports_paper_handoff/restore.py": "60e7326f96e54976f336b9e3cb96a59a09a5eb5c"
+    }
+  },
+  "source_receipts_sha256": {
+    "baseline-original-harness-inputs.json": "144e6377df5d9228f0ae1a849023e6f8662f95edb3441c37c915f93e8583bcf9",
+    "natural-production-readback.json": "574ae887fbd17255210ffb0de3dcafa9e56050fa8e21dd6e0af0bbaaa693fd51",
+    "restored-reference-on-same-source.json": "a0b702a64ccb2377ef838147b2d73fc0fe6840b3452de1956bcf645615a09c3c",
+    "same-source-control.json": "86b099fd4c569bfb1d73e33bc49816415a7ea8ef7e051b8190a73795b4fa04cb"
+  }
+}
