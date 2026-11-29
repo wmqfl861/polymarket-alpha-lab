@@ -1,0 +1,218 @@
+{
+  "release_commit": "3df88da67e68fcd9dfeb0f93e47523d194aee362",
+  "scope": "Eight existing business source files in the shared paper runtime; nine database schema checks. This receipt distinguishes the installed files, catalog-only verification, and observed timer runs.",
+  "input_and_output_file_hashes": "tools/sports_paper_handoff/fx50/ordinary/operating-sha256.json",
+  "source_receipt_sha256": {
+    "deployment_before": "41be493542b14dd4ded4a43df920994badff69d75dfa54340f8a60b06d69b6ff",
+    "deployment": "fc98b651bc7700401001746920d54eba167fe4ad40ff560bafb165612add18dc",
+    "after": "c689dbac2dacc81ccaddb03e6077b225704cafc129b1b4a898264b03f896b307",
+    "independent_source_and_catalog_readback": "4a38d2235231b7a8c73dec998cd0269d64dfbac6c0f0a095aba6118298d40463",
+    "ledger_after_cutover": "e43039880d57a99d7aa9d317bcd65330ce715a28d19de89396065e153a9616d5",
+    "disposable_cutover_and_rollback": "bbcb4823d56302ae9cae62a644b7d00063b0c7e79e0d8b21e12f82fc071daaca",
+    "disposable_native_entrypoint_checks": "200ff0cc9c9dff99bea3f1c876502a87aef0ddaf515f753a0f9f52495ccc857a"
+  },
+  "deployment_before": {
+    "requested_utc": "2026-11-29T03:10:06.201788+00:00",
+    "release": "3df88da67e68fcd9dfeb0f93e47523d194aee362",
+    "elapsed_seconds": 0.5088,
+    "returncode": 0,
+    "result": {
+      "action": "check",
+      "after": 0,
+      "before": 8,
+      "observed_utc": "2026-11-29T03:10:06.684490+00:00",
+      "release": "3df88da67e68fcd9dfeb0f93e47523d194aee362"
+    }
+  },
+  "deployment": {
+    "requested_utc": "2026-11-29T03:10:10.732398+00:00",
+    "release": "3df88da67e68fcd9dfeb0f93e47523d194aee362",
+    "elapsed_seconds": 49.8531,
+    "returncode": 0,
+    "result": {
+      "action": "install",
+      "after": 8,
+      "before": 0,
+      "observed_utc": "2026-11-29T03:11:00.555085+00:00",
+      "release": "3df88da67e68fcd9dfeb0f93e47523d194aee362"
+    }
+  },
+  "after": {
+    "requested_utc": "2026-11-29T03:11:26.260196+00:00",
+    "release": "3df88da67e68fcd9dfeb0f93e47523d194aee362",
+    "elapsed_seconds": 0.3633,
+    "returncode": 0,
+    "result": {
+      "action": "check",
+      "after": 8,
+      "before": 0,
+      "observed_utc": "2026-11-29T03:11:26.596597+00:00",
+      "release": "3df88da67e68fcd9dfeb0f93e47523d194aee362"
+    }
+  },
+  "independent_source_and_catalog_readback": {
+    "actual_read_only_catalog_guards_evaluated": 9,
+    "business_functions_invoked": 0,
+    "exit_code": 0,
+    "field_install_completed_utc": "2026-11-29T03:11:00.555085+00:00",
+    "guarded_business_functions_confirmed_in_sources": [
+      "basketball_college_forward.collect",
+      "basketball_forward._register",
+      "football_admission.evaluate",
+      "football_forward.ensure_schema",
+      "football_learning.models",
+      "football_store.ensure_round_schema",
+      "football_store.initialize",
+      "sports_portfolio.restart",
+      "sports_runtime.study"
+    ],
+    "independent_catalog_read_completed_utc": "2026-11-29T03:12:20.117310+00:00",
+    "independent_catalog_read_started_utc": "2026-11-29T03:12:19.301883+00:00",
+    "ordinary_timer_states": {
+      "basketball_scan": "no_post_cutover_timer_run_observed",
+      "basketball_study": "no_post_cutover_timer_run_observed",
+      "football_admission": "no_post_cutover_timer_run_observed",
+      "football_evidence": "post_cutover_timer_run_succeeded",
+      "football_scan": "no_post_cutover_timer_run_observed",
+      "football_study": "post_cutover_timer_run_succeeded",
+      "sports_settle": "post_cutover_timer_run_succeeded"
+    },
+    "ordinary_timers_enabled_and_active": 7,
+    "patch_sha256": "1f1c9a1dfad62c4e3188945c893d4d688888b7bf368a343e7d31423261cf753f",
+    "preexisting_attempt_columns_verified_without_rows": true,
+    "receivers_or_delivery_content_collected": false,
+    "registered_business_sources_matching": 8,
+    "release_commit": "3df88da67e68fcd9dfeb0f93e47523d194aee362",
+    "sample_is_latest_existing_timer_and_service_telemetry": true,
+    "source_guard_count": 9,
+    "test_or_service_manually_started": false,
+    "timer_status_observed_utc": "2026-11-29T03:12:20.329566+00:00",
+    "transaction_read_only": true,
+    "verified_catalog_objects": 46,
+    "verified_object_kinds": {
+      "indexes": 13,
+      "tables": 32,
+      "views": 1
+    },
+    "verified_original_connection_function_and_registered_file": true
+  },
+  "ledger_after_cutover": {
+    "applied": [],
+    "business_after_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+    "business_before_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+    "business_structure_sha256": "ecccb658c204a352ed864f80ad1a3c0514bc03903866f49b1e99d30a55cdbe30",
+    "committed": true,
+    "last_migration": "20261129000000_existing_football_notify.sql",
+    "last_migration_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+    "mode": "verify",
+    "pending": 0,
+    "recorded_count": 1,
+    "recorded_utc": "2026-11-29T02:59:12.480519+00:00"
+  },
+  "disposable_cutover_and_rollback": {
+    "all_eight_original_hashes_and_modes_restored": true,
+    "any_real_service_restart_or_deployment": false,
+    "blocked_exclusive_lock": true,
+    "checked_file_states_before_after": [
+      [
+        8,
+        0
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "ended_utc": "2026-11-29T03:08:14.428367+00:00",
+    "exit_code": 0,
+    "fixture_extended_attribute_preserved": true,
+    "identical_retries_idempotent": true,
+    "interrupted_after_three_replacements_resumed": true,
+    "mismatched_source_refused": true,
+    "naturally_drained_old_interpreters_both_directions": true,
+    "normal_install_and_rollback": true,
+    "patch_sha256": "1f1c9a1dfad62c4e3188945c893d4d688888b7bf368a343e7d31423261cf753f",
+    "scope": "disposable public restoration",
+    "scratch_stage_files_left": 0,
+    "started_utc": "2026-11-29T03:08:06.093485+00:00",
+    "tested_release": "93870cff7722be13169a91e69ca64053ed870dc5",
+    "unchecked_python_cache_refused": true
+  },
+  "disposable_native_entrypoint_checks": {
+    "accepted_all_in_read_only_transaction": true,
+    "actual_business_calls": {
+      "actual_entrypoints_refused_absent_schema": [
+        "basketball_college_forward.collect",
+        "basketball_forward._register",
+        "football_admission.evaluate",
+        "football_forward.ensure_schema",
+        "football_learning.models",
+        "football_store.ensure_round_schema",
+        "football_store.initialize",
+        "sports_portfolio.restart",
+        "sports_runtime.study"
+      ],
+      "basketball_study_registered_once_across_two_calls": true,
+      "confirmed_forward_schema_readback": true,
+      "confirmed_round_schema_readback": true,
+      "healthy_business_schema_unchanged": true,
+      "missing_schema_created": false,
+      "paper_portfolio_initialized_once_across_two_calls": true,
+      "paper_positions_created": 0
+    },
+    "business_structure_preserved": true,
+    "catalog_objects_expected": 46,
+    "entrypoints": [
+      "basketball_college_forward.collect",
+      "basketball_forward._register",
+      "football_admission.evaluate",
+      "football_forward.ensure_schema",
+      "football_learning.models",
+      "football_store.ensure_round_schema",
+      "football_store.initialize",
+      "sports_portfolio.restart",
+      "sports_runtime.study"
+    ],
+    "exit_code": 0,
+    "finished_utc": "2026-11-29T02:57:50.479199+00:00",
+    "personal_delivery_or_runtime_database_used": false,
+    "previously_exported_schema_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+    "public_patch_sha256": "1f1c9a1dfad62c4e3188945c893d4d688888b7bf368a343e7d31423261cf753f",
+    "refused_absent_schema": true,
+    "refused_missing_index": true,
+    "refused_partial_schema": true,
+    "refused_same_name_in_other_schema": true,
+    "refused_wrong_relation_kind": true,
+    "source_files_verified_before_and_after": 8,
+    "started_utc": "2026-11-29T02:57:46.086145+00:00",
+    "temporary_postgres_server_version": 180006
+  }
+}
