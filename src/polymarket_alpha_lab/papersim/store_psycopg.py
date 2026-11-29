@@ -4787,6 +4787,13 @@ def jsonb(value):
     return Jsonb(value)
 
 
+def sql_composition():
+    """Compose identifiers and placeholders for an existing native connection."""
+    from psycopg import sql
+
+    return sql
+
+
 def driver_error_type():
     """Identify native PostgreSQL errors only when a driver-backed operation runs."""
     from psycopg import Error
