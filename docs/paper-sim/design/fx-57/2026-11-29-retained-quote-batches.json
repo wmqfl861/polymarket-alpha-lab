@@ -1,0 +1,125 @@
+[
+  {
+    "archived_public_bodies_in_precise_interval": 2,
+    "batch_bytes": 68217,
+    "batch_first_received_utc": "2026-11-29T11:39:15.780455+00:00",
+    "batch_sha256": "7cbc5e94b7ca31ed106124ae42f0fd538e9071ebf1e12a3a465b170077b74dbe",
+    "capture_at_utc": "2026-11-29T11:39:17.912539+00:00",
+    "existing_parser_rows_with_retained_wrapper_accepted": 0,
+    "fixture_id": "5836966",
+    "fixture_source_received_utc": "2026-11-29T11:39:14.115610+00:00",
+    "kickoff_utc": "2026-11-29T12:00:00+00:00",
+    "league": "elc",
+    "observation_rows": 56,
+    "same_full_token_and_condition_set_batches": 1,
+    "unique_contract_tokens": 50,
+    "with_plain_payload_distinct_tokens": {
+      "no_ask": 3,
+      "valid_ask_and_registered_depth_entry": 46,
+      "valid_ask_inadequate_registered_depth": 1
+    },
+    "with_plain_payload_observation_rows": {
+      "no_ask": 3,
+      "valid_ask_and_registered_depth_entry": 52,
+      "valid_ask_inadequate_registered_depth": 1
+    }
+  },
+  {
+    "archived_public_bodies_in_precise_interval": 2,
+    "batch_bytes": 114327,
+    "batch_first_received_utc": "2026-11-29T11:39:16.198189+00:00",
+    "batch_sha256": "3c55c9c3f0de17b11ad360e1abd1076bd864f61228f9d452516dd16cefea2905",
+    "capture_at_utc": "2026-11-29T11:39:18.189836+00:00",
+    "existing_parser_rows_with_retained_wrapper_accepted": 0,
+    "fixture_id": "5795528",
+    "fixture_source_received_utc": "2026-11-29T11:39:15.276243+00:00",
+    "kickoff_utc": "2026-11-29T12:00:00+00:00",
+    "league": "epl",
+    "observation_rows": 56,
+    "same_full_token_and_condition_set_batches": 1,
+    "unique_contract_tokens": 50,
+    "with_plain_payload_distinct_tokens": {
+      "no_ask": 2,
+      "valid_ask_and_registered_depth_entry": 48
+    },
+    "with_plain_payload_observation_rows": {
+      "no_ask": 2,
+      "valid_ask_and_registered_depth_entry": 54
+    }
+  },
+  {
+    "archived_public_bodies_in_precise_interval": 1,
+    "batch_bytes": 96414,
+    "batch_first_received_utc": "2026-11-29T12:38:16.886542+00:00",
+    "batch_sha256": "23869abe3584365df690345d316e18afbbd5a75c264731651cc303b63efe6453",
+    "capture_at_utc": "2026-11-29T12:38:19.722757+00:00",
+    "existing_parser_rows_with_retained_wrapper_accepted": 0,
+    "fixture_id": "5868150",
+    "fixture_source_received_utc": "2026-11-29T12:38:13.857457+00:00",
+    "kickoff_utc": "2026-11-29T13:00:00+00:00",
+    "league": "lal",
+    "observation_rows": 56,
+    "same_full_token_and_condition_set_batches": 1,
+    "unique_contract_tokens": 50,
+    "with_plain_payload_distinct_tokens": {
+      "no_ask": 3,
+      "stale_or_missing_quote_time": 2,
+      "valid_ask_and_registered_depth_entry": 45
+    },
+    "with_plain_payload_observation_rows": {
+      "no_ask": 3,
+      "stale_or_missing_quote_time": 2,
+      "valid_ask_and_registered_depth_entry": 51
+    }
+  },
+  {
+    "archived_public_bodies_in_precise_interval": 2,
+    "batch_bytes": 68449,
+    "batch_first_received_utc": "2026-11-29T13:08:16.144046+00:00",
+    "batch_sha256": "20729b1bd09518d0204dda46a0fdc334df71efaedfd166fd8e0f1afbb0be5e96",
+    "capture_at_utc": "2026-11-29T13:08:18.680995+00:00",
+    "existing_parser_rows_with_retained_wrapper_accepted": 0,
+    "fixture_id": "5781814",
+    "fixture_source_received_utc": "2026-11-29T13:08:15.276484+00:00",
+    "kickoff_utc": "2026-11-29T13:30:00+00:00",
+    "league": "ere",
+    "observation_rows": 56,
+    "same_full_token_and_condition_set_batches": 1,
+    "unique_contract_tokens": 50,
+    "with_plain_payload_distinct_tokens": {
+      "no_ask": 2,
+      "stale_or_missing_quote_time": 2,
+      "valid_ask_and_registered_depth_entry": 45,
+      "valid_ask_inadequate_registered_depth": 1
+    },
+    "with_plain_payload_observation_rows": {
+      "no_ask": 2,
+      "stale_or_missing_quote_time": 2,
+      "valid_ask_and_registered_depth_entry": 51,
+      "valid_ask_inadequate_registered_depth": 1
+    }
+  },
+  {
+    "archived_public_bodies_in_precise_interval": 2,
+    "batch_bytes": 89653,
+    "batch_first_received_utc": "2026-11-29T13:08:16.466650+00:00",
+    "batch_sha256": "d0f8447e90a999e570c721d35138dade4b70abcffc742a7f997cf2a32286df86",
+    "capture_at_utc": "2026-11-29T13:08:19.851969+00:00",
+    "existing_parser_rows_with_retained_wrapper_accepted": 0,
+    "fixture_id": "5781817",
+    "fixture_source_received_utc": "2026-11-29T13:08:14.000853+00:00",
+    "kickoff_utc": "2026-11-29T13:30:00+00:00",
+    "league": "ere",
+    "observation_rows": 56,
+    "same_full_token_and_condition_set_batches": 1,
+    "unique_contract_tokens": 50,
+    "with_plain_payload_distinct_tokens": {
+      "no_ask": 1,
+      "valid_ask_and_registered_depth_entry": 49
+    },
+    "with_plain_payload_observation_rows": {
+      "no_ask": 1,
+      "valid_ask_and_registered_depth_entry": 55
+    }
+  }
+]
