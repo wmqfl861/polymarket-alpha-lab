@@ -5153,6 +5153,8 @@ OD-AG 先完成第 0 阶段，以现有模型、联赛、盘口取得证据。OD
 
 合并提交 `70ba359a` 保留两项导入及两段说明。合并后的篮球、运行赛事盘口、周归档与研究库存取专项，离线 48 项通过、3 项按环境跳过，原生 51 项全部通过。研究检出更新到包含首场三窗实测的 `07a98f633a41afae46bb71fb42bf22c07472b38e`。[首场三窗原件回执](docs/paper-sim/research/market-windows-20261128/first-complete-three-windows.json) · [三项篮球联赛的赛历](docs/paper-sim/research/market-windows-20261128/basketball-calendars.json)
 
+11 月 29 日，三场 00:30 UTC 开赛的 NCAA 比赛在前向时点遭遇挪超赛历故障，已有研究任务的后置采集因此漏跑。13:04 UTC 已将这个任务切到公开提交 `9ac82c53eea20dacd9aee4cfee70d47765d2564d`。13:05 UTC，同一个定时器自然完成欧洲研究和足篮盘口两条独立命令，各退出 0。三场历史前向窗口各保留原缺口。首个完整周仍从 11 月 30 日起算。[现场回执](docs/paper-sim/research/market-windows-20261128/independent-scan-deployment.json)
+
 ### 91.4 本轮两套全量测试
 
 两套测试在已发布的 `e4a50ca6d1ec1c0cd560fbfd1760b2a58490657f` 运行。2026-11-28 UTC 的离线运行用时 1:01:09，44,445 通过、523 跳过，未提供 PostgreSQL 软件目录。原生运行用时 2:58:50，44,875 通过、93 跳过。两套均为 0 失败、0 错误，退出码 0。原生数据库为隔离的 PostgreSQL 18.6。此测点早于三项篮球赛历的合并。[版本、时间和完整回执](docs/paper-sim/research/phase-zero-20261128/full-tests-e4a50ca6.json)

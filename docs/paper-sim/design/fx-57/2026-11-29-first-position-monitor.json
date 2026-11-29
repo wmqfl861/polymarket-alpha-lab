@@ -1,0 +1,147 @@
+{
+  "field": {
+    "all_accts_new_formal_positions": 0,
+    "check_after_arrival": [
+      "entry price equals best ask",
+      "best ask aggregate size",
+      "capacity group for this stake and fee",
+      "wire SHA-256 and normalized book SHA-256"
+    ],
+    "deployment_cutoff_utc": "2026-11-28T13:37:37.707410+00:00",
+    "read_only_repeatable_read_sessions": 2,
+    "receipt_status": "waiting_for_first_natural_position",
+    "registered_acct_new_formal_positions": 0,
+    "retained_raw_public_market_responses_counted": 5570,
+    "same_database_role_and_postmaster": true,
+    "same_registered_schema_and_account": true,
+    "through_utc": "2026-11-29T12:49:37.200193+00:00",
+    "total_formal_account_records": 1
+  },
+  "offline_recovery": {
+    "batch_member_index": 0,
+    "best_ask": "0.4",
+    "best_ask_size": "1",
+    "capacity_group": "insufficient",
+    "entry_price": "0.4",
+    "failure_cases_rejected": [
+      "price_record",
+      "quoted_size",
+      "coverage_group",
+      "wire_reference",
+      "member_digest"
+    ],
+    "finished_utc": "2026-11-29T12:54:23.092122+00:00",
+    "first_and_independent_reads_are_separate_processes": true,
+    "first_receipt_unchanged_across_all_restarts": true,
+    "later_eligible_row_added_after_first_seal": true,
+    "local_only_final_reference_count": 1,
+    "local_only_publication_commits": 1,
+    "newest_independent_count": 4,
+    "normalized_member_sha256": "df2304546d4fd437c9d0193d6a60450e564995b94a351f0277e3f61a6790d6be",
+    "pre_deployment_and_other_account_positions_excluded": true,
+    "raw_fixture_sha256": "10a213605e3dfecfb483b9fdcd79e6434c543b6684a019cea201edb2603fc0be",
+    "sealed_registered_count": 3,
+    "started_utc": "2026-11-29T12:54:10.462328+00:00",
+    "steps": [
+      {
+        "attempt": 1,
+        "exit_code": 74,
+        "independent_seal_present": false,
+        "interruption_point": "after_seal",
+        "local_git_publication_count": 0,
+        "local_seal_present": true,
+        "publication_link_count": 0,
+        "reported_status": null
+      },
+      {
+        "attempt": 2,
+        "exit_code": 74,
+        "independent_seal_present": true,
+        "interruption_point": "after_independent_read",
+        "local_git_publication_count": 0,
+        "local_seal_present": true,
+        "publication_link_count": 0,
+        "reported_status": null
+      },
+      {
+        "attempt": 3,
+        "exit_code": 74,
+        "independent_seal_present": true,
+        "interruption_point": "after_local_git_push",
+        "local_git_publication_count": 1,
+        "local_seal_present": true,
+        "publication_link_count": 1,
+        "reported_status": "normal_push_pending"
+      },
+      {
+        "attempt": 4,
+        "exit_code": 0,
+        "independent_seal_present": true,
+        "interruption_point": "complete",
+        "local_git_publication_count": 1,
+        "local_seal_present": true,
+        "publication_link_count": 1,
+        "reported_status": "published_and_read_back"
+      },
+      {
+        "attempt": 5,
+        "exit_code": 0,
+        "independent_seal_present": true,
+        "interruption_point": "complete",
+        "local_git_publication_count": 1,
+        "local_seal_present": true,
+        "publication_link_count": 1,
+        "reported_status": "published_and_read_back"
+      }
+    ],
+    "sufficient_capacity_also_checked": true,
+    "synthetic_formal_account": true,
+    "timestamp_ties_broken_by_round_key_and_order": true,
+    "wire_bytes": 86
+  },
+  "operating_checkout": "04bd76b793133aeae1fa7f1b51ab7d49f07d0bdb",
+  "phase_index": {
+    "checked_versions": [
+      {
+        "completed_and_partly_published_forms_idempotent": true,
+        "index_blob": "5db7b98f6dbf1259f648445fcdc0715b2c3ba222",
+        "kept_line_endings": true,
+        "known_waiting_sentence_removed": true,
+        "only_fx57_row_changed": true,
+        "preserved_historical_counts": true,
+        "source": "87fd970f",
+        "unrecognized_and_conflicting_forms_rejected": 7
+      },
+      {
+        "completed_and_partly_published_forms_idempotent": true,
+        "index_blob": "94ab887ea5e82baec9802ed18c71c38289e9baf0",
+        "kept_line_endings": true,
+        "known_waiting_sentence_removed": true,
+        "only_fx57_row_changed": true,
+        "preserved_historical_counts": true,
+        "source": "b250d61d",
+        "unrecognized_and_conflicting_forms_rejected": 7
+      },
+      {
+        "completed_and_partly_published_forms_idempotent": true,
+        "index_blob": "fdea408a0a343fd7944e1bda148278b89aef811e",
+        "kept_line_endings": true,
+        "known_waiting_sentence_removed": true,
+        "only_fx57_row_changed": true,
+        "preserved_historical_counts": true,
+        "source": "1dca37d9",
+        "unrecognized_and_conflicting_forms_rejected": 7
+      }
+    ],
+    "local_collector_sha256": "a9f6f4e15d97145fb5c0fbc0f1685885730ff86bcbbbdf1047093e75ed45e3c9",
+    "previous_local_collector_sha256": "02ee6575019671444315dda1003a2a1ba2557537b355ebdbf0c1ddc626f608e2"
+  },
+  "production_mutations_by_this_verification": 0,
+  "public_remote_pushes_by_this_verification": 0,
+  "source_evidence_hashes": {
+    "index-pinned.json": "86772871e421a4e10d93ce1baaa0c636a8830ce7dc87d69014ea797bc1bbae9d",
+    "rehearsal.json": "44a0f6ebc794c7397f38792dc948ee891693708d03c90064e8cd9961f62402af",
+    "same-ledger.json": "4043f4256700a6977a0981a21a70c85369d0b8c3e89e1b035791c5303874c1b0"
+  },
+  "subject": "FX-57 registered paper-ledger binding and recovery of the first natural position"
+}

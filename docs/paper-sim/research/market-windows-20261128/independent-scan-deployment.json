@@ -1,0 +1,68 @@
+{
+  "checkout_finished_utc": "2026-11-29T13:04:13.723255+00:00",
+  "deployed_main_commit": "9ac82c53eea20dacd9aee4cfee70d47765d2564d",
+  "first_two_deployment_readbacks": {
+    "intervals": [
+      {
+        "candidate_checkout_utc": "2026-11-29T13:01:30+00:00",
+        "previous_checkout_restored_utc": "2026-11-29T13:01:32+00:00"
+      },
+      {
+        "candidate_checkout_utc": "2026-11-29T13:02:21+00:00",
+        "previous_checkout_restored_utc": "2026-11-29T13:02:22+00:00"
+      }
+    ],
+    "natural_service_starts_around_intervals": [
+      "2026-11-29T13:00:08.048624+00:00",
+      "2026-11-29T13:01:08.729687+00:00",
+      "2026-11-29T13:02:08.712402+00:00",
+      "2026-11-29T13:03:08.732583+00:00",
+      "2026-11-29T13:04:08.044527+00:00"
+    ],
+    "natural_service_starts_during_rollback_intervals": 0,
+    "reason": "systemctl show omitted the empty ExecStartPost array. The first two checks requested a missing key, restored the prior checkout and unit, and reloaded the user manager. The successful check read the empty array by its type from the service manager."
+  },
+  "independent_child_return_times": [
+    {
+      "returncode": 0,
+      "returned_at_utc": "2026-11-29T13:05:13.021489+00:00",
+      "scan": "european_research"
+    },
+    {
+      "returncode": 0,
+      "returned_at_utc": "2026-11-29T13:05:13.348455+00:00",
+      "scan": "operating_market_windows"
+    }
+  ],
+  "manual_timer_or_business_starts": 0,
+  "natural_timer_run": {
+    "business_outputs_observed": [
+      "european_research",
+      "operating_market_windows"
+    ],
+    "command_exit_codes": {
+      "european_research": 0,
+      "operating_market_windows": 0
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-11-29T13:05:13+00:00",
+    "result": "success",
+    "started_utc": "2026-11-29T13:05:08+00:00",
+    "triggered_utc": "2026-11-29T13:05:08+00:00"
+  },
+  "new_units": 0,
+  "previous_research_checkout": "ebc17a78f3eab2d836447aa817ce4f47469be384",
+  "source_receipts_sha256": {
+    "deployed-tick-natural.json": "3cab69ceca0feae1ae70a075147acffb20a18e58b65b4a1780e7929d14920a02",
+    "integrated-tick.log": "b12ebe2c13c208800f2608d0266e864dcb7171d59e467fcbfd050c8f6c4b2fc4",
+    "natural-tick.json": "7f9c06df532e68e533b89299b3b220bf78863b20603996fcbe54bbd93542d32c"
+  },
+  "source_sha256": {
+    "deploy/systemd/user/pal-euro-soccer-study.service": "5460676f260910c6446588afa7a5d5aea01201020c4c91a3de7568c38d58f40f",
+    "deploy/systemd/user/pal-euro-soccer-study.timer": "785f96fdfc71b3f0b939c53ce83bd9381a48b5f2fc94b0e05bc9248b46fb0aa7",
+    "tools/sports_market_windows/run_scans.py": "c3f10f58181c03b2a583a87f5c6196665decaafd2b359ce5fb6a2ab266a6459a"
+  },
+  "timer_active": true,
+  "timer_definition_byte_identical": true,
+  "timer_enabled": true
+}
