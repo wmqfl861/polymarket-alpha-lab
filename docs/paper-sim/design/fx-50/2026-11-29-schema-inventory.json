@@ -1,0 +1,37 @@
+{
+  "scope": "Selected pg_catalog structural inventory for the existing paper runtime. Does not read business rows, adopt a baseline migration or change database state.",
+  "query_sha256": "b1dd6d374b9e50aaa6451aa20abdbe6147cd71ad1090df00fce8b542442db0df",
+  "reads": [
+    {
+      "at_utc": "2026-11-29T00:31:37.482697+00:00",
+      "server_major": 18,
+      "transaction_read_only": true,
+      "catalog": {
+        "tables": 33,
+        "catalog_columns": 337,
+        "constraints": 391,
+        "indexes": 50,
+        "sequences": 2,
+        "views": 1,
+        "user_triggers": 0,
+        "selected_structure_sha256": "ecccb658c204a352ed864f80ad1a3c0514bc03903866f49b1e99d30a55cdbe30"
+      }
+    },
+    {
+      "at_utc": "2026-11-29T00:31:37.531025+00:00",
+      "server_major": 18,
+      "transaction_read_only": true,
+      "catalog": {
+        "tables": 33,
+        "catalog_columns": 337,
+        "constraints": 391,
+        "indexes": 50,
+        "sequences": 2,
+        "views": 1,
+        "user_triggers": 0,
+        "selected_structure_sha256": "ecccb658c204a352ed864f80ad1a3c0514bc03903866f49b1e99d30a55cdbe30"
+      }
+    }
+  ],
+  "equal": true
+}
