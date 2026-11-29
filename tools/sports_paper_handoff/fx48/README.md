@@ -66,3 +66,29 @@ WHERE f.legacy_id IN ('5781804', '5795521', '5802993', '5802994', '5868133')
   AND j.stage IN ('t90', 't30')
 ORDER BY f.legacy_id, j.stage;
 ```
+
+
+## 从独立检出运行每日篮球研究
+
+原分派 `sports_runtime.py basketball-study` 的研究、缓存、互斥锁及逐日写入已收进 `src/polymarket_alpha_lab/papersim/basketball_study/`。运行时从这一检出读取登记的 NBA 和欧洲篮球归档及 `tools/wp_nba_validate.py`。普通导入支持只装项目基本依赖的环境，连接数据库时需要 PostgreSQL 可选依赖和支持 `require_auth` 的 libpq 16 或以上。部署时须用原业务绑定向该进程提供 `PAL_PG_DATABASE` 和 `PAL_PG_ROLE`，再从完整 Git 检出运行。
+
+```sh
+PYTHONPATH="$PWD/src" python -m polymarket_alpha_lab.papersim.basketball_study --check-database
+PYTHONPATH="$PWD/src" python -m polymarket_alpha_lab.papersim.basketball_study
+```
+
+第一条命令从打开连接起使用只读事务，核对身份、两张业务表以及普通角色在这两张表上所需的查询、插入和更新权限。第二条从原库读取 `source_cache` 的 `basketball/1`，沿用 `basketball_daily_study` 与两份缓存（`basketball/1`、`basketball/study`）的原有键和更新逻辑。
+
+连接由现有的 `papersim.store_psycopg` 适配器建立，范围是第 91.5 节批准的足篮原生库。它向当前操作系统用户的 systemd 查询原篮球服务所依赖的固定数据库单元，核对主进程、数据目录和私有套接字目录的属主及文件身份，用项目唯一的 DSN 校验器核验推导出的本地连接。客户端要求对端属主匹配，使用本机 peer 认证。连接之后再次核对 Linux 套接字实际对端的 PID 与 UID、systemd 主进程、两端的 Unix 通道、实际监听状态、目录、库名及角色。当前角色必须拥有 FX-50 接管时创建的台账命名空间和表，读取的原始基线回执还须匹配登记的四个身份字段和原始登记时间。全部通过后才设置业务查询路径并执行日常研究。应用拒绝环境中的 libpq 覆盖项。入口对连接或研究异常只报告类型。
+
+复核需有项目的开发与 PostgreSQL 依赖，以及保留分支 `handoff/sports-runtime-20261123` 的 Git 对象。程序在临时目录还原 11 月 28 日发布源码和 11 月 29 日结构检查差异。它逐文件核对原始 SHA-256，逐项比对九个模块收录的声明。原入口的局部导入改指包内模块，欧洲归档的 ZIP 成员读取显式指定文件名和只读模式，四个数据库公共定义复用已有模块。模型输入、参数和版本沿用原文。JSON 类型包装由共用数据库适配器提供。[来源与声明](basketball_study/source-map.json)
+
+```sh
+python -m pytest -q tests/test_sports_paper_basketball_study.py
+env -i PATH="$PATH" HOME=/nonexistent LC_ALL=C.UTF-8 PYTHONPATH=.:src PYTHONDONTWRITEBYTECODE=1 \
+  "$VIRTUAL_ENV/bin/python" -m tools.sports_paper_handoff.fx48.basketball_study.verify_native --pg-bin "$PG_BIN"
+```
+
+原入口和检出入口在不同的一次性库里各运行两遍。两边从原始 ESPN 字节读入同一份 12 场赛程，用各自的正常研究和 SQL 调用完成日研究。其他公开响应模拟缺失，数据库与来源时钟固定。两边得到相同的 210 场 NBA 历史、86 场市场记录与 9 个欧洲赛事的研究范围。完整报告、两份缓存和命令输出一致，同一份报告的行版本在重复运行后保持原值。另一个临时 postmaster 上放入同名库、相同角色和相同台账行，检出入口拒绝该实例。锁冲突、错误库、台账所有者和登记时间不符也有独立读回。
+
+11 月 29 日只读核对确认，现场原篮球定时器实际触发的业务服务仍依赖登记的数据库单元，主进程、目录身份、套接字权限均可由系统独立定位。现场检出、绑定的读回、切换和自然研究写入仍待部署时确认。[原生对照和现场元数据回执](../../../docs/paper-sim/design/fx-48/2026-11-29-basketball-study-native.json)
