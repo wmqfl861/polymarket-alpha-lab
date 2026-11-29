@@ -1,0 +1,44 @@
+{
+  "observed_at_utc": "2026-11-29T01:56:13.257073+00:00",
+  "base": "2fc69b0560b073e05718ea335c05388872756e66",
+  "tested_main_commit": "82325347f2755a1fcdeb7517184ef39cab9f73f6",
+  "selfcheck": {
+    "checks": 10,
+    "byte_equal": true,
+    "stdout_sha256": "a4aa971fed26553474e0b69a285bc2937c44789bbeb1ac6c70bb0d827610fcb9",
+    "bytes": 1663
+  },
+  "frozen_fixture_tree": "1d3ed3fab17dd1a73a76f10dd3110ac5822dd5cc",
+  "test_weakening_scan_sha256": "8767b06c1259f8e09c79d2a64274714288bf7b23b608a8a05dc1bea389b28c0b",
+  "address_occurrence_diff_sha256": "a3cdfe52a1b1d96d8bec2dddcd66cfaa3b8c51b9079cb91caf2462e3aa9e6339",
+  "tests_removed": 0,
+  "tests_with_fewer_checks": 0,
+  "new_skip_markers": 0,
+  "new_xfail_markers": 0,
+  "new_files_with_public_ipv4_strings": 0,
+  "test_scanner_output": [
+    "base=2fc69b0560b073e05718ea335c05388872756e66 head=82325347f2755a1fcdeb7517184ef39cab9f73f6",
+    "test python files: added=9 modified=1 deleted=0",
+    "modified files: test functions 6 -> 7",
+    "totals: removed tests=0 tests with fewer checks=0 new skip markers=0 new xfail markers=0",
+    "added files: 9 with 47 test functions"
+  ],
+  "address_scanner_output": [
+    "base=2fc69b0560b073e05718ea335c05388872756e66 head=82325347f2755a1fcdeb7517184ef39cab9f73f6 distinct public IPv4-like values: 4"
+  ],
+  "read_only_scripts": {
+    "test_weakening_scan.py": "dfebe6186983895b2849c7d07904756f146bf32f65e2710557a8d621f4e9c32b",
+    "address_occurrence_diff.py": "1561d5518cd7f36864fe67356ca8a235b98b2190fdf5630917962e0c0e384f3e"
+  },
+  "unchanged_paths": {
+    "four_gate_threshold_source": [
+      "src/polymarket_alpha_lab/papersim/gates.py"
+    ],
+    "registered_migrations": [
+      "supabase/migrations"
+    ],
+    "root_instructions": [
+      "AGENTS.md"
+    ]
+  }
+}
