@@ -1,0 +1,54 @@
+{
+  "profile": "offline",
+  "source_commit": "9ac82c53eea20dacd9aee4cfee70d47765d2564d",
+  "harness_started_utc": "2026-11-29T13:15:47+00:00",
+  "runner_sha256": "87367cc51d252b1802bc7528c2335aecbf7af611f946b7c78c97e909eecad8c2",
+  "harness_exit": 0,
+  "python_version": "3.12.3",
+  "pytest_version": "9.1.1",
+  "psycopg_version": null,
+  "powershell_version": null,
+  "postgres_version": null,
+  "private_network_scope": "loopback only; separate network, PID, IPC, UTS and mount namespaces",
+  "readback_database_production_access": false,
+  "test_command": "python -m pytest -q -ra -p no:cacheprovider --junitxml=<temporary-file>",
+  "scope": "full default collection; no file filter, deselection or xfail override",
+  "pytest_started_utc": "2026-11-29T13:16:06+00:00",
+  "pytest_finished_utc": "2026-11-29T14:12:22+00:00",
+  "exit_code": 0,
+  "test_environment_preflight": {
+    "pinned_source_imported_in_isolated_python": true,
+    "frozen_history_objects_present": true,
+    "openssl_public_config_present": true
+  },
+  "offline_fixture_software": {
+    "postgres_software_directory_provided": false,
+    "native_suite_opt_in": false,
+    "shared_database": false,
+    "psycopg_provided": false,
+    "tzdata_standin_from_iana": "2026f",
+    "third_party_plugin_autoload": false
+  },
+  "postgres_software_directory_provided": false,
+  "fx59_case": "skipped",
+  "failed_test_names_redacted": {},
+  "counts": {
+    "passed": 44600,
+    "skipped": 546,
+    "failed": 0,
+    "errors": 0
+  },
+  "collected": 45146,
+  "native_named_module_counts": {
+    "passed": 121,
+    "skipped": 385,
+    "failed": 0,
+    "errors": 0
+  },
+  "native_project_database_module_pass_counts": {
+    "test_papersim_store_native": 9
+  },
+  "failed_or_errored_modules": {},
+  "error_categories": {},
+  "harness_finished_utc": "2026-11-29T14:12:26+00:00"
+}
