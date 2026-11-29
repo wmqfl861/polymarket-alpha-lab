@@ -101,3 +101,5 @@ PYTHONPATH=src .venv/bin/python -m tools.sports_market_windows.assess \
 ```
 
 11 月 29 日三场 NCAA 比赛在同一个前向窗口漏采。逐场签收和当时的服务日志可以复算，13:05 UTC 已读回两路研究各自的自然执行结果。[三场原件和篮球逐联赛分母](basketball-gap-20261129.md)
+
+NCAA 女篮 34 个胜负市场、66 份窗口的挂牌全文都有取消或中止条款，缺少正常完赛时两队分别获胜的结算依据。[同窗盘口和条款复算](cwbb-winner-terms-20261129.md)
