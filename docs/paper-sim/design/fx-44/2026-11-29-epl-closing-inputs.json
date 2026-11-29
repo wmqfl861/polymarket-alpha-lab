@@ -1,0 +1,186 @@
+{
+  "fixtures": [
+    {
+      "batch_received_utc": "2026-11-28T14:57:25.525885+00:00",
+      "contracts_in_original_slot": 25,
+      "d1_capture_input_checks": {
+        "book_body": "d1_capture_manifest_invalid",
+        "book_request": "d1_capture_public_request_invalid",
+        "closing_document": "d1_capture_manifest_invalid",
+        "event_request": "d1_capture_public_request_invalid"
+      },
+      "event_received_utc": "2026-11-28T14:57:23.532555+00:00",
+      "fixture": "Manchester United FC vs. Brentford FC",
+      "fixture_id": "5795532",
+      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+      "matching_nonlegacy_b1_candidates_in_this_store": 0,
+      "originals": {
+        "book": "5bf3445622db7d1a8924f9095d43b941c875f147362c974d3867e80c1466b24d",
+        "book_receipt": "53dc1c6c33e9c9d6f7541e32005f06b96065c201881710d8845938bfdad58fcd",
+        "closing_document": "8db87e7cdfa5bc7fcac7d141af9e6dd9826c0167dd51832bf97383bdf730d326",
+        "event": "280489c97687b1aba907a93a5f0452071eb37ddcc5985c17317a8dc5d45cb118",
+        "event_receipt": "eedae04856a8e8836bd4338375d3168fec749d9bd2b93e009b5c3c946d0a5c64",
+        "fixture_detail": "6bbe48ce962e0bb9b22ff23592310e994f05a1c3f888b3804a3c3adc56c950d2",
+        "fixture_detail_receipt": "29ecf28ed4c18f6d1c6409b200aeb856859aac4620788b9255b6dde2cb145a05",
+        "lineup_document": "5ab13ce537beeb7c045fb9594f6775387a872843b081c22fab757afa042061fd"
+      },
+      "prematch_fixture_detail_received_utc": "2026-11-28T14:03:15.343428+00:00",
+      "tokens_in_original_batch": 50,
+      "verified_match_winner_markets": {
+        "away": {
+          "d1_question_supported": false,
+          "market_id": "7202039",
+          "quotes": {
+            "No": {
+              "ask": "0.68",
+              "bid": "0.67",
+              "observed_at": "2026-11-28T14:57:24.335000+00:00",
+              "time_classification": "CLOSE"
+            },
+            "Yes": {
+              "ask": "0.33",
+              "bid": "0.32",
+              "observed_at": "2026-11-28T14:57:24.335000+00:00",
+              "time_classification": "CLOSE"
+            }
+          },
+          "rules_sha256": "a1dddcb26350f0c437e6af4be676ed3b5c5098036f82522cb568c35882a69723"
+        },
+        "draw": {
+          "d1_question_supported": false,
+          "market_id": "7202038",
+          "quotes": {
+            "No": {
+              "ask": "0.75",
+              "bid": "0.74",
+              "observed_at": "2026-11-28T14:57:24.138000+00:00",
+              "time_classification": "CLOSE"
+            },
+            "Yes": {
+              "ask": "0.26",
+              "bid": "0.25",
+              "observed_at": "2026-11-28T14:57:24.138000+00:00",
+              "time_classification": "CLOSE"
+            }
+          },
+          "rules_sha256": "05be15f73663e5336f731cc641b53fdb565f1bcbcf828d96eab5dea015ac4166"
+        },
+        "home": {
+          "d1_question_supported": false,
+          "market_id": "7202037",
+          "quotes": {
+            "No": {
+              "ask": "0.58",
+              "bid": "0.57",
+              "observed_at": "2026-11-28T14:57:25.001000+00:00",
+              "time_classification": "CLOSE"
+            },
+            "Yes": {
+              "ask": "0.43",
+              "bid": "0.42",
+              "observed_at": "2026-11-28T14:57:25.001000+00:00",
+              "time_classification": "CLOSE"
+            }
+          },
+          "rules_sha256": "eb8a19eb0a4907e1f8b4d7a23b3235c6bf1f883bfe5f281736efec81e6431c50"
+        }
+      }
+    },
+    {
+      "batch_received_utc": "2026-11-28T17:27:14.202514+00:00",
+      "contracts_in_original_slot": 25,
+      "d1_capture_input_checks": {
+        "book_body": "d1_capture_manifest_invalid",
+        "book_request": "d1_capture_public_request_invalid",
+        "closing_document": "d1_capture_manifest_invalid",
+        "event_request": "d1_capture_public_request_invalid"
+      },
+      "event_received_utc": "2026-11-28T17:27:12.463786+00:00",
+      "fixture": "Ipswich Town FC vs. Aston Villa FC",
+      "fixture_id": "5795530",
+      "kickoff_utc": "2026-11-28T17:30:00+00:00",
+      "matching_nonlegacy_b1_candidates_in_this_store": 0,
+      "originals": {
+        "book": "e416a461d7127d48b739562b55a40990112b5a2472be8c13cd0a6d33cd3f79d0",
+        "book_receipt": "94e80fafd857a1f6a05cf45fa0f04e78689f6983546871301e60224fc36922b5",
+        "closing_document": "2f6ae8df54eb68f56e02cff705ee2d65dd526ad9089b08cde442280eac8742c1",
+        "event": "ff0ab369e795eb8aedb6e3e9f150cdf1cd1cf8b813aeae792b1f01938daea03a",
+        "event_receipt": "4fc7562bc9f38395570c3319eb71b6ef5a5ac62df4e8e20326ea61880a01bb39",
+        "fixture_detail": "118506e639710be3240c3650a56d0a615439563b08d11602e85a329fc8e3dff6",
+        "fixture_detail_receipt": "6911111f9c56c83490e47cb5685e5ec422453f9044e28e00f6940b237956eee9",
+        "lineup_document": "592d64497963b4a5f63d60e6493e7db631a0b42e6bf0f5a4e8372fd72fc79d68"
+      },
+      "prematch_fixture_detail_received_utc": "2026-11-28T16:33:14.786284+00:00",
+      "tokens_in_original_batch": 50,
+      "verified_match_winner_markets": {
+        "away": {
+          "d1_question_supported": false,
+          "market_id": "7204438",
+          "quotes": {
+            "No": {
+              "ask": "0.55",
+              "bid": "0.54",
+              "observed_at": "2026-11-28T17:27:07.864000+00:00",
+              "time_classification": "CLOSE"
+            },
+            "Yes": {
+              "ask": "0.46",
+              "bid": "0.45",
+              "observed_at": "2026-11-28T17:27:07.864000+00:00",
+              "time_classification": "CLOSE"
+            }
+          },
+          "rules_sha256": "ac916155c93b9e3c874e62de6b5ac5327ac7889d20fed993290eb36fcc180180"
+        },
+        "draw": {
+          "d1_question_supported": false,
+          "market_id": "7204437",
+          "quotes": {
+            "No": {
+              "ask": "0.74",
+              "bid": "0.73",
+              "observed_at": "2026-11-28T17:27:09.392000+00:00",
+              "time_classification": "CLOSE"
+            },
+            "Yes": {
+              "ask": "0.27",
+              "bid": "0.26",
+              "observed_at": "2026-11-28T17:27:09.392000+00:00",
+              "time_classification": "CLOSE"
+            }
+          },
+          "rules_sha256": "580687c760046dbc1bb765bba5c4237aed4726eaa22c11b03497797ad673b420"
+        },
+        "home": {
+          "d1_question_supported": false,
+          "market_id": "7204436",
+          "quotes": {
+            "No": {
+              "ask": "0.72",
+              "bid": "0.71",
+              "observed_at": "2026-11-28T17:27:12.881000+00:00",
+              "time_classification": "CLOSE"
+            },
+            "Yes": {
+              "ask": "0.29",
+              "bid": "0.28",
+              "observed_at": "2026-11-28T17:27:12.881000+00:00",
+              "time_classification": "CLOSE"
+            }
+          },
+          "rules_sha256": "ec75afd047ce7621e28f72d5c4a18fd8003cc74d5ba9703fb493c578a3bee56c"
+        }
+      }
+    }
+  ],
+  "formal_parallel_days_added": 0,
+  "formal_standard_c_rows_added": 0,
+  "interpretation": [
+    "The independent fixture detail, Gamma gameStartTime and original CLOB token clocks bind kickoff and quote time.",
+    "Each YES and NO row checks only the OD-P time condition. The original saved B1 decision would identify its bought side.",
+    "The research evidence contains a batch POST and an event-by-ID GET. D1 expects individual book GETs and its tagged discovery request receipts.",
+    "The managed readback checks each digest under its actual stored type. A D1 batch requires its own manifest and registered input receipts."
+  ],
+  "scope": "Read-only field verification of archived English Premier League match-winner inputs for FX-44.",
+  "selection": "The two complete English Premier League closing batches in the published partial W48 count."
+}
