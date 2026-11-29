@@ -1,0 +1,74 @@
+{
+  "tested_main_commit": "62a3b77060e35512ed35e1aa641f63582ab85975",
+  "collection": "Full default pytest collection of the pinned source, with no file filters or exclusion overrides.",
+  "profiles": {
+    "offline": {
+      "pytest_started_utc": "2026-11-29T05:09:21+00:00",
+      "pytest_finished_utc": "2026-11-29T06:12:23+00:00",
+      "python_version": "3.12.3",
+      "pytest_version": "9.1.1",
+      "test_command": "python -m pytest -q -ra -p no:cacheprovider --junitxml=<temporary-file>",
+      "postgres_software_directory_provided": false,
+      "psycopg_version": null,
+      "powershell_version": null,
+      "postgres_version": null,
+      "counts": {
+        "passed": 44575,
+        "skipped": 537,
+        "failed": 0,
+        "errors": 0
+      },
+      "collected": 45112,
+      "exit_code": 0,
+      "harness_exit": 0,
+      "runner_sha256": "87367cc51d252b1802bc7528c2335aecbf7af611f946b7c78c97e909eecad8c2",
+      "source_receipt_sha256": "020d12252d6dbac6358014daf884a56464056abe87df6511ecf3e10ceb6866b1",
+      "environment": {
+        "postgres_software_directory_provided": false,
+        "native_suite_opt_in": false,
+        "shared_database": false,
+        "psycopg_provided": false,
+        "tzdata_standin_from_iana": "2026f",
+        "third_party_plugin_autoload": false
+      },
+      "failed_or_errored_modules": {}
+    },
+    "native": {
+      "pytest_started_utc": "2026-11-29T06:23:43+00:00",
+      "pytest_finished_utc": "2026-11-29T09:25:29+00:00",
+      "python_version": "3.12.3",
+      "pytest_version": "9.1.1",
+      "test_command": "python -m pytest -q --tb=no -o cache_dir=/gate/cache/pytest --junitxml=<temporary-file>",
+      "postgres_software_directory_provided": true,
+      "psycopg_version": "3.3.4",
+      "powershell_version": "PowerShell 7.4.22",
+      "postgres_version": "postgres (PostgreSQL) 18.6 (Ubuntu 18.6-1.pgdg24.04+2)",
+      "counts": {
+        "passed": 45019,
+        "skipped": 93,
+        "failed": 0,
+        "errors": 0
+      },
+      "collected": 45112,
+      "exit_code": 0,
+      "harness_exit": 0,
+      "runner_sha256": "87367cc51d252b1802bc7528c2335aecbf7af611f946b7c78c97e909eecad8c2",
+      "source_receipt_sha256": "00472a6681b6f3f7abf868fc3efb3c2c334afa32d8d8d03d4b4fd25b2dc72910",
+      "environment": {
+        "new_empty_cluster": true,
+        "socket_only": false,
+        "unix_socket_verified": true,
+        "private_loopback_tcp_verified": true,
+        "only_loopback_interface": true,
+        "disposable_managed_owner_and_app_driver_verified": true,
+        "private_legacy_archive_loaded": true,
+        "bootstrap_catalog_created": true,
+        "native_project_opt_in": true,
+        "backup_opt_in": true,
+        "distribution_opt_in": true,
+        "psycopg_implementation": "binary"
+      },
+      "failed_or_errored_modules": {}
+    }
+  }
+}
