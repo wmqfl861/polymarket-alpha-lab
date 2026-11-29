@@ -51,3 +51,5 @@
 现有研究检出已于 11 月 29 日 15:09 UTC 切到 `0a62290d`。原定时器在 15:10:08 UTC 触发，欧洲研究与足篮盘口采集均正常退出并留下本轮输出。[实际检出与首次自然运行](deployment.json)
 
 [阿森纳对曼城的正式前向盘口及两次窗后读回](arsenal-city-forward-result.json)
+
+11 月 29 日 16:05:13 UTC 的 50 个方向中，缺档的 4 个方向都属于曼城本队进球数。4.5 球和 5.5 球两档，大球均缺买价，小球均缺卖价。其余 46 个方向都有可成交的买价和卖价。在本目录运行 `python3 verify_arsenal_city_levels.py` 可逐方向复算。[同批盘口与两份市场条款原文](arsenal-city-missing-levels.json.gz) · [复算程序](verify_arsenal_city_levels.py)
