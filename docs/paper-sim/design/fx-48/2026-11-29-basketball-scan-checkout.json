@@ -1,0 +1,140 @@
+{
+  "checkout_commit": "04bd76b793133aeae1fa7f1b51ab7d49f07d0bdb",
+  "controlled_handoff_cases": 4,
+  "existing_local_handoff_verified": true,
+  "first_natural_activation": {
+    "checkout_matches_service": true,
+    "end_utc": "2026-11-29T11:28:29+00:00",
+    "exit_code": 0,
+    "expected_checkout": "04bd76b793133aeae1fa7f1b51ab7d49f07d0bdb",
+    "first_transaction": {
+      "query_sha256": "048dd1b023947eb6634e012308bf59a7b3441e5eec0b31811550413a91899719",
+      "row": {
+        "checked_utc": "2026-11-29 11:28:32.111689+00:00",
+        "college_state": "complete",
+        "fixtures": 271,
+        "matched": 25,
+        "modeled": 25,
+        "persisted_scan_sha256": "0ac3c40fa38bbadc7afdb837d3d1dedf5fc3a10584c78ab1cc8e4cb4a20d9fd1",
+        "read_only": true,
+        "rejected": 0,
+        "scan_observed_at": "2026-11-29T11:28:10.411261+00:00",
+        "scan_state": "complete"
+      }
+    },
+    "from_expected_checkout": true,
+    "independent_transaction": {
+      "query_sha256": "b9ec6580dee0de0fa25308ebf092315995147727d6b9631b71da08b00b31059f",
+      "row": {
+        "checked_utc": "2026-11-29 11:28:32.163381+00:00",
+        "fixtures": 271,
+        "paper_positions": 10,
+        "persisted_scan_sha256": "0ac3c40fa38bbadc7afdb837d3d1dedf5fc3a10584c78ab1cc8e4cb4a20d9fd1",
+        "read_only": true,
+        "scan_observed_at": "2026-11-29T11:28:10.411261+00:00",
+        "scheduled_basketball_rows": 1074
+      }
+    },
+    "natural_timer_trigger_utc": "2026-11-29T11:28:00+00:00",
+    "scan_summary": {
+      "college_state": "complete",
+      "fixtures": 271,
+      "last_complete_at": "2026-11-29T11:28:10.411261+00:00",
+      "leagues": 3,
+      "leagues_count_sum": 271,
+      "local_queue_call_returned": true,
+      "matched": 25,
+      "model_partial": false,
+      "modeled": 25,
+      "nba_ratings_modeled": 25,
+      "observed_at": "2026-11-29T11:28:10.411261+00:00",
+      "rejected": 0,
+      "state": "complete"
+    },
+    "scan_time_advanced": true,
+    "service_result": "success",
+    "start_utc": "2026-11-29T11:28:00+00:00",
+    "two_read_only_transactions_match": true
+  },
+  "implementation_commit": "10be9890577111c15f1e997afe43501bb5c7038d",
+  "installation": {
+    "commit": "04bd76b793133aeae1fa7f1b51ab7d49f07d0bdb",
+    "dropin_sha256": "89ce877d0842fd2e6fd5f73ed2cfc5a00b4a8d2c976edcd4cbf36d2a930657a4",
+    "existing_timer_enabled": true,
+    "finished_utc": "2026-11-29T11:23:23.045242+00:00",
+    "installed_command_and_directory_verified": true,
+    "manually_started_service": false,
+    "previous_command_and_directory_verified": true,
+    "read_only_preflight": {
+      "read_only": true,
+      "state": "ready",
+      "tables_verified": 9
+    },
+    "selected_instance_only": true,
+    "service_was_inactive": true,
+    "started_utc": "2026-11-29T11:23:20.085690+00:00"
+  },
+  "isolated_instance_rollback_verified": true,
+  "isolated_parity_receipt": "2026-11-29-basketball-scan-parity.json",
+  "nonidentifying_source_sha256": {
+    "before.json": "2f7ded263536ce6487a4f4c9c669410cfdaa1c9fb3ede5c4fe6b3c726d1377a9",
+    "first-natural.json": "34fa42e278349330f0811c5db5a5325e9e69b113e4da8a21d21e8ff92304ccf9",
+    "installed.json": "31e5cfbc7510dd1ca546e2e0a2d5b8e28d349e17a094500065ac35786710ee82",
+    "rehearsal.json": "87aacb7ffee6ef48525497a2a2d301fc9318f88d9a1b9564d40fb2c65f8623ec"
+  },
+  "previous_activation": {
+    "checkout_matches_service": false,
+    "end_utc": "2026-11-29T11:18:28+00:00",
+    "exit_code": 0,
+    "expected_checkout": "04bd76b793133aeae1fa7f1b51ab7d49f07d0bdb",
+    "first_transaction": {
+      "query_sha256": "048dd1b023947eb6634e012308bf59a7b3441e5eec0b31811550413a91899719",
+      "row": {
+        "checked_utc": "2026-11-29 11:22:54.301483+00:00",
+        "college_state": "complete",
+        "fixtures": 271,
+        "matched": 25,
+        "modeled": 25,
+        "persisted_scan_sha256": "bcbe7bc0266d2c88e9f737942e864e83574e1e9dba0a849608240af4aefe06d3",
+        "read_only": true,
+        "rejected": 0,
+        "scan_observed_at": "2026-11-29T11:18:09.361142+00:00",
+        "scan_state": "complete"
+      }
+    },
+    "from_expected_checkout": false,
+    "independent_transaction": {
+      "query_sha256": "b9ec6580dee0de0fa25308ebf092315995147727d6b9631b71da08b00b31059f",
+      "row": {
+        "checked_utc": "2026-11-29 11:22:54.363526+00:00",
+        "fixtures": 271,
+        "paper_positions": 10,
+        "persisted_scan_sha256": "bcbe7bc0266d2c88e9f737942e864e83574e1e9dba0a849608240af4aefe06d3",
+        "read_only": true,
+        "scan_observed_at": "2026-11-29T11:18:09.361142+00:00",
+        "scheduled_basketball_rows": 1074
+      }
+    },
+    "natural_timer_trigger_utc": "2026-11-29T11:18:00+00:00",
+    "scan_summary": {
+      "college_state": "complete",
+      "fixtures": 271,
+      "last_complete_at": "2026-11-29T11:18:09.361142+00:00",
+      "leagues": 3,
+      "leagues_count_sum": 271,
+      "local_queue_call_returned": true,
+      "matched": 25,
+      "model_partial": false,
+      "modeled": 25,
+      "nba_ratings_modeled": 25,
+      "observed_at": "2026-11-29T11:18:09.361142+00:00",
+      "rejected": 0,
+      "state": "complete"
+    },
+    "service_result": "success",
+    "start_utc": "2026-11-29T11:18:00+00:00",
+    "two_read_only_transactions_match": true
+  },
+  "project_scope": "existing basketball scan and its scheduled research/queue boundary",
+  "same_connection_and_call_count_as_existing": true
+}
