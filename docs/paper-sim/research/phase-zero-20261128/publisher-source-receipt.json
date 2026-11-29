@@ -1,0 +1,24 @@
+{
+  "documents": {
+    "data_notice": {
+      "bytes": 48544,
+      "received_utc": "2026-11-29T00:31:59.055944+00:00",
+      "request_receipt_sha256": "4954aa07cf09ee5182fb0f8cfc7663559595b5f6d56f72b0544041bedd1138b8",
+      "requested_utc": "2026-11-29T00:31:57.852161+00:00",
+      "response_media_type": "text/html",
+      "sha256": "45350376c4f656c98353618ac376822fecafa5339ecf3adb697d7d4b847fbeb9",
+      "url": "https://football-data.co.uk/data.php"
+    },
+    "field_definitions": {
+      "bytes": 7750,
+      "received_utc": "2026-11-29T00:32:00.043064+00:00",
+      "request_receipt_sha256": "bbc83458f2678692f29d02da63e07b9ec8a71a18817ad2b2a41e079b0ae01a3a",
+      "requested_utc": "2026-11-29T00:31:59.074425+00:00",
+      "response_media_type": "text/plain",
+      "sha256": "02b5e76154adabd534a302f7a09d4e61d1bae62d24c1bd2bb6ec4c9c2185425b",
+      "url": "https://football-data.co.uk/notes.txt"
+    }
+  },
+  "publisher": "Football-Data",
+  "warning_from": "2025-07-23"
+}
