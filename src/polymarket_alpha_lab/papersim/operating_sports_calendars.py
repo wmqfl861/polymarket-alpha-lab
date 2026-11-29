@@ -159,7 +159,13 @@ def _europe_basketball(store, league, week, basketball):
     return out, [read]
 
 
-def _matching_schedules(rows, info, football, basketball, clubs):
+# ESPN supplies the short school name and full team name on the same numbered row.
+# The published Gamma team ID and label are specific to this NCAA women's team.
+_NCAA_SPELLINGS_FROM = datetime(2026, 11, 29, 16, tzinfo=UTC)
+_NCAA_TEAM_SPELLINGS = {("cwbb", "181037", "American Eagles"): ("44", "American", "American University Eagles")}
+
+
+def _matching_schedules(rows, info, football, basketball, clubs, *, ncaa_spelling_at=None):
     def matches(side, row, target):
         names = row[target + "_names"]
         if info["league"] in operating.FOOTBALL:
@@ -167,7 +173,21 @@ def _matching_schedules(rows, info, football, basketball, clubs):
             return (any(football.same_team(label, name) for label in (info[side], info.get(side + "_alias"))
                         if label for name in names) or
                     (club is not None and row[target + "_id"] == club.fotmob_id and club.published_alias in names))
-        return any(basketball._side_matches(info, side, name) for name in names)
+        exact = any(basketball._side_matches(info, side, name) for name in names)
+        school = _NCAA_TEAM_SPELLINGS.get((info["league"], info.get(side + "_id"), info[side]))
+        if ncaa_spelling_at is None or school is None:
+            return exact
+        espn_id, short_name, full_name = school
+        if row.get("provider", "espn") != "espn" or row[target + "_id"] != espn_id:
+            return False
+        if exact:
+            return True
+        try:
+            received = datetime.fromisoformat(row["calendar_reference"]["received_at"])
+        except (KeyError, TypeError, ValueError):
+            return False
+        return (short_name in names and full_name in names and received.utcoffset() is not None
+                and received <= ncaa_spelling_at)
 
     return [row for row in rows if matches("home", row, "home") and matches("away", row, "away")
             and not matches("away", row, "home") and not matches("home", row, "away")]
@@ -185,7 +205,12 @@ def bind_inventory(infos, schedules, football, basketball, *, forward_at=None):
         identity = operating.operating_identity(info)
         club_evidence = {}
         rows = candidates[info["league"], identity["kickoff"]] if identity["fixture_id"].startswith("operating/") else []
-        matches = _matching_schedules(rows, info, football, basketball, {})
+        ncaa_spelling_at = None
+        if (rows and info["league"] == "cwbb" and forward_at is not None and forward_at.utcoffset() is not None
+                and forward_at >= _NCAA_SPELLINGS_FROM
+                and operating.capture_window(datetime.fromisoformat(identity["kickoff"]), forward_at)):
+            ncaa_spelling_at = forward_at
+        matches = _matching_schedules(rows, info, football, basketball, {}, ncaa_spelling_at=ncaa_spelling_at)
         registered_at = soccer_team_directory.REGISTRATION_TIMES.get(info["league"])
         if (rows and len(matches) <= 1 and forward_at is not None and forward_at.utcoffset() is not None
                 and registered_at is not None and forward_at >= registered_at

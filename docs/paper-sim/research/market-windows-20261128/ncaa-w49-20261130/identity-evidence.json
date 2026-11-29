@@ -1,0 +1,298 @@
+{
+  "candidate_registration_from_utc": "2026-11-29T16:00:00+00:00",
+  "fixtures": [
+    {
+      "espn": {
+        "neutral_site": false,
+        "ordered_teams": {
+          "away": {
+            "displayName": "Incarnate Word Cardinals",
+            "id": "2916",
+            "location": "Incarnate Word",
+            "name": "Cardinals",
+            "shortDisplayName": "Incarnate Word"
+          },
+          "home": {
+            "displayName": "Grand Canyon Lopes",
+            "id": "2253",
+            "location": "Grand Canyon",
+            "name": "Lopes",
+            "shortDisplayName": "Grand Canyon"
+          }
+        },
+        "schedule_original": {
+          "receipt_sha256": "c99ceff7399956dd5c6d4b1a39c83253621f1dad7ea1afd02ae24518909f29bd",
+          "received_at": "2026-11-29T05:13:49.534972+00:00",
+          "sha256": "dc4329e6e2237fc62e423638ec469acdba85aefe135de260a362fa4bdd7a4724"
+        },
+        "summary_received_utc": "2026-11-29T15:53:06.478842+00:00",
+        "summary_sha256": "7ad86f2f967024619166416b6838613cfdd0782731c69e01ede4437b45c666b3"
+      },
+      "fixture_id": "401911348",
+      "gamma": {
+        "condition_id": "0x94687b95e453b158ce7f684cbb0d530f23e3fb9f461195fb58da1e58418d4cdb",
+        "description": "In the upcoming CBB game between Incarnate Word Cardinals and Grand Canyon Antelopes, originally scheduled for Sunday, November 29, 2026 at 8:00 PM ET (as of creation of the first market related to the event):\nIf the Incarnate Word Cardinals win, the market will resolve to \"Incarnate Word Cardinals\".\nIf the Grand Canyon Antelopes win, the market will resolve to \"Grand Canyon Antelopes\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Tuesday, December 1, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+        "description_sha256": "c8c58f205054c53a7dffb47c76d2b72fcbbeeab14246e4d4599678c2ff0a1e31",
+        "event_id": "1392207",
+        "event_slug": "cbb-incar-gcan-2026-11-29",
+        "game_id": 73971,
+        "market_id": "7058057",
+        "open_for_order_book": true,
+        "ordered_outcomes": [
+          "Incarnate Word Cardinals",
+          "Grand Canyon Antelopes"
+        ],
+        "outcome_tokens": [
+          "72500496189212427605315916953077149930017332258895100823725437746340585161573",
+          "27006248502748970610924899053520893262787121000194821732957019283778260832305"
+        ],
+        "received_at": "2026-11-29T15:51:00.726078+00:00",
+        "rule_source": "https://www.ncaa.com/",
+        "series": "ncaa-cbb",
+        "teams": {
+          "away": {
+            "abbreviation": "incar",
+            "id": 182108,
+            "league": "cbb",
+            "name": "Incarnate Word Cardinals",
+            "providerId": 294
+          },
+          "home": {
+            "abbreviation": "gcan",
+            "id": 182159,
+            "league": "cbb",
+            "name": "Grand Canyon Antelopes",
+            "providerId": 345
+          }
+        },
+        "two_direction_rule": true,
+        "whole_response_sha256": "bdbb0004241ae3fa0f565ff2854dff598e51745a6c4474aad6c0988557a0fe9e"
+      },
+      "kickoff_utc": "2026-11-30T01:00:00+00:00",
+      "league": "cbb",
+      "outcome": "insufficient_team_name_evidence"
+    },
+    {
+      "espn": {
+        "neutral_site": false,
+        "ordered_teams": {
+          "away": {
+            "displayName": "Auburn Montgomery Senators",
+            "id": "2040",
+            "location": "Auburn Montgomery",
+            "name": "Senators",
+            "shortDisplayName": "AU Montgomery"
+          },
+          "home": {
+            "displayName": "Alabama State Lady Hornets",
+            "id": "2011",
+            "location": "Alabama State",
+            "name": "Lady Hornets",
+            "shortDisplayName": "Alabama St"
+          }
+        },
+        "schedule_original": {
+          "receipt_sha256": "3c108c418f4d913e487c8a9d28ad4f483b55d967a8963745051fcaf40e4f76cf",
+          "received_at": "2026-11-29T05:13:55.653232+00:00",
+          "sha256": "42bfcbaeefc9cc159986f3cebc39edcfff03466812338598bb48c37e92491b2f"
+        },
+        "summary_received_utc": "2026-11-29T15:53:06.503620+00:00",
+        "summary_sha256": "06a029aa9da8e654a13032c7b06b550111aad78434da09f9a114676f8dc80d44"
+      },
+      "fixture_id": "401918613",
+      "gamma": {
+        "condition_id": "0xa13a18571a8fd1a7a9dd8cd70eb9f39eab5371768f65352c4f10b3cfc0159dbc",
+        "description": "In the upcoming CWBB game between Auburn Montgomery Warhawks and Alabama State Hornets, originally scheduled for Monday, November 30, 2026 at 6:00 PM ET (as of creation of the first market related to the event):\n\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Wednesday, December 2, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.",
+        "description_sha256": "cb0fa47c52d57c07b28ba78a40d0787ebee0fa0db9dd9949a22e66082b6cd061",
+        "event_id": "1399790",
+        "event_slug": "cwbb-aub-alast-2026-11-30",
+        "game_id": 153478,
+        "market_id": "7085888",
+        "open_for_order_book": true,
+        "ordered_outcomes": [
+          "Auburn Montgomery Warhawks",
+          "Alabama State Hornets"
+        ],
+        "outcome_tokens": [
+          "42281691771778427107908655428082506438380950809543190310467981785660397866002",
+          "41628222585218373501831187041849297701348295455668271365422623266266756215589"
+        ],
+        "received_at": "2026-11-29T15:51:00.284819+00:00",
+        "rule_source": "https://www.ncaa.com/",
+        "series": "cwbb",
+        "teams": {
+          "away": {
+            "abbreviation": "aub",
+            "id": 181540,
+            "league": "cwbb",
+            "name": "Auburn Montgomery Warhawks",
+            "providerId": 946
+          },
+          "home": {
+            "abbreviation": "alast",
+            "id": 181083,
+            "league": "cwbb",
+            "name": "Alabama State Hornets",
+            "providerId": 311
+          }
+        },
+        "two_direction_rule": false,
+        "whole_response_sha256": "72946eb3eb410d2d37499b767af4cd01880f9e4255204e33ddfe1155e45cd4bf"
+      },
+      "kickoff_utc": "2026-11-30T23:00:00+00:00",
+      "league": "cwbb",
+      "outcome": "insufficient_team_name_evidence"
+    },
+    {
+      "espn": {
+        "neutral_site": false,
+        "ordered_teams": {
+          "away": {
+            "displayName": "Washington Adventist Shock",
+            "id": "408",
+            "location": "Washington Adventist",
+            "name": "Shock",
+            "shortDisplayName": "Wash Adventist"
+          },
+          "home": {
+            "displayName": "American University Eagles",
+            "id": "44",
+            "location": "American University",
+            "name": "Eagles",
+            "shortDisplayName": "American"
+          }
+        },
+        "schedule_original": {
+          "receipt_sha256": "3c108c418f4d913e487c8a9d28ad4f483b55d967a8963745051fcaf40e4f76cf",
+          "received_at": "2026-11-29T05:13:55.653232+00:00",
+          "sha256": "42bfcbaeefc9cc159986f3cebc39edcfff03466812338598bb48c37e92491b2f"
+        },
+        "summary_received_utc": "2026-11-29T15:53:06.458912+00:00",
+        "summary_sha256": "36fbf4e035273f0766566f2b7ae1b75b84cc3a2d47a3422d44c82b5f5c581e0f"
+      },
+      "fixture_id": "401919468",
+      "gamma": {
+        "condition_id": "0x8f627ade6e142f13bc53a73a6f956323da9bad9d8241acee7d0d06f0c31ce2f4",
+        "description": "In the upcoming CWBB game between Washington Adventist Shock and American Eagles, originally scheduled for Monday, November 30, 2026 at 6:00 PM ET (as of creation of the first market related to the event):\n\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Wednesday, December 2, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.",
+        "description_sha256": "b666863d87323441abbfe09da512c8c40d9eb24debc5c5a80bf9fef7cfa6e204",
+        "event_id": "1399788",
+        "event_slug": "cwbb-colu-amercn-2026-11-30",
+        "game_id": 153477,
+        "market_id": "7085883",
+        "open_for_order_book": true,
+        "ordered_outcomes": [
+          "Washington Adventist Shock",
+          "American Eagles"
+        ],
+        "outcome_tokens": [
+          "49956810353163470706460282458606584261346226326581058642774123048035659470238",
+          "83851298482281730594062632788110871741909589703267912950877779484731465748816"
+        ],
+        "received_at": "2026-11-29T15:51:00.264071+00:00",
+        "rule_source": "https://www.ncaa.com/",
+        "series": "cwbb",
+        "teams": {
+          "away": {
+            "abbreviation": "colu",
+            "id": 181296,
+            "league": "cwbb",
+            "name": "Washington Adventist Shock",
+            "providerId": 639
+          },
+          "home": {
+            "abbreviation": "amercn",
+            "id": 181037,
+            "league": "cwbb",
+            "name": "American Eagles",
+            "providerId": 265
+          }
+        },
+        "two_direction_rule": false,
+        "whole_response_sha256": "fb4fe79d40b4eab9f544af236cc06396da426e28901f80213e784f5b66e83595"
+      },
+      "kickoff_utc": "2026-11-30T23:00:00+00:00",
+      "league": "cwbb",
+      "outcome": "registered_prospective_school_spelling"
+    },
+    {
+      "espn": {
+        "neutral_site": false,
+        "ordered_teams": {
+          "away": {
+            "displayName": "King (TN) Tornado",
+            "id": "2312",
+            "location": "King (TN)",
+            "name": "Tornado",
+            "shortDisplayName": "King (TN)"
+          },
+          "home": {
+            "displayName": "Chattanooga Mocs",
+            "id": "236",
+            "location": "Chattanooga",
+            "name": "Mocs",
+            "shortDisplayName": "Chattanooga"
+          }
+        },
+        "schedule_original": {
+          "receipt_sha256": "3c108c418f4d913e487c8a9d28ad4f483b55d967a8963745051fcaf40e4f76cf",
+          "received_at": "2026-11-29T05:13:55.653232+00:00",
+          "sha256": "42bfcbaeefc9cc159986f3cebc39edcfff03466812338598bb48c37e92491b2f"
+        },
+        "summary_received_utc": "2026-11-29T15:53:06.492071+00:00",
+        "summary_sha256": "d4af32276a47fea1f4223ea03b0767860c3b2c44429f70b6f10b6c53650c1ba2"
+      },
+      "fixture_id": "401928195",
+      "gamma": {
+        "condition_id": "0x26d1792d997e75a5353a2b7b55e11b10effcdc6173206cf6e01ec40bfdfb6956",
+        "description": "In the upcoming CWBB game between King University Tornado and Chattanooga Mocs, originally scheduled for Monday, November 30, 2026 at 6:00 PM ET (as of creation of the first market related to the event):\n\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Wednesday, December 2, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.",
+        "description_sha256": "a0dbd745737d4dddd4d2c1a45dd4fcd08b0e9ad261bb5e190ca50a7b0d028f64",
+        "event_id": "1399785",
+        "event_slug": "cwbb-kingu-chat-2026-11-30",
+        "game_id": 153474,
+        "market_id": "7085879",
+        "open_for_order_book": true,
+        "ordered_outcomes": [
+          "King University Tornado",
+          "Chattanooga Mocs"
+        ],
+        "outcome_tokens": [
+          "48400139190775928612625914710348281849495332675640301015209883525369988429541",
+          "34692565890917161560995201594244996557191122113928352503670464824605171988414"
+        ],
+        "received_at": "2026-11-29T15:51:00.268377+00:00",
+        "rule_source": "https://www.ncaa.com/",
+        "series": "cwbb",
+        "teams": {
+          "away": {
+            "abbreviation": "kingu",
+            "id": 181669,
+            "league": "cwbb",
+            "name": "King University Tornado",
+            "providerId": 1195
+          },
+          "home": {
+            "abbreviation": "chat",
+            "id": 181053,
+            "league": "cwbb",
+            "name": "Chattanooga Mocs",
+            "providerId": 281
+          }
+        },
+        "two_direction_rule": false,
+        "whole_response_sha256": "85a8c18333f27723c2fb651324f0ff52286a2b87dae23b6a2c25d0fde0d55a3f"
+      },
+      "kickoff_utc": "2026-11-30T23:00:00+00:00",
+      "league": "cwbb",
+      "outcome": "insufficient_team_name_evidence"
+    }
+  ],
+  "market_directory_as_of_utc": "2026-11-29T15:48:44.987639+00:00",
+  "published_week_sha256": "d35d531f4ff0f8673de0822703622d93150b847ff72f75422486d247611c8bcc",
+  "sampling": "All 14 existing market fixtures for the first UTC day; four with no exact fixture identity. Five independent schedules had no exact binding.",
+  "unknown_listing": {
+    "as_of_utc": "2026-11-29T15:48:44.987639+00:00",
+    "fixture_id": "401917188",
+    "league": "cwbb",
+    "match": "Yale Bulldogs / Western Connecticut State Colonials"
+  }
+}

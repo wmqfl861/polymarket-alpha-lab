@@ -119,3 +119,45 @@ def test_binding_requires_one_exact_match_for_both_sides_time_and_competition(le
     existing = info | {"id": "second", "basketball_official": {"id": "22", "home_id": "12", "away_id": "13"},
                        "fixture_id": "22", "fotmob_home_id": "12", "fotmob_away_id": "13"}
     assert bind([row], [info, existing]) == [info, existing]
+
+
+def test_ncaa_verified_team_spelling_only_resolves_live_ordered_fixture():
+    from polymarket_alpha_lab.papersim import operating_sports_calendars as calendars
+
+    tip = datetime(2026, 11, 30, 23, tzinfo=UTC)
+    at = tip - timedelta(minutes=25)
+    info = {"league": "cwbb", "id": "gamma-basketball-event", "kickoff": tip.isoformat(),
+            "home": "American Eagles", "home_id": "181037", "away": "Washington Adventist Shock"}
+    row = {"league": "cwbb", "fixture_id": "401919468", "home_id": "44", "away_id": "408",
+           "kickoff": tip.isoformat(), "home_names": ["American", "American University Eagles"],
+           "away_names": ["Washington Adventist Shock"], "calendar_reference": {"received_at": at.isoformat()}}
+    basketball = SimpleNamespace(_side_matches=lambda market, side, name: market[side] == name)
+
+    def bind(fixtures, markets, when=at):
+        return calendars.bind_inventory(markets, fixtures, None, basketball, forward_at=when)
+
+    bound, = bind([row], [info])
+    assert capture.operating_identity(bound)["fixture_id"] == row["fixture_id"]
+    assert bound["calendar_reference"] == row["calendar_reference"]
+    assert bound["prior_identity"] == capture.operating_identity(info)
+    exact = row | {"home_names": ["American Eagles"], "calendar_reference": {}}
+    assert capture.operating_identity(bind([exact], [info])[0])["fixture_id"] == row["fixture_id"]
+    assert bind([exact | {"home_id": "different"}], [info]) == [info]
+    assert bind([exact | {"provider": "different"}], [info]) == [info]
+    already_bound = info | {"basketball_official": bound["basketball_official"]}
+    assert bind([row], [already_bound]) == [already_bound]
+    for when in (None, tip, at - timedelta(days=2)):
+        assert bind([row], [info], when) == [info]
+    for changed in ({"home_id": "different"}, {"home": "Eagles"}, {"away": "Other School"}):
+        market = info | changed
+        assert bind([row], [market]) == [market]
+    for changed in ({"home_names": ["American University Eagles"]}, {"home_id": "55"},
+                    {"kickoff": (tip + timedelta(seconds=1)).isoformat()},
+                    {"league": "cbb"}, {"provider": "other"}, {"calendar_reference": {}},
+                    {"calendar_reference": {"received_at": tip.isoformat()}},
+                    {"calendar_reference": {"received_at": tip.replace(tzinfo=None).isoformat()}},
+                    {"home_names": row["away_names"], "away_names": row["home_names"]}):
+        assert bind([row | changed], [info]) == [info]
+    assert bind([row, row | {"fixture_id": "another"}], [info]) == [info]
+    markets = [info, info | {"id": "second-market"}]
+    assert bind([row], markets) == markets
