@@ -1,0 +1,532 @@
+{
+  "checked_utc": "2026-11-29T12:09:03.882297+00:00",
+  "checkout_commit": "04bd76b793133aeae1fa7f1b51ab7d49f07d0bdb",
+  "instances": {
+    "basketball-scan": {
+      "common_checkout_confirmed_utc": "2026-11-29T11:35:13.469844+00:00",
+      "compared_preflight": {
+        "changed_preexisting_src_tools_or_research_paths": [],
+        "driver_functions_added_with_existing_ast_unchanged": [],
+        "identical_call_output": {
+          "read_only": true,
+          "state": "ready",
+          "tables_verified": 9
+        },
+        "opened_paths_with_changed_contents": [],
+        "same_opened_repository_paths": 57
+      },
+      "configuration_change": "already_running_in_target",
+      "database_readback": {
+        "business_evidence": {
+          "college_state": "complete",
+          "fixtures": 271,
+          "leagues": 3,
+          "matched": 25,
+          "matching_persisted_scan_sha256": "434a97dba99236fc229fbc0348e10d9fcb61dfe77406edcbc242838b7e76e5f9",
+          "model_partial": false,
+          "modeled": 25,
+          "nba_ratings_modeled": 25,
+          "observed_at": "2026-11-29T11:38:10.449941+00:00",
+          "rejected": 0,
+          "state": "complete",
+          "two_read_only_statement_sha256": [
+            "048dd1b023947eb6634e012308bf59a7b3441e5eec0b31811550413a91899719",
+            "b9ec6580dee0de0fa25308ebf092315995147727d6b9631b71da08b00b31059f"
+          ]
+        },
+        "completed_jobs_since_cutover": 1,
+        "exit_code": 0,
+        "observed_utc": "2026-11-29T11:39:33.193705+00:00",
+        "original_timer_trigger_utc": "2026-11-29T11:38:00+00:00",
+        "same_as_first_job": true,
+        "service_exit_utc": "2026-11-29T11:38:31+00:00",
+        "service_result": "success",
+        "service_start_utc": "2026-11-29T11:38:00+00:00"
+      },
+      "existing_timer_enabled_and_active": true,
+      "first_post_cutover_natural_job": {
+        "exit_code": 0,
+        "exit_code_source": "service manager exit status read for this invocation",
+        "journal_business_summary": {
+          "college_state": "complete",
+          "fixtures": 271,
+          "leagues": 3,
+          "matched": 25,
+          "model_partial": false,
+          "modeled": 25,
+          "nba_ratings_modeled": 25,
+          "observed_at": "2026-11-29T11:38:10.449941+00:00",
+          "rejected": 0,
+          "state": "complete"
+        },
+        "manager_done_utc": "2026-11-29T11:38:31.049402+00:00",
+        "manager_start_utc": "2026-11-29T11:38:00.721421+00:00",
+        "systemd_job_result": "done"
+      },
+      "fixed_adapter_and_directory_verified": true,
+      "isolated_instance_rollback_verified": true,
+      "local_receipt_sha256": {
+        "installation": "ac9ff8bcc9c04cfb0df770ae05a45fc4fd0a0b2cf419d0f4fdaa29fdc27e6760",
+        "natural_job_and_business_data": "a1c6e4c82fe2260a35fcc5e8d27517a3d5e1935de06613b64ef53f8e71c1498d"
+      },
+      "previous_commit": "04bd76b793133aeae1fa7f1b51ab7d49f07d0bdb",
+      "previous_instance_evidence": "2026-11-29-basketball-scan-checkout.json"
+    },
+    "basketball-study": {
+      "common_checkout_confirmed_utc": "2026-11-29T11:35:16.147421+00:00",
+      "compared_preflight": {
+        "changed_preexisting_src_tools_or_research_paths": [
+          "docs/paper-sim/research/market-windows-20261128/README.md",
+          "docs/paper-sim/research/phase-zero-20261128/README.md",
+          "src/polymarket_alpha_lab/papersim/store_psycopg.py"
+        ],
+        "driver_functions_added_with_existing_ast_unchanged": [
+          "sql_composition",
+          "driver_error_type"
+        ],
+        "identical_call_output": {
+          "read_only": true,
+          "state": "ready",
+          "tables_verified": 2,
+          "write_privileges_verified": true
+        },
+        "opened_paths_with_changed_contents": [
+          "src/polymarket_alpha_lab/papersim/store_psycopg.py"
+        ],
+        "same_opened_repository_paths": 34
+      },
+      "configuration_change": "selected_instance_working_directory_and_revision",
+      "database_readback": {
+        "business_evidence": {
+          "daily_and_latest_rows": {
+            "cached_report_matches_study_row": true,
+            "daily_row_written_in_latest_cache_transaction": true,
+            "latest_complete": true,
+            "latest_day_matches_row": true,
+            "latest_time": "2026-11-29T12:04:29.919284+00:00",
+            "row_time": "2026-11-29T12:04:29.919284+00:00",
+            "study_day": "2026-11-29",
+            "two_cache_rows_written_in_same_transaction": true
+          },
+          "daily_row_in_run": true,
+          "database_comparison": true,
+          "latest_cache_in_run": true
+        },
+        "completed_jobs_since_cutover": 1,
+        "exit_code": 0,
+        "observed_utc": "2026-11-29T12:04:33.028127+00:00",
+        "original_timer_trigger_utc": "2026-11-29T12:04:20+00:00",
+        "same_as_first_job": true,
+        "service_exit_utc": "2026-11-29T12:04:30+00:00",
+        "service_result": "success",
+        "service_start_utc": "2026-11-29T12:04:20+00:00"
+      },
+      "existing_timer_enabled_and_active": true,
+      "first_post_cutover_natural_job": {
+        "business_summary_source": "database_readback of this first invocation",
+        "exit_code": 0,
+        "exit_code_source": "service manager exit status read for this invocation",
+        "manager_done_utc": "2026-11-29T12:04:30.239311+00:00",
+        "manager_start_utc": "2026-11-29T12:04:20.032433+00:00",
+        "systemd_job_result": "done"
+      },
+      "fixed_adapter_and_directory_verified": true,
+      "isolated_instance_rollback_verified": true,
+      "local_receipt_sha256": {
+        "installation": "1a9c5a00ca7ba088f47720298786bd4624928638d7a67eddad36ad85ce82f0bc",
+        "natural_job_and_business_data": "e945a45451da3bb783ffbde6211709888f837000e02cad947baa8eb193b4a5da"
+      },
+      "previous_commit": "62a3b77060e35512ed35e1aa641f63582ab85975",
+      "previous_instance_evidence": "2026-11-29-basketball-study-checkout.json"
+    },
+    "football-admission": {
+      "common_checkout_confirmed_utc": "2026-11-29T11:35:18.973108+00:00",
+      "compared_preflight": {
+        "changed_preexisting_src_tools_or_research_paths": [
+          "docs/paper-sim/research/phase-zero-20261128/README.md",
+          "src/polymarket_alpha_lab/papersim/store_psycopg.py"
+        ],
+        "driver_functions_added_with_existing_ast_unchanged": [
+          "sql_composition"
+        ],
+        "identical_call_output": {
+          "read_only": true,
+          "registered_managed_ledger_present": false,
+          "state": "ready",
+          "tables_verified": 8
+        },
+        "opened_paths_with_changed_contents": [
+          "src/polymarket_alpha_lab/papersim/store_psycopg.py"
+        ],
+        "same_opened_repository_paths": 56
+      },
+      "configuration_change": "selected_instance_working_directory_and_revision",
+      "database_readback": {
+        "business_evidence": {
+          "admission_history": {
+            "added_in_last_execution": 52,
+            "last_change": "2026-11-29T11:44:01.544881+00:00",
+            "total": 1436
+          },
+          "independent_readback_passed": true,
+          "paper_accounts": 1,
+          "paper_positions": 10,
+          "state_counts": {
+            "conditional": 2,
+            "existing_approved": 159,
+            "shadow": 83
+          },
+          "summary": {
+            "admitted": 0,
+            "counts": {
+              "conditional": 2,
+              "existing_approved": 159,
+              "shadow": 83
+            },
+            "evaluated": "2026-11-29T11:44:01.544881+00:00",
+            "newly_admitted": 0,
+            "studies": 2
+          }
+        },
+        "completed_jobs_since_cutover": 1,
+        "exit_code": 0,
+        "observed_utc": "2026-11-29T11:44:06.587564+00:00",
+        "original_timer_trigger_utc": "2026-11-29T11:44:00+00:00",
+        "same_as_first_job": true,
+        "service_exit_utc": "2026-11-29T11:44:03+00:00",
+        "service_result": "success",
+        "service_start_utc": "2026-11-29T11:44:00+00:00"
+      },
+      "existing_timer_enabled_and_active": true,
+      "first_post_cutover_natural_job": {
+        "business_summary_source": "database_readback of this first invocation",
+        "exit_code": 0,
+        "exit_code_source": "service manager exit status read for this invocation",
+        "manager_done_utc": "2026-11-29T11:44:03.359676+00:00",
+        "manager_start_utc": "2026-11-29T11:44:00.022351+00:00",
+        "systemd_job_result": "done"
+      },
+      "fixed_adapter_and_directory_verified": true,
+      "isolated_instance_rollback_verified": true,
+      "local_receipt_sha256": {
+        "installation": "184ca6df33c5982a7e264397db4c3acdadbc88e5a3bc7b0a51da745a9682f042",
+        "natural_job_and_business_data": "89eb706b879d1e0940a0ccd91e8288fe5f01080829d0563694a79db4a76252e7"
+      },
+      "previous_commit": "a95bc27d4ffff1332f3b51681925a0aebb551940",
+      "previous_instance_evidence": "2026-11-29-football-admission-checkout.json"
+    },
+    "football-evidence": {
+      "common_checkout_confirmed_utc": "2026-11-29T11:35:21.843441+00:00",
+      "compared_preflight": {
+        "changed_preexisting_src_tools_or_research_paths": [
+          "docs/paper-sim/research/phase-zero-20261128/README.md"
+        ],
+        "driver_functions_added_with_existing_ast_unchanged": [],
+        "identical_call_output": {
+          "state": "ready",
+          "task": "evidence"
+        },
+        "opened_paths_with_changed_contents": [],
+        "same_opened_repository_paths": 54
+      },
+      "configuration_change": "selected_instance_working_directory_and_revision",
+      "database_readback": {
+        "business_evidence": {
+          "business_table_counts": {
+            "football_forward_close": 2173,
+            "football_forward_contract": 3623,
+            "football_forward_observation": 4248,
+            "football_forward_result": 3996,
+            "football_forward_work": 290,
+            "sports_portfolio_position": 10
+          },
+          "matching_service_result_and_stored_summary": true,
+          "source_cache_timestamp": "2026-11-29T11:39:18.840651+00:00",
+          "summary": {
+            "closing_fixtures": 0,
+            "closing_quotes": 0,
+            "forecast_fixtures": 2,
+            "observations": 112,
+            "recommendation_contracts": 0,
+            "results": 0,
+            "settling_fixtures": 0,
+            "state": "collected"
+          }
+        },
+        "completed_jobs_since_cutover": 4,
+        "exit_code": 0,
+        "observed_utc": "2026-11-29T11:39:33.173854+00:00",
+        "original_timer_trigger_utc": "2026-11-29T11:39:12+00:00",
+        "same_as_first_job": false,
+        "service_exit_utc": "2026-11-29T11:39:19+00:00",
+        "service_result": "success",
+        "service_start_utc": "2026-11-29T11:39:12+00:00"
+      },
+      "existing_timer_enabled_and_active": true,
+      "first_post_cutover_natural_job": {
+        "exit_code": 0,
+        "exit_code_source": "successful oneshot manager job with standard exit status and no ignored failures",
+        "journal_business_summary": {
+          "closing_fixtures": 0,
+          "closing_quotes": 0,
+          "forecast_fixtures": 2,
+          "observations": 0,
+          "recommendation_contracts": 0,
+          "results": 0,
+          "settling_fixtures": 0,
+          "state": "collected"
+        },
+        "manager_done_utc": "2026-11-29T11:36:18.718908+00:00",
+        "manager_start_utc": "2026-11-29T11:36:12.297700+00:00",
+        "systemd_job_result": "done"
+      },
+      "fixed_adapter_and_directory_verified": true,
+      "isolated_instance_rollback_verified": true,
+      "local_receipt_sha256": {
+        "installation": "bc9aa4c22e58158def5d612267f97a0782dcdb3949625100c63f000ad817e58c",
+        "natural_job_and_business_data": "0ad49d164800624b6cc5959b5c2194fc1b3b3fb6ec5125bea9c72654a1db3337"
+      },
+      "previous_commit": "7525db54043ae634e388d9d70f3f5133d31e2c9d",
+      "previous_instance_evidence": "2026-11-29-football-evidence-checkout.json"
+    },
+    "football-scan": {
+      "common_checkout_confirmed_utc": "2026-11-29T11:35:24.405086+00:00",
+      "compared_preflight": {
+        "changed_preexisting_src_tools_or_research_paths": [],
+        "driver_functions_added_with_existing_ast_unchanged": [],
+        "identical_call_output": {
+          "state": "ready",
+          "task": "scan"
+        },
+        "opened_paths_with_changed_contents": [],
+        "same_opened_repository_paths": 50
+      },
+      "configuration_change": "selected_instance_working_directory_and_revision",
+      "database_readback": {
+        "business_evidence": {
+          "counts": {
+            "fixtures": 262,
+            "highlighted": 4,
+            "leagues": 65,
+            "matched": 28,
+            "modeled": 28,
+            "rejected": 0
+          },
+          "fixture_catalog": {
+            "aliases": 2284,
+            "fixtures": 2284,
+            "paper_positions": 10,
+            "scheduled": 2271
+          },
+          "independent_service_stdout_matches_database": true,
+          "scanner_finished_utc": "2026-11-29T11:40:49.622390+00:00",
+          "scanner_result": "complete",
+          "scanner_started_utc": "2026-11-29T11:40:02.403078+00:00"
+        },
+        "completed_jobs_since_cutover": 1,
+        "exit_code": 0,
+        "observed_utc": "2026-11-29T11:40:54.678148+00:00",
+        "original_timer_trigger_utc": "2026-11-29T11:40:00+00:00",
+        "same_as_first_job": true,
+        "service_exit_utc": "2026-11-29T11:40:51+00:00",
+        "service_result": "success",
+        "service_start_utc": "2026-11-29T11:40:00+00:00"
+      },
+      "existing_timer_enabled_and_active": true,
+      "first_post_cutover_natural_job": {
+        "exit_code": 0,
+        "exit_code_source": "service manager exit status read for this invocation",
+        "journal_business_summary": {
+          "fixtures": 262,
+          "highlighted": 4,
+          "leagues": 65,
+          "matched": 28,
+          "modeled": 28,
+          "rejected": 0,
+          "state": "complete"
+        },
+        "manager_done_utc": "2026-11-29T11:40:51.352389+00:00",
+        "manager_start_utc": "2026-11-29T11:40:00.716500+00:00",
+        "systemd_job_result": "done"
+      },
+      "fixed_adapter_and_directory_verified": true,
+      "isolated_instance_rollback_verified": true,
+      "local_receipt_sha256": {
+        "installation": "ecc7cd81835c097f597dc970f84e0dc496698f76f52fd3ba8b571e27454a09e8",
+        "natural_job_and_business_data": "4ae63fcab4b05174f33ade83586dd97fee96c9fb55df45dacb4ac02a8d2490e9"
+      },
+      "previous_commit": "4e12634b2597486b5850e790a989fa0fe0663a8c",
+      "previous_instance_evidence": "2026-11-29-football-scan-checkout.json"
+    },
+    "football-study": {
+      "common_checkout_confirmed_utc": "2026-11-29T11:35:27.507411+00:00",
+      "compared_preflight": {
+        "changed_preexisting_src_tools_or_research_paths": [
+          "docs/paper-sim/research/phase-zero-20261128/README.md"
+        ],
+        "driver_functions_added_with_existing_ast_unchanged": [],
+        "identical_call_output": {
+          "domestic_protocol_verified": true,
+          "read_only": true,
+          "registered_archives_verified": 5,
+          "state": "ready",
+          "write_privileges_verified": true
+        },
+        "opened_paths_with_changed_contents": [],
+        "same_opened_repository_paths": 76
+      },
+      "configuration_change": "selected_instance_working_directory_and_revision",
+      "database_readback": {
+        "business_evidence": {
+          "business_day": "2026-11-29",
+          "registered_models": 5,
+          "report_sha256": {
+            "domestic_report_sha256": "19c48f0dae9eb77d90cd6fcddec5172a8ca5107219a3ad30494942b3aec80be0",
+            "main_report_sha256": "228b015d5a7a0b17ec247989d165bb49947fedcce3cca6d3744063f42dd0b6d3"
+          },
+          "seasons": 5,
+          "summary": {
+            "domestic_study": "already_recorded",
+            "fixtures": 533,
+            "scope_fixtures": 6,
+            "state": "complete",
+            "study": "already_recorded"
+          },
+          "two_matching_read_only_statement_sha256": [
+            "3ee6107467ebc89b05cfaf798997a2bef37cb9c4c026f2958c9e0f523f27a0f0",
+            "62647bfc10d86fa2ba31d4f630fb81b6fa1780db1a1897056bff2b0df9df53a1"
+          ]
+        },
+        "completed_jobs_since_cutover": 1,
+        "exit_code": 0,
+        "observed_utc": "2026-11-29T11:42:08.086137+00:00",
+        "original_timer_trigger_utc": "2026-11-29T11:42:00+00:00",
+        "same_as_first_job": true,
+        "service_exit_utc": "2026-11-29T11:42:04+00:00",
+        "service_result": "success",
+        "service_start_utc": "2026-11-29T11:42:00+00:00"
+      },
+      "existing_timer_enabled_and_active": true,
+      "first_post_cutover_natural_job": {
+        "exit_code": 0,
+        "exit_code_source": "service manager exit status read for this invocation",
+        "journal_business_summary": {
+          "domestic_study": "already_recorded",
+          "fixtures": 533,
+          "scope_fixtures": 6,
+          "state": "complete",
+          "study": "already_recorded"
+        },
+        "manager_done_utc": "2026-11-29T11:42:04.480147+00:00",
+        "manager_start_utc": "2026-11-29T11:42:00.034471+00:00",
+        "systemd_job_result": "done"
+      },
+      "fixed_adapter_and_directory_verified": true,
+      "isolated_instance_rollback_verified": true,
+      "local_receipt_sha256": {
+        "installation": "90515e1caa5e3079212319eaca8705919818d3f4831ef9dc4325a47e48cd72d9",
+        "natural_job_and_business_data": "7767c52d986c4f129d80841e514b22e9bfff1189de52691a464edd8074e1116e"
+      },
+      "previous_commit": "7525db54043ae634e388d9d70f3f5133d31e2c9d",
+      "previous_instance_evidence": "2026-11-29-football-study-checkout.json"
+    },
+    "settlement": {
+      "common_checkout_confirmed_utc": "2026-11-29T11:35:29.843083+00:00",
+      "compared_preflight": {
+        "changed_preexisting_src_tools_or_research_paths": [],
+        "driver_functions_added_with_existing_ast_unchanged": [],
+        "identical_call_output": {
+          "existing_account_bound": true,
+          "indexes_verified": 3,
+          "read_only": true,
+          "state": "ready",
+          "tables_verified": 13
+        },
+        "opened_paths_with_changed_contents": [],
+        "same_opened_repository_paths": 39
+      },
+      "configuration_change": "selected_instance_working_directory_and_revision",
+      "database_readback": {
+        "business_evidence": {
+          "database_counts": {
+            "captures": 0,
+            "college_prices": 0,
+            "college_prices_total": 209,
+            "open_positions": 0,
+            "positions": 10,
+            "professional_results_total": 90,
+            "raw_responses": 0
+          },
+          "summary": {
+            "college": {
+              "state": "idle",
+              "strict_prices": 0
+            },
+            "professional": {
+              "captures": {},
+              "results": {},
+              "state": "registered"
+            },
+            "settlement": {
+              "due": 0,
+              "errors": 0,
+              "observed_at": "2026-11-29T11:38:45.272548+00:00",
+              "outcomes": {},
+              "state": "complete"
+            }
+          },
+          "two_read_only_queries_equal": true
+        },
+        "completed_jobs_since_cutover": 4,
+        "exit_code": 0,
+        "observed_utc": "2026-11-29T11:39:33.316019+00:00",
+        "original_timer_trigger_utc": "2026-11-29T11:38:43+00:00",
+        "same_as_first_job": false,
+        "service_exit_utc": "2026-11-29T11:38:46+00:00",
+        "service_result": "success",
+        "service_start_utc": "2026-11-29T11:38:43+00:00"
+      },
+      "existing_timer_enabled_and_active": true,
+      "first_post_cutover_natural_job": {
+        "exit_code": 0,
+        "exit_code_source": "successful oneshot manager job with standard exit status and no ignored failures",
+        "journal_business_summary": {
+          "college": {
+            "state": "idle",
+            "strict_prices": 0
+          },
+          "professional": {
+            "captures": {},
+            "results": {},
+            "state": "registered"
+          },
+          "settlement": {
+            "due": 0,
+            "errors": 0,
+            "observed_at": "2026-11-29T11:35:45.008954+00:00",
+            "outcomes": {},
+            "state": "complete"
+          }
+        },
+        "manager_done_utc": "2026-11-29T11:35:46.193119+00:00",
+        "manager_start_utc": "2026-11-29T11:35:43.721370+00:00",
+        "systemd_job_result": "done"
+      },
+      "fixed_adapter_and_directory_verified": true,
+      "isolated_instance_rollback_verified": true,
+      "local_receipt_sha256": {
+        "installation": "61061aa547f4254e412a0a03c40d209deea6fa781d7bf19a4dd56119832c29b0",
+        "natural_job_and_business_data": "60839b452943abd8f63004188bd833d205694d58d5c03c1445403f0e6490f5b4"
+      },
+      "previous_commit": "1513f1ec0af6cc1e199e7737cbbb728a9e4407f9",
+      "previous_instance_evidence": "2026-11-29-sports-settlement-checkout.json"
+    }
+  },
+  "scope": "Seven existing football and basketball paper-business timers. Six service instance overrides moved to the clean checkout that already served basketball scans.",
+  "scope_preflight_and_rollback_receipt_sha256": {
+    "actual_opened_files_and_preflights": "d9a3e7a16fe8c3681fef7fa3ad9742e7d10b3d3a62f83b664ced35376cfb2475",
+    "isolated_instance_overrides": "76ed5badafcff6173fa34d5a9d28704e910ccb1c6f4afe5733f0547255da81c4",
+    "scoped_source_comparison": "f1ba811b82eb5eddebd3d2db85b5fe4a316019198eac8f1dd006fdd50aa12953"
+  },
+  "timer_enablement_record": "2026-11-26-timer-enable-evidence.json"
+}
