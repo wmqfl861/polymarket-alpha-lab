@@ -1,0 +1,99 @@
+{
+  "tested_main_commit": "7fca81cafc8e742c35bf712ad99552b024d7180d",
+  "collection": "Full default pytest collection of the pinned source, with no file filters or exclusion overrides.",
+  "profiles": {
+    "offline": {
+      "pytest_started_utc": "2026-11-29T04:38:59+00:00",
+      "pytest_finished_utc": "2026-11-29T05:38:03+00:00",
+      "python_version": "3.12.3",
+      "pytest_version": "9.1.1",
+      "test_command": "python -m pytest -q -ra -p no:cacheprovider --junitxml=<temporary-file>",
+      "postgres_software_directory_provided": false,
+      "psycopg_version": null,
+      "powershell_version": null,
+      "postgres_version": null,
+      "counts": {
+        "passed": 44570,
+        "skipped": 537,
+        "failed": 1,
+        "errors": 0
+      },
+      "collected": 45108,
+      "exit_code": 1,
+      "harness_exit": 1,
+      "runner_sha256": "87367cc51d252b1802bc7528c2335aecbf7af611f946b7c78c97e909eecad8c2",
+      "source_receipt_sha256": "c21c48db3b0ed35296442c91cfcdccb08bee8653f44f559e8ae39296b4b1a7c2",
+      "environment": {
+        "postgres_software_directory_provided": false,
+        "native_suite_opt_in": false,
+        "shared_database": false,
+        "psycopg_provided": false,
+        "tzdata_standin_from_iana": "2026f",
+        "third_party_plugin_autoload": false
+      },
+      "failed_or_errored_modules": {
+        "test_database_persistence_iron_rule": 1
+      },
+      "observed_outcome": "completed_with_test_failures",
+      "failed_test_names_redacted": {
+        "test_database_persistence_iron_rule.test_repo_wide_pins_constrain_env_reads_configs_connectors_and_shims": {
+          "count": 1,
+          "safe_failure_categories": [
+            "AssertionError"
+          ],
+          "first_failure_sha256": "8ff8b35702a25eb0a1771f02f5637390553163b0e0b4b225842d12a4f624fcb1"
+        }
+      }
+    },
+    "native": {
+      "pytest_started_utc": "2026-11-29T04:39:09+00:00",
+      "pytest_finished_utc": "2026-11-29T07:44:35+00:00",
+      "python_version": "3.12.3",
+      "pytest_version": "9.1.1",
+      "test_command": "python -m pytest -q --tb=no -o cache_dir=/gate/cache/pytest --junitxml=<temporary-file>",
+      "postgres_software_directory_provided": true,
+      "psycopg_version": "3.3.4",
+      "powershell_version": "PowerShell 7.4.22",
+      "postgres_version": "postgres (PostgreSQL) 18.6 (Ubuntu 18.6-1.pgdg24.04+2)",
+      "counts": {
+        "passed": 45014,
+        "skipped": 93,
+        "failed": 1,
+        "errors": 0
+      },
+      "collected": 45108,
+      "exit_code": 1,
+      "harness_exit": 1,
+      "runner_sha256": "87367cc51d252b1802bc7528c2335aecbf7af611f946b7c78c97e909eecad8c2",
+      "source_receipt_sha256": "afa3a750da51168c9369dbee16395febc205a289d9a28e7ad03b118e013205ba",
+      "environment": {
+        "new_empty_cluster": true,
+        "socket_only": false,
+        "unix_socket_verified": true,
+        "private_loopback_tcp_verified": true,
+        "only_loopback_interface": true,
+        "disposable_managed_owner_and_app_driver_verified": true,
+        "private_legacy_archive_loaded": true,
+        "bootstrap_catalog_created": true,
+        "native_project_opt_in": true,
+        "backup_opt_in": true,
+        "distribution_opt_in": true,
+        "psycopg_implementation": "binary"
+      },
+      "failed_or_errored_modules": {
+        "test_database_persistence_iron_rule": 1
+      },
+      "observed_outcome": "completed_with_test_failures",
+      "failed_test_names_redacted": {
+        "test_database_persistence_iron_rule.test_repo_wide_pins_constrain_env_reads_configs_connectors_and_shims": {
+          "count": 1,
+          "safe_failure_categories": [
+            "AssertionError"
+          ],
+          "first_failure_sha256": "9112ff65ff1d576e606ae38b7439261f15281e857fe9e456108bfcb5217dd4bf"
+        }
+      }
+    }
+  },
+  "interpretation": "Counts come from the original output, including partial counts for interrupted runs."
+}
