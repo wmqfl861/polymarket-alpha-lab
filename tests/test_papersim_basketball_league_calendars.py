@@ -130,7 +130,7 @@ def test_html_fetch_registration_is_limited_to_exact_calendar_origins_and_paths(
 
 @pytest.mark.parametrize(("league", "url", "provider"), [
     ("bkfr1", "https://www.chorale-roanne.com/championnat/", "chorale-roanne"),
-    ("bkfr2", "https://basket.staderochelais.com/les-equipes/elite-2/calendrier-elite-2/?j=1re-journee", "stade-rochelais"),
+    ("bkfr2", "https://basket.staderochelais.com/les-equipes/elite-2/calendrier-elite-2?j=1re-journee", "stade-rochelais"),
 ])
 def test_registered_french_sources_use_the_html_transport(league, url, provider):
     assert callable(schedule.READERS[league])

@@ -163,8 +163,8 @@ def test_cold_refresh_time_budget_yields_gap_and_retains_already_downloaded_roun
 
 def test_registration_accepts_only_exact_source_paths_and_one_real_round():
     assert calendar.is_calendar_url(LEAGUE)
-    assert all(calendar.is_calendar_url(f"{LEAGUE}/?j={_option(n)}-journee") for n in range(1, 39))
-    for url in (LEAGUE + "/", LEAGUE + "?j=1re-journee", LEAGUE + "/?j=1e-journee",
-                LEAGUE + "/?j=39e-journee", LEAGUE + "/?j=01re-journee", LEAGUE + "/?j=2e-journee&r=2",
+    assert all(calendar.is_calendar_url(f"{LEAGUE}?j={_option(n)}-journee") for n in range(1, 39))
+    for url in (LEAGUE + "/", LEAGUE + "/?j=1re-journee", LEAGUE + "?j=1e-journee",
+                LEAGUE + "?j=39e-journee", LEAGUE + "?j=01re-journee", LEAGUE + "?j=2e-journee&r=2",
                 LEAGUE.replace("https:", "http:"), LEAGUE.replace(".com", ".com.example"), LEAGUE + "#table", None):
         assert not calendar.is_calendar_url(url)

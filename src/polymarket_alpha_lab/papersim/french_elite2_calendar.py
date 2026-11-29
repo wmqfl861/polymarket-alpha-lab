@@ -18,7 +18,7 @@ _HEADERS = ["Date", "Domicile", "Dom.", "Score", "Extérieur", "Ext.", "Statut"]
 _ROUND_LABELS = ["1re", *(f"{number}e" for number in range(2, ROUNDS + 1))]
 _OPTIONS = {f"?j={label}-journee": (number, label + " journée")
             for number, label in enumerate(_ROUND_LABELS, 1)}
-_URLS = frozenset(CALENDAR + "/" + option for option in _OPTIONS) | {CALENDAR}
+_URLS = frozenset(CALENDAR + option for option in _OPTIONS) | {CALENDAR}
 
 
 def is_calendar_url(url):
@@ -170,7 +170,7 @@ def read(store, week):
             # Spread refreshes between rounds. Near the publisher's current round, refresh
             # more often so that changes to imminent fixtures enter the next observations.
             minutes = 30 + number % 7 if abs(number - selected) <= 2 else 240 + number
-            response = store.fetch(CALENDAR + "/" + option, max_age=timedelta(minutes=minutes))
+            response = store.fetch(CALENDAR + option, max_age=timedelta(minutes=minutes))
             page = _RoundPage(response.raw)
         if page.round_number() != number:
             raise ValueError("Élite 2 page served a different round")
