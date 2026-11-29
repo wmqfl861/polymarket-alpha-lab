@@ -1,0 +1,184 @@
+{
+  "first_fixture_expectation_corrected": "The new regression initially mistook the 432 pre-approved scope definitions for decision rows. Both historical and ordinary entry points wrote 34 rows on the fixture, with 32 shadow and 2 conditional. The final test checks these exact results.",
+  "fixture_comparison": {
+    "canonical_sha256_by_table": {
+      "football_admission_history": "e7804a81c474ccca4e14035a522edff9ac2b599ab9a934cf0f4c396026f8e86c",
+      "football_admission_state": "c9c5f6ab24eccce9ee92d02e26b2acca5c3f1b7dd2c6e7d441f1dbfcd5145226",
+      "football_admission_study": "47ec21c2aafdd562ff1ba68910bb1b617172857c74adb8c9ba7907f434d2cadd",
+      "source_cache": "8143680da8e4ae71ff99cf728ef39829f8689b7a731bd0fd1cb9761e019802a9"
+    },
+    "earlier_independent_run_same_four_hashes": true,
+    "equal_full_studies_state_history_cache": true,
+    "equal_stdout_bytes": true,
+    "existing_accounts_per_fixture": 1,
+    "existing_paper_positions_per_fixture": 1,
+    "exit_code": 0,
+    "fixture_dbs": 2,
+    "fixture_output": {
+      "admitted": [],
+      "counts": {
+        "conditional": 2,
+        "shadow": 32
+      },
+      "evaluated_at": "2026-11-29T00:00:00Z",
+      "newly_admitted": [],
+      "studies": 1
+    },
+    "formal_read_only_repeatable_read_queries": 4,
+    "formal_role_can_insert": false,
+    "normal_runs_per_database": 2,
+    "production_database_access": false,
+    "repeated_run_equal": true,
+    "row_contents_and_transaction_versions_unchanged_in_paper_ledger": true,
+    "rows_by_table": {
+      "football_admission_history": 34,
+      "football_admission_state": 34,
+      "football_admission_study": 1,
+      "source_cache": 2
+    },
+    "source": {
+      "common_input_functions_reused": 8,
+      "original_cache_and_entry_functions_compared": 3,
+      "verified_declarations": {
+        "calendar": 5,
+        "inputs": 4,
+        "policy": 42,
+        "registry": 32,
+        "windows": 2
+      }
+    },
+    "started_utc": "2026-11-29T05:23:09.601119+00:00",
+    "utc": "2026-11-29T05:23:19.309027+00:00"
+  },
+  "focused_tests": {
+    "iron": {
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 19,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T05:24:15.723805+00:00",
+      "profile": "iron",
+      "pytest": "pytest 9.1.1",
+      "python": "Python 3.12.3",
+      "started_utc": "2026-11-29T05:23:09.650155+00:00",
+      "tests": [
+        "tests/test_database_persistence_iron_rule.py"
+      ]
+    },
+    "native": {
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 7,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T05:23:20.768697+00:00",
+      "profile": "native",
+      "pytest": "pytest 9.1.1",
+      "python": "Python 3.12.3",
+      "started_utc": "2026-11-29T05:23:09.616663+00:00",
+      "tests": [
+        "tests/test_sports_paper_football_admission.py"
+      ]
+    },
+    "offline": {
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 3,
+        "skipped": 4
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T05:23:17.749855+00:00",
+      "profile": "offline",
+      "pytest": "pytest 9.1.1",
+      "python": "Python 3.12.3",
+      "started_utc": "2026-11-29T05:23:09.645795+00:00",
+      "tests": [
+        "tests/test_sports_paper_football_admission.py"
+      ]
+    }
+  },
+  "implementation_commit": "104eccaf211d5058becca884ce7a92f45fe24771",
+  "provenance_limits": [
+    "Both ordinary entries ran against full isolated business schemas and the independent synthetic read-only formal ledger. That ledger contained no matched candidate. The original functions for assessing matched candidates and validating formal reports were checked against registered source.",
+    "The timer and production database have independent deployment receipts."
+  ],
+  "source_custody": {
+    "observed_utc": "2026-11-29T05:22:18.109062+00:00",
+    "production_timer_changed_by_this_trial": false,
+    "project_root_declaration_matches_original_field": true,
+    "provisional_formal_root_override": "preserves existing PAPERSIM_MANAGED_REPO_ROOT or original default",
+    "scoped_field_database_access": false,
+    "scoped_field_source_comparison": {
+      "football_admission.py": {
+        "all_different_declarations": [
+          "PROJECT_ROOT"
+        ],
+        "compared_required_declarations": 42,
+        "field_different_required_declarations": [
+          "PROJECT_ROOT"
+        ],
+        "field_sha256": "9993d6f6990a5cee979a9a8db101d8245c52358af0cbb6f2d968f645700a92f8",
+        "public_sha256": "4d78ef2736ae4cb8a02246dcea11309e3e51d17fc496dc3dcbb12c298bfb87c7"
+      },
+      "football_feed.py": {
+        "all_different_declarations": [],
+        "compared_required_declarations": 4,
+        "field_different_required_declarations": [],
+        "field_sha256": "023692e280bf21bdc6df501e4df51955daed516a6ac5229693c308c1417cd19f",
+        "public_sha256": "023692e280bf21bdc6df501e4df51955daed516a6ac5229693c308c1417cd19f"
+      },
+      "football_forward.py": {
+        "all_different_declarations": [],
+        "compared_required_declarations": 2,
+        "field_different_required_declarations": [],
+        "field_sha256": "0ffc839333258cfff5e54def9eb29341ea45edbef7feabb29b0e125c26f48b38",
+        "public_sha256": "0ffc839333258cfff5e54def9eb29341ea45edbef7feabb29b0e125c26f48b38"
+      },
+      "football_learning.py": {
+        "compared_required_declarations": [
+          "admission",
+          "save_cache"
+        ],
+        "field_sha256": "6adee2e0f9ecfd8320c1af50816568fcd8ae953a31c14e5d542c6bf72c299b04",
+        "public_sha256": "6adee2e0f9ecfd8320c1af50816568fcd8ae953a31c14e5d542c6bf72c299b04"
+      },
+      "football_model.py": {
+        "all_different_declarations": [
+          "SEED_ROOT"
+        ],
+        "compared_required_declarations": 5,
+        "field_different_required_declarations": [],
+        "field_sha256": "7acbec775172839142ab28fceb31a56e5368574f9b28a1c0daa0919a946d84f3",
+        "public_sha256": "3f33b7a87dafe1b48ae5e77eda1fc1e17018f97d6148af9ed1d99926e7bb035e"
+      },
+      "football_research.py": {
+        "all_different_declarations": [
+          "ARCHIVE"
+        ],
+        "compared_required_declarations": 32,
+        "field_different_required_declarations": [
+          "ARCHIVE"
+        ],
+        "field_sha256": "735e99df5ab6a73778bee0731b05b40690dbc95c51bbf2dfe012569d7033ffef",
+        "public_sha256": "136e5ddf147fa721ed5107fb7de1e557061a033318806e84239a2a6b2a28e200"
+      },
+      "football_store.py": {
+        "compared_required_declarations": [
+          "source_cache",
+          "db_now",
+          "require_relations",
+          "LOCK_NAMESPACE"
+        ],
+        "field_sha256": "334a55b6129ade18725a9f5c2a0e2956caa76fd936c0e23a3bdf7a623ec5465e",
+        "public_sha256": "641968d989a5f647084e11757ab7789037b87c985fde93d17524478c182c3d17"
+      }
+    },
+    "source_store_connection": "shared original sports peer check from 62a3b770"
+  }
+}
