@@ -1,0 +1,53 @@
+## auditor's own offline run of the repository test suite
+label=head commit=3412f874680910964edcab761467aa879254c69d python=3.12.3 pytest=9.1.1
+start=2026-11-29T16:29:59Z end=2026-11-29T16:50:39Z exit=0
+tracked files changed by the run: 0
+44615 passed, 546 skipped, 38 warnings in 1226.01s (0:20:26)
+
+## compile step
+compileall commit=3412f874680910964edcab761467aa879254c69d exit=0 tracked files changed: 0
+
+## comparison with the previous round's run at 2fc69b05 (junit_compare.py)
+base: 44934 cases; passed 44412, skipped 522, failed 0
+head: 45161 cases; passed 44615, skipped 546, failed 0
+cases only at head: 227 ([('passed', 203), ('skipped', 24)])
+cases only at base: 0 ([])
+cases in both whose outcome changed: 0
+per test file (cases only at head as +outcome, only at base as -outcome):
+    tests/test_papersim_basketball_league_calendars.py: +passed 6
+    tests/test_papersim_bbl_calendar.py: +passed 11
+    tests/test_papersim_epl_forward_timing.py: +passed 13
+    tests/test_papersim_fixed_sports_windows.py: +passed 9
+    tests/test_papersim_french_elite2_calendar.py: +passed 19
+    tests/test_papersim_french_elite_calendar.py: +passed 13
+    tests/test_papersim_market_week_archive.py: +passed 7, +skipped 1
+    tests/test_papersim_operating_sports_windows.py: +passed 17
+    tests/test_papersim_soccer_team_directory.py: +passed 19
+    tests/test_papersim_sports_paper_pricing.py: +passed 7
+    tests/test_sports_forward_scores.py: +passed 4
+    tests/test_sports_market_tick.py: +passed 5
+    tests/test_sports_market_weekly_table.py: +passed 2
+    tests/test_sports_market_window_assessment.py: +passed 39
+    tests/test_sports_paper_basketball_scan.py: +passed 1, +skipped 1
+    tests/test_sports_paper_basketball_study.py: +passed 4
+    tests/test_sports_paper_cny_portfolio.py: +passed 7, +skipped 2
+    tests/test_sports_paper_football_admission.py: +passed 3, +skipped 4
+    tests/test_sports_paper_football_evidence.py: +passed 2, +skipped 1
+    tests/test_sports_paper_football_scan.py: +passed 1, +skipped 1
+    tests/test_sports_paper_football_study.py: +passed 2, +skipped 1
+    tests/test_sports_paper_runtime_adoption.py: +passed 3, +skipped 12
+    tests/test_sports_paper_settlement.py: +passed 9, +skipped 1
+skipped at head and not skipped at base (file | reason | cases):
+    tests/test_papersim_market_week_archive.py | explicit native papersim proof is opt-in | 1
+    tests/test_sports_paper_basketball_scan.py | native project PostgreSQL binary profile required | 1
+    tests/test_sports_paper_cny_portfolio.py | native project PostgreSQL binary profile required | 2
+    tests/test_sports_paper_football_admission.py | native project PostgreSQL binary profile required | 4
+    tests/test_sports_paper_football_evidence.py | native project PostgreSQL binary profile required | 1
+    tests/test_sports_paper_football_scan.py | native project PostgreSQL binary profile required | 1
+    tests/test_sports_paper_football_study.py | native project PostgreSQL binary profile required | 1
+    tests/test_sports_paper_runtime_adoption.py | native project PostgreSQL binary profile required | 12
+    tests/test_sports_paper_settlement.py | native project PostgreSQL binary profile required | 1
+all skips at head, grouped by what the reason asks for:
+     475  needs a native PostgreSQL or another opt-in native proof
+      48  needs Windows or PowerShell
+      23  other (server-only fixtures, opt-in host proofs)

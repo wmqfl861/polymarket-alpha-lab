@@ -1,0 +1,8 @@
+commit=3412f874680910964edcab761467aa879254c69d
+docs/paper-sim/research/market-windows-20261128/cup-club-identities/originals.zip: members 40, uncompressed bytes 1367412, header or credential words 0, public IPv4-like strings 0
+docs/paper-sim/research/market-windows-20261128/uzbek-club-identities/originals.zip: members 18, uncompressed bytes 1721374, header or credential words 0, public IPv4-like strings 0
+docs/paper-sim/research/phase-zero-20261128/forward-20261129/increment-1517-originals.json.gz: members 1, uncompressed bytes 1889160, header or credential words 0, public IPv4-like strings 0
+docs/paper-sim/research/market-windows-20261128/epl-nba-windows-20261129/historical-forward-comparison/epl-forward-heldout-20261129.json.gz: members 1, uncompressed bytes 7643170, header or credential words 0, public IPv4-like strings 0
+docs/paper-sim/research/market-windows-20261128/epl-nba-windows-20261129/historical-forward-comparison/epl-forward-sample-20261128.json.gz: members 1, uncompressed bytes 4128092, header or credential words 0, public IPv4-like strings 0
+docs/paper-sim/research/market-windows-20261128/epl-nba-windows-20261129/arsenal-city-missing-levels.json.gz: members 1, uncompressed bytes 173829, header or credential words 0, public IPv4-like strings 0
+docs/paper-sim/research/phase-zero-20261128/closing-odds.json.gz: members 1, uncompressed bytes 268678, header or credential words 0, public IPv4-like strings 0

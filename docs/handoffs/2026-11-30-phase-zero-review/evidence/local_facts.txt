@@ -1,0 +1,156 @@
+== A. range 2fc69b0560b073e05718ea335c05388872756e66..3412f874680910964edcab761467aa879254c69d
+commits: 197; on the first-parent line: 121; merges on it: 54
+first and last committer time on the first-parent line: 2026-11-28T13:18:38+00:00 .. 2026-11-29T16:20:46+00:00
+ 399 files changed, 76173 insertions(+), 51 deletions(-)
+  docs/paper-sim/research/phase-zero-20261128                39 files changed, 19689 insertions(+)
+  docs/paper-sim/research/market-windows-20261128            76 files changed, 14071 insertions(+)
+  docs/paper-sim/research/historical-replay-fx60             2 files changed, 385 insertions(+)
+  docs/paper-sim/design/fx-48                                29 files changed, 4723 insertions(+)
+  docs/paper-sim/design/fx-50                                7 files changed, 1928 insertions(+)
+  docs/paper-sim/design/fx-57                                15 files changed, 866 insertions(+)
+  docs/paper-sim/design/fx-44                                3 files changed, 496 insertions(+)
+  tools/sports_paper_handoff                                 65 files changed, 8203 insertions(+), 31 deletions(-)
+  tools/historical_replay                                    13 files changed, 3261 insertions(+)
+  tools/analysis                                             3 files changed, 658 insertions(+)
+  tools/sports_market_windows                                6 files changed, 575 insertions(+)
+  src                                                        85 files changed, 14814 insertions(+), 12 deletions(-)
+  tests                                                      25 files changed, 3237 insertions(+), 1 deletion(-)
+  docs/handoffs/2026-11-28-validation-review                 29 files changed, 3157 insertions(+)
+  DELIVERY_PLAN.md                                           1 file changed, 107 insertions(+), 5 deletions(-)
+  deploy                                                     1 file changed, 3 insertions(+), 2 deletions(-)
+source files: added 82, modified 3 (euro_soccer_store.py euro_soccer_study.py store_psycopg.py )
+the seven business packages, the peer connection and the yuan ledger (added lines): 71 files changed, 12558 insertions(+)
+fixed-window capture, calendars and assessment (added lines): 11 files changed, 2152 insertions(+)
+previous delivery b4496ac2 is an ancestor of main: yes
+AGENTS.md blob: b4d54098b7c54c06ced385c1e54644ed2f956501 (unchanged since the baseline: yes)
+unchanged in the range (number of changed paths, 0 means unchanged): gates.py+sports_paper_pricing.py+fees.py+optimize/ 0; pyproject.toml+uv.lock+scripts/ 0; .github/ files at main 0
+five-league model files compared with the pinned release eaf6e814:
+  euro_soccer_model.py identical: yes
+  euro_soccer_sources.py identical: yes
+  euro_soccer_team_news.py identical: yes
+  soccer_model.py identical: yes
+  fotmob.py identical: yes
+  optimize/metrics.py identical: yes
+  euro_soccer_report.py identical: yes
+  euro_soccer_outcomes.py identical: yes
+  euro_soccer_markets.py identical: yes
+business packages changed between the deployed business commit 63ceddf8 and the reviewed main: 0 files
+src changed between the research checkout ca81ed19 and the reviewed main: 0 files
+
+== B. the owner's replies recorded in section 91 of DELIVERY_PLAN.md (quoted lines, in order)
+  line 5123: > OD-AG、OD-AH 按推荐办，OD-M 我自己操作
+  line 5127: > 确认 OPT-4 上述口径和阈值
+  line 5145: > 同意按 90% 登记
+  line 5151: > 同意保留两侧并验证
+  line 5153: > 保留两侧，复测后合入
+  line 5161: > 保留两条链接，复验后发布
+  line 5183: > 确认 FX-50 第 91.5 节这份成稿
+
+== C. the registered scoring rule (OPT-4) as implemented
+minimum fixtures per cohort: MIN_FIXTURES = 300
+price move:     return close - entry - entry_fee - close_fee
+cohort key:         key = tuple(row[field] for field in ("league", "market", "model"))
+first report, per cohort (league, market, model, fixtures, price pairs, net move per share, joint coefficient):
+  nba, match_winner, wp-nba-ratings-20261122-v1, 35, 35, -0.0329, 1.008
+  nba, match_winner, wp-nba-v1, 40, 40, -0.03336, 2.041
+  tur, match_winner, euro-soccer-venue-lineups-20261128-v1:baseline, 1, 0, None, None
+  tur, match_winner, euro-soccer-venue-lineups-20261128-v1:context, 1, 0, None, None
+  tur, total_2_5, euro-soccer-venue-lineups-20261128-v1:baseline, 1, 1, -0.04483, None
+  tur, total_2_5, euro-soccer-venue-lineups-20261128-v1:context, 1, 1, -0.04483, None
+European increment as of 2026-11-29T15:17:49.551020Z: previews 37, forward 23, closing 23, results 20; fully paired fixtures 20; price pairs {'baseline': 20, 'context': 19}; new formal admissions 0; score groups 20
+fee facts: Gamma market feeSchedule.rate with feesEnabled=true, takerOnly=true and exponent=1. contracts checked across windows: 123; rates seen: ['0.05']
+
+== D. fixed-window capture (OPT-2)
+target: TARGET = Fraction(9, 10); registered leagues: 31
+windows: LEAD_MINUTES = {"lineup": (30, 75), "forward": (20, 30), "closing": (0, 3)}
+partial-week table as of 2026-11-29T16:12:06.009002+00:00 (collection began mid-week):
+  european_five: scheduled 39; books received lineup/forward/closing 23/26/26; complete 23/26/19; all three complete 16
+  operating_other: scheduled 1007; books received lineup/forward/closing 48/147/148; complete 2/0/2; all three complete 0
+  leagues with at least one fixture complete in all three windows: bel1 2, nor 6, por 4, scop 1, tur 3
+  selected leagues (scheduled; received l/f/c; complete l/f/c):
+    epl: 11; 9/9/8; 1/0/2
+    elc: 24; 8/8/8; 0/0/0
+    lal: 10; 5/5/5; 0/0/0
+    bun: 9; 7/7/6; 1/0/0
+    sea: 9; 4/4/5; 0/0/0
+    fl1: 9; 7/7/6; 0/0/0
+    ere: 9; 7/7/7; 0/0/0
+    nba: 51; 0/5/5; 0/0/0
+    cbb: 410; 0/58/59; 0/0/0
+    cwbb: 395; 0/34/36; 0/0/0
+    scop: 8; 6/6/6; 6/6/1
+diagnosis of the 26 operating leagues as of 2026-11-29T00:18:00+00:00:
+  sealed windows lineup/forward/closing: 29/171/172; complete: 2/0/2
+  forward windows by cause: {'quote_time_and_missing_executable_side': 96, 'quote_time_only': 3, 'missing_executable_side_only': 1, 'unverified_winner_terms_only': 43, 'unverified_winner_terms_and_quote_time': 26, 'provider_event_started_no_book': 2}
+  forward windows flagged for quote time: {'flagged_windows': 125, 'at_least_one_quote_older_than_five_minutes': 96, 'sole_time_reason_is_quote_before_window_but_within_five_minutes': 29, 'any_quote_in_future': 0}
+  football windows that are incomplete although the three-way winner and the 2.5 total are fully quoted (lineup/forward/closing): 27/30/28
+  women's college moneylines whose terms lack the normal-result clause (forward/closing windows): 69/69
+  basketball starters before tip-off: fixtures checked 97, request receipts 4362, fixtures with five verified starters on each side 0
+first complete week (from 2026-11-30): leagues 31, with fixtures 23, fixtures 944; men's and women's college basketball 362 + 347; leagues with fewer than ten fixtures among those with fixtures: 11
+capture code: a lineup window without confirmed starters is not recorded: 1x 'if slot == "lineup" and lineups is None: return False'; one record per fixture and window: 1x 'store.latest(key) is not None'
+
+== E. replay programs (FX-60)
+exports compared: 13; byte-identical: 11; different: football-archives-byte-check.json (at_utc), football-genuine-pregame.json.gz (admission_evaluated_utc)
+archive components compared: 5; byte-identical: 5
+registered five-league sources: 1637; fixture rows: 1289
+Norway price supplement: reproducible from original responses: False; curve bodies registered 32, found in the archive 0
+the five-league program reads registered bodies from the research database: 2x snapshots.read_snapshot(conn, ...); it refuses to run if a model file differs from the pin: 1x check
+
+== F. small-stake pricing and retained books (FX-57)
+deployed at 2026-11-28T13:37:37.707410+00:00; observed at 2026-11-29T14:35:03.011950+00:00: distinct raw responses 6135, formal positions since deployment 1
+first natural position: lal, opened 2026-11-29T14:24:14.766957+00:00, 52.07 yuan, entry 0.6 on best_ask, best-ask size 1520.19, capacity group sufficient, digests recomputed True
+sample raw response size (bytes): 58956, first position batch 109536
+bodies re-hashed through 2026-11-29T12:00:00+00:00: 5343, mismatches 0, missing 0
+files under docs/paper-sim/design/fx-57 and tools/sports_paper_handoff/fx57* that state a size budget or a retention period for the stored responses: 0
+
+== G. runtime in main (FX-48) and the schema baseline (FX-50)
+runtime schema inventory: tables 33, views 1, sequences 2, indexes 50, constraints 391; two reads equal: True
+runtime suite at the operating commit 63ceddf8: archived test modules 20, collected 136, passed 134, skipped 2, failed 0
+what that suite exercises: Historical flat sports-business scripts, eight registered deployed shared source hashes and their pinned project imports, migrations and research archives. The seven packaged command entrypoints have dedicated parity and separate natural business readbacks.
+where its test originals are kept (tools/sports_paper_handoff/fx48/README.md): 历史测试原件及两种完整现场镜像由本机保管
+new unit files created by the capture deployment: 0; timer definition byte-identical: True; manual starts: 0
+deploy/ diff in the range: 3 2 deploy/systemd/user/pal-euro-soccer-study.service
+
+== H. the project team's own full-suite records published in the range
+  e4a50ca6: offline 44445 passed, 523 skipped, 0 failed (exit 0); native 44875 passed, 93 skipped, 0 failed (exit 0)
+  3df88da6: offline 44519 passed, 535 skipped, 0 failed (exit 0); native 44961 passed, 93 skipped, 0 failed (exit 0)
+  7fca81ca: offline 44570 passed, 537 skipped, 1 failed (exit 1); native 45014 passed, 93 skipped, 1 failed (exit 1)
+  62a3b770: offline 44575 passed, 537 skipped, 0 failed (exit 0); native 45019 passed, 93 skipped, 0 failed (exit 0)
+  ebc17a78: offline 44595 passed, 546 skipped, 0 failed (exit 0); native 45047 passed, 93 skipped, 1 failed (exit 1)
+  04bd76b7: offline 44592 passed, 546 skipped, 0 failed (exit 0); native 45044 passed, 93 skipped, 1 failed (exit 1)
+files in the repository that contain the status board's figure 44,601 or 44601: DELIVERY_PLAN.md
+status board row: 运行提交的离线全量 44,601 项通过、546 项跳过
+
+== I. the source files added in the range: trading or credential wording, and hosts
+  lines containing private_key:   0
+  lines containing privateKey:    0
+  lines containing api_key:       0
+  lines containing apiKey:        0
+  lines containing wallet:        0
+  lines containing create_order:  0
+  lines containing post_order:    0
+  lines containing place_order:   0
+  lines containing /order:        0
+  lines containing Authorization: 0
+  lines containing Bearer:        0
+  lines containing POLY_:         0
+  lines containing passfile:      0
+  lines containing signature: 4 (all in football_evidence/lineups.py: 4, the helper _has_signature for a lineup document)
+  lines containing password: 2 (a check that refuses URLs carrying a password, and one comment)
+  hosts named in those files:
+    https://acb.com
+    https://api-live.euroleague.net
+    https://api.basketball-bundesliga.de
+    https://api.vtb-league.com
+    https://basket.staderochelais.com
+    https://polymarket.com
+    https://r.jina.ai
+    https://site.api.espn.com
+    https://www.betexplorer.com
+    https://www.championsleague.basketball
+    https://www.chorale-roanne.com
+    https://www.easycredit-bbl.de
+    https://www.euroleaguebasketball.net
+    https://www.football-data.co.uk
+    https://www.fotmob.com
+    https://www.legabasket.it

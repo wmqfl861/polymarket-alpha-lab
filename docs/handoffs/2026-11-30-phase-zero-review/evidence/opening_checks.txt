@@ -1,0 +1,16 @@
+# checked at 2026-11-29T16:56Z through the GitHub API and git ls-remote
+visibility=public private=false forks=1 default_branch=main pushed_at=2026-11-29T16:20:48Z
+main protected=false sha=3412f874680910964edcab761467aa879254c69d
+repository rulesets: 0; rules in effect on main: 0
+fork: public (owner name omitted here), last pushed 2026-11-19T03:03:24Z
+server refs: heads=177 tags=4 pull_request_heads=138 handoff_branches=32
+open pull requests: #41 #35 #34
+workflow files on main: 0; workflow runs created on or after 2026-11-26T12:00:00Z: 1
+# checked again at 2026-11-29T17:08Z
+visibility=public private=false forks=1 default_branch=main pushed_at=2026-11-29T16:20:48Z
+main protected=false sha=3412f874680910964edcab761467aa879254c69d
+repository rulesets: 0; rules in effect on main: 0
+fork: public (owner name omitted here), last pushed 2026-11-19T03:03:24Z
+server refs: heads=177 tags=4 pull_request_heads=138 handoff_branches=32
+open pull requests: #41 #35 #34
+workflow files on main: 0; workflow runs created on or after 2026-11-26T12:00:00Z: 1

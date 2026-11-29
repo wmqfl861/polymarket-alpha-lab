@@ -1,0 +1,16 @@
+## published recomputation commands run by the auditor at 3412f874 (offline, read-only)
+$ python -m tools.analysis.sports_market_benchmarks report closing-odds.json.gz | cmp - benchmark.json
+exit=0 (pipe status: 0 0)
+$ python -m tools.analysis.sports_market_benchmarks source-quality closing-odds.json.gz | cmp - market-source-quality.json
+exit=0
+$ python -m tools.analysis.sports_forward_scores forward-inputs.json | cmp - forward-scores.json
+exit=0
+$ python -m tools.analysis.sports_forward_scores forward-20261129/europe-inputs.json | cmp - forward-20261129/europe-scores.json
+exit=0
+$ python3 -I forward-20261129/replay_increment_1517.py
+    "baseline": 20,
+    "context": 19
+  },
+  "formal_groups_passing": 0
+}
+exit=0
