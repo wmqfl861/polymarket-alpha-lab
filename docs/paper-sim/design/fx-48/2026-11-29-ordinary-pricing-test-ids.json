@@ -1,0 +1,66 @@
+{
+  "observed_at_utc": "2026-11-29T01:31:54.779223+00:00",
+  "commit": "a426134ffb08737541cb27d75906c286cc512a9b",
+  "baseline_specialist_bytes_verified_against_parent": true,
+  "restored_release_sha256": "932c9c99f545dd206d52e2a7a88213d5e8115b2e6ba66ce46b01c7185ccba1ed",
+  "specialist_before_ids": [
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants0-0.42-0.05-False-news0]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.5-variants1-0.4-0.05-False-news1]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants2-0.42-0.05-False-news2]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants3-0.57-0.05-False-news3]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants4-0.55-0.05-True-news4]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants5-0.05-0.05-False-news5]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants6-0.42-0.05-False-None]"
+  ],
+  "specialist_after_ids": [
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants0-0.42-0.05-False-news0]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.5-variants1-0.4-0.05-False-news1]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants2-0.42-0.05-False-news2]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants3-0.57-0.05-False-news3]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants4-0.55-0.05-True-news4]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants5-0.05-0.05-False-news5]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants6-0.42-0.05-False-None]"
+  ],
+  "ordinary_ids": [
+    "tests/test_papersim_sports_paper_pricing.py::test_displayed_price_keeps_every_other_gate[0.63-variants0-0.42-0.05-False-news0]",
+    "tests/test_papersim_sports_paper_pricing.py::test_displayed_price_keeps_every_other_gate[0.5-variants1-0.4-0.05-False-news1]",
+    "tests/test_papersim_sports_paper_pricing.py::test_displayed_price_keeps_every_other_gate[0.63-variants2-0.42-0.05-False-news2]",
+    "tests/test_papersim_sports_paper_pricing.py::test_displayed_price_keeps_every_other_gate[0.63-variants3-0.57-0.05-False-news3]",
+    "tests/test_papersim_sports_paper_pricing.py::test_displayed_price_keeps_every_other_gate[0.63-variants4-0.55-0.05-True-news4]",
+    "tests/test_papersim_sports_paper_pricing.py::test_displayed_price_keeps_every_other_gate[0.63-variants5-0.05-0.05-False-news5]",
+    "tests/test_papersim_sports_paper_pricing.py::test_displayed_price_keeps_every_other_gate[0.63-variants6-0.42-0.05-False-None]"
+  ],
+  "exact_specialist_order_and_set_equal": true,
+  "all_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "specialist_run": "7 passed in 0.46s",
+  "specialist_entire_file_before": [
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_best_ask_requires_valid_positive_resting_size",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants0-0.42-0.05-False-news0]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.5-variants1-0.4-0.05-False-news1]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants2-0.42-0.05-False-news2]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants3-0.57-0.05-False-news3]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants4-0.55-0.05-True-news4]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants5-0.05-0.05-False-news5]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants6-0.42-0.05-False-None]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_soccer_pair_uses_displayed_ask_but_registered_research_still_requires_depth",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_ledger_estimates_simulated_units_at_displayed_ask_including_fee"
+  ],
+  "specialist_entire_file_after": [
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants0-0.42-0.05-False-news0]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.5-variants1-0.4-0.05-False-news1]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants2-0.42-0.05-False-news2]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants3-0.57-0.05-False-news3]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants4-0.55-0.05-True-news4]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants5-0.05-0.05-False-news5]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants6-0.42-0.05-False-None]",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_best_ask_requires_valid_positive_resting_size",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_soccer_pair_uses_displayed_ask_but_registered_research_still_requires_depth",
+    "tools/sports_paper_handoff/tests/test_sports_best_ask.py::test_ledger_estimates_simulated_units_at_displayed_ask_including_fee"
+  ],
+  "entire_file_membership_identical": true
+}

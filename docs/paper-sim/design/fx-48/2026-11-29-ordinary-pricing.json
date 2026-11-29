@@ -1,0 +1,45 @@
+{
+  "commit": "a426134ffb08737541cb27d75906c286cc512a9b",
+  "parent": "4487980922acf4eb6df749065cb2709690f520a1",
+  "scope": "Pure synthetic displayed-price admission contract, moved to normal collection and reused by the selected restored release.",
+  "python": "3.12.3",
+  "pytest": "9.1.1",
+  "test_selector": "test_displayed_price_keeps_every_other_gate",
+  "previous_module_collection": 9,
+  "preserved_runtime_test_module_sha256": "00ae8fed7fc4f027586caf5416e4b6fa6de519c7beecd4ee2fe6b1530763eb2f",
+  "original_and_reused_test_ast_sha256_after_backend_fixture_substitution": "0540f1b3babd4e3e888dc90bc5de41d33417f7bc02d89d14e276dc3871959d03",
+  "pre_change_runtime_original_suite": {
+    "files": 20,
+    "distinct_test_function_names": 110,
+    "exact_function_name_matches_in_default_test_directory": 0,
+    "passes_in_existing_complete_receipt": 134,
+    "existing_conditional_skips": 2
+  },
+  "pkg_source_sha256": "108cba3e7e8c0f5b31c8a48eda27df9c37f9d015335514d03a437667aa40af40",
+  "checked_restored_deployed_source_sha256": "932c9c99f545dd206d52e2a7a88213d5e8115b2e6ba66ce46b01c7185ccba1ed",
+  "combined_focused_run": {
+    "packaged_module_cases": 16,
+    "restored_deployed_release_cases": 7,
+    "passed": 23,
+    "skipped": 0,
+    "failed": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "pytest_elapsed_seconds": 2.34,
+    "isolation": "empty environment except interpreter/test settings; external sockets, DNS, subprocess launch, shell launch explicitly denied"
+  },
+  "ordinary_default_collection": {
+    "command": "python -m pytest -q -p no:cacheprovider -k test_displayed_price_keeps_every_other_gate",
+    "test_paths_supplied": false,
+    "collected": 45039,
+    "passed": 7,
+    "deselected": 45032,
+    "skipped": 0,
+    "failed": 0,
+    "errors": 0,
+    "pytest_elapsed_seconds": 493.63,
+    "exit_code": 0
+  },
+  "last_updated_utc": "2026-11-29T01:37:07.141338+00:00",
+  "specialist_and_ordinary_id_comparison": "fx48/ordinary-policy-collection.json"
+}
