@@ -1,0 +1,204 @@
+{
+  "native_66f0a0cd_disposition": "full_collection_completed_with_one_failure",
+  "native_82325347_disposition": "interrupted_incomplete_counts_apply_to_executed_tests_only",
+  "native_failure_followup": {
+    "diagnostic_environment_control": {
+      "classification": "The first diagnostic checkout used a host-specific editable path inaccessible to isolated Python; its negative import control returned 42 for ModuleNotFoundError. Binding the selected checkout inside the disposable interpreter passed the same import preflight and test on both commits.",
+      "expected_injected_child_returncode_at_assertion": 86,
+      "first_attempt_child_returncode": null,
+      "first_attempt_exit": 1,
+      "first_attempt_receipt": "single-66f0a0cd575e.json",
+      "first_attempt_stages": [
+        {
+          "outcome": "passed",
+          "stage": "setup"
+        },
+        {
+          "exception_category": "AssertionError",
+          "outcome": "failed",
+          "project_frames": [
+            {
+              "file": "tests/test_project_postgres_rotation_native.py",
+              "function": "test_rotation_failure_fairness_upgrade_restart_and_no_reclaim",
+              "line": 166
+            }
+          ],
+          "stage": "call"
+        },
+        {
+          "outcome": "passed",
+          "stage": "teardown"
+        }
+      ],
+      "import_control_receipt": "control-66f0a0cd575e.json"
+    },
+    "focused": [
+      {
+        "end_utc": "2026-11-29T04:41:14.985365+00:00",
+        "exit_code": 0,
+        "isolated_python_import_preflight_exit": 0,
+        "psycopg": "3.3.4",
+        "pytest": "9.1.1",
+        "python": "3.12.3",
+        "selected": [
+          "tests/test_project_postgres_rotation_native.py::test_rotation_failure_fairness_upgrade_restart_and_no_reclaim"
+        ],
+        "source_commit": "66f0a0cd575ea6308ef4acb459d331c69dc7cee5",
+        "stages": [
+          {
+            "outcome": "passed",
+            "stage": "setup"
+          },
+          {
+            "outcome": "passed",
+            "stage": "call"
+          },
+          {
+            "outcome": "passed",
+            "stage": "teardown"
+          }
+        ],
+        "start_utc": "2026-11-29T04:40:25.644142+00:00",
+        "test_harness_sent_signals": 0
+      },
+      {
+        "end_utc": "2026-11-29T04:41:18.027107+00:00",
+        "exit_code": 0,
+        "isolated_python_import_preflight_exit": 0,
+        "psycopg": "3.3.4",
+        "pytest": "9.1.1",
+        "python": "3.12.3",
+        "selected": [
+          "tests/test_project_postgres_rotation_native.py::test_rotation_failure_fairness_upgrade_restart_and_no_reclaim"
+        ],
+        "source_commit": "7fca81cafc8e742c35bf712ad99552b024d7180d",
+        "stages": [
+          {
+            "outcome": "passed",
+            "stage": "setup"
+          },
+          {
+            "outcome": "passed",
+            "stage": "call"
+          },
+          {
+            "outcome": "passed",
+            "stage": "teardown"
+          }
+        ],
+        "start_utc": "2026-11-29T04:40:25.474918+00:00",
+        "test_harness_sent_signals": 0
+      }
+    ],
+    "full_suite_restarted": false,
+    "live_database_access": false,
+    "observed_at_utc": "2026-11-29T04:42:24.745095+00:00",
+    "original_full_native": {
+      "counts": {
+        "errors": 0,
+        "failed": 1,
+        "passed": 44938,
+        "skipped": 93
+      },
+      "ended_utc": "2026-11-29T04:32:54+00:00",
+      "exit_code": 1,
+      "historical_isolated_python_source_preflight": true,
+      "original_cause": "not recoverable from retained fingerprint; no retained raw JUnit diagnostic",
+      "original_failure_location": null,
+      "original_failure_sha256": "cc66db6ae343d5a986ea56b8e3d77c43746c3ccdc80e98b0b344829f312e54ee",
+      "outcome_receipt_sha256": "e2161ff8e837e2e8b5502564ec2a7342e833ce3a18d024935ef354f9169375dd",
+      "receipt_sha256": "28ea04a28cf6afa9b0a4a87f0afd310abc4771f92b196c30fc028fe5885aeed8",
+      "selected_case": "test_project_postgres_rotation_native.test_rotation_failure_fairness_upgrade_restart_and_no_reclaim",
+      "sigint_delivered_once": true,
+      "source_commit": "66f0a0cd575ea6308ef4acb459d331c69dc7cee5",
+      "started_utc": "2026-11-29T01:12:43+00:00"
+    },
+    "private_test_database": "postgres (PostgreSQL) 18.6 (Ubuntu 18.6-1.pgdg24.04+2)",
+    "raw_test_output_recorded": false,
+    "source_comparisons": [
+      {
+        "checked": 58,
+        "commit": "86fd1ed2305b247d4965ef457312d9e656997e2f",
+        "differences": [],
+        "identical": true
+      },
+      {
+        "checked": 58,
+        "commit": "7fca81cafc8e742c35bf712ad99552b024d7180d",
+        "differences": [],
+        "identical": true
+      }
+    ]
+  },
+  "reason_for_interruption_request": "Superseded intermediate runs shared the production root filesystem. A single interrupt was sent to each specific test process. Its actual exit and recorded counts are reported independently.",
+  "suites": {
+    "66f0a0cd575e": {
+      "native": {
+        "counts": {
+          "errors": 0,
+          "failed": 1,
+          "passed": 44938,
+          "skipped": 93
+        },
+        "exit_code": 1,
+        "harness_exit": 1,
+        "pytest_finished_utc": "2026-11-29T04:32:54+00:00",
+        "pytest_started_utc": "2026-11-29T01:12:43+00:00",
+        "pytest_version": "9.1.1",
+        "python_version": "3.12.3",
+        "raw_receipt_sha256": "28ea04a28cf6afa9b0a4a87f0afd310abc4771f92b196c30fc028fe5885aeed8",
+        "source_commit": "66f0a0cd575ea6308ef4acb459d331c69dc7cee5"
+      },
+      "offline": {
+        "counts": {
+          "errors": 0,
+          "failed": 0,
+          "passed": 44509,
+          "skipped": 523
+        },
+        "exit_code": 0,
+        "harness_exit": 0,
+        "pytest_finished_utc": "2026-11-29T02:11:33+00:00",
+        "pytest_started_utc": "2026-11-29T01:12:35+00:00",
+        "pytest_version": "9.1.1",
+        "python_version": "3.12.3",
+        "raw_receipt_sha256": "4cbe58d60a121fd7d0ad86260f5aee9bf0fbb5d60009ec04b2c2d6284169931a",
+        "source_commit": "66f0a0cd575ea6308ef4acb459d331c69dc7cee5"
+      }
+    },
+    "82325347f275": {
+      "native": {
+        "counts": {
+          "errors": 0,
+          "failed": 0,
+          "passed": 20093,
+          "skipped": 37
+        },
+        "exit_code": 2,
+        "harness_exit": 2,
+        "pytest_finished_utc": "2026-11-29T04:20:05+00:00",
+        "pytest_started_utc": "2026-11-29T01:40:24+00:00",
+        "pytest_version": "9.1.1",
+        "python_version": "3.12.3",
+        "raw_receipt_sha256": "0f20986a6d9f7cb00e360f22366d4de22c7ab55defe6ea981fe9700c69b3553a",
+        "source_commit": "82325347f2755a1fcdeb7517184ef39cab9f73f6"
+      },
+      "offline": {
+        "counts": {
+          "errors": 0,
+          "failed": 0,
+          "passed": 44516,
+          "skipped": 523
+        },
+        "exit_code": 0,
+        "harness_exit": 0,
+        "pytest_finished_utc": "2026-11-29T02:38:50+00:00",
+        "pytest_started_utc": "2026-11-29T01:40:14+00:00",
+        "pytest_version": "9.1.1",
+        "python_version": "3.12.3",
+        "raw_receipt_sha256": "53de5be0b04a6bdf2785677f8fca932f325124d85c5fdcc0fb8244cce223e588",
+        "source_commit": "82325347f2755a1fcdeb7517184ef39cab9f73f6"
+      }
+    }
+  }
+}

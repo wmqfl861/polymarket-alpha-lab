@@ -5159,7 +5159,9 @@ OD-AG 先完成第 0 阶段，以现有模型、联赛、盘口取得证据。OD
 
 11 月 29 日的阶段 0 综合测点为 `e0f2ae543f2726cf4d2cfbefea9302d4715af4bf`，也是现有研究任务实际检出的版本。这次排队在任何测试启动前撤下。随后发现一个反例：同场两队的名称均可匹配，但一个已登记的球队编号与赛历冲突。修正在后继综合版本上接受全量测试。该版十项自检已与晚间审核基线逐字节复算一致，四个冻结夹具和闸门源码的 Git 对象相同。合并后的采集与周归档专项，离线 70 过、1 项按环境跳过，原生 71 项全过。[自检与冻结项](docs/paper-sim/research/phase-zero-20261128/frozen-checks-e0f2ae54.json) · [研究部署与专项](docs/paper-sim/research/market-windows-20261128/cup-club-identities/deployment.json)
 
-研究检出于 04:10 UTC 更新到本轮综合测试固定提交 `86fd1ed2305b247d4965ef457312d9e656997e2f`。修正后的欧冠、欧联身份匹配遇到已登记球队编号冲突会保留缺口。04:11 UTC 原定时器自然运行成功。整合专项离线 54 过、2 项原生条件跳过，原生 56 项全过。[采集现场回执](docs/paper-sim/research/market-windows-20261128/cup-club-identities/two-club-deployment.json) · [冻结项、增量检查及专项](docs/paper-sim/research/phase-zero-20261128/frozen-checks-86fd1ed2.json)
+研究检出于 04:10 UTC 更新到当时的综合实现提交 `86fd1ed2305b247d4965ef457312d9e656997e2f`。修正后的欧冠、欧联身份匹配遇到已登记球队编号冲突会保留缺口。04:11 UTC 原定时器自然运行成功。整合专项离线 54 过、2 项原生条件跳过，原生 56 项全过。[采集现场回执](docs/paper-sim/research/market-windows-20261128/cup-club-identities/two-club-deployment.json) · [冻结项、增量检查及专项](docs/paper-sim/research/phase-zero-20261128/frozen-checks-86fd1ed2.json)
+
+11 月 29 日 04:38 UTC，第 0 阶段的双套全量固定于已发布并部署的 `7fca81cafc8e742c35bf712ad99552b024d7180d`。该版给各联赛的封存表附上独立赛历、逐场三窗及其原件引用。旧版可以接受“首发窗齐全 0 场、三窗均齐全 9 场”的矛盾输入，已修正。首个完整周从 11 月 30 日起。[部署、运行与冻结项](docs/paper-sim/research/phase-zero-20261128/deployment-7fca81ca.json) · [复算命令与原件口径](docs/paper-sim/research/market-windows-20261128/closed-week-evidence.md)
 
 ### 91.5 FX-50 现有运行库结构
 
