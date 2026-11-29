@@ -40,3 +40,5 @@ env -i PATH="$fx57_pg_bin:/usr/bin:/bin" LANG=C.UTF-8 \
 ```
 
 单盘口和批量盘口用例均在留存原始响应之后读取同一成员，核对市场身份、卖一、挂量、原文 SHA-256 和批次位置。时间过早或过晚、身份错配、盘口交叉、档位信息缺失和自定义映射类型均有失败用例。来源等价检查将仓内足球前向读取函数与逐文件验过的还原产物进行全文比较。
+
+20 个归档测试模块使用 `tools/sports_paper_handoff/fx48/run_suite.py --release 2026-11-29-retained-quotes`，其余三个路径参数沿用该工具的说明。该版本签收 FX-50 受管结构和三份已修复读端的完整哈希。136 项实跑有 134 项通过、2 项因可选文本格式化环境缺失而跳过。[本次原件](../../../docs/paper-sim/design/fx-48/2026-11-29-retained-quote-runtime-suite.json)

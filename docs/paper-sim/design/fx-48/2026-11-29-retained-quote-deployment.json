@@ -1,0 +1,146 @@
+{
+  "all_nine_existing_consumers_idle_during_change": true,
+  "business_jobs_manually_started": 0,
+  "changed_managed_service_modules": [
+    "football_evidence/collect.py",
+    "football_evidence/public_data.py"
+  ],
+  "cutover_finished_utc": "2026-11-29T13:47:23.783238+00:00",
+  "cutover_started_utc": "2026-11-29T13:47:22.822801+00:00",
+  "installed_main_checkout": "63ceddf8a56f0424a33c615e8e979e04fa2ec7cf",
+  "managed_entry_configuration": {
+    "basketball-scan": {
+      "adapter_ast_equal_except_revision_and_checkout": true,
+      "new_adapter_sha256": "28f2517f4692a0a5a2dc8585b0251dd0d8392a64e1d082f4861ba3b4c9e8d02f",
+      "new_override_sha256": "31360f77ade70c5b3e411f1dbe481a00e6553399bc0b1d7a6ab2bd648e33009f",
+      "original_adapter_sha256": "858ddd74d80a15d3c3a5ebe0decfb2a4cb9818a152dc249084c84b59a1d4beba",
+      "original_override_sha256": "89ce877d0842fd2e6fd5f73ed2cfc5a00b4a8d2c976edcd4cbf36d2a930657a4",
+      "paired_original_and_deployed_check_database": {
+        "read_only": true,
+        "state": "ready",
+        "tables_verified": 9
+      },
+      "temporary_systemd_unit_new_and_rollback_verified": true
+    },
+    "basketball-study": {
+      "adapter_ast_equal_except_revision_and_checkout": true,
+      "new_adapter_sha256": "50e7e75ba35bf117b384552b1bb6fc50e27b126ecc4ae1ed9b8b5e4c6876ea50",
+      "new_override_sha256": "1d2f8715c7714e79fd846122c5b851e83ef9a6d5116381630fb1dd11b303a02a",
+      "original_adapter_sha256": "f71fe26a92bf24a412631d295834d49bc3bfbd0aa87440c6d3ab4ab50710a8d5",
+      "original_override_sha256": "0eb96aa2522a641cc8dddbf1e21ca192bd825686af24db76bc18ae90a61c488c",
+      "paired_original_and_deployed_check_database": {
+        "read_only": true,
+        "state": "ready",
+        "tables_verified": 2,
+        "write_privileges_verified": true
+      },
+      "temporary_systemd_unit_new_and_rollback_verified": true
+    },
+    "football-admission": {
+      "adapter_ast_equal_except_revision_and_checkout": true,
+      "new_adapter_sha256": "4fe53a5e337440cbee122a5fe0df9350b06404cd1446c7be46e6e006d1c88a10",
+      "new_override_sha256": "4d740167c7a8647d502946b1069481fc9e42245e367ac884d1fc47a374af48aa",
+      "original_adapter_sha256": "008f9b5f642a914f19e02cb72b7876d0437bb4cd061981dfe59a3e2525d27512",
+      "original_override_sha256": "ba47db6a44be79bfa83b3ee1e8644b713bec8939443936779bebcd5c3d527741",
+      "paired_original_and_deployed_check_database": {
+        "read_only": true,
+        "registered_managed_ledger_present": false,
+        "state": "ready",
+        "tables_verified": 8
+      },
+      "temporary_systemd_unit_new_and_rollback_verified": true
+    },
+    "football-evidence": {
+      "adapter_ast_equal_except_revision_and_checkout": true,
+      "new_adapter_sha256": "27b701bfcd99d9c14b0037c5f07a694c45fa1fd449921ecdd8d8d966bdc4cab4",
+      "new_override_sha256": "b7b7b8db3c59ac10ecf62be9807b14387682425d760edc501b05c20d7deeb666",
+      "original_adapter_sha256": "73e47fd9c990b94dcd2136c91d27cd8490603032a726064520ea1029672143a7",
+      "original_override_sha256": "49a0856736adc46b661f7a6c664ac0d37105792b7a4d867c2d4d56896f6abd58",
+      "paired_original_and_deployed_check_database": {
+        "state": "ready",
+        "task": "evidence"
+      },
+      "temporary_systemd_unit_new_and_rollback_verified": true
+    },
+    "football-scan": {
+      "adapter_ast_equal_except_revision_and_checkout": true,
+      "new_adapter_sha256": "a2fa3313116db82b60d2358dd055703c7c32972263627d22999f6cb6134fd8df",
+      "new_override_sha256": "238b135cc7d1cb47db7dd2035d9577e6b5bae98c9677233c966b913023acebba",
+      "original_adapter_sha256": "04c9b8a5dc8514eb20018f01c65efb667dd33670d689064d8e300763d9d4a6bd",
+      "original_override_sha256": "f69a627737d014537f7fe7305e74f244e3c2b32b5cd4331bd4aedd9bc7aba978",
+      "paired_original_and_deployed_check_database": {
+        "state": "ready",
+        "task": "scan"
+      },
+      "temporary_systemd_unit_new_and_rollback_verified": true
+    },
+    "football-study": {
+      "adapter_ast_equal_except_revision_and_checkout": true,
+      "new_adapter_sha256": "dbca40bd3a5de4b39e34353e76d378381f89ecbffe493e43a66a2fb48d975daa",
+      "new_override_sha256": "dbd6e6973a9a06a5e071bc16c30acfb945807a9c426f3930b48cf972e1d449e7",
+      "original_adapter_sha256": "fe589f0a7ef4ef75e41b22b644178fdb3ab74598ab0b3d15f97e6c7bc59eb694",
+      "original_override_sha256": "df43effffa0b9ba9e249589dca6441dcef70925475a1da6ee132921916e0dd5f",
+      "paired_original_and_deployed_check_database": {
+        "domestic_protocol_verified": true,
+        "read_only": true,
+        "registered_archives_verified": 5,
+        "state": "ready",
+        "write_privileges_verified": true
+      },
+      "temporary_systemd_unit_new_and_rollback_verified": true
+    },
+    "settlement": {
+      "adapter_ast_equal_except_revision_and_checkout": true,
+      "new_adapter_sha256": "72ce9d12f80488e2fa47a292c68b920ebe63177c40a3a09b58bc633cc8486634",
+      "new_override_sha256": "6462100c47d667e9e55eac00e103a7b259e93fedc21687790876d3f6f0ffc16e",
+      "original_adapter_sha256": "2b12b3b29c31af2050f0627443866dc3dad453d8e13ab2dcf753d3188b28926b",
+      "original_override_sha256": "9a698d3415513285246f303317573a5b3c3536dedb4eda1f6ed7a9c00719bc5e",
+      "paired_original_and_deployed_check_database": {
+        "existing_account_bound": true,
+        "indexes_verified": 3,
+        "read_only": true,
+        "state": "ready",
+        "tables_verified": 13
+      },
+      "temporary_systemd_unit_new_and_rollback_verified": true
+    }
+  },
+  "managed_instances": 7,
+  "new_services": 0,
+  "operating_quote_readers": {
+    "basketball_feed.py": {
+      "from_sha256": "509e01e87cc82f04946987c907cabdfe8edafa04b4f238845a837d0427853071",
+      "to_sha256": "ac1d098406aa5d1e6eeafe0b5a8ac0033b751324f6d220f501660289858d3e2c"
+    },
+    "football_feed.py": {
+      "from_sha256": "023692e280bf21bdc6df501e4df51955daed516a6ac5229693c308c1417cd19f",
+      "to_sha256": "d1e6e71c0218e35dd2a6f6703339c5154d147e27cb49ac920566b2679ef177cb"
+    },
+    "football_forward.py": {
+      "from_sha256": "0ffc839333258cfff5e54def9eb29341ea45edbef7feabb29b0e125c26f48b38",
+      "to_sha256": "1959c0a24725504aa75fcc11b92c198e8466fee259f8796ef6261f2b70c288e2"
+    }
+  },
+  "original_runtime_handoff": "docs/paper-sim/design/fx-48/2026-11-29-common-checkout.json",
+  "paused_or_new_timers": 0,
+  "previous_checkout": "04bd76b793133aeae1fa7f1b51ab7d49f07d0bdb",
+  "published_release_directory": "tools/sports_paper_handoff/fx57_retained/",
+  "rehearsal": {
+    "inflight_process": {
+      "new_child_read_target_bytes": true,
+      "old_inflight_child_delayed_import_read_old_bytes": true
+    },
+    "isolated_and_production_path_checks_complete": true,
+    "public_restorer_output_sha256": {
+      "basketball_feed.py": "ac1d098406aa5d1e6eeafe0b5a8ac0033b751324f6d220f501660289858d3e2c",
+      "football_feed.py": "d1e6e71c0218e35dd2a6f6703339c5154d147e27cb49ac920566b2679ef177cb",
+      "football_forward.py": "1959c0a24725504aa75fcc11b92c198e8466fee259f8796ef6261f2b70c288e2"
+    },
+    "same_database": {
+      "both_transactions_repeatable_read_and_read_only": true,
+      "business_counts_and_cache_in_shared_snapshot_match": true,
+      "same_database_postgres_snapshot_imported": true
+    }
+  },
+  "timer_schedules_changed": 0
+}

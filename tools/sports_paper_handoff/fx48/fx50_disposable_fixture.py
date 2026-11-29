@@ -97,11 +97,17 @@ _active = None
 
 
 @contextmanager
-def isolated_runtime(runtime, fixture_root):
+def isolated_runtime(runtime, fixture_root, *, retained_quotes=False):
     global _active
     registered = json.loads((FX50 / "ordinary" / "operating-sha256.json").read_bytes())["files"]
-    for name, variants in registered.items():
-        if sha256((runtime / name).read_bytes()).hexdigest() != variants["after"]:
+    expected = {name: variants["after"] for name, variants in registered.items()}
+    if retained_quotes:
+        release = FX50.parent / "fx57_retained"
+        for line in (release / "after.sha256").read_text().splitlines():
+            digest, name = line.split()
+            expected[name] = digest
+    for name, digest in expected.items():
+        if sha256((runtime / name).read_bytes()).hexdigest() != digest:
             raise ValueError(f"registered runtime digest mismatch for {name}")
     _active = FixtureClusters(fixture_root)
     sys.addaudithook(_active.observe_initdb)

@@ -20,3 +20,5 @@
 ```bash
 PYTHONPATH=src python3 -B docs/paper-sim/design/fx-57/verify_retained_quote_batches.py
 ```
+
+修复于 11 月 29 日 13:47:23 UTC 在七个足篮业务入口生效，业务检出为 `63ceddf8`。首个实时样本来自一场西甲比赛。切换后前五分钟内，同一方向在四个自然评估轮都读到卖一 0.60，该价挂量 10,174.12。每轮都从各自的原文核对了整批和成员两个 SHA-256、市场及方向。四轮都记录首发未确认，正式推荐和模拟单均为 0。[安装回执](../fx-48/2026-11-29-retained-quote-deployment.json) · [现场原文和时间](2026-11-29-first-natural-quote.json)

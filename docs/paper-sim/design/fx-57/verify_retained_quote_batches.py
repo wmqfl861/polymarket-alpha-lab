@@ -6,6 +6,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
+from polymarket_alpha_lab.papersim.basketball_study.book_archive import RetainedBook
 from polymarket_alpha_lab.papersim.football_evidence import collect as forward
 from polymarket_alpha_lab.papersim.store_psycopg import connect_sports_paper_peer
 
@@ -64,9 +65,13 @@ def replay(connection, case):
         raise ValueError("The batch differs from the one registered at capture time")
 
     directions, observations = Counter(), Counter()
-    for book in body:
+    for index, book in enumerate(body):
         token = book["asset_id"]
-        quote = forward._quote(contracts[token], token, book, received, kickoff, first - forward.feed.BOOK_AGE)
+        earliest = first - forward.feed.BOOK_AGE
+        retained = RetainedBook(book, response["response_sha256"], index)
+        quote = forward._quote(contracts[token], token, retained, received, kickoff, earliest)
+        if quote != forward._quote(contracts[token], token, book, received, kickoff, earliest):
+            raise ValueError("Retained and decoded copies of the same book produced different quotes")
         if quote is None:
             source_time = forward.feed.pm._parse_order_book(token, book).book_observed_at
             if source_time is not None and received - forward.feed.BOOK_AGE <= source_time <= received:

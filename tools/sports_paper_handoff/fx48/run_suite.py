@@ -68,12 +68,14 @@ def main():
     parser.add_argument("--runtime-scripts", type=Path, required=True)
     parser.add_argument("--original-runtime-path", type=Path, required=True,
                         help="absolute script directory spelled in the original test files")
-    parser.add_argument("--release", choices=["2026-11-27", "2026-11-28-deployed", "2026-11-29-schema-managed"],
+    parser.add_argument("--release", choices=["2026-11-27", "2026-11-28-deployed", "2026-11-29-schema-managed",
+                                               "2026-11-29-retained-quotes"],
                         required=True)
     args = parser.parse_args()
     runtime = args.runtime_scripts.resolve(strict=True)
     manifest = json.loads((HERE / "test-files.json").read_text())
-    managed = args.release == "2026-11-29-schema-managed"
+    retained_quotes = args.release == "2026-11-29-retained-quotes"
+    managed = args.release == "2026-11-29-schema-managed" or retained_quotes
     deployed = args.release != "2026-11-27"
     expected_key = "deployed_sha256" if deployed else "corrected_sha256"
     with TemporaryDirectory(prefix="fx48-suite-") as directory:
@@ -98,7 +100,7 @@ def main():
             sys.path.insert(0, str(HERE.parents[2]))
             from fx50_disposable_fixture import isolated_runtime
 
-            isolation = isolated_runtime(runtime, Path.home() / "test-sandbox" / "tmp")
+            isolation = isolated_runtime(runtime, Path.home() / "test-sandbox" / "tmp", retained_quotes=retained_quotes)
         source_location = str(args.original_runtime_path)
         for item in manifest:
             test = work / item["path"]

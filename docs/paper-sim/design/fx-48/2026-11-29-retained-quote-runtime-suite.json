@@ -1,0 +1,37 @@
+{
+  "archived_test_modules": 20,
+  "corrected_release": {
+    "collected": 136,
+    "counts": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 134,
+      "skipped": 2
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-11-29T13:57:22.250636+00:00",
+    "optional_text_formatter_environment_skips": 2,
+    "postgresql": "postgres (PostgreSQL) 18.6 (Ubuntu 18.6-1.pgdg24.04+2)",
+    "private_network_namespace": true,
+    "pytest": "9.1.1",
+    "python": "3.12.3",
+    "receipt_sha256": "34a5a913c4de1255452cf3f9c1183cfd78ce76f89624e643e18998c33218135f",
+    "registered_source_sha256_checks": "The original schema-managed and retained-quote releases each accept their own registered source set. Replacing any one of the three repaired readers with modified bytes was rejected.",
+    "started_utc": "2026-11-29T13:55:44.487154+00:00",
+    "test_harness_files_sha256": {
+      "fx50_disposable_fixture.py": "4c11d011d8f5355db5b9a17ce4fe95fd3d79bd9c044f9afd76d35e0a2b66483e",
+      "run_suite.py": "47b07d056c532af06b2a917b28faedf56860cf553259cf49fbdd22c29b9d7eb2"
+    }
+  },
+  "initial_attempt": {
+    "cause": "The schema-managed release verifies the earlier football_forward.py. It correctly refused the newly installed quote-reader hash before pytest collection.",
+    "exit_code": 1,
+    "pytest_tests_collected": 0,
+    "receipt_sha256": "cc95a2a0a23fe56f13df78897b5ef42efa0f1e148c2a3b9310fb3493369f10ba",
+    "utc_end": "2026-11-29T13:52:05.595230+00:00",
+    "utc_start": "2026-11-29T13:52:04.375687+00:00"
+  },
+  "operating_commit": "63ceddf8a56f0424a33c615e8e979e04fa2ec7cf",
+  "registered_business_source_files_verified": 10,
+  "release": "2026-11-29-retained-quotes"
+}
