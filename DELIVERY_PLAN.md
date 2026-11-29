@@ -10,13 +10,13 @@
 
 11 月 24 日审核的后续处置、两个 P1 的现场缺项、市场准备原生回归和 M2 实测见[11 月 26 日修复进展](docs/paper-sim/design/optimizer-phase1/2026-11-26/audit-followup.md)。
 
-## 状态板（2026-11-28）
+## 状态板（2026-11-29）
 
 | 工作 | 已有证据 | 待完成 |
 | --- | --- | --- |
 | 优化线第一阶段 | [第一阶段交接书](docs/handoffs/2026-11-19-optimizer-phase1.md)已合入。NBA v2 唯一一次正式运行完成 4,811 个试验，终态为没有更好的。 | 第二阶段依赖 M2 切换后的真实扫描和连续周报。 |
 | M2 | FX-47、FX-40 已在主线。B1 和定时取价在隔离原生库读回同一份盘口时效登记。D1 两条运行命令已拒绝类型错误的授权字段，冻结模块 80 项用例通过。[时效登记](docs/paper-sim/design/fx-44/2026-11-26-book-age-registration.json) · [D1 回执](docs/paper-sim/design/fx-44/2026-11-26-d1-authorization-and-execution.json) | 四个历史案例完整原件为 0/4，合格并跑日为 0/7。冻结旧侧待接按登记方案验证过的隔离执行器，正式项目实例及自然 D1 调度待定位。FX-44 生效时须封存当时实际的旧队列成员。标准 F 从真实切换日期起算 30 天。[现场清点](docs/paper-sim/design/fx-44/2026-11-26-book-age-policy-custody.json) |
-| 足篮运行层 | 11 月 27 日登记的 22 个失败用例均已通过。候选和已部署版本的运行层套件各有 134 项通过、2 项按原有条件跳过。[两版套件回执](docs/paper-sim/design/fx-48/2026-11-28-runtime-suite.json) | FX-50 已实读 33 张表的结构。运行层整套纳管和数据库接管仍待完成。[结构读回](docs/paper-sim/design/fx-50/2026-11-29-schema-inventory.json)范围见第 90 节。 |
+| 足篮运行层 | FX-50 已接管原有 33 张业务表。接管前后业务定义逐字节相同，迁移台账 1 条、待应用 0 条。`3df88da6` 的运行层 136 个原测试全部收集，134 项通过、2 项按原条件跳过。[生产基线](docs/paper-sim/design/fx-50/2026-11-29-production-baseline.json) · [逐项回归](docs/paper-sim/design/fx-50/2026-11-29-business-runtime-regression.json) | 七个普通定时任务使用的整套工作目录还有待按 FX-48 切换为 `main` 的检出。八份已切换的共享业务源码及其提交号见第 91.5 节。[现场读回](docs/paper-sim/design/fx-50/2026-11-29-business-entrypoint-deployment.json) |
 | 人民币小额模拟定价 | FX-57 于 11 月 28 日 13:37 UTC 部署，按机主确认的卖一价入账，留存盘口原文、摘要和挂量。11 月 29 日 00:18 UTC 从库中逐份重算 3,454 个响应的 SHA-256，全部吻合。[部署回执](docs/paper-sim/design/fx-57/2026-11-28-evening-deployment.json) · [独立读回](docs/paper-sim/design/fx-57/2026-11-29-retention-readback.json) | 截至本次读回，正式模拟单新增 0 笔。首单到达后核对其卖一、挂量、容量分组和对应的原文。 |
 | 欧洲五联赛 | 11 月 28 日启动 0 元影子研究。11 月 29 日 00:18 UTC 已有 9 场的三个时点均取得同批完整盘口。[部分周读回](docs/paper-sim/research/market-windows-20261128/partial-week-readback-20261129.json) | 按第 91.3 节逐联赛验收两个完整 UTC 周。球队和新闻模型、研究库及暂停方法见第 89 节。 |
 | 公开仓库及访问限制 | 两个连接池已限制。登录服务已关闭口令认证，第二条数据库入口限制已提前到容器端口发布前加载。现场生效配置和每处一次外测见第 84.2.4 节。 | 机主本人设置分支保护。 |

@@ -14,7 +14,7 @@
 
 运行层候选和已部署版的独立完整套件各有 134 项通过、2 项按已有条件跳过。7 个卖一价准入用例现已纳入项目默认测试收集，原专项的 10 个测试 ID 全部保留。[默认和专项实测](../../design/fx-48/2026-11-29-ordinary-pricing.json) · [原测试 ID 对照](../../design/fx-48/2026-11-29-ordinary-pricing-test-ids.json)
 
-FX-50 在 11 月 29 日 02:59 UTC 登记一条生产基线。33 张业务表的完整定义接管前后均为 37,482 字节，逐字节相同，独立只读回执确认台账只有这条记录。03:11 UTC 切换了 8 个业务模块，九个旧建表入口改为核对现有结构。[接管与复核](../../design/fx-50/2026-11-29-production-baseline.json) · [业务源码现场读回](../../design/fx-50/2026-11-29-business-entrypoint-deployment.json)
+FX-50 在 11 月 29 日 02:59 UTC 登记一条生产基线。33 张业务表的完整定义接管前后均为 37,482 字节，逐字节相同，独立只读回执确认台账只有这条记录。03:11 UTC 切换了 8 个业务模块，九个旧建表入口改为核对现有结构。切换版本 `3df88da6` 在 PostgreSQL 18.6 复跑了运行层原有的 136 项测试。134 项通过，2 项沿用原环境条件跳过，0 失败、0 错误。首次因测试夹具提前创建账表而失败的 3 项及其复测结果均已保留。[接管与复核](../../design/fx-50/2026-11-29-production-baseline.json) · [业务源码现场读回](../../design/fx-50/2026-11-29-business-entrypoint-deployment.json) · [逐项回归和复跑方法](../../design/fx-50/2026-11-29-business-runtime-regression.json)
 
 M2 的 9 个本机项目定时器均已触发，正式 D1 入口命中为 0。登记的四个历史案例仍缺独立原件，合格并跑日为 0/7。[运行层套件](../../design/fx-48/2026-11-28-runtime-suite.json) · [运行库结构](../../design/fx-50/2026-11-29-schema-inventory.json) · [M2 现场读回](../../design/fx-44/2026-11-29-d1-field-readback.json)
 
