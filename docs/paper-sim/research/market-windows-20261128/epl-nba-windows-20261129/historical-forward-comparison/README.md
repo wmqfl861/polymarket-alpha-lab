@@ -17,3 +17,5 @@ python3 -I replay_epl_forward_sample.py
 ```
 
 预期三列合格场数依次为 0、2、1。28 份运行原件中 14 份通过。压缩包的 SHA-256 为 `afbbf5d63dcc44ed8b9ef82eb358547600508df496997b1a4d1dfce03d80baf8`。[原件和条款摘录](epl-forward-sample-20261128.json.gz) · [离线复算程序](replay_epl_forward_sample.py)
+
+按相同方法复核当时其余五场英超比赛。中点后的首批里，满足时间要求的方向从 154/250 增至 246/250。五场的球队进球数盘口仍缺买边或卖边，完整场数为 0/5。[五场逐项复算及原件](heldout.md)
