@@ -1,0 +1,25 @@
+{
+  "completed_full_suite": false,
+  "counts_for_executed_portion_only": {
+    "errors": 0,
+    "failed": 0,
+    "passed": 20230,
+    "skipped": 42
+  },
+  "exit_code": 2,
+  "harness_exit": 2,
+  "postgres_software_directory_provided": true,
+  "postgres_version": "postgres (PostgreSQL) 18.6 (Ubuntu 18.6-1.pgdg24.04+2)",
+  "profile": "native",
+  "pytest_finished_utc": "2026-11-29T03:42:24+00:00",
+  "pytest_started_utc": "2026-11-29T00:37:22+00:00",
+  "pytest_version": "9.1.1",
+  "python_version": "3.12.3",
+  "reason": "A superseded intermediate run received one SIGINT to its isolated pytest process to preserve storage for the newer full measurements. The original runner handled interruption and disposed of its temporary instance.",
+  "runner_sha256": "87367cc51d252b1802bc7528c2335aecbf7af611f946b7c78c97e909eecad8c2",
+  "shutdown_receipt_sha256": "fe2035a71530e7fdb467fe279491e892075a9dde1a025f30e200c489b3c5530a",
+  "source_commit": "94c8b30336fc3d3d913ce1dac0691224de453ebc",
+  "source_receipt_sha256": "6a264b35f52480aabeb9746e8c148589da408b7bf075fd3ebf72704f5a03e18c",
+  "status": "INTERRUPTED_INCOMPLETE",
+  "temporary_junit_xml_retained": false
+}
