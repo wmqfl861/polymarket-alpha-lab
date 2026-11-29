@@ -1,0 +1,78 @@
+{
+  "business_sources_matching": 8,
+  "catalog_checks_executed_read_only": 9,
+  "cutover_utc": "2026-11-29T03:11:00.555085+00:00",
+  "deployed_main_commit": "3df88da67e68fcd9dfeb0f93e47523d194aee362",
+  "enabled_and_active_timers_at_last_readback": 7,
+  "manual_starts": 0,
+  "observations": [
+    {
+      "observed_utc": "2026-11-29T03:12:20.329566+00:00",
+      "per_service_observation_sha256": "d95b7190c7a02372e9f9a2bfb71257fa584e2dd623e47d0d991507f5837f8cb9",
+      "public_observation_sha256": "4a38d2235231b7a8c73dec998cd0269d64dfbac6c0f0a095aba6118298d40463"
+    },
+    {
+      "observed_utc": "2026-11-29T03:31:56.756461+00:00",
+      "per_service_observation_sha256": "8f5c50d014149ff46d217953a6211d05f47d85b11cb48b5ea154118bc4d605e9",
+      "public_observation_sha256": "f0a67511f3e7ae1254230a5f884c08f7baa590af3bfa12741f84307c6a44599a"
+    },
+    {
+      "observed_utc": "2026-11-29T04:05:41.134935+00:00",
+      "per_service_observation_sha256": "64b2a6f9559e96df5bfb9e6e9fc545d6fdd56401f3cce1170aa8a7755c832f65",
+      "public_observation_sha256": "fab6480aeab74ae15836b6037eedca3f255c2c5c3fde27596c3eb8af4cdebb15"
+    }
+  ],
+  "readback_utc": "2026-11-29T04:05:41.134935+00:00",
+  "successfully_observed_business_roles": {
+    "basketball_scan": {
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T03:28:30+00:00",
+      "observation_sha256": "8f5c50d014149ff46d217953a6211d05f47d85b11cb48b5ea154118bc4d605e9",
+      "started_utc": "2026-11-29T03:28:00+00:00",
+      "triggered_utc": "2026-11-29T03:28:00+00:00"
+    },
+    "basketball_study": {
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T04:04:33+00:00",
+      "observation_sha256": "64b2a6f9559e96df5bfb9e6e9fc545d6fdd56401f3cce1170aa8a7755c832f65",
+      "started_utc": "2026-11-29T04:04:20+00:00",
+      "triggered_utc": "2026-11-29T04:04:20+00:00"
+    },
+    "football_admission": {
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T03:24:03+00:00",
+      "observation_sha256": "8f5c50d014149ff46d217953a6211d05f47d85b11cb48b5ea154118bc4d605e9",
+      "started_utc": "2026-11-29T03:24:00+00:00",
+      "triggered_utc": "2026-11-29T03:24:00+00:00"
+    },
+    "football_evidence": {
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T03:12:13+00:00",
+      "observation_sha256": "d95b7190c7a02372e9f9a2bfb71257fa584e2dd623e47d0d991507f5837f8cb9",
+      "started_utc": "2026-11-29T03:12:12+00:00",
+      "triggered_utc": "2026-11-29T03:12:12+00:00"
+    },
+    "football_scan": {
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T03:31:00+00:00",
+      "observation_sha256": "8f5c50d014149ff46d217953a6211d05f47d85b11cb48b5ea154118bc4d605e9",
+      "started_utc": "2026-11-29T03:30:00+00:00",
+      "triggered_utc": "2026-11-29T03:30:00+00:00"
+    },
+    "football_study": {
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T03:12:03+00:00",
+      "observation_sha256": "d95b7190c7a02372e9f9a2bfb71257fa584e2dd623e47d0d991507f5837f8cb9",
+      "started_utc": "2026-11-29T03:12:00+00:00",
+      "triggered_utc": "2026-11-29T03:12:00+00:00"
+    },
+    "sports_settle": {
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T03:11:45+00:00",
+      "observation_sha256": "d95b7190c7a02372e9f9a2bfb71257fa584e2dd623e47d0d991507f5837f8cb9",
+      "started_utc": "2026-11-29T03:11:43+00:00",
+      "triggered_utc": "2026-11-29T03:11:43+00:00"
+    }
+  },
+  "unobserved_roles": []
+}

@@ -5157,11 +5157,13 @@ OD-AG 先完成第 0 阶段，以现有模型、联赛、盘口取得证据。OD
 
 两套测试在已发布的 `e4a50ca6d1ec1c0cd560fbfd1760b2a58490657f` 运行。2026-11-28 UTC 的离线运行用时 1:01:09，44,445 通过、523 跳过，未提供 PostgreSQL 软件目录。原生运行用时 2:58:50，44,875 通过、93 跳过。两套均为 0 失败、0 错误，退出码 0。原生数据库为隔离的 PostgreSQL 18.6。此测点早于三项篮球赛历的合并。[版本、时间和完整回执](docs/paper-sim/research/phase-zero-20261128/full-tests-e4a50ca6.json)
 
-11 月 29 日的阶段 0 综合测点为 `e0f2ae543f2726cf4d2cfbefea9302d4715af4bf`，也是现有研究任务实际检出的版本。两套全量独立排队，各自在同类前序运行结束后启动。该版十项自检已与晚间审核基线逐字节复算一致，四个冻结夹具和闸门源码的 Git 对象相同。合并后的采集与周归档专项，离线 70 过、1 项按环境跳过，原生 71 项全过。[自检与冻结项](docs/paper-sim/research/phase-zero-20261128/frozen-checks-e0f2ae54.json) · [研究部署与专项](docs/paper-sim/research/market-windows-20261128/cup-club-identities/deployment.json)
+11 月 29 日的阶段 0 综合测点为 `e0f2ae543f2726cf4d2cfbefea9302d4715af4bf`，也是现有研究任务实际检出的版本。这次排队在任何测试启动前撤下。随后发现一个反例：同场两队的名称均可匹配，但一个已登记的球队编号与赛历冲突。修正在后继综合版本上接受全量测试。该版十项自检已与晚间审核基线逐字节复算一致，四个冻结夹具和闸门源码的 Git 对象相同。合并后的采集与周归档专项，离线 70 过、1 项按环境跳过，原生 71 项全过。[自检与冻结项](docs/paper-sim/research/phase-zero-20261128/frozen-checks-e0f2ae54.json) · [研究部署与专项](docs/paper-sim/research/market-windows-20261128/cup-club-identities/deployment.json)
+
+研究检出于 04:10 UTC 更新到本轮综合测试固定提交 `86fd1ed2305b247d4965ef457312d9e656997e2f`。修正后的欧冠、欧联身份匹配遇到已登记球队编号冲突会保留缺口。04:11 UTC 原定时器自然运行成功。整合专项离线 54 过、2 项原生条件跳过，原生 56 项全过。[采集现场回执](docs/paper-sim/research/market-windows-20261128/cup-club-identities/two-club-deployment.json) · [冻结项、增量检查及专项](docs/paper-sim/research/phase-zero-20261128/frozen-checks-86fd1ed2.json)
 
 ### 91.5 FX-50 现有运行库结构
 
-11 月 29 日 00:31 UTC，两次独立的只读、可重复读事务从 PostgreSQL 18 的系统目录读回足篮运行库结构。运行范围有 33 张表、1 个视图、2 个序列、50 个索引、391 项约束。每次使用同一 SQL，表、列定义、默认值、约束、索引、序列定义、视图和用户触发器的排序摘要一致。复算时以现有只读连接开启可重复读事务，令事务的 `search_path` 为 `pg_catalog`，再执行登记的 SQL。业务数据、对象所有者和授权不在这项结构摘要之内。路线 A 的完整结构导出、基线迁移与迁移台账尚待办理。[查询](tools/sports_paper_handoff/fx50/schema-inventory.sql) · [两次只读原件](docs/paper-sim/design/fx-50/2026-11-29-schema-inventory.json)
+11 月 29 日 00:31 UTC，两次独立的只读、可重复读事务从 PostgreSQL 18 的系统目录读回足篮运行库结构。运行范围有 33 张表、1 个视图、2 个序列、50 个索引、391 项约束。每次使用同一 SQL，表、列定义、默认值、约束、索引、序列定义、视图和用户触发器的排序摘要一致。复算时以现有只读连接开启可重复读事务，令事务的 `search_path` 为 `pg_catalog`，再执行登记的 SQL。业务数据、对象所有者和授权不在这项结构摘要之内。此处为接管前的目录清点，完整结构与事务台账见本节 02:59 UTC 的回执。[查询](tools/sports_paper_handoff/fx50/schema-inventory.sql) · [两次只读原件](docs/paper-sim/design/fx-50/2026-11-29-schema-inventory.json)
 
 机主在 §84.2.1 选择路线 A，§90 保留对铁律例外的逐次确认。2026-11-29 02:33 UTC（本机会话收取时间）收到机主对下列成稿的答复。
 
@@ -5174,3 +5176,6 @@ OD-AG 先完成第 0 阶段，以现有模型、联赛、盘口取得证据。OD
 2026-11-29 02:59:12 UTC，已使用 `main` 提交 `fa36fe99` 在现有足篮模拟运行库登记基线。写事务仅创建专用迁移命名空间、台账和一条记录。接管前后的独立只读事务导出 33 张业务表、1 个视图和 2 个序列的完整定义，两次均为 37,482 字节，逐字节相同。SHA-256 为 `5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4`。独立读回核对了基线名、SQL 哈希、目录摘要、清单条目哈希及原登记时间，台账共 1 条，待应用 0 条。接管工具沿用了现行连接函数对本机通道、目录权限、角色、数据库、数据与套接字目录和网络监听状态的核验。普通业务入口的旧建表分支另按现场部署结果登记。[基线与后续迁移用法](tools/sports_paper_handoff/fx50/adoption.md) · [现场写入与独立前后读回](docs/paper-sim/design/fx-50/2026-11-29-production-baseline.json) · [并发、回滚和专项测试](docs/paper-sim/design/fx-50/2026-11-29-adoption-rehearsal.json)
 
 2026-11-29 03:11 UTC 已按 `main` 发布版本 `3df88da6` 切换 8 份共享业务源码。九个原先可能建表、建索引或建视图的业务函数改为读取已登记的目录对象，缺项即返回错误。逐文件核对切换前 8 份原件和切换后 8 份候选。新连接模块再次读回同一条基线和相同的完整业务定义；独立只读检查实际执行九组目录查询，核对其使用的 32 张表、1 个视图、13 个索引。03:12 UTC 七个普通业务定时器均已启用，足球证据、足球研究、足篮结算三项已自然运行成功，其余四项当时尚未观察到切换后运行。FX-48 的整套服务检出另行登记。历史窗口的文件归档继续按本计划“固定窗口的遗留文件”条目保存。[现场切换与隔离回退](docs/paper-sim/design/fx-50/2026-11-29-business-entrypoint-deployment.json) · [完整差异、校验清单及复跑命令](tools/sports_paper_handoff/fx50/ordinary/README.md)
+
+
+04:05 UTC 第三次只读核对确认，八份业务文件仍与登记版本相符。切换后，七个启用的业务定时器均已自然触发并成功退出。最后一项篮球研究从 04:04:20 运行到 04:04:33 UTC，同一时段生成一条当日研究记录。独立查询只读了数量与记录时间。[七个定时器的触发与退出](docs/paper-sim/design/fx-50/2026-11-29-seven-natural-runs.json) · [篮球研究记录读回](docs/paper-sim/design/fx-50/2026-11-29-basketball-study-row.json)

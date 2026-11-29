@@ -1,0 +1,24 @@
+{
+  "deployed_main_commit": "86fd1ed2305b247d4965ef457312d9e656997e2f",
+  "existing_service_inactive_before_checkout": true,
+  "finished_utc": "2026-11-29T04:10:12.331438+00:00",
+  "natural_timer_run": {
+    "exit_code": 0,
+    "finished_utc": "2026-11-29T04:11:12+00:00",
+    "result": "success",
+    "started_utc": "2026-11-29T04:11:08+00:00",
+    "triggered_utc": "2026-11-29T04:11:08+00:00"
+  },
+  "observed_utc": "2026-11-29T04:11:13.481199+00:00",
+  "previous_research_checkout": "e0f2ae543f2726cf4d2cfbefea9302d4715af4bf",
+  "service_or_timer_started_manually": false,
+  "source_sha256": {
+    "src/polymarket_alpha_lab/papersim/operating_sports_calendars.py": "1ad6f48fafeac6ef893bd1775f33bb9fc9c7c6f9f296355c910e6f4262119330",
+    "src/polymarket_alpha_lab/papersim/operating_sports_capture.py": "4dc24cd526926841ac94585550373bb0cab92660ed660312d1ff4fe403927ca8",
+    "src/polymarket_alpha_lab/papersim/soccer_team_directory.py": "69f0c07d2651323e0f29430ce562c9f87aaa7d8c30425da4cd4d62db1f468c66",
+    "tools/sports_market_windows/operating.py": "dc01a5dafb76a3acfd8fe61882d9a6ca33172cda25800f9a527ada61127f5ba2"
+  },
+  "started_utc": "2026-11-29T04:10:12.220536+00:00",
+  "timer_active": true,
+  "timer_enabled": true
+}

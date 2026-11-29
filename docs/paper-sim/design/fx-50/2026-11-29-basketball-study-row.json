@@ -1,0 +1,16 @@
+{
+  "business_table": "basketball_daily_study",
+  "first_row_observed_at": "2026-11-29T04:04:33.338974+00:00",
+  "last_row_observed_at": "2026-11-29T04:04:33.338974+00:00",
+  "natural_exit_utc": "2026-11-29T04:04:33+00:00",
+  "natural_trigger_utc": "2026-11-29T04:04:20+00:00",
+  "query_ended_at_exclusive": "2026-11-29T04:04:34+00:00",
+  "query_started_at_inclusive": "2026-11-29T04:04:20+00:00",
+  "read_only": true,
+  "read_utc": "2026-11-29T04:06:23.777857+00:00",
+  "report_body_read": false,
+  "rows_for_utc_start_date": 1,
+  "rows_observed_within_run": 1,
+  "service_exit_code": 0,
+  "system_telemetry_precision_seconds": 1
+}
