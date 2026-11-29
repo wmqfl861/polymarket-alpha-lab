@@ -1,4 +1,4 @@
-"""Database primitives for the sports paper ledger; every query uses the connection supplied by its caller."""
+"""Sports paper ledger database primitives operating on the caller’s existing connection."""
 
 from datetime import UTC, datetime
 
@@ -12,6 +12,11 @@ def jsonb(value):
 
     return Jsonb(value)
 
+
+
+def require_account_key(value):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("paper_account_key_required")
 
 
 class StoreError(Exception):

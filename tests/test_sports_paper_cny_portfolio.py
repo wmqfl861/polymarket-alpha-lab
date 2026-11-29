@@ -99,3 +99,27 @@ def test_entry_persists_price_fee_units_and_cash_once(db):
         assert (report["entries"], report["at_risk_fen"], report["available_cash_fen"], report["equity_fen"]) == (
             1, 15_000, 985_000, 1_000_000,
         )
+
+
+@pytest.mark.parametrize(("method", "args", "kwargs"), [
+    ("status", (), {}),
+    ("restart", (), {}),
+    ("plan", ([],), {}),
+    ("enter", ([],), {"round_key": "unused"}),
+    ("open_positions", (), {}),
+    ("statement", (), {}),
+    ("settle", (), {"sport": "football", "fixture_key": "unused", "market_id": "unused",
+                    "outcome": "Yes", "result": "refund", "evidence": {}, "resolved_at": None}),
+])
+def test_paper_account_key_required_before_database_access(method, args, kwargs):
+    class NoDatabaseAccess:
+        def __getattr__(self, _name):
+            raise AssertionError("a missing account key must be rejected before touching the connection")
+
+    operation = getattr(portfolio, method)
+    connection = NoDatabaseAccess()
+    with pytest.raises(TypeError, match="restart_key"):
+        operation(connection, *args, **kwargs)
+    for key in (None, "", "   "):
+        with pytest.raises(ValueError, match="^paper_account_key_required$"):
+            operation(connection, *args, **kwargs, restart_key=key)

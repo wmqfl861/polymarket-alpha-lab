@@ -13,8 +13,6 @@ from .sports_paper_portfolio_store import jsonb as Jsonb
 from . import sports_paper_pricing as paper_pricing
 
 
-# The local launcher supplies its own account key. Package callers pass theirs explicitly.
-RESTART_KEY = None
 OPENING_CASH_FEN = 1_000_000
 BEIJING = ZoneInfo("Asia/Shanghai")
 SPORTS = ("football", "basketball")
@@ -253,8 +251,9 @@ def _installed(connection):
     """).fetchone()["installed"]
 
 
-def status(connection, *, restart_key=RESTART_KEY):
+def status(connection, *, restart_key):
     """Read CNY totals in integer fen, with one consistent snapshot across the sports."""
+    store.require_account_key(restart_key)
     empty = {"state": "uninitialized", "restart_key": restart_key, "currency": "CNY"}
     if not _installed(connection):
         return empty
@@ -308,8 +307,9 @@ def status(connection, *, restart_key=RESTART_KEY):
     }
 
 
-def restart(connection, *, restart_key=RESTART_KEY, opening_cash_fen=OPENING_CASH_FEN):
+def restart(connection, *, restart_key, opening_cash_fen=OPENING_CASH_FEN):
     """Initialize the authorized generation at the database clock, once per restart key."""
+    store.require_account_key(restart_key)
     _label(restart_key)
     if type(opening_cash_fen) is not int or not 0 < opening_cash_fen < 2**63:
         raise ValueError("invalid opening cash")
@@ -371,8 +371,9 @@ def _allocate(connection, quotes, restart_key, now, limit):
     return allocations
 
 
-def plan(connection, quotes, *, now=None, restart_key=RESTART_KEY, limit=None):
+def plan(connection, quotes, *, now=None, restart_key, limit=None):
     """Preview allocations by conservative and then expected ROI, with stable ties."""
+    store.require_account_key(restart_key)
     now = store.timestamp(now) if now is not None else store.db_now(connection)
     return _allocate(connection, tuple(quotes), restart_key, now, limit)
 
@@ -389,8 +390,9 @@ ALLOCATION_FIELDS = ("confidence", "stake_fen", "fee_fen", "units")
 INSERT_FIELDS = ("restart_key", "round_key", "round_order", "opened_at", *QUOTE_FIELDS, *ALLOCATION_FIELDS)
 
 
-def enter(connection, quotes, *, round_key, expected=None, restart_key=RESTART_KEY, limit=None):
+def enter(connection, quotes, *, round_key, expected=None, restart_key, limit=None):
     """Book valid quotes at database time and replay earlier entries for the same round."""
+    store.require_account_key(restart_key)
     _label(round_key)
     with connection.transaction():
         _lock_account(connection, restart_key)
@@ -422,8 +424,9 @@ def enter(connection, quotes, *, round_key, expected=None, restart_key=RESTART_K
         return allocations
 
 
-def open_positions(connection, *, restart_key=RESTART_KEY, due_before=None, limit=None):
+def open_positions(connection, *, restart_key, due_before=None, limit=None):
     """Return unsettled rows and the frozen contract references for result collection."""
+    store.require_account_key(restart_key)
     if not _installed(connection):
         return []
     due = store.timestamp(due_before) if due_before is not None else None
@@ -434,8 +437,9 @@ def open_positions(connection, *, restart_key=RESTART_KEY, due_before=None, limi
     """, (restart_key, due, due, limit)).fetchall()
 
 
-def statement(connection, *, restart_key=RESTART_KEY, limit=50):
+def statement(connection, *, restart_key, limit=50):
     """Read recent individual entries and their CNY payouts, newest round first."""
+    store.require_account_key(restart_key)
     if not _installed(connection):
         return []
     return connection.execute("""
@@ -464,8 +468,9 @@ def _payout(row, result):
 
 
 def settle(connection, *, sport, fixture_key, market_id, outcome, result, evidence, resolved_at,
-           restart_key=RESTART_KEY, token_id=None, condition_id=None, fixture_revision=None, model_version=None):
+           restart_key, token_id=None, condition_id=None, fixture_revision=None, model_version=None):
     """Settle by the original contract once, using the verified result and its observed time."""
+    store.require_account_key(restart_key)
     if result not in RESULTS:
         raise ValueError("invalid portfolio result")
     resolved = store.timestamp(resolved_at)

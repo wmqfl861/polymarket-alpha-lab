@@ -1,5 +1,6 @@
 """Use the project's CNY ledger source in the hash-locked reconstruction of the sports runtime."""
 import ast
+import re
 from pathlib import Path
 
 
@@ -36,4 +37,19 @@ def restore_portfolio(scripts: Path, project_src: Path):
     header = field[:field.index('OPENING_CASH_FEN = ')]
     schema = field[field.index('SCHEMA = """'):field.index('class PortfolioError(')]
     cli = field[field.index('def _present_cny('):]
+    # Only the historic CLI supplies a default. The directly importable package requires a key before SQL.
+    guard = '    store.require_account_key(restart_key)\n'
+    keyed_signatures = r'(?m)^def (?:status|restart|plan|enter|open_positions|statement|settle)\([^)]*\):'
+
+    def with_launcher_default(match):
+        signature, substitutions = re.subn(r'\brestart_key\b(?=[,)])', 'restart_key=RESTART_KEY', match[0])
+        if substitutions != 1:
+            raise ValueError('unexpected ledger key parameter')
+        return signature
+
+    if engine.count(guard) != 7:
+        raise ValueError('unexpected ledger key checks')
+    engine, matches = re.subn(keyed_signatures, with_launcher_default, engine.replace(guard, ''))
+    if matches != 7:
+        raise ValueError('unexpected ledger launcher signatures')
     path.write_text(header + constants + schema + 'class PortfolioError(' + engine.rstrip() + '\n\n\n' + cli)
