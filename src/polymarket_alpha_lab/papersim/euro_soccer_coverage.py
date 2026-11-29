@@ -12,11 +12,11 @@ from . import euro_soccer_sources as sources
 from . import snapshots
 from .euro_soccer_capture import identity
 from .euro_soccer_store import StudyStore
-from .sports_capture_windows import NAMESPACE, coverage, week_start
+from .sports_capture_windows import NAMESPACE, coverage, week_records, week_start
 from .store_psycopg import connect_managed
 
 
-def read_coverage(root, week, *, leagues=None):
+def read_coverage(root, week, *, leagues=None, include_receipts=False):
     leagues = sources.LEAGUES if leagues is None else leagues
     with closing(connect_managed(root)) as conn:
         store = StudyStore(conn)
@@ -58,10 +58,8 @@ def read_coverage(root, week, *, leagues=None):
             else:
                 fixtures.extend(league_fixtures)
         cutoff = datetime.now(UTC)
-        records = [document for league in sorted(leagues)
-                   for _, document in store.records(NAMESPACE + league + "/")
-                   if week_start(datetime.fromisoformat(document["kickoff"])) == week]
-        report = coverage(fixtures, records, week, cutoff, leagues)
+        records = week_records(store, NAMESPACE, leagues, week, include_receipts=include_receipts)
+        report = coverage(fixtures, records, week, cutoff, leagues, include_receipts=include_receipts)
         for league, reason in missing.items():
             report["leagues"][league] = {"scheduled": None, "schedule_gap": reason}
         report["schedule_source"] = "FotMob current fixture calendars, all regular-season games"

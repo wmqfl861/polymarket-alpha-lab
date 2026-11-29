@@ -116,6 +116,11 @@ def _document_source(key: str, *, prefix=False) -> str:
     return _SOURCE_PREFIX + key
 
 
+def document_bytes(key, document):
+    """Canonical envelope whose SHA-256 identifies a sealed study document."""
+    return _encode({"namespace": _NAMESPACE, "key": key, "document": document})
+
+
 def _document(key, raw):
     envelope = json.loads(bytes(raw))
     if (envelope.get("namespace") != _NAMESPACE or envelope.get("key") != key
@@ -236,7 +241,7 @@ class StudyStore:
         source = _document_source(key)
         if not isinstance(document, dict):
             raise ValueError("euro_study_document_invalid")
-        raw = _encode({"namespace": _NAMESPACE, "key": key, "document": document})
+        raw = document_bytes(key, document)
         with self.conn.transaction():
             self.conn.execute("SET TRANSACTION ISOLATION LEVEL READ COMMITTED")
             self.conn.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", (source,))
@@ -257,15 +262,22 @@ class StudyStore:
                 (_DOCUMENT, source_prefix)).fetchall()
         return {source.removeprefix(_SOURCE_PREFIX) for source, in rows}
 
-    def records(self, prefix: str) -> list[tuple[str, dict]]:
+    def records(self, prefix: str, *, with_sha256=False) -> list:
+        """Return sealed documents, optionally with the verified digest of their stored envelope."""
         self._require_idle()
         source_prefix = _document_source(prefix, prefix=True)
         with self.conn.transaction():
             rows = self.conn.execute(
-                "SELECT source, content FROM papersim.snapshots WHERE kind = %s AND starts_with(source, %s) "
+                "SELECT source, content, content_sha256 FROM papersim.snapshots WHERE kind = %s AND starts_with(source, %s) "
                 "ORDER BY source", (_DOCUMENT, source_prefix)).fetchall()
         records = []
-        for source, raw in rows:
+        for source, raw, digest in rows:
             key = source.removeprefix(_SOURCE_PREFIX)
-            records.append((key, _document(key, raw)))
+            document = _document(key, raw)
+            if with_sha256:
+                if sha256(raw).hexdigest() != digest:
+                    raise ValueError("euro_study_document_digest_mismatch")
+                records.append((key, document, digest))
+            else:
+                records.append((key, document))
         return records

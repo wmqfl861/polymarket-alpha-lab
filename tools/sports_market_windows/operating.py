@@ -20,9 +20,10 @@ from polymarket_alpha_lab.papersim import operating_sports_calendars as calendar
 from polymarket_alpha_lab.papersim import operating_sports_capture as capture
 from polymarket_alpha_lab.papersim import snapshots
 from polymarket_alpha_lab.papersim.euro_soccer_coverage import read_coverage
-from polymarket_alpha_lab.papersim.sports_capture_windows import coverage, week_start
+from polymarket_alpha_lab.papersim.sports_capture_windows import coverage, week_records, week_start
 from polymarket_alpha_lab.papersim.sports_market_coverage_assessment import (
     FIRST_COLLECTION_WEEK,
+    LEAGUE_WEEK_PREFIX,
     WEEKLY_PREFIX,
     assess,
 )
@@ -80,15 +81,14 @@ def capture_key(row):
     return row["fixture_id"], row["home_id"], row["away_id"], row["kickoff"]
 
 
-def weekly(root, infos, week, football, basketball, leagues=capture.SCOPE):
+def weekly(root, infos, week, football, basketball, leagues=capture.SCOPE, *, include_receipts=False):
     with closing(connect_managed(root)) as conn:
         store = capture.MarketStore(conn)
         schedules, sources, unavailable = calendars.for_week(store, week, football, basketball, leagues=leagues)
         infos = calendars.bind_inventory(infos, schedules, football, basketball)
         at = datetime.now(UTC)
-        docs = [doc for league in sorted(leagues) for _, doc in store.records(capture.NAMESPACE + league + "/")
-                if week_start(datetime.fromisoformat(doc["kickoff"])) == week]
-        official = coverage(schedules, docs, week, at, leagues)
+        docs = week_records(store, capture.NAMESPACE, leagues, week, include_receipts=include_receipts)
+        official = coverage(schedules, docs, week, at, leagues, include_receipts=include_receipts)
         observed = coverage([capture.operating_identity(i) for i in infos], docs, week, at, leagues)
         examples = {}
         for league in sorted(leagues):
@@ -149,7 +149,7 @@ def seal_week(root, football_store, football, basketball, at):
         week = due_week(archive.keys(WEEKLY_PREFIX), at)
         if week is None:
             return None
-        parts_prefix = "sports-market-coverage-league-v1/" + week.isoformat() + "/"
+        parts_prefix = LEAGUE_WEEK_PREFIX + week.isoformat() + "/"
         saved_parts = archive.keys(parts_prefix)
         leagues = sorted(capture.SCOPE.union(european_sources.LEAGUES))
         for league in leagues:
@@ -160,17 +160,19 @@ def seal_week(root, football_store, football, basketball, at):
                 start = datetime.combine(week, time.min, tzinfo=UTC)
                 with closing(football_store.connect(read_only=True)) as inventory_connection:
                     infos = inventory(inventory_connection, start, start + timedelta(days=7), {league})
-                report = weekly(root, infos, week, football, basketball, {league})
+                report = weekly(root, infos, week, football, basketball, {league}, include_receipts=True)
             else:
-                report = read_coverage(root, week, leagues={league})
+                report = read_coverage(root, week, leagues={league}, include_receipts=True)
             archive.save(key, report)
             return None
-        # save() keeps the original bytes if two invocations finish the same week.
+        # Read each sealed league document and its original digest in the same transaction.
+        parts = archive.records(parts_prefix, with_sha256=True)
         report = {
             "week_start_utc": week.isoformat(),
             "sealed_at_utc": at.astimezone(UTC).isoformat(),
             "first_collection_week_partial": week == FIRST_COLLECTION_WEEK,
-            "leagues": {key.removeprefix(parts_prefix): report for key, report in archive.records(parts_prefix)},
+            "leagues": {key.removeprefix(parts_prefix): part for key, part, _ in parts},
+            "league_report_sha256": {key.removeprefix(parts_prefix): digest for key, _, digest in parts},
         }
         previous = week - timedelta(weeks=1)
         if previous > FIRST_COLLECTION_WEEK:

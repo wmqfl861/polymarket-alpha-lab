@@ -145,6 +145,11 @@ def test_managed_raw_receipts_caching_failure_and_immutable_slots(repo, monkeypa
         assert study.keys("v1/a_") == {"v1/a_b"}
         assert study.keys("v1/") == {"v1/a", "v1/a_b", "v1/axb"}
         assert study.records("v1/") == [(k, study.latest(k)) for k in sorted(study.keys("v1/"))]
+        digests = study.records("v1/", with_sha256=True)
+        assert [(key, doc) for key, doc, digest in digests] == study.records("v1/")
+        for key, doc, digest in digests:
+            assert sha256(store.document_bytes(key, doc)).hexdigest() == digest
+            assert store.snapshots.read_snapshot(conn, digest)["content"] == store.document_bytes(key, doc)
 
         # A coarse clock still gives independent reads distinct receipts.
         monkeypatch.setattr(store, "_download", lambda request: b"{}")

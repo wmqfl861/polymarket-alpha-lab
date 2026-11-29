@@ -27,7 +27,48 @@ def fixture_identity(fixture):
             datetime.fromisoformat(fixture["kickoff"]))
 
 
-def coverage(fixtures, records, week, as_of, leagues):
+def week_records(store, prefix, leagues, week, *, include_receipts=False):
+    result = []
+    for league in sorted(leagues):
+        key = prefix + league + "/"
+        entries = store.records(key, with_sha256=True) if include_receipts else store.records(key)
+        for entry in entries:
+            document = entry[1]
+            if week_start(datetime.fromisoformat(document["kickoff"])) == week:
+                if include_receipts:
+                    teams = (document["home_id"], document["away_id"])
+                    if prefix == NAMESPACE:
+                        teams = ("-".join(teams),)
+                    binding = "/".join((document["league"], document["fixture_id"], *teams,
+                                        document["kickoff"], document["slot"]))
+                    if entry[0] != prefix + binding:
+                        raise ValueError("archived window key does not match fixture evidence")
+                    document = document | {"slot_record_sha256": entry[2]}
+                result.append(document)
+    return result
+
+
+def _fixture_receipt(identity, slots):
+    _, fixture, home, away, kickoff = identity
+    windows = {}
+    for slot, doc in slots.items():
+        if "references" in doc:
+            sources = {item["sha256"] for item in doc["references"]}
+        else:
+            sources = set(doc["gamma_and_book_sha256s"])
+        if doc["book_sha256"] is not None and doc["book_sha256"] not in sources:
+            raise ValueError("archived book is missing from the window's source references")
+        if doc["complete"] and (doc["gaps"] or not doc["book_sha256"]
+                                or (slot == "lineup" and not doc["lineup_sha256"])):
+            raise ValueError("complete window lacks its original evidence")
+        item = {key: doc[key] for key in ("slot_record_sha256", "received_at", "book_sha256", "complete")}
+        if slot == "lineup":
+            item["lineup_sha256"] = doc["lineup_sha256"]
+        windows[slot] = item
+    return {"fixture_id": fixture, "home_id": home, "away_id": away, "kickoff": kickoff.isoformat(), "windows": windows}
+
+
+def coverage(fixtures, records, week, as_of, leagues, *, include_receipts=False):
     """Count known scheduled fixtures, completed windows and simultaneous complete books separately."""
     if not isinstance(week, date) or week.weekday() != 0 or as_of.utcoffset() is None:
         raise ValueError("expected a UTC Monday and an aware cutoff")
@@ -73,4 +114,6 @@ def coverage(fixtures, records, week, as_of, leagues):
                         "same_batch_complete": complete, "all_three_complete": all_windows,
                         "three_window_rate": all_windows / len(games) if games else None,
                         "gaps": dict(sorted(gaps.items()))}
+        if include_receipts:
+            rows[league]["fixture_receipts"] = [_fixture_receipt(key, covered[key]) for key in sorted(games)]
     return {"week_start_utc": week.isoformat(), "as_of_utc": as_of.isoformat(), "leagues": rows}
