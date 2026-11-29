@@ -81,6 +81,8 @@ PYTHONPATH=src .venv/bin/python docs/paper-sim/research/market-windows-20261128/
 
 ## 两个完整周的验收
 
+11 月 29 日在第一个完整周开始前，原采集程序从 31 个联赛的独立日程读到 944 场，分布在 23 个联赛。另 8 个联赛当时为零场。按每联赛分别取整，英超当前 20 场需 18 场三窗均齐全，NBA 当前 39 场需 36 场。到周末用当时的赛程与实际采集封存验收。[开周前逐联赛场数与原件](schedule-2026-W49-preweek.md)
+
 把两个已封存 UTC 周的 `operating.py archive` 输出按时间顺序传给下列命令。也可将 `--archives` 和两个文件名换成 `--study-root "$study_checkout"`，直接只读复算。结果逐联赛、逐周列出独立分母、三窗均齐全场数和是否达到 90%。退出码 0 表示两个完整周均达标，1 表示存在缺口或尚未达标，2 表示输入或读取错误。2026-11-29 的首次读回为 `INSUFFICIENT_EVIDENCE`，两个完整周均尚未结束。[首次验收读回](two-week-assessment-20261129.json)
 
 ```bash
