@@ -1,0 +1,25 @@
+{
+  "observed_at_utc": "2026-11-29T00:18:59.838287+00:00",
+  "deployment_completed_at_utc": "2026-11-28T13:37:37.707410+00:00",
+  "transaction": "repeatable read, read only",
+  "configured_simulation_account_exists": true,
+  "configured_account_positions_before_deployment": 10,
+  "configured_account_positions_since_deployment": 0,
+  "all_account_positions_since_deployment": 0,
+  "configured_account_last_position_opened_at_utc": "2026-11-28T12:00:18.255642+00:00",
+  "retained_responses_since_deployment": 3454,
+  "all_retained_wire_sha256_match": true,
+  "wire_sha256_recomputed_count": 3454,
+  "first_retention_at_utc": "2026-11-28T13:38:04.345998+00:00",
+  "latest_retention_at_utc": "2026-11-29T00:18:26.633444+00:00",
+  "upcoming_t30_openings_utc": [
+    {
+      "starts_at": "2026-11-29T00:30:00+00:00",
+      "pending_jobs": 2
+    },
+    {
+      "starts_at": "2026-11-29T01:00:00+00:00",
+      "pending_jobs": 1
+    }
+  ]
+}

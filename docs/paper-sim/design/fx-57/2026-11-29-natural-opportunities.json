@@ -1,0 +1,10 @@
+{
+  "observed_at_utc": "2026-11-29T00:22:06.637883+00:00",
+  "deployed_at_utc": "2026-11-28T13:37:37.707410+00:00",
+  "where": "pregame_round.dispatch_at >= deployment completed time",
+  "all_rounds": 289,
+  "completed_rounds": 289,
+  "completed_with_displayed_candidates": 0,
+  "completed_with_no_displayed_candidates": 289,
+  "completed_display_count_unknown": 0
+}

@@ -1,0 +1,299 @@
+{
+  "checked_utc": "2026-11-28T15:35:28.813474+00:00",
+  "conclusion": "current-week-readback-from-official-public-club-pages-and-independent-league-subscription; repeatable deployment still pending",
+  "france": {
+    "second_tier": "20 teams, 38 rounds. Old schedule shown in preseason images; current revisions and confirmed tip times cannot be certified using this source.",
+    "sources": [
+      {
+        "bytes": 199403,
+        "local_source": "portfolio-french-elite-release.html",
+        "public_url": "https://lnb.fr/fr/news/le-calendrier-de-la-betclic-elite-20262027-est-connu",
+        "sha256": "cbada9ccd88e16045dfe1fa6adc8dbd90af0452423e433f7d9476f77352b99b9"
+      },
+      {
+        "bytes": 218233,
+        "local_source": "portfolio-french-elite2-release.html",
+        "public_url": "https://lnb.fr/fr/news/elite-2-le-calendrier-de-la-saison-2026-2027-est-devoile",
+        "sha256": "49a89afc54a3141b09a00aff9fc3cf860f1daebb107f697f2a4d65825f5521d7"
+      }
+    ],
+    "top_tier": "Title advertises 2026/27 schedule; body contains 2025 Leaders Cup coaches interviews. Weekly fixtures cannot be established."
+  },
+  "german": {
+    "additional_broadcaster": {
+      "bytes": 985375,
+      "local_source": "portfolio-de-sportschau-alt.html",
+      "public_url": "https://www.sportschau.de/live-und-ergebnisse/basketball/deutschland-bbl/spielplan",
+      "sha256": "c5b67a8229651ede8ae3c838fdff2e6b772b4bab931de49021649972a44d04ca"
+    },
+    "competition": "BBL MAIN_ROUND 2026/27",
+    "evidence": [
+      {
+        "bytes": 302137,
+        "local_source": "portfolio-de-round-source",
+        "public_url": "https://www.easycredit-bbl.de/saison/spielplaene_liga-pokalspiele/hauptrunde",
+        "sha256": "c8f60539f91d1ea141c2ccfd5b27701cb1956b56152b9672c5688d7159c363e0"
+      },
+      {
+        "bytes": 557836,
+        "local_source": "portfolio-bbl-club-413.html",
+        "public_url": "https://www.easycredit-bbl.de/teams/413",
+        "sha256": "e036e8a72984bafa997c264f6a8e1d5b7ac593bc48ec4bc5e10edc2dc67c3802"
+      },
+      {
+        "bytes": 595897,
+        "local_source": "portfolio-bbl-club-486.html",
+        "public_url": "https://www.easycredit-bbl.de/teams/486",
+        "sha256": "618a47e8b8e65ffa7fddc7e6d8ede9e7651469959bdce705380970bd0f417bf4"
+      },
+      {
+        "bytes": 530932,
+        "local_source": "portfolio-bbl-club-420.html",
+        "public_url": "https://www.easycredit-bbl.de/teams/420",
+        "sha256": "fc4e35614c4f246c8968d90201263e66e14f21c8e23ba2962aaf8bf98b7df12e"
+      },
+      {
+        "bytes": 578973,
+        "local_source": "portfolio-bbl-club-415.html",
+        "public_url": "https://www.easycredit-bbl.de/teams/415",
+        "sha256": "e6476bf4fb71f43e6cece5fb2c8cfb4205f43fe13e2371d18cd65e09b58f74cf"
+      },
+      {
+        "bytes": 536751,
+        "local_source": "portfolio-bbl-club-540.html",
+        "public_url": "https://www.easycredit-bbl.de/teams/540",
+        "sha256": "b04bb8a7c304812f699b1429648a2460b3eb47ecbe677dada45a6d6dec41d21b"
+      },
+      {
+        "bytes": 577859,
+        "local_source": "portfolio-bbl-club-418.html",
+        "public_url": "https://www.easycredit-bbl.de/teams/418",
+        "sha256": "d1eda0a9473889022b063ca02cd517f860a53551cb23115124460cbad9b842f5"
+      },
+      {
+        "bytes": 567108,
+        "local_source": "portfolio-bbl-club-541.html",
+        "public_url": "https://www.easycredit-bbl.de/teams/541",
+        "sha256": "4f9c05b2a14bc9d748e80b33addb02dcd78ae5404cc3613a677031d5cea6fc22"
+      },
+      {
+        "bytes": 552410,
+        "local_source": "portfolio-bbl-club-414.html",
+        "public_url": "https://www.easycredit-bbl.de/teams/414",
+        "sha256": "4ddc49592bd42d4a96141989f163644aa5b8fbd6d5115fbba0e0c0071e623de8"
+      },
+      {
+        "bytes": 568782,
+        "local_source": "portfolio-bbl-club-551.html",
+        "public_url": "https://www.easycredit-bbl.de/teams/551",
+        "sha256": "f521d735806a54206ec43ed2d5e59676f3dec2dee850931a1a0557733011fa63"
+      },
+      {
+        "bytes": 565565,
+        "local_source": "portfolio-bbl-club-433.html",
+        "public_url": "https://www.easycredit-bbl.de/teams/433",
+        "sha256": "8a960ff7d1798a2f2e9c6144baad39d307df7277c8fa2bab8793a5c79ba2f996"
+      },
+      {
+        "bytes": 564264,
+        "local_source": "portfolio-bbl-club-430.html",
+        "public_url": "https://www.easycredit-bbl.de/teams/430",
+        "sha256": "0136b8f8847b43f9bb1d90202ae64027a2bb0aab685946d942c61c415342e001"
+      },
+      {
+        "bytes": 543515,
+        "local_source": "portfolio-bbl-club-485.html",
+        "public_url": "https://www.easycredit-bbl.de/teams/485",
+        "sha256": "c2108a761334d7c6da122c6b152e9f0cf4e8ad21f488f721749ac5053b48e568"
+      },
+      {
+        "bytes": 516218,
+        "local_source": "portfolio-bbl-club-428.html",
+        "public_url": "https://www.easycredit-bbl.de/teams/428",
+        "sha256": "0f54b213744fcecaa302612aaea4536df0ba59edba5e450c0ea5d28ac937eab2"
+      },
+      {
+        "bytes": 571705,
+        "local_source": "portfolio-bbl-club-554.html",
+        "public_url": "https://www.easycredit-bbl.de/teams/554",
+        "sha256": "81bca2c84c98311dc662b847b2121d9433e793ca2fbb27fa0b8f136f68b44bb0"
+      },
+      {
+        "bytes": 582147,
+        "local_source": "portfolio-bbl-club-426.html",
+        "public_url": "https://www.easycredit-bbl.de/teams/426",
+        "sha256": "00a9235078014fdbeb6fe05c04278230287997f7e8b1f13ed52acb15c7fefc23"
+      },
+      {
+        "bytes": 537461,
+        "local_source": "portfolio-bbl-club-483.html",
+        "public_url": "https://www.easycredit-bbl.de/teams/483",
+        "sha256": "7cdbc069a7b1f9383a5cc283143d806a0be79208a89064a77a585b653057fc49"
+      },
+      {
+        "bytes": 528991,
+        "local_source": "portfolio-bbl-club-473.html",
+        "public_url": "https://www.easycredit-bbl.de/teams/473",
+        "sha256": "edcb6195c752282371e3d0c5f181e23b8042076635264af20448d1c70feedae1"
+      },
+      {
+        "bytes": 574698,
+        "local_source": "portfolio-bbl-club-422.html",
+        "public_url": "https://www.easycredit-bbl.de/teams/422",
+        "sha256": "8db0ed5a8fa087699134ecfb51b5a2823bc43af525c1652d9af94ff6a9707907"
+      },
+      {
+        "bytes": 91649,
+        "local_source": "portfolio-bbl-current-all.ics",
+        "public_url": "https://api.basketball-bundesliga.de/calendar/ical/all-games",
+        "sha256": "b2db069eb6b1213a5eda4624b787730394172056e22f8edb1daae1614643b4bd"
+      }
+    ],
+    "fixtures": {
+      "2026-11-23": {},
+      "2026-11-30": {
+        "2006829": {
+          "away_id": "554",
+          "home_id": "541",
+          "tip_utc": "2026-12-05T19:00:00+00:00"
+        },
+        "2006830": {
+          "away_id": "551",
+          "home_id": "485",
+          "tip_utc": "2026-12-05T15:00:00+00:00"
+        },
+        "2006831": {
+          "away_id": "540",
+          "home_id": "433",
+          "tip_utc": "2026-12-05T17:30:00+00:00"
+        },
+        "2006832": {
+          "away_id": "413",
+          "home_id": "428",
+          "tip_utc": "2026-12-06T14:00:00+00:00"
+        },
+        "2006833": {
+          "away_id": "426",
+          "home_id": "422",
+          "tip_utc": "2026-12-06T15:30:00+00:00"
+        },
+        "2006834": {
+          "away_id": "415",
+          "home_id": "486",
+          "tip_utc": "2026-12-06T17:00:00+00:00"
+        },
+        "2006835": {
+          "away_id": "414",
+          "home_id": "430",
+          "tip_utc": "2026-12-06T14:00:00+00:00"
+        },
+        "2006836": {
+          "away_id": "483",
+          "home_id": "473",
+          "tip_utc": "2026-12-06T14:00:00+00:00"
+        },
+        "2006919": {
+          "away_id": "540",
+          "home_id": "426",
+          "tip_utc": "2026-12-03T17:30:00+00:00"
+        }
+      },
+      "2026-12-07": {
+        "2006837": {
+          "away_id": "420",
+          "home_id": "418",
+          "tip_utc": "2026-12-07T19:00:00+00:00"
+        }
+      }
+    },
+    "season_subscription": {
+      "cups": 20,
+      "missing_pair": [
+        "486",
+        "426"
+      ],
+      "regular_season": 305,
+      "set_of_weekly_teams_and_times_equal_to_all_club_pages": true
+    },
+    "summary": {
+      "2026-11-23": 0,
+      "2026-11-30": 9,
+      "2026-12-07": 1
+    },
+    "team_page_boundaries_utc": {
+      "413": {
+        "games": "2026-11-06T19:00:00+00:00",
+        "scheduledGames": "2026-12-20T15:30:00+00:00"
+      },
+      "414": {
+        "games": "2026-11-07T17:30:00+00:00",
+        "scheduledGames": "2026-12-26T15:30:00+00:00"
+      },
+      "415": {
+        "games": "2026-11-07T19:00:00+00:00",
+        "scheduledGames": "2026-12-26T19:00:00+00:00"
+      },
+      "418": {
+        "games": "2026-11-07T17:30:00+00:00",
+        "scheduledGames": "2026-12-26T15:30:00+00:00"
+      },
+      "420": {
+        "games": "2026-11-07T17:30:00+00:00",
+        "scheduledGames": "2026-12-27T17:00:00+00:00"
+      },
+      "422": {
+        "games": "2026-11-07T19:00:00+00:00",
+        "scheduledGames": "2026-12-20T17:00:00+00:00"
+      },
+      "426": {
+        "games": "2026-11-08T14:00:00+00:00",
+        "scheduledGames": "2026-12-20T14:00:00+00:00"
+      },
+      "428": {
+        "games": "2026-11-08T14:00:00+00:00",
+        "scheduledGames": "2026-12-26T19:00:00+00:00"
+      },
+      "430": {
+        "games": "2026-11-08T15:30:00+00:00",
+        "scheduledGames": "2026-12-27T15:30:00+00:00"
+      },
+      "433": {
+        "games": "2026-11-08T15:30:00+00:00",
+        "scheduledGames": "2026-12-26T17:30:00+00:00"
+      },
+      "473": {
+        "games": "2026-11-06T19:00:00+00:00",
+        "scheduledGames": "2026-12-26T14:00:00+00:00"
+      },
+      "483": {
+        "games": "2026-11-09T19:00:00+00:00",
+        "scheduledGames": "2026-12-27T15:30:00+00:00"
+      },
+      "485": {
+        "games": "2026-11-07T19:00:00+00:00",
+        "scheduledGames": "2026-12-26T19:00:00+00:00"
+      },
+      "486": {
+        "games": "2026-11-08T17:00:00+00:00",
+        "scheduledGames": "2026-12-26T14:00:00+00:00"
+      },
+      "540": {
+        "games": "2026-11-08T17:00:00+00:00",
+        "scheduledGames": "2026-12-19T19:00:00+00:00"
+      },
+      "541": {
+        "games": "2026-11-07T19:00:00+00:00",
+        "scheduledGames": "2026-12-26T19:00:00+00:00"
+      },
+      "551": {
+        "games": "2026-11-07T17:30:00+00:00",
+        "scheduledGames": "2026-12-26T14:00:00+00:00"
+      },
+      "554": {
+        "games": "2026-11-09T19:00:00+00:00",
+        "scheduledGames": "2026-12-27T14:00:00+00:00"
+      }
+    },
+    "teams": 18
+  }
+}

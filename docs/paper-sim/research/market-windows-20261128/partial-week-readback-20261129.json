@@ -1,0 +1,45 @@
+{
+  "readback_at_utc": "2026-11-29T00:18:27+00:00",
+  "source_commit": "e4a50ca6d1ec1c0cd560fbfd1760b2a58490657f",
+  "utc_week_start": "2026-11-23",
+  "closed_archive_keys": [],
+  "registered_per_league_archive_rows": 0,
+  "next_archive_currently_due": null,
+  "first_eligible_partial_week_ends_utc": "2026-11-30T00:00:00Z",
+  "first_two_full_weeks_end_utc": [
+    "2026-12-07T00:00:00Z",
+    "2026-12-14T00:00:00Z"
+  ],
+  "open_week_observed_in_research_store": {
+    "existing_operating": {
+      "observed_documents": 372,
+      "received": {
+        "closing": 170,
+        "forward": 169,
+        "lineup": 29
+      },
+      "complete": {
+        "closing": 2,
+        "lineup": 2
+      },
+      "matches_with_all_three": 0,
+      "latest_window_utc": "2026-11-28T23:57:18.134286+00:00"
+    },
+    "european_study": {
+      "observed_documents": 46,
+      "received": {
+        "closing": 16,
+        "forward": 16,
+        "lineup": 14
+      },
+      "complete": {
+        "closing": 11,
+        "forward": 16,
+        "lineup": 14
+      },
+      "matches_with_all_three": 9,
+      "latest_window_utc": "2026-11-28T20:27:13.087685+00:00"
+    }
+  },
+  "measurement": "Read-only raw window receipts. Scheduled weekly denominators are calculated by the normal archive after the UTC week ends."
+}
