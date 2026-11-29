@@ -1,0 +1,117 @@
+{
+  "policy": {
+    "source": "football_admission.py",
+    "source_sha256": "4d78ef2736ae4cb8a02246dcea11309e3e51d17fc496dc3dcbb12c298bfb87c7",
+    "declarations": [
+      "Scope",
+      "POLICY_VERSION",
+      "PROJECT_ROOT",
+      "ADMISSION_LOCK",
+      "DOMESTIC",
+      "CLUB_CONTINENTAL",
+      "NATIONAL",
+      "GATE_E_FIXTURES",
+      "GATE_E_MAX_MAD",
+      "FULL_MATCHWEEKS",
+      "OUTCOME_ORDER",
+      "RULE",
+      "SHA256",
+      "scope_key",
+      "_approved_domestic",
+      "EXISTING_SCOPES",
+      "_scope_document",
+      "_decode_scope",
+      "_exists",
+      "active_scopes",
+      "_previous_scopes",
+      "_score_scopes",
+      "_contract_scopes",
+      "_native_operations_report",
+      "_managed_queue_key",
+      "_native_criterion_f",
+      "_assess_managed_queue",
+      "_read_managed_promotion",
+      "_formal_promotions",
+      "_study_plan",
+      "_declare_studies",
+      "_study_observations",
+      "_model_probability",
+      "_two_way_midpoint",
+      "_valid_study_row",
+      "_fixture_triplet",
+      "_verified_result",
+      "_evaluate_study",
+      "_observation_counts",
+      "_decisions",
+      "_record_decision",
+      "evaluate"
+    ]
+  },
+  "calendar": {
+    "source": "football_model.py",
+    "source_sha256": "3f33b7a87dafe1b48ae5e77eda1fc1e17018f97d6148af9ed1d99926e7bb035e",
+    "declarations": [
+      "Competition",
+      "COMPETITIONS",
+      "MODEL_AGE",
+      "_calendar_url",
+      "details_url"
+    ]
+  },
+  "windows": {
+    "source": "football_forward.py",
+    "source_sha256": "0ffc839333258cfff5e54def9eb29341ea45edbef7feabb29b0e125c26f48b38",
+    "declarations": [
+      "FORECAST_OPEN",
+      "FORECAST_END"
+    ]
+  },
+  "inputs": {
+    "source": "football_feed.py",
+    "source_sha256": "023692e280bf21bdc6df501e4df51955daed516a6ac5229693c308c1417cd19f",
+    "declarations": [
+      "BOOK_AGE",
+      "_DROP_NAME_PARTS",
+      "_NAME_ALIASES",
+      "team_key"
+    ]
+  },
+  "registry": {
+    "source": "football_research.py",
+    "source_sha256": "136e5ddf147fa721ed5107fb7de1e557061a033318806e84239a2a6b2a28e200",
+    "declarations": [
+      "ARCHIVE",
+      "ARCHIVE_ZONE",
+      "HOLDOUT",
+      "LINES",
+      "MARKETS",
+      "BASELINE_VERSION",
+      "MODEL_REVISION",
+      "SOURCE_VERSION",
+      "Competition",
+      "COMPETITIONS",
+      "ARCHIVE_CODES",
+      "_ALIASES",
+      "TEAM_ALIASES",
+      "_ARCHIVE_HASHES",
+      "Parameters",
+      "BASELINE",
+      "Match",
+      "Model",
+      "_team",
+      "_market_key",
+      "registered_scopes",
+      "_verified_file",
+      "_json_lines",
+      "_unique_variants",
+      "Archive",
+      "_archive",
+      "model_version",
+      "historical_evidence",
+      "_cache",
+      "_registered_model",
+      "_registered_league_models",
+      "_restore_model"
+    ]
+  }
+}

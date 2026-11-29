@@ -4785,3 +4785,10 @@ def jsonb(value):
     from psycopg.types.json import Jsonb
 
     return Jsonb(value)
+
+
+def driver_error_type():
+    """Identify native PostgreSQL errors only when a driver-backed operation runs."""
+    from psycopg import Error
+
+    return Error
