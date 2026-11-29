@@ -1,0 +1,239 @@
+{
+  "basketball": {
+    "declarations": [
+      "GAME_BASE",
+      "LEAGUES",
+      "MANAGED_EURO_TOTALS",
+      "RESEARCH_LEAGUES",
+      "SPORT_TAG",
+      "_FITNESS_RISKS",
+      "_MAX_REVIEW",
+      "_MODEL_AGE",
+      "_bbl_lineup",
+      "_bbl_pregame_stats",
+      "_books",
+      "_candidate",
+      "_eq",
+      "_eurocup_game_url",
+      "_eurocup_lineup",
+      "_event_identity",
+      "_fixture_markets",
+      "_fresh_managed_contract",
+      "_gamma_event",
+      "_lineup_check",
+      "_liquidity",
+      "_market_direct",
+      "_match",
+      "_news_snapshot",
+      "_news_source",
+      "_observation",
+      "_official_id",
+      "_official_rosters",
+      "_official_summary",
+      "_ordered_markets",
+      "_parsed_book",
+      "_scope",
+      "_skip",
+      "_two_side_price",
+      "_valid_registered_players",
+      "_verified_model",
+      "_watch",
+      "result",
+      "review",
+      "validate_news_baseline"
+    ],
+    "same_declarations_imported_from": {
+      "CONDITION_ID": "basketball_study.research",
+      "ESPN": "basketball_study.research",
+      "EUROLEAGUE": "basketball_study.research",
+      "EXPLICIT_OT": "basketball_study.research",
+      "GAMMA": "basketball_study.research",
+      "INDEPENDENT_LEAGUES": "basketball_study.research",
+      "NBA_REPORT_KEYS": "basketball_study.research",
+      "_TIP_TOLERANCE": "basketball_study.research",
+      "_aliases": "basketball_study.research",
+      "_contract": "basketball_study.research",
+      "_espn_fixture": "basketball_study.research",
+      "_fixture_side_aliases": "basketball_study.research",
+      "_get_safe": "basketball_study.research",
+      "_market_scope": "basketball_study.research",
+      "_name": "basketball_study.research",
+      "_nba_names": "basketball_study.research",
+      "_payout": "basketball_study.research",
+      "_provider_board": "basketball_study.research",
+      "_side_matches": "basketball_study.research",
+      "_terminal": "basketball_study.research"
+    },
+    "sha256": "509e01e87cc82f04946987c907cabdfe8edafa04b4f238845a837d0427853071",
+    "source": "basketball_feed.py"
+  },
+  "bbl": {
+    "declarations": [
+      "bbl_summary"
+    ],
+    "same_declarations_imported_from": {
+      "ORIGIN": "basketball_study.bbl",
+      "PROVIDER": "basketball_study.bbl",
+      "_game": "basketball_study.bbl",
+      "_navigation": "basketball_study.bbl",
+      "_page": "basketball_study.bbl"
+    },
+    "sha256": "b0503ad3193bd46b1ed2c6e36d99cba5510f5acf952e01101945f6f09b508e0d",
+    "source": "basketball_bbl.py"
+  },
+  "college": {
+    "declarations": [
+      "ET",
+      "KEY",
+      "LEAGUES",
+      "MIN_GAMES",
+      "RATING_HOME",
+      "RATING_K",
+      "SEASON",
+      "SEASON_CARRY",
+      "SEED_THROUGH",
+      "VERSION",
+      "_metrics",
+      "_whole",
+      "eligible",
+      "probability",
+      "season_day",
+      "update_day"
+    ],
+    "same_declarations_imported_from": {},
+    "sha256": "15ac365fe02a9765f1ffa977d9c1f8a193ba167c99b82c40d254422ebe34eaa5",
+    "source": "basketball_college.py"
+  },
+  "college_forward": {
+    "declarations": [
+      "_event_day",
+      "_market",
+      "_matching_fixture",
+      "_official_result",
+      "_reconcile",
+      "_reverse",
+      "_scores",
+      "_settle",
+      "_terminal_market",
+      "board",
+      "collect",
+      "performance"
+    ],
+    "same_declarations_imported_from": {},
+    "sha256": "7758aed9eb84ecb6eb582a3288fe797dcd0a9f801cf2dfe8ec9493f363d53f0b",
+    "source": "basketball_college_forward.py"
+  },
+  "database": {
+    "declarations": [
+      "FIXTURE_FRESHNESS",
+      "HEX64",
+      "REASON",
+      "is_hex",
+      "safe_reason"
+    ],
+    "same_declarations_imported_from": {
+      "LOCK_NAMESPACE": "sports_paper_portfolio_store",
+      "db_now": "sports_paper_portfolio_store",
+      "require_relations": "sports_paper_portfolio_store",
+      "timestamp": "sports_paper_portfolio_store"
+    },
+    "sha256": "641968d989a5f647084e11757ab7789037b87c985fde93d17524478c182c3d17",
+    "source": "football_store.py"
+  },
+  "forward": {
+    "declarations": [
+      "CAPTURE_LIMIT",
+      "EURO_TOTALS",
+      "LEAGUE_SCOPES",
+      "LOCK",
+      "RESULT_DELAY",
+      "RESULT_LIMIT",
+      "RESULT_RETRY",
+      "STUDY",
+      "WINDOWS",
+      "_due_fixtures",
+      "_due_results",
+      "_exists",
+      "_in_window",
+      "_managed_contracts",
+      "_managed_promotion",
+      "_observations",
+      "_passed_scopes",
+      "_record",
+      "_register",
+      "_result",
+      "_review",
+      "_write_result",
+      "status",
+      "tick"
+    ],
+    "same_declarations_imported_from": {},
+    "sha256": "af7003638209c52ad202640eb4c5616bb69ee3e1063231891f3c2e8479861c0e",
+    "source": "basketball_forward.py"
+  },
+  "models": {
+    "declarations": [
+      "quote"
+    ],
+    "same_declarations_imported_from": {
+      "EURO_LEAGUES": "basketball_study.models",
+      "EURO_VERSION": "basketball_study.models",
+      "NBA_RATINGS_VERSION": "basketball_study.models",
+      "NBA_VERSION": "basketball_study.models",
+      "eurocl_fixture": "basketball_study.models",
+      "normal_tail": "basketball_study.models"
+    },
+    "sha256": "9eb1da9dc2e56ae41ea69f65070c1139b47e8f42244b7e71ac7c034f2cf9fc5b",
+    "source": "basketball_models.py"
+  },
+  "public_data": {
+    "declarations": [
+      "_BooksRequest",
+      "_book_batch",
+      "_book_single",
+      "_fee_rate",
+      "_gamma_teams",
+      "_paper_signal_rank",
+      "_roi_rank",
+      "_tags"
+    ],
+    "same_declarations_imported_from": {
+      "BOOK_AGE": "football_admission.inputs",
+      "_SLUG": "basketball_study.public_data",
+      "_TEAM_TITLE": "basketball_study.public_data",
+      "_clock": "basketball_study.public_data",
+      "_gamma_state": "basketball_study.public_data",
+      "_public": "basketball_study.public_data",
+      "clean_label": "basketball_study.public_data",
+      "document_digest": "basketball_study.public_data",
+      "number": "basketball_study.public_data",
+      "numeric_id": "basketball_study.public_data",
+      "public_budget": "basketball_study.public_data",
+      "record": "basketball_study.public_data",
+      "rows": "basketball_study.public_data",
+      "stamp": "basketball_study.public_data",
+      "utc_iso": "basketball_study.public_data"
+    },
+    "sha256": "023692e280bf21bdc6df501e4df51955daed516a6ac5229693c308c1417cd19f",
+    "source": "football_feed.py"
+  },
+  "service": {
+    "declarations": [
+      "COLLEGE_LOCK",
+      "LATEST_COLLEGE",
+      "LATEST_COLLEGE_WINDOW",
+      "LATEST_SETTLE",
+      "SETTLE_LOCK",
+      "basketball_result",
+      "college_scan",
+      "football_result",
+      "settle",
+      "settle_and_collect"
+    ],
+    "same_declarations_imported_from": {
+      "task_lock": "basketball_study.daily"
+    },
+    "sha256": "edd343e960bd56598ea4b30dffb259fa039e4b62a5fca2d67fb01908703a4eab",
+    "source": "sports_runtime.py"
+  }
+}
