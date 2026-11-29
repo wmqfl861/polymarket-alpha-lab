@@ -48,7 +48,7 @@
 
 德国 BBL 的订阅原文含 305 个常规赛对阵和 20 场杯赛。该赛季 18 队完整双循环应有 306 场。缺 Bayern 主场对 Frankfurt，联盟 8 月预排表曾把这场列在 4 月。法国两个成年男子级别均能从联盟官网识别，完整赛历的数据请求返回 HTTP 403。上述三项需要继续取得可核实的整周分母。[德国 BBL 赛程](https://www.easycredit-bbl.de/saison/spielplaene_liga-pokalspiele/hauptrunde) · [法国 LNB 联赛日历](https://lnb.fr/fr/calendar/betclicelite?did=1&abbrev=PROA&yid=2026&cid=317)
 
-德国 BBL 的补查使用 18 队官网逐队赛历和联盟订阅核对当周边界、主客队及开赛时刻。在 11 月 28 日取得的原文中，11 月 23 日、11 月 30 日、12 月 7 日开始的三个 UTC 周分别有 0、9、1 场排定常规赛。复算时将留存原文的目录传给同目录的 `verify_german_calendar_readback.py`。这份专项读回覆盖三周，德国的自动周表仍须能自行验证相应赛程。法国两级继续缺可核验的分母。[23 份原件的清单和逐场依据](german-french-calendar-investigation.json)
+德国 BBL 的补查使用 18 队官网逐队赛历和联盟订阅核对当周边界、主客队及开赛时刻。在 11 月 28 日取得的原文中，11 月 23 日、11 月 30 日、12 月 7 日开始的三个 UTC 周分别有 0、9、1 场排定常规赛。复算时将留存原文的目录传给同目录的 `verify_german_calendar_readback.py`。现有采集入口已对这三周逐场复算，通过两队与联盟订阅核对全部 10 场的身份和 UTC 开球时间。后续使用同一入口实时取得该周的联盟赛历、18 队赛历和订阅原文，缺其中任一项就保留缺口。法国两级继续缺可核验的分母。[采集入口复算回执](german-calendar-readback.json) [23 份原件的清单和逐场依据](german-french-calendar-investigation.json)
 
 11 月 29 日 00:18 UTC，欧洲研究已取得 9 场三窗齐全。其他运行赛事已有 169 份前向窗口记录，三窗齐全为 0。固定周报用各周结束后的独立赛历和封存值计算。[部分周现场读回](partial-week-readback-20261129.json)
 

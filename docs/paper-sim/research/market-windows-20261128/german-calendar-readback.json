@@ -1,0 +1,78 @@
+{
+  "replayed_at_utc": "2026-11-29T00:33:38+00:00",
+  "originals_checked": 23,
+  "german_official_sources_per_week": 20,
+  "original_investigation_sha256": "a75a5563968f2349c73ece27b524d46314d884dd864014d9d38df66730ef5daf",
+  "control": {
+    "2026-11-23": 0,
+    "2026-11-30": 9,
+    "2026-12-07": 1
+  },
+  "weeks": {
+    "2026-11-23": {
+      "scheduled": 0,
+      "fixtures": {}
+    },
+    "2026-11-30": {
+      "scheduled": 9,
+      "fixtures": {
+        "2006829": {
+          "home_id": "541",
+          "away_id": "554",
+          "tip_utc": "2026-12-05T19:00:00+00:00"
+        },
+        "2006830": {
+          "home_id": "485",
+          "away_id": "551",
+          "tip_utc": "2026-12-05T15:00:00+00:00"
+        },
+        "2006831": {
+          "home_id": "433",
+          "away_id": "540",
+          "tip_utc": "2026-12-05T17:30:00+00:00"
+        },
+        "2006832": {
+          "home_id": "428",
+          "away_id": "413",
+          "tip_utc": "2026-12-06T14:00:00+00:00"
+        },
+        "2006833": {
+          "home_id": "422",
+          "away_id": "426",
+          "tip_utc": "2026-12-06T15:30:00+00:00"
+        },
+        "2006834": {
+          "home_id": "486",
+          "away_id": "415",
+          "tip_utc": "2026-12-06T17:00:00+00:00"
+        },
+        "2006835": {
+          "home_id": "430",
+          "away_id": "414",
+          "tip_utc": "2026-12-06T14:00:00+00:00"
+        },
+        "2006836": {
+          "home_id": "473",
+          "away_id": "483",
+          "tip_utc": "2026-12-06T14:00:00+00:00"
+        },
+        "2006919": {
+          "home_id": "426",
+          "away_id": "540",
+          "tip_utc": "2026-12-03T17:30:00+00:00"
+        }
+      }
+    },
+    "2026-12-07": {
+      "scheduled": 1,
+      "fixtures": {
+        "2006837": {
+          "home_id": "418",
+          "away_id": "420",
+          "tip_utc": "2026-12-07T19:00:00+00:00"
+        }
+      }
+    }
+  },
+  "result": "The fixtures, ordered pairs of official team IDs and UTC tips matched the original three-week evidence. All 20 German source bodies were rehashed. The production adapter receives the original network receipts from the managed store."
+}
