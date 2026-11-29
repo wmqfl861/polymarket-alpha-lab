@@ -12,6 +12,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from polymarket_alpha_lab.papersim import euro_soccer_markets, euro_soccer_sources, operating_sports_capture, sports_capture_windows
 from polymarket_alpha_lab.papersim.euro_soccer_store import ArchivedResponse
+from polymarket_alpha_lab.papersim.football_evidence.public_data import _fee_rate
 from polymarket_alpha_lab.papersim.store_psycopg import connect_managed
 from verify_partial_week import ArchivedCalendars, check_equal, check_fixture_index, original, scheduled_keys, window_counts
 
@@ -82,13 +83,19 @@ def verify_new_window(connection, entry, document):
         contracts = document["contracts"]
         tokens = sorted(token for contract in contracts for token in contract["tokens"].values())
         check_equal(request["body"], [{"token_id": token} for token in tokens], "requested contracts")
-        gaps = sorted(operating_sports_capture.validate_batch(contracts, book, kickoff, slot))
-        check_equal((gaps, not gaps), (entry["gaps"], entry["complete"]), "operating book completeness")
+        gaps = operating_sports_capture.validate_batch(contracts, book, kickoff, slot)
         for contract in contracts:
             gamma, _ = terms[contract["gamma_sha256"]]
             markets = gamma.payload["markets"]
             [source] = [row for row in markets if str(row["id"]) == contract["market_id"]]
-            check_equal(sha256(source["description"].encode()).hexdigest(), contract["terms_sha256"], "operating terms")
+            rules = source.get("description")
+            terms_hash = sha256(rules.encode()).hexdigest() if isinstance(rules, str) else None
+            check_equal(terms_hash, contract["terms_sha256"], "operating terms")
+            rate = _fee_rate(source)
+            check_equal(rate, contract["fee_rate"], "operating fee rate")
+            if not isinstance(rules, str) or not rules or rate is None:
+                gaps.add("rules_or_fee_missing")
+        check_equal((sorted(gaps), not gaps), (entry["gaps"], entry["complete"]), "operating book completeness")
 
     if slot == "lineup":
         teams, get = response(connection, entry["lineup_receipt_sha256"])

@@ -1,0 +1,165 @@
+{
+  "contracts_across_windows": 123,
+  "fee_metadata_source": "Gamma market feeSchedule.rate with feesEnabled=true, takerOnly=true and exponent=1.",
+  "receipt_received_same_registered_window": true,
+  "scope": "Retained official Gamma market metadata and CLOB order-book bodies with their original HTTP receipts, checked in a repeatable-read read-only transaction. The two Turkish windows, two EPL closing windows and one NBA closing window each have a single CLOB batch. Each selected market was matched by market ID, condition, token set, terms hash and taker-fee parameters. Counts sum observations across windows.",
+  "selection": [
+    "Two complete Turkish windows and the NBA closing window in the W48 intraday table increment.",
+    "Two complete EPL closing batches named in docs/paper-sim/design/fx-44/2026-11-29-epl-closing-inputs.json."
+  ],
+  "token_observations_across_windows": 246,
+  "windows": [
+    {
+      "batch_count": 1,
+      "book_receipt_sha256": "199b36970dcb29238f355a1636961924504715961e00d1eeb7c138a277570635",
+      "book_received_at_utc": "2026-11-29T01:27:14.902900+00:00",
+      "book_sha256": "b702e1471528ee6dd2ced151c7f080dcf7a2e1196df172a5442aafd3027ffe12",
+      "clob_fee_field_names": [],
+      "contracts_checked": 65,
+      "distinct_book_tokens": 130,
+      "fixture_id": "401910050",
+      "gamma_receipts": [
+        {
+          "body_sha256": "5aab4d6c29636d84bd97377fb13c8039b44145ec6bf4c0aa8eb996dc249fa0b2",
+          "receipt_sha256": "09f48b3d7f476397ab19b7784d463e7b2456a94c41c4ad6fba2672fe1aad3379",
+          "received_at_utc": "2026-11-29T01:27:14.080886+00:00"
+        }
+      ],
+      "kickoff": "2026-11-29T01:30:00+00:00",
+      "league": "nba",
+      "rate_to_contract_count": {
+        "0.05": 65
+      },
+      "slot": "closing",
+      "slot_complete": false,
+      "slot_gaps": [
+        "executable_levels_missing"
+      ],
+      "slot_record_sha256": "1575505c9431bf4ae988e608db3b0b4177b2db36c63b6076e2ae8570774751e6"
+    },
+    {
+      "batch_count": 1,
+      "book_receipt_sha256": "057f3e1c8c109af27f95d03242cb0166100874c1ccf46245a9dff4edf72bd5cf",
+      "book_received_at_utc": "2026-11-29T09:47:12.712815+00:00",
+      "book_sha256": "053f9d4849ff7b7e1539c46e9e2cd837d9040098f612f890d60e6dacb3f27319",
+      "clob_fee_field_names": [],
+      "contracts_checked": 4,
+      "distinct_book_tokens": 8,
+      "fixture_id": "5904817",
+      "gamma_receipts": [
+        {
+          "body_sha256": "efa13af747499ee874e84089581f8eb5182dce02b3a5e2a8621e315fd6e9bfc0",
+          "receipt_sha256": "af0696ae2dce5be09719ca3237ea93acf3bb872e30650d50545a8769fb7ccb2b",
+          "received_at_utc": "2026-11-29T09:47:11.044490+00:00"
+        },
+        {
+          "body_sha256": "2a84672d47e07ffbc776c54ffc6a7c4d9c5a86281a10e56f37820ff54daf5203",
+          "receipt_sha256": "0263da0aa9b25b05359b05f284a267d8ed518a3d53d09641fcf416e6382752e6",
+          "received_at_utc": "2026-11-29T09:47:12.273169+00:00"
+        }
+      ],
+      "kickoff": "2026-11-29T10:30:00+00:00",
+      "league": "tur",
+      "rate_to_contract_count": {
+        "0.05": 4
+      },
+      "slot": "lineup",
+      "slot_complete": true,
+      "slot_gaps": [],
+      "slot_record_sha256": "de042cdec3e3341c5444187d974ebe313bb110d7d265716edffe52c25c00db7b"
+    },
+    {
+      "batch_count": 1,
+      "book_receipt_sha256": "35c7a722b687089ddfa241d51dc770edccd3f6724641bb702d6959e1d5a82174",
+      "book_received_at_utc": "2026-11-29T10:00:13.119906+00:00",
+      "book_sha256": "b76f71385fe3260e3c9df97e225314b1a08371301ee116fbf4b9fb552544597b",
+      "clob_fee_field_names": [],
+      "contracts_checked": 4,
+      "distinct_book_tokens": 8,
+      "fixture_id": "5904817",
+      "gamma_receipts": [
+        {
+          "body_sha256": "106997eacff57ddbd139209cf2d494b8e49f453760b5f80c5462cb539b9663bb",
+          "receipt_sha256": "70cc02948a9c55e64dc363d414fcee97251658ef9c8d0db54282bdd4ce312236",
+          "received_at_utc": "2026-11-29T10:00:11.149169+00:00"
+        },
+        {
+          "body_sha256": "7978d06a56cbb37e71bae045aa57b51b46536f1ddc941dd8d17d4e524b846bfe",
+          "receipt_sha256": "1a503eab51121d909a8ec5d1bc273f82e0d8ad97723310f10cd1a0956c088329",
+          "received_at_utc": "2026-11-29T10:00:12.804084+00:00"
+        }
+      ],
+      "kickoff": "2026-11-29T10:30:00+00:00",
+      "league": "tur",
+      "rate_to_contract_count": {
+        "0.05": 4
+      },
+      "slot": "forward",
+      "slot_complete": true,
+      "slot_gaps": [],
+      "slot_record_sha256": "5f681aed16c6972b08635774af1703890ebf8603e17ffdfe8d939a7a9a01d81a"
+    },
+    {
+      "batch_count": 1,
+      "book_receipt_sha256": "53dc1c6c33e9c9d6f7541e32005f06b96065c201881710d8845938bfdad58fcd",
+      "book_received_at_utc": "2026-11-28T14:57:25.525885+00:00",
+      "book_sha256": "5bf3445622db7d1a8924f9095d43b941c875f147362c974d3867e80c1466b24d",
+      "clob_fee_field_names": [],
+      "contracts_checked": 25,
+      "distinct_book_tokens": 50,
+      "fixture_id": "5795532",
+      "gamma_receipts": [
+        {
+          "body_sha256": "280489c97687b1aba907a93a5f0452071eb37ddcc5985c17317a8dc5d45cb118",
+          "receipt_sha256": "eedae04856a8e8836bd4338375d3168fec749d9bd2b93e009b5c3c946d0a5c64",
+          "received_at_utc": "2026-11-28T14:57:23.532555+00:00"
+        },
+        {
+          "body_sha256": "c7b261ec231da28e91bcadce84ef9707f17d97460e34d024094b0787ae054cf1",
+          "receipt_sha256": "4b35162a210caaf839a9d847fc8da292c44b60a0be531d89e7a4e266fc661ff4",
+          "received_at_utc": "2026-11-28T14:57:24.894606+00:00"
+        }
+      ],
+      "kickoff": "2026-11-28T15:00:00+00:00",
+      "league": "epl",
+      "rate_to_contract_count": {
+        "0.05": 25
+      },
+      "slot": "closing",
+      "slot_complete": true,
+      "slot_gaps": [],
+      "slot_record_sha256": "8db87e7cdfa5bc7fcac7d141af9e6dd9826c0167dd51832bf97383bdf730d326"
+    },
+    {
+      "batch_count": 1,
+      "book_receipt_sha256": "94e80fafd857a1f6a05cf45fa0f04e78689f6983546871301e60224fc36922b5",
+      "book_received_at_utc": "2026-11-28T17:27:14.202514+00:00",
+      "book_sha256": "e416a461d7127d48b739562b55a40990112b5a2472be8c13cd0a6d33cd3f79d0",
+      "clob_fee_field_names": [],
+      "contracts_checked": 25,
+      "distinct_book_tokens": 50,
+      "fixture_id": "5795530",
+      "gamma_receipts": [
+        {
+          "body_sha256": "ff0ab369e795eb8aedb6e3e9f150cdf1cd1cf8b813aeae792b1f01938daea03a",
+          "receipt_sha256": "4fc7562bc9f38395570c3319eb71b6ef5a5ac62df4e8e20326ea61880a01bb39",
+          "received_at_utc": "2026-11-28T17:27:12.463786+00:00"
+        },
+        {
+          "body_sha256": "8218439d778d42fab34fc823a9da1c98e4e9ca3a7ada984e4cb89cf2716a9ccc",
+          "receipt_sha256": "aed1f71e5ac60f1501dff361b3a006c89ad06db97f49dc1dd1ef74f45e2fa9db",
+          "received_at_utc": "2026-11-28T17:27:13.719341+00:00"
+        }
+      ],
+      "kickoff": "2026-11-28T17:30:00+00:00",
+      "league": "epl",
+      "rate_to_contract_count": {
+        "0.05": 25
+      },
+      "slot": "closing",
+      "slot_complete": true,
+      "slot_gaps": [],
+      "slot_record_sha256": "2f6ae8df54eb68f56e02cff705ee2d65dd526ad9089b08cde442280eac8742c1"
+    }
+  ]
+}

@@ -61,3 +61,5 @@ ESPN 的新旧日程均查到 NCAA 男篮 410 场、女篮 395 场、NBA 51 场�
 PYTHONPATH=src python docs/paper-sim/research/market-windows-20261128/verify_intraday_week.py \
     --study-root "$STUDY_ROOT" --runtime-scripts "$RUNTIME_SCRIPTS"
 ```
+
+逐合约费率取自同一时窗内的 Gamma 市场原文。该场全部令牌的盘口来自一次 CLOB 请求。抽查的五个时点共核对 123 条合约观测、246 个方向，Gamma 原文比盘口早 0.316 至 1.993 秒，每条原文费率均为 0.05。土超一场的首发和前向、英超两场的收盘均齐全。NBA 一场收盘的 65 份合约都有费率，部分方向缺可成交报价，仍记为不齐全。上面的复算命令逐项核对增量时点已登记的费率。[五个时点的原文与回执哈希](fee-originals-20261129.json)
