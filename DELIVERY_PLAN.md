@@ -5157,6 +5157,7 @@ OD-AG 先完成第 0 阶段，以现有模型、联赛、盘口取得证据。OD
 
 两套测试在已发布的 `e4a50ca6d1ec1c0cd560fbfd1760b2a58490657f` 运行。2026-11-28 UTC 的离线运行用时 1:01:09，44,445 通过、523 跳过，未提供 PostgreSQL 软件目录。原生运行用时 2:58:50，44,875 通过、93 跳过。两套均为 0 失败、0 错误，退出码 0。原生数据库为隔离的 PostgreSQL 18.6。此测点早于三项篮球赛历的合并。[版本、时间和完整回执](docs/paper-sim/research/phase-zero-20261128/full-tests-e4a50ca6.json)
 
+11 月 29 日的阶段 0 综合测点为 `e0f2ae543f2726cf4d2cfbefea9302d4715af4bf`，也是现有研究任务实际检出的版本。两套全量独立排队，各自在同类前序运行结束后启动。该版十项自检已与晚间审核基线逐字节复算一致，四个冻结夹具和闸门源码的 Git 对象相同。合并后的采集与周归档专项，离线 70 过、1 项按环境跳过，原生 71 项全过。[自检与冻结项](docs/paper-sim/research/phase-zero-20261128/frozen-checks-e0f2ae54.json) · [研究部署与专项](docs/paper-sim/research/market-windows-20261128/cup-club-identities/deployment.json)
 
 ### 91.5 FX-50 现有运行库结构
 

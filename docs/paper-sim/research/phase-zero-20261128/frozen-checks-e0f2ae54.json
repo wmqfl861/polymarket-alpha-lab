@@ -1,0 +1,43 @@
+{
+  "base": "2fc69b0560b073e05718ea335c05388872756e66",
+  "tested_main_commit": "e0f2ae543f2726cf4d2cfbefea9302d4715af4bf",
+  "observed_at_utc": "2026-11-29T03:53:46.249954+00:00",
+  "unchanged_git_objects": {
+    "AGENTS.md": "b4d54098b7c54c06ced385c1e54644ed2f956501",
+    "supabase/migrations": "c9820ce3a0746806053f8336c61e4b2c665b114e",
+    "tests/fixtures/papersim": "1d3ed3fab17dd1a73a76f10dd3110ac5822dd5cc",
+    "src/polymarket_alpha_lab/papersim/gates.py": "b23ca28e6fd6ac0c457275d3bee3050b6a0503b0"
+  },
+  "selfcheck": {
+    "command": "python -m polymarket_alpha_lab.papersim.cli selfcheck",
+    "compared_exact_release_checkouts": true,
+    "base_exit": 0,
+    "head_exit": 0,
+    "byte_equal": true,
+    "passed": 10,
+    "bytes": 1663,
+    "sha256": "a4aa971fed26553474e0b69a285bc2937c44789bbeb1ac6c70bb0d827610fcb9"
+  },
+  "read_only_scripts": {
+    "address_occurrence_diff.py": "1561d5518cd7f36864fe67356ca8a235b98b2190fdf5630917962e0c0e384f3e",
+    "test_weakening_scan.py": "dfebe6186983895b2849c7d07904756f146bf32f65e2710557a8d621f4e9c32b"
+  },
+  "test_scanner_output": [
+    "base=2fc69b0560b073e05718ea335c05388872756e66 head=e0f2ae543f2726cf4d2cfbefea9302d4715af4bf",
+    "test python files: added=11 modified=1 deleted=0",
+    "modified files: test functions 6 -> 7",
+    "totals: removed tests=0 tests with fewer checks=0 new skip markers=0 new xfail markers=0",
+    "added files: 11 with 71 test functions"
+  ],
+  "address_scanner_output": [
+    "base=2fc69b0560b073e05718ea335c05388872756e66 head=e0f2ae543f2726cf4d2cfbefea9302d4715af4bf distinct public IPv4-like values: 4"
+  ],
+  "test_weakening_scan_output_sha256": "38104ff5986af4a35f8b90b8247586f9e74fc97c45d1535e3734b01359596c63",
+  "address_occurrence_diff_output_sha256": "c212aa182e2f43b2f7119a735b573b2c20847714db3c0bcfef5902fc9b533495",
+  "cup_club_published_archive": {
+    "sha256": "c1ea37ee3e9ce0495cccb228ed9ac9cba358f45c833eaef39fc8a255eea3a6e1",
+    "inspected_json_members": 40,
+    "member_names_match_sha256": true,
+    "sensitive_pattern_matches": 0
+  }
+}
