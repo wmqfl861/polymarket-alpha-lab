@@ -1,0 +1,341 @@
+{
+  "bet365_pinnacle_presence": {
+    "match_winner": {
+      "B365": 644,
+      "B365+PS": 454,
+      "PS": 127,
+      "neither": 0
+    },
+    "total_2_5": {
+      "B365": 611,
+      "B365+PS": 387,
+      "PS": 0,
+      "neither": 0
+    }
+  },
+  "csv_source_sha256": {
+    "csv-B1": "7ba1d75b2f23ab6bf36952fa61b62e80905e2d38fa059ad389106772aebaf481",
+    "csv-NOR": "643eacb3da88b752a297267a09230adbe9b72d17249b5141e01a783426f17e9d",
+    "csv-P1": "f1353dc7404bfa0d27daa3ca6c164bb450ec20558ee02fffb7160fae182213dc",
+    "csv-SC0": "be3c45e08f09a327e3fd5289dd0b362b200f430ed5845cb18df1aca7e3ced2ee",
+    "csv-T1": "d35e97d42b53ca870b13683da3998aa2758eeb43280fbe71d5d935bae47cdd23"
+  },
+  "eligible_by_league": {
+    "bel1": {
+      "match_winner": 228,
+      "total_2_5": 228
+    },
+    "nor": {
+      "match_winner": 227,
+      "total_2_5": 0
+    },
+    "por": {
+      "match_winner": 295,
+      "total_2_5": 295
+    },
+    "scop": {
+      "match_winner": 187,
+      "total_2_5": 187
+    },
+    "tur": {
+      "match_winner": 288,
+      "total_2_5": 288
+    }
+  },
+  "eligible_fixtures": {
+    "match_winner": 1225,
+    "total_2_5": 998
+  },
+  "fixture_to_csv_key_sha256": "6c5030e8ad9b33ef94a0561c718f3bb95d7109b31ef1f2618e71e88fcc120d50",
+  "matched_fixture_count": 1289,
+  "sources": {
+    "B365": {
+      "complete_by_league": {
+        "bel1": {
+          "match_winner": 228,
+          "total_2_5": 228
+        },
+        "nor": {
+          "match_winner": 100,
+          "total_2_5": 0
+        },
+        "por": {
+          "match_winner": 295,
+          "total_2_5": 295
+        },
+        "scop": {
+          "match_winner": 187,
+          "total_2_5": 187
+        },
+        "tur": {
+          "match_winner": 288,
+          "total_2_5": 288
+        }
+      },
+      "complete_closes": {
+        "match_winner": 1098,
+        "total_2_5": 998
+      },
+      "independent_low_margin_status": "unknown",
+      "label": "Bet365",
+      "type": "bookmaker",
+      "verifiable_individual_last_quote_times": 0
+    },
+    "BFD": {
+      "complete_by_league": {
+        "bel1": {
+          "match_winner": 228,
+          "total_2_5": 0
+        },
+        "nor": {
+          "match_winner": 0,
+          "total_2_5": 0
+        },
+        "por": {
+          "match_winner": 291,
+          "total_2_5": 0
+        },
+        "scop": {
+          "match_winner": 185,
+          "total_2_5": 0
+        },
+        "tur": {
+          "match_winner": 285,
+          "total_2_5": 0
+        }
+      },
+      "complete_closes": {
+        "match_winner": 989,
+        "total_2_5": 0
+      },
+      "independent_low_margin_status": "unknown",
+      "label": "Betfred",
+      "type": "bookmaker",
+      "verifiable_individual_last_quote_times": 0
+    },
+    "BFE": {
+      "complete_by_league": {
+        "bel1": {
+          "match_winner": 228,
+          "total_2_5": 227
+        },
+        "nor": {
+          "match_winner": 227,
+          "total_2_5": 0
+        },
+        "por": {
+          "match_winner": 274,
+          "total_2_5": 274
+        },
+        "scop": {
+          "match_winner": 187,
+          "total_2_5": 187
+        },
+        "tur": {
+          "match_winner": 269,
+          "total_2_5": 269
+        }
+      },
+      "complete_closes": {
+        "match_winner": 1185,
+        "total_2_5": 957
+      },
+      "independent_low_margin_status": "unknown",
+      "label": "Betfair Exchange",
+      "type": "exchange",
+      "verifiable_individual_last_quote_times": 0
+    },
+    "BMGM": {
+      "complete_by_league": {
+        "bel1": {
+          "match_winner": 228,
+          "total_2_5": 0
+        },
+        "nor": {
+          "match_winner": 0,
+          "total_2_5": 0
+        },
+        "por": {
+          "match_winner": 295,
+          "total_2_5": 0
+        },
+        "scop": {
+          "match_winner": 187,
+          "total_2_5": 0
+        },
+        "tur": {
+          "match_winner": 288,
+          "total_2_5": 0
+        }
+      },
+      "complete_closes": {
+        "match_winner": 998,
+        "total_2_5": 0
+      },
+      "independent_low_margin_status": "unknown",
+      "label": "BetMGM",
+      "type": "bookmaker",
+      "verifiable_individual_last_quote_times": 0
+    },
+    "BV": {
+      "complete_by_league": {
+        "bel1": {
+          "match_winner": 228,
+          "total_2_5": 0
+        },
+        "nor": {
+          "match_winner": 0,
+          "total_2_5": 0
+        },
+        "por": {
+          "match_winner": 291,
+          "total_2_5": 0
+        },
+        "scop": {
+          "match_winner": 187,
+          "total_2_5": 0
+        },
+        "tur": {
+          "match_winner": 285,
+          "total_2_5": 0
+        }
+      },
+      "complete_closes": {
+        "match_winner": 991,
+        "total_2_5": 0
+      },
+      "independent_low_margin_status": "unknown",
+      "label": "BetVictor",
+      "type": "bookmaker",
+      "verifiable_individual_last_quote_times": 0
+    },
+    "BW": {
+      "complete_by_league": {
+        "bel1": {
+          "match_winner": 228,
+          "total_2_5": 0
+        },
+        "nor": {
+          "match_winner": 0,
+          "total_2_5": 0
+        },
+        "por": {
+          "match_winner": 294,
+          "total_2_5": 0
+        },
+        "scop": {
+          "match_winner": 187,
+          "total_2_5": 0
+        },
+        "tur": {
+          "match_winner": 288,
+          "total_2_5": 0
+        }
+      },
+      "complete_closes": {
+        "match_winner": 997,
+        "total_2_5": 0
+      },
+      "independent_low_margin_status": "unknown",
+      "label": "Bet&Win",
+      "type": "bookmaker",
+      "verifiable_individual_last_quote_times": 0
+    },
+    "CL": {
+      "complete_by_league": {
+        "bel1": {
+          "match_winner": 171,
+          "total_2_5": 0
+        },
+        "nor": {
+          "match_winner": 0,
+          "total_2_5": 0
+        },
+        "por": {
+          "match_winner": 210,
+          "total_2_5": 0
+        },
+        "scop": {
+          "match_winner": 129,
+          "total_2_5": 0
+        },
+        "tur": {
+          "match_winner": 195,
+          "total_2_5": 0
+        }
+      },
+      "complete_closes": {
+        "match_winner": 705,
+        "total_2_5": 0
+      },
+      "independent_low_margin_status": "unknown",
+      "label": "Coral",
+      "type": "bookmaker",
+      "verifiable_individual_last_quote_times": 0
+    },
+    "LB": {
+      "complete_by_league": {
+        "bel1": {
+          "match_winner": 171,
+          "total_2_5": 0
+        },
+        "nor": {
+          "match_winner": 0,
+          "total_2_5": 0
+        },
+        "por": {
+          "match_winner": 219,
+          "total_2_5": 0
+        },
+        "scop": {
+          "match_winner": 129,
+          "total_2_5": 0
+        },
+        "tur": {
+          "match_winner": 203,
+          "total_2_5": 0
+        }
+      },
+      "complete_closes": {
+        "match_winner": 722,
+        "total_2_5": 0
+      },
+      "independent_low_margin_status": "unknown",
+      "label": "Ladbrokes",
+      "type": "bookmaker",
+      "verifiable_individual_last_quote_times": 0
+    },
+    "PS": {
+      "complete_by_league": {
+        "bel1": {
+          "match_winner": 84,
+          "total_2_5": 84
+        },
+        "nor": {
+          "match_winner": 194,
+          "total_2_5": 0
+        },
+        "por": {
+          "match_winner": 142,
+          "total_2_5": 142
+        },
+        "scop": {
+          "match_winner": 44,
+          "total_2_5": 44
+        },
+        "tur": {
+          "match_winner": 117,
+          "total_2_5": 117
+        }
+      },
+      "complete_closes": {
+        "match_winner": 581,
+        "total_2_5": 387
+      },
+      "independent_low_margin_status": "unknown",
+      "label": "Pinnacle",
+      "type": "bookmaker",
+      "verifiable_individual_last_quote_times": 0
+    }
+  }
+}
