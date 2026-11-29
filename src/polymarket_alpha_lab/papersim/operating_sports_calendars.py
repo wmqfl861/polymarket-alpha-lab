@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 from . import basketball_league_calendars as official
 from . import euro_soccer_sources as european
 from . import operating_sports_capture as operating
+from . import soccer_team_directory
 
 
 def _id(value):
@@ -158,44 +159,60 @@ def _europe_basketball(store, league, week, basketball):
     return out, [read]
 
 
-def bind_inventory(infos, schedules, football, basketball):
-    """Resolve only one-to-one, same-league, same-kickoff, ordered two-team calendar matches."""
+def _matching_schedules(rows, info, football, basketball, clubs):
+    def matches(side, row, target):
+        names = row[target + "_names"]
+        if info["league"] in operating.FOOTBALL:
+            club = clubs.get(side)
+            return (any(football.same_team(label, name) for label in (info[side], info.get(side + "_alias"))
+                        if label for name in names) or
+                    (club is not None and row[target + "_id"] == club.fotmob_id and club.published_alias in names))
+        return any(basketball._side_matches(info, side, name) for name in names)
+
+    return [row for row in rows if matches("home", row, "home") and matches("away", row, "away")
+            and not matches("away", row, "home") and not matches("home", row, "away")]
+
+
+def bind_inventory(infos, schedules, football, basketball, *, forward_at=None):
+    """Resolve one same-league, same-kickoff, ordered pair. The live capture may also use registered club IDs."""
     candidates = defaultdict(list)
     for row in schedules:
         if "calendar_reference" in row:
             candidates[row["league"], row["kickoff"]].append(row)
     proposed = []
+    evidence = []
     for info in infos:
         identity = operating.operating_identity(info)
-        if not identity["fixture_id"].startswith("operating/"):
-            proposed.append(None)
-            continue
-        league = info["league"]
-        matches = []
-        for row in candidates[(league, identity["kickoff"])]:
-            def matches_side(side, names):
-                if league in operating.FOOTBALL:
-                    return any(football.same_team(label, name)
-                               for label in (info[side], info.get(side + "_alias")) if label
-                               for name in names)
-                return any(basketball._side_matches(info, side, name) for name in names)
-            sides = ("home", "away")
-            if all(matches_side(side, row[side + "_names"]) for side in sides) and not any(
-                    matches_side(other, row[side + "_names"]) for side, other in zip(sides, reversed(sides))):
-                matches.append(row)
+        club_evidence = {}
+        rows = candidates[info["league"], identity["kickoff"]] if identity["fixture_id"].startswith("operating/") else []
+        matches = _matching_schedules(rows, info, football, basketball, {})
+        if (rows and not matches and forward_at is not None and forward_at.utcoffset() is not None
+                and forward_at >= soccer_team_directory.REGISTERED_AT
+                and info["league"] in ("ucl", "uel")
+                and operating.capture_window(datetime.fromisoformat(identity["kickoff"]), forward_at)):
+            clubs = soccer_team_directory.registered_sides(info)
+            if clubs:
+                matches = _matching_schedules(rows, info, football, basketball, clubs)
+                if len(matches) == 1:
+                    row = matches[0]
+                    club_evidence = {side: club._asdict() for side, club in clubs.items()
+                                     if row[side + "_id"] == club.fotmob_id and club.published_alias in row[side + "_names"]}
         proposed.append(matches[0] if len(matches) == 1 else None)
+        evidence.append(club_evidence)
     counts = Counter((i["league"], (row or operating.operating_identity(i))["fixture_id"])
                      for i, row in zip(infos, proposed))
     results = []
-    for info, row in zip(infos, proposed):
+    for info, row, club_evidence in zip(infos, proposed, evidence):
         if row is not None and counts[info["league"], row["fixture_id"]] == 1:
             data = {"calendar_reference": row["calendar_reference"],
                     "prior_identity": operating.operating_identity(info)}
+            if club_evidence:
+                data["club_identity_evidence"] = club_evidence
             if info["league"] in operating.FOOTBALL:
                 data.update(fixture_id=row["fixture_id"], fotmob_home_id=row["home_id"], fotmob_away_id=row["away_id"])
             else:
-                data["basketball_official"] = {"id": row["fixture_id"], "home_id": row["home_id"],
-                                               "away_id": row["away_id"], "provider": row.get("provider", "espn")}
+                data["basketball_official"] = {"id": row["fixture_id"], "home_id": row["home_id"], "away_id": row["away_id"],
+                                               "provider": row.get("provider", "espn")}
             info = info | data
         results.append(info)
     return results

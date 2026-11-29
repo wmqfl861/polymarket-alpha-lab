@@ -1,0 +1,183 @@
+{
+  "identity_registration_commit": "ea025bc1d3d942d11f1bafdc546a854ef6657008",
+  "import_transaction": {
+    "absent_after_transaction": 0,
+    "import_scope": 37,
+    "inserted": 37,
+    "observed_after_transaction_utc": "2026-11-29T03:41:40.873744+00:00",
+    "original_fetched_at_max": "2026-11-29T03:33:42.209223+00:00",
+    "original_fetched_at_min": "2026-11-29T03:25:33.566641+00:00",
+    "previously_present_in_scope": 0,
+    "receipt_sha256": "70ccc705a91d06ba13d6af241319e17a7ac49c08eee367851aceda0aa3902afa",
+    "transaction_utc": "2026-11-29T03:41:40.576904+00:00",
+    "verified_preexisting_calendar_and_receipt_rows": 4
+  },
+  "independent_post_import_readback": {
+    "by_kind": {
+      "FotMob full calendar response": {
+        "distinct_sha256": 2,
+        "in_managed_store": 2,
+        "in_release_archive": 2
+      },
+      "Gamma event field literal": {
+        "distinct_sha256": 24,
+        "in_managed_store": 24,
+        "in_release_archive": 24
+      },
+      "Gamma full directory response": {
+        "distinct_sha256": 12,
+        "in_managed_store": 12,
+        "in_release_archive": 12
+      },
+      "Gamma full event response digest": {
+        "distinct_sha256": 5,
+        "in_managed_store": 2,
+        "in_release_archive": 0
+      },
+      "collector receipt": {
+        "distinct_sha256": 2,
+        "in_managed_store": 2,
+        "in_release_archive": 2
+      }
+    },
+    "full_readback_report_sha256": "52f636bba1ca3d7ebdb8d11031769344fefb1324789cca6c765e355112b24c14",
+    "original_acquisition_manifest_present": true,
+    "transaction_utc": "2026-11-29T03:41:42.042336+00:00"
+  },
+  "initial_readback": {
+    "by_kind": {
+      "FotMob full calendar response": {
+        "distinct_sha256": 2,
+        "in_managed_store": 2,
+        "in_release_archive": 2
+      },
+      "Gamma event field literal": {
+        "distinct_sha256": 24,
+        "in_managed_store": 0,
+        "in_release_archive": 24
+      },
+      "Gamma full directory response": {
+        "distinct_sha256": 12,
+        "in_managed_store": 0,
+        "in_release_archive": 12
+      },
+      "Gamma full event response digest": {
+        "distinct_sha256": 5,
+        "in_managed_store": 0,
+        "in_release_archive": 0
+      },
+      "collector receipt": {
+        "distinct_sha256": 2,
+        "in_managed_store": 2,
+        "in_release_archive": 2
+      }
+    },
+    "full_readback_report_sha256": "26cd863127ed184045d00246ed284bdfa7e7ad88c08e8dd13ca8690f7a85b1ed",
+    "transaction_utc": "2026-11-29T03:38:10.650076+00:00"
+  },
+  "manifest_sha256": "e1293d25f6ae2c0e8cd7ea0e95b50ff24faf26cf74dd10d869cca7a15e2b5668",
+  "new_historical_window_observations": 0,
+  "release_zip_sha256": "c1ea37ee3e9ce0495cccb228ed9ac9cba358f45c833eaef39fc8a255eea3a6e1",
+  "whole_event_recaptures": [
+    {
+      "changed_identity_fields": [],
+      "league": "ucl",
+      "original_collected_utc": "2026-11-29T03:25:52.778092+00:00",
+      "original_response_sha256": "24ce3dda94f478abe9cf2537cde7372cbc425b636327b51dcfba2a61561ebd83",
+      "public_event_id": "1326289",
+      "readback_collected_utc": "2026-11-29T03:40:46.319501+00:00",
+      "readback_receipt_sha256": "cec5230cda50aa68c62ea735e69289de5b376d04b092311d129ac7bdf50d64ef",
+      "readback_requested_utc": "2026-11-29T03:40:45.513663+00:00",
+      "readback_response_bytes": 22914,
+      "readback_response_sha256": "fc475daf874d09e932811e45c17cea7bf3e639b583de2fdabf692a79b386a7f9",
+      "unchanged_identity_fields": [
+        "gameId",
+        "id",
+        "slug",
+        "startTime",
+        "teams"
+      ],
+      "whole_response_byte_identical": false
+    },
+    {
+      "changed_identity_fields": [],
+      "league": "ucl",
+      "original_collected_utc": "2026-11-29T03:25:53.549299+00:00",
+      "original_response_sha256": "abac21d730bec00a3bb87fabe9366b57d462f3654c47f8668dc21ff83dcc128a",
+      "public_event_id": "1326342",
+      "readback_collected_utc": "2026-11-29T03:40:45.410233+00:00",
+      "readback_receipt_sha256": "009f8c65dfc73a32363a4ef0b892fc96e8a27ee405429bc9a851680969b184fb",
+      "readback_requested_utc": "2026-11-29T03:40:44.499672+00:00",
+      "readback_response_bytes": 22949,
+      "readback_response_sha256": "9f2b8eec0832a889fb3b4b8a4e0b5811d25b96210d1acde7efa6d62a56ff7c83",
+      "unchanged_identity_fields": [
+        "gameId",
+        "id",
+        "slug",
+        "startTime",
+        "teams"
+      ],
+      "whole_response_byte_identical": false
+    },
+    {
+      "changed_identity_fields": [],
+      "league": "ucl",
+      "original_collected_utc": "2026-11-29T03:25:53.701349+00:00",
+      "original_response_sha256": "76d6506612314a80033b70b28281ca033bbbbb7f5536a5f7eba717ef318e72a1",
+      "public_event_id": "1326346",
+      "readback_collected_utc": "2026-11-29T03:40:44.373324+00:00",
+      "readback_receipt_sha256": "9163cc88bde1933588aab4b8d3a3e7eb42b1ea13b61c12dd51fdb97a2d15a347",
+      "readback_requested_utc": "2026-11-29T03:40:43.436830+00:00",
+      "readback_response_bytes": 22911,
+      "readback_response_sha256": "26f614ef888c241da4a27f62e45ca391176e24a0f83b32ebcf5fe3f8b4a493ab",
+      "unchanged_identity_fields": [
+        "gameId",
+        "id",
+        "slug",
+        "startTime",
+        "teams"
+      ],
+      "whole_response_byte_identical": false
+    },
+    {
+      "changed_identity_fields": [],
+      "league": "uel",
+      "original_collected_utc": "2026-11-29T03:25:54.455334+00:00",
+      "original_response_sha256": "e090e5abbeb2e324546a549a9aac2abb6a9cc2641bc0ca2f93d6e3d4e5035e3d",
+      "public_event_id": "1373496",
+      "readback_collected_utc": "2026-11-29T03:40:48.130115+00:00",
+      "readback_receipt_sha256": "5d6e8809aa8023bcba4a3111f1694c77688ae054994177d61d4d50f534508ae1",
+      "readback_requested_utc": "2026-11-29T03:40:47.322203+00:00",
+      "readback_response_bytes": 21769,
+      "readback_response_sha256": "e090e5abbeb2e324546a549a9aac2abb6a9cc2641bc0ca2f93d6e3d4e5035e3d",
+      "unchanged_identity_fields": [
+        "gameId",
+        "id",
+        "slug",
+        "startTime",
+        "teams"
+      ],
+      "whole_response_byte_identical": true
+    },
+    {
+      "changed_identity_fields": [],
+      "league": "uel",
+      "original_collected_utc": "2026-11-29T03:25:56.151064+00:00",
+      "original_response_sha256": "49e015cc6a6a38332f16294657ebeec35b03607713bdf8ba8069bda8b34d77e5",
+      "public_event_id": "1404585",
+      "readback_collected_utc": "2026-11-29T03:40:47.215403+00:00",
+      "readback_receipt_sha256": "c34e65604b6f13653c09223d2d1171c10cea233e6ea3838079e53d99f2b92501",
+      "readback_requested_utc": "2026-11-29T03:40:46.405264+00:00",
+      "readback_response_bytes": 21834,
+      "readback_response_sha256": "49e015cc6a6a38332f16294657ebeec35b03607713bdf8ba8069bda8b34d77e5",
+      "unchanged_identity_fields": [
+        "gameId",
+        "id",
+        "slug",
+        "startTime",
+        "teams"
+      ],
+      "whole_response_byte_identical": true
+    }
+  ]
+}

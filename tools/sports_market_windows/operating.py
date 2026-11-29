@@ -63,7 +63,7 @@ def scan(root, infos, football, basketball):
                 games, _, _ = calendars.for_week(store, week, football, basketball,
                       leagues={i["league"] for i in due}, espn_days=dates | {d - timedelta(days=1) for d in dates})
                 schedules.extend(games)
-        infos = calendars.bind_inventory(infos, schedules, football, basketball)
+        infos = calendars.bind_inventory(infos, schedules, football, basketball, forward_at=datetime.now(UTC))
 
     def one(info):
         try:
