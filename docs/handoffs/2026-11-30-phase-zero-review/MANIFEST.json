@@ -8,27 +8,27 @@
   "MANIFEST.sha256"
  ],
  "file_count": 33,
- "total_bytes": 263551,
+ "total_bytes": 265547,
  "files": [
   {
    "path": "docs/handoffs/2026-11-30-phase-zero-review/01-review-report.md",
-   "bytes": 26899,
-   "sha256": "048bcc4ef4632eb032d4ebb537b2f4d20bf1f2d836bdd6ebe2998c4fb23c9606"
+   "bytes": 27485,
+   "sha256": "d00bb7521a48e2a973cfcebc4f72b3f4d0f694ad50567983593114bf0e6c348d"
   },
   {
    "path": "docs/handoffs/2026-11-30-phase-zero-review/02-remediation-and-next-steps.md",
-   "bytes": 8413,
-   "sha256": "926324ed656b208e2ce3d865a21ce5c9a92e780074e3bc9a2a425a35886f96ee"
+   "bytes": 8429,
+   "sha256": "04ebdff16578d1e588c4921818bce19a0618abf2238688c9abeda8e5e73cc3b9"
   },
   {
    "path": "docs/handoffs/2026-11-30-phase-zero-review/03-optimization-opinions.md",
-   "bytes": 18548,
-   "sha256": "fccce28ce5bb89c0f3dc2c0daa3e3cdfbd6db62f01a12103e33b3da92fccdf32"
+   "bytes": 18851,
+   "sha256": "5688708105b9d5977f49457aaf2724ee6e4e7bddafeb3463e6f91f09c517a3ba"
   },
   {
    "path": "docs/handoffs/2026-11-30-phase-zero-review/README.md",
-   "bytes": 5577,
-   "sha256": "5e545993965ca251b826c24c90560cb844df90b8e8c21445b386b45b514029d7"
+   "bytes": 6668,
+   "sha256": "0f057d1d925062c16456551873e9208d4b8b6bf08ae5c70c2e3180109544bc50"
   },
   {
    "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/README.md",
