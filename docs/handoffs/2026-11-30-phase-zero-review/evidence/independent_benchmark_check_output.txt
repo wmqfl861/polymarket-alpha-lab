@@ -1,0 +1,24 @@
+## $ python3 -I independent_benchmark_check.py docs/paper-sim/research/sports-historical-20261128/new-five-fixtures.json.gz docs/paper-sim/research/phase-zero-20261128/closing-odds.json.gz
+fixtures in the replay export: 1289; rows in the single-book extract: 1289
+
+== match_winner: model and average close on 1225 fixtures; single-book close complete on 581, missing on 644
+   Brier model    0.61160
+   Brier average  0.56887
+   Brier book     0.57116
+   model - average +0.04273; model - single book +0.04043
+   week-block 95% interval of model - single book: +0.02417 .. +0.05805 (400 draws)
+   home  calibration slope; model 1.683 (se 0.214); average 1.341 (se 0.141); book 1.183 (se 0.127)
+   home  outcome ~ single book + model: book 1.589, model -0.885 (se 0.423; week-block 95% -1.968 .. 0.180, 400 draws)
+   draw  calibration slope; model 0.801 (se 0.654); average 1.739 (se 0.400); book 1.312 (se 0.325)
+   draw  outcome ~ single book + model: book 1.978, model -2.342 (se 0.956; week-block 95% -4.095 .. -0.677, 400 draws)
+   away  calibration slope; model 1.761 (se 0.222); average 1.322 (se 0.141); book 1.177 (se 0.128)
+   away  outcome ~ single book + model: book 1.404, model -0.489 (se 0.425; week-block 95% -1.628 .. 0.378, 400 draws)
+
+== total_2_5: model and average close on 998 fixtures; single-book close complete on 387, missing on 611
+   Brier model    0.24982
+   Brier average  0.24597
+   Brier book     0.24622
+   model - average +0.00385; model - single book +0.00360
+   week-block 95% interval of model - single book: -0.00482 .. +0.01310 (400 draws)
+   over  calibration slope; model 0.527 (se 0.316); average 0.869 (se 0.321); book 0.780 (se 0.285)
+   over  outcome ~ single book + model: book 0.735, model 0.097 (se 0.370; week-block 95% -0.680 .. 0.822, 400 draws)

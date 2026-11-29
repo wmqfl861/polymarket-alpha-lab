@@ -1,0 +1,6 @@
+base=2fc69b05 head=3412f874
+  assigned_secret: 2
+  email: 1
+  home_path_generic: 9
+  recipient_id: 7
+# all 19 matches were read by the auditor: nine are the auditor's own sandbox paths inside the previous review package; the other ten are test identifiers, a service unit name, generic field names and synthetic test tokens. None is a real address, credential or personal identifier.

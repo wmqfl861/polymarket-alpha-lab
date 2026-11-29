@@ -1,0 +1,173 @@
+## source-equivalence verifiers published under tools/sports_paper_handoff/fx48, run by the auditor at 3412f874
+## environment: no PostgreSQL driver installed; a one-line import stand-in named psycopg (no functionality) lets the AST-only code import
+== python -m tools.sports_paper_handoff.fx48.basketball_scan.verify_source
+  parsed JSON result; modules: 6 copied declarations: 23 shared declarations: 57
+  exit=0
+== python -m tools.sports_paper_handoff.fx48.football_scan.verify_source
+  parsed JSON result; modules: 5 copied declarations: 0 shared declarations: 0
+  exit=0
+== python -m tools.sports_paper_handoff.fx48.football_study.verify_source
+  parsed JSON result; modules: 9 copied declarations: 132 shared declarations: 56
+  exit=0
+== python -m tools.sports_paper_handoff.fx48.football_evidence.verify_source
+  parsed JSON result; modules: 4 copied declarations: 0 shared declarations: 0
+  exit=0
+== python -m tools.sports_paper_handoff.fx48.football_admission.verify_source
+  parsed JSON result; modules: 3 copied declarations: 0 shared declarations: 0
+  exit=0
+== python -m tools.sports_paper_handoff.fx48.settlement.verify_source
+  parsed JSON result; modules: 5 copied declarations: 0 shared declarations: 0
+  exit=0
+== basketball_study: verify_source(restore_reference(tmp)) from verify_native.py (the native database comparison in the same file was not run)
+  result: {"bbl": 11, "book_archive": 2, "cache": 3, "daily": 5, "database": 6, "models": 36, "nba_ratings": 17, "public_data": 16, "research": 66}
+  exit=0
+
+## raw output of each verifier
+== basketball_scan
+{
+  "basketball_feed": {
+    "copied": 10,
+    "shared": 22
+  },
+  "basketball_forward": {
+    "copied": 1,
+    "shared": 2
+  },
+  "basketball_models": {
+    "copied": 7,
+    "shared": 15
+  },
+  "basketball_nba_ratings": {
+    "copied": 1,
+    "shared": 4
+  },
+  "football_feed": {
+    "copied": 2,
+    "shared": 10
+  },
+  "sports_runtime": {
+    "copied": 2,
+    "shared": 4
+  }
+}
+== football_scan
+{
+  "activation_check_returns_only_boolean_to_scanner": true,
+  "exact_shared_declarations": 44,
+  "modules": [
+    "basketball",
+    "clubs",
+    "database",
+    "domestic",
+    "lineups",
+    "public_data",
+    "service"
+  ],
+  "relocated_declarations": 83,
+  "seed_root_matches_registered_field_source": true
+}
+== football_study
+{
+  "football_daily": {
+    "copied": 2,
+    "shared": 0
+  },
+  "football_domestic_study": {
+    "copied": 17,
+    "shared": 0
+  },
+  "football_feed": {
+    "copied": 0,
+    "shared": 14
+  },
+  "football_forward": {
+    "copied": 1,
+    "shared": 0
+  },
+  "football_learning": {
+    "copied": 5,
+    "shared": 3
+  },
+  "football_model": {
+    "copied": 13,
+    "shared": 3
+  },
+  "football_research": {
+    "copied": 42,
+    "shared": 29
+  },
+  "football_store": {
+    "copied": 3,
+    "shared": 7
+  },
+  "football_totals_calibration": {
+    "copied": 49,
+    "shared": 0
+  }
+}
+== football_evidence
+{
+  "football_admission": {
+    "common_input_functions_reused": 8,
+    "original_cache_and_entry_functions_compared": 3,
+    "verified_declarations": {
+      "calendar": 5,
+      "inputs": 4,
+      "policy": 42,
+      "registry": 32,
+      "windows": 2
+    }
+  },
+  "selected_original_definitions": 135,
+  "shared_definitions_checked": 41,
+  "verified_modules": {
+    "clubs": 4,
+    "collect": 45,
+    "database": 3,
+    "domestic": 11,
+    "lineups": 13,
+    "public_data": 39,
+    "research": 19,
+    "service": 1
+  }
+}
+== football_admission
+{
+  "common_input_functions_reused": 8,
+  "original_cache_and_entry_functions_compared": 3,
+  "verified_declarations": {
+    "calendar": 5,
+    "inputs": 4,
+    "policy": 42,
+    "registry": 32,
+    "windows": 2
+  }
+}
+== settlement
+{
+  "all_normal_globals_resolved": true,
+  "local_declarations": {
+    "basketball": 40,
+    "bbl": 1,
+    "college": 16,
+    "college_forward": 12,
+    "database": 5,
+    "forward": 24,
+    "models": 1,
+    "public_data": 8,
+    "service": 10
+  },
+  "shared_cache_functions": 2,
+  "shared_declarations": {
+    "basketball": 20,
+    "bbl": 5,
+    "college": 0,
+    "college_forward": 0,
+    "database": 4,
+    "forward": 0,
+    "models": 6,
+    "public_data": 15,
+    "service": 1
+  },
+  "source_files": 9
+}

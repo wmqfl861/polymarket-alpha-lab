@@ -1,0 +1,179 @@
+{
+ "format": "handoff-manifest-v1",
+ "directory": "docs/handoffs/2026-11-30-phase-zero-review",
+ "reviewed_commit": "3412f874680910964edcab761467aa879254c69d",
+ "excluded": [
+  "04-local-agent-prompt.md",
+  "MANIFEST.json",
+  "MANIFEST.sha256"
+ ],
+ "file_count": 33,
+ "total_bytes": 265547,
+ "files": [
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/01-review-report.md",
+   "bytes": 27485,
+   "sha256": "d00bb7521a48e2a973cfcebc4f72b3f4d0f694ad50567983593114bf0e6c348d"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/02-remediation-and-next-steps.md",
+   "bytes": 8429,
+   "sha256": "04ebdff16578d1e588c4921818bce19a0618abf2238688c9abeda8e5e73cc3b9"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/03-optimization-opinions.md",
+   "bytes": 18851,
+   "sha256": "5688708105b9d5977f49457aaf2724ee6e4e7bddafeb3463e6f91f09c517a3ba"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/README.md",
+   "bytes": 6668,
+   "sha256": "0f057d1d925062c16456551873e9208d4b8b6bf08ae5c70c2e3180109544bc50"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/README.md",
+   "bytes": 5567,
+   "sha256": "c33f6c7544b9f43fd266783f963180d55b4572f002c81d711f0a0e2b66af66b8"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/added_line_sensitive_scan.py",
+   "bytes": 6699,
+   "sha256": "0a34fffb6cd4a33fa7d71f5321859a22659731c8b3c923cf8a59e5fdda6309be"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/added_line_sensitive_scan_output.txt",
+   "bytes": 384,
+   "sha256": "5118ab7c189816b82e2cc0c585468f9c579e17c85328de39e1d6062dd635aa9a"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/address_occurrence_diff.py",
+   "bytes": 3204,
+   "sha256": "1561d5518cd7f36864fe67356ca8a235b98b2190fdf5630917962e0c0e384f3e"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/address_occurrence_output.txt",
+   "bytes": 64,
+   "sha256": "1d54c44d3cbae7d71c11ec790dbd48cc1bfdebbe6ff2c72f964dcc25ca1cf8bb"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/collect_api.sh",
+   "bytes": 2391,
+   "sha256": "6d5d0f0d50e1c73158df8b30dd013f133768e57f448dc91a5bb9c0237592719e"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/collect_local.sh",
+   "bytes": 17787,
+   "sha256": "ad00becf5a03fc2f4bc6a32ae210766244424f7027b581d63d6bd18e479400d6"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/independent_benchmark_check.py",
+   "bytes": 7475,
+   "sha256": "393ca9953972c1f758222bf733aa04b78b4d366a3b23e2a4ec010c2c85109b93"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/independent_benchmark_check_output.txt",
+   "bytes": 1796,
+   "sha256": "626752691ae79a5ca9e2c688e7681a99ff8ae1959c587e814a88c9fc3dc2af5c"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/junit_compare.py",
+   "bytes": 3934,
+   "sha256": "929698288dda6472f164649e6be9d7eab111876aa05cc0b2898a38a2406e8a09"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/junit_summary.py",
+   "bytes": 2020,
+   "sha256": "5386673d3e9359d47b5264469265fed1e7cc483c894fa169c9ae102fd5509459"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/local_facts.txt",
+   "bytes": 11663,
+   "sha256": "f928980e07c6373cd7a91e8d181f160877cc600f37aa461febec6b32dea3495e"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/make_test_env.sh",
+   "bytes": 2027,
+   "sha256": "e3c5cdd189a26d475a480ece2af14943ff80d92a344e1311027066b8aa97ec45"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/offline_suite_head.log",
+   "bytes": 93223,
+   "sha256": "7d91b156b092dd36960abf44caf8d0a8de27bf7c46fb1c46fca66a005d5f6847"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/offline_suite_results.txt",
+   "bytes": 3440,
+   "sha256": "4d9a44e7e54194c13e3da443fccd1c1788dbe6b4b8b8c963b0715cb194643979"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/opening_checks.txt",
+   "bytes": 1051,
+   "sha256": "f51f110c01cd6f7af81f59b0733cee0c09d7e65f48cacedb0ded3337c5c61d99"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/pr_states.tsv",
+   "bytes": 413,
+   "sha256": "eab5da2e3b1fac88dc4aa23da823f908e2c4ff758e16b79506eb8525aa620fbb"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/price_move_decomposition.py",
+   "bytes": 9255,
+   "sha256": "983c7d74f913c4ff535650337461a4b79b8c8258cb1f07b2b5e953fc926299fc"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/price_move_decomposition_output.txt",
+   "bytes": 8915,
+   "sha256": "b9352f6b1b397c76b70fbe24bc666645b8dcebb7a74af9391291eb1d061e9f37"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/published_archives_scan.py",
+   "bytes": 3288,
+   "sha256": "76e9ab2ea8a98e916c6221a1089e8326293c32c8499b9191f1f9aa90ea805033"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/published_archives_scan_output.txt",
+   "bytes": 1440,
+   "sha256": "12433a690bc4b670042144441434a6ec15770f12de698ceffff56be5b0aa9a5e"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/published_recomputation_run.txt",
+   "bytes": 723,
+   "sha256": "75920f2fdc7293396b4e3881d7eb17b5c68c294e6d9c8bec658c18339b27d6cb"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/refs_delta.py",
+   "bytes": 3002,
+   "sha256": "7549e0ebf9d4ce39183f29bf3353bd4d1b6563a4aa233399d870af5663306000"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/refs_delta_output.txt",
+   "bytes": 2328,
+   "sha256": "2bfdb75752cf3fcedd2afa29d7c0d4c97a1b8e0071c7dcf5fff99017ff2bf439"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/run_compile_step.sh",
+   "bytes": 654,
+   "sha256": "73b8b49cd1db88d05850b351f5d041cefaa9642c3cfe10f9e2ae01246d288f0c"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/run_offline_suite.sh",
+   "bytes": 1153,
+   "sha256": "0f3ae07a0ddbee0dae9e382217a73046c38b9089d1d6daac2752af2533dac66c"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/source_equivalence_run.txt",
+   "bytes": 4197,
+   "sha256": "b7f5f3767d9e83b08f453c278c88dd5e06b85ead41657919ee87d9c0e1be36a1"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/test_weakening_scan.py",
+   "bytes": 5775,
+   "sha256": "dfebe6186983895b2849c7d07904756f146bf32f65e2710557a8d621f4e9c32b"
+  },
+  {
+   "path": "docs/handoffs/2026-11-30-phase-zero-review/evidence/test_weakening_scan_output.txt",
+   "bytes": 246,
+   "sha256": "ace86d228d5b004cc24005b4c52906ad9fe305307b47373e35bd2d2182f63e89"
+  }
+ ]
+}
