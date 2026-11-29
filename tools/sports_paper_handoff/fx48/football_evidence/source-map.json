@@ -1,0 +1,240 @@
+{
+  "clubs": {
+    "definitions": [
+      "_SCORE",
+      "_prematch_identity",
+      "_score",
+      "_season"
+    ],
+    "reused": {
+      "COMPETITIONS": "football_admission.calendar.COMPETITIONS",
+      "MODEL_AGE": "football_admission.calendar.MODEL_AGE",
+      "details_url": "football_admission.calendar.details_url"
+    },
+    "source": "football_model.py",
+    "source_sha256": "3f33b7a87dafe1b48ae5e77eda1fc1e17018f97d6148af9ed1d99926e7bb035e"
+  },
+  "collect": {
+    "definitions": [
+      "CLOSE_OPEN",
+      "COLLECT_LOCK",
+      "CONTRACT_KEY",
+      "FORECAST_KEY",
+      "ModelContext",
+      "RULE",
+      "SCHEMA_LOCK",
+      "SETTLE_DELAY",
+      "VERSION",
+      "_book_url",
+      "_books",
+      "_capture",
+      "_closing_quotes",
+      "_collect_contract_phase",
+      "_collect_forecasts",
+      "_contracts",
+      "_direct_match",
+      "_due_contracts",
+      "_due_forecasts",
+      "_due_recommendations",
+      "_foot_id",
+      "_gate",
+      "_get_match",
+      "_identity",
+      "_insert",
+      "_market_data",
+      "_market_url",
+      "_markets",
+      "_model_contexts",
+      "_numbers",
+      "_observation",
+      "_pinned_contract",
+      "_prematch",
+      "_quote",
+      "_regulation_result",
+      "_rehydrate",
+      "_same_fixture",
+      "_settle",
+      "_terminal_quote",
+      "_validated_quote",
+      "_verified_contracts",
+      "_winning_selection",
+      "_work",
+      "collect",
+      "ensure_schema"
+    ],
+    "reused": {
+      "FORECAST_END": "football_admission.windows.FORECAST_END",
+      "FORECAST_OPEN": "football_admission.windows.FORECAST_OPEN"
+    },
+    "source": "football_forward.py",
+    "source_sha256": "0ffc839333258cfff5e54def9eb29341ea45edbef7feabb29b0e125c26f48b38"
+  },
+  "database": {
+    "definitions": [
+      "FIXTURE_FRESHNESS",
+      "HEX64",
+      "is_hex"
+    ],
+    "reused": {
+      "LOCK_NAMESPACE": "sports_paper_portfolio_store.LOCK_NAMESPACE",
+      "db_now": "sports_paper_portfolio_store.db_now",
+      "require_relations": "sports_paper_portfolio_store.require_relations"
+    },
+    "source": "football_store.py",
+    "source_sha256": "641968d989a5f647084e11757ab7789037b87c985fde93d17524478c182c3d17"
+  },
+  "domestic": {
+    "definitions": [
+      "LINES",
+      "REGISTRATION_KEY",
+      "SCHEDULE_AMENDMENT_KEY",
+      "TAIL_CONFIG",
+      "TAIL_VERSION_PREFIX",
+      "TotalsShadow",
+      "_read_document",
+      "_tail_blend",
+      "_tail_version",
+      "make_shadow_context",
+      "read_registered"
+    ],
+    "reused": {},
+    "source": "football_totals_calibration.py",
+    "source_sha256": "e8ccffa533bd63e18da17a9f93a592b5e10181a05b930f206e4a67b90508f8ad"
+  },
+  "lineups": {
+    "definitions": [
+      "COMPLETION_LAG",
+      "HISTORY_GAMES",
+      "POLICY",
+      "_DIGEST",
+      "_SIDES",
+      "_bound",
+      "_complete",
+      "_has_signature",
+      "_ids",
+      "_rotation",
+      "_target",
+      "_valid_match",
+      "evaluate"
+    ],
+    "reused": {},
+    "source": "football_lineup_history.py",
+    "source_sha256": "d93263f883ecf98bdeb7ed030de98beb4003f338506c1c3af52c19bf4701db34"
+  },
+  "public_data": {
+    "definitions": [
+      "CONFIRMED_BASELINE",
+      "CONFIRMED_LINEUPS",
+      "INITIAL_CONFIRMED_LINEUP",
+      "LINEUP_BASELINE_CUTOFF",
+      "LINEUP_BASELINE_LEAD",
+      "MODELED_LEAGUES",
+      "Market",
+      "Selection",
+      "_BATCH_SIZE",
+      "_BooksRequest",
+      "_CONDITION_ID",
+      "_HALF_BALL",
+      "_REGULATION",
+      "_availability_snapshot",
+      "_book_batch",
+      "_book_single",
+      "_complete_lineups",
+      "_contract_order",
+      "_event_markets",
+      "_fee_rate",
+      "_gamma_event_refs",
+      "_gamma_teams",
+      "_lineup_changes",
+      "_lineup_evidence",
+      "_market_options",
+      "_model_projection",
+      "_model_quote",
+      "_news",
+      "_news_baseline",
+      "_refresh_event",
+      "_regulation",
+      "_same_gamma_team",
+      "_same_lineup_fixture",
+      "_side_from_group",
+      "_under_risk",
+      "confirmed_baseline",
+      "confirmed_review_opening",
+      "published_lineup_time",
+      "same_team"
+    ],
+    "reused": {
+      "BOOK_AGE": "football_admission.inputs.BOOK_AGE",
+      "_SLUG": "basketball_study.public_data._SLUG",
+      "_TEAM_TITLE": "basketball_study.public_data._TEAM_TITLE",
+      "_clock": "basketball_study.public_data._clock",
+      "_contract_pairs": "basketball_study.public_data._contract_pairs",
+      "_gamma_state": "basketball_study.public_data._gamma_state",
+      "_open_market": "basketball_study.public_data._open_market",
+      "_public": "basketball_study.public_data._public",
+      "clean_label": "basketball_study.public_data.clean_label",
+      "document_digest": "basketball_study.public_data.document_digest",
+      "number": "basketball_study.public_data.number",
+      "numeric_id": "basketball_study.public_data.numeric_id",
+      "public_budget": "basketball_study.public_data.public_budget",
+      "record": "basketball_study.public_data.record",
+      "rows": "basketball_study.public_data.rows",
+      "stamp": "basketball_study.public_data.stamp",
+      "team_key": "football_admission.inputs.team_key",
+      "utc_iso": "basketball_study.public_data.utc_iso"
+    },
+    "source": "football_feed.py",
+    "source_sha256": "023692e280bf21bdc6df501e4df51955daed516a6ac5229693c308c1417cd19f"
+  },
+  "research": {
+    "definitions": [
+      "ARCHIVE_END",
+      "CALENDAR_AGE",
+      "DAY",
+      "FORECAST_AGE",
+      "HALF_LIVES",
+      "LABELS",
+      "Ratings",
+      "ResearchForecast",
+      "_forecasts",
+      "_history",
+      "_poisson",
+      "_probabilities",
+      "_provider_records",
+      "_rates",
+      "_season",
+      "_training_records",
+      "_verify_forecast",
+      "available_forecasts",
+      "from_fixture"
+    ],
+    "reused": {
+      "ARCHIVE_ZONE": "football_admission.registry.ARCHIVE_ZONE",
+      "BASELINE": "football_admission.registry.BASELINE",
+      "BASELINE_VERSION": "football_admission.registry.BASELINE_VERSION",
+      "COMPETITIONS": "football_admission.registry.COMPETITIONS",
+      "MARKETS": "football_admission.registry.MARKETS",
+      "Match": "football_admission.registry.Match",
+      "Model": "football_admission.registry.Model",
+      "_ARCHIVE_HASHES": "football_admission.registry._ARCHIVE_HASHES",
+      "_archive": "football_admission.registry._archive",
+      "_cache": "football_admission.registry._cache",
+      "_market_key": "football_admission.registry._market_key",
+      "_registered_league_models": "football_admission.registry._registered_league_models",
+      "_registered_model": "football_admission.registry._registered_model",
+      "_team": "football_admission.registry._team"
+    },
+    "source": "football_research.py",
+    "source_sha256": "136e5ddf147fa721ed5107fb7de1e557061a033318806e84239a2a6b2a28e200"
+  },
+  "service": {
+    "definitions": [
+      "evidence"
+    ],
+    "reused": {
+      "save_cache": "basketball_study.cache.save_cache"
+    },
+    "source": "football_learning.py",
+    "source_sha256": "6adee2e0f9ecfd8320c1af50816568fcd8ae953a31c14e5d542c6bf72c299b04"
+  }
+}
