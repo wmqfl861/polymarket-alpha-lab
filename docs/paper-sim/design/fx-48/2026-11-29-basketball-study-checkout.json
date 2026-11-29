@@ -1,0 +1,120 @@
+{
+  "before": {
+    "both_days_match": true,
+    "cache_utc": "2026-11-29T04:04:33.338974+00:00",
+    "cached_run_complete": true,
+    "observed_utc": "2026-11-29T04:59:52.768229+00:00",
+    "read_only": true,
+    "report_matches_cached_report": true,
+    "report_utc": "2026-11-29T04:04:33.338974+00:00",
+    "study_day": "2026-11-29"
+  },
+  "confirmed_independent_checkout_roles": [
+    "basketball-study"
+  ],
+  "field_receipt_sha256": {
+    "before": "08581b535fddd4f5e68e6ba3bd2d4846e392ce9d680af395f752f1812ab80be5",
+    "independent_after": "65de87a612a45ee6a26be8b962a0cc62e4c4e420e819836ab891e1bed968ceb7",
+    "initial_read_only_preflight": "df02e4cbcbed7186fdc63507508d6d938563e98b416cd7e46bcfcdb026f9513a",
+    "installed": "42838fb720ae1e77e14c59ead22eb501570b9fbec4e208e79fc1eeaeafd398e4",
+    "isolated_unit_rollback": "1620c66590474b3b4b73e44c525046566a9fb7df2670e3363679ee6f84f662d5",
+    "natural": "65fd0c99b38ff3788151f3d3e207f0efa42a050c801362e2a8f8794b2b177b7d"
+  },
+  "independent_after": {
+    "both_days_match": true,
+    "cache_utc": "2026-11-29T05:04:34.329275+00:00",
+    "cached_run_complete": true,
+    "observed_utc": "2026-11-29T05:04:50.034748+00:00",
+    "read_only": true,
+    "report_matches_cached_report": true,
+    "report_utc": "2026-11-29T05:04:34.329275+00:00",
+    "study_day": "2026-11-29"
+  },
+  "initial_read_only_preflight": {
+    "binding_is_literal_in_registered_connector": true,
+    "binding_reconfirmed_via_read_only_catalog_query": true,
+    "clean_environment_with_only_logical_names": true,
+    "connector_and_runtime_match_FX50": true,
+    "finished_utc": "2026-11-29T04:59:18.900057+00:00",
+    "libpq_16_or_later": true,
+    "module_from_checked_out_src": true,
+    "natural_study_run_triggered": false,
+    "production_service_changed": false,
+    "result": {
+      "read_only": true,
+      "state": "ready",
+      "tables_verified": 2,
+      "write_privileges_verified": true
+    },
+    "revision": "62a3b77060e35512ed35e1aa641f63582ab85975",
+    "started_utc": "2026-11-29T04:59:17.937155+00:00",
+    "timer_points_to_original_study": true
+  },
+  "installed": {
+    "adapter_sha256": "1d4be58d5bbdb481914bbc6c4f7f4cf9587e6caf82b716878e068a9c2753235e",
+    "commit": "62a3b77060e35512ed35e1aa641f63582ab85975",
+    "dropin_sha256": "c764a5bf90b0ec4183bd840954567f09ec951aafb6a89a47d5700ccf7a0a62e9",
+    "existing_timer_enabled": true,
+    "finished_utc": "2026-11-29T05:02:27.419771+00:00",
+    "installed_command_and_directory_verified": true,
+    "manually_started_service": false,
+    "previous_command_and_directory_verified": true,
+    "read_only_preflight": {
+      "read_only": true,
+      "state": "ready",
+      "tables_verified": 2,
+      "write_privileges_verified": true
+    },
+    "selected_instance_only": true,
+    "service_was_inactive": true,
+    "started_utc": "2026-11-29T05:02:24.877310+00:00"
+  },
+  "isolated_unit_rollback": {
+    "adapter_sha256": "1d4be58d5bbdb481914bbc6c4f7f4cf9587e6caf82b716878e068a9c2753235e",
+    "business_processes_started": 0,
+    "isolated_unit_loader": "systemd-analyze --user verify",
+    "observed_utc": "2026-11-29T05:01:26.935108+00:00",
+    "original_two_instances_read": true,
+    "production_unit_edits": 0,
+    "rollback_restored_both_entries_and_working_directories": true,
+    "scan_instance_unchanged": true,
+    "study_entry_and_working_directory_switched": true,
+    "template_byte_equal": true
+  },
+  "natural": {
+    "business_metadata": {
+      "cached_report_matches_study_row": true,
+      "daily_row_written_in_latest_cache_transaction": true,
+      "latest_complete": true,
+      "latest_day_matches_row": true,
+      "latest_time": "2026-11-29T05:04:34.329275+00:00",
+      "row_time": "2026-11-29T05:04:34.329275+00:00",
+      "study_day": "2026-11-29",
+      "two_cache_rows_written_in_same_transaction": true
+    },
+    "current_service_uses_fixed_adapter": true,
+    "current_service_working_directory_is_checkout": true,
+    "daily_row_time_advanced": true,
+    "database_transaction_read_only": true,
+    "latest_cache_time_advanced": true,
+    "latest_cache_time_in_last_execution": true,
+    "natural_service_confirmed_after_installation": true,
+    "previous_read_utc": "2026-11-29T05:02:27.351530+00:00",
+    "read_utc": "2026-11-29T05:04:37.173450+00:00",
+    "report_or_cache_body_returned_to_client": false,
+    "revision": "62a3b77060e35512ed35e1aa641f63582ab85975",
+    "service_active_state": "inactive",
+    "service_exit_code": 0,
+    "service_exit_utc": "2026-11-29T05:04:34+00:00",
+    "service_result": "success",
+    "service_start_utc": "2026-11-29T05:04:20+00:00",
+    "study_row_time_in_last_execution": true,
+    "telemetry_precision_seconds": 1,
+    "timer_active": true,
+    "timer_enabled": true,
+    "timer_last_trigger_utc": "2026-11-29T05:04:20+00:00"
+  },
+  "registered_ordinary_timer_count": 7,
+  "study_sources": "Tracked Python modules, model sources and research inputs in the detached main checkout. A local adapter supplies the already registered logical database names.",
+  "tested_main_commit": "62a3b77060e35512ed35e1aa641f63582ab85975"
+}

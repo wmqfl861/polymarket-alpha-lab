@@ -1,0 +1,83 @@
+{
+  "address_occurrence_diff": [
+    "base=2fc69b0560b073e05718ea335c05388872756e66 head=62a3b77060e35512ed35e1aa641f63582ab85975 distinct public IPv4-like values: 4"
+  ],
+  "audited_base": "2fc69b0560b073e05718ea335c05388872756e66",
+  "checked_utc": "2026-11-29T05:03:48.936122+00:00",
+  "integrated_regressions": {
+    "native": {
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 148,
+        "skipped": 0
+      },
+      "end_utc": "2026-11-29T04:57:10.243664+00:00",
+      "exit_code": 0,
+      "implementation": "62a3b77060e35512ed35e1aa641f63582ab85975",
+      "postgres_directory_provided": true,
+      "profile": "native",
+      "start_utc": "2026-11-29T04:54:45.931580+00:00",
+      "test_files": [
+        "tests/test_database_persistence_iron_rule.py",
+        "tests/test_sports_paper_basketball_study.py",
+        "tests/test_sports_market_window_assessment.py",
+        "tests/test_papersim_market_week_archive.py",
+        "tests/test_papersim_fixed_sports_windows.py",
+        "tests/test_papersim_operating_sports_windows.py",
+        "tests/test_papersim_euro_soccer_store.py",
+        "tests/test_sports_market_weekly_table.py",
+        "tests/test_papersim_soccer_team_directory.py",
+        "tests/test_sports_paper_cny_portfolio.py"
+      ]
+    },
+    "offline": {
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 143,
+        "skipped": 5
+      },
+      "end_utc": "2026-11-29T04:56:00.089957+00:00",
+      "exit_code": 0,
+      "implementation": "62a3b77060e35512ed35e1aa641f63582ab85975",
+      "postgres_directory_provided": false,
+      "profile": "offline",
+      "start_utc": "2026-11-29T04:54:45.952754+00:00",
+      "test_files": [
+        "tests/test_database_persistence_iron_rule.py",
+        "tests/test_sports_paper_basketball_study.py",
+        "tests/test_sports_market_window_assessment.py",
+        "tests/test_papersim_market_week_archive.py",
+        "tests/test_papersim_fixed_sports_windows.py",
+        "tests/test_papersim_operating_sports_windows.py",
+        "tests/test_papersim_euro_soccer_store.py",
+        "tests/test_sports_market_weekly_table.py",
+        "tests/test_papersim_soccer_team_directory.py",
+        "tests/test_sports_paper_cny_portfolio.py"
+      ]
+    }
+  },
+  "pytest": "9.1.1",
+  "python": "3.12.3",
+  "selfcheck": {
+    "byte_equal": true,
+    "bytes": 1663,
+    "checks": 10,
+    "stdout_sha256": "a4aa971fed26553474e0b69a285bc2937c44789bbeb1ac6c70bb0d827610fcb9"
+  },
+  "test_weakening_scan": [
+    "base=2fc69b0560b073e05718ea335c05388872756e66 head=62a3b77060e35512ed35e1aa641f63582ab85975",
+    "test python files: added=15 modified=2 deleted=0",
+    "modified files: test functions 11 -> 12",
+    "totals: removed tests=0 tests with fewer checks=0 new skip markers=0 new xfail markers=0",
+    "added files: 15 with 88 test functions"
+  ],
+  "tested_main_commit": "62a3b77060e35512ed35e1aa641f63582ab85975",
+  "unchanged_git_objects": {
+    "AGENTS.md": "b4d54098b7c54c06ced385c1e54644ed2f956501",
+    "src/polymarket_alpha_lab/papersim/gates.py": "b23ca28e6fd6ac0c457275d3bee3050b6a0503b0",
+    "supabase/migrations": "c9820ce3a0746806053f8336c61e4b2c665b114e",
+    "tests/fixtures/papersim": "1d3ed3fab17dd1a73a76f10dd3110ac5822dd5cc"
+  }
+}
