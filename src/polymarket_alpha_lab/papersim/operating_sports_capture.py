@@ -10,7 +10,7 @@ from urllib.parse import urlencode
 
 from .adapters import polymarket as pm
 from . import basketball_league_calendars as league_calendars
-from . import bbl_calendar, french_elite_calendar, french_elite2_calendar
+from . import bbl_calendar, french_elite_calendar, french_elite2_calendar, soccer_team_directory
 from .euro_soccer_sources import match_url
 from .euro_soccer_store import StudyStore
 from .sports_capture_windows import LEAD_MINUTES, capture_window
@@ -181,6 +181,8 @@ def event_matches(info, ref, event, football, basketball):
             or event.get("closed") is not False or event.get("archived") is True):
         return False
     if info["league"] in FOOTBALL:
+        if "club_identity_evidence" in info:
+            return soccer_team_directory.ordered_event_teams(event, info)
         return all(football._same_gamma_team(team, {"id": info.get(side + "_id"), "name": info.get(side)})
                    for team, side in zip(football._gamma_teams(event), ("home", "away")))
     exact = basketball._event_identity(event, {basketball.SPORT_TAG}, {info["league"]: {}})
@@ -304,6 +306,9 @@ def capture_fixture(info, store, football, basketball, clock=lambda: datetime.no
     if slot == "lineup" and lineups is None:
         return False
     contracts, sources, gaps = _collect_contracts(info, store, football, basketball)
+    club_identity = info.get("club_identity_evidence")
+    if club_identity and (not sources or "event_identity_or_status" in gaps):
+        return False
     tokens = [token for market in contracts for token in market["tokens"].values()]
     book = None
     if any(count != 1 for count in Counter(tokens).values()):
@@ -327,6 +332,8 @@ def capture_fixture(info, store, football, basketball, clock=lambda: datetime.no
         if datetime.fromisoformat(calendar["received_at"]) > received:
             return False
         refs.append(calendar)
+    if club_identity:
+        game["club_identity_evidence"] = club_identity
     store.save(key, game | {"slot": slot, "received_at": received.isoformat(),
         "book_sha256": book.sha256 if book else None, "lineup_sha256": lineups[-1].sha256 if lineups else None,
         "complete": bool(book and not gaps), "gaps": sorted(gaps), "contracts": contracts,

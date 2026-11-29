@@ -1,0 +1,385 @@
+{
+  "archive_sha256": "c1ea37ee3e9ce0495cccb228ed9ac9cba358f45c833eaef39fc8a255eea3a6e1",
+  "archived_originals": 40,
+  "leagues": {
+    "ucl": {
+      "receipt_sha256": "3aa683151ea49e11ee3ab219ed56b006f86a1441e3d811b5d259008a7384f117",
+      "received_at": "2026-11-29T01:11:06.281813+00:00",
+      "sha256": "743e38de10022d22fce831391ede5a6e3aa6c484209fe1973b54afa144ffbaa9"
+    },
+    "uel": {
+      "receipt_sha256": "e4821c3e1758b476c5264be2d4ad10e28767ec52058a68036f5556ac57f639c8",
+      "received_at": "2026-11-29T01:11:07.120254+00:00",
+      "sha256": "2349ac51f45a6f95d7ebfecf53d997a679a5275a21a33981bf2a6c250a5658db"
+    }
+  },
+  "links": [
+    {
+      "catalogue": {
+        "away": {
+          "first": {
+            "body_bytes": 349,
+            "body_sha256": "8fdf1aea00ef1a9d21d0935af3cfe41ea09a9d443f7d97637a253d90c22be9df",
+            "received_utc": "2026-11-29T03:25:36.896514+00:00",
+            "requested_utc": "2026-11-29T03:25:36.093542+00:00",
+            "url": "https://gamma-api.polymarket.com/teams?league=ucl&league=uel&league=sea&league=fl1&name=FC+Bayern+M%C3%BCnchen&limit=100&offset=0"
+          },
+          "last": {
+            "body_bytes": 3,
+            "body_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "received_utc": "2026-11-29T03:25:37.710611+00:00",
+            "requested_utc": "2026-11-29T03:25:36.896778+00:00",
+            "url": "https://gamma-api.polymarket.com/teams?league=ucl&league=uel&league=sea&league=fl1&name=FC+Bayern+M%C3%BCnchen&limit=100&offset=1"
+          }
+        },
+        "home": {
+          "first": {
+            "body_bytes": 941,
+            "body_sha256": "cdaed6b2d2e1f2055a497bca189d479f5c70c75d05eba1f6eae80400a6942ed7",
+            "received_utc": "2026-11-29T03:25:41.817021+00:00",
+            "requested_utc": "2026-11-29T03:25:41.040087+00:00",
+            "url": "https://gamma-api.polymarket.com/teams?league=ucl&league=uel&league=sea&league=fl1&name=Lille+OSC&limit=100&offset=0"
+          },
+          "last": {
+            "body_bytes": 3,
+            "body_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "received_utc": "2026-11-29T03:25:42.569287+00:00",
+            "requested_utc": "2026-11-29T03:25:41.817253+00:00",
+            "url": "https://gamma-api.polymarket.com/teams?league=ucl&league=uel&league=sea&league=fl1&name=Lille+OSC&limit=100&offset=3"
+          }
+        }
+      },
+      "fotmob_fixture_id": "6106310",
+      "gamma_event": {
+        "body_bytes": 22911,
+        "body_sha256": "76d6506612314a80033b70b28281ca033bbbbb7f5536a5f7eba717ef318e72a1",
+        "received_utc": "2026-11-29T03:25:53.701349+00:00",
+        "requested_utc": "2026-11-29T03:25:52.845028+00:00",
+        "url": "https://gamma-api.polymarket.com/events/1326346"
+      },
+      "gamma_field_bytes": {
+        "gameId": {
+          "value_sha256": "1c6223dca4899629076cd1b54c20febe098efe7f542cd8a6b2f80138a4dadbd4"
+        },
+        "id": {
+          "value_sha256": "8447ccca8576ff391443afc2b05f4eb85d20b0180f01799a31cc4d55c96ecb7b"
+        },
+        "slug": {
+          "value_sha256": "f573280768712ab32c40ba80af15ff402b162966e00ca73a16005905c82bdc37"
+        },
+        "startTime": {
+          "value_sha256": "fb9141b3f1fafe836482cda7eca2ed904b8cc65e0cd77b7eea94aaccd8796eaa"
+        },
+        "teams": {
+          "value_sha256": "f256a8871b1b0d45aaa3440167eb18ea3147699011186587aa8515e4b1d84b9b"
+        }
+      },
+      "league": "ucl",
+      "match_utc": "2026-11-25T20:00:00+00:00",
+      "previously_scheduled": {
+        "fixture_id": "6106399",
+        "kickoff": "2026-12-09T20:00:00Z",
+        "recorded_name": "Lille",
+        "side": "away"
+      },
+      "registered_side": "home"
+    },
+    {
+      "catalogue": {
+        "away": {
+          "first": {
+            "body_bytes": 909,
+            "body_sha256": "d002f4d00f2568d8d2b4d414860ce1f6c5bf3ff91a682a19391997a1a2d5437c",
+            "received_utc": "2026-11-29T03:25:33.566641+00:00",
+            "requested_utc": "2026-11-29T03:25:32.738025+00:00",
+            "url": "https://gamma-api.polymarket.com/teams?league=ucl&league=uel&league=sea&league=fl1&name=AS+Roma&limit=100&offset=0"
+          },
+          "last": {
+            "body_bytes": 3,
+            "body_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "received_utc": "2026-11-29T03:25:34.364857+00:00",
+            "requested_utc": "2026-11-29T03:25:33.566950+00:00",
+            "url": "https://gamma-api.polymarket.com/teams?league=ucl&league=uel&league=sea&league=fl1&name=AS+Roma&limit=100&offset=3"
+          }
+        },
+        "home": {
+          "first": {
+            "body_bytes": 687,
+            "body_sha256": "97dd7a35ed1e2857aa7dfa068679ed2e96edd7e8f3b96bcfd7ef8f4fc723c935",
+            "received_utc": "2026-11-29T03:25:46.211191+00:00",
+            "requested_utc": "2026-11-29T03:25:45.464916+00:00",
+            "url": "https://gamma-api.polymarket.com/teams?league=ucl&league=uel&league=sea&league=fl1&name=Paris+Saint-Germain+FC&limit=100&offset=0"
+          },
+          "last": {
+            "body_bytes": 3,
+            "body_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "received_utc": "2026-11-29T03:25:47.049527+00:00",
+            "requested_utc": "2026-11-29T03:25:46.211461+00:00",
+            "url": "https://gamma-api.polymarket.com/teams?league=ucl&league=uel&league=sea&league=fl1&name=Paris+Saint-Germain+FC&limit=100&offset=2"
+          }
+        }
+      },
+      "fotmob_fixture_id": "6106235",
+      "gamma_event": {
+        "body_bytes": 22949,
+        "body_sha256": "abac21d730bec00a3bb87fabe9366b57d462f3654c47f8668dc21ff83dcc128a",
+        "received_utc": "2026-11-29T03:25:53.549299+00:00",
+        "requested_utc": "2026-11-29T03:25:52.788640+00:00",
+        "url": "https://gamma-api.polymarket.com/events/1326342"
+      },
+      "gamma_field_bytes": {
+        "gameId": {
+          "value_sha256": "03e3d8c8accebdc15a0d3157999307d067e86f0eb91a7f944e9b1f4cc00e65f5"
+        },
+        "id": {
+          "value_sha256": "52ea12ebb43ea2fc31de384023c730b11de7cc7993c1acb484f1b72de5fc8bcd"
+        },
+        "slug": {
+          "value_sha256": "df43ceca71cd9323c59769df763f0021c1c166069a91a2d4cf5a9acfb767b682"
+        },
+        "startTime": {
+          "value_sha256": "fb9141b3f1fafe836482cda7eca2ed904b8cc65e0cd77b7eea94aaccd8796eaa"
+        },
+        "teams": {
+          "value_sha256": "7d4860e9413b01e2e26afc47f6e52ac81d2a135fab9485a0d1a01d5cd12b3235"
+        }
+      },
+      "league": "ucl",
+      "match_utc": "2026-11-25T20:00:00+00:00",
+      "previously_scheduled": {
+        "fixture_id": "6106275",
+        "kickoff": "2026-12-08T20:00:00Z",
+        "recorded_name": "Roma",
+        "side": "home"
+      },
+      "registered_side": "away"
+    },
+    {
+      "catalogue": {
+        "away": {
+          "first": {
+            "body_bytes": 966,
+            "body_sha256": "a4f13b7a92a9c9f7d2195180f7065fea9f618ec5e777433cfe5441c5d1a55da5",
+            "received_utc": "2026-11-29T03:25:48.026679+00:00",
+            "requested_utc": "2026-11-29T03:25:47.278660+00:00",
+            "url": "https://gamma-api.polymarket.com/teams?league=ucl&league=uel&league=sea&league=fl1&name=Racing+Club+de+Lens&limit=100&offset=0"
+          },
+          "last": {
+            "body_bytes": 3,
+            "body_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "received_utc": "2026-11-29T03:25:48.779589+00:00",
+            "requested_utc": "2026-11-29T03:25:48.027116+00:00",
+            "url": "https://gamma-api.polymarket.com/teams?league=ucl&league=uel&league=sea&league=fl1&name=Racing+Club+de+Lens&limit=100&offset=3"
+          }
+        },
+        "home": {
+          "first": {
+            "body_bytes": 618,
+            "body_sha256": "7f84ec42526f1bcc7ec5b2e21ee66f53ba1025bd21ef45d7e11d22fd8ed9075b",
+            "received_utc": "2026-11-29T03:25:46.463133+00:00",
+            "requested_utc": "2026-11-29T03:25:45.647984+00:00",
+            "url": "https://gamma-api.polymarket.com/teams?league=ucl&league=uel&league=sea&league=fl1&name=RB+Leipzig&limit=100&offset=0"
+          },
+          "last": {
+            "body_bytes": 3,
+            "body_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "received_utc": "2026-11-29T03:25:47.277165+00:00",
+            "requested_utc": "2026-11-29T03:25:46.463434+00:00",
+            "url": "https://gamma-api.polymarket.com/teams?league=ucl&league=uel&league=sea&league=fl1&name=RB+Leipzig&limit=100&offset=2"
+          }
+        }
+      },
+      "fotmob_fixture_id": "6106325",
+      "gamma_event": {
+        "body_bytes": 22914,
+        "body_sha256": "24ce3dda94f478abe9cf2537cde7372cbc425b636327b51dcfba2a61561ebd83",
+        "received_utc": "2026-11-29T03:25:52.778092+00:00",
+        "requested_utc": "2026-11-29T03:25:51.915644+00:00",
+        "url": "https://gamma-api.polymarket.com/events/1326289"
+      },
+      "gamma_field_bytes": {
+        "gameId": {
+          "value_sha256": "e01ce427e49ad6b87b447dafc4f001b993848ea158d327c61bb89437583b0509"
+        },
+        "id": {
+          "value_sha256": "aa473bea662ed096cbaa395cf5573f7a70020885add7d57cf34d3b3dec38c76d"
+        },
+        "slug": {
+          "value_sha256": "1566930338dc97824c6f74c33d3fd1594e2d5bd5c3106ca3052f797793caf5b9"
+        },
+        "startTime": {
+          "value_sha256": "989cf394d001f1f9df1c22a6c3e2d0a0c000e9847bfd85bd2d95667b2b1f1250"
+        },
+        "teams": {
+          "value_sha256": "7e1654e693cdd8b02f9466199a7c518ae6751971c8fd5208719bdab0762da0be"
+        }
+      },
+      "league": "ucl",
+      "match_utc": "2026-11-24T20:00:00+00:00",
+      "previously_scheduled": {
+        "fixture_id": "6106415",
+        "kickoff": "2026-12-09T20:00:00Z",
+        "recorded_name": "Lens",
+        "side": "home"
+      },
+      "registered_side": "away"
+    },
+    {
+      "catalogue": {
+        "away": {
+          "first": {
+            "body_bytes": 670,
+            "body_sha256": "1c202a177353a3f2473f1bb56c813b3f2115f318cb25a22bd474aeb178547338",
+            "received_utc": "2026-11-29T03:25:49.425132+00:00",
+            "requested_utc": "2026-11-29T03:25:48.627788+00:00",
+            "url": "https://gamma-api.polymarket.com/teams?league=ucl&league=uel&league=sea&league=fl1&name=SK+Puntigamer+Sturm+Graz&limit=100&offset=0"
+          },
+          "last": {
+            "body_bytes": 3,
+            "body_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "received_utc": "2026-11-29T03:25:50.192431+00:00",
+            "requested_utc": "2026-11-29T03:25:49.425553+00:00",
+            "url": "https://gamma-api.polymarket.com/teams?league=ucl&league=uel&league=sea&league=fl1&name=SK+Puntigamer+Sturm+Graz&limit=100&offset=2"
+          }
+        },
+        "home": {
+          "first": {
+            "body_bytes": 636,
+            "body_sha256": "33738a3da4b2040a9612fdefb2af61bb30b695a94243dea5e2fb8ee927a7d4b2",
+            "received_utc": "2026-11-29T03:25:50.970138+00:00",
+            "requested_utc": "2026-11-29T03:25:50.193520+00:00",
+            "url": "https://gamma-api.polymarket.com/teams?league=ucl&league=uel&league=sea&league=fl1&name=TSG+1899+Hoffenheim&limit=100&offset=0"
+          },
+          "last": {
+            "body_bytes": 3,
+            "body_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "received_utc": "2026-11-29T03:25:51.759782+00:00",
+            "requested_utc": "2026-11-29T03:25:50.970437+00:00",
+            "url": "https://gamma-api.polymarket.com/teams?league=ucl&league=uel&league=sea&league=fl1&name=TSG+1899+Hoffenheim&limit=100&offset=2"
+          }
+        }
+      },
+      "companion_directory": {
+        "received": "2026-11-29T03:32:11.860013+00:00",
+        "sha256": "364810b049f35e05009276909a3792064ebcaa501fde61ac2bca28dfd79ad896",
+        "terminal": {
+          "received": "2026-11-29T03:32:12.399000+00:00",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "url": "https://gamma-api.polymarket.com/teams?league=bun&name=TSG+1899+Hoffenheim&limit=100&offset=1"
+        },
+        "url": "https://gamma-api.polymarket.com/teams?league=bun&name=TSG+1899+Hoffenheim&limit=100&offset=0"
+      },
+      "fotmob_fixture_id": "6112352",
+      "gamma_event": {
+        "body_bytes": 21834,
+        "body_sha256": "49e015cc6a6a38332f16294657ebeec35b03607713bdf8ba8069bda8b34d77e5",
+        "received_utc": "2026-11-29T03:25:56.151064+00:00",
+        "requested_utc": "2026-11-29T03:25:55.291443+00:00",
+        "url": "https://gamma-api.polymarket.com/events/1404585"
+      },
+      "gamma_field_bytes": {
+        "gameId": {
+          "value_sha256": "753e0c4bdc4d4800f2670ac5e99fdc10b1e45c26ed4407ec5bcce3a18141d5e5"
+        },
+        "id": {
+          "value_sha256": "96d98a69bf41ffa06405e726409e48c04022b42e52cef120892ccd9f2495517f"
+        },
+        "slug": {
+          "value_sha256": "dcf9cc7ff1b6d04604a59b55fb5eb2ed87c9aa4925b460bb058776d245f15bc7"
+        },
+        "startTime": {
+          "value_sha256": "9e72e004f3f79deb39cff45df8466825be2612f67543885bc0799b0422bd4829"
+        },
+        "teams": {
+          "value_sha256": "f8509315cc3d1b5e833002acb6a778abbae97296f9efbcc52da8af05b197ab1f"
+        }
+      },
+      "league": "uel",
+      "match_utc": "2026-11-26T20:00:00+00:00",
+      "previously_scheduled": {
+        "fixture_id": "6112264",
+        "kickoff": "2026-12-10T17:45:00Z",
+        "recorded_name": "Sturm Graz",
+        "side": "away"
+      },
+      "registered_side": "away"
+    },
+    {
+      "catalogue": {
+        "away": {
+          "first": {
+            "body_bytes": 660,
+            "body_sha256": "6c6445b108a44e66d5846eee93fd91c910410d97b7ceb48f33bbb26c0b4de8cf",
+            "received_utc": "2026-11-29T03:25:49.776515+00:00",
+            "requested_utc": "2026-11-29T03:25:49.010254+00:00",
+            "url": "https://gamma-api.polymarket.com/teams?league=ucl&league=uel&league=sea&league=fl1&name=Sport+Lisboa+e+Benfica&limit=100&offset=0"
+          },
+          "last": {
+            "body_bytes": 3,
+            "body_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "received_utc": "2026-11-29T03:25:50.554163+00:00",
+            "requested_utc": "2026-11-29T03:25:49.776942+00:00",
+            "url": "https://gamma-api.polymarket.com/teams?league=ucl&league=uel&league=sea&league=fl1&name=Sport+Lisboa+e+Benfica&limit=100&offset=2"
+          }
+        },
+        "home": {
+          "first": {
+            "body_bytes": 634,
+            "body_sha256": "b47c5cb001cf9459d60c8259820906d38d0b386a951fcc6b00c90216617dac46",
+            "received_utc": "2026-11-29T03:25:38.546341+00:00",
+            "requested_utc": "2026-11-29T03:25:37.662343+00:00",
+            "url": "https://gamma-api.polymarket.com/teams?league=ucl&league=uel&league=sea&league=fl1&name=FC+Viktoria+Plze%C5%88&limit=100&offset=0"
+          },
+          "last": {
+            "body_bytes": 3,
+            "body_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "received_utc": "2026-11-29T03:25:39.326844+00:00",
+            "requested_utc": "2026-11-29T03:25:38.546570+00:00",
+            "url": "https://gamma-api.polymarket.com/teams?league=ucl&league=uel&league=sea&league=fl1&name=FC+Viktoria+Plze%C5%88&limit=100&offset=2"
+          }
+        }
+      },
+      "fotmob_fixture_id": "6112282",
+      "gamma_event": {
+        "body_bytes": 21769,
+        "body_sha256": "e090e5abbeb2e324546a549a9aac2abb6a9cc2641bc0ca2f93d6e3d4e5035e3d",
+        "received_utc": "2026-11-29T03:25:54.455334+00:00",
+        "requested_utc": "2026-11-29T03:25:53.635089+00:00",
+        "url": "https://gamma-api.polymarket.com/events/1373496"
+      },
+      "gamma_field_bytes": {
+        "gameId": {
+          "value_sha256": "13c6c73d8a35ccdaa185d2844dd99e4c8f59bc05e3301fd85f1adbe0ebe66510"
+        },
+        "id": {
+          "value_sha256": "5bc63605100889c6624b8f22764d6a847b0e68e2763b3db519def3bcf85e1706"
+        },
+        "slug": {
+          "value_sha256": "982fc1917c35651f7f446cabb0c4d7140a0dcb756662cb41d96343866152d19a"
+        },
+        "startTime": {
+          "value_sha256": "1f0ca71e75ee6dca83338632d10796c43cd6f0dd2dad5218c6275b44ab2a84ef"
+        },
+        "teams": {
+          "value_sha256": "c8d1de20b9f182f0f962ba9542f5f62253fba39d20b25333cfed31cacc08d00d"
+        }
+      },
+      "league": "uel",
+      "match_utc": "2026-11-26T17:45:00+00:00",
+      "previously_scheduled": {
+        "fixture_id": "6112249",
+        "kickoff": "2026-12-10T20:00:00Z",
+        "recorded_name": "Benfica",
+        "side": "home"
+      },
+      "registered_side": "away"
+    }
+  ],
+  "registered_utc": "2026-11-29T03:33:42.209223+00:00",
+  "scope": [
+    "ucl",
+    "uel",
+    "sea",
+    "fl1"
+  ]
+}
