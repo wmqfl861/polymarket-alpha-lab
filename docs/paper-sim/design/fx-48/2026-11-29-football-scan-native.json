@@ -1,0 +1,143 @@
+{
+  "entry": "python -m polymarket_alpha_lab.papersim.football_scan",
+  "field_declarations_read_only": {
+    "receipt": {
+      "modules": {
+        "basketball_feed.py": {
+          "different_declarations": [],
+          "selected_definitions": 7,
+          "verified": 7
+        },
+        "football_daily.py": {
+          "different_declarations": [],
+          "selected_definitions": 20,
+          "verified": 20
+        },
+        "football_feed.py": {
+          "different_declarations": [],
+          "selected_definitions": 38,
+          "verified": 38
+        },
+        "football_lineup_history.py": {
+          "different_declarations": [],
+          "selected_definitions": 19,
+          "verified": 19
+        },
+        "football_model.py": {
+          "different_declarations": [
+            "SEED_ROOT"
+          ],
+          "project_matches_site_seed_root": true,
+          "selected_definitions": 26,
+          "verified": 25
+        },
+        "football_store.py": {
+          "different_declarations": [],
+          "selected_definitions": 15,
+          "verified": 15
+        },
+        "football_totals_calibration.py": {
+          "different_declarations": [],
+          "selected_definitions": 4,
+          "verified": 4
+        }
+      },
+      "observed_utc": "2026-11-29T11:12:25.977552+00:00",
+      "source_content_in_receipt": false
+    },
+    "sha256": "e9daef6256ff3bafae3551c6755388ebbf8142132507de4a670767f0645460ad"
+  },
+  "isolated_native_comparison": {
+    "receipt": {
+      "compared_complete_business_tables": [
+        "fixture",
+        "fixture_alias",
+        "job",
+        "scan_state",
+        "source_cache"
+      ],
+      "due_original_consumer_stages": [
+        "advance",
+        "t90"
+      ],
+      "full_scan_queue_rows": 5,
+      "lock_contention": "another_scan_running",
+      "missing_activation": "notification_owner_binding_uninitialized",
+      "moved_suppresses_old_revision": true,
+      "ordinary_cli_and_original_consumer_equivalent": true,
+      "ordinary_runs_per_database": 7,
+      "private_databases": 2,
+      "scenarios": {
+        "complete": {
+          "consumer_due": 2,
+          "exit": 0,
+          "queue_rows": 5,
+          "state": "complete"
+        },
+        "failed": {
+          "consumer_due": 2,
+          "exit": 1,
+          "queue_rows": 8,
+          "state": "error"
+        },
+        "moved": {
+          "consumer_due": 2,
+          "exit": 0,
+          "queue_rows": 8,
+          "state": "complete"
+        },
+        "partial": {
+          "consumer_due": 2,
+          "exit": 0,
+          "queue_rows": 5,
+          "state": "partial"
+        },
+        "preview": {
+          "consumer_due": 0,
+          "exit": 0,
+          "queue_rows": 0,
+          "state": "complete"
+        },
+        "recovered": {
+          "consumer_due": 2,
+          "exit": 0,
+          "queue_rows": 8,
+          "state": "complete"
+        },
+        "repeat": {
+          "consumer_due": 2,
+          "exit": 0,
+          "queue_rows": 5,
+          "state": "complete"
+        }
+      },
+      "synthetic_public_discovery_inputs": true,
+      "tested_utc": "2026-11-29T11:12:53.750518+00:00",
+      "worker_can_insert_paper_positions": false
+    },
+    "sha256": "14087dfdb9043af7f464235295bcfdd2ee7259333e20d7a25685d8e20d6f250e"
+  },
+  "offline_entry_test_results": "1 passed, 1 skipped in 2.32s",
+  "ordinary_entry_test_results": "24 passed in 62.40s (0:01:02)",
+  "public_reference": "2026-11-28-deployed plus the FX-50 ordinary schema guard",
+  "scope": "isolated validation before rollout",
+  "source_verification": {
+    "receipt": {
+      "activation_check_returns_only_boolean_to_scanner": true,
+      "exact_shared_declarations": 44,
+      "modules": [
+        "basketball",
+        "clubs",
+        "database",
+        "domestic",
+        "lineups",
+        "public_data",
+        "service"
+      ],
+      "relocated_declarations": 83,
+      "seed_root_matches_registered_field_source": true
+    },
+    "sha256": "556ca0418f95a82fee08d33d4331853aecb331108169463cd22052c28e34f3e8"
+  },
+  "task": "FX-48 football fixture scan and original queue consumer"
+}
