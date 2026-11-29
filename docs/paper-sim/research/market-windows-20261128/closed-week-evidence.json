@@ -1,0 +1,235 @@
+{
+  "source_commit": "ad9da39941f4afd3b47d1529024000ed3ed691e4",
+  "base_commit": "86fd1ed2305b247d4965ef457312d9e656997e2f",
+  "targeted_counterexamples": {
+    "receipt_sha256": "fd401373c3df1f5ef2be4a249af7b28db6250acfa66631210045dccf7db3d81d",
+    "measurement": {
+      "baseline_commit": "86fd1ed2305b247d4965ef457312d9e656997e2f",
+      "source_commit": "ad9da39941f4afd3b47d1529024000ed3ed691e4",
+      "scope": "Offline synthetic post-week inputs for targeted regression. These are not field or week-closure measurements.",
+      "examples": [
+        {
+          "scenario": "intersection_exceeds_lineup",
+          "league": "nba",
+          "scheduled": 10,
+          "asserted_all_three": 9,
+          "single_window_complete": {
+            "lineup": 0,
+            "forward": 10,
+            "closing": 9
+          },
+          "old_result": "PASSED",
+          "new_result": "INSUFFICIENT_EVIDENCE",
+          "new_league_reason": "inconsistent_window_counts"
+        },
+        {
+          "scenario": "intersection_below_lower_bound",
+          "league": "nba",
+          "scheduled": 10,
+          "asserted_all_three": 9,
+          "single_window_complete": {
+            "lineup": 10,
+            "forward": 10,
+            "closing": 10
+          },
+          "old_result": "PASSED",
+          "new_result": "INSUFFICIENT_EVIDENCE",
+          "new_league_reason": "inconsistent_window_counts"
+        },
+        {
+          "scenario": "missing_independent_calendar",
+          "league": "nba",
+          "scheduled": 10,
+          "asserted_all_three": 9,
+          "single_window_complete": {
+            "lineup": 10,
+            "forward": 10,
+            "closing": 9
+          },
+          "old_result": "PASSED",
+          "new_result": "INSUFFICIENT_EVIDENCE",
+          "new_league_reason": "calendar_receipts_missing_or_invalid"
+        },
+        {
+          "scenario": "edited_fixture_identity_without_updating_original_seal",
+          "league": "nba",
+          "scheduled": 10,
+          "asserted_all_three": 9,
+          "single_window_complete": {
+            "lineup": 10,
+            "forward": 10,
+            "closing": 9
+          },
+          "old_result": "PASSED",
+          "new_result": "INSUFFICIENT_EVIDENCE",
+          "new_league_reason": "sealed_league_report_digest_missing_or_mismatched"
+        },
+        {
+          "scenario": "valid_nine_of_ten",
+          "league": "nba",
+          "scheduled": 10,
+          "asserted_all_three": 9,
+          "single_window_complete": {
+            "lineup": 10,
+            "forward": 10,
+            "closing": 9
+          },
+          "old_result": "PASSED",
+          "new_result": "PASSED",
+          "new_league_reason": null
+        }
+      ]
+    }
+  },
+  "real_partial_week_examples": {
+    "receipt_sha256": "8954f9c54989851904d8bfb835cacf09e7059041ed83eed29d70d4ea99500fce",
+    "measurement": {
+      "end_utc": "2026-11-29T04:29:25.223906+00:00",
+      "leagues": {
+        "bkfr1": {
+          "all_three_complete": 0,
+          "books_received": {
+            "closing": 0,
+            "forward": 0,
+            "lineup": 0
+          },
+          "cutoff_utc": "2026-11-29T01:11:11.666344+00:00",
+          "distinct_original_book_bodies_rehashed": 0,
+          "distinct_stored_window_envelopes_rehashed": 0,
+          "independent_calendar_receipts": 1,
+          "same_batch_complete": {
+            "closing": 0,
+            "forward": 0,
+            "lineup": 0
+          },
+          "scheduled": 0,
+          "scheduled_without_any_book": 0
+        },
+        "nba": {
+          "all_three_complete": 0,
+          "books_received": {
+            "closing": 4,
+            "forward": 5,
+            "lineup": 0
+          },
+          "cutoff_utc": "2026-11-29T01:11:11.666344+00:00",
+          "distinct_original_book_bodies_rehashed": 9,
+          "distinct_stored_window_envelopes_rehashed": 9,
+          "independent_calendar_receipts": 8,
+          "same_batch_complete": {
+            "closing": 0,
+            "forward": 0,
+            "lineup": 0
+          },
+          "scheduled": 51,
+          "scheduled_without_any_book": 46
+        },
+        "nor": {
+          "all_three_complete": 2,
+          "books_received": {
+            "closing": 2,
+            "forward": 2,
+            "lineup": 2
+          },
+          "cutoff_utc": "2026-11-29T01:09:43.188611+00:00",
+          "distinct_original_book_bodies_rehashed": 6,
+          "distinct_stored_window_envelopes_rehashed": 6,
+          "example_fixture": {
+            "away_id": "2305",
+            "fixture_id": "5105057",
+            "home_id": "8402",
+            "kickoff": "2026-11-28T15:00:00+00:00",
+            "windows": {
+              "closing": {
+                "book_sha256": "774e5875a93b19e85c5597fadf2710052f6d6eda84d34c125b87429fe575cb2c",
+                "complete": true,
+                "received_at": "2026-11-28T14:57:12.831985+00:00",
+                "slot_record_sha256": "a641d4c86df0fd68ebbad97a1772c366e9d90887244a944df58c4c3c5815180a"
+              },
+              "forward": {
+                "book_sha256": "133455501f5d9ce6ac85267de442f1be3dec8b6d484275760292db3cdee66497",
+                "complete": true,
+                "received_at": "2026-11-28T14:30:13.086739+00:00",
+                "slot_record_sha256": "2354592d152fb9510fd3b0652f075797622c169f37d82009c2f3d4f065d7e499"
+              },
+              "lineup": {
+                "book_sha256": "0ba29c705a15d1579c2256aa400c72f3e62b4e4ee89c00c3993425fff864bc65",
+                "complete": true,
+                "lineup_sha256": "22457f9347cc0fa61439ba61ccbcf5251ff5ed45c80b944ac2979c7ebefdfb8b",
+                "received_at": "2026-11-28T14:03:13.455050+00:00",
+                "slot_record_sha256": "89222033d6fe01a550782bff61e776fb26c8884cd40ada6c5f1d0d6c3a7fdd46"
+              }
+            }
+          },
+          "independent_calendar_receipts": 1,
+          "same_batch_complete": {
+            "closing": 2,
+            "forward": 2,
+            "lineup": 2
+          },
+          "scheduled": 7,
+          "scheduled_without_any_book": 5
+        }
+      },
+      "official_phase_weeks_evaluated": 0,
+      "partial_week_start": "2026-11-23",
+      "scope": "Read-only replay of original partial W48, outside two-week acceptance.",
+      "source_commit": "ad9da39941f4afd3b47d1529024000ed3ed691e4",
+      "start_utc": "2026-11-29T04:29:24.468418+00:00"
+    }
+  },
+  "focused_offline": {
+    "receipt_sha256": "5df090b4302e6ae8fca6bf20f891eed0401b5341c4a46419a968d34b44a6ea8e",
+    "measurement": {
+      "scope": "Focused coverage archive, assessment, window timing, operating producer and managed study store tests.",
+      "source_commit": "ad9da39941f4afd3b47d1529024000ed3ed691e4",
+      "profile": "offline",
+      "postgres_directory_supplied": false,
+      "start_utc": "2026-11-29T04:29:23.799098+00:00",
+      "end_utc": "2026-11-29T04:29:44.164219+00:00",
+      "python": "3.12.3",
+      "pytest": "9.1.1",
+      "test_files": [
+        "tests/test_sports_market_window_assessment.py",
+        "tests/test_papersim_market_week_archive.py",
+        "tests/test_papersim_fixed_sports_windows.py",
+        "tests/test_papersim_operating_sports_windows.py",
+        "tests/test_papersim_euro_soccer_store.py"
+      ],
+      "selected": 98,
+      "passed": 95,
+      "skipped": 3,
+      "failed": 0,
+      "errors": 0,
+      "exit_code": 0,
+      "unsuccessful_cases": {}
+    }
+  },
+  "focused_native": {
+    "receipt_sha256": "28aebfd1f4820ff0324cc12185cf97cb6ee1ffcf28a57d0b8ea2e23d333717bf",
+    "measurement": {
+      "scope": "Focused coverage archive, assessment, window timing, operating producer and managed study store tests.",
+      "source_commit": "ad9da39941f4afd3b47d1529024000ed3ed691e4",
+      "profile": "native",
+      "postgres_directory_supplied": true,
+      "start_utc": "2026-11-29T04:29:23.799777+00:00",
+      "end_utc": "2026-11-29T04:30:54.665119+00:00",
+      "python": "3.12.3",
+      "pytest": "9.1.1",
+      "test_files": [
+        "tests/test_sports_market_window_assessment.py",
+        "tests/test_papersim_market_week_archive.py",
+        "tests/test_papersim_fixed_sports_windows.py",
+        "tests/test_papersim_operating_sports_windows.py",
+        "tests/test_papersim_euro_soccer_store.py"
+      ],
+      "selected": 98,
+      "passed": 98,
+      "skipped": 0,
+      "failed": 0,
+      "errors": 0,
+      "exit_code": 0,
+      "unsuccessful_cases": {}
+    }
+  }
+}
