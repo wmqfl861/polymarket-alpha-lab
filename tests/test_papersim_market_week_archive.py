@@ -10,6 +10,7 @@ from types import SimpleNamespace
 import pytest
 
 from polymarket_alpha_lab.papersim import euro_soccer_coverage as europe
+from tests.sports_window_archive_sample import archive as sample_archive, sample_records
 from tests.test_papersim_report_store_native import _managed_test_postgres, repo  # noqa: F401
 from tools.sports_market_windows import operating
 
@@ -36,7 +37,7 @@ def test_seal_one_league_per_tick_and_resume_oldest_missing_week(monkeypatch):
     monkeypatch.setattr(operating, "connect_managed", lambda root: connection)
     archive = SimpleNamespace(
         keys=lambda prefix: {key for key in documents if key.startswith(prefix)},
-        records=lambda prefix: [(key, doc) for key, doc in documents.items() if key.startswith(prefix)],
+        records=lambda prefix, **kwargs: sample_records(documents, prefix, **kwargs),
         save=documents.setdefault,
     )
     monkeypatch.setattr(operating.capture, "MarketStore", lambda conn: archive)
@@ -45,10 +46,12 @@ def test_seal_one_league_per_tick_and_resume_oldest_missing_week(monkeypatch):
         inventory_calls.append((start, end, leagues))
         return []
     monkeypatch.setattr(operating, "inventory", read_inventory)
-    def european(root, week, *, leagues):
+    def european(root, week, *, leagues, include_receipts):
+        assert include_receipts
         calls.append((week, leagues))
         return {"leagues": {"bel1": {"scheduled": None, "schedule_gap": "independent_calendar_unavailable"}}}
-    def domestic(root, infos, week, football, basketball, leagues):
+    def domestic(root, infos, week, football, basketball, leagues, *, include_receipts):
+        assert include_receipts
         calls.append((week, leagues))
         return {"leagues": {"nba": {"scheduled": 9}}}
     monkeypatch.setattr(operating, "read_coverage", european)
@@ -81,27 +84,18 @@ def test_existing_weekly_capture_seals_the_registered_two_week_result(monkeypatc
     first = MONDAY.date()
     second = first + timedelta(weeks=1)
     observed = MONDAY + timedelta(weeks=2, minutes=1)
-    monkeypatch.setattr(operating.capture, "SCOPE", frozenset({"nba"}))
-    monkeypatch.setattr(operating.european_sources, "LEAGUES", {})
-
-    def part(week, scheduled, count):
-        closed = datetime.combine(week + timedelta(weeks=1), MONDAY.time(), tzinfo=UTC)
-        return {"week_start_utc": week.isoformat(), "as_of_utc": closed.isoformat(),
-                "leagues": {"nba": {"scheduled": scheduled, "all_three_complete": count}}}
-
-    first_report = {"week_start_utc": first.isoformat(), "first_collection_week_partial": False,
-                    "sealed_at_utc": (MONDAY + timedelta(weeks=1, minutes=1)).isoformat(),
-                    "leagues": {"nba": part(first, 10, 9)}}
+    first_report = sample_archive(first)
+    second_report = sample_archive(second, nba=(None if complete is None else 10, complete))
     prefix = operating.WEEKLY_PREFIX
     documents = {
         prefix + WEEK.isoformat(): {"first_collection_week_partial": True},
         prefix + first.isoformat(): first_report,
-        "sports-market-coverage-league-v1/" + second.isoformat() + "/nba":
-            part(second, None if complete is None else 10, complete),
+        **{"sports-market-coverage-league-v1/" + second.isoformat() + "/" + league: part
+           for league, part in second_report["leagues"].items()},
     }
     store = SimpleNamespace(
         keys=lambda prefix: {k for k in documents if k.startswith(prefix)},
-        records=lambda prefix: [(k, v) for k, v in documents.items() if k.startswith(prefix)],
+        records=lambda prefix, **kwargs: sample_records(documents, prefix, **kwargs),
         latest=documents.get,
         save=documents.setdefault,
     )
