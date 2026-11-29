@@ -36,7 +36,34 @@ def response(connection, receipt_hash):
     return ArchivedResponse(json.loads(body), received, body_hash, body, receipt_hash), receipt["request"]
 
 
-def verify_new_window(connection, entry, document):
+def basketball_contract_gaps(connection, document, book, kickoff, feeds):
+    """Rebuild the event family and its contract eligibility from the archived Gamma responses."""
+    football, basketball = feeds
+    event_refs = []
+    for ref in document["references"]:
+        if ref["receipt_sha256"] == book.receipt_sha256:
+            break
+        event_refs.append(ref)
+    else:
+        raise ValueError("Book receipt missing from captured event family")
+
+    originals = ArchivedCalendars(connection, event_refs, book.received_at)
+    listings = {str(item.payload["id"]): item.payload for item in originals.responses.values()}
+    check_equal(len(listings), len(event_refs), "distinct basketball events")
+    tagged = {event_id: {basketball.SPORT_TAG} for event_id in listings}
+    fixtures, rejected = basketball._identities(
+        listings, tagged, {document["league"]: {}}, kickoff, kickoff + timedelta(seconds=1)
+    )
+    check_equal((len(fixtures), rejected), (1, 0), "basketball event family")
+    check_equal(fixtures[0]["league"], document["league"], "basketball event league")
+    contracts, sources, gaps = operating_sports_capture._collect_contracts(fixtures[0], originals, football, basketball)
+    check_equal(contracts, document["contracts"], "replayed basketball contracts")
+    check_equal([source.receipt_sha256 for source in sources], [ref["receipt_sha256"] for ref in event_refs],
+                "basketball event receipts")
+    return gaps
+
+
+def verify_new_window(connection, entry, document, feeds):
     for field in ("league", "fixture_id", "slot", "received_at", "book_sha256", "complete", "gaps"):
         check_equal(entry[field], document[field], field)
     book, request = response(connection, entry["book_receipt_sha256"])
@@ -84,6 +111,8 @@ def verify_new_window(connection, entry, document):
         tokens = sorted(token for contract in contracts for token in contract["tokens"].values())
         check_equal(request["body"], [{"token_id": token} for token in tokens], "requested contracts")
         gaps = operating_sports_capture.validate_batch(contracts, book, kickoff, slot)
+        if entry["league"] not in operating_sports_capture.FOOTBALL:
+            gaps.update(basketball_contract_gaps(connection, document, book, kickoff, feeds))
         for contract in contracts:
             gamma, _ = terms[contract["gamma_sha256"]]
             markets = gamma.payload["markets"]
@@ -210,7 +239,7 @@ def main():
                     original(connection, lineup)
                     lineups.add(lineup)
                 if datetime.fromisoformat(document["received_at"]) > before:
-                    verify_new_window(connection, new[key], document)
+                    verify_new_window(connection, new[key], document, feeds)
                     verified_new.add(key)
             calendar_bodies.update(ref["sha256"] for ref in refs)
             calendar_receipts.update(ref["receipt_sha256"] for ref in refs)
