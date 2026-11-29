@@ -10,7 +10,7 @@ from urllib.parse import urlencode
 
 from .adapters import polymarket as pm
 from . import basketball_league_calendars as league_calendars
-from . import bbl_calendar
+from . import bbl_calendar, french_elite_calendar, french_elite2_calendar
 from .euro_soccer_sources import match_url
 from .euro_soccer_store import StudyStore
 from .sports_capture_windows import LEAD_MINUTES, capture_window
@@ -42,7 +42,9 @@ def _request(url, body):
             return {"method": "POST", "url": url, "body": body}
         raise ValueError("invalid public batch")
     # The BBL subscription currently serves its iCalendar bytes with a text/html media type.
-    if (url in (league_calendars.ACB, league_calendars.BCL, bbl_calendar.ROUND_INDEX, bbl_calendar.SUBSCRIPTION)
+    if (url in (league_calendars.ACB, league_calendars.BCL, bbl_calendar.ROUND_INDEX,
+                bbl_calendar.SUBSCRIPTION, french_elite_calendar.CALENDAR_URL)
+            or french_elite2_calendar.is_calendar_url(url)
             or (isinstance(url, str) and bbl_calendar.CLUB_PATH.fullmatch(url))):
         return {"method": "GET", "url": url, "body": None, "response_media_type": "text/html"}
     paths = (

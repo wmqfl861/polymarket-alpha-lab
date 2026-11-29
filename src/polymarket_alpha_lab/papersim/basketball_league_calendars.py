@@ -8,14 +8,17 @@ from collections import defaultdict
 from datetime import UTC, date, datetime, timedelta
 from html.parser import HTMLParser
 
-from . import bbl_calendar
+from . import bbl_calendar, french_elite_calendar, french_elite2_calendar
 
 ACB = "https://acb.com/es/liga/calendario"
 BCL = "https://www.championsleague.basketball/en/games"
 LBA_ORIGIN = "https://www.legabasket.it/api/championships/"
 LBA_SEASONS = LBA_ORIGIN + "get-championships?items=1000&cs_id=1"
 LBA_CALENDAR = LBA_ORIGIN + "get-championships-calendar-by-id?id="
-PROVIDERS = {"bkligend": "acb", "bkcl": "fiba-bcl", "bkseriea": "legabasket", "bkbbl": "easycredit-bbl"}
+PROVIDERS = {
+    "bkligend": "acb", "bkcl": "fiba-bcl", "bkseriea": "legabasket", "bkbbl": "easycredit-bbl",
+    "bkfr1": "chorale-roanne", "bkfr2": "stade-rochelais",
+}
 _CACHE_AGE = timedelta(minutes=30)
 
 
@@ -254,4 +257,7 @@ def lba(store, week):
     return current, evidence
 
 
-READERS = {"bkligend": acb, "bkcl": bcl, "bkseriea": lba, "bkbbl": bbl_calendar.read_week}
+READERS = {
+    "bkligend": acb, "bkcl": bcl, "bkseriea": lba, "bkbbl": bbl_calendar.read_week,
+    "bkfr1": french_elite_calendar.read, "bkfr2": french_elite2_calendar.read,
+}
