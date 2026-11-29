@@ -22,6 +22,8 @@
 
 FX-50 在 11 月 29 日 02:59 UTC 登记一条生产基线。33 张业务表的完整定义接管前后均为 37,482 字节，逐字节相同，独立只读回执确认台账只有这条记录。03:11 UTC 切换了 8 个业务模块，九个旧建表入口改为核对现有结构。切换版本 `3df88da6` 在 PostgreSQL 18.6 复跑了运行层原有的 136 项测试。134 项通过，2 项沿用原环境条件跳过，0 失败、0 错误。首次因测试夹具提前创建账表而失败的 3 项及其复测结果均已保留。[接管与复核](../../design/fx-50/2026-11-29-production-baseline.json) · [业务源码现场读回](../../design/fx-50/2026-11-29-business-entrypoint-deployment.json) · [逐项回归和复跑方法](../../design/fx-50/2026-11-29-business-runtime-regression.json)
 
+共享模拟账本在 `7fca81ca` 直接导入了 PostgreSQL 驱动的 JSONB 类型，触发原有数据库持久化检查。`8deeaab8` 将参数转换移回项目驱动适配器。原检查 19 项全过，独立 PostgreSQL 18.6 账本测试 9 项全过。默认入口在完全没有安装驱动的环境下可以导入，先前发布的 8 个运行文件均按原校验值还原。[失败用例、修复后的逐项测试及还原结果](../../design/fx-48/2026-11-29-ledger-driver-boundary.json)
+
 截至 04:05 UTC，FX-50 的七个业务定时器均已自然运行并退出 0。最晚触发的篮球研究还在同次运行内写入一条研究记录。FX-48 的模拟账本在默认测试树中选出九个用例，PostgreSQL 18.6 上全部通过，覆盖入账、跨连接读回、重复调用和四种结算。历史足球五场十窗保留了十条原始结果，登记原因均为 `legacy_evidence_incomplete`。四份早盘原件可以复演，十窗的分场输入和原评估仍缺。[七项自然运行](../../design/fx-50/2026-11-29-seven-natural-runs.json) · [篮球研究的业务读回](../../design/fx-50/2026-11-29-basketball-study-row.json) · [模拟账本专项](../../design/fx-48/2026-11-29-default-cny-ledger.md) · [历史窗口演练及缺件](../../design/fx-48/2026-11-29-historical-window-profile.json)
 
 M2 的 9 个本机项目定时器均已触发，正式 D1 入口命中为 0。登记的四个历史案例仍缺独立原件，合格并跑日为 0/7。[运行层套件](../../design/fx-48/2026-11-28-runtime-suite.json) · [运行库结构](../../design/fx-50/2026-11-29-schema-inventory.json) · [M2 现场读回](../../design/fx-44/2026-11-29-d1-field-readback.json)

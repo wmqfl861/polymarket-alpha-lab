@@ -1,0 +1,166 @@
+{
+  "source_commit": "8deeaab893e7736595193646af6fbbbb06f0083e",
+  "base_commit": "7fca81cafc8e742c35bf712ad99552b024d7180d",
+  "changed_source_files": [
+    "src/polymarket_alpha_lab/papersim/sports_paper_portfolio_store.py",
+    "src/polymarket_alpha_lab/papersim/store_psycopg.py"
+  ],
+  "unmodified_test_blobs": {
+    "tests/test_database_persistence_iron_rule.py": "859d012888d6573a2b4e0b7b839d42f59fd68343",
+    "tests/test_sports_paper_cny_portfolio.py": "c6e3740b196716f0914490f4f35a71f60d072c74"
+  },
+  "python": "3.12.3",
+  "pytest": "9.1.1",
+  "postgres": "18.6",
+  "baseline": {
+    "sha256": "cb97c3af7651b2507ccd442e54c740b687f8a61bb1f60a31a9240c647d362d80",
+    "measurement": {
+      "source_commit": "7fca81cafc8e742c35bf712ad99552b024d7180d",
+      "nodeid": "tests/test_database_persistence_iron_rule.py::test_repo_wide_pins_constrain_env_reads_configs_connectors_and_shims",
+      "outcome": "failed",
+      "pytest_elapsed_seconds": 6.64,
+      "exit_code": 1,
+      "test_assertion_line": 1356,
+      "violations": [
+        {
+          "file": "src/polymarket_alpha_lab/papersim/sports_paper_portfolio_store.py",
+          "line": 11,
+          "kind": "connector outside frozen allowlist",
+          "name": "Jsonb"
+        }
+      ]
+    }
+  },
+  "iron": {
+    "sha256": "1e0079a01ce5634dbe6db156d16fe78d07e97275f2582631bb0ecdf1a68052e2",
+    "measurement": {
+      "profile": "iron",
+      "source_commit": "8deeaab893e7736595193646af6fbbbb06f0083e",
+      "start_utc": "2026-11-29T04:47:43.416643+00:00",
+      "test_file": "tests/test_database_persistence_iron_rule.py",
+      "selected": 19,
+      "passed": 19,
+      "skipped": 0,
+      "failed": 0,
+      "errors": 0,
+      "unsuccessful_cases": [],
+      "cases": [
+        "test_src_and_tests_do_not_import_or_create_nonlocal_persistence_backends",
+        "test_src_durable_file_backed_persistence_stays_on_legacy_allowlist",
+        "test_negative_strings_fake_psycopg_and_remote_dsn_fixtures_are_not_flagged",
+        "test_forbidden_backend_static_guard_catches_real_imports_and_engine_calls",
+        "test_durable_file_persistence_guard_catches_file_backed_write_patterns",
+        "test_durable_file_persistence_guard_ignores_non_src_support_files",
+        "test_supabase_smoke_tests_validate_local_postgres_dsn_before_live_connect",
+        "test_psycopg_adapters_validate_local_postgres_dsn_before_connection_setup",
+        "test_psycopg_adapter_validation_guard_catches_setup_before_validation",
+        "test_psycopg_adapter_validation_guard_does_not_exempt_nested_dsn_parameters",
+        "test_psycopg_adapter_validation_guard_allows_unrelated_connect_calls",
+        "test_cli_and_intermediary_boundaries_validate_local_dsn_before_connection",
+        "test_repo_wide_pins_constrain_env_reads_configs_connectors_and_shims",
+        "test_cli_pins_connect_site_inventory_and_clean_option_surface",
+        "test_cli_boundary_and_pin_guards_catch_unguarded_and_mismatched_connects",
+        "test_intermediary_boundary_guard_catches_and_allows_validated_boundaries",
+        "test_repo_wide_pin_scanners_reject_their_counterexamples",
+        "test_intermediary_dsn_boundaries_never_reach_callbacks_with_invalid_dsn",
+        "test_intermediary_dsn_boundaries_preserve_delegation_for_valid_dsn"
+      ],
+      "end_utc": "2026-11-29T04:48:31.733271+00:00",
+      "exit_code": 0
+    }
+  },
+  "ledger-native": {
+    "sha256": "7b12ff77eaf652e45b9c0f19306b57b3e658748d5a9ba6819687023e2d37612c",
+    "measurement": {
+      "profile": "ledger-native",
+      "source_commit": "8deeaab893e7736595193646af6fbbbb06f0083e",
+      "start_utc": "2026-11-29T04:47:43.416072+00:00",
+      "test_file": "tests/test_sports_paper_cny_portfolio.py",
+      "selected": 9,
+      "passed": 9,
+      "skipped": 0,
+      "failed": 0,
+      "errors": 0,
+      "unsuccessful_cases": [],
+      "cases": [
+        "test_win_loss_refund_and_half_payout_use_original_contract",
+        "test_entry_persists_price_fee_units_and_cash_once",
+        "test_paper_account_key_required_before_database_access[status-args0-kwargs0]",
+        "test_paper_account_key_required_before_database_access[restart-args1-kwargs1]",
+        "test_paper_account_key_required_before_database_access[plan-args2-kwargs2]",
+        "test_paper_account_key_required_before_database_access[enter-args3-kwargs3]",
+        "test_paper_account_key_required_before_database_access[open_positions-args4-kwargs4]",
+        "test_paper_account_key_required_before_database_access[statement-args5-kwargs5]",
+        "test_paper_account_key_required_before_database_access[settle-args6-kwargs6]"
+      ],
+      "end_utc": "2026-11-29T04:47:49.938244+00:00",
+      "exit_code": 0
+    }
+  },
+  "no-driver": {
+    "sha256": "7a8e203b8b575fc479b120e540a2a92543547cb9aff79b7d206e00489f7c7f20",
+    "measurement": {
+      "profile": "no-driver",
+      "source_commit": "8deeaab893e7736595193646af6fbbbb06f0083e",
+      "start_utc": "2026-11-29T04:47:43.423822+00:00",
+      "site_packages_disabled": true,
+      "isolated_interpreter": true,
+      "psycopg_discoverable": false,
+      "default_ledger_imported": true,
+      "default_ledger_imported_driver_or_adapter": false,
+      "adapter_imported_without_driver": true,
+      "missing_key_rejected_before_database_access": true,
+      "driver_requested_only_at_json_parameter_conversion": true,
+      "end_utc": "2026-11-29T04:47:44.167558+00:00",
+      "exit_code": 0
+    }
+  },
+  "release": {
+    "sha256": "d88a9babc4823b8c9c4327fa847e38faacb43683dd895e254b1d265c896022db",
+    "measurement": {
+      "profile": "release",
+      "source_commit": "8deeaab893e7736595193646af6fbbbb06f0083e",
+      "start_utc": "2026-11-29T04:47:43.415601+00:00",
+      "source_files_verified_before_and_after": 8,
+      "registered_public_runtime_after_sha256": {
+        "basketball_college_forward.py": "7758aed9eb84ecb6eb582a3288fe797dcd0a9f801cf2dfe8ec9493f363d53f0b",
+        "basketball_forward.py": "af7003638209c52ad202640eb4c5616bb69ee3e1063231891f3c2e8479861c0e",
+        "football_admission.py": "4d78ef2736ae4cb8a02246dcea11309e3e51d17fc496dc3dcbb12c298bfb87c7",
+        "football_forward.py": "0ffc839333258cfff5e54def9eb29341ea45edbef7feabb29b0e125c26f48b38",
+        "football_learning.py": "6adee2e0f9ecfd8320c1af50816568fcd8ae953a31c14e5d542c6bf72c299b04",
+        "football_store.py": "641968d989a5f647084e11757ab7789037b87c985fde93d17524478c182c3d17",
+        "sports_portfolio.py": "ebcaee9efaf22bd025e92ae27bc3885e87435a71f41f4743d65ddb487b5b9bdd",
+        "sports_runtime.py": "edd343e960bd56598ea4b30dffb259fa039e4b62a5fca2d67fb01908703a4eab"
+      },
+      "business_structure_preserved": true,
+      "native_release_actual_business_calls": {
+        "actual_entrypoints_refused_absent_schema": [
+          "basketball_college_forward.collect",
+          "basketball_forward._register",
+          "football_admission.evaluate",
+          "football_forward.ensure_schema",
+          "football_learning.models",
+          "football_store.ensure_round_schema",
+          "football_store.initialize",
+          "sports_portfolio.restart",
+          "sports_runtime.study"
+        ],
+        "basketball_study_registered_once_across_two_calls": true,
+        "confirmed_forward_schema_readback": true,
+        "confirmed_round_schema_readback": true,
+        "healthy_business_schema_unchanged": true,
+        "missing_schema_created": false,
+        "paper_portfolio_initialized_once_across_two_calls": true,
+        "paper_positions_created": 0
+      },
+      "temporary_postgres_server_version": 180006,
+      "native_run_start": "2026-11-29T04:47:43.731460+00:00",
+      "native_run_end": "2026-11-29T04:47:47.098370+00:00",
+      "private_native_receipt_sha256": "65a430cb9af8870f6978fbb8f13987356ea065b4fbb7a0eba260b33ae66bf187",
+      "end_utc": "2026-11-29T04:47:47.228805+00:00",
+      "exit_code": 0
+    }
+  },
+  "diff_check": "passed",
+  "new_sensitive_content_scan_findings": 0
+}
