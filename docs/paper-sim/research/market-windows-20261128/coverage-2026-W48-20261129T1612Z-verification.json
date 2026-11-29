@@ -1,0 +1,75 @@
+{
+  "acquisition_sources": "Listed for each added receipt in the snapshot (acquisition). Times from the immutable body receipt must fall inside the corresponding research service activation.",
+  "actual_snapshot_utc": "2026-11-29T16:12:06.009002+00:00",
+  "added_original_windows": 33,
+  "arsenal_city_forward": {
+    "acquisition": {
+      "collector": "operating_market_windows",
+      "collector_exit_code": 0,
+      "collector_exit_utc": "2026-11-29T16:05:14.033993+00:00",
+      "service_started_utc": "2026-11-29T16:05:08.721430+00:00",
+      "study_checkout_commit": "0a62290d0ee73ab1da136ccdbec14048acedf540"
+    },
+    "book_receipt_sha256": "cd66f3004ac8ea05cdaf664fed2cdf4873902d59692ca8c1944701e70f910a42",
+    "book_sha256": "0aa29806da5f7e05c731b1535de6d24a0108635cbc8261f0afe38897fb1c39c5",
+    "complete": false,
+    "gaps": [
+      "executable_levels_missing"
+    ],
+    "received_at": "2026-11-29T16:05:13.759534+00:00",
+    "slot_record_sha256": "7390dc3f29a09dbbf3d3610de142a4f4c20279bdd23d4c5c21b5939efc92275d"
+  },
+  "basketball_contract_replay_controls": {
+    "in_memory_changed_copies": {
+      "accept_unparsed_winner": "rejected",
+      "clear_original_gaps": "rejected",
+      "omit_event_original": "rejected"
+    },
+    "original_cwbb_windows_verified": 4
+  },
+  "compared_table": {
+    "cutoffs": {
+      "european": "2026-11-29T14:20:40.001687+00:00",
+      "operating": "2026-11-29T14:20:40.001687+00:00"
+    },
+    "path": "coverage-2026-W48-20261129T1420Z.json",
+    "proof": "coverage-2026-W48-20261129T1420Z.json",
+    "proof_sha256": "59eaacb51e25e95d0fd46dbd62cd77e40feff9168a2bff421e7dae05bce2bdb5",
+    "sha256": "59eaacb51e25e95d0fd46dbd62cd77e40feff9168a2bff421e7dae05bce2bdb5"
+  },
+  "independent_exit_code": 0,
+  "independent_output": [
+    "31 leagues, 1046 scheduled games, 418 indexed windows, 413 distinct books, 139 calendar receipts",
+    "33 new single-batch windows, 9 new lineups, 0 revised schedules, 16 games complete at all three times"
+  ],
+  "index_book_count": 413,
+  "natural_acquisition_checkout_counts": {
+    "0a62290d0ee73ab1da136ccdbec14048acedf540": 22,
+    "9ac82c53eea20dacd9aee4cfee70d47765d2564d": 11
+  },
+  "per_league_change_count": 10,
+  "previous_snapshot_rerun": {
+    "exit_code": 0,
+    "output": [
+      "31 leagues, 1046 scheduled games, 385 indexed windows, 380 distinct books, 139 calendar receipts",
+      "44 new single-batch windows, 14 new lineups, 0 revised schedules, 11 games complete at all three times"
+    ],
+    "path": "coverage-2026-W48-20261129T1420Z.json"
+  },
+  "read_transaction": "repeatable read, read only",
+  "readback_checkout": {
+    "after_snapshot_processing": "ca81ed198ef3724d69651733b77321408c2c8701",
+    "checked_out_before_db_snapshot": "ca81ed198ef3724d69651733b77321408c2c8701",
+    "common_readonly_cutoff_utc": "2026-11-29T16:12:06.009002+00:00",
+    "isolation": "repeatable read"
+  },
+  "repository_verifier": "verify_intraday_week.py",
+  "sha256": {
+    "coverage-2026-W48-20261129T1612Z.json": "82c4f2efe807512402140468df8194f0cc9f5b0745b0ff8cc2e5904d1cd20526",
+    "coverage-2026-W48-20261129T1612Z.md": "9df661536b5bd677f672c774cad982baf8b0c844774df07d56addba81edf1539"
+  },
+  "total_leagues": 31,
+  "verification_began_utc": "2026-11-29T16:16:49.641564+00:00",
+  "verification_ended_utc": "2026-11-29T16:17:07.390072+00:00",
+  "verifier_sha256": "aa9d66fdf7a1d8188d769d367a0980cab97b666fdd0926316a49877d97d2a1cb"
+}
