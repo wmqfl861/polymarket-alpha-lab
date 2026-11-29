@@ -1,0 +1,24 @@
+{
+  "all_paper_accounts_positions_since_deployment": 0,
+  "as_of_utc": "2026-11-29T05:22:15.120536+00:00",
+  "deployment_completed_at_utc": "2026-11-28T13:37:37.707410+00:00",
+  "manually_triggered_rounds": 0,
+  "new_bodies_verified": 792,
+  "new_digest_mismatches": 0,
+  "previous_read_utc": "2026-11-29T00:18:59.838287+00:00",
+  "previously_verified": 3454,
+  "retained_public_market_bodies": 4246,
+  "rounds": {
+    "first_at": "2026-11-28T13:38:00+00:00",
+    "latest_at": "2026-11-29T05:15:00+00:00",
+    "no_current_paper": 306,
+    "no_remaining_members": 0,
+    "open_rounds": 0,
+    "other": 0,
+    "rounds": 306,
+    "submitted": 0,
+    "unknown_display_count": 0,
+    "with_display_candidates": 0
+  },
+  "transaction": "repeatable read, read only"
+}
