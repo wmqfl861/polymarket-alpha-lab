@@ -1,0 +1,38 @@
+{
+  "address_occurrence_diff": [
+    "base=2fc69b0560b073e05718ea335c05388872756e66 head=9ac82c53eea20dacd9aee4cfee70d47765d2564d distinct public IPv4-like values: 4"
+  ],
+  "audited_base": "2fc69b0560b073e05718ea335c05388872756e66",
+  "checked_utc": "2026-11-29T13:10:03.984407+00:00",
+  "equal_git_objects": {
+    "AGENTS.md": "b4d54098b7c54c06ced385c1e54644ed2f956501",
+    "src/polymarket_alpha_lab/papersim/gates.py": "b23ca28e6fd6ac0c457275d3bee3050b6a0503b0",
+    "supabase/migrations": "c9820ce3a0746806053f8336c61e4b2c665b114e",
+    "tests/fixtures/papersim": "1d3ed3fab17dd1a73a76f10dd3110ac5822dd5cc",
+    "tests/fixtures/papersim/regression_banned_path.json": "a4cedf029fba95222a411856484e9d98449329a8",
+    "tests/fixtures/papersim/regression_gate_arithmetic.json": "c9841b860f3389bcedcfcb805b9086888a903b26",
+    "tests/fixtures/papersim/regression_r19_crypto.json": "5b1deeab1aa39cd648c71f678ebb1a9f86ce8053",
+    "tests/fixtures/papersim/regression_r23_soccer.json": "4bfccb907890253078e1aee0a39b51ec45f590af"
+  },
+  "new_files_with_address_occurrence": 0,
+  "selfcheck": {
+    "byte_equal": true,
+    "bytes": 1663,
+    "checks": 10,
+    "sha256": "a4aa971fed26553474e0b69a285bc2937c44789bbeb1ac6c70bb0d827610fcb9"
+  },
+  "source_receipts_sha256": {
+    "addresses-9ac82c53.txt": "c8db4d5b8a02da1b83b9b5304a1a7fcca0896bf2c4cbd51a73cec29c3561478d",
+    "selfcheck-9ac82c53.out": "a4aa971fed26553474e0b69a285bc2937c44789bbeb1ac6c70bb0d827610fcb9",
+    "selfcheck-base-2fc69b05-for-e0f2.out": "a4aa971fed26553474e0b69a285bc2937c44789bbeb1ac6c70bb0d827610fcb9",
+    "tests-9ac82c53.txt": "cd26f289f5472e0a634dca72a455c62038e07a6e4387c500111c463031810332"
+  },
+  "test_weakening_scan": [
+    "base=2fc69b0560b073e05718ea335c05388872756e66 head=9ac82c53eea20dacd9aee4cfee70d47765d2564d",
+    "test python files: added=22 modified=2 deleted=0",
+    "modified files: test functions 11 -> 12",
+    "totals: removed tests=0 tests with fewer checks=0 new skip markers=0 new xfail markers=0",
+    "added files: 22 with 114 test functions"
+  ],
+  "tested_main_commit": "9ac82c53eea20dacd9aee4cfee70d47765d2564d"
+}
