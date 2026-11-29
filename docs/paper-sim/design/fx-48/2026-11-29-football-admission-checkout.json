@@ -1,0 +1,156 @@
+{
+  "checkout_run_independent_readback": {
+    "account_or_position_identifiers_selected": false,
+    "all_checks_passed": true,
+    "history_and_delta_match": true,
+    "newly_admitted_count": 0,
+    "paper_accounts_and_positions_counts_match": true,
+    "read_only": true,
+    "read_utc": "2026-11-29T05:34:09.631199+00:00",
+    "site_connector_sha256": "334a55b6129ade18725a9f5c2a0e2956caa76fd936c0e23a3bdf7a623ec5465e",
+    "summary_and_scope_counts_match": true,
+    "used_FX50_original_connector": true
+  },
+  "first_checkout_natural_run": {
+    "account_or_position_identifiers_selected": false,
+    "admission_history": {
+      "added_in_last_execution": 0,
+      "last_change": "2026-11-28T23:44:01.577263+00:00",
+      "total": 1308
+    },
+    "checkout_commit": "a95bc27d4ffff1332f3b51681925a0aebb551940",
+    "database_read_only": true,
+    "natural_trigger": "2026-11-29T05:34:00+00:00",
+    "paper_account_count": 1,
+    "paper_position_count": 10,
+    "personally_identifying_fields_selected": false,
+    "raw_decisions_read": false,
+    "read_utc": "2026-11-29T05:34:08.981655+00:00",
+    "service_entry": "checkout_adapter",
+    "service_exit": "2026-11-29T05:34:04+00:00",
+    "service_exit_code": 0,
+    "service_result": "success",
+    "service_start": "2026-11-29T05:34:00+00:00",
+    "since_original_baseline": {
+      "history_rows_delta": 0,
+      "paper_accounts_all_row_versions_and_count_unchanged": true,
+      "paper_positions_all_row_versions_and_count_unchanged": true,
+      "state_counts_equal_before": true,
+      "summary_evaluated_advanced": true
+    },
+    "state_counts": {
+      "conditional": 2,
+      "existing_approved": 159,
+      "shadow": 83
+    },
+    "summary": {
+      "admitted": 0,
+      "counts": {
+        "conditional": 2,
+        "existing_approved": 159,
+        "shadow": 83
+      },
+      "evaluated": "2026-11-29T05:34:02.464595+00:00",
+      "newly_admitted": 0,
+      "studies": 2
+    },
+    "summary_evaluated_within_last_run": true,
+    "summary_state_counts_equal_db": true,
+    "telemetry_precision_seconds": 1,
+    "timer_active": true,
+    "timer_enabled": true
+  },
+  "installation": {
+    "adapter_sha256": "a4174b2f9484cc899a8cc06b9d2eddbf2f24fd58a8e258c5b863fe751063a93f",
+    "commit": "a95bc27d4ffff1332f3b51681925a0aebb551940",
+    "dropin_sha256": "1c746e088bbebfd23c5640e43a53df0d32db019a4707f0903aff8a1726b50582",
+    "existing_timer_enabled": true,
+    "finished_utc": "2026-11-29T05:29:21.303607+00:00",
+    "installed_command_and_directory_verified": true,
+    "manually_started_service": false,
+    "previous_command_and_directory_verified": true,
+    "read_only_preflight": {
+      "read_only": true,
+      "registered_managed_ledger_present": false,
+      "state": "ready",
+      "tables_verified": 8
+    },
+    "selected_instance_only": true,
+    "service_was_inactive": true,
+    "started_utc": "2026-11-29T05:29:19.024625+00:00"
+  },
+  "last_original_natural_run": {
+    "account_or_position_identifiers_selected": false,
+    "admission_history": {
+      "added_in_last_execution": 0,
+      "last_change": "2026-11-28T23:44:01.577263+00:00",
+      "total": 1308
+    },
+    "checkout_commit": null,
+    "database_read_only": true,
+    "natural_trigger": "2026-11-29T05:24:00+00:00",
+    "paper_account_count": 1,
+    "paper_position_count": 10,
+    "personally_identifying_fields_selected": false,
+    "raw_decisions_read": false,
+    "read_utc": "2026-11-29T05:25:51.887431+00:00",
+    "service_entry": "original",
+    "service_exit": "2026-11-29T05:24:04+00:00",
+    "service_exit_code": 0,
+    "service_result": "success",
+    "service_start": "2026-11-29T05:24:00+00:00",
+    "state_counts": {
+      "conditional": 2,
+      "existing_approved": 159,
+      "shadow": 83
+    },
+    "summary": {
+      "admitted": 0,
+      "counts": {
+        "conditional": 2,
+        "existing_approved": 159,
+        "shadow": 83
+      },
+      "evaluated": "2026-11-29T05:24:01.904327+00:00",
+      "newly_admitted": 0,
+      "studies": 2
+    },
+    "summary_evaluated_within_last_run": true,
+    "summary_state_counts_equal_db": true,
+    "telemetry_precision_seconds": 1,
+    "timer_active": true,
+    "timer_enabled": true
+  },
+  "original_receipt_sha256": {
+    "checkout_run_independent_readback": "dbb45c666730a10001c25d8002e4dff426b65b20c27c6bfeba45e689b6288330",
+    "first_checkout_natural_run": "fc1fcd25b4ed51d59ab829898de2474b44c46c0daa6e75710a05c8a4571e7ac4",
+    "installation": "9fc9f4f79ca7e44210d1619b707694c6f3f1c9d52c631839b6c2fa1c568c873a",
+    "last_original_natural_run": "791f30588da959449ae276376e81eeae4993ada00578eb9d6d36ecc50cc58180",
+    "original_run_independent_readback": "13d83b87d75f0428dd0d625edf6a00112e9bd0195474c930b890c5de3d70b564",
+    "unit_rehearsal": "e20b0d3ee70467d00f4b724fad195e544929374dcf1db82a2c8c37477c1676cf"
+  },
+  "original_run_independent_readback": {
+    "account_or_position_identifiers_selected": false,
+    "all_checks_passed": true,
+    "history_and_delta_match": true,
+    "newly_admitted_count": 0,
+    "paper_accounts_and_positions_counts_match": true,
+    "read_only": true,
+    "read_utc": "2026-11-29T05:27:32.590561+00:00",
+    "site_connector_sha256": "334a55b6129ade18725a9f5c2a0e2956caa76fd936c0e23a3bdf7a623ec5465e",
+    "summary_and_scope_counts_match": true,
+    "used_FX50_original_connector": true
+  },
+  "unit_rehearsal": {
+    "adapter_sha256": "a4174b2f9484cc899a8cc06b9d2eddbf2f24fd58a8e258c5b863fe751063a93f",
+    "admission_entry_and_working_directory_switched": true,
+    "business_processes_started": 0,
+    "evidence_instance_unchanged": true,
+    "isolated_unit_loader": "systemd-analyze --user verify",
+    "observed_utc": "2026-11-29T05:29:18.929551+00:00",
+    "original_two_instances_read": true,
+    "production_unit_edits": 0,
+    "rollback_restored_both_entries_and_working_directories": true,
+    "template_byte_equal": true
+  }
+}
