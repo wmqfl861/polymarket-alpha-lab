@@ -158,7 +158,8 @@ def _validated_quote(condition, token, book, received, kickoff, earliest):
             or book.get("asset_id") != token or book.get("market") != condition):
         return None
     try:
-        parsed = feed.pm._parse_order_book(token, book)
+        payload = book.copy() if type(book) is feed.paper_book_archive.RetainedBook else book
+        parsed = feed.pm._parse_order_book(token, payload)
     except (TypeError, ValueError, feed.pm._MarketRejected):
         return None
     observed = parsed.book_observed_at

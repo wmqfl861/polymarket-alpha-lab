@@ -66,3 +66,51 @@ def test_read_only_preflight_and_empty_normal_run(db, monkeypatch, capsys):
     cached = row["payload"]
     assert cached.pop("observed_at")
     assert cached == summary
+
+
+def test_retained_batch_member_uses_the_original_market_and_time(monkeypatch):
+    from contextlib import nullcontext
+    from datetime import UTC, datetime, timedelta
+    from hashlib import sha256
+
+    from polymarket_alpha_lab.papersim.basketball_study import book_archive
+    from polymarket_alpha_lab.papersim.football_evidence import collect
+
+    received = datetime(2026, 11, 29, 13, tzinfo=UTC)
+    kickoff = received + timedelta(minutes=20)
+    earliest = received - collect.feed.BOOK_AGE
+    fresh = {"market": "example", "asset_id": "1", "timestamp": str(int(received.timestamp() * 1000)),
+             "asks": [{"price": "0.5", "size": "1000"}], "bids": [{"price": "0.4", "size": "10"}]}
+    raw = json.dumps([fresh | {"asset_id": "2"}, fresh], indent=2).encode()
+    digest = sha256(raw).hexdigest()
+    writes = []
+
+    class Archive:
+        def transaction(self):
+            return nullcontext()
+
+        def execute(self, statement, args):
+            writes.append(args)
+
+    monkeypatch.setattr(book_archive.football_store, "connect", lambda: nullcontext(Archive()))
+    monkeypatch.setattr(collect.feed.pm, "_fetch_bytes", lambda *args, **kwargs: (raw, received))
+    book, at = collect.feed._book_batch(["1", "2"], lambda: received, 1000)["1"]
+    assert writes == [(digest, raw, received)]
+    assert book.response_reference == {"book_response_sha256": digest, "book_response_index": 1}
+    quote = collect._quote("example", "1", book, at, kickoff, earliest)
+    assert quote == collect._quote("example", "1", fresh, at, kickoff, earliest)
+    assert (quote["ask"], quote["bid"], quote["entry_price"], quote["filled_usd"]) == (0.5, 0.4, 0.5, 250.0)
+
+    assert collect._quote("different", "1", book, at, kickoff, earliest) is None
+    assert collect._quote("example", "2", book, at, kickoff, earliest) is None
+    assert collect._quote("example", "1", book, at, received, earliest) is None
+    assert collect._quote("example", "1", book, at + collect.feed.BOOK_AGE + timedelta(seconds=1), kickoff, earliest) is None
+    for bad in ({"timestamp": str(int((at + timedelta(seconds=1)).timestamp() * 1000))},
+                {"bids": [{"price": "0.7", "size": "1"}]}, {"asks": [{"price": "0.2"}]}):
+        member = book_archive.RetainedBook(fresh | bad, digest, 1)
+        assert collect._quote("example", "1", member, at, kickoff, earliest) is None
+
+    class OtherMapping(dict):
+        pass
+
+    assert collect._quote("example", "1", OtherMapping(fresh), at, kickoff, earliest) is None
