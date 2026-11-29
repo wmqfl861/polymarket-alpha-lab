@@ -20,3 +20,5 @@ PYTHONPATH=src python docs/paper-sim/research/market-windows-20261128/uzbek-club
 ```
 
 [完整原始响应及三个原受管请求回执](originals.zip)
+
+登记在 `main` 的研究检出 `ebc17a78` 上生效。11 月 29 日 12:34:08 至 12:34:10 UTC，既有研究定时器在该版本自然运行并成功退出。首次实际使用这四支队身份的覆盖结果将按后续有挂牌的比赛统计。[部署与自然运行](deployment.json)

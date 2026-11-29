@@ -1,0 +1,31 @@
+{
+  "archived_suite_baseline": "../fx-50/2026-11-29-business-runtime-regression.json",
+  "collected": 136,
+  "counts": {
+    "errors": 0,
+    "failed": 0,
+    "passed": 134,
+    "skipped": 2
+  },
+  "deployed_shared_source_files_verified": 8,
+  "exercise_scope": "Historical flat sports-business scripts, eight registered deployed shared source hashes and their pinned project imports, migrations and research archives. The seven packaged command entrypoints have dedicated parity and separate natural business readbacks.",
+  "exit_code": 0,
+  "launcher_sha256": "4a5ee676e60f9184e28c99e6c1b3ea23acf4dfedfda09bfcb45867537096d8dc",
+  "original_test_manifest_sha256": "6ffd3d8f56dcaf658c8cc9542277c9b1bf3e6ec673f3d2ff6e7995db1ededff7",
+  "original_test_modules_verified": 20,
+  "postgresql_version": "postgres (PostgreSQL) 18.6 (Ubuntu 18.6-1.pgdg24.04+2)",
+  "private_network_and_new_native_test_clusters": true,
+  "project_dependency_commit": "04bd76b793133aeae1fa7f1b51ab7d49f07d0bdb",
+  "pytest_duration_seconds": 104.81,
+  "pytest_version": "9.1.1",
+  "python_version": "3.12.3",
+  "registered_test_launcher": "tools/sports_paper_handoff/fx48/run_suite.py",
+  "release": "2026-11-29-schema-managed",
+  "restored_test_modules_manifest": "../../../../tools/sports_paper_handoff/fx48/test-files.json",
+  "same_checkout_natural_runs": "2026-11-29-common-checkout.json",
+  "shared_source_set_sha256": "eb3f2a2d76895bcb2bfa5026ce8099e0191654aa1aca44bf994867fada13463a",
+  "skip_reason": "Both registered pure-text formatter integration cases require optional client environments absent on this host. The original two conditions and cases were retained.",
+  "source_receipt_sha256": "8a5f87ea0636b86eab0695103c9edbc8bbf0c0e3dc8d4150e43c5b20be387d92",
+  "utc_finish": "2026-11-29T12:32:02.701043+00:00",
+  "utc_start": "2026-11-29T12:30:15.709639+00:00"
+}
