@@ -24,6 +24,26 @@ def bind(rows=None, info=None, when=AT):
                                     LABELS, None, forward_at=when)[0]
 
 
+def test_live_name_match_cannot_override_the_registered_id_of_the_other_club():
+    info = INFO | {"home": "Lille OSC", "home_alias": "Lille", "home_id": "147507"}
+    schedule = ROW | {"home_names": ["Lille"], "home_id": "8639"}
+    enriched = bind([schedule], info)
+    assert enriched["fixture_id"] == schedule["fixture_id"]
+    assert enriched["club_identity_evidence"] == {
+        "home": directory.CLUBS["ucl", "147507"]._asdict(),
+        "away": directory.CLUBS["ucl", "147347"]._asdict(),
+    }
+    lille = HOME | {"id": 147507, "name": "Lille OSC", "providerId": 899}
+    assert directory.ordered_event_teams({"teams": [lille, AWAY]}, enriched)
+    assert not directory.ordered_event_teams({"teams": [lille | {"providerId": 123}, AWAY]}, enriched)
+
+    wrong_id = schedule | {"home_id": "11111"}
+    assert bind([wrong_id], info) == info
+    both_names_match = wrong_id | {"away_names": ["AS Roma"]}
+    assert bind([both_names_match], info) == info
+    assert bind([both_names_match], info, when=None)["fixture_id"] == schedule["fixture_id"]
+
+
 def test_forward_exact_registered_alias_requires_two_ordered_clubs_and_the_same_time():
     assert bind(when=None) == INFO
     enriched = bind()

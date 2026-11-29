@@ -186,17 +186,21 @@ def bind_inventory(infos, schedules, football, basketball, *, forward_at=None):
         club_evidence = {}
         rows = candidates[info["league"], identity["kickoff"]] if identity["fixture_id"].startswith("operating/") else []
         matches = _matching_schedules(rows, info, football, basketball, {})
-        if (rows and not matches and forward_at is not None and forward_at.utcoffset() is not None
+        if (rows and len(matches) <= 1 and forward_at is not None and forward_at.utcoffset() is not None
                 and forward_at >= soccer_team_directory.REGISTERED_AT
                 and info["league"] in ("ucl", "uel")
                 and operating.capture_window(datetime.fromisoformat(identity["kickoff"]), forward_at)):
             clubs = soccer_team_directory.registered_sides(info)
             if clubs:
-                matches = _matching_schedules(rows, info, football, basketball, clubs)
-                if len(matches) == 1:
-                    row = matches[0]
-                    club_evidence = {side: club._asdict() for side, club in clubs.items()
-                                     if row[side + "_id"] == club.fotmob_id and club.published_alias in row[side + "_names"]}
+                compatible = [row for row in (matches or rows)
+                              if all(row[side + "_id"] == club.fotmob_id for side, club in clubs.items())]
+                if matches:
+                    # A unique name match with a contradictory registered ID is still a conflict.
+                    matches = compatible
+                else:
+                    matches = _matching_schedules(compatible, info, football, basketball, clubs)
+                    if len(matches) == 1:
+                        club_evidence = {side: club._asdict() for side, club in clubs.items()}
         proposed.append(matches[0] if len(matches) == 1 else None)
         evidence.append(club_evidence)
     counts = Counter((i["league"], (row or operating.operating_identity(i))["fixture_id"])
