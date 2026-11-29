@@ -1,0 +1,218 @@
+{
+  "implementation_commit": "fa36fe995fe6a199ab095bfa6aa2d739c2c600c9",
+  "owner_confirmation_commit": "bf94758e8cb178c4501ea00356f69a126b173644",
+  "owner_confirmation_paragraph": "DELIVERY_PLAN.md §91.5",
+  "business_scope": "Existing paper runtime PostgreSQL schema. Only its dedicated migration namespace, table and baseline ledger entry were created.",
+  "original_sha256": {
+    "initial_schema_only_exports": "609152a08438f77e5cbaf8dd998974899c6a2b930f8fa8cad59701dd77c92593",
+    "immediate_before": "b637bb7ec233e2d7eaf0d126978482a60273991aa26c5a9803ef7ca340832666",
+    "write_transaction": "5ace17ecc9461d5a0bbdcc03ebdde517796df78232db94c048baea495f49dec3",
+    "read_only_verification": "f8c67479c36ba9b05b986c2f60a1182907855b3cd09553f549fea0d556ce4cf6",
+    "independent_after": "0c081f26b9fc152e378f4ef5956b4f9af62b3d9c51fa0e2b5e285d5f58e1d1dc"
+  },
+  "initial_schema_only_exports": {
+    "stage": "pre-adoption",
+    "result": "two_independent_schema_only_exports_equal",
+    "read_only": true,
+    "existing_application_guard_passed": true,
+    "no_new_server_setting_or_privilege": true,
+    "applied_migration": false,
+    "export_program": "PostgreSQL pg_dump 18.6",
+    "source_connector_sha256": "01dc5ecfc2eb614144aef1a85db7873c19ce4fdee520e3f4a107342fab8ddf67",
+    "schema_export_program_sha256": "2694aa72a44218b18bcf7b52620cb6c0a2674706fffbc9dfabb7d959e0801957",
+    "selected_query_sha256": "b1dd6d374b9e50aaa6451aa20abdbe6147cd71ad1090df00fce8b542442db0df",
+    "equal_to_original_33_table_precheck": true,
+    "reads": [
+      {
+        "transaction_utc": "2026-11-29T02:41:56.939981+00:00",
+        "connection_checks": {
+          "major": 18,
+          "read_only": true,
+          "local_socket": true,
+          "network_listeners_disabled": true
+        },
+        "selected_inventory": {
+          "tables": 33,
+          "catalog_columns": 337,
+          "constraints": 391,
+          "indexes": 50,
+          "sequences": 2,
+          "views": 1,
+          "user_triggers": 0,
+          "selected_structure_sha256": "ecccb658c204a352ed864f80ad1a3c0514bc03903866f49b1e99d30a55cdbe30"
+        },
+        "dependencies": {
+          "checked_edges": 957,
+          "external_user_schema": 0,
+          "unidentified_global_dependency": 0
+        },
+        "public_scope_review": {
+          "reviewed_catalog_relation_and_constraint_names": 440,
+          "unproven_relation_names": 0,
+          "unproven_column_names": 0,
+          "unproven_auxiliary_names": 0,
+          "unproven_string_literals": 0,
+          "net_or_private_data_markers": 0,
+          "ddl_shapes": {
+            "schema": 1,
+            "table": 33,
+            "identity_sequence": 2,
+            "view": 1,
+            "direct_index": 13,
+            "non_inline_constraint": 53
+          }
+        },
+        "export_timeout_seconds": 3,
+        "export_elapsed_seconds": 0.1898,
+        "canonical_bytes": 37482,
+        "canonical_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4"
+      },
+      {
+        "transaction_utc": "2026-11-29T02:41:59.224887+00:00",
+        "connection_checks": {
+          "major": 18,
+          "read_only": true,
+          "local_socket": true,
+          "network_listeners_disabled": true
+        },
+        "selected_inventory": {
+          "tables": 33,
+          "catalog_columns": 337,
+          "constraints": 391,
+          "indexes": 50,
+          "sequences": 2,
+          "views": 1,
+          "user_triggers": 0,
+          "selected_structure_sha256": "ecccb658c204a352ed864f80ad1a3c0514bc03903866f49b1e99d30a55cdbe30"
+        },
+        "dependencies": {
+          "checked_edges": 957,
+          "external_user_schema": 0,
+          "unidentified_global_dependency": 0
+        },
+        "public_scope_review": {
+          "reviewed_catalog_relation_and_constraint_names": 440,
+          "unproven_relation_names": 0,
+          "unproven_column_names": 0,
+          "unproven_auxiliary_names": 0,
+          "unproven_string_literals": 0,
+          "net_or_private_data_markers": 0,
+          "ddl_shapes": {
+            "schema": 1,
+            "table": 33,
+            "identity_sequence": 2,
+            "view": 1,
+            "direct_index": 13,
+            "non_inline_constraint": 53
+          }
+        },
+        "export_timeout_seconds": 3,
+        "export_elapsed_seconds": 0.1475,
+        "canonical_bytes": 37482,
+        "canonical_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4"
+      }
+    ]
+  },
+  "immediate_before": {
+    "phase": "before",
+    "transaction": {
+      "read_only": true,
+      "major": 18,
+      "local_socket": true,
+      "network_listeners_disabled": true,
+      "migration_namespace": false,
+      "migration_table": false,
+      "time": "2026-11-29T02:59:11.725941+00:00"
+    },
+    "catalog": {
+      "tables": 33,
+      "catalog_columns": 337,
+      "constraints": 391,
+      "indexes": 50,
+      "sequences": 2,
+      "views": 1,
+      "user_triggers": 0,
+      "selected_structure_sha256": "ecccb658c204a352ed864f80ad1a3c0514bc03903866f49b1e99d30a55cdbe30"
+    },
+    "complete_definition_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+    "definition_bytes": 37482,
+    "matched_pre_adoption_bytes": true,
+    "history": []
+  },
+  "write_transaction": {
+    "mode": "adopt",
+    "source_commit": "fa36fe995fe6a199ab095bfa6aa2d739c2c600c9",
+    "finished_utc": "2026-11-29T02:59:13.325698+00:00",
+    "elapsed_seconds": 1.3281,
+    "exit_code": 0,
+    "result": {
+      "applied": [
+        "20261129000000_existing_football_notify.sql"
+      ],
+      "business_after_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+      "business_before_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+      "business_structure_sha256": "ecccb658c204a352ed864f80ad1a3c0514bc03903866f49b1e99d30a55cdbe30",
+      "committed": true,
+      "last_migration": "20261129000000_existing_football_notify.sql",
+      "last_migration_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+      "mode": "adopt",
+      "pending": 0,
+      "recorded_count": 1,
+      "recorded_utc": "2026-11-29T02:59:12.480519+00:00"
+    }
+  },
+  "read_only_verification": {
+    "mode": "verify",
+    "source_commit": "fa36fe995fe6a199ab095bfa6aa2d739c2c600c9",
+    "finished_utc": "2026-11-29T02:59:25.908492+00:00",
+    "elapsed_seconds": 0.9009,
+    "exit_code": 0,
+    "result": {
+      "applied": [],
+      "business_after_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+      "business_before_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+      "business_structure_sha256": "ecccb658c204a352ed864f80ad1a3c0514bc03903866f49b1e99d30a55cdbe30",
+      "committed": true,
+      "last_migration": "20261129000000_existing_football_notify.sql",
+      "last_migration_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+      "mode": "verify",
+      "pending": 0,
+      "recorded_count": 1,
+      "recorded_utc": "2026-11-29T02:59:12.480519+00:00"
+    }
+  },
+  "independent_after": {
+    "phase": "after",
+    "transaction": {
+      "read_only": true,
+      "major": 18,
+      "local_socket": true,
+      "network_listeners_disabled": true,
+      "migration_namespace": true,
+      "migration_table": true,
+      "time": "2026-11-29T02:59:25.349629+00:00"
+    },
+    "catalog": {
+      "tables": 33,
+      "catalog_columns": 337,
+      "constraints": 391,
+      "indexes": 50,
+      "sequences": 2,
+      "views": 1,
+      "user_triggers": 0,
+      "selected_structure_sha256": "ecccb658c204a352ed864f80ad1a3c0514bc03903866f49b1e99d30a55cdbe30"
+    },
+    "complete_definition_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+    "definition_bytes": 37482,
+    "matched_pre_adoption_bytes": true,
+    "history": [
+      {
+        "migration": "20261129000000_existing_football_notify.sql",
+        "sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+        "structure_sha256": "ecccb658c204a352ed864f80ad1a3c0514bc03903866f49b1e99d30a55cdbe30",
+        "manifest_entry_sha256": "8f8691248bcc80f0a40f55c0ab5d98f5c324471c1ff9c8e21fb82762cc0da347",
+        "recorded_at": "2026-11-29T02:59:12.480519+00:00"
+      }
+    ]
+  }
+}

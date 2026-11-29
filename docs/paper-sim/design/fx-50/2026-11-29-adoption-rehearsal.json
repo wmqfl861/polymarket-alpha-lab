@@ -1,0 +1,365 @@
+{
+  "scope": "Targeted tests in an isolated PostgreSQL 18.6 cluster and offline. All row writes and concurrent DDL probes reported here used that disposable cluster.",
+  "original_sha256": {
+    "offline-tests.json": "f511240d3552fb336707eeb41e2ec5f19e0f69984b219923806973b3a51884aa",
+    "native-tests.json": "9ff1b3f508db04cd6f564d0482140fe3b698c6ba0f3c41dd36330f385ab36c0e",
+    "native-adoption-receipt.json": "1c3edc7f603ac33ddaac6ea6db7a4ba1f890d7287fc9e43a809a039e93063fb3"
+  },
+  "offline-tests.json": {
+    "cases": {
+      "test_catalog_lock_busy_and_underprivileged_session_fail_closed": {
+        "seconds": 0.0,
+        "status": "skipped"
+      },
+      "test_catalog_lock_excludes_uncoordinated_ddl_while_rows_can_be_written": {
+        "seconds": 0.001,
+        "status": "skipped"
+      },
+      "test_change_file_cannot_escape_the_business_scope": {
+        "seconds": 0.002,
+        "status": "passed"
+      },
+      "test_committed_change_failed_readback_never_replays_ddl": {
+        "seconds": 0.001,
+        "status": "skipped"
+      },
+      "test_empty_existing_ledger_is_never_reinitialized": {
+        "seconds": 0.0,
+        "status": "skipped"
+      },
+      "test_existing_schema_exact_and_guest_rows_survive_and_read_only_verify": {
+        "seconds": 0.001,
+        "status": "skipped"
+      },
+      "test_lost_session_rolls_back_before_receipt_acknowledgement": {
+        "seconds": 0.0,
+        "status": "skipped"
+      },
+      "test_malformed_private_namespace_and_corrupted_ledger_rejected": {
+        "seconds": 0.002,
+        "status": "skipped"
+      },
+      "test_manifest_exact_bytes_and_protected_inventory": {
+        "seconds": 0.009,
+        "status": "passed"
+      },
+      "test_missing_and_full_definition_drift_fail_before_creating_ledger": {
+        "seconds": 0.0,
+        "status": "skipped"
+      },
+      "test_only_new_manifest_changes_are_applied_with_transactional_receipts": {
+        "seconds": 0.001,
+        "status": "skipped"
+      },
+      "test_pg18_plain_dump_restore_relabels_four_union_outputs": {
+        "seconds": 0.001,
+        "status": "skipped"
+      },
+      "test_private_ledger_privileges_and_busy_history_rejected": {
+        "seconds": 0.001,
+        "status": "skipped"
+      },
+      "test_rollback_after_insert_and_retry": {
+        "seconds": 0.0,
+        "status": "skipped"
+      },
+      "test_runtime_connector_pins_both_field_files_and_the_same_local_function": {
+        "seconds": 0.002,
+        "status": "passed"
+      }
+    },
+    "checkout": "6adf2ce312c3562125bb125ebd09455a658556af",
+    "counts": {
+      "error": 0,
+      "failure": 0,
+      "passed": 3,
+      "skipped": 12
+    },
+    "exit": 0,
+    "offline_postgresql_software_directory_provided": false,
+    "postgresql": null,
+    "profile": "offline",
+    "pytest": "9.1.1",
+    "python": "3.12.3",
+    "scope": "FX-50 targeted tests; native profile uses a disposable private cluster",
+    "utc_end": "2026-11-29T02:57:10.185228+00:00",
+    "utc_start": "2026-11-29T02:57:06.951186+00:00",
+    "wall_seconds": 3.234
+  },
+  "native-tests.json": {
+    "cases": {
+      "test_catalog_lock_busy_and_underprivileged_session_fail_closed": {
+        "seconds": 0.143,
+        "status": "passed"
+      },
+      "test_catalog_lock_excludes_uncoordinated_ddl_while_rows_can_be_written": {
+        "seconds": 1.65,
+        "status": "passed"
+      },
+      "test_change_file_cannot_escape_the_business_scope": {
+        "seconds": 0.002,
+        "status": "passed"
+      },
+      "test_committed_change_failed_readback_never_replays_ddl": {
+        "seconds": 2.302,
+        "status": "passed"
+      },
+      "test_empty_existing_ledger_is_never_reinitialized": {
+        "seconds": 0.729,
+        "status": "passed"
+      },
+      "test_existing_schema_exact_and_guest_rows_survive_and_read_only_verify": {
+        "seconds": 1.992,
+        "status": "passed"
+      },
+      "test_lost_session_rolls_back_before_receipt_acknowledgement": {
+        "seconds": 1.048,
+        "status": "passed"
+      },
+      "test_malformed_private_namespace_and_corrupted_ledger_rejected": {
+        "seconds": 0.907,
+        "status": "passed"
+      },
+      "test_manifest_exact_bytes_and_protected_inventory": {
+        "seconds": 0.013,
+        "status": "passed"
+      },
+      "test_missing_and_full_definition_drift_fail_before_creating_ledger": {
+        "seconds": 0.752,
+        "status": "passed"
+      },
+      "test_only_new_manifest_changes_are_applied_with_transactional_receipts": {
+        "seconds": 2.237,
+        "status": "passed"
+      },
+      "test_pg18_plain_dump_restore_relabels_four_union_outputs": {
+        "seconds": 3.537,
+        "status": "passed"
+      },
+      "test_private_ledger_privileges_and_busy_history_rejected": {
+        "seconds": 0.995,
+        "status": "passed"
+      },
+      "test_rollback_after_insert_and_retry": {
+        "seconds": 1.068,
+        "status": "passed"
+      },
+      "test_runtime_connector_pins_both_field_files_and_the_same_local_function": {
+        "seconds": 0.003,
+        "status": "passed"
+      }
+    },
+    "checkout": "6adf2ce312c3562125bb125ebd09455a658556af",
+    "counts": {
+      "error": 0,
+      "failure": 0,
+      "passed": 15,
+      "skipped": 0
+    },
+    "exit": 0,
+    "offline_postgresql_software_directory_provided": null,
+    "postgresql": "postgres (PostgreSQL) 18.6 (Ubuntu 18.6-1.pgdg24.04+2)",
+    "profile": "native",
+    "pytest": "9.1.1",
+    "python": "3.12.3",
+    "scope": "FX-50 targeted tests; native profile uses a disposable private cluster",
+    "utc_end": "2026-11-29T02:57:28.134067+00:00",
+    "utc_start": "2026-11-29T02:57:06.966450+00:00",
+    "wall_seconds": 21.168
+  },
+  "native-adoption-receipt.json": {
+    "baseline_bytes": 37482,
+    "baseline_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+    "checkout": "6adf2ce312c3562125bb125ebd09455a658556af",
+    "conflicting_catalog_lock": {
+      "code": "migration_database_error_55P03",
+      "seconds": 0.00736
+    },
+    "ddl_while_catalogs_locked": {
+      "add_column": {
+        "seconds": 0.10095,
+        "sqlstate": "55P03"
+      },
+      "create_index": {
+        "seconds": 0.10284,
+        "sqlstate": "55P03"
+      },
+      "create_table": {
+        "seconds": 0.10113,
+        "sqlstate": "55P03"
+      },
+      "create_view": {
+        "seconds": 0.10102,
+        "sqlstate": "55P03"
+      }
+    },
+    "first_adopt": {
+      "result": {
+        "applied": [
+          "20261129000000_existing_football_notify.sql"
+        ],
+        "business_after_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+        "business_before_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+        "business_structure_sha256": "ecccb658c204a352ed864f80ad1a3c0514bc03903866f49b1e99d30a55cdbe30",
+        "committed": true,
+        "last_migration": "20261129000000_existing_football_notify.sql",
+        "last_migration_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+        "mode": "adopt",
+        "pending": 0,
+        "recorded_count": 1,
+        "recorded_utc": "2026-11-29T02:57:15.736086+00:00"
+      },
+      "utc_end": "2026-11-29T02:57:16.424034+00:00",
+      "utc_start": "2026-11-29T02:57:15.734070+00:00",
+      "wall_seconds": 0.68999
+    },
+    "independent_after": {
+      "result": {
+        "bytes": 37482,
+        "matches_recorded_bytes": true,
+        "selected_structure_sha256": "ecccb658c204a352ed864f80ad1a3c0514bc03903866f49b1e99d30a55cdbe30",
+        "sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4"
+      },
+      "utc_end": "2026-11-29T02:57:17.627062+00:00",
+      "utc_start": "2026-11-29T02:57:17.344397+00:00",
+      "wall_seconds": 0.28269
+    },
+    "independent_before": {
+      "result": {
+        "bytes": 37482,
+        "matches_recorded_bytes": true,
+        "selected_structure_sha256": "ecccb658c204a352ed864f80ad1a3c0514bc03903866f49b1e99d30a55cdbe30",
+        "sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4"
+      },
+      "utc_end": "2026-11-29T02:57:15.734005+00:00",
+      "utc_start": "2026-11-29T02:57:15.337942+00:00",
+      "wall_seconds": 0.39606
+    },
+    "ordinary_rows_during_adoption": {
+      "result": {
+        "inserted": 1,
+        "readback_matches": true,
+        "updated": 1
+      },
+      "utc_end": "2026-11-29T02:57:17.735444+00:00",
+      "utc_start": "2026-11-29T02:57:17.729666+00:00",
+      "wall_seconds": 0.00577
+    },
+    "overlapping_calls": [
+      {
+        "result": {
+          "applied": [
+            "20261129000000_existing_football_notify.sql"
+          ],
+          "business_after_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+          "business_before_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+          "business_structure_sha256": "ecccb658c204a352ed864f80ad1a3c0514bc03903866f49b1e99d30a55cdbe30",
+          "committed": true,
+          "last_migration": "20261129000000_existing_football_notify.sql",
+          "last_migration_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+          "mode": "adopt",
+          "pending": 0,
+          "recorded_count": 1,
+          "recorded_utc": "2026-11-29T02:57:17.662970+00:00"
+        },
+        "utc_end": "2026-11-29T02:57:18.643146+00:00",
+        "utc_start": "2026-11-29T02:57:17.659996+00:00",
+        "wall_seconds": 0.98316
+      },
+      {
+        "result": {
+          "applied": [],
+          "business_after_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+          "business_before_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+          "business_structure_sha256": "ecccb658c204a352ed864f80ad1a3c0514bc03903866f49b1e99d30a55cdbe30",
+          "committed": true,
+          "last_migration": "20261129000000_existing_football_notify.sql",
+          "last_migration_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+          "mode": "adopt",
+          "pending": 0,
+          "recorded_count": 1,
+          "recorded_utc": "2026-11-29T02:57:17.662970+00:00"
+        },
+        "utc_end": "2026-11-29T02:57:19.218437+00:00",
+        "utc_start": "2026-11-29T02:57:18.142504+00:00",
+        "wall_seconds": 1.07592
+      }
+    ],
+    "postgresql": "postgres (PostgreSQL) 18.6 (Ubuntu 18.6-1.pgdg24.04+2)",
+    "python": "3.12.3",
+    "read_only_adoption_result": "writable_transaction_required",
+    "read_only_verify": {
+      "result": {
+        "applied": [],
+        "business_after_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+        "business_before_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+        "business_structure_sha256": "ecccb658c204a352ed864f80ad1a3c0514bc03903866f49b1e99d30a55cdbe30",
+        "committed": true,
+        "last_migration": "20261129000000_existing_football_notify.sql",
+        "last_migration_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+        "mode": "verify",
+        "pending": 0,
+        "recorded_count": 1,
+        "recorded_utc": "2026-11-29T02:57:15.736086+00:00"
+      },
+      "utc_end": "2026-11-29T02:57:17.341204+00:00",
+      "utc_start": "2026-11-29T02:57:16.978511+00:00",
+      "wall_seconds": 0.3627
+    },
+    "registration_after_disconnect": {
+      "result": {
+        "applied": [
+          "20261129000000_existing_football_notify.sql"
+        ],
+        "business_after_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+        "business_before_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+        "business_structure_sha256": "ecccb658c204a352ed864f80ad1a3c0514bc03903866f49b1e99d30a55cdbe30",
+        "committed": true,
+        "last_migration": "20261129000000_existing_football_notify.sql",
+        "last_migration_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+        "mode": "adopt",
+        "pending": 0,
+        "recorded_count": 1,
+        "recorded_utc": "2026-11-29T02:57:19.634660+00:00"
+      },
+      "utc_end": "2026-11-29T02:57:20.243119+00:00",
+      "utc_start": "2026-11-29T02:57:19.632160+00:00",
+      "wall_seconds": 0.61095
+    },
+    "scope": "isolated disposable PostgreSQL 18 only, synthetic business row; no production actions",
+    "second_adopt": {
+      "result": {
+        "applied": [],
+        "business_after_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+        "business_before_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+        "business_structure_sha256": "ecccb658c204a352ed864f80ad1a3c0514bc03903866f49b1e99d30a55cdbe30",
+        "committed": true,
+        "last_migration": "20261129000000_existing_football_notify.sql",
+        "last_migration_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+        "mode": "adopt",
+        "pending": 0,
+        "recorded_count": 1,
+        "recorded_utc": "2026-11-29T02:57:15.736086+00:00"
+      },
+      "utc_end": "2026-11-29T02:57:16.977930+00:00",
+      "utc_start": "2026-11-29T02:57:16.424085+00:00",
+      "wall_seconds": 0.55388
+    },
+    "selected_structure_sha256": "ecccb658c204a352ed864f80ad1a3c0514bc03903866f49b1e99d30a55cdbe30",
+    "session_closed_before_commit": {
+      "error": "migration_database_error_57P01",
+      "export_call": 2,
+      "ledger_namespace_present_after_rollback": false
+    },
+    "structural_catalog_count": 15,
+    "timeouts_seconds": {
+      "lock_wait": 1.5,
+      "schema_export": 3,
+      "sql_statement": 6,
+      "whole_transaction": 15
+    },
+    "utc_end": "2026-11-29T02:57:20.538401+00:00",
+    "utc_start": "2026-11-29T02:57:12.071172+00:00",
+    "waiting_adopter_observed_before_release": true
+  }
+}
