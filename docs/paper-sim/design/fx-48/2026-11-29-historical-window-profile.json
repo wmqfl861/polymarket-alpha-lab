@@ -1,0 +1,214 @@
+{
+  "genuine_baseline_read": {
+    "source_sha256": {
+      "eredivisie_base": "54464dc8b13c357960b9cf46465db9a9aa5d0c98063c06598b7413716f6e6ebc",
+      "late_fotmob_games": "e298fa3652e1f289bec6abefddebcb399191183ac94b2a05111687cf53c495b1",
+      "morning_model": "885fa74130dd3bd68dbf71fc0d409c49b66014895408ec38e7063bc8764ef85b",
+      "verified_xg": "2613ff8691502a114c4397ec0a437aace9da60b80f8ddf8be9e39f88b2a7c52a"
+    },
+    "verified_early_model_histories": [
+      {
+        "fixture": "5781804",
+        "league": "Eredivisie",
+        "model_history_sha256": "65d1caa2bd6c5102b77d215eb717240ed825cbe15b0032b8455b04eb02668fcf"
+      },
+      {
+        "fixture": "5795521",
+        "league": "EPL",
+        "model_history_sha256": "1f850a5bba75057b7f2d88343344836b60e70aeaf2b3ecca12281e0e42249a16"
+      },
+      {
+        "fixture": "5802993",
+        "league": "Ligue_1",
+        "model_history_sha256": "1f850a5bba75057b7f2d88343344836b60e70aeaf2b3ecca12281e0e42249a16"
+      },
+      {
+        "fixture": "5802994",
+        "league": "Ligue_1",
+        "model_history_sha256": "1f850a5bba75057b7f2d88343344836b60e70aeaf2b3ecca12281e0e42249a16"
+      },
+      {
+        "fixture": "5868133",
+        "league": "La_liga",
+        "model_history_sha256": "1f850a5bba75057b7f2d88343344836b60e70aeaf2b3ecca12281e0e42249a16"
+      }
+    ]
+  },
+  "new_network_capture": 0,
+  "observed_utc": "2026-11-29T04:00:18.502988+00:00",
+  "offline": {
+    "archived_synthetic_example": [
+      {
+        "reason": "qualified",
+        "status": "paper",
+        "utc_minute": 2
+      },
+      {
+        "reason": "clob_book_stale",
+        "status": "watch",
+        "utc_minute": 7
+      }
+    ],
+    "distinct_fixed_windows": 10,
+    "fixtures": [
+      "5781804",
+      "5795521",
+      "5802993",
+      "5802994",
+      "5868133"
+    ],
+    "ordinary_review_calls": 40,
+    "results_by_lead_minutes": {
+      "30": [
+        "window_not_open",
+        "assessment_unavailable",
+        "at_or_after_kickoff",
+        "at_or_after_kickoff"
+      ],
+      "90": [
+        "window_not_open",
+        "assessment_unavailable",
+        "window_expired",
+        "at_or_after_kickoff"
+      ]
+    },
+    "times": [
+      "one_second_before_open",
+      "at_window_open_with_empty_stage_directory",
+      "at_exclusive_window_end",
+      "at_kickoff"
+    ]
+  },
+  "operating_state": "candidate_rehearsed_in_isolation",
+  "ordinary_business_caller": {
+    "field_and_published_ast_sha256": "2d297e17158cc72ef1b72b2d8829ec99033f5568c0b01cf5a40a9fb8f821cdce",
+    "legacy_dispatch_target": "football_legacy.review",
+    "symbol": "football_daily.fetch_review"
+  },
+  "profile_reference": "refs/tags/evidence/fx48-legacy-integrity-20261126",
+  "profile_source_commit": "7f73a3e5e2cf1519ee1b18104950eabacaf3be26",
+  "retained_business_history": {
+    "complete_historical_window_results_recomputed": 0,
+    "complete_window_assessments_read_back": 0,
+    "distinct_stage_summaries": 10,
+    "read_utc": "2026-11-29T03:50:38.538418+00:00",
+    "reason_counts": {
+      "legacy_evidence_incomplete": 10
+    },
+    "source_cache_read": {
+      "counts": {
+        "named_window_candidates": 0,
+        "top_level_registered_assessment_shapes": 0
+      },
+      "read_utc": "2026-11-29T03:58:51.604987+00:00"
+    },
+    "stage_originals_named_file_search": {
+      "expected_distinct_model_and_market_digests": 10,
+      "matching_distinct_stage_digests": 0,
+      "matching_named_window_assessments": 0
+    }
+  },
+  "source_comparison": {
+    "assessment": {
+      "changed_named_functions_or_classes": [
+        "model_snapshot",
+        "read_inputs"
+      ],
+      "identical_named_functions_or_classes": [
+        "Blocked",
+        "apply_news",
+        "assess",
+        "build_candidate",
+        "check_prematch",
+        "evaluate_market",
+        "event_markets",
+        "fixed_json",
+        "identity",
+        "main",
+        "market_rate",
+        "members",
+        "news_source",
+        "now",
+        "number",
+        "open_market",
+        "option_pairs",
+        "order_book",
+        "public_json",
+        "read_news",
+        "require",
+        "timestamp",
+        "verify_contract",
+        "window"
+      ],
+      "observed_field_sha256": "15cfde056e5aa96397821e5ab507a5d646b5fe3ac86857491b080ee9ff6c8eb8",
+      "only_in_field": [],
+      "only_in_published": [
+        "input_path"
+      ],
+      "published_sha256": "f2c1d7bcc8e829b05ab72a3d3c8d1654ddf1a47b4b819d2c94576aa952cdb0d1",
+      "same_after_resolving_only_data_root_expressions": [
+        "read_inputs",
+        "model_snapshot"
+      ]
+    },
+    "checked_utc": "2026-11-29T03:58:40.529539+00:00",
+    "loader": {
+      "changed_named_functions_or_classes": [
+        "_window_module"
+      ],
+      "identical_named_functions_or_classes": [
+        "_pinned_contracts",
+        "_verified_signals",
+        "collection_failure",
+        "load_runner",
+        "read_window_file",
+        "render_window",
+        "review",
+        "skip",
+        "unavailable"
+      ],
+      "observed_field_sha256": "ed7e3513c819c0bb2365b072619419c56335d339bd9368b47c047a20046001fa",
+      "only_in_field": [],
+      "only_in_published": [],
+      "published_sha256": "5dd7a74222194ce932cc5ac029dfdb4ea13096ff6f68740920e8693e1ee4411b"
+    },
+    "runner": {
+      "changed_named_functions_or_classes": [
+        "Stage",
+        "component_json",
+        "owner_verified",
+        "run_window"
+      ],
+      "identical_named_functions_or_classes": [
+        "WindowClosed",
+        "assessment_rows",
+        "await_collection",
+        "bounded_number",
+        "collect_assessment",
+        "coverage_details",
+        "failure_codes",
+        "get_stage",
+        "invoke",
+        "main",
+        "news_sources",
+        "paper_signal",
+        "parse_time",
+        "qualifying_quote",
+        "read_json",
+        "remaining",
+        "render",
+        "report",
+        "utcnow",
+        "write_json"
+      ],
+      "observed_field_sha256": "4f23204dca5af4b8be01deb2c222e7e912f696c229788d83e66247a584a672db",
+      "only_in_field": [],
+      "only_in_published": [],
+      "published_sha256": "67f74142cf3c146d18695fae13f37d88a82273151fcd5d4e446a251093a2afc1",
+      "stage_methods_differ_only_in": [
+        "workdir"
+      ]
+    }
+  },
+  "study_or_runtime_writes": 0
+}
