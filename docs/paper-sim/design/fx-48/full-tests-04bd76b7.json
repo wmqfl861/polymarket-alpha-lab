@@ -1,0 +1,130 @@
+{
+  "tested_main_commit": "04bd76b793133aeae1fa7f1b51ab7d49f07d0bdb",
+  "collection": "Full default pytest collection of the pinned source, with no file filters or exclusion overrides.",
+  "profiles": {
+    "offline": {
+      "pytest_started_utc": "2026-11-29T11:23:29+00:00",
+      "pytest_finished_utc": "2026-11-29T12:22:10+00:00",
+      "python_version": "3.12.3",
+      "pytest_version": "9.1.1",
+      "test_command": "python -m pytest -q -ra -p no:cacheprovider --junitxml=<temporary-file>",
+      "postgres_software_directory_provided": false,
+      "psycopg_version": null,
+      "powershell_version": null,
+      "postgres_version": null,
+      "counts": {
+        "passed": 44592,
+        "skipped": 546,
+        "failed": 0,
+        "errors": 0
+      },
+      "collected": 45138,
+      "exit_code": 0,
+      "harness_exit": 0,
+      "runner_sha256": "87367cc51d252b1802bc7528c2335aecbf7af611f946b7c78c97e909eecad8c2",
+      "source_receipt_sha256": "7a3b4598d34a8d425a3443ce4ba83789548076eb4582cd7832a5b4cc1b067a2c",
+      "environment": {
+        "postgres_software_directory_provided": false,
+        "native_suite_opt_in": false,
+        "shared_database": false,
+        "psycopg_provided": false,
+        "tzdata_standin_from_iana": "2026f",
+        "third_party_plugin_autoload": false
+      },
+      "failed_or_errored_modules": {},
+      "redacted_failure_evidence": {},
+      "harness_started_utc": "2026-11-29T11:23:12+00:00",
+      "harness_finished_utc": "2026-11-29T12:22:14+00:00",
+      "observed_outcome": "passed"
+    },
+    "native": {
+      "pytest_started_utc": "2026-11-29T11:23:39+00:00",
+      "pytest_finished_utc": "2026-11-29T14:30:34+00:00",
+      "python_version": "3.12.3",
+      "pytest_version": "9.1.1",
+      "test_command": "python -m pytest -q --tb=no -o cache_dir=/gate/cache/pytest --junitxml=<temporary-file>",
+      "postgres_software_directory_provided": true,
+      "psycopg_version": "3.3.4",
+      "powershell_version": "PowerShell 7.4.22",
+      "postgres_version": "postgres (PostgreSQL) 18.6 (Ubuntu 18.6-1.pgdg24.04+2)",
+      "counts": {
+        "passed": 45044,
+        "skipped": 93,
+        "failed": 1,
+        "errors": 0
+      },
+      "collected": 45138,
+      "exit_code": 1,
+      "harness_exit": 1,
+      "runner_sha256": "87367cc51d252b1802bc7528c2335aecbf7af611f946b7c78c97e909eecad8c2",
+      "source_receipt_sha256": "38e3e7dc745e45003e838426c27c007795d7cf3881ca5a630856a8ed26bf2883",
+      "environment": {
+        "new_empty_cluster": true,
+        "socket_only": false,
+        "unix_socket_verified": true,
+        "private_loopback_tcp_verified": true,
+        "only_loopback_interface": true,
+        "disposable_managed_owner_and_app_driver_verified": true,
+        "private_legacy_archive_loaded": true,
+        "bootstrap_catalog_created": true,
+        "native_project_opt_in": true,
+        "backup_opt_in": true,
+        "distribution_opt_in": true,
+        "psycopg_implementation": "binary"
+      },
+      "failed_or_errored_modules": {
+        "test_sports_paper_basketball_scan": 1
+      },
+      "redacted_failure_evidence": {
+        "test_sports_paper_basketball_scan.test_registered_basketball_scan_keeps_fixture_queue_and_cache_parity": {
+          "count": 1,
+          "safe_failure_categories": [
+            "CalledProcessError"
+          ],
+          "first_failure_sha256": "9e1f87b61750a44d038c607478f3145c09cb117aaa7419ce3c7f841594b02a7f"
+        }
+      },
+      "harness_started_utc": "2026-11-29T11:23:12+00:00",
+      "harness_finished_utc": "2026-11-29T14:31:12+00:00",
+      "observed_outcome": "completed_with_failures"
+    }
+  },
+  "storage_observations": {
+    "at_start_utc": "2026-11-29T11:23:02.260558+00:00",
+    "at_start_data_free_bytes": 50783043584,
+    "at_start_system_free_bytes": 27067863040,
+    "minimum_observed_data_free_bytes": 31826579456,
+    "minimum_observed_system_free_bytes": 22971904000,
+    "last_sample": {
+      "utc": "2026-11-29T14:31:38+00:00",
+      "profiles_observed": {},
+      "completed_profiles": {
+        "offline": {
+          "harness_exit": 0,
+          "exit_code": 0,
+          "counts": {
+            "passed": 44592,
+            "skipped": 546,
+            "failed": 0,
+            "errors": 0
+          },
+          "pytest_finished_utc": "2026-11-29T12:22:10+00:00"
+        },
+        "native": {
+          "harness_exit": 1,
+          "exit_code": 1,
+          "counts": {
+            "passed": 45044,
+            "skipped": 93,
+            "failed": 1,
+            "errors": 0
+          },
+          "pytest_finished_utc": "2026-11-29T14:30:34+00:00"
+        }
+      },
+      "data_available_bytes": 45437751296,
+      "system_available_bytes": 23647772672
+    }
+  },
+  "scope": "FX-48 ordinary-service integration"
+}
