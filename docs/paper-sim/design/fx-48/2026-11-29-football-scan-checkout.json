@@ -1,0 +1,302 @@
+{
+  "before_after": {
+    "calendar_fixtures_delta": 0,
+    "paper_position_count_delta": 0,
+    "queue_size_delta": 0,
+    "scanned_fixtures_delta": -3
+  },
+  "first-natural": {
+    "receipt": {
+      "captured_utc": "2026-11-29T11:20:58.919191+00:00",
+      "checkout_commit": "4e12634b2597486b5850e790a989fa0fe0663a8c",
+      "counts": {
+        "fixtures": 268,
+        "highlighted": 5,
+        "leagues": 65,
+        "matched": 29,
+        "modeled": 29,
+        "rejected": 0
+      },
+      "database_read_only": true,
+      "exit_code": 0,
+      "fixture_catalog": {
+        "aliases": 2284,
+        "fixtures": 2284,
+        "paper_positions": 10,
+        "scheduled": 2271
+      },
+      "independent_service_stdout_matches_database": true,
+      "only_completed_scan_since_install": true,
+      "private_identifiers_or_bodies_selected": false,
+      "queue_row_counts": [
+        {
+          "n": 23,
+          "stage": "advance",
+          "state": "accepted"
+        },
+        {
+          "n": 9,
+          "stage": "advance",
+          "state": "expired"
+        },
+        {
+          "n": 463,
+          "stage": "advance",
+          "state": "pending"
+        },
+        {
+          "n": 1828,
+          "stage": "advance",
+          "state": "suppressed"
+        },
+        {
+          "n": 37,
+          "stage": "advance",
+          "state": "unknown"
+        },
+        {
+          "n": 4,
+          "stage": "safety",
+          "state": "accepted"
+        },
+        {
+          "n": 11,
+          "stage": "safety",
+          "state": "expired"
+        },
+        {
+          "n": 533,
+          "stage": "safety",
+          "state": "pending"
+        },
+        {
+          "n": 1802,
+          "stage": "safety",
+          "state": "suppressed"
+        },
+        {
+          "n": 12,
+          "stage": "safety",
+          "state": "unknown"
+        },
+        {
+          "n": 2,
+          "stage": "t30",
+          "state": "accepted"
+        },
+        {
+          "n": 3,
+          "stage": "t30",
+          "state": "expired"
+        },
+        {
+          "n": 60,
+          "stage": "t30",
+          "state": "pending"
+        },
+        {
+          "n": 200,
+          "stage": "t30",
+          "state": "suppressed"
+        },
+        {
+          "n": 3,
+          "stage": "t30",
+          "state": "unknown"
+        },
+        {
+          "n": 6,
+          "stage": "t90",
+          "state": "accepted"
+        },
+        {
+          "n": 5,
+          "stage": "t90",
+          "state": "expired"
+        },
+        {
+          "n": 60,
+          "stage": "t90",
+          "state": "pending"
+        },
+        {
+          "n": 188,
+          "stage": "t90",
+          "state": "suppressed"
+        },
+        {
+          "n": 2,
+          "stage": "t90",
+          "state": "unknown"
+        }
+      ],
+      "scanner_finished_utc": "2026-11-29T11:20:50.663055+00:00",
+      "scanner_result": "complete",
+      "scanner_started_utc": "2026-11-29T11:20:02.512097+00:00",
+      "service_exit_utc": "2026-11-29T11:20:52+00:00",
+      "service_start_utc": "2026-11-29T11:20:00+00:00",
+      "timer_enabled_and_active": true,
+      "trigger_utc": "2026-11-29T11:20:00+00:00"
+    },
+    "sha256": "5cd2de3f8183c154c13a814f13ab1069409d474c91438d188fa36c1b92222fbc"
+  },
+  "installed": {
+    "receipt": {
+      "adapter_sha256": "82e92046fb59e10ee26517ebac648dbdbc8d699781bc0f36c2d2b50cd38a1cf5",
+      "commit": "4e12634b2597486b5850e790a989fa0fe0663a8c",
+      "dropin_sha256": "0bc8598fa96415b07d49d698ae1cd000aa59552cf156fb528edb47198cb4c2b5",
+      "existing_timer_enabled": true,
+      "finished_utc": "2026-11-29T11:17:46.867770+00:00",
+      "installed_command_and_directory_verified": true,
+      "manually_started_service": false,
+      "previous_command_and_directory_verified": true,
+      "read_only_preflight": {
+        "state": "ready",
+        "task": "scan"
+      },
+      "selected_instance_only": true,
+      "service_was_inactive": true,
+      "started_utc": "2026-11-29T11:17:44.615120+00:00"
+    },
+    "sha256": "de5bc0a88e7d1a9be709020d0332743c9c311df1ed441ef6c7469f764936d451"
+  },
+  "old-natural": {
+    "receipt": {
+      "captured_utc": "2026-11-29T11:16:45.673532+00:00",
+      "checkout_commit": null,
+      "counts": {
+        "fixtures": 271,
+        "highlighted": 5,
+        "leagues": 66,
+        "matched": 30,
+        "modeled": 30,
+        "rejected": 0
+      },
+      "database_read_only": true,
+      "exit_code": 0,
+      "fixture_catalog": {
+        "aliases": 2284,
+        "fixtures": 2284,
+        "paper_positions": 10,
+        "scheduled": 2271
+      },
+      "independent_service_stdout_matches_database": true,
+      "only_completed_scan_since_install": false,
+      "private_identifiers_or_bodies_selected": false,
+      "queue_row_counts": [
+        {
+          "n": 23,
+          "stage": "advance",
+          "state": "accepted"
+        },
+        {
+          "n": 9,
+          "stage": "advance",
+          "state": "expired"
+        },
+        {
+          "n": 463,
+          "stage": "advance",
+          "state": "pending"
+        },
+        {
+          "n": 1828,
+          "stage": "advance",
+          "state": "suppressed"
+        },
+        {
+          "n": 37,
+          "stage": "advance",
+          "state": "unknown"
+        },
+        {
+          "n": 4,
+          "stage": "safety",
+          "state": "accepted"
+        },
+        {
+          "n": 11,
+          "stage": "safety",
+          "state": "expired"
+        },
+        {
+          "n": 533,
+          "stage": "safety",
+          "state": "pending"
+        },
+        {
+          "n": 1802,
+          "stage": "safety",
+          "state": "suppressed"
+        },
+        {
+          "n": 12,
+          "stage": "safety",
+          "state": "unknown"
+        },
+        {
+          "n": 2,
+          "stage": "t30",
+          "state": "accepted"
+        },
+        {
+          "n": 3,
+          "stage": "t30",
+          "state": "expired"
+        },
+        {
+          "n": 60,
+          "stage": "t30",
+          "state": "pending"
+        },
+        {
+          "n": 200,
+          "stage": "t30",
+          "state": "suppressed"
+        },
+        {
+          "n": 3,
+          "stage": "t30",
+          "state": "unknown"
+        },
+        {
+          "n": 6,
+          "stage": "t90",
+          "state": "accepted"
+        },
+        {
+          "n": 5,
+          "stage": "t90",
+          "state": "expired"
+        },
+        {
+          "n": 60,
+          "stage": "t90",
+          "state": "pending"
+        },
+        {
+          "n": 188,
+          "stage": "t90",
+          "state": "suppressed"
+        },
+        {
+          "n": 2,
+          "stage": "t90",
+          "state": "unknown"
+        }
+      ],
+      "scanner_finished_utc": "2026-11-29T11:10:49.533600+00:00",
+      "scanner_result": "complete",
+      "scanner_started_utc": "2026-11-29T11:10:01.667212+00:00",
+      "service_exit_utc": "2026-11-29T11:10:51+00:00",
+      "service_start_utc": "2026-11-29T11:10:00+00:00",
+      "timer_enabled_and_active": true,
+      "trigger_utc": "2026-11-29T11:10:00+00:00"
+    },
+    "sha256": "ecb1d46f5ea0a6516561430d20a3aa905eb921709c06e43af14c486892cdd694"
+  },
+  "source_commit": "286d2f21466e94bc30b86c4cd7610bd7660ed563",
+  "task": "FX-48 ordinary football scan and shared queue",
+  "timer": "pal-football-notify-scan.timer",
+  "unit": "pal-football-notify-scan.service"
+}
