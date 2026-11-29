@@ -1,0 +1,996 @@
+{
+  "attempt_1_failed_ids_and_origins": {
+    "test_basketball_focus.py::test_live_api_reconciles_college_fixture_clock_and_leaves_ledger_untouched": {
+      "error_type": "AssertionError",
+      "file": "test_basketball_focus.py",
+      "line": 141,
+      "recognized_diagnostic": null,
+      "stage": "call"
+    },
+    "test_basketball_forward_pg.py::test_prospective_exact_market_rows_are_append_only_and_resolved": {
+      "error_type": "AssertionError",
+      "file": "test_basketball_forward_pg.py",
+      "line": 100,
+      "recognized_diagnostic": null,
+      "stage": "call"
+    },
+    "test_weekend_college_forward.py::test_college_neutral_identity_and_score_are_oriented_to_market": {
+      "error_type": "AssertionError",
+      "file": "test_weekend_college_forward.py",
+      "line": 126,
+      "recognized_diagnostic": null,
+      "stage": "call"
+    }
+  },
+  "attempt_1_failure_reason": "These three research tests correctly expect no ledger table to exist after research in an empty pre-ledger fixture. Provisioning all 33 tables in every module created a ledger table before their research ran.",
+  "attempts": [
+    {
+      "all_test_function_asts_and_decorators_unchanged": true,
+      "attempt": 1,
+      "baseline_fixture_provisionings": 51,
+      "collected": 136,
+      "collection_id_set_matches_previous": true,
+      "counts": {
+        "error": 0,
+        "failed": 3,
+        "passed": 131,
+        "skipped": 2
+      },
+      "ended_utc": "2026-11-29T03:18:12.590490+00:00",
+      "exit_code": 1,
+      "fixture_profile": "complete physical schema; no research-specific fixture; PG18 plain-dump parse",
+      "new_private_clusters": 13,
+      "original_receipt_sha256": "ebe28ad30c76ba054113ee7b265a0dedc391304b1d4fecf580bcd3d506376edd",
+      "pytest": "9.1.1",
+      "python": "3.12.3",
+      "registered_source_files_checked": 20,
+      "research_without_ledger_module_fixtures": 0,
+      "started_utc": "2026-11-29T03:16:16.918098+00:00"
+    },
+    {
+      "all_test_function_asts_and_decorators_unchanged": true,
+      "attempt": 2,
+      "baseline_fixture_provisionings": 51,
+      "collected": 136,
+      "collection_id_set_matches_previous": true,
+      "counts": {
+        "error": 0,
+        "failed": 0,
+        "passed": 134,
+        "skipped": 2
+      },
+      "ended_utc": "2026-11-29T03:22:56.842922+00:00",
+      "exit_code": 0,
+      "fixture_profile": "research module fixtures restored; PG18 plain-dump parse",
+      "new_private_clusters": 13,
+      "original_receipt_sha256": "3db2be3e103bd0493aba93a101e8b1c34d83ccb6ecaf92e128f4bfef194762eb",
+      "pytest": "9.1.1",
+      "python": "3.12.3",
+      "registered_source_files_checked": 20,
+      "research_without_ledger_module_fixtures": 3,
+      "started_utc": "2026-11-29T03:20:52.580042+00:00"
+    },
+    {
+      "all_test_function_asts_and_decorators_unchanged": true,
+      "attempt": 3,
+      "baseline_fixture_provisionings": 51,
+      "collected": 136,
+      "collection_id_set_matches_previous": true,
+      "counts": {
+        "error": 0,
+        "failed": 0,
+        "passed": 134,
+        "skipped": 2
+      },
+      "ended_utc": "2026-11-29T03:28:58.441992+00:00",
+      "exit_code": 0,
+      "fixture_profile": "research module fixtures restored; original registered PG18 UNION parse tree",
+      "new_private_clusters": 13,
+      "original_receipt_sha256": "8764b19fc4e1e4e1fbbf07814fb6c12fe0682c2db8affc89ff565c16b5437387",
+      "pytest": "9.1.1",
+      "python": "3.12.3",
+      "registered_source_files_checked": 20,
+      "research_without_ledger_module_fixtures": 3,
+      "started_utc": "2026-11-29T03:27:03.105693+00:00"
+    }
+  ],
+  "canonical_entrypoint": {
+    "command": "See tools/sports_paper_handoff/fx48/README.md",
+    "errors": 0,
+    "exit": 0,
+    "failed": 0,
+    "option": "2026-11-29-schema-managed",
+    "passed": 134,
+    "pytest_seconds": 128.26,
+    "restored_original_test_files": 20,
+    "runtime_modules_hash_checked": 8,
+    "skipped": 2,
+    "test_module_fixture_changes": 6
+  },
+  "conditional_skips": "The same two parametrizations of the optional local text-formatting integration had no installed environment in all three runs and the prior receipt.",
+  "fixture_boundary_checks": {
+    "address_override_refused": true,
+    "changed_runtime_byte_refused": true,
+    "nonempty_fixture_cluster_refused": true,
+    "only_new_fixture_socket_recognized": true,
+    "relative_socket_refused": true,
+    "unknown_absolute_local_socket_refused": true,
+    "unregistered_or_nested_fixture_parent_arbitrary": true,
+    "unregistered_or_nested_fixture_parent_sports-cny-test": true
+  },
+  "fixture_files": {
+    "test_basketball_focus.py": "d03570f711922c085285e94aea441645a72adf0bbf449d7b31879527e9d2e5ff",
+    "test_basketball_forward_pg.py": "06a40252b7d4b98cdd4e09368b8b0b34f628588a6d2b2c6721b112279561933c",
+    "test_football_admission.py": "402d48ffbd95fc002efc44bc22fe825dea9b2cb5fc14474f9dcf1e2ccf1bf62b",
+    "test_sports_delivery_pg.py": "f4fa87ecf6bfb7bac3d931dff768896e73528817dcb6adf5d445f92ab410fc0e",
+    "test_sports_portfolio_pg.py": "4dcd47a49ae46e6602e069ca7880c8a73ac4fb48fb820c896f6fcd5450ad38a2",
+    "test_weekend_college_forward.py": "5ab1c8b811fcdcc35912428b4e7897402520268e4b7630206e0de38706fa4ba0"
+  },
+  "independent_receipt_sha256": "b53029b37d20e6fe6e5e1692862eaf4be575bf5a3642a8dd50586a54a3ffc6a9",
+  "independent_research_checks_on_complete_schema": {
+    "ended_utc": "2026-11-29T03:27:06.715298+00:00",
+    "exercised_functions": {
+      "basketball_research_focus": {
+        "ledger_unchanged": true,
+        "paper_amount": 0,
+        "research_recommendations": 1
+      },
+      "college_basketball_forward": {
+        "ledger_unchanged": true,
+        "new_forecasts": 1
+      },
+      "professional_basketball_forward": {
+        "forward_snapshots": 1,
+        "ledger_unchanged": true,
+        "paired_quotes": 2
+      }
+    },
+    "exit_code": 0,
+    "new_private_clusters": 1,
+    "outside_database_or_delivery_allowed": false,
+    "schema_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+    "sentinel_after": {
+      "account_rows": 1,
+      "business_definition_sha256": "ecccb658c204a352ed864f80ad1a3c0514bc03903866f49b1e99d30a55cdbe30",
+      "position_rows": 1,
+      "row_and_mvcc_sha256": "de26b41f47510cef0575c549933980b98b74e8c15f9e43f4c8e703d7212619bb"
+    },
+    "sentinel_before": {
+      "account_rows": 1,
+      "business_definition_sha256": "ecccb658c204a352ed864f80ad1a3c0514bc03903866f49b1e99d30a55cdbe30",
+      "position_rows": 1,
+      "row_and_mvcc_sha256": "de26b41f47510cef0575c549933980b98b74e8c15f9e43f4c8e703d7212619bb"
+    },
+    "source_commit": "3df88da67e68fcd9dfeb0f93e47523d194aee362",
+    "started_utc": "2026-11-29T03:27:02.282816+00:00"
+  },
+  "per_test_outcomes": {
+    "test_basketball_bbl.py::test_board_keeps_official_overtime_and_home_orientation": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_basketball_bbl.py::test_single_game_box_score_must_match_official_total": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_basketball_feed.py::test_bbl_history_joins_official_calendar_and_preserves_official_score_on_conflict": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_basketball_feed.py::test_cursor_pages_under_gamma_identity_encoding_limit": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_basketball_feed.py::test_eurocup_official_team_rosters_fives_and_availability_change": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_basketball_feed.py::test_eurocup_review_needs_live_scope_and_real_source_evidence_to_publish": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_basketball_feed.py::test_managed_europe_requires_exact_scope_current_model_and_direct_fixture_proof": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_basketball_feed.py::test_pre_match_news_checks_genuine_earlier_espn_availability": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_basketball_feed.py::test_result_reconciles_overtime_and_token_before_payment": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_basketball_feed.py::test_result_requires_both_sources_to_confirm_a_changed_tip": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_basketball_feed.py::test_review_returns_qualifying_nba_signal_with_scopes_and_exact_requoted_price": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_basketball_feed.py::test_scope_opens_automatically_per_market_and_closes_when_gate_regresses": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_basketball_feed.py::test_total_requires_same_exact_line_with_or_without_definite_article": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_basketball_focus.py::test_college_best_ask_survives_thin_books_and_still_checks_fees_clock_and_models": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_basketball_focus.py::test_live_api_reconciles_college_fixture_clock_and_leaves_ledger_untouched": [
+      "passed",
+      "failed",
+      "passed",
+      "passed"
+    ],
+    "test_basketball_focus.py::test_match_winner_uses_the_verified_outcome_side_for_chinese_names": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_basketball_focus.py::test_nba_focus_checks_both_original_models_and_envelope": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_basketball_forward_pg.py::test_expired_window_is_not_backfilled_and_stale_book_is_a_gap": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_basketball_forward_pg.py::test_native_gate_receipt_and_pause_are_required_for_exact_scope": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_basketball_forward_pg.py::test_prospective_exact_market_rows_are_append_only_and_resolved": [
+      "passed",
+      "failed",
+      "passed",
+      "passed"
+    ],
+    "test_expired_review_refresh.py::test_booking_during_refresh_is_deduplicated_before_submit": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_expired_review_refresh.py::test_expired_peer_can_join_a_live_quote_in_the_same_worker_round": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_expired_review_refresh.py::test_live_alternative_prevents_an_unnecessary_refresh": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_expired_review_refresh.py::test_refresh_checks_current_rights_and_room_for_collection[booked]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_expired_review_refresh.py::test_refresh_checks_current_rights_and_room_for_collection[lease_lost]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_expired_review_refresh.py::test_refresh_checks_current_rights_and_room_for_collection[paper_window]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_expired_review_refresh.py::test_refresh_checks_current_rights_and_room_for_collection[research]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_expired_review_refresh.py::test_refresh_checks_current_rights_and_room_for_collection[round_budget]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_expired_review_refresh.py::test_short_live_alternative_sends_first_and_expired_peer_retries_next_minute": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_admission.py::test_deviation_over_six_points_fails_without_favorite_flip": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration0-wp_p3_gate_e_incomplete]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration1-wp_p4_complete_matchweeks_missing]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration2-wp_p4_complete_matchweeks_missing]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration3-wp_p3_gate_e_incomplete]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration4-wp_p4_complete_matchweeks_missing]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration5-wp_p3_gate_e_failed]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_admission.py::test_partial_calendar_does_not_predeclare_post_hoc_study": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_admission.py::test_registered_brazil_scope_uses_native_a_to_f_and_exact_line": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_admission.py::test_valid_prospective_evidence_opens_exact_scope[elc-12-24]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_admission.py::test_valid_prospective_evidence_opens_exact_scope[ere-8-18]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_domestic_study.py::DomesticStudyTest::test_market_replay_requires_same_line_and_regulation_score": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_domestic_study.py::DomesticStudyTest::test_missing_actual_round_ids_or_seed_provenance_is_visible": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_domestic_study.py::DomesticStudyTest::test_missing_result_earlier_round_blocks_outer_fold": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_domestic_study.py::DomesticStudyTest::test_replays_real_procedure_and_distinguishes_prior_coverage": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_research.py::ResearchTest::test_actual_archival_replay_separates_baseline_and_challenger": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_research.py::ResearchTest::test_archive_scopes_are_exact": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_research.py::ResearchTest::test_bookmaker_scope_and_market_time": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_research.py::ResearchTest::test_forward_match_requires_full_concordant_scope": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_research.py::ResearchTest::test_prematch_forecast_is_replayable_and_source_pinned": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_research.py::ResearchTest::test_research_requires_fresh_unique_calendar": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_research.py::ResearchTest::test_two_day_delay_matches_archive": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_research_shortlist.py::test_admitted_forecast_reaches_the_shortlist_by_exact_line_and_version": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_football_research_shortlist.py::test_research_only_fixtures_do_not_count_as_waiting_for_a_formal_window": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_formal_quote_value.py::test_claim_rebuilds_for_same_fixture_when_best_value_expires": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_formal_quote_value.py::test_exact_variant_beats_rounded_edges_at_the_stake_boundary": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_formal_quote_value.py::test_five_full_directions_fit_one_native_body": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_formal_quote_value.py::test_formal_ranks_all_directions_by_conservative_then_expected_roi": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_formal_quote_value.py::test_nonpositive_conservative_roi_rechecks_then_admits_fresh_quote": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_owner_focus_delivery.py::test_focus_preview_claim_receipt_and_idempotency[False]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_owner_focus_delivery.py::test_focus_preview_claim_receipt_and_idempotency[True]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_owner_focus_delivery.py::test_focus_rechecks_fixture_and_ledger_at_durable_claim[already_booked]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_owner_focus_delivery.py::test_focus_rechecks_fixture_and_ledger_at_durable_claim[revision]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_owner_focus_delivery.py::test_focus_rejects_evidence_for_fixture_revised_during_generation": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_owner_focus_delivery.py::test_obsolete_cli_never_connects_or_creates_schedule_jobs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_owner_focus_delivery.py::test_sweep_blocks_schedule_pages_changes_and_notes_preserving_history": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_best_ask.py::test_best_ask_requires_valid_positive_resting_size": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.5-variants1-0.4-0.05-False-news1]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants0-0.42-0.05-False-news0]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants2-0.42-0.05-False-news2]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants3-0.57-0.05-False-news3]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants4-0.55-0.05-True-news4]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants5-0.05-0.05-False-news5]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants6-0.42-0.05-False-None]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_best_ask.py::test_ledger_estimates_simulated_units_at_displayed_ask_including_fee": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_best_ask.py::test_soccer_pair_uses_displayed_ask_but_registered_research_still_requires_depth": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_delivery_pg.py::test_a_wallet_change_at_booking_rolls_back_and_rebuilds_message[1-5]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_delivery_pg.py::test_a_wallet_change_at_booking_rolls_back_and_rebuilds_message[66-1]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_delivery_pg.py::test_baseline_survives_scan_and_ignores_wrong_fixture_revision": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_delivery_pg.py::test_confirmed_football_scan_cannot_age_basketball_or_fake_fee": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_delivery_pg.py::test_football_display_names_wins_and_team_totals_and_preserves_fixed_direction": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_delivery_pg.py::test_preview_and_normal_worker_share_funded_mixed_shortlist": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_delivery_pg.py::test_research_only_basketball_bypasses_quotes_and_preserves_football": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_delivery_pg.py::test_revoked_scope_after_entry_rolls_back_atomic_claim": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_delivery_pg.py::test_saved_basketball_contract_settles_with_espn_overtime_and_gamma": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_focus.py::test_correction_deadline_and_incomplete_body": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_focus.py::test_correction_keeps_an_unknown_receipt_and_requotes_when_the_book_expires": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_focus.py::test_correction_uses_current_quotes_and_issues_only_one_submitted_notice": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_focus.py::test_focus_failure_retains_successful_sports_scan": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_focus.py::test_only_new_highlights_enter_past_the_first_five": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_focus.py::test_pick_ranks_fee_adjusted_edges_and_only_displays_live_new_fixtures": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_focus.py::test_prefer_more_return_per_yuan_within_a_fixture_and_across_sports": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_focus.py::test_prior_watch_snapshots_use_their_original_fee_conventions": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_focus.py::test_scheduled_shortlist_sends_once_and_preserves_paper_account": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_portfolio_pg.py::test_account_stakes_value_and_skips_high_probability_without_positive_value": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_portfolio_pg.py::test_allocation_ranks_value_before_limit_and_same_fixture_deduplication": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_portfolio_pg.py::test_changed_quote_or_closed_window_cannot_commit": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_portfolio_pg.py::test_concurrent_sports_share_last_available_cash": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_portfolio_pg.py::test_equal_conservative_roi_uses_expected_roi_then_preserves_input_order": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_portfolio_pg.py::test_fee_inclusive_value_tiers_at_exact_decimal_boundaries[.50-None]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_portfolio_pg.py::test_fee_inclusive_value_tiers_at_exact_decimal_boundaries[.5125-None]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_portfolio_pg.py::test_fee_inclusive_value_tiers_at_exact_decimal_boundaries[.512500001-low]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_portfolio_pg.py::test_fee_inclusive_value_tiers_at_exact_decimal_boundaries[.5637499-low]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_portfolio_pg.py::test_fee_inclusive_value_tiers_at_exact_decimal_boundaries[.56375-medium]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_portfolio_pg.py::test_fee_inclusive_value_tiers_at_exact_decimal_boundaries[.6149999-medium]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_portfolio_pg.py::test_fee_inclusive_value_tiers_at_exact_decimal_boundaries[.615-high]": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_portfolio_pg.py::test_higher_value_gets_remaining_cash_ahead_of_higher_probability": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_portfolio_pg.py::test_plan_is_read_only_and_entry_is_atomic": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_portfolio_pg.py::test_quote_prefers_exact_variant_over_its_rounded_edge_at_tier_boundaries": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_portfolio_pg.py::test_replayed_round_retains_pre_value_historical_stake_and_can_settle": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_portfolio_pg.py::test_restart_is_idempotent_and_preserves_existing_research": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_portfolio_pg.py::test_standalone_valuation_uses_every_independent_bound_and_checks_rounding_range": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_portfolio_pg.py::test_win_loss_refund_and_half_payout_use_original_contract": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_runtime.py::test_basketball_scan_keeps_football_and_preserves_incomplete_sources": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_runtime.py::test_basketball_settlement_rejects_changed_frozen_contract": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_runtime.py::test_european_total_permission_is_checked_at_scan_review_and_submission": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_runtime.py::test_football_settlement_uses_original_result_and_token_only_once": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_sports_weixin_format.py::test_each_integration_sends_all_details_in_one_bubble[repo0-venv]": [
+      "skipped",
+      "skipped",
+      "skipped",
+      "skipped"
+    ],
+    "test_sports_weixin_format.py::test_each_integration_sends_all_details_in_one_bubble[repo1-.venv]": [
+      "skipped",
+      "skipped",
+      "skipped",
+      "skipped"
+    ],
+    "test_sports_weixin_format.py::test_long_first_pick_does_not_displace_five_funded_entries": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_weekend_basketball_model.py::test_current_evidence_allows_only_the_exact_model_and_market_family": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_weekend_basketball_model.py::test_discovery_publishes_both_versions_for_the_independently_matched_fixture": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_weekend_basketball_model.py::test_hourly_retest_separates_model_evidence_and_stays_within_existing_admission": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_weekend_basketball_model.py::test_nba_ratings_excludes_future_same_day_late_finals_and_market_prices": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_weekend_basketball_model.py::test_paper_entry_and_payout_use_the_approved_immutable_version": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_weekend_basketball_model.py::test_review_records_verified_candidate_alongside_original_on_the_same_market": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_weekend_basketball_model.py::test_rollover_retains_verified_finals_for_the_next_season_model": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_weekend_college_forward.py::test_college_neutral_identity_and_score_are_oriented_to_market": [
+      "passed",
+      "failed",
+      "passed",
+      "passed"
+    ],
+    "test_weekend_college_forward.py::test_college_price_needs_explicit_overtime_and_two_books_from_the_window": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_weekend_college_forward.py::test_college_slate_predictions_exclude_same_and_previous_et_day": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_weekend_college_forward.py::test_college_terminal_void_and_immutable_contract_checks": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_weekend_college_forward.py::test_domestic_forward_keeps_original_and_requires_registered_prewindow": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_weekend_review_coverage.py::test_overlapping_eligible_fixtures_get_two_ranked_rounds_and_single_entries": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_weekend_review_coverage.py::test_preopening_confirmation_reaches_regular_review": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_weekend_review_coverage.py::test_ready_quote_is_submitted_before_its_expiry_while_others_wait": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_weekend_review_coverage.py::test_refresh_stops_at_the_regular_window_and_preserves_source_gaps": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "test_weekend_review_coverage.py::test_zero_round_then_late_arrival_and_restart_get_fresh_prices": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ]
+  },
+  "pg18_fixture_detail": "Plain execution of the released dump parses four UNION output labels differently on PG18. Attempt 3 and the canonical launcher reuse the verified original view parse tree from the adoption rehearsal. The fixture launcher verifies the catalog digest after each full provisioning.",
+  "postgresql": "18.6",
+  "prior_runtime_suite_receipt_sha256": "5cc4989882155da74d1f3d2f6ac0248574a398ec7dc06af4ddb35e8e2a1754ee",
+  "result_order": [
+    "previous_deployed",
+    "post_adoption_attempt_1",
+    "post_adoption_attempt_2",
+    "post_adoption_attempt_3"
+  ],
+  "runtime_implementation_commit": "3df88da67e68fcd9dfeb0f93e47523d194aee362",
+  "scope": "Deployed sports business sources in disposable PG18 clusters. No calls to the active business database or personal delivery."
+}
