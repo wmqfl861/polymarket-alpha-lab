@@ -9,17 +9,19 @@ from contextlib import closing
 from datetime import UTC, date, datetime, time, timedelta
 import hashlib
 import json
-import os
 from pathlib import Path
 import sys
 from zoneinfo import ZoneInfo
 
 from polymarket_alpha_lab.papersim import basketball_league_calendars
 from polymarket_alpha_lab.papersim import euro_soccer_sources as european_sources
+from polymarket_alpha_lab.papersim import operating_basketball_sources as basketball_feed
 from polymarket_alpha_lab.papersim import operating_sports_calendars as calendars
 from polymarket_alpha_lab.papersim import operating_sports_capture as capture
 from polymarket_alpha_lab.papersim import snapshots
+from polymarket_alpha_lab.papersim.basketball_study import database as football_store
 from polymarket_alpha_lab.papersim.euro_soccer_coverage import read_coverage
+from polymarket_alpha_lab.papersim.football_evidence import public_data as football_feed
 from polymarket_alpha_lab.papersim.sports_capture_windows import coverage, week_records, week_start
 from polymarket_alpha_lab.papersim.sports_market_coverage_assessment import (
     FIRST_COLLECTION_WEEK,
@@ -185,7 +187,6 @@ def seal_week(root, football_store, football, basketball, at):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("scan", "coverage", "archive"))
-    parser.add_argument("--runtime-scripts", type=Path, default=os.environ.get("PAL_OPERATING_SPORTS_SCRIPTS"))
     parser.add_argument("--repo-root", type=Path, required=True)
     parser.add_argument("--week-start", type=date.fromisoformat)
     args = parser.parse_args()
@@ -198,16 +199,6 @@ def main():
             parser.exit(1, "week has not been sealed\n")
         print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))
         return
-    if args.runtime_scripts is None and args.action == "scan":
-        print('{"status":"operating_inventory_not_configured"}')
-        return
-    if args.runtime_scripts is None or not args.runtime_scripts.is_absolute() or not (args.runtime_scripts / "football_store.py").is_file():
-        parser.error("pass the existing operating scripts directory")
-    sys.path.insert(0, str(args.runtime_scripts))
-    import basketball_feed
-    import football_feed
-    import football_store
-
     at = datetime.now(UTC)
     week = args.week_start or week_start(at)
     if week.weekday() != 0:

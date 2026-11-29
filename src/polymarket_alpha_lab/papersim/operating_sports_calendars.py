@@ -11,6 +11,8 @@ from . import basketball_league_calendars as official
 from . import euro_soccer_sources as european
 from . import operating_sports_capture as operating
 from . import soccer_team_directory
+from .football_study import domestic_model as football_model
+from .football_study import research as football_research
 
 
 def _id(value):
@@ -41,8 +43,6 @@ def _named_fixture(row, home, away, fields, response):
 
 
 def _fotmob(store, league, week):
-    import football_model
-    import football_research
     ids = operating.FOTMOB_IDS
     seasons = set()
     for at in (week, week + timedelta(days=6)):
