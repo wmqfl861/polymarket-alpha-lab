@@ -289,6 +289,44 @@ def connect_legacy_readonly(dsn: str, *, password_file: str | None = None):
     return psycopg.connect(dsn, **kwargs)
 
 
+def connect_sports_paper_peer(*, read_only: bool = False):
+    """Connect only to the separately adopted sports cluster and baseline role (DELIVERY_PLAN §91.5)."""
+    from pwd import getpwuid
+
+    from . import sports_paper_peer as scope
+    from .sports_paper_portfolio_store import StoreError
+
+    database, role = scope.selected_database_role()
+    peer = scope.registered_postmaster()
+    values = {
+        'host': str(peer.socket_dir), 'port': peer.port, 'dbname': database, 'user': role,
+        'passfile': '/dev/null', 'connect_timeout': '5', 'sslmode': 'disable', 'gssencmode': 'disable',
+        'require_auth': 'none', 'requirepeer': getpwuid(peer.uid).pw_name,
+        'application_name': 'paper-basketball-study',
+        'options': '-c search_path=pg_catalog -c timezone=UTC -c statement_timeout=10000 -c lock_timeout=5000',
+    }
+    if read_only:
+        values['options'] += ' -c default_transaction_read_only=on'
+    dsn = ' '.join(f'{key}={_quote(value)}' for key, value in values.items())
+    validate_local_postgres_dsn(dsn, env_var_name='PAPERSIM_SPORTS_PEER')
+    import psycopg
+    from psycopg.rows import dict_row
+
+    try:
+        connection = psycopg.connect(dsn, hostaddr='', password='', row_factory=dict_row, autocommit=True)
+        try:
+            scope.verify(connection, peer, database, role)
+            connection.execute("SET search_path = football_notify, pg_catalog")
+            return connection
+        except BaseException:
+            connection.close()
+            raise
+    except StoreError:
+        raise
+    except Exception:
+        raise StoreError("sports_database_connection_rejected") from None
+
+
 _OUTCOME_COLUMNS = ('evidence_key, condition_id, market_id, market_slug, yes_token_id, no_token_id, '
                     'outcome, outcome_detail, confirmed_at, observed_at, source_kind, source_ref, '
                     'source_snapshot_sha256')

@@ -1,0 +1,171 @@
+{
+  "native_comparison": {
+    "database_scopes": 2,
+    "exit_code": 0,
+    "finished_utc": "2026-11-29T04:51:51.414996+00:00",
+    "guard_checks_by_entry": {
+      "candidate": {
+        "libpq_override_refused": true,
+        "missing_selector_refused": true,
+        "other_postmaster_with_identical_adoption_row_refused": true,
+        "readonly_cli_preflight_without_business_writes": true,
+        "trusted_peer_from_kernel": true,
+        "wrong_adoption_owner_refused": true,
+        "wrong_adoption_timestamp_refused": true,
+        "wrong_database_refused": true
+      },
+      "published": {
+        "missing_selector_refused": true,
+        "wrong_data_directory_refused": true
+      }
+    },
+    "network_requests_sent": 0,
+    "ordinary_successful_runs_per_scope": 2,
+    "postgres_server_version": "180006",
+    "production_timer_or_database_used": false,
+    "python": "3.12.3",
+    "reference_unused_top_level_football_daily_import_substituted": true,
+    "retained_input_and_results": {
+      "archived_games": 210,
+      "archived_markets": 86,
+      "empty_after_concurrent_refusal": true,
+      "http_observations": {
+        "forbidden_external_calls": 0,
+        "other_public_request_unavailable": 12,
+        "retained_scoreboard": 1
+      },
+      "research_file_sha256": {
+        "docs/paper-sim/research/league-admission-20261119/europe-basketball/frozen_inputs.tar.gz": "5be4093d9c8f013d0ccd568cdfa685b423269f50e766c5183fa1ec154b69ddce",
+        "docs/paper-sim/research/league-admission-20261119/europe-basketball/game_predictions.csv": "cc9cc0813c26c0711805ede87e860783ee96c63bc5efede314174bb4fe1493c1",
+        "docs/paper-sim/research/league-admission-20261119/europe-basketball/market_metrics.json": "9fec606d539948595475b30cb37e9751d936152e98dc2dad1fb866167a94e3f3",
+        "docs/paper-sim/research/league-admission-20261119/europe-basketball/prediction_metrics.json": "dba48075bc68d7e43391996ea3904aeab5585168aadb2d9b20ff54b75ceb2f62",
+        "docs/paper-sim/research/league-admission-20261119/nba/games-2024-25.json.gz": "a71489ae2ee8a3afddd4c8520ce4e93b3005c399590cae83791e493f215a902d",
+        "docs/paper-sim/research/league-admission-20261119/nba/games-2025-26.json.gz": "893f998ea4cd6ef45b20c575f96675d325ca4b9e1a185f3299d52a125a8eb136",
+        "docs/paper-sim/research/league-admission-20261119/nba/games-2026-27.json.gz": "f0f6e063661db7769a4f69633d12e4d721ce39b3d8647613d433ebc670ef077d",
+        "docs/paper-sim/research/league-admission-20261119/nba/pm-2026-27.json.gz": "c22740b1213dc964a4a672cbf07eb20c7f79a57e6225c5080183398f94efce00",
+        "tools/wp_nba_validate.py": "9f44c39b5427559759d66e575a40bc9af84b7a26274f79ea8be6f7799089235e"
+      },
+      "result": {
+        "caches_sha256": {
+          "basketball/1": "2e9148a5235e810b068952f584bb31ef247b40fc409d3f6b3f03c1788cc1e62b",
+          "basketball/study": "40f151964620a85ed13447295163b2f69cacdfe25abb264f098173f33e96ffc9"
+        },
+        "canonical_report_sha256": "24fda1ff37ba5fdc039d8dc42e953269b18029564ceb768143fdecaae24ab8af",
+        "command_output": {
+          "approved_families": [],
+          "nba": {
+            "completed_games": 210,
+            "eligible_games": 86,
+            "last_completed_date_et": "2026-11-17",
+            "required_games": 90,
+            "retest_ready": false
+          },
+          "nba_ratings": {
+            "eligible_games": 86,
+            "model_status": "research_only",
+            "model_version": "wp-nba-ratings-20261122-v1"
+          },
+          "observed_at": "2026-11-19T01:00:00+00:00",
+          "research_status": "waiting",
+          "state": "complete",
+          "study_day": "2026-11-19"
+        },
+        "covered_dates": [
+          "2026-11-18"
+        ],
+        "europe_scopes": [
+          "bkbbl",
+          "bkcl",
+          "bkeurocup",
+          "bkfr1",
+          "bkfr2",
+          "bkligend",
+          "bkseriea",
+          "bkvtb",
+          "euroleague"
+        ],
+        "observed_utc": "2026-11-19T01:00:00+00:00",
+        "report_day": "2026-11-19"
+      },
+      "retained_scoreboard_events": 12,
+      "retained_scoreboard_sha256": "98c3dd4a98da872f0d0c822bc497e859f9e2d1cc469d3f2ce9ff3c055bee2dc8",
+      "stable_repeat_report": true
+    },
+    "same_payloads_on_both_entries": true,
+    "started_utc": "2026-11-29T04:51:36.892618+00:00",
+    "verified_declarations_by_module": {
+      "bbl": 11,
+      "book_archive": 2,
+      "cache": 3,
+      "daily": 5,
+      "database": 6,
+      "models": 36,
+      "nba_ratings": 17,
+      "public_data": 16,
+      "research": 66
+    }
+  },
+  "site_metadata_only": {
+    "checks": {
+      "current_business_unit_depends_on_registered_database_unit": true,
+      "current_timer_triggers_registered_business_unit": true,
+      "fixed_user_database_service_active": true,
+      "original_business_template_references_database_unit": true,
+      "postmaster_pid_file_and_process_agree": true,
+      "postmaster_uid_matches_current_user": true,
+      "private_socket_and_data_directory_identity_checked": true
+    },
+    "observed_utc": "2026-11-29T04:50:28.062469+00:00",
+    "process_environment_or_credentials_read": false,
+    "production_database_session_opened": false,
+    "production_switch_verified": false,
+    "production_timer_changed": false
+  },
+  "targeted_regressions": {
+    "pytest": "9.1.1",
+    "python": "3.12.3",
+    "runs": [
+      {
+        "error": 0,
+        "exit_code": 0,
+        "failed": 0,
+        "native_project_postgres_profile": false,
+        "passed": 40,
+        "pytest_summary": "40 passed in 86.70s (0:01:26)",
+        "skipped": 0,
+        "test_modules": [
+          "tests/test_sports_paper_basketball_study.py",
+          "tests/test_database_persistence_iron_rule.py",
+          "tests/test_supabase_durable_only_scope.py",
+          "tests/test_m3_reachability_audit.py"
+        ]
+      },
+      {
+        "error": 0,
+        "exit_code": 0,
+        "failed": 0,
+        "native_project_postgres_profile": false,
+        "passed": 53,
+        "pytest_summary": "53 passed, 2 skipped in 4.42s",
+        "skipped": 2,
+        "test_modules": [
+          "tests/test_papersim_store.py",
+          "tests/test_sports_paper_cny_portfolio.py"
+        ]
+      },
+      {
+        "error": 0,
+        "exit_code": 0,
+        "failed": 0,
+        "native_project_postgres_profile": true,
+        "passed": 24,
+        "pytest_summary": "24 passed in 24.80s",
+        "skipped": 0,
+        "test_modules": [
+          "tests/test_sports_paper_cny_portfolio.py",
+          "tests/test_sports_paper_runtime_adoption.py"
+        ]
+      }
+    ]
+  }
+}
