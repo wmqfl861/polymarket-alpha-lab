@@ -1,0 +1,599 @@
+{
+  "all_leagues": {
+    "candidate_brier_gap": 0.015026034707292357,
+    "common_fixtures": 1098,
+    "old_brier_gap": 0.034628100212767965,
+    "relative_gap_reduction": 0.5660739510695997,
+    "scores": {
+      "bet365": {
+        "brier": 0.5700730105602411,
+        "calibration_by_home_draw_away": [
+          {
+            "slope": 1.0395038112949315,
+            "standard_error": 0.08443758037726141
+          },
+          {
+            "slope": 1.0963293817000654,
+            "standard_error": 0.22785199948434318
+          },
+          {
+            "slope": 1.1359108364058532,
+            "standard_error": 0.09128048309322948
+          }
+        ]
+      },
+      "candidate": {
+        "brier": 0.5850990452675334,
+        "calibration_by_home_draw_away": [
+          {
+            "slope": 1.132620660095262,
+            "standard_error": 0.09895656231005473
+          },
+          {
+            "slope": 1.126725939431239,
+            "standard_error": 0.2937239956488813
+          },
+          {
+            "slope": 1.2594081415313498,
+            "standard_error": 0.10783236700249439
+          }
+        ],
+        "model_coefficient_given_bet365_by_home_draw_away": [
+          -0.13967110103472508,
+          -0.42485695010302177,
+          -0.018403983379402515
+        ]
+      },
+      "old": {
+        "brier": 0.604701110773009,
+        "calibration_by_home_draw_away": [
+          {
+            "slope": 1.5744878759478655,
+            "standard_error": 0.15059541935484205
+          },
+          {
+            "slope": 1.1512040940808352,
+            "standard_error": 0.483705509789543
+          },
+          {
+            "slope": 1.6666361854148615,
+            "standard_error": 0.1571223403242225
+          }
+        ],
+        "model_coefficient_given_bet365_by_home_draw_away": [
+          -0.5859196375613743,
+          -1.037559178269016,
+          -0.6786541421243184
+        ]
+      }
+    },
+    "targets": {
+      "all_three_joint_model_coefficients_nonnegative": false,
+      "brier_gap_at_least_halved": true,
+      "home_and_away_calibration_0_9_to_1_1": false
+    }
+  },
+  "coverage": {
+    "bel1": {
+      "all_bet365_sides_missing_or_incomplete": 0,
+      "matched": 228,
+      "old_model_and_average_quote": 228,
+      "seasons": [
+        {
+          "excluded": {
+            "AW": 1
+          },
+          "included": 312,
+          "season": "2023/2024",
+          "source_fixtures": 313
+        },
+        {
+          "excluded": {
+            "AW": 1
+          },
+          "included": 312,
+          "season": "2024/2025",
+          "source_fixtures": 313
+        },
+        {
+          "excluded": {
+            "Pen": 1
+          },
+          "included": 312,
+          "season": "2025/2026",
+          "source_fixtures": 313
+        }
+      ],
+      "training_games_at_first_scored_fixture": 624
+    },
+    "nor": {
+      "all_bet365_sides_missing_or_incomplete": 127,
+      "matched": 100,
+      "old_model_and_average_quote": 227,
+      "seasons": [
+        {
+          "excluded": {},
+          "included": 240,
+          "season": "2023",
+          "source_fixtures": 240
+        },
+        {
+          "excluded": {
+            "Ab": 1
+          },
+          "included": 240,
+          "season": "2024",
+          "source_fixtures": 241
+        },
+        {
+          "excluded": {
+            "AW": 1
+          },
+          "included": 239,
+          "season": "2025",
+          "source_fixtures": 240
+        }
+      ],
+      "training_games_at_first_scored_fixture": 619
+    },
+    "por": {
+      "all_bet365_sides_missing_or_incomplete": 0,
+      "matched": 295,
+      "old_model_and_average_quote": 295,
+      "seasons": [
+        {
+          "excluded": {},
+          "included": 306,
+          "season": "2023/2024",
+          "source_fixtures": 306
+        },
+        {
+          "excluded": {},
+          "included": 306,
+          "season": "2024/2025",
+          "source_fixtures": 306
+        },
+        {
+          "excluded": {},
+          "included": 306,
+          "season": "2025/2026",
+          "source_fixtures": 306
+        }
+      ],
+      "training_games_at_first_scored_fixture": 612
+    },
+    "scop": {
+      "all_bet365_sides_missing_or_incomplete": 0,
+      "matched": 187,
+      "old_model_and_average_quote": 187,
+      "seasons": [
+        {
+          "excluded": {},
+          "included": 228,
+          "season": "2023/2024",
+          "source_fixtures": 228
+        },
+        {
+          "excluded": {},
+          "included": 228,
+          "season": "2024/2025",
+          "source_fixtures": 228
+        },
+        {
+          "excluded": {},
+          "included": 228,
+          "season": "2025/2026",
+          "source_fixtures": 228
+        }
+      ],
+      "training_games_at_first_scored_fixture": 456
+    },
+    "tur": {
+      "all_bet365_sides_missing_or_incomplete": 0,
+      "matched": 288,
+      "old_model_and_average_quote": 288,
+      "seasons": [
+        {
+          "excluded": {
+            "AW": 1
+          },
+          "included": 379,
+          "season": "2023/2024",
+          "source_fixtures": 380
+        },
+        {
+          "excluded": {
+            "AW": 1
+          },
+          "included": 341,
+          "season": "2024/2025",
+          "source_fixtures": 342
+        },
+        {
+          "excluded": {},
+          "included": 306,
+          "season": "2025/2026",
+          "source_fixtures": 306
+        }
+      ],
+      "training_games_at_first_scored_fixture": 720
+    }
+  },
+  "individual_leagues": {
+    "bel1": {
+      "candidate_brier_gap": 0.007047170695240412,
+      "common_fixtures": 228,
+      "old_brier_gap": 0.022503774038053148,
+      "relative_gap_reduction": 0.686844940616455,
+      "scores": {
+        "bet365": {
+          "brier": 0.6168491027622562,
+          "calibration_by_home_draw_away": [
+            {
+              "slope": 1.169417790135324,
+              "standard_error": 0.24287649459346045
+            },
+            {
+              "slope": 2.1363628257769247,
+              "standard_error": 0.893366920592983
+            },
+            {
+              "slope": 0.7633392421314371,
+              "standard_error": 0.22652962723447245
+            }
+          ]
+        },
+        "candidate": {
+          "brier": 0.6238962734574967,
+          "calibration_by_home_draw_away": [
+            {
+              "slope": 1.1313083921316949,
+              "standard_error": 0.2439854394760822
+            },
+            {
+              "slope": 1.7304528601206433,
+              "standard_error": 0.8097422736066653
+            },
+            {
+              "slope": 0.7446712381099462,
+              "standard_error": 0.2306769136488299
+            }
+          ],
+          "model_coefficient_given_bet365_by_home_draw_away": [
+            0.42970153488957713,
+            0.4792833075163237,
+            0.2653672480224063
+          ]
+        },
+        "old": {
+          "brier": 0.6393528768003094,
+          "calibration_by_home_draw_away": [
+            {
+              "slope": 1.6350453501105968,
+              "standard_error": 0.4095090857397799
+            },
+            {
+              "slope": 1.7390204447111541,
+              "standard_error": 1.0683713668594832
+            },
+            {
+              "slope": 0.9573654988240807,
+              "standard_error": 0.40601580538208365
+            }
+          ],
+          "model_coefficient_given_bet365_by_home_draw_away": [
+            0.13791070688285753,
+            0.3047472888868261,
+            -0.48514790724142287
+          ]
+        }
+      },
+      "targets": {
+        "all_three_joint_model_coefficients_nonnegative": true,
+        "brier_gap_at_least_halved": true,
+        "home_and_away_calibration_0_9_to_1_1": false
+      }
+    },
+    "nor": {
+      "candidate_brier_gap": 0.039452010589302644,
+      "common_fixtures": 100,
+      "old_brier_gap": 0.0669325780124767,
+      "relative_gap_reduction": 0.41057087952075433,
+      "scores": {
+        "bet365": {
+          "brier": 0.49869964282518303,
+          "calibration_by_home_draw_away": [
+            {
+              "slope": 1.2080958843379408,
+              "standard_error": 0.28688775733641164
+            },
+            {
+              "slope": 3.216106634185754,
+              "standard_error": 1.3629140667000454
+            },
+            {
+              "slope": 1.3508730015193766,
+              "standard_error": 0.3183574527130452
+            }
+          ]
+        },
+        "candidate": {
+          "brier": 0.5381516534144857,
+          "calibration_by_home_draw_away": [
+            {
+              "slope": 1.5838235270704468,
+              "standard_error": 0.41161761120205
+            },
+            {
+              "slope": 5.041030209532792,
+              "standard_error": 2.4349235046737765
+            },
+            {
+              "slope": 1.68884693595941,
+              "standard_error": 0.4440651494826585
+            }
+          ],
+          "model_coefficient_given_bet365_by_home_draw_away": [
+            -1.2317907144298375,
+            1.9938913633135416,
+            -1.664228056611853
+          ]
+        },
+        "old": {
+          "brier": 0.5656322208376597,
+          "calibration_by_home_draw_away": [
+            {
+              "slope": 2.426628746723089,
+              "standard_error": 0.6203746908262774
+            },
+            {
+              "slope": 6.140447910595546,
+              "standard_error": 3.325548328472342
+            },
+            {
+              "slope": 2.4813108741068546,
+              "standard_error": 0.6791530334999345
+            }
+          ],
+          "model_coefficient_given_bet365_by_home_draw_away": [
+            0.44753524049476917,
+            3.027768326178837,
+            -0.07792946458949414
+          ]
+        }
+      },
+      "targets": {
+        "all_three_joint_model_coefficients_nonnegative": false,
+        "brier_gap_at_least_halved": false,
+        "home_and_away_calibration_0_9_to_1_1": false
+      }
+    },
+    "por": {
+      "candidate_brier_gap": 0.016038857439417353,
+      "common_fixtures": 295,
+      "old_brier_gap": 0.04287393260153227,
+      "relative_gap_reduction": 0.625906548193712,
+      "scores": {
+        "bet365": {
+          "brier": 0.5378688303489846,
+          "calibration_by_home_draw_away": [
+            {
+              "slope": 1.0813593361079703,
+              "standard_error": 0.14812765255492555
+            },
+            {
+              "slope": 0.9680772378317285,
+              "standard_error": 0.3308646143878383
+            },
+            {
+              "slope": 1.125037062165069,
+              "standard_error": 0.1540637055834759
+            }
+          ]
+        },
+        "candidate": {
+          "brier": 0.5539076877884019,
+          "calibration_by_home_draw_away": [
+            {
+              "slope": 1.2213329593011062,
+              "standard_error": 0.1757776051541125
+            },
+            {
+              "slope": 1.0318500369580839,
+              "standard_error": 0.45592955618721664
+            },
+            {
+              "slope": 1.345442413233193,
+              "standard_error": 0.19053932465105997
+            }
+          ],
+          "model_coefficient_given_bet365_by_home_draw_away": [
+            -0.3694978894781169,
+            -1.0337268174895529,
+            0.18379680588549074
+          ]
+        },
+        "old": {
+          "brier": 0.5807427629505169,
+          "calibration_by_home_draw_away": [
+            {
+              "slope": 1.79306866362017,
+              "standard_error": 0.2701932851192274
+            },
+            {
+              "slope": 1.3125914098937332,
+              "standard_error": 0.8686737641599958
+            },
+            {
+              "slope": 1.9451543962388353,
+              "standard_error": 0.2882538770516265
+            }
+          ],
+          "model_coefficient_given_bet365_by_home_draw_away": [
+            -1.702469041968485,
+            -2.1572810709380104,
+            -0.8797221969426711
+          ]
+        }
+      },
+      "targets": {
+        "all_three_joint_model_coefficients_nonnegative": false,
+        "brier_gap_at_least_halved": true,
+        "home_and_away_calibration_0_9_to_1_1": false
+      }
+    },
+    "scop": {
+      "candidate_brier_gap": 0.006058387306683954,
+      "common_fixtures": 187,
+      "old_brier_gap": 0.023778058323233542,
+      "relative_gap_reduction": 0.7452110166302224,
+      "scores": {
+        "bet365": {
+          "brier": 0.5772736700547174,
+          "calibration_by_home_draw_away": [
+            {
+              "slope": 0.9086237513620167,
+              "standard_error": 0.18271747968010557
+            },
+            {
+              "slope": 1.0099231348312987,
+              "standard_error": 0.5538690879658693
+            },
+            {
+              "slope": 1.0382608299509841,
+              "standard_error": 0.2108035935172602
+            }
+          ]
+        },
+        "candidate": {
+          "brier": 0.5833320573614014,
+          "calibration_by_home_draw_away": [
+            {
+              "slope": 1.0982718250417334,
+              "standard_error": 0.22721991672354822
+            },
+            {
+              "slope": 1.1496142887175158,
+              "standard_error": 0.7150463046262542
+            },
+            {
+              "slope": 1.1329496167431494,
+              "standard_error": 0.24613567940927625
+            }
+          ],
+          "model_coefficient_given_bet365_by_home_draw_away": [
+            0.410850578944768,
+            -0.1704760124067185,
+            -0.3767196941236038
+          ]
+        },
+        "old": {
+          "brier": 0.601051728377951,
+          "calibration_by_home_draw_away": [
+            {
+              "slope": 1.5006247175071175,
+              "standard_error": 0.34403017959382537
+            },
+            {
+              "slope": 1.391972912350108,
+              "standard_error": 1.1482624142695548
+            },
+            {
+              "slope": 1.3756924722056105,
+              "standard_error": 0.3661711503465209
+            }
+          ],
+          "model_coefficient_given_bet365_by_home_draw_away": [
+            -0.20762001426052792,
+            -0.2327821124620563,
+            -2.0207421257588707
+          ]
+        }
+      },
+      "targets": {
+        "all_three_joint_model_coefficients_nonnegative": false,
+        "brier_gap_at_least_halved": true,
+        "home_and_away_calibration_0_9_to_1_1": false
+      }
+    },
+    "tur": {
+      "candidate_brier_gap": 0.01764669708397204,
+      "common_fixtures": 288,
+      "old_brier_gap": 0.03160843308263461,
+      "relative_gap_reduction": 0.44170920975937344,
+      "scores": {
+        "bet365": {
+          "brier": 0.5861358494085046,
+          "calibration_by_home_draw_away": [
+            {
+              "slope": 0.9584492097271573,
+              "standard_error": 0.16975061751451354
+            },
+            {
+              "slope": 0.6610390448788722,
+              "standard_error": 0.44237467407624226
+            },
+            {
+              "slope": 1.4663394302987316,
+              "standard_error": 0.2137889075658515
+            }
+          ]
+        },
+        "candidate": {
+          "brier": 0.6037825464924766,
+          "calibration_by_home_draw_away": [
+            {
+              "slope": 0.9401487922874294,
+              "standard_error": 0.19613600653675523
+            },
+            {
+              "slope": 0.543179353195783,
+              "standard_error": 0.5682438811850699
+            },
+            {
+              "slope": 1.655087892696574,
+              "standard_error": 0.258254814899459
+            }
+          ],
+          "model_coefficient_given_bet365_by_home_draw_away": [
+            -0.6199928216946348,
+            -0.5497735267227666,
+            0.26429160882354524
+          ]
+        },
+        "old": {
+          "brier": 0.6177442824911392,
+          "calibration_by_home_draw_away": [
+            {
+              "slope": 1.2331315086733992,
+              "standard_error": 0.29250862466481437
+            },
+            {
+              "slope": -0.43504851572894054,
+              "standard_error": 1.0939127334441408
+            },
+            {
+              "slope": 1.9515977867045884,
+              "standard_error": 0.3257948241363973
+            }
+          ],
+          "model_coefficient_given_bet365_by_home_draw_away": [
+            -0.9687800318464893,
+            -2.8833608344394963,
+            -0.37976574642159255
+          ]
+        }
+      },
+      "targets": {
+        "all_three_joint_model_coefficients_nonnegative": false,
+        "brier_gap_at_least_halved": false,
+        "home_and_away_calibration_0_9_to_1_1": false
+      }
+    }
+  },
+  "input_sha256": "f426632dec1c89e77b90017bf6715fc3923635aa3b434b838251417f4d473560",
+  "old_fixture_export_sha256": "cfd2aefebec960fe2c8adf2e94a894e7d91b9b0bee779b2f1af77d4fc252318e",
+  "predictions_sha256": "9d308c8bac9805209871ba58a3b8aac305dba7944f8e7b3e52c5ef3f88c987c9",
+  "schema": "opt5-opponent-adjusted-poisson-v1",
+  "source_sha256": "f531a1e68ef67b77d93c792ebad442735d5cbd70a7ed9ad48d6a44e149f7de45"
+}
