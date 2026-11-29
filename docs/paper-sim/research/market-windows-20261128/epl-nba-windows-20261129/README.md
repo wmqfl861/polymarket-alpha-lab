@@ -53,3 +53,5 @@
 [阿森纳对曼城的正式前向盘口及两次窗后读回](arsenal-city-forward-result.json)
 
 11 月 29 日 16:05:13 UTC 的 50 个方向中，缺档的 4 个方向都属于曼城本队进球数。4.5 球和 5.5 球两档，大球均缺买价，小球均缺卖价。其余 46 个方向都有可成交的买价和卖价。在本目录运行 `python3 verify_arsenal_city_levels.py` 可逐方向复算。[同批盘口与两份市场条款原文](arsenal-city-missing-levels.json.gz) · [复算程序](verify_arsenal_city_levels.py)
+
+[热火对骑士的首发窗口回执](heat-cavaliers-lineup-window.json.gz) · [离线复算程序](verify_heat_cavs_lineups.py)
