@@ -1,0 +1,37 @@
+{
+  "files": {
+    "basketball_college_forward.py": {
+      "after": "7758aed9eb84ecb6eb582a3288fe797dcd0a9f801cf2dfe8ec9493f363d53f0b",
+      "before": "862002aed91e24a54cf4e9353f748b867d7d79a445cf483fad5c5ccb042ddc17"
+    },
+    "basketball_forward.py": {
+      "after": "af7003638209c52ad202640eb4c5616bb69ee3e1063231891f3c2e8479861c0e",
+      "before": "23f3b2a7edda855dbf6d7a055d4c83dfec0c56022309fa06dd3de95b9d22081c"
+    },
+    "football_admission.py": {
+      "after": "9993d6f6990a5cee979a9a8db101d8245c52358af0cbb6f2d968f645700a92f8",
+      "before": "f0d7833dd14e1497716fd698099961fa31f3cc902c51641ca0d2ae3f8015de2f"
+    },
+    "football_forward.py": {
+      "after": "0ffc839333258cfff5e54def9eb29341ea45edbef7feabb29b0e125c26f48b38",
+      "before": "44fd6e8193b2a03e211684f7a4faf3f4e01294176378924dea59a6a9f08ab562"
+    },
+    "football_learning.py": {
+      "after": "6adee2e0f9ecfd8320c1af50816568fcd8ae953a31c14e5d542c6bf72c299b04",
+      "before": "7f0314fe0a574eb422fd84392067840e4368f4dd0676b5af362a388c684c67cc"
+    },
+    "football_store.py": {
+      "after": "334a55b6129ade18725a9f5c2a0e2956caa76fd936c0e23a3bdf7a623ec5465e",
+      "before": "01dc5ecfc2eb614144aef1a85db7873c19ce4fdee520e3f4a107342fab8ddf67"
+    },
+    "sports_portfolio.py": {
+      "after": "e7ab67ca58709ae657536dd8c16ff9d5a3f8b7599506f0b8c8410ea6ef39d394",
+      "before": "e0f0a880d9492b4404cb6f1c4f21cbae18cf29d0bcac7343a0f99119e2a94e37"
+    },
+    "sports_runtime.py": {
+      "after": "edd343e960bd56598ea4b30dffb259fa039e4b62a5fca2d67fb01908703a4eab",
+      "before": "c38d9264d51e35cda2a3572fc381377e70e117722f563a0e966df2511c1bf1e8"
+    }
+  },
+  "patch_sha256": "1f1c9a1dfad62c4e3188945c893d4d688888b7bf368a343e7d31423261cf753f"
+}
