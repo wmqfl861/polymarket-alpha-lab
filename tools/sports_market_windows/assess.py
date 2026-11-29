@@ -5,6 +5,7 @@ From a clean checkout with the two JSON documents exported by operating.py archi
         --archives week-1.json week-2.json
 
 Use --study-root PATH in place of --archives to read the original managed research store.
+Add --format markdown to publish the same decision and the source counts as a weekly table.
 Exit 0 means passed, 1 is an unmet or unavailable measurement, and 2 is an input error.
 """
 
@@ -22,6 +23,7 @@ from polymarket_alpha_lab.papersim.sports_market_coverage_assessment import (
     assess,
 )
 from polymarket_alpha_lab.papersim.store_psycopg import connect_managed
+from tools.sports_market_windows import weekly_table
 
 
 __all__ = ["FIRST_COLLECTION_WEEK", "TARGET", "WEEKLY_PREFIX", "assess", "main"]
@@ -30,6 +32,7 @@ __all__ = ["FIRST_COLLECTION_WEEK", "TARGET", "WEEKLY_PREFIX", "assess", "main"]
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--first-week", required=True, type=date.fromisoformat, help="first UTC Monday")
+    parser.add_argument("--format", choices=("json", "markdown"), default="json", help="output format")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--archives", nargs=2, type=Path, metavar=("FIRST_JSON", "SECOND_JSON"))
     source.add_argument("--study-root", type=Path, help="existing managed research checkout")
@@ -55,7 +58,10 @@ def main(argv=None):
         except Exception as exc:
             parser.exit(2, f"could not read the research archives ({type(exc).__name__})\n")
     result = assess(args.first_week, documents, as_of=datetime.now(UTC))
-    print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))
+    if args.format == "markdown":
+        print(weekly_table.render(result, documents))
+    else:
+        print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))
     return 0 if result["status"] == "PASSED" else 1
 
 
