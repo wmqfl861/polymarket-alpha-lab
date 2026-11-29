@@ -1,0 +1,651 @@
+{
+  "cohorts": [
+    {
+      "brier": {
+        "market_probability": null,
+        "model_minus_market": null,
+        "model_probability": null
+      },
+      "fixtures": 4,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "league": "bel1",
+      "market": "match_winner",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:baseline",
+      "net_price_move_per_share": null,
+      "outcome_pairs": 0,
+      "price_direction_counts": {},
+      "price_pairs": 0,
+      "price_pairs_with_raw_books": 0,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": null,
+        "model_minus_market": null,
+        "model_probability": null
+      },
+      "fixtures": 4,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "league": "bel1",
+      "market": "match_winner",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:context",
+      "net_price_move_per_share": null,
+      "outcome_pairs": 0,
+      "price_direction_counts": {},
+      "price_pairs": 0,
+      "price_pairs_with_raw_books": 0,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": 0.28696875,
+        "model_minus_market": -0.004438926849205549,
+        "model_probability": 0.28252982315079445
+      },
+      "fixtures": 4,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "league": "bel1",
+      "market": "total_2_5",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:baseline",
+      "net_price_move_per_share": -0.03463249999999998,
+      "outcome_pairs": 4,
+      "price_direction_counts": {
+        "over": 2,
+        "under": 2
+      },
+      "price_pairs": 4,
+      "price_pairs_with_raw_books": 4,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": 0.27995,
+        "model_minus_market": 0.025946405882315893,
+        "model_probability": 0.30589640588231587
+      },
+      "fixtures": 4,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "league": "bel1",
+      "market": "total_2_5",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:context",
+      "net_price_move_per_share": -0.031299999999999974,
+      "outcome_pairs": 3,
+      "price_direction_counts": {
+        "over": 2,
+        "under": 1
+      },
+      "price_pairs": 3,
+      "price_pairs_with_raw_books": 3,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": null,
+        "model_minus_market": null,
+        "model_probability": null
+      },
+      "fixtures": 2,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "league": "nor",
+      "market": "match_winner",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:baseline",
+      "net_price_move_per_share": null,
+      "outcome_pairs": 0,
+      "price_direction_counts": {},
+      "price_pairs": 0,
+      "price_pairs_with_raw_books": 0,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": null,
+        "model_minus_market": null,
+        "model_probability": null
+      },
+      "fixtures": 2,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "league": "nor",
+      "market": "match_winner",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:context",
+      "net_price_move_per_share": null,
+      "outcome_pairs": 0,
+      "price_direction_counts": {},
+      "price_pairs": 0,
+      "price_pairs_with_raw_books": 0,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": 0.044525,
+        "model_minus_market": 0.08683659165951418,
+        "model_probability": 0.1313615916595142
+      },
+      "fixtures": 2,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "league": "nor",
+      "market": "total_2_5",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:baseline",
+      "net_price_move_per_share": -0.030917500000000014,
+      "outcome_pairs": 2,
+      "price_direction_counts": {
+        "under": 2
+      },
+      "price_pairs": 2,
+      "price_pairs_with_raw_books": 2,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": 0.044525,
+        "model_minus_market": 0.08533095837764432,
+        "model_probability": 0.12985595837764433
+      },
+      "fixtures": 2,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "league": "nor",
+      "market": "total_2_5",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:context",
+      "net_price_move_per_share": -0.030917500000000014,
+      "outcome_pairs": 2,
+      "price_direction_counts": {
+        "under": 2
+      },
+      "price_pairs": 2,
+      "price_pairs_with_raw_books": 2,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": null,
+        "model_minus_market": null,
+        "model_probability": null
+      },
+      "fixtures": 4,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "league": "por",
+      "market": "match_winner",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:baseline",
+      "net_price_move_per_share": null,
+      "outcome_pairs": 0,
+      "price_direction_counts": {},
+      "price_pairs": 0,
+      "price_pairs_with_raw_books": 0,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": null,
+        "model_minus_market": null,
+        "model_probability": null
+      },
+      "fixtures": 4,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "league": "por",
+      "market": "match_winner",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:context",
+      "net_price_move_per_share": null,
+      "outcome_pairs": 0,
+      "price_direction_counts": {},
+      "price_pairs": 0,
+      "price_pairs_with_raw_books": 0,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": 0.24181875000000003,
+        "model_minus_market": 0.005251184879928011,
+        "model_probability": 0.24706993487992804
+      },
+      "fixtures": 4,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "league": "por",
+      "market": "total_2_5",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:baseline",
+      "net_price_move_per_share": -0.037206249999999996,
+      "outcome_pairs": 4,
+      "price_direction_counts": {
+        "over": 4
+      },
+      "price_pairs": 4,
+      "price_pairs_with_raw_books": 4,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": 0.24181875000000003,
+        "model_minus_market": 0.0017564045881424406,
+        "model_probability": 0.24357515458814247
+      },
+      "fixtures": 4,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "league": "por",
+      "market": "total_2_5",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:context",
+      "net_price_move_per_share": -0.037206249999999996,
+      "outcome_pairs": 4,
+      "price_direction_counts": {
+        "over": 4
+      },
+      "price_pairs": 4,
+      "price_pairs_with_raw_books": 4,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": null,
+        "model_minus_market": null,
+        "model_probability": null
+      },
+      "fixtures": 5,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "league": "scop",
+      "market": "match_winner",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:baseline",
+      "net_price_move_per_share": null,
+      "outcome_pairs": 0,
+      "price_direction_counts": {},
+      "price_pairs": 0,
+      "price_pairs_with_raw_books": 0,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": null,
+        "model_minus_market": null,
+        "model_probability": null
+      },
+      "fixtures": 5,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "league": "scop",
+      "market": "match_winner",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:context",
+      "net_price_move_per_share": null,
+      "outcome_pairs": 0,
+      "price_direction_counts": {},
+      "price_pairs": 0,
+      "price_pairs_with_raw_books": 0,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": 0.17462499999999997,
+        "model_minus_market": 0.06639754776114437,
+        "model_probability": 0.24102254776114435
+      },
+      "fixtures": 5,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "league": "scop",
+      "market": "total_2_5",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:baseline",
+      "net_price_move_per_share": -0.027494000000000008,
+      "outcome_pairs": 5,
+      "price_direction_counts": {
+        "under": 5
+      },
+      "price_pairs": 5,
+      "price_pairs_with_raw_books": 5,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": 0.17462499999999997,
+        "model_minus_market": 0.06464158119110108,
+        "model_probability": 0.23926658119110106
+      },
+      "fixtures": 5,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "league": "scop",
+      "market": "total_2_5",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:context",
+      "net_price_move_per_share": -0.027494000000000008,
+      "outcome_pairs": 5,
+      "price_direction_counts": {
+        "under": 5
+      },
+      "price_pairs": 5,
+      "price_pairs_with_raw_books": 5,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": null,
+        "model_minus_market": null,
+        "model_probability": null
+      },
+      "fixtures": 2,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "league": "tur",
+      "market": "match_winner",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:baseline",
+      "net_price_move_per_share": null,
+      "outcome_pairs": 0,
+      "price_direction_counts": {},
+      "price_pairs": 0,
+      "price_pairs_with_raw_books": 0,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": null,
+        "model_minus_market": null,
+        "model_probability": null
+      },
+      "fixtures": 2,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "league": "tur",
+      "market": "match_winner",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:context",
+      "net_price_move_per_share": null,
+      "outcome_pairs": 0,
+      "price_direction_counts": {},
+      "price_pairs": 0,
+      "price_pairs_with_raw_books": 0,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": 0.22572499999999998,
+        "model_minus_market": 0.015763894389291627,
+        "model_probability": 0.2414888943892916
+      },
+      "fixtures": 2,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "league": "tur",
+      "market": "total_2_5",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:baseline",
+      "net_price_move_per_share": -0.054895,
+      "outcome_pairs": 2,
+      "price_direction_counts": {
+        "over": 1,
+        "under": 1
+      },
+      "price_pairs": 2,
+      "price_pairs_with_raw_books": 2,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "sample_kind": "historical_description"
+    },
+    {
+      "brier": {
+        "market_probability": 0.22572499999999998,
+        "model_minus_market": 0.019515753363563065,
+        "model_probability": 0.24524075336356305
+      },
+      "fixtures": 2,
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "league": "tur",
+      "market": "total_2_5",
+      "meets_two_registered_metrics": false,
+      "model": "euro-soccer-venue-lineups-20261128-v1:context",
+      "net_price_move_per_share": -0.054895,
+      "outcome_pairs": 2,
+      "price_direction_counts": {
+        "over": 1,
+        "under": 1
+      },
+      "price_pairs": 2,
+      "price_pairs_with_raw_books": 2,
+      "price_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "sample_kind": "historical_description"
+    }
+  ],
+  "minimum_independent_fixtures_for_each_metric": 300,
+  "seed": 20261128,
+  "week_bootstrap_draws": 400
+}
