@@ -51,3 +51,12 @@
 德国 BBL 的补查使用 18 队官网逐队赛历和联盟订阅核对当周边界、主客队及开赛时刻。在 11 月 28 日取得的原文中，11 月 23 日、11 月 30 日、12 月 7 日开始的三个 UTC 周分别有 0、9、1 场排定常规赛。复算时将留存原文的目录传给同目录的 `verify_german_calendar_readback.py`。这份专项读回覆盖三周，德国的自动周表仍须能自行验证相应赛程。法国两级继续缺可核验的分母。[23 份原件的清单和逐场依据](german-french-calendar-investigation.json)
 
 11 月 29 日 00:18 UTC，欧洲研究已取得 9 场三窗齐全。其他运行赛事已有 169 份前向窗口记录，三窗齐全为 0。固定周报用各周结束后的独立赛历和封存值计算。[部分周现场读回](partial-week-readback-20261129.json)
+
+## 两个完整周的验收
+
+把两个已封存 UTC 周的 `operating.py archive` 输出按时间顺序传给下列命令。也可将 `--archives` 和两个文件名换成 `--study-root "$study_checkout"`，直接只读复算。结果逐联赛、逐周列出独立分母、三窗均齐全场数和是否达到 90%。退出码 0 表示两个完整周均达标，1 表示存在缺口或尚未达标，2 表示输入或读取错误。2026-11-29 的首次读回为 `INSUFFICIENT_EVIDENCE`，两个完整周均尚未结束。[首次验收读回](two-week-assessment-20261129.json)
+
+```bash
+PYTHONPATH=src python -m tools.sports_market_windows.assess \
+  --first-week 2026-11-30 --archives week-1.json week-2.json
+```
