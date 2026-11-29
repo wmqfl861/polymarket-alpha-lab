@@ -19,9 +19,9 @@ from verify_partial_week import ArchivedCalendars, check_equal, check_fixture_in
 SNAPSHOT = Path(__file__).with_name("coverage-2026-W48-intraday-20261129.json")
 
 
-def read_previous(comparison, name):
+def read_previous(comparison, name, snapshot=SNAPSHOT):
     filename = "path" if name == "sha256" else "proof"
-    raw = SNAPSHOT.with_name(comparison[filename]).read_bytes()
+    raw = snapshot.with_name(comparison[filename]).read_bytes()
     check_equal(sha256(raw).hexdigest(), comparison[name], "previous snapshot")
     return json.loads(raw)
 
@@ -146,15 +146,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--study-root", type=Path, required=True)
     parser.add_argument("--runtime-scripts", type=Path, required=True)
+    parser.add_argument("--snapshot", type=Path, default=SNAPSHOT,
+                        help="Archived intraday report to verify against its original inputs")
     args = parser.parse_args()
     sys.path.insert(0, str(args.runtime_scripts.resolve(strict=True)))
     import basketball_feed
     import football_feed
 
-    report = json.loads(SNAPSHOT.read_bytes())
+    report = json.loads(args.snapshot.read_bytes())
     compared = report["compared_table"]
-    prior = read_previous(compared, "sha256")
-    prior_proof = read_previous(compared, "proof_sha256")
+    prior = read_previous(compared, "sha256", args.snapshot)
+    prior_proof = read_previous(compared, "proof_sha256", args.snapshot)
     check_equal(compared["cutoffs"], prior_proof["cutoffs"], "previous cutoffs")
     leagues = sorted(set(euro_soccer_sources.LEAGUES) | set(operating_sports_capture.SCOPE))
     check_equal(sorted(report["leagues"]), leagues, "registered league scope")
