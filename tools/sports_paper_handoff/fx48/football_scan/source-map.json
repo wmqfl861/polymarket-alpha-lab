@@ -1,0 +1,189 @@
+{
+  "basketball": {
+    "definitions": [
+      "MANAGED_EURO_TOTALS",
+      "_eurocup_game_url",
+      "_news_source",
+      "_valid_registered_players",
+      "validate_news_baseline"
+    ],
+    "reused": {
+      "ESPN": "basketball_study.research.ESPN",
+      "EUROLEAGUE": "basketball_study.research.EUROLEAGUE"
+    },
+    "source": "basketball_feed.py",
+    "source_sha256": "509e01e87cc82f04946987c907cabdfe8edafa04b4f238845a837d0427853071"
+  },
+  "clubs": {
+    "definitions": [
+      "CALENDAR_AGE",
+      "CALENDAR_RECHECK",
+      "HISTORY_REQUEST_LIMIT",
+      "HISTORY_RETRY",
+      "MODEL_REFRESH_SECONDS",
+      "PUBLIC_SEEDS",
+      "SEED_ROOT",
+      "_block",
+      "_calendar",
+      "_calendar_payload",
+      "_finished",
+      "_fixture_model",
+      "_historical_result",
+      "_known_result",
+      "_match_fixture",
+      "_result",
+      "_seed_rows",
+      "_seed_verified",
+      "refresh_models"
+    ],
+    "reused": {
+      "COMPETITIONS": "football_admission.calendar.COMPETITIONS",
+      "MODEL_AGE": "football_admission.calendar.MODEL_AGE",
+      "_calendar_url": "football_admission.calendar._calendar_url",
+      "_prematch_identity": "football_evidence.clubs._prematch_identity",
+      "_score": "football_evidence.clubs._score",
+      "_season": "football_evidence.clubs._season",
+      "details_url": "football_admission.calendar.details_url"
+    },
+    "source": "football_model.py",
+    "source_sha256": "3f33b7a87dafe1b48ae5e77eda1fc1e17018f97d6148af9ed1d99926e7bb035e"
+  },
+  "database": {
+    "definitions": [
+      "PREGAME_STAGES",
+      "QUEUE_LOCK",
+      "SCAN_LOCK",
+      "add_job",
+      "binding",
+      "digest",
+      "lock_queue",
+      "lock_scan",
+      "save_scan_state",
+      "save_source_cache",
+      "source_cache"
+    ],
+    "reused": {
+      "LOCK_NAMESPACE": "sports_paper_portfolio_store.LOCK_NAMESPACE",
+      "StoreError": "sports_paper_portfolio_store.StoreError",
+      "db_now": "sports_paper_portfolio_store.db_now",
+      "timestamp": "sports_paper_portfolio_store.timestamp"
+    },
+    "semantic_adaptations": {
+      "binding": "Checks only the existing activation status in SQL."
+    },
+    "source": "football_store.py",
+    "source_sha256": "641968d989a5f647084e11757ab7789037b87c985fde93d17524478c182c3d17"
+  },
+  "domestic": {
+    "definitions": [
+      "COMPLETION_LAG",
+      "league_tail_inputs"
+    ],
+    "reused": {
+      "LINES": "football_evidence.domestic.LINES",
+      "TAIL_CONFIG": "football_evidence.domestic.TAIL_CONFIG"
+    },
+    "source": "football_totals_calibration.py",
+    "source_sha256": "e8ccffa533bd63e18da17a9f93a592b5e10181a05b930f206e4a67b90508f8ad"
+  },
+  "lineups": {
+    "definitions": [
+      "COLLECTION_SECONDS",
+      "REQUESTS_PER_SCAN",
+      "RETRY_DELAY",
+      "SOURCE_CACHE_LIMIT",
+      "_fetch",
+      "_last_five",
+      "_match",
+      "_roster",
+      "_signed",
+      "_size",
+      "refresh"
+    ],
+    "reused": {
+      "COMPLETION_LAG": "football_evidence.lineups.COMPLETION_LAG",
+      "HISTORY_GAMES": "football_evidence.lineups.HISTORY_GAMES",
+      "POLICY": "football_evidence.lineups.POLICY",
+      "_DIGEST": "football_evidence.lineups._DIGEST",
+      "_SIDES": "football_evidence.lineups._SIDES",
+      "_ids": "football_evidence.lineups._ids",
+      "_target": "football_evidence.lineups._target",
+      "_valid_match": "football_evidence.lineups._valid_match"
+    },
+    "source": "football_lineup_history.py",
+    "source_sha256": "d93263f883ecf98bdeb7ed030de98beb4003f338506c1c3af52c19bf4701db34"
+  },
+  "public_data": {
+    "definitions": [
+      "CONFIRMED_OPENED_AT",
+      "DISCOVERY_TAGS",
+      "GAMMA_QUERY_SPAN",
+      "GAMMA_SCAN_SECONDS",
+      "HIGHLIGHT_LEAGUES",
+      "LEAGUE_NAMES",
+      "MAX_PAGES",
+      "PAGE_SIZE",
+      "SOCCER_TAG",
+      "_FIXTURE_SLUG",
+      "_competition",
+      "_event_fixtures",
+      "_gamma_page",
+      "_registry",
+      "_soccer_registries",
+      "_tags",
+      "discover"
+    ],
+    "reused": {
+      "CONFIRMED_BASELINE": "football_evidence.public_data.CONFIRMED_BASELINE",
+      "CONFIRMED_LINEUPS": "football_evidence.public_data.CONFIRMED_LINEUPS",
+      "INITIAL_CONFIRMED_LINEUP": "football_evidence.public_data.INITIAL_CONFIRMED_LINEUP",
+      "MODELED_LEAGUES": "football_evidence.public_data.MODELED_LEAGUES",
+      "_SLUG": "basketball_study.public_data._SLUG",
+      "_clock": "basketball_study.public_data._clock",
+      "_gamma_state": "basketball_study.public_data._gamma_state",
+      "_gamma_teams": "football_evidence.public_data._gamma_teams",
+      "_public": "basketball_study.public_data._public",
+      "_same_gamma_team": "football_evidence.public_data._same_gamma_team",
+      "clean_label": "basketball_study.public_data.clean_label",
+      "document_digest": "basketball_study.public_data.document_digest",
+      "number": "basketball_study.public_data.number",
+      "numeric_id": "basketball_study.public_data.numeric_id",
+      "public_budget": "basketball_study.public_data.public_budget",
+      "record": "basketball_study.public_data.record",
+      "rows": "basketball_study.public_data.rows",
+      "same_team": "football_evidence.public_data.same_team",
+      "stamp": "basketball_study.public_data.stamp",
+      "team_key": "football_admission.inputs.team_key",
+      "utc_iso": "basketball_study.public_data.utc_iso"
+    },
+    "source": "football_feed.py",
+    "source_sha256": "023692e280bf21bdc6df501e4df51955daed516a6ac5229693c308c1417cd19f"
+  },
+  "service": {
+    "definitions": [
+      "BASKETBALL_BASELINE",
+      "LEGACY_DATE",
+      "LEGACY_FIXTURES",
+      "SCAN_HOURS",
+      "SPORT_LABELS",
+      "STATES",
+      "find_fixture",
+      "historical_kickoff",
+      "historical_owner",
+      "invalidate_jobs",
+      "limited_stats",
+      "normalized_team",
+      "replace_fixture",
+      "scan",
+      "scan_summary",
+      "stage_windows",
+      "team_pair_matches",
+      "text_line",
+      "utc_iso",
+      "validated_observations"
+    ],
+    "reused": {},
+    "source": "football_daily.py",
+    "source_sha256": "a907dcd25264b039613dece60068ae6fa970488f65a81a3062e01c039afe2ead"
+  }
+}
