@@ -1,0 +1,356 @@
+{
+  "active_input_comparison": {
+    "all_present_assets_and_missing_inputs_match": true,
+    "checks": {
+      "comparison-inputs.json.gz": {
+        "checkout_sha256": "d045b252675b7246880f8bc412114c36d33e5523db33ca03db22a67ab2d7d086",
+        "field_sha256": "d045b252675b7246880f8bc412114c36d33e5523db33ca03db22a67ab2d7d086",
+        "matches": true,
+        "present": true,
+        "registered_sha256": "d045b252675b7246880f8bc412114c36d33e5523db33ca03db22a67ab2d7d086"
+      },
+      "frozen-inputs/fixtures.jsonl.gz": {
+        "checkout_sha256": "977ef86ed89203aaa34efd85a17965627ccd20d3487682a91fa98c629229dceb",
+        "field_sha256": "977ef86ed89203aaa34efd85a17965627ccd20d3487682a91fa98c629229dceb",
+        "matches": true,
+        "present": true,
+        "registered_sha256": "977ef86ed89203aaa34efd85a17965627ccd20d3487682a91fa98c629229dceb"
+      },
+      "frozen-inputs/prices.jsonl.gz": {
+        "checkout_sha256": "360443773c681c7d791c79a8dbd4cc878aec85ef224e63819a82eb9073aca4a0",
+        "field_sha256": "360443773c681c7d791c79a8dbd4cc878aec85ef224e63819a82eb9073aca4a0",
+        "matches": true,
+        "present": true,
+        "registered_sha256": "360443773c681c7d791c79a8dbd4cc878aec85ef224e63819a82eb9073aca4a0"
+      },
+      "frozen_parameters.json": {
+        "checkout_sha256": "b50a4985e509016a4a966df40e52003872992aec09f6d180ab19904a1ccc2326",
+        "field_sha256": "b50a4985e509016a4a966df40e52003872992aec09f6d180ab19904a1ccc2326",
+        "matches": true,
+        "present": true,
+        "registered_sha256": "b50a4985e509016a4a966df40e52003872992aec09f6d180ab19904a1ccc2326"
+      },
+      "historical-seed/big5_2024.json": {
+        "checkout_sha256": "802600b3283fdf547558594def5aa44b78fa6aadd06cc4c0cd6a60902db142fd",
+        "field_sha256": "802600b3283fdf547558594def5aa44b78fa6aadd06cc4c0cd6a60902db142fd",
+        "matches": true,
+        "present": true,
+        "registered_sha256": null
+      },
+      "historical-seed/big5_2025.json": {
+        "checkout_sha256": "170d9e4c7cb5ce5b89c49f5bf47b8cbaada7bc9860430874a5020476da574b9b",
+        "field_sha256": "170d9e4c7cb5ce5b89c49f5bf47b8cbaada7bc9860430874a5020476da574b9b",
+        "matches": true,
+        "present": true,
+        "registered_sha256": null
+      },
+      "historical-seed/cache/fixtures/leagues_47_2024.json": {
+        "checkout_sha256": "fb6823ec922dfb17a4db0136b8a5cf7589808afabb8c1372f02cac2e99ce6d13",
+        "field_sha256": "fb6823ec922dfb17a4db0136b8a5cf7589808afabb8c1372f02cac2e99ce6d13",
+        "matches": true,
+        "present": true,
+        "registered_sha256": null
+      },
+      "historical-seed/cache/fixtures/leagues_47_2025.json": {
+        "checkout_sha256": "21be2120663f4d979d69afc4db6bb9e22d06769ebe87c7282c4d30a99cc08dd6",
+        "field_sha256": "21be2120663f4d979d69afc4db6bb9e22d06769ebe87c7282c4d30a99cc08dd6",
+        "matches": true,
+        "present": true,
+        "registered_sha256": null
+      },
+      "historical-seed/cache/fixtures/leagues_53_2024.json": {
+        "checkout_sha256": "e2aae9809725d2c8cdd50067f622632ff69a6a99975e24cd120fd4883fd9b2fc",
+        "field_sha256": "e2aae9809725d2c8cdd50067f622632ff69a6a99975e24cd120fd4883fd9b2fc",
+        "matches": true,
+        "present": true,
+        "registered_sha256": null
+      },
+      "historical-seed/cache/fixtures/leagues_53_2025.json": {
+        "checkout_sha256": "a0fc8b2789af2adf0ba212c9797c8f9e4eb9d6d1196c16123c8b3499e20eacc3",
+        "field_sha256": "a0fc8b2789af2adf0ba212c9797c8f9e4eb9d6d1196c16123c8b3499e20eacc3",
+        "matches": true,
+        "present": true,
+        "registered_sha256": null
+      },
+      "historical-seed/cache/fixtures/leagues_54_2024.json": {
+        "checkout_sha256": "822fdd3abffd9a05328762615c3761370ef2bf18d2eb55bd0d5d6d2e425ea92b",
+        "field_sha256": "822fdd3abffd9a05328762615c3761370ef2bf18d2eb55bd0d5d6d2e425ea92b",
+        "matches": true,
+        "present": true,
+        "registered_sha256": null
+      },
+      "historical-seed/cache/fixtures/leagues_54_2025.json": {
+        "checkout_sha256": "87be1458a2063a1808488896ec9ac987114553690a640619ee2e822f558aea1a",
+        "field_sha256": "87be1458a2063a1808488896ec9ac987114553690a640619ee2e822f558aea1a",
+        "matches": true,
+        "present": true,
+        "registered_sha256": null
+      },
+      "historical-seed/cache/fixtures/leagues_55_2024.json": {
+        "checkout_sha256": "7aa1341b05ddcadb0373c592c0a799b0c314ef3c03fb7276552fc3e52dd473c5",
+        "field_sha256": "7aa1341b05ddcadb0373c592c0a799b0c314ef3c03fb7276552fc3e52dd473c5",
+        "matches": true,
+        "present": true,
+        "registered_sha256": null
+      },
+      "historical-seed/cache/fixtures/leagues_55_2025.json": {
+        "checkout_sha256": "c9d88d9ca6bf74cc9e6936ab1a1793643714597baa8338a614d5edce21ea96b4",
+        "field_sha256": "c9d88d9ca6bf74cc9e6936ab1a1793643714597baa8338a614d5edce21ea96b4",
+        "matches": true,
+        "present": true,
+        "registered_sha256": null
+      },
+      "historical-seed/cache/fixtures/leagues_87_2024.json": {
+        "checkout_sha256": "6883f0d1efe9468d725a908862d84c499b11b5c648bccdf5dd435aca1fdf1378",
+        "field_sha256": "6883f0d1efe9468d725a908862d84c499b11b5c648bccdf5dd435aca1fdf1378",
+        "matches": true,
+        "present": true,
+        "registered_sha256": null
+      },
+      "historical-seed/cache/fixtures/leagues_87_2025.json": {
+        "checkout_sha256": "235c828d6204200169bf77d072f2f5e576ed92f8ed3406e9a6eb56972402d180",
+        "field_sha256": "235c828d6204200169bf77d072f2f5e576ed92f8ed3406e9a6eb56972402d180",
+        "matches": true,
+        "present": true,
+        "registered_sha256": null
+      },
+      "metrics.json": {
+        "checkout_sha256": "2497bd95386514f07f9b3590c1ffc5a2d27f842a8d6dbe146b0e5ce14ab1d175",
+        "field_sha256": "2497bd95386514f07f9b3590c1ffc5a2d27f842a8d6dbe146b0e5ce14ab1d175",
+        "matches": true,
+        "present": true,
+        "registered_sha256": "2497bd95386514f07f9b3590c1ffc5a2d27f842a8d6dbe146b0e5ce14ab1d175"
+      },
+      "public-seed/championship_20261108/xg_fotmob_championship.json": {
+        "checkout_sha256": "eb8f98135d0c2c0b8502771501e731ac437ea9f532f4a06b0ca85efe9ab42ee3",
+        "field_sha256": "eb8f98135d0c2c0b8502771501e731ac437ea9f532f4a06b0ca85efe9ab42ee3",
+        "matches": true,
+        "present": true,
+        "registered_sha256": null
+      },
+      "public-seed/round41/raw/xg_fotmob_eredivisie.json": {
+        "checkout_sha256": "54464dc8b13c357960b9cf46465db9a9aa5d0c98063c06598b7413716f6e6ebc",
+        "field_sha256": "54464dc8b13c357960b9cf46465db9a9aa5d0c98063c06598b7413716f6e6ebc",
+        "matches": true,
+        "present": true,
+        "registered_sha256": null
+      },
+      "public-seed/understat_latest.json": {
+        "checkout_sha256": "464e366ebfb50e58390c54ac6d8e6d9ff6237ae51331b1546e133d8daf6da052",
+        "field_sha256": "464e366ebfb50e58390c54ac6d8e6d9ff6237ae51331b1546e133d8daf6da052",
+        "matches": true,
+        "present": true,
+        "registered_sha256": null
+      },
+      "recalib.py": {
+        "checkout_sha256": "f6badedb3cf9d72628af7a186c0e9183d69bca12b204a1df946e650a0cd282a9",
+        "field_sha256": "f6badedb3cf9d72628af7a186c0e9183d69bca12b204a1df946e650a0cd282a9",
+        "matches": true,
+        "present": true,
+        "registered_sha256": "f6badedb3cf9d72628af7a186c0e9183d69bca12b204a1df946e650a0cd282a9"
+      },
+      "tools/wp_p4_history.py": {
+        "checkout_sha256": "4fe7c6c50ac2a64f5b3a89dd26f5c7f8a0b065327a5b03c997c52ffe348506bf",
+        "field_sha256": "4fe7c6c50ac2a64f5b3a89dd26f5c7f8a0b065327a5b03c997c52ffe348506bf",
+        "matches": true,
+        "present": true,
+        "registered_sha256": null
+      },
+      "tools/wp_p4_market.py": {
+        "checkout_sha256": "0ce6e13e08086257f2acf7ec62c512bb3fba3cb6b54902af713dedd063e881d2",
+        "field_sha256": "0ce6e13e08086257f2acf7ec62c512bb3fba3cb6b54902af713dedd063e881d2",
+        "matches": true,
+        "present": true,
+        "registered_sha256": null
+      },
+      "tools/wp_p4_walkforward.py": {
+        "checkout_sha256": "df70542fef6bfddce2e8b57f25222c1a88824f160e429fa6fc14aeeb9530da0d",
+        "field_sha256": "df70542fef6bfddce2e8b57f25222c1a88824f160e429fa6fc14aeeb9530da0d",
+        "matches": true,
+        "present": true,
+        "registered_sha256": "df70542fef6bfddce2e8b57f25222c1a88824f160e429fa6fc14aeeb9530da0d"
+      },
+      "tuning.csv": {
+        "checkout_sha256": "6f728d0fe4cf256ed70f518671deb67068e76fbe1aa56c2f4f4950a9e9bbc181",
+        "field_sha256": "6f728d0fe4cf256ed70f518671deb67068e76fbe1aa56c2f4f4950a9e9bbc181",
+        "matches": true,
+        "present": true,
+        "registered_sha256": "6f728d0fe4cf256ed70f518671deb67068e76fbe1aa56c2f4f4950a9e9bbc181"
+      }
+    },
+    "field_path_declarations": 4,
+    "inputs_compared": 25,
+    "missing_on_both": 0,
+    "observed_utc": "2026-11-29T05:54:42.437763+00:00",
+    "present": 25,
+    "same_seed_root_with_existing_service_home": true,
+    "source_sha256_pinned": true
+  },
+  "field_metadata_before_cutover": {
+    "binding_adapter_sha256": "1d4be58d5bbdb481914bbc6c4f7f4cf9587e6caf82b716878e068a9c2753235e",
+    "collected_utc": "2026-11-29T05:44:56.857092+00:00",
+    "connector_checkout_commit": "62a3b77060e35512ed35e1aa641f63582ab85975",
+    "ordinary_optimization_skipped": true,
+    "readback": {
+      "business_day": "2026-11-29",
+      "cache_bytes": 371396,
+      "cache_sha256": "37557ec847d7004de686e5758a17053d7578fd7a09377a1d7f92fe4a7f18c36e",
+      "domestic_completed": "2026-11-28 22:02:31.488937+00:00",
+      "domestic_report_bytes": 520497,
+      "domestic_report_exists": true,
+      "domestic_report_sha256": "19c48f0dae9eb77d90cd6fcddec5172a8ca5107219a3ad30494942b3aec80be0",
+      "main_completed": "2026-11-28 22:02:16.379537+00:00",
+      "main_report_bytes": 329400,
+      "main_report_exists": true,
+      "main_report_sha256": "228b015d5a7a0b17ec247989d165bb49947fedcce3cca6d3744063f42dd0b6d3",
+      "main_started": "2026-11-28 22:02:01.434986+00:00",
+      "observed_at": "2026-11-29 05:44:56.757445+00:00",
+      "read_only": true,
+      "registered_model_count": 5,
+      "registry_key_present": true,
+      "research_cache_exists": true,
+      "season_count": 5
+    },
+    "report_or_cache_bodies_returned": false,
+    "role_and_database_identifiers_selected": false,
+    "sql_sha256": "3ee6107467ebc89b05cfaf798997a2bef37cb9c4c026f2958c9e0f523f27a0f0"
+  },
+  "implementation_commit": "c5c409525b9043a376ddb12c8b0595d5c4ef2658",
+  "paired_native": {
+    "database_scopes": 2,
+    "declarations_verified": {
+      "football_daily": {
+        "copied": 2,
+        "shared": 0
+      },
+      "football_domestic_study": {
+        "copied": 17,
+        "shared": 0
+      },
+      "football_feed": {
+        "copied": 0,
+        "shared": 14
+      },
+      "football_forward": {
+        "copied": 1,
+        "shared": 0
+      },
+      "football_learning": {
+        "copied": 5,
+        "shared": 3
+      },
+      "football_model": {
+        "copied": 13,
+        "shared": 3
+      },
+      "football_research": {
+        "copied": 42,
+        "shared": 29
+      },
+      "football_store": {
+        "copied": 3,
+        "shared": 7
+      },
+      "football_totals_calibration": {
+        "copied": 49,
+        "shared": 0
+      }
+    },
+    "domestic_protocol_sha256": "df70542fef6bfddce2e8b57f25222c1a88824f160e429fa6fc14aeeb9530da0d",
+    "equality": {
+      "advisory_lock_conflict_preserved": true,
+      "canonical_rows_sha256_by_table": {
+        "fixture": "b171b7df9b1a2812f352c7f355eb02f2568bc09103493926d30d3e82eb6f4e88",
+        "football_domestic_study": "5e60906082ac1b827a4ced0dc255cae405ae52d328d856956b2eb2d3ba3278db",
+        "football_learning_study": "97feee7a6e0f006be25fdb8c56c64a7729e7a325c0c19dce1c73a959b9bfd3cd",
+        "job": "e733c63f6a5f87980bb950560303a8611ea69bbd45647a31099d996fc5dfed61",
+        "source_cache": "6576b1f0f75e399470bab11fe36bb7bd0c7cfe88673b8edbdea77cd005a4a260"
+      },
+      "external_network_calls": 0,
+      "guarded_missing_input_boundaries": {
+        "missing_domestic_report": "domestic_generation",
+        "missing_main_report": "optimizer",
+        "missing_registry": "optimizer"
+      },
+      "ordinary_domestic_generation_calls": 0,
+      "ordinary_json": {
+        "domestic_study": "already_recorded",
+        "fixtures": 1,
+        "scope_fixtures": 1,
+        "state": "complete",
+        "study": "already_recorded"
+      },
+      "ordinary_optimization_calls": 0,
+      "ordinary_stdout_sha256": "fb7d8ee78c9cf1e6f3f4d5efca535194506ced6da8a50be25df9f82ac8fc0005",
+      "rows_by_table": {
+        "fixture": 1,
+        "football_domestic_study": 1,
+        "football_learning_study": 1,
+        "job": 2,
+        "source_cache": 2
+      },
+      "states_after_each_run": [
+        "3cecbc3f8a70ffae204f5b063e30a26e74aeb1dd0fd9ff77851d2d34daec2875",
+        "3cecbc3f8a70ffae204f5b063e30a26e74aeb1dd0fd9ff77851d2d34daec2875"
+      ]
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-11-29T10:56:31.018397+00:00",
+    "full_native_runs_per_side": 2,
+    "main_and_domestic_business_rows": "synthetic retained reports with published artifact digests, synthetic calendar for two real archived teams; the old and candidate use the same raw registered archive",
+    "no_production_database_access": true,
+    "old_dispatch_selected_sibling": "football_daily.SCAN_HOURS and stage_windows extracted unchanged from the registered original; unrelated module-level imports are not executed",
+    "postgres_version_num": "180006",
+    "private_server_stopped": true,
+    "python": "3.12.3",
+    "read_only_preflight_verified": true,
+    "real_optimizer_executions": 0,
+    "registered_archival_source_sha256": {
+      "frozen-inputs/fixtures.jsonl.gz": "977ef86ed89203aaa34efd85a17965627ccd20d3487682a91fa98c629229dceb",
+      "frozen-inputs/prices.jsonl.gz": "360443773c681c7d791c79a8dbd4cc878aec85ef224e63819a82eb9073aca4a0",
+      "frozen_parameters.json": "b50a4985e509016a4a966df40e52003872992aec09f6d180ab19904a1ccc2326",
+      "metrics.json": "2497bd95386514f07f9b3590c1ffc5a2d27f842a8d6dbe146b0e5ce14ab1d175",
+      "tuning.csv": "6f728d0fe4cf256ed70f518671deb67068e76fbe1aa56c2f4f4950a9e9bbc181"
+    },
+    "scope": "ordinary already-recorded branch on local private databases",
+    "started_utc": "2026-11-29T10:56:25.338034+00:00",
+    "study_date": "2026-11-29"
+  },
+  "registered_source_declarations": 188,
+  "reproduction": [
+    "PYTHONPATH=.:src python -m tools.sports_paper_handoff.fx48.football_study.verify_source",
+    "PYTHONPATH=.:src python -m tools.sports_paper_handoff.fx48.football_study.compare_native --pg-bin \"$PG_BIN\""
+  ],
+  "sha256_of_records": {
+    "field-declaration-comparison.json": "817bcc963997e3de0fcd3d7a66ab9103628b57645ab11a0601d53dfec7f25b17",
+    "field-input-comparison.json": "efd3374517a80b0eee9931e2ef4bfdd0a153a7dbada2839cf20038d85f42a5c5",
+    "field-readback.json": "351e2232e7d8e448a71277e45e93999a29fcfb0c93dcccdefc43a5482ceee6e2",
+    "sealed-comparison.json": "bf789f8095e24e860ae6fda5b37e133033eae47e070818046690185c7f5c24ad",
+    "targeted-native.log": "d5ca523aa8b9e32a245416829139c58a5d1e7748f71bf962354bd262673b9344"
+  },
+  "site_declarations_identical": 184,
+  "site_path_declarations": {
+    "football_domestic_study.py": [
+      "PROJECT"
+    ],
+    "football_model.py": [
+      "SEED_ROOT"
+    ],
+    "football_research.py": [
+      "ARCHIVE"
+    ],
+    "football_totals_calibration.py": [
+      "ARCHIVE"
+    ]
+  },
+  "targeted_native": {
+    "covers": [
+      "tests/test_sports_paper_football_study.py",
+      "tests/test_database_persistence_iron_rule.py"
+    ],
+    "errors": 0,
+    "failed": 0,
+    "passed": 22,
+    "skipped": 0
+  }
+}
