@@ -1,0 +1,40 @@
+{
+  "observed_at_utc": "2026-11-29T03:17:27.074061+00:00",
+  "base": "2fc69b0560b073e05718ea335c05388872756e66",
+  "tested_main_commit": "3df88da67e68fcd9dfeb0f93e47523d194aee362",
+  "selfcheck": {
+    "checks": 10,
+    "byte_equal": true,
+    "stdout_sha256": "a4aa971fed26553474e0b69a285bc2937c44789bbeb1ac6c70bb0d827610fcb9",
+    "bytes": 1663
+  },
+  "frozen_fixture_tree": "1d3ed3fab17dd1a73a76f10dd3110ac5822dd5cc",
+  "unchanged_paths": {
+    "four_gate_threshold_source": [
+      "src/polymarket_alpha_lab/papersim/gates.py"
+    ],
+    "registered_migrations": [
+      "supabase/migrations"
+    ],
+    "root_instructions": [
+      "AGENTS.md"
+    ]
+  },
+  "read_only_scripts": {
+    "test_weakening_scan.py": "dfebe6186983895b2849c7d07904756f146bf32f65e2710557a8d621f4e9c32b",
+    "address_occurrence_diff.py": "1561d5518cd7f36864fe67356ca8a235b98b2190fdf5630917962e0c0e384f3e"
+  },
+  "test_scanner_output": [
+    "base=2fc69b0560b073e05718ea335c05388872756e66 head=3df88da67e68fcd9dfeb0f93e47523d194aee362",
+    "test python files: added=10 modified=1 deleted=0",
+    "modified files: test functions 6 -> 7",
+    "totals: removed tests=0 tests with fewer checks=0 new skip markers=0 new xfail markers=0",
+    "added files: 10 with 62 test functions"
+  ],
+  "address_scanner_output": [
+    "base=2fc69b0560b073e05718ea335c05388872756e66 head=3df88da67e68fcd9dfeb0f93e47523d194aee362 distinct public IPv4-like values: 4"
+  ],
+  "test_weakening_scan_output_sha256": "fa2389e232ea05a20798952fb0a289a20a8055263747ca5903de2e3dd67b0198",
+  "address_occurrence_diff_output_sha256": "21dfaa196a99dc64994946418a7dcc6660f5127a359d9677993c6396552c5e67",
+  "note": "The scanner comparison covers existing test files. Twelve newly introduced isolated-database cases in the adoption test module require the native profile. All fifteen targeted cases passed with PostgreSQL 18."
+}
