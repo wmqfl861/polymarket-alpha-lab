@@ -1,0 +1,495 @@
+{
+  "affected_games": [
+    {
+      "away_id": "2569",
+      "closing": {
+        "book_receipt_sha256": "ccbceb6569e1fb5c123ec734af9bf41a2c957d2f4f07c5a23377aaa58df12237",
+        "book_sha256": "3a5d22bc3ac8a08087d1940de58a21659be0a00016668bf399181661db3c4197",
+        "received_at": "2026-11-29T00:27:14.251983+00:00",
+        "slot_record_sha256": "45582d4f49c616c7e938cb6b27fee409622dd625943a010af7e781d62d0b8a5b"
+      },
+      "forward_market_event_ids": [
+        "1384490"
+      ],
+      "forward_market_receipts": 0,
+      "home_id": "2184",
+      "inventory_first_seen_utc": "2026-11-26T00:38:10.160536+00:00",
+      "inventory_id": "gamma:basketball:cbb:78468",
+      "kickoff_utc": "2026-11-29T00:30:00+00:00",
+      "league": "cbb",
+      "lineup_window": {
+        "first_receipt": "ca11c530672134a5df3d46527a3edc7a5ff57097d186cfc510f95b09ce487190",
+        "last_receipt": "7146921f053486f8724d7067eb4c62a527eb4b450c5214cde78ee55e216e9065",
+        "request_receipts": 45,
+        "same_fixture_pregame": 45,
+        "sorted_receipt_ids_sha256": "253af727c578c44c57b3c5f953f5fb60c5d5b2620cbb6f5d5ea50687780c7970"
+      },
+      "official_game": "401925783"
+    },
+    {
+      "away_id": "21",
+      "closing": {
+        "book_receipt_sha256": "29929616053a3f8755ea6c6417c21bbac7b81ddea403c031fc4d47558ecc7294",
+        "book_sha256": "5f39fccc3d5ad0941b3c7aa45bda07d23c81010f91e37e3223566ff4b709db96",
+        "received_at": "2026-11-29T00:27:13.631572+00:00",
+        "slot_record_sha256": "ca2358d46c00eb3abc900e061e84ddfb909919d41b08b7072cdcca3314f76477"
+      },
+      "forward_market_event_ids": [
+        "1384577"
+      ],
+      "forward_market_receipts": 0,
+      "home_id": "24",
+      "inventory_first_seen_utc": "2026-11-26T00:38:10.160536+00:00",
+      "inventory_id": "gamma:basketball:cwbb:152382",
+      "kickoff_utc": "2026-11-29T00:30:00+00:00",
+      "league": "cwbb",
+      "lineup_window": {
+        "first_receipt": "a5d774fd9db7d765adb76bb0d5dd763d66b1beb1abddae860e8b842ad0e8656f",
+        "last_receipt": "e5eed950bcf9512cc7f2d8e5dd2388c527e55e42a3ee315856e2b6973ab6d980",
+        "request_receipts": 45,
+        "same_fixture_pregame": 45,
+        "sorted_receipt_ids_sha256": "fb27fd76165c0d1d4b2804ae6e972d179baa21699a9989efcbb2d7afb4f05605"
+      },
+      "official_game": "401915985"
+    },
+    {
+      "away_id": "328",
+      "closing": {
+        "book_receipt_sha256": "a41a1cc2052229f13cc8b51e4ef18297fbba92721cc9b6eb216279a131535d0d",
+        "book_sha256": "0fc2812fb09e08adfbeb57413293a8ac9ade023ab885eb154bbc4db5c50f5209",
+        "received_at": "2026-11-29T00:27:13.519899+00:00",
+        "slot_record_sha256": "c83981c25f4cc089ea7cfeafbea0a80201d832e4a35e2fe4b38b682c34219582"
+      },
+      "forward_market_event_ids": [
+        "1384605"
+      ],
+      "forward_market_receipts": 0,
+      "home_id": "300",
+      "inventory_first_seen_utc": "2026-11-26T00:38:10.160536+00:00",
+      "inventory_id": "gamma:basketball:cwbb:152686",
+      "kickoff_utc": "2026-11-29T00:30:00+00:00",
+      "league": "cwbb",
+      "lineup_window": {
+        "first_receipt": "6e9056690a5e5d33a3d67e0557f6c3613db114a22d351abb7b3a8a04e19229bd",
+        "last_receipt": "a57391ea3205937c0d7b1cd904f144e82f5c9233f749c7d8a5258c2ee2f83283",
+        "request_receipts": 45,
+        "same_fixture_pregame": 45,
+        "sorted_receipt_ids_sha256": "7e45eab4e320344d7c850fd3cfa6dd64039055d951fd542c484065a3da2b0855"
+      },
+      "official_game": "401921618"
+    }
+  ],
+  "cutoff_utc": "2026-11-29T11:21:03.528983+00:00",
+  "forward_window": {
+    "end_exclusive": "2026-11-29T00:10:00+00:00",
+    "start_inclusive": "2026-11-29T00:00:00+00:00"
+  },
+  "interval_start_utc": "2026-11-28T13:59:23+00:00",
+  "inventory_projection_rows": 153,
+  "inventory_projection_sha256": "394780fcbcfb027154f3cd80bdbcc61c7613f4260101f92ee51aa5088f6114bb",
+  "post_fix_natural_tick": [
+    {
+      "returncode": 0,
+      "returned_at_utc": "2026-11-29T13:05:13.021489+00:00",
+      "scan": "european_research"
+    },
+    {
+      "returncode": 0,
+      "returned_at_utc": "2026-11-29T13:05:13.348455+00:00",
+      "scan": "operating_market_windows"
+    }
+  ],
+  "post_fix_study_commit": "9ac82c53eea20dacd9aee4cfee70d47765d2564d",
+  "pre_fix_timer_minutes": {
+    "2026-11-28T23:59+00:00": {
+      "europe_returncode_1": false,
+      "europe_start": true,
+      "failed": false,
+      "finished": true,
+      "norway_calendar_missing": false,
+      "operating_result": true
+    },
+    "2026-11-29T00:00+00:00": {
+      "europe_returncode_1": true,
+      "europe_start": true,
+      "failed": true,
+      "finished": false,
+      "norway_calendar_missing": true,
+      "operating_result": false
+    },
+    "2026-11-29T00:01+00:00": {
+      "europe_returncode_1": true,
+      "europe_start": true,
+      "failed": true,
+      "finished": false,
+      "norway_calendar_missing": true,
+      "operating_result": false
+    },
+    "2026-11-29T00:02+00:00": {
+      "europe_returncode_1": true,
+      "europe_start": true,
+      "failed": true,
+      "finished": false,
+      "norway_calendar_missing": true,
+      "operating_result": false
+    },
+    "2026-11-29T00:03+00:00": {
+      "europe_returncode_1": true,
+      "europe_start": true,
+      "failed": true,
+      "finished": false,
+      "norway_calendar_missing": true,
+      "operating_result": false
+    },
+    "2026-11-29T00:04+00:00": {
+      "europe_returncode_1": true,
+      "europe_start": true,
+      "failed": true,
+      "finished": false,
+      "norway_calendar_missing": true,
+      "operating_result": false
+    },
+    "2026-11-29T00:05+00:00": {
+      "europe_returncode_1": true,
+      "europe_start": true,
+      "failed": true,
+      "finished": false,
+      "norway_calendar_missing": true,
+      "operating_result": false
+    },
+    "2026-11-29T00:06+00:00": {
+      "europe_returncode_1": true,
+      "europe_start": true,
+      "failed": true,
+      "finished": false,
+      "norway_calendar_missing": true,
+      "operating_result": false
+    },
+    "2026-11-29T00:07+00:00": {
+      "europe_returncode_1": true,
+      "europe_start": true,
+      "failed": true,
+      "finished": false,
+      "norway_calendar_missing": true,
+      "operating_result": false
+    },
+    "2026-11-29T00:08+00:00": {
+      "europe_returncode_1": true,
+      "europe_start": true,
+      "failed": true,
+      "finished": false,
+      "norway_calendar_missing": true,
+      "operating_result": false
+    },
+    "2026-11-29T00:09+00:00": {
+      "europe_returncode_1": true,
+      "europe_start": true,
+      "failed": true,
+      "finished": false,
+      "norway_calendar_missing": true,
+      "operating_result": false
+    },
+    "2026-11-29T00:10+00:00": {
+      "europe_returncode_1": true,
+      "europe_start": true,
+      "failed": true,
+      "finished": false,
+      "norway_calendar_missing": true,
+      "operating_result": false
+    },
+    "2026-11-29T00:11+00:00": {
+      "europe_returncode_1": false,
+      "europe_start": true,
+      "failed": false,
+      "finished": true,
+      "norway_calendar_missing": false,
+      "operating_result": true
+    }
+  },
+  "reviewed_source_commit": "1dca37d964be4919cbe4a0d62d83c2689cde6057",
+  "schedule": {
+    "bkbbl": {
+      "after_cutoff": 0,
+      "before_sampling_interval": 0,
+      "elapsed_next_week": 0,
+      "eligible_fixture_ids": {},
+      "fully_observed_interval": 0,
+      "scheduled": 0,
+      "scheduled_next_week": 9
+    },
+    "bkcl": {
+      "after_cutoff": 0,
+      "before_sampling_interval": 0,
+      "elapsed_next_week": 0,
+      "eligible_fixture_ids": {},
+      "fully_observed_interval": 0,
+      "scheduled": 0,
+      "scheduled_next_week": 0
+    },
+    "bkeurocup": {
+      "after_cutoff": 0,
+      "before_sampling_interval": 0,
+      "elapsed_next_week": 0,
+      "eligible_fixture_ids": {},
+      "fully_observed_interval": 0,
+      "scheduled": 0,
+      "scheduled_next_week": 0
+    },
+    "bkfr1": {
+      "after_cutoff": 0,
+      "before_sampling_interval": 0,
+      "elapsed_next_week": 0,
+      "eligible_fixture_ids": {},
+      "fully_observed_interval": 0,
+      "scheduled": 0,
+      "scheduled_next_week": 8
+    },
+    "bkfr2": {
+      "after_cutoff": 0,
+      "before_sampling_interval": 0,
+      "elapsed_next_week": 0,
+      "eligible_fixture_ids": {},
+      "fully_observed_interval": 0,
+      "scheduled": 0,
+      "scheduled_next_week": 9
+    },
+    "bkligend": {
+      "after_cutoff": 0,
+      "before_sampling_interval": 0,
+      "elapsed_next_week": 0,
+      "eligible_fixture_ids": {},
+      "fully_observed_interval": 0,
+      "scheduled": 0,
+      "scheduled_next_week": 9
+    },
+    "bkseriea": {
+      "after_cutoff": 0,
+      "before_sampling_interval": 0,
+      "elapsed_next_week": 0,
+      "eligible_fixture_ids": {},
+      "fully_observed_interval": 0,
+      "scheduled": 0,
+      "scheduled_next_week": 7
+    },
+    "bkvtb": {
+      "after_cutoff": 0,
+      "before_sampling_interval": 0,
+      "elapsed_next_week": 0,
+      "eligible_fixture_ids": {},
+      "fully_observed_interval": 0,
+      "scheduled": 0,
+      "scheduled_next_week": 5
+    },
+    "cbb": {
+      "after_cutoff": 48,
+      "before_sampling_interval": 286,
+      "elapsed_next_week": 0,
+      "eligible_fixture_ids": {
+        "bound_in_inventory": [
+          "401911031",
+          "401911032",
+          "401911202",
+          "401911242",
+          "401911312",
+          "401911381",
+          "401911395",
+          "401911459",
+          "401912232",
+          "401916308",
+          "401917548",
+          "401917549",
+          "401917550",
+          "401917551",
+          "401917920",
+          "401917954",
+          "401917968",
+          "401919736",
+          "401919851",
+          "401920077",
+          "401920160",
+          "401920197",
+          "401920310",
+          "401920350",
+          "401920415",
+          "401920436",
+          "401920728",
+          "401920775",
+          "401920859",
+          "401920890",
+          "401920906",
+          "401920917",
+          "401920924",
+          "401920954",
+          "401920977",
+          "401921009",
+          "401921031",
+          "401921065",
+          "401921158",
+          "401921186",
+          "401921414",
+          "401922224",
+          "401923305",
+          "401924779",
+          "401925710",
+          "401925783",
+          "401926212",
+          "401926218",
+          "401926229",
+          "401926734",
+          "401926757",
+          "401927367",
+          "401927379",
+          "401927389",
+          "401928620",
+          "401928797",
+          "401928848",
+          "401929048",
+          "401929172",
+          "401929413"
+        ],
+        "no_matching_inventory_evidence": [
+          "401912214",
+          "401918961",
+          "401920139",
+          "401920879",
+          "401921245",
+          "401922024",
+          "401922241",
+          "401924724",
+          "401924811",
+          "401924913",
+          "401925033",
+          "401926778",
+          "401926796"
+        ],
+        "reverse_pair_unbound": [
+          "401919787",
+          "401920536",
+          "401920849"
+        ]
+      },
+      "fully_observed_interval": 76,
+      "scheduled": 410,
+      "scheduled_next_week": 362
+    },
+    "cwbb": {
+      "after_cutoff": 70,
+      "before_sampling_interval": 248,
+      "elapsed_next_week": 0,
+      "eligible_fixture_ids": {
+        "bound_in_inventory": [
+          "401903576",
+          "401906059",
+          "401911741",
+          "401913720",
+          "401913877",
+          "401914494",
+          "401915787",
+          "401915881",
+          "401915985",
+          "401916102",
+          "401917727",
+          "401917728",
+          "401917729",
+          "401918005",
+          "401918729",
+          "401918920",
+          "401919426",
+          "401919712",
+          "401920506",
+          "401921618",
+          "401922328",
+          "401923133",
+          "401923334",
+          "401926026",
+          "401926035",
+          "401926103",
+          "401927002",
+          "401927040",
+          "401928089",
+          "401928202",
+          "401930115",
+          "401930136",
+          "401930137",
+          "401935613"
+        ],
+        "no_matching_inventory_evidence": [
+          "401903577",
+          "401912510",
+          "401912972",
+          "401913750",
+          "401913816",
+          "401913888",
+          "401913905",
+          "401916087",
+          "401918532",
+          "401918721",
+          "401918800",
+          "401918852",
+          "401919063",
+          "401919325",
+          "401919677",
+          "401920501",
+          "401921213",
+          "401921215",
+          "401921395",
+          "401921549",
+          "401925625",
+          "401925886",
+          "401926030",
+          "401927048",
+          "401927103",
+          "401927848",
+          "401927960",
+          "401927999",
+          "401929103",
+          "401930116",
+          "401936135"
+        ],
+        "reverse_pair_unbound": [
+          "401906109",
+          "401906987",
+          "401913041",
+          "401915879",
+          "401915880",
+          "401915882",
+          "401918545",
+          "401918786",
+          "401921074",
+          "401921212",
+          "401921214",
+          "401929184"
+        ]
+      },
+      "fully_observed_interval": 77,
+      "scheduled": 395,
+      "scheduled_next_week": 347
+    },
+    "euroleague": {
+      "after_cutoff": 0,
+      "before_sampling_interval": 10,
+      "elapsed_next_week": 0,
+      "eligible_fixture_ids": {},
+      "fully_observed_interval": 0,
+      "scheduled": 10,
+      "scheduled_next_week": 10
+    },
+    "nba": {
+      "after_cutoff": 8,
+      "before_sampling_interval": 38,
+      "elapsed_next_week": 0,
+      "eligible_fixture_ids": {
+        "bound_in_inventory": [
+          "401910046",
+          "401910047",
+          "401910048",
+          "401910049",
+          "401910050"
+        ]
+      },
+      "fully_observed_interval": 5,
+      "scheduled": 51,
+      "scheduled_next_week": 39
+    }
+  }
+}

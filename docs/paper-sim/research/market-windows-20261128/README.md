@@ -99,3 +99,5 @@ PYTHONPATH=src python -m tools.sports_market_windows.assess \
 PYTHONPATH=src .venv/bin/python -m tools.sports_market_windows.assess \
   --first-week 2026-11-30 --study-root "$study_checkout" --format markdown
 ```
+
+11 月 29 日三场 NCAA 比赛在同一个前向窗口漏采。逐场签收和当时的服务日志可以复算，13:05 UTC 已读回两路研究各自的自然执行结果。[三场原件和篮球逐联赛分母](basketball-gap-20261129.md)
