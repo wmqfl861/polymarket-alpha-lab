@@ -40,3 +40,29 @@ env -i PATH="$PATH" LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN
 上面的命令也支持 `--release 2026-11-29-schema-managed`。使用相同的 20 份测试原件和接管后的运行脚本目录。首次运行前需准备原夹具约定的临时目录 `~/test-sandbox/tmp`。运行器先核对八个已安装业务文件的完整摘要，再逐个在本次新建的 PostgreSQL 测试集群中置备结构。它使用接管演练的 PostgreSQL 18 视图定义，核对全部 33 个业务表所在结构的登记指纹。三组研究夹具还原其原有的隔离条件，以便检查研究入口会不会创建模拟账表。六份含夹具改动的测试模块均比对文件摘要及每个测试函数的语法树，含装饰器和断言。[夹具差异](managed-fixtures.patch) · [六份文件的校验值](managed-fixtures-sha256.json)
 
 实测收集到相同的 136 个测试 ID。首次对所有模块统一置备 33 表，131 项通过、2 项原有条件跳过，3 项因研究夹具原先要求模拟账表不存在而失败。恢复这三组研究夹具并采用原登记的视图解析结果后，134 项通过，仍为相同的 2 项按原条件跳过。另在完整结构中预先写入一个合成账户和一笔持仓，实际执行职业篮球前向采集、大学篮球前向采集和篮球关注推荐，逐行内容、事务版本与结构指纹均保持一致。[逐次结果和逐个测试 ID](../../../docs/paper-sim/design/fx-50/2026-11-29-business-runtime-regression.json)
+## 11 月 22 日固定足球窗口的只读查阅
+
+保留标签 `evidence/fx48-legacy-integrity-20261126` 指向 `7f73a3e5e2cf1519ee1b18104950eabacaf3be26`。从仓库根目录运行以下命令可以在新建的目录中还原该提交的加载器、两份固定源码和公开合成样例。还原器按提交读取四个 Git 对象并分别核对 SHA-256。加载器在实际查阅时再次检查两份组件的长度和 SHA-256，然后编译刚核验的字节。
+
+```sh
+python3 tools/sports_paper_handoff/fx48/legacy_profile.py /path/to/new-review-directory
+PYTHONPATH=.:src python3 -m tools.sports_paper_handoff.fx48.rehearse_legacy_profile
+```
+
+第二条命令在临时目录通过正常入口 `football_legacy.review` 分别查阅五场的 T−90 和 T−30，每个窗口核对开窗前、开窗时、窗口结束、开球四个时刻。T−30 窗末恰好是开球。公开合成样例在 12:02 UTC 得到 `qualified`，在 12:07 UTC 得到 `clob_book_stale`。原来具有读取权限的操作员还可以对同一命令提供 `--historical-baseline` 和 `--eredivisie-xg`，分别指向留存的早盘原件目录和荷甲原件。本次用这两项读到了四份与公开源码固定 SHA 相符的真实早盘原件，五场取得对应的历史模型输入。[现场与离线回执](../../../docs/paper-sim/design/fx-48/2026-11-29-historical-window-profile.json)
+
+正常业务绑定需要将 `PAL_LEGACY_RUNNER` 指向还原目录中 `legacy/window_runner.py` 的绝对路径，将 `PAL_LEGACY_WINDOW_DIR` 指向当初的分场数据根，将 `PAL_LEGACY_BASELINE_DIR` 指向早盘原件目录。只有荷甲基准模型读取还需 `PAL_LEGACY_EREDIVISIE_XG`。这些都是业务数据路径。现场旧两份源码只用于静态差异检查。加载器的九个查阅函数和普通分派 `football_daily.fetch_review` 的语法树均与保留版本一致。读取分场输入和早盘模型的两个函数在替换三种数据根表达式后，语法树也一致。
+
+现存业务库保留五场十窗的十条结果，原因都是 `legacy_evidence_incomplete`。原分场数据目录已经缺失。所查留存中未找到十个固定分场模型及盘口原件，也未找到十窗的 `window-assessment.json`。正式查阅若要按原输入重算，仍需从历史备份补回并核定这批原件。在这之前，现场回执分别记录旧结果读回、真实早盘输入和离线合成样例。部署状态为候选已演练。
+
+在原业务库的只读事务中，可用下面的查询复核这十条既有结果。
+
+```sql
+SELECT f.legacy_id, j.stage, j.detail #>> '{pregame_review,reason_code}' AS reason
+FROM football_notify.fixture AS f
+JOIN football_notify.job AS j ON (j.fixture_key, j.revision) = (f.id, f.revision)
+WHERE f.legacy_id IN ('5781804', '5795521', '5802993', '5802994', '5868133')
+  AND (f.kickoff AT TIME ZONE 'UTC')::date = DATE '2026-11-22'
+  AND j.stage IN ('t90', 't30')
+ORDER BY f.legacy_id, j.stage;
+```
