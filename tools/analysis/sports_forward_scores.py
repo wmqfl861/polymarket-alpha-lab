@@ -178,6 +178,10 @@ def compare(rows):
 
 
 def report(document):
+    if document.get("schema") == "sports-forward-midpoints-v1":
+        from tools.analysis.sports_midpoint_scores import report as midpoint_report
+
+        return midpoint_report(document)
     cohorts = defaultdict(dict)
     for row in document["rows"]:
         key = tuple(row[field] for field in ("league", "market", "model"))

@@ -1,0 +1,1880 @@
+{
+  "groups": [
+    {
+      "brier": {
+        "market_probability": null,
+        "model_minus_market": null,
+        "model_probability": null
+      },
+      "costs": {
+        "both_fees": {
+          "mean": null,
+          "pairs": 0
+        },
+        "close_half_spread": {
+          "mean": null,
+          "pairs": 0
+        },
+        "entry_cost": {
+          "mean": null,
+          "pairs": 0
+        },
+        "entry_half_spread": {
+          "mean": null,
+          "pairs": 0
+        },
+        "net": {
+          "mean": null,
+          "pairs": 0
+        },
+        "spread_cost": {
+          "mean": null,
+          "pairs": 0
+        }
+      },
+      "fixtures": 20,
+      "gaps": {
+        "multiway_direction_and_tiebreak_unregistered": 20
+      },
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "leagues": [
+        {
+          "both_local_point_estimates_negative": null,
+          "brier": {
+            "market_probability": null,
+            "model_minus_market": null,
+            "model_probability": null
+          },
+          "costs": {
+            "both_fees": {
+              "mean": null,
+              "pairs": 0
+            },
+            "close_half_spread": {
+              "mean": null,
+              "pairs": 0
+            },
+            "entry_cost": {
+              "mean": null,
+              "pairs": 0
+            },
+            "entry_half_spread": {
+              "mean": null,
+              "pairs": 0
+            },
+            "net": {
+              "mean": null,
+              "pairs": 0
+            },
+            "spread_cost": {
+              "mean": null,
+              "pairs": 0
+            }
+          },
+          "fixtures": 5,
+          "gaps": {
+            "multiway_direction_and_tiebreak_unregistered": 5
+          },
+          "joint_model_coefficient": null,
+          "joint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          },
+          "league": "bel1",
+          "legacy_net": null,
+          "legacy_net_pairs": 0,
+          "midpoint_move": null,
+          "midpoint_pairs": 0,
+          "midpoint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          },
+          "movement_per_percentage_point_of_disagreement": null,
+          "outcome_pairs": 0,
+          "pooled_test_result_for_league": "pooled_metrics_not_met",
+          "sample_kind": "historical_description",
+          "slope_pairs": 0,
+          "slope_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          }
+        },
+        {
+          "both_local_point_estimates_negative": null,
+          "brier": {
+            "market_probability": null,
+            "model_minus_market": null,
+            "model_probability": null
+          },
+          "costs": {
+            "both_fees": {
+              "mean": null,
+              "pairs": 0
+            },
+            "close_half_spread": {
+              "mean": null,
+              "pairs": 0
+            },
+            "entry_cost": {
+              "mean": null,
+              "pairs": 0
+            },
+            "entry_half_spread": {
+              "mean": null,
+              "pairs": 0
+            },
+            "net": {
+              "mean": null,
+              "pairs": 0
+            },
+            "spread_cost": {
+              "mean": null,
+              "pairs": 0
+            }
+          },
+          "fixtures": 2,
+          "gaps": {
+            "multiway_direction_and_tiebreak_unregistered": 2
+          },
+          "joint_model_coefficient": null,
+          "joint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          },
+          "league": "nor",
+          "legacy_net": null,
+          "legacy_net_pairs": 0,
+          "midpoint_move": null,
+          "midpoint_pairs": 0,
+          "midpoint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          },
+          "movement_per_percentage_point_of_disagreement": null,
+          "outcome_pairs": 0,
+          "pooled_test_result_for_league": "pooled_metrics_not_met",
+          "sample_kind": "historical_description",
+          "slope_pairs": 0,
+          "slope_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          }
+        },
+        {
+          "both_local_point_estimates_negative": null,
+          "brier": {
+            "market_probability": null,
+            "model_minus_market": null,
+            "model_probability": null
+          },
+          "costs": {
+            "both_fees": {
+              "mean": null,
+              "pairs": 0
+            },
+            "close_half_spread": {
+              "mean": null,
+              "pairs": 0
+            },
+            "entry_cost": {
+              "mean": null,
+              "pairs": 0
+            },
+            "entry_half_spread": {
+              "mean": null,
+              "pairs": 0
+            },
+            "net": {
+              "mean": null,
+              "pairs": 0
+            },
+            "spread_cost": {
+              "mean": null,
+              "pairs": 0
+            }
+          },
+          "fixtures": 4,
+          "gaps": {
+            "multiway_direction_and_tiebreak_unregistered": 4
+          },
+          "joint_model_coefficient": null,
+          "joint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          },
+          "league": "por",
+          "legacy_net": null,
+          "legacy_net_pairs": 0,
+          "midpoint_move": null,
+          "midpoint_pairs": 0,
+          "midpoint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          },
+          "movement_per_percentage_point_of_disagreement": null,
+          "outcome_pairs": 0,
+          "pooled_test_result_for_league": "pooled_metrics_not_met",
+          "sample_kind": "historical_description",
+          "slope_pairs": 0,
+          "slope_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          }
+        },
+        {
+          "both_local_point_estimates_negative": null,
+          "brier": {
+            "market_probability": null,
+            "model_minus_market": null,
+            "model_probability": null
+          },
+          "costs": {
+            "both_fees": {
+              "mean": null,
+              "pairs": 0
+            },
+            "close_half_spread": {
+              "mean": null,
+              "pairs": 0
+            },
+            "entry_cost": {
+              "mean": null,
+              "pairs": 0
+            },
+            "entry_half_spread": {
+              "mean": null,
+              "pairs": 0
+            },
+            "net": {
+              "mean": null,
+              "pairs": 0
+            },
+            "spread_cost": {
+              "mean": null,
+              "pairs": 0
+            }
+          },
+          "fixtures": 5,
+          "gaps": {
+            "multiway_direction_and_tiebreak_unregistered": 5
+          },
+          "joint_model_coefficient": null,
+          "joint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          },
+          "league": "scop",
+          "legacy_net": null,
+          "legacy_net_pairs": 0,
+          "midpoint_move": null,
+          "midpoint_pairs": 0,
+          "midpoint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          },
+          "movement_per_percentage_point_of_disagreement": null,
+          "outcome_pairs": 0,
+          "pooled_test_result_for_league": "pooled_metrics_not_met",
+          "sample_kind": "historical_description",
+          "slope_pairs": 0,
+          "slope_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          }
+        },
+        {
+          "both_local_point_estimates_negative": null,
+          "brier": {
+            "market_probability": null,
+            "model_minus_market": null,
+            "model_probability": null
+          },
+          "costs": {
+            "both_fees": {
+              "mean": null,
+              "pairs": 0
+            },
+            "close_half_spread": {
+              "mean": null,
+              "pairs": 0
+            },
+            "entry_cost": {
+              "mean": null,
+              "pairs": 0
+            },
+            "entry_half_spread": {
+              "mean": null,
+              "pairs": 0
+            },
+            "net": {
+              "mean": null,
+              "pairs": 0
+            },
+            "spread_cost": {
+              "mean": null,
+              "pairs": 0
+            }
+          },
+          "fixtures": 4,
+          "gaps": {
+            "multiway_direction_and_tiebreak_unregistered": 4
+          },
+          "joint_model_coefficient": null,
+          "joint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          },
+          "league": "tur",
+          "legacy_net": null,
+          "legacy_net_pairs": 0,
+          "midpoint_move": null,
+          "midpoint_pairs": 0,
+          "midpoint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          },
+          "movement_per_percentage_point_of_disagreement": null,
+          "outcome_pairs": 0,
+          "pooled_test_result_for_league": "pooled_metrics_not_met",
+          "sample_kind": "historical_description",
+          "slope_pairs": 0,
+          "slope_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          }
+        }
+      ],
+      "legacy_net": null,
+      "legacy_net_pairs": 0,
+      "market": "match_winner",
+      "midpoint_move": null,
+      "midpoint_pairs": 0,
+      "midpoint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "model": "euro-soccer-venue-lineups-20261128-v1:baseline",
+      "movement_per_percentage_point_of_disagreement": null,
+      "outcome_pairs": 0,
+      "pooled_metrics_pass": false,
+      "sample_kind": "historical_description",
+      "slope_pairs": 0,
+      "slope_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      }
+    },
+    {
+      "brier": {
+        "market_probability": 0.20329250000000001,
+        "model_minus_market": 0.03327661559077119,
+        "model_probability": 0.2365691155907712
+      },
+      "costs": {
+        "both_fees": {
+          "mean": 0.02339575,
+          "pairs": 20
+        },
+        "close_half_spread": {
+          "mean": 0.005499999999999995,
+          "pairs": 20
+        },
+        "entry_cost": {
+          "mean": 0.017244750000000003,
+          "pairs": 20
+        },
+        "entry_half_spread": {
+          "mean": 0.0055000000000000005,
+          "pairs": 20
+        },
+        "net": {
+          "mean": -0.03589575000000001,
+          "pairs": 20
+        },
+        "spread_cost": {
+          "mean": 0.010999999999999996,
+          "pairs": 20
+        }
+      },
+      "fixtures": 20,
+      "gaps": {},
+      "joint_model_coefficient": -1.7003780897806227,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "leagues": [
+        {
+          "both_local_point_estimates_negative": false,
+          "brier": {
+            "market_probability": 0.26077999999999996,
+            "model_minus_market": -0.0027346824364811173,
+            "model_probability": 0.25804531756351884
+          },
+          "costs": {
+            "both_fees": {
+              "mean": 0.024485000000000003,
+              "pairs": 5
+            },
+            "close_half_spread": {
+              "mean": 0.004999999999999993,
+              "pairs": 5
+            },
+            "entry_cost": {
+              "mean": 0.018264999999999997,
+              "pairs": 5
+            },
+            "entry_half_spread": {
+              "mean": 0.005999999999999994,
+              "pairs": 5
+            },
+            "net": {
+              "mean": -0.03448500000000001,
+              "pairs": 5
+            },
+            "spread_cost": {
+              "mean": 0.010999999999999987,
+              "pairs": 5
+            }
+          },
+          "fixtures": 5,
+          "gaps": {},
+          "joint_model_coefficient": -1.3137430837941904,
+          "joint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          },
+          "league": "bel1",
+          "legacy_net": -0.03448499999999999,
+          "legacy_net_pairs": 5,
+          "midpoint_move": 0.0009999999999999788,
+          "midpoint_pairs": 5,
+          "midpoint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          },
+          "movement_per_percentage_point_of_disagreement": -0.014998383585353143,
+          "outcome_pairs": 5,
+          "pooled_test_result_for_league": "pooled_metrics_not_met",
+          "sample_kind": "historical_description",
+          "slope_pairs": 5,
+          "slope_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          }
+        },
+        {
+          "both_local_point_estimates_negative": null,
+          "brier": {
+            "market_probability": 0.044525,
+            "model_minus_market": 0.08683659165951418,
+            "model_probability": 0.1313615916595142
+          },
+          "costs": {
+            "both_fees": {
+              "mean": 0.0159175,
+              "pairs": 2
+            },
+            "close_half_spread": {
+              "mean": 0.0050000000000000044,
+              "pairs": 2
+            },
+            "entry_cost": {
+              "mean": 0.013170000000000005,
+              "pairs": 2
+            },
+            "entry_half_spread": {
+              "mean": 0.0050000000000000044,
+              "pairs": 2
+            },
+            "net": {
+              "mean": -0.030917500000000014,
+              "pairs": 2
+            },
+            "spread_cost": {
+              "mean": 0.010000000000000009,
+              "pairs": 2
+            }
+          },
+          "fixtures": 2,
+          "gaps": {},
+          "joint_model_coefficient": null,
+          "joint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          },
+          "league": "nor",
+          "legacy_net": -0.030917500000000014,
+          "legacy_net_pairs": 2,
+          "midpoint_move": -0.0050000000000000044,
+          "midpoint_pairs": 2,
+          "midpoint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          },
+          "movement_per_percentage_point_of_disagreement": -0.024593582628723992,
+          "outcome_pairs": 2,
+          "pooled_test_result_for_league": "pooled_metrics_not_met",
+          "sample_kind": "historical_description",
+          "slope_pairs": 2,
+          "slope_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          }
+        },
+        {
+          "both_local_point_estimates_negative": null,
+          "brier": {
+            "market_probability": 0.24181875000000003,
+            "model_minus_market": 0.005251184879928011,
+            "model_probability": 0.24706993487992804
+          },
+          "costs": {
+            "both_fees": {
+              "mean": 0.024706250000000003,
+              "pairs": 4
+            },
+            "close_half_spread": {
+              "mean": 0.0049999999999999906,
+              "pairs": 4
+            },
+            "entry_cost": {
+              "mean": 0.018603750000000006,
+              "pairs": 4
+            },
+            "entry_half_spread": {
+              "mean": 0.0062500000000000056,
+              "pairs": 4
+            },
+            "net": {
+              "mean": -0.037206249999999996,
+              "pairs": 4
+            },
+            "spread_cost": {
+              "mean": 0.011249999999999996,
+              "pairs": 4
+            }
+          },
+          "fixtures": 4,
+          "gaps": {},
+          "joint_model_coefficient": null,
+          "joint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          },
+          "league": "por",
+          "legacy_net": -0.037206249999999996,
+          "legacy_net_pairs": 4,
+          "midpoint_move": -0.0012500000000000011,
+          "midpoint_pairs": 4,
+          "midpoint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          },
+          "movement_per_percentage_point_of_disagreement": -0.06283593653267214,
+          "outcome_pairs": 4,
+          "pooled_test_result_for_league": "pooled_metrics_not_met",
+          "sample_kind": "historical_description",
+          "slope_pairs": 4,
+          "slope_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          }
+        },
+        {
+          "both_local_point_estimates_negative": null,
+          "brier": {
+            "market_probability": 0.17462499999999997,
+            "model_minus_market": 0.06639754776114437,
+            "model_probability": 0.24102254776114435
+          },
+          "costs": {
+            "both_fees": {
+              "mean": 0.023494,
+              "pairs": 5
+            },
+            "close_half_spread": {
+              "mean": 0.005999999999999994,
+              "pairs": 5
+            },
+            "entry_cost": {
+              "mean": 0.016772000000000002,
+              "pairs": 5
+            },
+            "entry_half_spread": {
+              "mean": 0.0050000000000000044,
+              "pairs": 5
+            },
+            "net": {
+              "mean": -0.02749400000000002,
+              "pairs": 5
+            },
+            "spread_cost": {
+              "mean": 0.011,
+              "pairs": 5
+            }
+          },
+          "fixtures": 5,
+          "gaps": {},
+          "joint_model_coefficient": null,
+          "joint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          },
+          "league": "scop",
+          "legacy_net": -0.027494000000000008,
+          "legacy_net_pairs": 5,
+          "midpoint_move": 0.006999999999999984,
+          "midpoint_pairs": 5,
+          "midpoint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          },
+          "movement_per_percentage_point_of_disagreement": 0.06225567732953399,
+          "outcome_pairs": 5,
+          "pooled_test_result_for_league": "pooled_metrics_not_met",
+          "sample_kind": "historical_description",
+          "slope_pairs": 5,
+          "slope_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          }
+        },
+        {
+          "both_local_point_estimates_negative": null,
+          "brier": {
+            "market_probability": 0.208125,
+            "model_minus_market": 0.03813501558834195,
+            "model_probability": 0.24626001558834196
+          },
+          "costs": {
+            "both_fees": {
+              "mean": 0.02434,
+              "pairs": 4
+            },
+            "close_half_spread": {
+              "mean": 0.006249999999999999,
+              "pairs": 4
+            },
+            "entry_cost": {
+              "mean": 0.017238749999999997,
+              "pairs": 4
+            },
+            "entry_half_spread": {
+              "mean": 0.0049999999999999975,
+              "pairs": 4
+            },
+            "net": {
+              "mean": -0.049339999999999995,
+              "pairs": 4
+            },
+            "spread_cost": {
+              "mean": 0.011249999999999996,
+              "pairs": 4
+            }
+          },
+          "fixtures": 4,
+          "gaps": {},
+          "joint_model_coefficient": null,
+          "joint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          },
+          "league": "tur",
+          "legacy_net": -0.049339999999999995,
+          "legacy_net_pairs": 4,
+          "midpoint_move": -0.013749999999999998,
+          "midpoint_pairs": 4,
+          "midpoint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          },
+          "movement_per_percentage_point_of_disagreement": -0.10514739675563026,
+          "outcome_pairs": 4,
+          "pooled_test_result_for_league": "pooled_metrics_not_met",
+          "sample_kind": "historical_description",
+          "slope_pairs": 4,
+          "slope_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          }
+        }
+      ],
+      "legacy_net": -0.03589575,
+      "legacy_net_pairs": 20,
+      "market": "total_2_5",
+      "midpoint_move": -0.0015000000000000096,
+      "midpoint_pairs": 20,
+      "midpoint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "model": "euro-soccer-venue-lineups-20261128-v1:baseline",
+      "movement_per_percentage_point_of_disagreement": -0.015102189203366046,
+      "outcome_pairs": 20,
+      "pooled_metrics_pass": false,
+      "sample_kind": "historical_description",
+      "slope_pairs": 20,
+      "slope_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      }
+    },
+    {
+      "brier": {
+        "market_probability": null,
+        "model_minus_market": null,
+        "model_probability": null
+      },
+      "costs": {
+        "both_fees": {
+          "mean": null,
+          "pairs": 0
+        },
+        "close_half_spread": {
+          "mean": null,
+          "pairs": 0
+        },
+        "entry_cost": {
+          "mean": null,
+          "pairs": 0
+        },
+        "entry_half_spread": {
+          "mean": null,
+          "pairs": 0
+        },
+        "net": {
+          "mean": null,
+          "pairs": 0
+        },
+        "spread_cost": {
+          "mean": null,
+          "pairs": 0
+        }
+      },
+      "fixtures": 20,
+      "gaps": {
+        "multiway_direction_and_tiebreak_unregistered": 20
+      },
+      "joint_model_coefficient": null,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "leagues": [
+        {
+          "both_local_point_estimates_negative": null,
+          "brier": {
+            "market_probability": null,
+            "model_minus_market": null,
+            "model_probability": null
+          },
+          "costs": {
+            "both_fees": {
+              "mean": null,
+              "pairs": 0
+            },
+            "close_half_spread": {
+              "mean": null,
+              "pairs": 0
+            },
+            "entry_cost": {
+              "mean": null,
+              "pairs": 0
+            },
+            "entry_half_spread": {
+              "mean": null,
+              "pairs": 0
+            },
+            "net": {
+              "mean": null,
+              "pairs": 0
+            },
+            "spread_cost": {
+              "mean": null,
+              "pairs": 0
+            }
+          },
+          "fixtures": 5,
+          "gaps": {
+            "multiway_direction_and_tiebreak_unregistered": 5
+          },
+          "joint_model_coefficient": null,
+          "joint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          },
+          "league": "bel1",
+          "legacy_net": null,
+          "legacy_net_pairs": 0,
+          "midpoint_move": null,
+          "midpoint_pairs": 0,
+          "midpoint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          },
+          "movement_per_percentage_point_of_disagreement": null,
+          "outcome_pairs": 0,
+          "pooled_test_result_for_league": "pooled_metrics_not_met",
+          "sample_kind": "historical_description",
+          "slope_pairs": 0,
+          "slope_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          }
+        },
+        {
+          "both_local_point_estimates_negative": null,
+          "brier": {
+            "market_probability": null,
+            "model_minus_market": null,
+            "model_probability": null
+          },
+          "costs": {
+            "both_fees": {
+              "mean": null,
+              "pairs": 0
+            },
+            "close_half_spread": {
+              "mean": null,
+              "pairs": 0
+            },
+            "entry_cost": {
+              "mean": null,
+              "pairs": 0
+            },
+            "entry_half_spread": {
+              "mean": null,
+              "pairs": 0
+            },
+            "net": {
+              "mean": null,
+              "pairs": 0
+            },
+            "spread_cost": {
+              "mean": null,
+              "pairs": 0
+            }
+          },
+          "fixtures": 2,
+          "gaps": {
+            "multiway_direction_and_tiebreak_unregistered": 2
+          },
+          "joint_model_coefficient": null,
+          "joint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          },
+          "league": "nor",
+          "legacy_net": null,
+          "legacy_net_pairs": 0,
+          "midpoint_move": null,
+          "midpoint_pairs": 0,
+          "midpoint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          },
+          "movement_per_percentage_point_of_disagreement": null,
+          "outcome_pairs": 0,
+          "pooled_test_result_for_league": "pooled_metrics_not_met",
+          "sample_kind": "historical_description",
+          "slope_pairs": 0,
+          "slope_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          }
+        },
+        {
+          "both_local_point_estimates_negative": null,
+          "brier": {
+            "market_probability": null,
+            "model_minus_market": null,
+            "model_probability": null
+          },
+          "costs": {
+            "both_fees": {
+              "mean": null,
+              "pairs": 0
+            },
+            "close_half_spread": {
+              "mean": null,
+              "pairs": 0
+            },
+            "entry_cost": {
+              "mean": null,
+              "pairs": 0
+            },
+            "entry_half_spread": {
+              "mean": null,
+              "pairs": 0
+            },
+            "net": {
+              "mean": null,
+              "pairs": 0
+            },
+            "spread_cost": {
+              "mean": null,
+              "pairs": 0
+            }
+          },
+          "fixtures": 4,
+          "gaps": {
+            "multiway_direction_and_tiebreak_unregistered": 4
+          },
+          "joint_model_coefficient": null,
+          "joint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          },
+          "league": "por",
+          "legacy_net": null,
+          "legacy_net_pairs": 0,
+          "midpoint_move": null,
+          "midpoint_pairs": 0,
+          "midpoint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          },
+          "movement_per_percentage_point_of_disagreement": null,
+          "outcome_pairs": 0,
+          "pooled_test_result_for_league": "pooled_metrics_not_met",
+          "sample_kind": "historical_description",
+          "slope_pairs": 0,
+          "slope_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          }
+        },
+        {
+          "both_local_point_estimates_negative": null,
+          "brier": {
+            "market_probability": null,
+            "model_minus_market": null,
+            "model_probability": null
+          },
+          "costs": {
+            "both_fees": {
+              "mean": null,
+              "pairs": 0
+            },
+            "close_half_spread": {
+              "mean": null,
+              "pairs": 0
+            },
+            "entry_cost": {
+              "mean": null,
+              "pairs": 0
+            },
+            "entry_half_spread": {
+              "mean": null,
+              "pairs": 0
+            },
+            "net": {
+              "mean": null,
+              "pairs": 0
+            },
+            "spread_cost": {
+              "mean": null,
+              "pairs": 0
+            }
+          },
+          "fixtures": 5,
+          "gaps": {
+            "multiway_direction_and_tiebreak_unregistered": 5
+          },
+          "joint_model_coefficient": null,
+          "joint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          },
+          "league": "scop",
+          "legacy_net": null,
+          "legacy_net_pairs": 0,
+          "midpoint_move": null,
+          "midpoint_pairs": 0,
+          "midpoint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          },
+          "movement_per_percentage_point_of_disagreement": null,
+          "outcome_pairs": 0,
+          "pooled_test_result_for_league": "pooled_metrics_not_met",
+          "sample_kind": "historical_description",
+          "slope_pairs": 0,
+          "slope_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          }
+        },
+        {
+          "both_local_point_estimates_negative": null,
+          "brier": {
+            "market_probability": null,
+            "model_minus_market": null,
+            "model_probability": null
+          },
+          "costs": {
+            "both_fees": {
+              "mean": null,
+              "pairs": 0
+            },
+            "close_half_spread": {
+              "mean": null,
+              "pairs": 0
+            },
+            "entry_cost": {
+              "mean": null,
+              "pairs": 0
+            },
+            "entry_half_spread": {
+              "mean": null,
+              "pairs": 0
+            },
+            "net": {
+              "mean": null,
+              "pairs": 0
+            },
+            "spread_cost": {
+              "mean": null,
+              "pairs": 0
+            }
+          },
+          "fixtures": 4,
+          "gaps": {
+            "multiway_direction_and_tiebreak_unregistered": 4
+          },
+          "joint_model_coefficient": null,
+          "joint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          },
+          "league": "tur",
+          "legacy_net": null,
+          "legacy_net_pairs": 0,
+          "midpoint_move": null,
+          "midpoint_pairs": 0,
+          "midpoint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          },
+          "movement_per_percentage_point_of_disagreement": null,
+          "outcome_pairs": 0,
+          "pooled_test_result_for_league": "pooled_metrics_not_met",
+          "sample_kind": "historical_description",
+          "slope_pairs": 0,
+          "slope_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 0
+          }
+        }
+      ],
+      "legacy_net": null,
+      "legacy_net_pairs": 0,
+      "market": "match_winner",
+      "midpoint_move": null,
+      "midpoint_pairs": 0,
+      "midpoint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "model": "euro-soccer-venue-lineups-20261128-v1:context",
+      "movement_per_percentage_point_of_disagreement": null,
+      "outcome_pairs": 0,
+      "pooled_metrics_pass": false,
+      "sample_kind": "historical_description",
+      "slope_pairs": 0,
+      "slope_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      }
+    },
+    {
+      "brier": {
+        "market_probability": 0.19778026315789474,
+        "model_minus_market": 0.040242284538642314,
+        "model_probability": 0.23802254769653705
+      },
+      "costs": {
+        "both_fees": {
+          "mean": 0.02333078947368421,
+          "pairs": 19
+        },
+        "close_half_spread": {
+          "mean": 0.005526315789473679,
+          "pairs": 19
+        },
+        "entry_cost": {
+          "mean": 0.01723789473684211,
+          "pairs": 19
+        },
+        "entry_half_spread": {
+          "mean": 0.005526315789473685,
+          "pairs": 19
+        },
+        "net": {
+          "mean": -0.03543605263157895,
+          "pairs": 19
+        },
+        "spread_cost": {
+          "mean": 0.011052631578947364,
+          "pairs": 19
+        }
+      },
+      "fixtures": 20,
+      "gaps": {
+        "context_missing": 1
+      },
+      "joint_model_coefficient": -3.242827827084002,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "leagues": [
+        {
+          "both_local_point_estimates_negative": null,
+          "brier": {
+            "market_probability": 0.24896875,
+            "model_minus_market": 0.02112934122470131,
+            "model_probability": 0.2700980912247013
+          },
+          "costs": {
+            "both_fees": {
+              "mean": 0.02444875,
+              "pairs": 4
+            },
+            "close_half_spread": {
+              "mean": 0.0049999999999999906,
+              "pairs": 4
+            },
+            "entry_cost": {
+              "mean": 0.018487499999999994,
+              "pairs": 4
+            },
+            "entry_half_spread": {
+              "mean": 0.006249999999999992,
+              "pairs": 4
+            },
+            "net": {
+              "mean": -0.03194875000000001,
+              "pairs": 4
+            },
+            "spread_cost": {
+              "mean": 0.011249999999999982,
+              "pairs": 4
+            }
+          },
+          "fixtures": 5,
+          "gaps": {
+            "context_missing": 1
+          },
+          "joint_model_coefficient": null,
+          "joint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          },
+          "league": "bel1",
+          "legacy_net": -0.031948749999999984,
+          "legacy_net_pairs": 4,
+          "midpoint_move": 0.0037499999999999756,
+          "midpoint_pairs": 4,
+          "midpoint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          },
+          "movement_per_percentage_point_of_disagreement": 0.07207986723454461,
+          "outcome_pairs": 4,
+          "pooled_test_result_for_league": "pooled_metrics_not_met",
+          "sample_kind": "historical_description",
+          "slope_pairs": 4,
+          "slope_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          }
+        },
+        {
+          "both_local_point_estimates_negative": null,
+          "brier": {
+            "market_probability": 0.044525,
+            "model_minus_market": 0.08533095837764432,
+            "model_probability": 0.12985595837764433
+          },
+          "costs": {
+            "both_fees": {
+              "mean": 0.0159175,
+              "pairs": 2
+            },
+            "close_half_spread": {
+              "mean": 0.0050000000000000044,
+              "pairs": 2
+            },
+            "entry_cost": {
+              "mean": 0.013170000000000005,
+              "pairs": 2
+            },
+            "entry_half_spread": {
+              "mean": 0.0050000000000000044,
+              "pairs": 2
+            },
+            "net": {
+              "mean": -0.030917500000000014,
+              "pairs": 2
+            },
+            "spread_cost": {
+              "mean": 0.010000000000000009,
+              "pairs": 2
+            }
+          },
+          "fixtures": 2,
+          "gaps": {},
+          "joint_model_coefficient": null,
+          "joint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          },
+          "league": "nor",
+          "legacy_net": -0.030917500000000014,
+          "legacy_net_pairs": 2,
+          "midpoint_move": -0.0050000000000000044,
+          "midpoint_pairs": 2,
+          "midpoint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          },
+          "movement_per_percentage_point_of_disagreement": -0.026222727737950768,
+          "outcome_pairs": 2,
+          "pooled_test_result_for_league": "pooled_metrics_not_met",
+          "sample_kind": "historical_description",
+          "slope_pairs": 2,
+          "slope_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          }
+        },
+        {
+          "both_local_point_estimates_negative": null,
+          "brier": {
+            "market_probability": 0.24181875000000003,
+            "model_minus_market": 0.0017564045881424406,
+            "model_probability": 0.24357515458814247
+          },
+          "costs": {
+            "both_fees": {
+              "mean": 0.024706250000000003,
+              "pairs": 4
+            },
+            "close_half_spread": {
+              "mean": 0.0049999999999999906,
+              "pairs": 4
+            },
+            "entry_cost": {
+              "mean": 0.018603750000000006,
+              "pairs": 4
+            },
+            "entry_half_spread": {
+              "mean": 0.0062500000000000056,
+              "pairs": 4
+            },
+            "net": {
+              "mean": -0.037206249999999996,
+              "pairs": 4
+            },
+            "spread_cost": {
+              "mean": 0.011249999999999996,
+              "pairs": 4
+            }
+          },
+          "fixtures": 4,
+          "gaps": {},
+          "joint_model_coefficient": null,
+          "joint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          },
+          "league": "por",
+          "legacy_net": -0.037206249999999996,
+          "legacy_net_pairs": 4,
+          "midpoint_move": -0.0012500000000000011,
+          "midpoint_pairs": 4,
+          "midpoint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          },
+          "movement_per_percentage_point_of_disagreement": -0.09353151377488976,
+          "outcome_pairs": 4,
+          "pooled_test_result_for_league": "pooled_metrics_not_met",
+          "sample_kind": "historical_description",
+          "slope_pairs": 4,
+          "slope_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          }
+        },
+        {
+          "both_local_point_estimates_negative": null,
+          "brier": {
+            "market_probability": 0.17462499999999997,
+            "model_minus_market": 0.06464158119110108,
+            "model_probability": 0.23926658119110106
+          },
+          "costs": {
+            "both_fees": {
+              "mean": 0.023494,
+              "pairs": 5
+            },
+            "close_half_spread": {
+              "mean": 0.005999999999999994,
+              "pairs": 5
+            },
+            "entry_cost": {
+              "mean": 0.016772000000000002,
+              "pairs": 5
+            },
+            "entry_half_spread": {
+              "mean": 0.0050000000000000044,
+              "pairs": 5
+            },
+            "net": {
+              "mean": -0.02749400000000002,
+              "pairs": 5
+            },
+            "spread_cost": {
+              "mean": 0.011,
+              "pairs": 5
+            }
+          },
+          "fixtures": 5,
+          "gaps": {},
+          "joint_model_coefficient": null,
+          "joint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          },
+          "league": "scop",
+          "legacy_net": -0.027494000000000008,
+          "legacy_net_pairs": 5,
+          "midpoint_move": 0.006999999999999984,
+          "midpoint_pairs": 5,
+          "midpoint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          },
+          "movement_per_percentage_point_of_disagreement": 0.06440805039836266,
+          "outcome_pairs": 5,
+          "pooled_test_result_for_league": "pooled_metrics_not_met",
+          "sample_kind": "historical_description",
+          "slope_pairs": 5,
+          "slope_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          }
+        },
+        {
+          "both_local_point_estimates_negative": null,
+          "brier": {
+            "market_probability": 0.208125,
+            "model_minus_market": 0.0447976500680089,
+            "model_probability": 0.2529226500680089
+          },
+          "costs": {
+            "both_fees": {
+              "mean": 0.02434,
+              "pairs": 4
+            },
+            "close_half_spread": {
+              "mean": 0.006249999999999999,
+              "pairs": 4
+            },
+            "entry_cost": {
+              "mean": 0.017238749999999997,
+              "pairs": 4
+            },
+            "entry_half_spread": {
+              "mean": 0.0049999999999999975,
+              "pairs": 4
+            },
+            "net": {
+              "mean": -0.049339999999999995,
+              "pairs": 4
+            },
+            "spread_cost": {
+              "mean": 0.011249999999999996,
+              "pairs": 4
+            }
+          },
+          "fixtures": 4,
+          "gaps": {},
+          "joint_model_coefficient": null,
+          "joint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          },
+          "league": "tur",
+          "legacy_net": -0.049339999999999995,
+          "legacy_net_pairs": 4,
+          "midpoint_move": -0.013749999999999998,
+          "midpoint_pairs": 4,
+          "midpoint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          },
+          "movement_per_percentage_point_of_disagreement": -0.10653127405816681,
+          "outcome_pairs": 4,
+          "pooled_test_result_for_league": "pooled_metrics_not_met",
+          "sample_kind": "historical_description",
+          "slope_pairs": 4,
+          "slope_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          }
+        }
+      ],
+      "legacy_net": -0.035436052631578945,
+      "legacy_net_pairs": 19,
+      "market": "total_2_5",
+      "midpoint_move": -0.0010526315789473782,
+      "midpoint_pairs": 19,
+      "midpoint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "model": "euro-soccer-venue-lineups-20261128-v1:context",
+      "movement_per_percentage_point_of_disagreement": -0.012333622419263491,
+      "outcome_pairs": 19,
+      "pooled_metrics_pass": false,
+      "sample_kind": "historical_description",
+      "slope_pairs": 19,
+      "slope_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      }
+    },
+    {
+      "brier": {
+        "market_probability": 0.23365357142857143,
+        "model_minus_market": -0.004392027989931324,
+        "model_probability": 0.2292615434386401
+      },
+      "costs": {
+        "both_fees": {
+          "mean": 0.02089571428571429,
+          "pairs": 35
+        },
+        "close_half_spread": {
+          "mean": 0.004999999999999999,
+          "pairs": 35
+        },
+        "entry_cost": {
+          "mean": 0.015442142857142857,
+          "pairs": 35
+        },
+        "entry_half_spread": {
+          "mean": 0.005,
+          "pairs": 35
+        },
+        "net": {
+          "mean": -0.032895714285714285,
+          "pairs": 35
+        },
+        "spread_cost": {
+          "mean": 0.01,
+          "pairs": 35
+        }
+      },
+      "fixtures": 35,
+      "gaps": {},
+      "joint_model_coefficient": 1.0076378815643665,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "leagues": [
+        {
+          "both_local_point_estimates_negative": false,
+          "brier": {
+            "market_probability": 0.23365357142857143,
+            "model_minus_market": -0.004392027989931324,
+            "model_probability": 0.2292615434386401
+          },
+          "costs": {
+            "both_fees": {
+              "mean": 0.02089571428571429,
+              "pairs": 35
+            },
+            "close_half_spread": {
+              "mean": 0.004999999999999999,
+              "pairs": 35
+            },
+            "entry_cost": {
+              "mean": 0.015442142857142857,
+              "pairs": 35
+            },
+            "entry_half_spread": {
+              "mean": 0.005,
+              "pairs": 35
+            },
+            "net": {
+              "mean": -0.032895714285714285,
+              "pairs": 35
+            },
+            "spread_cost": {
+              "mean": 0.01,
+              "pairs": 35
+            }
+          },
+          "fixtures": 35,
+          "gaps": {},
+          "joint_model_coefficient": 1.0076378815643665,
+          "joint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          },
+          "league": "nba",
+          "legacy_net": -0.032895714285714285,
+          "legacy_net_pairs": 35,
+          "midpoint_move": -0.001999999999999998,
+          "midpoint_pairs": 35,
+          "midpoint_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          },
+          "movement_per_percentage_point_of_disagreement": -0.04667974882631897,
+          "outcome_pairs": 35,
+          "pooled_test_result_for_league": "pooled_metrics_not_met",
+          "sample_kind": "historical_description",
+          "slope_pairs": 35,
+          "slope_uncertainty": {
+            "interval_95": null,
+            "status": "fewer_than_two_utc_weeks",
+            "valid_draws": 0,
+            "weeks": 1
+          }
+        }
+      ],
+      "legacy_net": -0.032895714285714285,
+      "legacy_net_pairs": 35,
+      "market": "match_winner",
+      "midpoint_move": -0.001999999999999998,
+      "midpoint_pairs": 35,
+      "midpoint_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "model": "wp-nba-ratings-20261122-v1",
+      "movement_per_percentage_point_of_disagreement": -0.04667974882631897,
+      "outcome_pairs": 35,
+      "pooled_metrics_pass": false,
+      "sample_kind": "historical_description",
+      "slope_pairs": 35,
+      "slope_uncertainty": {
+        "interval_95": null,
+        "status": "fewer_than_two_utc_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      }
+    },
+    {
+      "brier": {
+        "market_probability": 0.23155,
+        "model_minus_market": -0.02998878101291086,
+        "model_probability": 0.20156121898708915
+      },
+      "costs": {
+        "both_fees": {
+          "mean": 0.021107625,
+          "pairs": 40
+        },
+        "close_half_spread": {
+          "mean": 0.004999999999999999,
+          "pairs": 40
+        },
+        "entry_cost": {
+          "mean": 0.015548125000000001,
+          "pairs": 40
+        },
+        "entry_half_spread": {
+          "mean": 0.005000000000000002,
+          "pairs": 40
+        },
+        "net": {
+          "mean": -0.033357625,
+          "pairs": 40
+        },
+        "spread_cost": {
+          "mean": 0.010000000000000002,
+          "pairs": 40
+        }
+      },
+      "fixtures": 40,
+      "gaps": {},
+      "joint_model_coefficient": 2.0409113708785065,
+      "joint_uncertainty": {
+        "interval_95": null,
+        "status": "some_week_resamples_unidentifiable",
+        "valid_draws": 296,
+        "weeks": 2
+      },
+      "leagues": [
+        {
+          "both_local_point_estimates_negative": false,
+          "brier": {
+            "market_probability": 0.23155,
+            "model_minus_market": -0.02998878101291086,
+            "model_probability": 0.20156121898708915
+          },
+          "costs": {
+            "both_fees": {
+              "mean": 0.021107625,
+              "pairs": 40
+            },
+            "close_half_spread": {
+              "mean": 0.004999999999999999,
+              "pairs": 40
+            },
+            "entry_cost": {
+              "mean": 0.015548125000000001,
+              "pairs": 40
+            },
+            "entry_half_spread": {
+              "mean": 0.005000000000000002,
+              "pairs": 40
+            },
+            "net": {
+              "mean": -0.033357625,
+              "pairs": 40
+            },
+            "spread_cost": {
+              "mean": 0.010000000000000002,
+              "pairs": 40
+            }
+          },
+          "fixtures": 40,
+          "gaps": {},
+          "joint_model_coefficient": 2.0409113708785065,
+          "joint_uncertainty": {
+            "interval_95": null,
+            "status": "some_week_resamples_unidentifiable",
+            "valid_draws": 296,
+            "weeks": 2
+          },
+          "league": "nba",
+          "legacy_net": -0.033357625,
+          "legacy_net_pairs": 40,
+          "midpoint_move": -0.0022499999999999977,
+          "midpoint_pairs": 40,
+          "midpoint_uncertainty": {
+            "interval_95": [
+              -0.003157894736842104,
+              0.015000000000000013
+            ],
+            "status": "estimated",
+            "valid_draws": 400,
+            "weeks": 2
+          },
+          "movement_per_percentage_point_of_disagreement": -0.01857742191648192,
+          "outcome_pairs": 40,
+          "pooled_test_result_for_league": "pooled_metrics_not_met",
+          "sample_kind": "historical_description",
+          "slope_pairs": 40,
+          "slope_uncertainty": {
+            "interval_95": [
+              -0.023369484660099363,
+              0.06865472343608454
+            ],
+            "status": "estimated",
+            "valid_draws": 400,
+            "weeks": 2
+          }
+        }
+      ],
+      "legacy_net": -0.033357625,
+      "legacy_net_pairs": 40,
+      "market": "match_winner",
+      "midpoint_move": -0.0022499999999999977,
+      "midpoint_pairs": 40,
+      "midpoint_uncertainty": {
+        "interval_95": [
+          -0.003157894736842104,
+          0.015000000000000013
+        ],
+        "status": "estimated",
+        "valid_draws": 400,
+        "weeks": 2
+      },
+      "model": "wp-nba-v1",
+      "movement_per_percentage_point_of_disagreement": -0.01857742191648192,
+      "outcome_pairs": 40,
+      "pooled_metrics_pass": false,
+      "sample_kind": "historical_description",
+      "slope_pairs": 40,
+      "slope_uncertainty": {
+        "interval_95": [
+          -0.023369484660099363,
+          0.06865472343608454
+        ],
+        "status": "estimated",
+        "valid_draws": 400,
+        "weeks": 2
+      }
+    }
+  ],
+  "minimum_fixtures_per_pooled_metric": 300,
+  "schema": "sports-forward-midpoints-v1",
+  "seed": 20261128,
+  "week_bootstrap_draws": 400
+}
