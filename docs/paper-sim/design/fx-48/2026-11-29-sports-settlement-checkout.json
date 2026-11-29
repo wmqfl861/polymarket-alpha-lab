@@ -1,0 +1,162 @@
+{
+  "deployed_main_commit": "1513f1ec0af6cc1e199e7737cbbb728a9e4407f9",
+  "existing_timer": "pal-sports-paper-settle.timer",
+  "first_checkout_natural_execution": {
+    "aggregate": {
+      "captures": 0,
+      "college_prices": 0,
+      "college_prices_total": 209,
+      "open_positions": 0,
+      "positions": 10,
+      "professional_results_total": 90,
+      "raw_responses": 0
+    },
+    "college_prices_match_query": true,
+    "exit_code": 0,
+    "manual_service_start": false,
+    "net_change_from_before": {
+      "college_prices_total": 0,
+      "open_positions": 0,
+      "positions": 0,
+      "professional_results_total": 0
+    },
+    "original_connector_sha256": "334a55b6129ade18725a9f5c2a0e2956caa76fd936c0e23a3bdf7a623ec5465e",
+    "position_versions_unchanged_since_before": true,
+    "professional_captures_match_query": true,
+    "read_only_preflight": {
+      "existing_account_bound": true,
+      "indexes_verified": 3,
+      "read_only": true,
+      "state": "ready",
+      "tables_verified": 13
+    },
+    "read_utc": "2026-11-29T11:13:46.506091+00:00",
+    "second_native_reader_equal": true,
+    "service_exit": "2026-11-29T11:13:45+00:00",
+    "service_start": "2026-11-29T11:13:43+00:00",
+    "settlement_cache_matches_journal_and_within_execution": true,
+    "source_checkout_commit": "1513f1ec0af6cc1e199e7737cbbb728a9e4407f9",
+    "stage": "after",
+    "three_business_outputs": {
+      "college": {
+        "state": "idle",
+        "strict_prices": 0
+      },
+      "professional": {
+        "captures": {},
+        "results": {},
+        "state": "registered"
+      },
+      "settlement": {
+        "due": 0,
+        "errors": 0,
+        "observed_at": "2026-11-29T11:13:45.017114+00:00",
+        "outcomes": {},
+        "state": "complete"
+      }
+    },
+    "timer_enabled": true,
+    "triggered_at_utc": "2026-11-29T11:13:43+00:00"
+  },
+  "first_new_college_price_readback": {
+    "new_strict_prices_since_cutover": 0,
+    "next_registered_unpriced_window_opens_utc": "2026-11-29T15:30:00+00:00",
+    "outcome": "no_new_price_yet",
+    "read_utc": "2026-11-29T11:14:39.405477+00:00",
+    "verified_price": null
+  },
+  "installation": {
+    "adapter_sha256": "7f6af1e9b9acb8a65d219088b8e1b2726eadba164ecc59e66254a93191dae26a",
+    "commit": "1513f1ec0af6cc1e199e7737cbbb728a9e4407f9",
+    "dropin_sha256": "e9cc3370729791fa4563c13d10a9ab6fef255475b9549ec5897c08b6a11e3514",
+    "existing_timer_enabled": true,
+    "finished_utc": "2026-11-29T11:13:22.104628+00:00",
+    "installed_command_and_directory_verified": true,
+    "manually_started_service": false,
+    "previous_command_and_directory_verified": true,
+    "read_only_preflight": {
+      "existing_account_bound": true,
+      "indexes_verified": 3,
+      "read_only": true,
+      "state": "ready",
+      "tables_verified": 13
+    },
+    "selected_instance_only": true,
+    "service_was_inactive": true,
+    "started_utc": "2026-11-29T11:13:19.682955+00:00"
+  },
+  "isolated_systemd_rehearsal": {
+    "adapter_sha256": "7f6af1e9b9acb8a65d219088b8e1b2726eadba164ecc59e66254a93191dae26a",
+    "business_processes_started": 0,
+    "isolated_unit_loader": "systemd-analyze --user verify",
+    "observed_utc": "2026-11-29T11:12:13.229635+00:00",
+    "original_two_instances_read": true,
+    "production_unit_edits": 0,
+    "rollback_restored_both_entries_and_working_directories": true,
+    "scan_instance_unchanged": true,
+    "settlement_entry_and_working_directory_switched": true,
+    "template_byte_equal": true
+  },
+  "last_original_natural_execution": {
+    "aggregate": {
+      "captures": 0,
+      "college_prices": 0,
+      "college_prices_total": 209,
+      "open_positions": 0,
+      "positions": 10,
+      "professional_results_total": 90,
+      "raw_responses": 0
+    },
+    "college_prices_match_query": true,
+    "exit_code": 0,
+    "manual_service_start": false,
+    "original_connector_sha256": "334a55b6129ade18725a9f5c2a0e2956caa76fd936c0e23a3bdf7a623ec5465e",
+    "professional_captures_match_query": true,
+    "read_only_preflight": {
+      "existing_account_bound": true,
+      "indexes_verified": 3,
+      "read_only": true,
+      "state": "ready",
+      "tables_verified": 13
+    },
+    "read_utc": "2026-11-29T11:13:09.041436+00:00",
+    "second_native_reader_equal": true,
+    "service_exit": "2026-11-29T11:12:45+00:00",
+    "service_start": "2026-11-29T11:12:43+00:00",
+    "settlement_cache_matches_journal_and_within_execution": true,
+    "source_checkout_commit": null,
+    "stage": "before",
+    "three_business_outputs": {
+      "college": {
+        "state": "idle",
+        "strict_prices": 0
+      },
+      "professional": {
+        "captures": {},
+        "results": {},
+        "state": "registered"
+      },
+      "settlement": {
+        "due": 0,
+        "errors": 0,
+        "observed_at": "2026-11-29T11:12:44.369221+00:00",
+        "outcomes": {},
+        "state": "complete"
+      }
+    },
+    "timer_enabled": true,
+    "triggered_at_utc": "2026-11-29T11:12:43+00:00"
+  },
+  "protected_runtime_binding": {
+    "adapter_sha256": "7f6af1e9b9acb8a65d219088b8e1b2726eadba164ecc59e66254a93191dae26a",
+    "adopted_native_peer_verified": true,
+    "bound_existing_paper_scope_seen_read_only": true,
+    "durable_scope_value_written_by_adapter": false,
+    "installed_adapter_mode": "0500",
+    "original_connector_bytes_checked": true,
+    "original_portfolio_bytes_checked": true,
+    "registered_original_portfolio_sha256": "e7ab67ca58709ae657536dd8c16ff9d5a3f8b7599506f0b8c8410ea6ef39d394"
+  },
+  "qualification": "First natural execution had no due position or strict college window. Synthetic end-to-end prices and payouts are recorded in the separate native comparison.",
+  "scope": "Existing sports settlement schedule with the professional and college basketball observation windows."
+}
