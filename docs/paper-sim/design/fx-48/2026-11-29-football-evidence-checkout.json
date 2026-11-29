@@ -1,0 +1,127 @@
+{
+  "data_source": "native field database and existing timer journal",
+  "first_natural": {
+    "receipt": {
+      "business_table_rows": {
+        "football_forward_close": 2173,
+        "football_forward_contract": 3473,
+        "football_forward_observation": 4080,
+        "football_forward_result": 3996,
+        "football_forward_work": 286,
+        "sports_portfolio_position": 10
+      },
+      "checkout_commit": "7525db54043ae634e388d9d70f3f5133d31e2c9d",
+      "database_read_only": true,
+      "entry": "after",
+      "observed_utc": "2026-11-29T11:01:18.713126+00:00",
+      "roles_and_personal_identifiers_selected": false,
+      "service_exit_code": 0,
+      "service_finish_utc": "2026-11-29T11:01:18+00:00",
+      "service_result": "success",
+      "service_start_utc": "2026-11-29T11:01:12+00:00",
+      "source_cache_timestamp": "2026-11-29T11:01:17.769461+00:00",
+      "summary_counts": {
+        "closing_fixtures": 0,
+        "closing_quotes": 0,
+        "forecast_fixtures": 1,
+        "observations": 0,
+        "recommendation_contracts": 0,
+        "results": 0,
+        "settling_fixtures": 0
+      },
+      "summary_state": "collected",
+      "summary_timestamp_matches_natural_execution": true,
+      "timer_enabled_and_active": true,
+      "trigger_utc": "2026-11-29T11:01:12+00:00"
+    },
+    "sha256": "2435a7921a088364761e33abb17715681c2c0e62001b4f4b33b2a5cf68694677"
+  },
+  "independent_stdout": {
+    "receipt": {
+      "checked_utc": "2026-11-29T11:02:04.950437+00:00",
+      "execution_records_from_install_until_first_finish": 1,
+      "first_natural_exit_code": 0,
+      "matching_records_in_execution_window": 1,
+      "service_stdout_matches_database_summary": true,
+      "sha256_of_database_receipt": "2435a7921a088364761e33abb17715681c2c0e62001b4f4b33b2a5cf68694677",
+      "working_commit": "7525db54043ae634e388d9d70f3f5133d31e2c9d"
+    },
+    "sha256": "499b209da829d4d79f7d9aa030950b09a4c450c8fceb6645839c7e6dd8e09736"
+  },
+  "installation": {
+    "receipt": {
+      "adapter_sha256": "51ef804d2ac4fb54e127fb997d376e825ca278e6dc2a39018d44bbdb29f3f319",
+      "commit": "7525db54043ae634e388d9d70f3f5133d31e2c9d",
+      "dropin_sha256": "87043ffbf31d3610a43f25e867d64db9fc7d1a8ace3976c69c7a3ae6322762e2",
+      "existing_timer_enabled": true,
+      "finished_utc": "2026-11-29T11:01:01.443878+00:00",
+      "installed_command_and_directory_verified": true,
+      "manually_started_service": false,
+      "previous_command_and_directory_verified": true,
+      "read_only_preflight": {
+        "state": "ready",
+        "task": "evidence"
+      },
+      "selected_instance_only": true,
+      "service_was_inactive": true,
+      "started_utc": "2026-11-29T11:00:58.328279+00:00"
+    },
+    "sha256": "08a3c5e4d4916a2bdd48a24b50b185c4a7e6b27e0656772d2ce84d53a87cdad7"
+  },
+  "isolated_dropin": {
+    "receipt": {
+      "adapter_sha256": "51ef804d2ac4fb54e127fb997d376e825ca278e6dc2a39018d44bbdb29f3f319",
+      "admission_instance_unchanged": true,
+      "business_processes_started": 0,
+      "evidence_entry_and_working_directory_switched": true,
+      "isolated_unit_loader": "systemd-analyze --user verify",
+      "observed_utc": "2026-11-29T11:00:19.170289+00:00",
+      "original_two_instances_read": true,
+      "production_unit_edits": 0,
+      "rollback_restored_both_entries_and_working_directories": true,
+      "template_byte_equal": true
+    },
+    "sha256": "1e8f352a37aafb298bcf1ced7e9f72a777a5ae41f867912d83c27eded18df9b7"
+  },
+  "original_timer": "pal-football-learning-evidence.timer",
+  "previous_natural": {
+    "receipt": {
+      "business_table_rows": {
+        "football_forward_close": 2173,
+        "football_forward_contract": 3473,
+        "football_forward_observation": 4080,
+        "football_forward_result": 3996,
+        "football_forward_work": 285,
+        "sports_portfolio_position": 10
+      },
+      "checkout_commit": null,
+      "database_read_only": true,
+      "entry": "before",
+      "observed_utc": "2026-11-29T11:00:07.162824+00:00",
+      "roles_and_personal_identifiers_selected": false,
+      "service_exit_code": 0,
+      "service_finish_utc": "2026-11-29T10:59:14+00:00",
+      "service_result": "success",
+      "service_start_utc": "2026-11-29T10:59:12+00:00",
+      "source_cache_timestamp": "2026-11-29T10:59:13.967419+00:00",
+      "summary_counts": {
+        "closing_fixtures": 1,
+        "closing_quotes": 0,
+        "forecast_fixtures": 0,
+        "observations": 0,
+        "recommendation_contracts": 0,
+        "results": 0,
+        "settling_fixtures": 0
+      },
+      "summary_state": "collected",
+      "summary_timestamp_matches_natural_execution": true,
+      "timer_enabled_and_active": true,
+      "trigger_utc": "2026-11-29T10:59:12+00:00"
+    },
+    "sha256": "18ba9db0f7d2e96697c4375d24b3aef922638654fcdece4adec7f352a61525e5"
+  },
+  "remote_main_checkout": "7525db54043ae634e388d9d70f3f5133d31e2c9d",
+  "source_commit": "403161344e21d02208bc646d4960019c4286620d",
+  "task": "FX-48 football evidence, existing timer",
+  "unit": "pal-football-learning@evidence.service"
+}
