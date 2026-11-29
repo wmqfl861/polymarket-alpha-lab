@@ -6,6 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 from polymarket_alpha_lab.papersim import gates
+from tests.test_papersim_sports_paper_pricing import test_displayed_price_keeps_every_other_gate
 
 import football_feed as feed
 import football_focus as focus
@@ -27,25 +28,10 @@ def test_best_ask_requires_valid_positive_resting_size():
                                      news=NEWS, fee_rate=.05) is None
 
 
-@pytest.mark.parametrize("median,variants,price,fee,risk,news", [
-    (.63, [.61, .65], .42, .05, False, NEWS),
-    (.50, [.49, .50], .40, .05, False, NEWS),
-    (.63, [.58, .68], .42, .05, False, NEWS),
-    (.63, [.60, .65], .57, .05, False, NEWS),
-    (.63, [.61, .65], .55, .05, True, NEWS),
-    (.63, [.61, .65], .05, .05, False, NEWS),
-    (.63, [.61, .65], .42, .05, False, None),
-])
-def test_displayed_price_keeps_every_other_gate(median, variants, price, fee, risk, news):
-    quote = {"model_median": median, "qs_variants": variants}
-    reference = gates.evaluate_candidate(quote, [(price, 10000)], gamma_liquidity=9000,
-                                         fee_rate=fee, news=news, under_risk=risk)
-    for asks in ([(price, .01)], [(.90, 10000), (price, .01)], [(price, 10000)]):
-        daily = pricing.evaluate_candidate(quote, asks, fee_rate=fee, news=news, under_risk=risk)
-        assert daily.entry_price == price
-        assert daily.decision == reference.decision
-        assert (daily.exec_edge, daily.exec_edge_haircut, daily.worst_variant_edge, daily.variant_spread) == (
-            reference.exec_edge, reference.exec_edge_haircut, reference.worst_variant_edge, reference.variant_spread)
+# Run the ordinary policy contract against the restored pricing release as well.
+@pytest.fixture
+def evaluate_paper_price():
+    return pricing.evaluate_candidate
 
 
 def test_soccer_pair_uses_displayed_ask_but_registered_research_still_requires_depth():

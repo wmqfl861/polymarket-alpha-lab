@@ -5,7 +5,7 @@ import pytest
 from polymarket_alpha_lab.papersim import gates, sports_paper_pricing as pricing
 
 
-NEWS = gates.check_news("synthetic-match", "t30", news_delta=gates.NEWS_UNCHANGED)
+NEWS = gates.check_news("test-match", "t30", news_delta=gates.NEWS_UNCHANGED)
 FORECAST = {"model_median": 0.63, "qs_variants": (0.61, 0.65)}
 
 
@@ -48,6 +48,32 @@ def test_other_admission_gates_still_block_the_quote(variants, price, under_risk
 
     assert signal is not None and not signal.decision.passed
     assert gate in signal.decision.failed
+
+
+@pytest.fixture
+def evaluate_paper_price():
+    return pricing.evaluate_candidate
+
+
+@pytest.mark.parametrize("median,variants,price,fee,risk,news", [
+    (.63, [.61, .65], .42, .05, False, NEWS),
+    (.50, [.49, .50], .40, .05, False, NEWS),
+    (.63, [.58, .68], .42, .05, False, NEWS),
+    (.63, [.60, .65], .57, .05, False, NEWS),
+    (.63, [.61, .65], .55, .05, True, NEWS),
+    (.63, [.61, .65], .05, .05, False, NEWS),
+    (.63, [.61, .65], .42, .05, False, None),
+])
+def test_displayed_price_keeps_every_other_gate(median, variants, price, fee, risk, news, evaluate_paper_price):
+    quote = {"model_median": median, "qs_variants": variants}
+    reference = gates.evaluate_candidate(quote, [(price, 10000)], gamma_liquidity=9000,
+                                         fee_rate=fee, news=news, under_risk=risk)
+    for asks in ([(price, .01)], [(.90, 10000), (price, .01)], [(price, 10000)]):
+        daily = evaluate_paper_price(quote, asks, fee_rate=fee, news=news, under_risk=risk)
+        assert daily.entry_price == price
+        assert daily.decision == reference.decision
+        assert (daily.exec_edge, daily.exec_edge_haircut, daily.worst_variant_edge, daily.variant_spread) == (
+            reference.exec_edge, reference.exec_edge_haircut, reference.worst_variant_edge, reference.variant_spread)
 
 
 def test_invalid_and_empty_asks_do_not_create_a_price_or_signal():
