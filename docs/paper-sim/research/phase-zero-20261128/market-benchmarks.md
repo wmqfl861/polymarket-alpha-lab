@@ -59,3 +59,30 @@ python -m tools.analysis.sports_market_benchmarks report "$evidence/closing-odds
 python -m tools.analysis.sports_market_benchmarks source-quality "$evidence/closing-odds.json.gz" | cmp - "$evidence/market-source-quality.json"
 python -m tools.analysis.sports_market_benchmarks capture "$RESEARCH_CHECKOUT" | cmp - <(gzip -dc "$evidence/closing-odds.json.gz")
 ```
+
+## 五份原始 CSV 中其他具名收盘列的覆盖
+
+Bet365 在大小 2.5 的 998 场原样本中全部有双方收盘赔率。在胜平负的 1,225 场中，它有 1,098 场的三个方向齐全，缺少的 127 场全部在挪超。没有一家在两个盘口的原样本上同时全覆盖。
+
+| Football-Data 字段标识及来源 | 胜平负齐全场数／1,225 | 大小 2.5 齐全场数／998 |
+| --- | ---: | ---: |
+| B365 · Bet365 | 1,098 | 998 |
+| BFD · Betfred | 989 | 0 |
+| BMGM · BetMGM | 998 | 0 |
+| BV · BetVictor | 991 | 0 |
+| BW · Bet&Win | 997 | 0 |
+| CL · Coral | 705 | 0 |
+| LB · Ladbrokes | 722 | 0 |
+| PS／P · Pinnacle | 581 | 387 |
+| BFE · Betfair Exchange（交易所） | 1,185 | 957 |
+
+同一场内用同一家来源的全部方向计数。六家显示大小球为 0 的博彩公司在这五份 CSV 里缺该盘口的具名收盘列。胜平负中，Bet365 与 Pinnacle 同时齐全 454 场，仅 Bet365 齐全 644 场，仅 Pinnacle 齐全 127 场。大小球中，两家同时齐全 387 场，仅 Bet365 齐全 611 场。[逐联赛计数和五份 CSV 哈希](single-company-coverage.json)
+
+发布方以公司缩写后的 `C` 表示收盘，以 `Date`、`Time` 记录比赛开球。对上述每一家，现有文件能独立验证逐场最后收价时间的数量均为 0，能否独立认定该来源为低水也均为未知。交易所另有佣金口径，CSV 未给出这些场次的适用费率。已发表的第二套基准继续引用上文的 Pinnacle 结果。[发布方字段定义及留存摘要](publisher-source-receipt.json)
+
+离线复算只使用五份已登记报价原文和 1,289 行冻结比赛。按联赛、比赛日、终场比分、已记录的开球时间差和原有市场均价向量，1,289 行均唯一对应到一个 CSV 比赛行。将五份已登记的 `csv-CODE.json.gz` 或解压为 `csv-CODE.csv` 的原文放在同一目录，在仓库根目录设置 `CSV_DIR` 为该目录并运行。程序逐文件核验 SHA-256，再复算各公司的完整方向场数。
+
+```bash
+PYTHONPATH=src python3 -m tools.analysis.sports_bookmaker_coverage "$CSV_DIR" |
+  cmp - docs/paper-sim/research/phase-zero-20261128/single-company-coverage.json
+```
