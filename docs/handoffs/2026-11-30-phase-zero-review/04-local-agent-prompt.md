@@ -1,6 +1,6 @@
 # 04 给本地 agent 的提示词（2026-11-30 审核，更正版）
 
-这一版固定到分支上最后一个交付提交 `f6db07d51942e5c348b8b2eab612588cb2a9c675`。此前的一版提示词（提交 `bb5375704f9538f9076821a8cac897f9e0f5a600`）作废，不要执行。改了什么，见 `README.md` 的更正记录。
+这一版固定到分支上最后一个交付提交 `86fd6a34ce702922037901c8bbcdee921c628980`。此前的两版提示词（提交 `bb5375704f9538f9076821a8cac897f9e0f5a600`、`b511ffe8bf7c472d7c5d309834cfbb05a5a7f305`）作废，不要执行。改了什么，见 `README.md` 的更正记录。
 
 下面"提示词正文"一节可以整段转发给本地 agent。它写下了交付提交号和清单校验值，所以这个文件不在清单的覆盖范围内，放在交付提交之后的下一个提交里。
 
@@ -39,18 +39,18 @@
 | 仓库 | `https://github.com/wmqfl861/polymarket-alpha-lab`（命令里写完整地址，不依赖本地 `origin` 指向哪里） |
 | 交付分支 | `handoff/phase-zero-review-2026-11-30` |
 | 被审核的提交 | `3412f874680910964edcab761467aa879254c69d` |
-| 交付提交 | `f6db07d51942e5c348b8b2eab612588cb2a9c675` |
-| 交付目录 | `docs/handoffs/2026-11-30-phase-zero-review/`，在交付提交上是 36 个文件（其中一个是上一版的提示词文件），git 树对象 `a89710949f0e704bd0bd9328eae6dab6bf63c872` |
-| 清单 | 该目录下的 `MANIFEST.sha256`：4772 字节，34 行，SHA-256 `1c5ccfd95038ed72f5a34a1bfff78839b98f14c005154aeb7f10fd857d9cedd8` |
+| 交付提交 | `86fd6a34ce702922037901c8bbcdee921c628980` |
+| 交付目录 | `docs/handoffs/2026-11-30-phase-zero-review/`，在交付提交上是 36 个文件（其中一个是上一版的提示词文件），git 树对象 `c62eda8b78b6ca162139730c36654396702c7e15` |
+| 清单 | 该目录下的 `MANIFEST.sha256`：4772 字节，34 行，SHA-256 `37fad897fa2e5eb0188a9359f9790b1d88313c7427f9ac29724eadf1613af6d5` |
 
-交付分支上有四个提交：两个交付提交，每个后面跟着一个提示词提交。第二个交付提交是审计方更正自己的建议，在同一个分支上往后追加，没有改写历史。以最后一个交付提交为准，下面固定的就是它。
+交付分支上有六个提交：三个交付提交，每个后面跟着一个提示词提交。后两个交付提交是审计方更正自己的建议和措辞，在同一个分支上往后追加，没有改写历史。以最后一个交付提交为准，下面固定的就是它。
 
 把下面的命令保存成仓库之外的一个脚本文件，在仓库检出的根目录用 `bash` 运行。它只读取，不改动任何东西；任何一步不符都会以非零状态退出，这时停下来把输出报告给我，不要继续，也不要换别的来源代替。校验读的是 git 对象而不是工作区文件，所以不受换行符转换的影响。
 
 ```bash
 set -euo pipefail
 REPO=https://github.com/wmqfl861/polymarket-alpha-lab.git
-DELIVERY=f6db07d51942e5c348b8b2eab612588cb2a9c675
+DELIVERY=86fd6a34ce702922037901c8bbcdee921c628980
 BASE=3412f874680910964edcab761467aa879254c69d
 DIR=docs/handoffs/2026-11-30-phase-zero-review
 
@@ -68,14 +68,14 @@ test "$(git diff --name-only "$DELIVERY" FETCH_HEAD)" = "$DIR/04-local-agent-pro
   || { echo "STOP: unexpected changes after the delivery commit"; exit 1; }
 
 # 3. pinned tree, file count and manifest
-test "$(git rev-parse "$DELIVERY:$DIR")" = "a89710949f0e704bd0bd9328eae6dab6bf63c872" \
+test "$(git rev-parse "$DELIVERY:$DIR")" = "c62eda8b78b6ca162139730c36654396702c7e15" \
   || { echo "STOP: directory tree mismatch"; exit 1; }
 test "$(git ls-tree -r --name-only "$DELIVERY" -- "$DIR" | wc -l)" -eq 36 \
   || { echo "STOP: file count mismatch"; exit 1; }
 test "$(git cat-file blob "$DELIVERY:$DIR/MANIFEST.sha256" | wc -c)" -eq 4772 \
   || { echo "STOP: manifest size mismatch"; exit 1; }
 test "$(git cat-file blob "$DELIVERY:$DIR/MANIFEST.sha256" | sha256sum | cut -d' ' -f1)" \
-  = "1c5ccfd95038ed72f5a34a1bfff78839b98f14c005154aeb7f10fd857d9cedd8" \
+  = "37fad897fa2e5eb0188a9359f9790b1d88313c7427f9ac29724eadf1613af6d5" \
   || { echo "STOP: manifest hash mismatch"; exit 1; }
 
 # 4. every file listed in the manifest matches its hash
@@ -86,7 +86,7 @@ done
 echo "handoff package verified: $DELIVERY"
 ```
 
-预期的最后一行输出是 `handoff package verified: f6db07d51942e5c348b8b2eab612588cb2a9c675`。
+预期的最后一行输出是 `handoff package verified: 86fd6a34ce702922037901c8bbcdee921c628980`。
 
 ### 4. 允许与禁止
 
@@ -134,7 +134,7 @@ echo "handoff package verified: $DELIVERY"
 ```bash
 set -euo pipefail
 REPO=https://github.com/wmqfl861/polymarket-alpha-lab.git
-DELIVERY=f6db07d51942e5c348b8b2eab612588cb2a9c675
+DELIVERY=86fd6a34ce702922037901c8bbcdee921c628980
 DIR=docs/handoffs/2026-11-30-phase-zero-review
 WORK=integrate/phase-zero-review-2026-11-30
 
