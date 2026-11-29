@@ -1,0 +1,34 @@
+{
+  "deployment_completed_at_utc": "2026-11-28T13:37:37.707410+00:00",
+  "observed_at_utc": "2026-11-29T14:35:03.011950+00:00",
+  "distinct_raw_responses_received": 6135,
+  "raw_response_sample": {
+    "kind": "first_public_response",
+    "received_at_utc": "2026-11-28T13:38:04.345998+00:00",
+    "raw_bytes": 58956,
+    "response_sha256": "9429a1a9b590c9287b09e95c969f99d904948bb38c05720460a35fb9de57eafd",
+    "matches_stored_digest": true,
+    "returned_books": 50
+  },
+  "formal_positions_since_deployment": 1,
+  "first_natural_position": {
+    "sport": "football",
+    "league": "lal",
+    "opened_at_utc": "2026-11-29T14:24:14.766957+00:00",
+    "book_observed_at_utc": "2026-11-29T14:23:17.008000+00:00",
+    "kickoff_utc": "2026-11-29T15:15:00+00:00",
+    "amount_cny": "52.07",
+    "price_basis": "best_ask",
+    "entry_price": "0.6",
+    "best_ask_price": "0.6",
+    "best_ask_size": "1520.19",
+    "capacity_group": "sufficient",
+    "book_snapshot_sha256": "a6af67527a48bf042dfd679d21309d20c47e1a1238244fe1a84201a848c3b0a3",
+    "book_response_sha256": "a6aee4507b269554f866ba463ebec4809a6658a8f26adbae6f5cfcc4d1f2ea4d",
+    "batch_index": 32,
+    "wire_bytes": 109536,
+    "both_digests_recomputed": true,
+    "best_ask_price_size_and_capacity_recomputed": true
+  },
+  "status": "first_natural_position_verified"
+}
