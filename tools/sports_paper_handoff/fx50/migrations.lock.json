@@ -1,0 +1,13 @@
+{
+  "format": "sports-paper-migrations-v1",
+  "schema": "football_notify",
+  "migrations": [
+    {
+      "name": "20261129000000_existing_football_notify.sql",
+      "method": "adopt_existing",
+      "sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4",
+      "structure_sha256": "ecccb658c204a352ed864f80ad1a3c0514bc03903866f49b1e99d30a55cdbe30",
+      "after_dump_sha256": "5718a561266c2eb48efca2b8e5e0505a6643002f13ca313177e32cb8e759e4b4"
+    }
+  ]
+}
