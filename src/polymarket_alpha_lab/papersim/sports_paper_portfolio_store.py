@@ -7,11 +7,9 @@ LOCK_NAMESPACE = 1957521795
 
 
 def jsonb(value):
-    # psycopg is a project extra. Only database writes need its JSON adapter.
-    from psycopg.types.json import Jsonb
+    from .store_psycopg import jsonb as adapt_jsonb
 
-    return Jsonb(value)
-
+    return adapt_jsonb(value)
 
 
 def require_account_key(value):

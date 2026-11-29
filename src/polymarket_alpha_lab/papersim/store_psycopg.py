@@ -4740,3 +4740,10 @@ def read_pipeline_state(conn, *, evaluation_loader=None) -> dict:
         'basketball': basketball,
         'evaluation_candidates': tuple(evaluation_candidates),
     }
+
+
+def jsonb(value):
+    """Wrap a value for a JSONB parameter on an already-open PostgreSQL connection."""
+    from psycopg.types.json import Jsonb
+
+    return Jsonb(value)
