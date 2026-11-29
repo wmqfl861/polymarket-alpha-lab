@@ -1,0 +1,141 @@
+{
+  "checked_utc": "2026-11-29T00:40:21.085600+00:00",
+  "formal_code": {
+    "called_gate": "src/polymarket_alpha_lab/papersim/d1compare/frozenrun.py::execute_designated_chain",
+    "cli": "tools/d1_compare.py::command_run_frozen",
+    "default_executor_wired": false,
+    "refusal": "frozen_run_executor_not_wired"
+  },
+  "formal_day_credit": {
+    "confirmed": 0,
+    "new_qualified_days": 0,
+    "published_boundary": "docs/paper-sim/design/fx-44/2026-11-26-d1-authorization-and-execution.json",
+    "required": 7
+  },
+  "historical_case_credit": {
+    "existing_receipt": "docs/paper-sim/design/fx-40/evidence/2026-11-28-historical-backtest-crosswalk.json",
+    "required": 4,
+    "supported_cases": 0
+  },
+  "main_checkout_managed_status": "not_initialized",
+  "scope": "Current project source checkout, this user's named project timers and their entrypoint files, and the existing European independent research store. Other hosts/schedulers are unspecified.",
+  "source_commit": "6fe0cf9aba4db55a58f3767e90fa9ecb52f53141",
+  "study_checkout_commit": "94c8b30336fc3d3d913ce1dac0691224de453ebc",
+  "study_read_only_transaction": {
+    "all_command_events": 0,
+    "candidate_marks": 0,
+    "candidates": 0,
+    "registered_interval_snapshots": 0,
+    "registered_slot_snapshots": 0,
+    "study_document_snapshots": 516,
+    "successful_d1_interval_commands": 0,
+    "successful_d1_slot_commands": 0
+  },
+  "summary": {
+    "active_project_timers": 9,
+    "latest_trigger_today_utc": 9,
+    "listed_project_timers": 9,
+    "named_formal_targets": 0
+  },
+  "timers": {
+    "pal-euro-soccer-study.timer": {
+      "active": true,
+      "entry_role": "european_study",
+      "entry_script_count_scanned": 0,
+      "last_exit_status": 0,
+      "last_service_exit_utc": "2026-11-29T00:40:10+00:00",
+      "last_service_result": "success",
+      "last_service_start_utc": "2026-11-29T00:40:08+00:00",
+      "last_trigger_utc": "2026-11-29T00:40:08+00:00",
+      "named_formal_entrypoints_found": []
+    },
+    "pal-football-learning-admission.timer": {
+      "active": true,
+      "entry_role": "operating_sports",
+      "entry_script_count_scanned": 1,
+      "last_exit_status": 0,
+      "last_service_exit_utc": "2026-11-29T00:34:02+00:00",
+      "last_service_result": "success",
+      "last_service_start_utc": "2026-11-29T00:34:00+00:00",
+      "last_trigger_utc": "2026-11-29T00:34:00+00:00",
+      "named_formal_entrypoints_found": []
+    },
+    "pal-football-learning-evidence.timer": {
+      "active": true,
+      "entry_role": "operating_sports",
+      "entry_script_count_scanned": 1,
+      "last_exit_status": 0,
+      "last_service_exit_utc": "2026-11-29T00:40:14+00:00",
+      "last_service_result": "success",
+      "last_service_start_utc": "2026-11-29T00:40:12+00:00",
+      "last_trigger_utc": "2026-11-29T00:40:12+00:00",
+      "named_formal_entrypoints_found": []
+    },
+    "pal-football-learning-study.timer": {
+      "active": true,
+      "entry_role": "operating_sports",
+      "entry_script_count_scanned": 1,
+      "last_exit_status": 0,
+      "last_service_exit_utc": "2026-11-29T00:32:03+00:00",
+      "last_service_result": "success",
+      "last_service_start_utc": "2026-11-29T00:32:00+00:00",
+      "last_trigger_utc": "2026-11-29T00:32:00+00:00",
+      "named_formal_entrypoints_found": []
+    },
+    "pal-football-notify-scan.timer": {
+      "active": true,
+      "entry_role": "operating_sports",
+      "entry_script_count_scanned": 1,
+      "last_exit_status": 0,
+      "last_service_exit_utc": null,
+      "last_service_result": "success",
+      "last_service_start_utc": "2026-11-29T00:40:00+00:00",
+      "last_trigger_utc": "2026-11-29T00:40:00+00:00",
+      "named_formal_entrypoints_found": []
+    },
+    "pal-football-notify-tick.timer": {
+      "active": true,
+      "entry_role": "operating_sports",
+      "entry_script_count_scanned": 1,
+      "last_exit_status": 0,
+      "last_service_exit_utc": "2026-11-29T00:40:01+00:00",
+      "last_service_result": "success",
+      "last_service_start_utc": "2026-11-29T00:40:00+00:00",
+      "last_trigger_utc": "2026-11-29T00:40:00+00:00",
+      "named_formal_entrypoints_found": []
+    },
+    "pal-sports-paper-scan.timer": {
+      "active": true,
+      "entry_role": "operating_sports",
+      "entry_script_count_scanned": 1,
+      "last_exit_status": 0,
+      "last_service_exit_utc": "2026-11-29T00:38:28+00:00",
+      "last_service_result": "success",
+      "last_service_start_utc": "2026-11-29T00:38:00+00:00",
+      "last_trigger_utc": "2026-11-29T00:38:00+00:00",
+      "named_formal_entrypoints_found": []
+    },
+    "pal-sports-paper-settle.timer": {
+      "active": true,
+      "entry_role": "operating_sports",
+      "entry_script_count_scanned": 1,
+      "last_exit_status": 0,
+      "last_service_exit_utc": "2026-11-29T00:39:51+00:00",
+      "last_service_result": "success",
+      "last_service_start_utc": "2026-11-29T00:39:43+00:00",
+      "last_trigger_utc": "2026-11-29T00:39:43+00:00",
+      "named_formal_entrypoints_found": []
+    },
+    "pal-sports-paper-study.timer": {
+      "active": true,
+      "entry_role": "operating_sports",
+      "entry_script_count_scanned": 1,
+      "last_exit_status": 0,
+      "last_service_exit_utc": "2026-11-29T00:04:26+00:00",
+      "last_service_result": "success",
+      "last_service_start_utc": "2026-11-29T00:04:20+00:00",
+      "last_trigger_utc": "2026-11-29T00:04:20+00:00",
+      "named_formal_entrypoints_found": []
+    }
+  }
+}

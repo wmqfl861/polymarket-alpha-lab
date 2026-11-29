@@ -1,0 +1,229 @@
+{
+  "study_commit": "94c8b30336fc3d3d913ce1dac0691224de453ebc",
+  "observation_started_utc": "2026-11-29T00:38:45.855433+00:00",
+  "weeks": {
+    "2026-11-23": {
+      "scheduled": 0,
+      "fixtures": [],
+      "receipts": [
+        "0106ae29684d8814da1aecdebb59395a346df8be98dde357c37b0113962ad39f",
+        "1296254c305c762b2b88df50a1e305993453ebf324fa197d3029baa9d89ee2bb",
+        "257e523c30f556b420af33bf53453c690c36fb602b783c73450dbde29edeba2c",
+        "2af983f00bd6dd7d513a14c940aa54fd887e10db88ac25e4fdfec067bbcda961",
+        "3c520cbb2faf98d552c9e0602c0678fb325ef0ae4ec53d56511a3ef863dc45c0",
+        "53089a8c0101e787627fd81e690d6c13b0355511548974a750d551b97aeddb00",
+        "67881ecd064af96b718dd7e347d605bc75c44ff7e1d59c9dc3dc9848f66f7099",
+        "683a36bf1236dacd23a6527799ff70382e0bf162c22e5c103d72c2d86d081789",
+        "6996384ac0b03686f3d2191398af46164043bf9810f8c54d0c664c04bad66e18",
+        "69c3ccd41d5f8c866142d463907d385e9f4ae3aadba8b2d651255378fda058c8",
+        "73255967f993a7eb21ae4fdabf59ef8e7aeca0178fe432b74598dcdc43df6891",
+        "9baf878f07ea834fa6199b698d99d0bb0b2a1075dfe718c8c7cc67aba18b91c8",
+        "a3c96e6b4e37964d7e98ee76fe6e0207598df24a068f3fbd6d30b82cb7d21b17",
+        "aa949e4229d3c17e88410848aacd9523c1122e35e65d0972e09bad5ddddcbf34",
+        "ab2ccca8ce895588b26f411170681e4de604ec13c5c7782c727ee83adcd26436",
+        "ce88b6d82a22a3d291295c85ce212ecde9626a53febc0a686f854c0ae574cff8",
+        "e1da29b4a499407379cb6199a9aff876581dfeed3dca7900ab7ca239db97aea1",
+        "e597d48e272ac31edad1732ef037a20031f94a3fad9c99402e0600f43ee6082b",
+        "f905ca110ca7504f65b65642344c07245784614e47d6f914a343e927133964d3",
+        "fd8c3cee8fd081c17baff2cf5b777b16ef735b3eb66d6971f07a76ccd94da4d1"
+      ]
+    },
+    "2026-11-30": {
+      "scheduled": 9,
+      "fixtures": [
+        {
+          "fixture_id": "2006829",
+          "home_id": "541",
+          "away_id": "554",
+          "tip_utc": "2026-12-05T19:00:00+00:00"
+        },
+        {
+          "fixture_id": "2006830",
+          "home_id": "485",
+          "away_id": "551",
+          "tip_utc": "2026-12-05T15:00:00+00:00"
+        },
+        {
+          "fixture_id": "2006831",
+          "home_id": "433",
+          "away_id": "540",
+          "tip_utc": "2026-12-05T17:30:00+00:00"
+        },
+        {
+          "fixture_id": "2006832",
+          "home_id": "428",
+          "away_id": "413",
+          "tip_utc": "2026-12-06T14:00:00+00:00"
+        },
+        {
+          "fixture_id": "2006833",
+          "home_id": "422",
+          "away_id": "426",
+          "tip_utc": "2026-12-06T15:30:00+00:00"
+        },
+        {
+          "fixture_id": "2006834",
+          "home_id": "486",
+          "away_id": "415",
+          "tip_utc": "2026-12-06T17:00:00+00:00"
+        },
+        {
+          "fixture_id": "2006835",
+          "home_id": "430",
+          "away_id": "414",
+          "tip_utc": "2026-12-06T14:00:00+00:00"
+        },
+        {
+          "fixture_id": "2006836",
+          "home_id": "473",
+          "away_id": "483",
+          "tip_utc": "2026-12-06T14:00:00+00:00"
+        },
+        {
+          "fixture_id": "2006919",
+          "home_id": "426",
+          "away_id": "540",
+          "tip_utc": "2026-12-03T17:30:00+00:00"
+        }
+      ],
+      "receipts": [
+        "0106ae29684d8814da1aecdebb59395a346df8be98dde357c37b0113962ad39f",
+        "1296254c305c762b2b88df50a1e305993453ebf324fa197d3029baa9d89ee2bb",
+        "257e523c30f556b420af33bf53453c690c36fb602b783c73450dbde29edeba2c",
+        "2af983f00bd6dd7d513a14c940aa54fd887e10db88ac25e4fdfec067bbcda961",
+        "3c520cbb2faf98d552c9e0602c0678fb325ef0ae4ec53d56511a3ef863dc45c0",
+        "53089a8c0101e787627fd81e690d6c13b0355511548974a750d551b97aeddb00",
+        "67881ecd064af96b718dd7e347d605bc75c44ff7e1d59c9dc3dc9848f66f7099",
+        "683a36bf1236dacd23a6527799ff70382e0bf162c22e5c103d72c2d86d081789",
+        "6996384ac0b03686f3d2191398af46164043bf9810f8c54d0c664c04bad66e18",
+        "69c3ccd41d5f8c866142d463907d385e9f4ae3aadba8b2d651255378fda058c8",
+        "73255967f993a7eb21ae4fdabf59ef8e7aeca0178fe432b74598dcdc43df6891",
+        "9baf878f07ea834fa6199b698d99d0bb0b2a1075dfe718c8c7cc67aba18b91c8",
+        "a3c96e6b4e37964d7e98ee76fe6e0207598df24a068f3fbd6d30b82cb7d21b17",
+        "aa949e4229d3c17e88410848aacd9523c1122e35e65d0972e09bad5ddddcbf34",
+        "ab2ccca8ce895588b26f411170681e4de604ec13c5c7782c727ee83adcd26436",
+        "ce88b6d82a22a3d291295c85ce212ecde9626a53febc0a686f854c0ae574cff8",
+        "e1da29b4a499407379cb6199a9aff876581dfeed3dca7900ab7ca239db97aea1",
+        "e597d48e272ac31edad1732ef037a20031f94a3fad9c99402e0600f43ee6082b",
+        "f905ca110ca7504f65b65642344c07245784614e47d6f914a343e927133964d3",
+        "fd8c3cee8fd081c17baff2cf5b777b16ef735b3eb66d6971f07a76ccd94da4d1"
+      ]
+    },
+    "2026-12-07": {
+      "scheduled": 1,
+      "fixtures": [
+        {
+          "fixture_id": "2006837",
+          "home_id": "418",
+          "away_id": "420",
+          "tip_utc": "2026-12-07T19:00:00+00:00"
+        }
+      ],
+      "receipts": [
+        "0106ae29684d8814da1aecdebb59395a346df8be98dde357c37b0113962ad39f",
+        "1296254c305c762b2b88df50a1e305993453ebf324fa197d3029baa9d89ee2bb",
+        "257e523c30f556b420af33bf53453c690c36fb602b783c73450dbde29edeba2c",
+        "2af983f00bd6dd7d513a14c940aa54fd887e10db88ac25e4fdfec067bbcda961",
+        "3c520cbb2faf98d552c9e0602c0678fb325ef0ae4ec53d56511a3ef863dc45c0",
+        "53089a8c0101e787627fd81e690d6c13b0355511548974a750d551b97aeddb00",
+        "67881ecd064af96b718dd7e347d605bc75c44ff7e1d59c9dc3dc9848f66f7099",
+        "683a36bf1236dacd23a6527799ff70382e0bf162c22e5c103d72c2d86d081789",
+        "6996384ac0b03686f3d2191398af46164043bf9810f8c54d0c664c04bad66e18",
+        "69c3ccd41d5f8c866142d463907d385e9f4ae3aadba8b2d651255378fda058c8",
+        "73255967f993a7eb21ae4fdabf59ef8e7aeca0178fe432b74598dcdc43df6891",
+        "9baf878f07ea834fa6199b698d99d0bb0b2a1075dfe718c8c7cc67aba18b91c8",
+        "a3c96e6b4e37964d7e98ee76fe6e0207598df24a068f3fbd6d30b82cb7d21b17",
+        "aa949e4229d3c17e88410848aacd9523c1122e35e65d0972e09bad5ddddcbf34",
+        "ab2ccca8ce895588b26f411170681e4de604ec13c5c7782c727ee83adcd26436",
+        "ce88b6d82a22a3d291295c85ce212ecde9626a53febc0a686f854c0ae574cff8",
+        "e1da29b4a499407379cb6199a9aff876581dfeed3dca7900ab7ca239db97aea1",
+        "e597d48e272ac31edad1732ef037a20031f94a3fad9c99402e0600f43ee6082b",
+        "f905ca110ca7504f65b65642344c07245784614e47d6f914a343e927133964d3",
+        "fd8c3cee8fd081c17baff2cf5b777b16ef735b3eb66d6971f07a76ccd94da4d1"
+      ]
+    }
+  },
+  "receipts": {
+    "aa949e4229d3c17e88410848aacd9523c1122e35e65d0972e09bad5ddddcbf34": {
+      "content_sha256": "c8f60539f91d1ea141c2ccfd5b27701cb1956b56152b9672c5688d7159c363e0",
+      "content_bytes": 302137
+    },
+    "ce88b6d82a22a3d291295c85ce212ecde9626a53febc0a686f854c0ae574cff8": {
+      "content_sha256": "ca8afd43b6a44bbe9311c61240236b3fd29f6fce784385730dbeaffe453c8422",
+      "content_bytes": 91649
+    },
+    "e597d48e272ac31edad1732ef037a20031f94a3fad9c99402e0600f43ee6082b": {
+      "content_sha256": "9691ad489a7773173bf3d8e6e3235bb6f367695d66facb33377486f8d689530c",
+      "content_bytes": 566746
+    },
+    "53089a8c0101e787627fd81e690d6c13b0355511548974a750d551b97aeddb00": {
+      "content_sha256": "4ddc49592bd42d4a96141989f163644aa5b8fbd6d5115fbba0e0c0071e623de8",
+      "content_bytes": 552410
+    },
+    "9baf878f07ea834fa6199b698d99d0bb0b2a1075dfe718c8c7cc67aba18b91c8": {
+      "content_sha256": "691a438c7fca650dcfdb25491333232b1c959914475aeff46013cef2a43a8811",
+      "content_bytes": 578973
+    },
+    "3c520cbb2faf98d552c9e0602c0678fb325ef0ae4ec53d56511a3ef863dc45c0": {
+      "content_sha256": "87faa0094a83f1f31abe13616603c0f9f47de9879c9c54dd5eeb7c316f3eab73",
+      "content_bytes": 586769
+    },
+    "fd8c3cee8fd081c17baff2cf5b777b16ef735b3eb66d6971f07a76ccd94da4d1": {
+      "content_sha256": "fc4e35614c4f246c8968d90201263e66e14f21c8e23ba2962aaf8bf98b7df12e",
+      "content_bytes": 530932
+    },
+    "2af983f00bd6dd7d513a14c940aa54fd887e10db88ac25e4fdfec067bbcda961": {
+      "content_sha256": "c2795fb9fbdb89690171a990b2a14ffeb197cee7f8e0e490d01df85b6675963c",
+      "content_bytes": 583608
+    },
+    "6996384ac0b03686f3d2191398af46164043bf9810f8c54d0c664c04bad66e18": {
+      "content_sha256": "00a9235078014fdbeb6fe05c04278230287997f7e8b1f13ed52acb15c7fefc23",
+      "content_bytes": 582147
+    },
+    "73255967f993a7eb21ae4fdabf59ef8e7aeca0178fe432b74598dcdc43df6891": {
+      "content_sha256": "0f54b213744fcecaa302612aaea4536df0ba59edba5e450c0ea5d28ac937eab2",
+      "content_bytes": 516218
+    },
+    "a3c96e6b4e37964d7e98ee76fe6e0207598df24a068f3fbd6d30b82cb7d21b17": {
+      "content_sha256": "0e66e237235edc59eda38dbac5f0312866f61434f44a270365253b7068c3a812",
+      "content_bytes": 564264
+    },
+    "69c3ccd41d5f8c866142d463907d385e9f4ae3aadba8b2d651255378fda058c8": {
+      "content_sha256": "8a960ff7d1798a2f2e9c6144baad39d307df7277c8fa2bab8793a5c79ba2f996",
+      "content_bytes": 565565
+    },
+    "f905ca110ca7504f65b65642344c07245784614e47d6f914a343e927133964d3": {
+      "content_sha256": "8b1c9d8368528467cdee378c05497acddf7db7263a1f1c81ab301604553d60d0",
+      "content_bytes": 537903
+    },
+    "0106ae29684d8814da1aecdebb59395a346df8be98dde357c37b0113962ad39f": {
+      "content_sha256": "7cdbc069a7b1f9383a5cc283143d806a0be79208a89064a77a585b653057fc49",
+      "content_bytes": 537461
+    },
+    "e1da29b4a499407379cb6199a9aff876581dfeed3dca7900ab7ca239db97aea1": {
+      "content_sha256": "c2108a761334d7c6da122c6b152e9f0cf4e8ad21f488f721749ac5053b48e568",
+      "content_bytes": 543515
+    },
+    "1296254c305c762b2b88df50a1e305993453ebf324fa197d3029baa9d89ee2bb": {
+      "content_sha256": "115c0e31794ecfbae236b8fdb933057e489ab60bc3072e340a92994de1bb6661",
+      "content_bytes": 595897
+    },
+    "683a36bf1236dacd23a6527799ff70382e0bf162c22e5c103d72c2d86d081789": {
+      "content_sha256": "52ba7bf38dad9ccaa3613a8a1c3a5958153cb4623cd0b5305d624cbd944aaef7",
+      "content_bytes": 536764
+    },
+    "67881ecd064af96b718dd7e347d605bc75c44ff7e1d59c9dc3dc9848f66f7099": {
+      "content_sha256": "590c993f26db796e47ad82f1a27dc4eccf1f303b79523f45f6f2722e0ef59de0",
+      "content_bytes": 576018
+    },
+    "257e523c30f556b420af33bf53453c690c36fb602b783c73450dbde29edeba2c": {
+      "content_sha256": "2cf1c83a1d40635d71d40993164e50b52153b3eeadcd693385f31b1e841ca47d",
+      "content_bytes": 568782
+    },
+    "ab2ccca8ce895588b26f411170681e4de604ec13c5c7782c727ee83adcd26436": {
+      "content_sha256": "81bca2c84c98311dc662b847b2121d9433e793ca2fbb27fa0b8f136f68b44bb0",
+      "content_bytes": 571705
+    }
+  },
+  "observation_ended_utc": "2026-11-29T00:39:25.787317+00:00"
+}
