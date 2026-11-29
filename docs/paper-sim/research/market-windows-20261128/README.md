@@ -66,6 +66,13 @@
 
 11 月 29 日的部分周覆盖表取得 31 个独立赛程分母，合计应采 1,046 场。首发后、前向和收盘分别有 43、139、142 场收到同批盘口，其中 16、16、13 场当窗齐全。以同一场为单位核对，9 场三窗均齐全。[逐联赛覆盖表](coverage-2026-W48-update-20261129.md) · [原件复算](coverage-2026-W48-update-20261129-verification.json)
 
+从保有原件的独立研究库逐场复算上表。命令只读登记的请求回执和固定截点之前的窗口，从原始赛程重建分母，按比赛身份、双方球队和 UTC 开球时间核对每个窗口，以当时封存的同批齐全判定计数，并重算盘口原文 SHA-256。实测复现了 31 行，核对 139 份日程回执及 319 份不同的盘口原文。
+
+```bash
+PYTHONPATH=src .venv/bin/python docs/paper-sim/research/market-windows-20261128/verify_partial_week.py \
+  --study-root "$study_checkout" --runtime-scripts "$PAL_OPERATING_SPORTS_SCRIPTS"
+```
+
 ## 两个完整周的验收
 
 把两个已封存 UTC 周的 `operating.py archive` 输出按时间顺序传给下列命令。也可将 `--archives` 和两个文件名换成 `--study-root "$study_checkout"`，直接只读复算。结果逐联赛、逐周列出独立分母、三窗均齐全场数和是否达到 90%。退出码 0 表示两个完整周均达标，1 表示存在缺口或尚未达标，2 表示输入或读取错误。2026-11-29 的首次读回为 `INSUFFICIENT_EVIDENCE`，两个完整周均尚未结束。[首次验收读回](two-week-assessment-20261129.json)
