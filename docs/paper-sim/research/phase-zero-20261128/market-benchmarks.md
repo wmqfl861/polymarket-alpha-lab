@@ -86,3 +86,21 @@ Bet365 在大小 2.5 的 998 场原样本中全部有双方收盘赔率。在胜
 PYTHONPATH=src python3 -m tools.analysis.sports_bookmaker_coverage "$CSV_DIR" |
   cmp - docs/paper-sim/research/phase-zero-20261128/single-company-coverage.json
 ```
+
+## Bet365 同场评分和实测水差
+
+在 Bet365 有全部方向的比赛上，对其赔率按前文相同的幂次法去水。模型、平均市场和 Bet365 都使用同一场的原预测和终场赛果。大小 2.5 的 998 场齐全，胜平负 1,098 场的结果仅适用于具备报价的子样本。Brier 越小越好。[逐联赛 Brier、对数损失、校准斜率与标准误](bet365-scores.json)
+
+| 盘口 | Bet365 齐全／原样本 | 原模型 Brier | 平均市场 Brier | Bet365 Brier | 原模型 − Bet365 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 胜平负 | 1,098／1,225 | 0.60470 | 0.56990 | 0.57007 | +0.03463 |
+| 大小 2.5 | 998／998 | 0.24749 | 0.24297 | 0.24264 | +0.00485 |
+
+Bet365 的主胜、平、客胜和大 2.5 校准斜率分别为 1.040、1.096、1.136 和 0.995，距理想值 1 的有符号差分别为 +0.040、+0.096、+0.136 和 −0.005。原模型在两个同场样本上的 Brier 均较高。
+
+水差取一家公司的同场各方向十进制赔率倒数之和减一，再按比赛等权取平均。在两家公司都齐全的 454 场胜平负上，Bet365 的平均水差为 7.52%，Pinnacle 为 3.71%。在都齐全的 387 场大小球上，二者分别为 5.74% 和 3.56%。这两组原文均支持 Pinnacle 在共同样本中水差较小。每家公司逐场最后收价的时刻仍缺独立原件。[双方同场数、分母及原始文件哈希](bet365-scores.json)
+
+```bash
+PYTHONPATH=src python3 -m tools.analysis.sports_bookmaker_coverage "$CSV_DIR" --bet365-scores |
+  cmp - docs/paper-sim/research/phase-zero-20261128/bet365-scores.json
+```

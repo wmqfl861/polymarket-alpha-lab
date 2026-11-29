@@ -1,0 +1,691 @@
+{
+  "benchmarks": {
+    "all": {
+      "match_winner": {
+        "bet365_mean_overround": 0.07777668339012331,
+        "bet365_n": 1098,
+        "common_bet365_mean_overround": 0.07515730927101259,
+        "common_pinnacle_mean_overround": 0.03713764507660713,
+        "common_with_pinnacle_n": 454,
+        "published_n": 1225,
+        "scores": {
+          "average_proportional": {
+            "brier": 0.5698961147470191,
+            "calibration": [
+              {
+                "slope": 1.183737813857915,
+                "slope_minus_one": 0.1837378138579151,
+                "standard_error": 0.09541283450834791
+              },
+              {
+                "slope": 1.4593181821454437,
+                "slope_minus_one": 0.45931818214544373,
+                "standard_error": 0.2869586639862848
+              },
+              {
+                "slope": 1.2927462592612193,
+                "slope_minus_one": 0.29274625926121933,
+                "standard_error": 0.10261894613473663
+              }
+            ],
+            "log_loss": 0.9580040904328067
+          },
+          "bet365_power": {
+            "brier": 0.5700730105602411,
+            "calibration": [
+              {
+                "slope": 1.0395038112949313,
+                "slope_minus_one": 0.0395038112949313,
+                "standard_error": 0.0844375803772614
+              },
+              {
+                "slope": 1.0963293817000659,
+                "slope_minus_one": 0.09632938170006589,
+                "standard_error": 0.22785199948435061
+              },
+              {
+                "slope": 1.1359108364058534,
+                "slope_minus_one": 0.13591083640585344,
+                "standard_error": 0.09128048309322953
+              }
+            ],
+            "log_loss": 0.9575401447375419
+          },
+          "model": {
+            "brier": 0.604701110773009,
+            "calibration": [
+              {
+                "slope": 1.5744878759478655,
+                "slope_minus_one": 0.5744878759478655,
+                "standard_error": 0.150595419354842
+              },
+              {
+                "slope": 1.1512040940808375,
+                "slope_minus_one": 0.15120409408083746,
+                "standard_error": 0.4837055097895366
+              },
+              {
+                "slope": 1.6666361854148621,
+                "slope_minus_one": 0.6666361854148621,
+                "standard_error": 0.15712234032422273
+              }
+            ],
+            "log_loss": 1.010756614946831
+          }
+        }
+      },
+      "total_2_5": {
+        "bet365_mean_overround": 0.056770700493326436,
+        "bet365_n": 998,
+        "common_bet365_mean_overround": 0.057367560221988786,
+        "common_pinnacle_mean_overround": 0.03555116115308165,
+        "common_with_pinnacle_n": 387,
+        "published_n": 998,
+        "scores": {
+          "average_proportional": {
+            "brier": 0.24296584932981807,
+            "calibration": [
+              {
+                "slope": 1.1171187383546166,
+                "slope_minus_one": 0.11711873835461661,
+                "standard_error": 0.21351237457141437
+              }
+            ],
+            "log_loss": 0.6787800272194718
+          },
+          "bet365_power": {
+            "brier": 0.24264101491032236,
+            "calibration": [
+              {
+                "slope": 0.995272835918143,
+                "slope_minus_one": -0.004727164081857027,
+                "standard_error": 0.18604101783106858
+              }
+            ],
+            "log_loss": 0.6779632459788795
+          },
+          "model": {
+            "brier": 0.24748753502427565,
+            "calibration": [
+              {
+                "slope": 0.7130085191699129,
+                "slope_minus_one": -0.2869914808300871,
+                "standard_error": 0.21352827301841676
+              }
+            ],
+            "log_loss": 0.6880866491595835
+          }
+        }
+      }
+    },
+    "bel1": {
+      "match_winner": {
+        "bet365_mean_overround": 0.07717597718621035,
+        "bet365_n": 228,
+        "common_bet365_mean_overround": 0.07064329092978133,
+        "common_pinnacle_mean_overround": 0.03719594281802653,
+        "common_with_pinnacle_n": 84,
+        "published_n": 228,
+        "scores": {
+          "average_proportional": {
+            "brier": 0.614851292744274,
+            "calibration": [
+              {
+                "slope": 1.2836056044946973,
+                "slope_minus_one": 0.2836056044946973,
+                "standard_error": 0.2623104467071427
+              },
+              {
+                "slope": 2.5673831390049844,
+                "slope_minus_one": 1.5673831390049844,
+                "standard_error": 1.0040776188905172
+              },
+              {
+                "slope": 0.841191781624806,
+                "slope_minus_one": -0.158808218375194,
+                "standard_error": 0.24588528656532235
+              }
+            ],
+            "log_loss": 1.0259957581722445
+          },
+          "bet365_power": {
+            "brier": 0.6168491027622562,
+            "calibration": [
+              {
+                "slope": 1.169417790135324,
+                "slope_minus_one": 0.169417790135324,
+                "standard_error": 0.24287649459346045
+              },
+              {
+                "slope": 2.1363628257769247,
+                "slope_minus_one": 1.1363628257769247,
+                "standard_error": 0.893366920592983
+              },
+              {
+                "slope": 0.7633392421314371,
+                "slope_minus_one": -0.2366607578685629,
+                "standard_error": 0.22652962723447245
+              }
+            ],
+            "log_loss": 1.0290988518162458
+          },
+          "model": {
+            "brier": 0.6393528768003094,
+            "calibration": [
+              {
+                "slope": 1.6350453501105968,
+                "slope_minus_one": 0.6350453501105968,
+                "standard_error": 0.4095090857397799
+              },
+              {
+                "slope": 1.7390204447111541,
+                "slope_minus_one": 0.7390204447111541,
+                "standard_error": 1.0683713668594832
+              },
+              {
+                "slope": 0.9573654988240807,
+                "slope_minus_one": -0.04263450117591927,
+                "standard_error": 0.40601580538208365
+              }
+            ],
+            "log_loss": 1.0628257404467831
+          }
+        }
+      },
+      "total_2_5": {
+        "bet365_mean_overround": 0.05905205560354738,
+        "bet365_n": 228,
+        "common_bet365_mean_overround": 0.05934809125548511,
+        "common_pinnacle_mean_overround": 0.03525470492441799,
+        "common_with_pinnacle_n": 84,
+        "published_n": 228,
+        "scores": {
+          "average_proportional": {
+            "brier": 0.2492729800876313,
+            "calibration": [
+              {
+                "slope": 1.0042656338570481,
+                "slope_minus_one": 0.004265633857048146,
+                "standard_error": 0.5490387909428806
+              }
+            ],
+            "log_loss": 0.6916634369054284
+          },
+          "bet365_power": {
+            "brier": 0.24944781265787547,
+            "calibration": [
+              {
+                "slope": 0.895686571045043,
+                "slope_minus_one": -0.10431342895495699,
+                "standard_error": 0.4777640833168151
+              }
+            ],
+            "log_loss": 0.6920046782253078
+          },
+          "model": {
+            "brier": 0.24822292481652505,
+            "calibration": [
+              {
+                "slope": 0.5943398321470834,
+                "slope_minus_one": -0.4056601678529166,
+                "standard_error": 0.382484842211549
+              }
+            ],
+            "log_loss": 0.689117439729504
+          }
+        }
+      }
+    },
+    "nor": {
+      "match_winner": {
+        "bet365_mean_overround": 0.06505563852277048,
+        "bet365_n": 100,
+        "common_bet365_mean_overround": 0.06452583992460766,
+        "common_pinnacle_mean_overround": 0.03660786229145798,
+        "common_with_pinnacle_n": 67,
+        "published_n": 227,
+        "scores": {
+          "average_proportional": {
+            "brier": 0.505345401457604,
+            "calibration": [
+              {
+                "slope": 1.3328855284301977,
+                "slope_minus_one": 0.3328855284301977,
+                "standard_error": 0.31622830433356613
+              },
+              {
+                "slope": 4.145028304093495,
+                "slope_minus_one": 3.145028304093495,
+                "standard_error": 1.707941995138339
+              },
+              {
+                "slope": 1.4664870976813238,
+                "slope_minus_one": 0.4664870976813238,
+                "standard_error": 0.3464256190064366
+              }
+            ],
+            "log_loss": 0.8685073346567033
+          },
+          "bet365_power": {
+            "brier": 0.49869964282518303,
+            "calibration": [
+              {
+                "slope": 1.2080958843379408,
+                "slope_minus_one": 0.2080958843379408,
+                "standard_error": 0.28688775733641164
+              },
+              {
+                "slope": 3.216106634185754,
+                "slope_minus_one": 2.216106634185754,
+                "standard_error": 1.3629140667000454
+              },
+              {
+                "slope": 1.3508730015193766,
+                "slope_minus_one": 0.3508730015193766,
+                "standard_error": 0.3183574527130452
+              }
+            ],
+            "log_loss": 0.8569674235022421
+          },
+          "model": {
+            "brier": 0.5656322208376597,
+            "calibration": [
+              {
+                "slope": 2.426628746723089,
+                "slope_minus_one": 1.4266287467230891,
+                "standard_error": 0.6203746908262774
+              },
+              {
+                "slope": 6.140447910595546,
+                "slope_minus_one": 5.140447910595546,
+                "standard_error": 3.325548328472342
+              },
+              {
+                "slope": 2.4813108741068546,
+                "slope_minus_one": 1.4813108741068546,
+                "standard_error": 0.6791530334999345
+              }
+            ],
+            "log_loss": 0.9548701323774896
+          }
+        }
+      },
+      "total_2_5": {
+        "bet365_mean_overround": null,
+        "bet365_n": 0,
+        "common_bet365_mean_overround": null,
+        "common_pinnacle_mean_overround": null,
+        "common_with_pinnacle_n": 0,
+        "published_n": 0,
+        "scores": {
+          "average_proportional": null,
+          "bet365_power": null,
+          "model": null
+        }
+      }
+    },
+    "por": {
+      "match_winner": {
+        "bet365_mean_overround": 0.07990481851705333,
+        "bet365_n": 295,
+        "common_bet365_mean_overround": 0.07879782020429058,
+        "common_pinnacle_mean_overround": 0.03651224472572506,
+        "common_with_pinnacle_n": 142,
+        "published_n": 295,
+        "scores": {
+          "average_proportional": {
+            "brier": 0.5383780373063343,
+            "calibration": [
+              {
+                "slope": 1.2617049525598019,
+                "slope_minus_one": 0.26170495255980186,
+                "standard_error": 0.1712334599767105
+              },
+              {
+                "slope": 1.2988276245826809,
+                "slope_minus_one": 0.29882762458268086,
+                "standard_error": 0.429477891874283
+              },
+              {
+                "slope": 1.3041879627474462,
+                "slope_minus_one": 0.3041879627474462,
+                "standard_error": 0.17624532744461968
+              }
+            ],
+            "log_loss": 0.9104026595045797
+          },
+          "bet365_power": {
+            "brier": 0.5378688303489846,
+            "calibration": [
+              {
+                "slope": 1.0813593361079703,
+                "slope_minus_one": 0.0813593361079703,
+                "standard_error": 0.14812765255492555
+              },
+              {
+                "slope": 0.9680772378317285,
+                "slope_minus_one": -0.0319227621682715,
+                "standard_error": 0.3308646143878383
+              },
+              {
+                "slope": 1.125037062165069,
+                "slope_minus_one": 0.12503706216506894,
+                "standard_error": 0.1540637055834759
+              }
+            ],
+            "log_loss": 0.9086856383154097
+          },
+          "model": {
+            "brier": 0.5807427629505169,
+            "calibration": [
+              {
+                "slope": 1.79306866362017,
+                "slope_minus_one": 0.79306866362017,
+                "standard_error": 0.2701932851192274
+              },
+              {
+                "slope": 1.3125914098937332,
+                "slope_minus_one": 0.31259140989373324,
+                "standard_error": 0.8686737641599958
+              },
+              {
+                "slope": 1.9451543962388353,
+                "slope_minus_one": 0.9451543962388353,
+                "standard_error": 0.2882538770516265
+              }
+            ],
+            "log_loss": 0.9754395988793049
+          }
+        }
+      },
+      "total_2_5": {
+        "bet365_mean_overround": 0.05756634239558078,
+        "bet365_n": 295,
+        "common_bet365_mean_overround": 0.05795239700014346,
+        "common_pinnacle_mean_overround": 0.035793957204925494,
+        "common_with_pinnacle_n": 142,
+        "published_n": 295,
+        "scores": {
+          "average_proportional": {
+            "brier": 0.2406979452011401,
+            "calibration": [
+              {
+                "slope": 1.165908608988117,
+                "slope_minus_one": 0.165908608988117,
+                "standard_error": 0.3434103023872213
+              }
+            ],
+            "log_loss": 0.6741027704077384
+          },
+          "bet365_power": {
+            "brier": 0.23969633407718868,
+            "calibration": [
+              {
+                "slope": 1.0638307190816625,
+                "slope_minus_one": 0.06383071908166249,
+                "standard_error": 0.2986617565742386
+              }
+            ],
+            "log_loss": 0.671727863136249
+          },
+          "model": {
+            "brier": 0.243705252841809,
+            "calibration": [
+              {
+                "slope": 1.2649984961742746,
+                "slope_minus_one": 0.2649984961742746,
+                "standard_error": 0.4263209473529018
+              }
+            ],
+            "log_loss": 0.6805387766539331
+          }
+        }
+      }
+    },
+    "scop": {
+      "match_winner": {
+        "bet365_mean_overround": 0.0782722232204685,
+        "bet365_n": 187,
+        "common_bet365_mean_overround": 0.07523984789814288,
+        "common_pinnacle_mean_overround": 0.03874257787499524,
+        "common_with_pinnacle_n": 44,
+        "published_n": 187,
+        "scores": {
+          "average_proportional": {
+            "brier": 0.5758461067190114,
+            "calibration": [
+              {
+                "slope": 1.0202164654348094,
+                "slope_minus_one": 0.020216465434809372,
+                "standard_error": 0.20628846332817663
+              },
+              {
+                "slope": 1.256606757709561,
+                "slope_minus_one": 0.256606757709561,
+                "standard_error": 0.6869765084575036
+              },
+              {
+                "slope": 1.1889326260090765,
+                "slope_minus_one": 0.18893262600907645,
+                "standard_error": 0.2387737525993633
+              }
+            ],
+            "log_loss": 0.967462562486309
+          },
+          "bet365_power": {
+            "brier": 0.5772736700547174,
+            "calibration": [
+              {
+                "slope": 0.9086237513620167,
+                "slope_minus_one": -0.09137624863798333,
+                "standard_error": 0.18271747968010557
+              },
+              {
+                "slope": 1.0099231348312987,
+                "slope_minus_one": 0.009923134831298697,
+                "standard_error": 0.5538690879658693
+              },
+              {
+                "slope": 1.0382608299509841,
+                "slope_minus_one": 0.03826082995098412,
+                "standard_error": 0.2108035935172602
+              }
+            ],
+            "log_loss": 0.9683403278129176
+          },
+          "model": {
+            "brier": 0.601051728377951,
+            "calibration": [
+              {
+                "slope": 1.5006247175071175,
+                "slope_minus_one": 0.5006247175071175,
+                "standard_error": 0.34403017959382537
+              },
+              {
+                "slope": 1.391972912350108,
+                "slope_minus_one": 0.3919729123501079,
+                "standard_error": 1.1482624142695548
+              },
+              {
+                "slope": 1.3756924722056105,
+                "slope_minus_one": 0.37569247220561053,
+                "standard_error": 0.3661711503465209
+              }
+            ],
+            "log_loss": 1.006774758911009
+          }
+        }
+      },
+      "total_2_5": {
+        "bet365_mean_overround": 0.04910986925711647,
+        "bet365_n": 187,
+        "common_bet365_mean_overround": 0.04766224847367429,
+        "common_pinnacle_mean_overround": 0.03590099162910854,
+        "common_with_pinnacle_n": 44,
+        "published_n": 187,
+        "scores": {
+          "average_proportional": {
+            "brier": 0.25173328781903925,
+            "calibration": [
+              {
+                "slope": 0.4818969622474839,
+                "slope_minus_one": -0.5181030377525161,
+                "standard_error": 0.5693835437969879
+              }
+            ],
+            "log_loss": 0.6970063638454688
+          },
+          "bet365_power": {
+            "brier": 0.25275660777722986,
+            "calibration": [
+              {
+                "slope": 0.4128737304881417,
+                "slope_minus_one": -0.5871262695118583,
+                "standard_error": 0.4946023190550306
+              }
+            ],
+            "log_loss": 0.6992854802735384
+          },
+          "model": {
+            "brier": 0.24878063618667745,
+            "calibration": [
+              {
+                "slope": 1.1398210049271658,
+                "slope_minus_one": 0.13982100492716576,
+                "standard_error": 0.6765101976163043
+              }
+            ],
+            "log_loss": 0.6907931247687349
+          }
+        }
+      }
+    },
+    "tur": {
+      "match_winner": {
+        "bet365_mean_overround": 0.08016765453772234,
+        "bet365_n": 288,
+        "common_bet365_mean_overround": 0.08003681127745149,
+        "common_pinnacle_mean_overround": 0.03755463860670916,
+        "common_with_pinnacle_n": 117,
+        "published_n": 288,
+        "scores": {
+          "average_proportional": {
+            "brier": 0.585140819926904,
+            "calibration": [
+              {
+                "slope": 1.0947852729895642,
+                "slope_minus_one": 0.09478527298956418,
+                "standard_error": 0.19363336055715227
+              },
+              {
+                "slope": 0.8477250513619357,
+                "slope_minus_one": -0.15227494863806434,
+                "standard_error": 0.566229835794833
+              },
+              {
+                "slope": 1.6945667103655446,
+                "slope_minus_one": 0.6945667103655446,
+                "standard_error": 0.2435102828495944
+              }
+            ],
+            "log_loss": 0.9778695875954474
+          },
+          "bet365_power": {
+            "brier": 0.5861358494085046,
+            "calibration": [
+              {
+                "slope": 0.9584492097271573,
+                "slope_minus_one": -0.0415507902728427,
+                "standard_error": 0.16975061751451354
+              },
+              {
+                "slope": 0.6610390448788722,
+                "slope_minus_one": -0.3389609551211278,
+                "standard_error": 0.44237467407624226
+              },
+              {
+                "slope": 1.4663394302987316,
+                "slope_minus_one": 0.4663394302987316,
+                "standard_error": 0.2137889075658515
+              }
+            ],
+            "log_loss": 0.9788399088660812
+          },
+          "model": {
+            "brier": 0.6177442824911392,
+            "calibration": [
+              {
+                "slope": 1.2331315086733992,
+                "slope_minus_one": 0.23313150867339916,
+                "standard_error": 0.29250862466481437
+              },
+              {
+                "slope": -0.43504851572894054,
+                "slope_minus_one": -1.4350485157289405,
+                "standard_error": 1.0939127334441408
+              },
+              {
+                "slope": 1.9515977867045884,
+                "slope_minus_one": 0.9515977867045884,
+                "standard_error": 0.3257948241363973
+              }
+            ],
+            "log_loss": 1.02770110960504
+          }
+        }
+      },
+      "total_2_5": {
+        "bet365_mean_overround": 0.059123867558867595,
+        "bet365_n": 288,
+        "common_bet365_mean_overround": 0.05888569943236641,
+        "common_pinnacle_mean_overround": 0.035337765793258896,
+        "common_with_pinnacle_n": 117,
+        "published_n": 288,
+        "scores": {
+          "average_proportional": {
+            "brier": 0.23460298442597852,
+            "calibration": [
+              {
+                "slope": 1.9920832105518158,
+                "slope_minus_one": 0.9920832105518158,
+                "standard_error": 0.4535321501030454
+              }
+            ],
+            "log_loss": 0.6615371397264227
+          },
+          "bet365_power": {
+            "brier": 0.2337004423173384,
+            "calibration": [
+              {
+                "slope": 1.6994058219687735,
+                "slope_minus_one": 0.6994058219687735,
+                "standard_error": 0.3924201681440048
+              }
+            ],
+            "log_loss": 0.6593894042194669
+          },
+          "model": {
+            "brier": 0.2499399463222814,
+            "calibration": [
+              {
+                "slope": 0.3468534748449508,
+                "slope_minus_one": -0.6531465251550492,
+                "standard_error": 0.4446492526735471
+              }
+            ],
+            "log_loss": 0.6932446047162278
+          }
+        }
+      }
+    }
+  },
+  "csv_source_sha256": {
+    "csv-B1": "7ba1d75b2f23ab6bf36952fa61b62e80905e2d38fa059ad389106772aebaf481",
+    "csv-NOR": "643eacb3da88b752a297267a09230adbe9b72d17249b5141e01a783426f17e9d",
+    "csv-P1": "f1353dc7404bfa0d27daa3ca6c164bb450ec20558ee02fffb7160fae182213dc",
+    "csv-SC0": "be3c45e08f09a327e3fd5289dd0b362b200f430ed5845cb18df1aca7e3ced2ee",
+    "csv-T1": "d35e97d42b53ca870b13683da3998aa2758eeb43280fbe71d5d935bae47cdd23"
+  },
+  "fixtures_sha256": "cfd2aefebec960fe2c8adf2e94a894e7d91b9b0bee779b2f1af77d4fc252318e",
+  "pinnacle_extract_sha256": "966dc5c96ba29c43c12e6a2124dd668f6b91fd449c04058aeac0dc2e28bc9c24"
+}

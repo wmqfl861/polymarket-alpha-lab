@@ -1,0 +1,107 @@
+{
+  "common_checkout": "04bd76b793133aeae1fa7f1b51ab7d49f07d0bdb",
+  "completed_rounds": 85,
+  "cutoff_boundary_round": {
+    "completed_at": "2026-11-29T13:20:08.383603+00:00",
+    "displayed_count": 0,
+    "member_count": 6,
+    "reason": "no_current_paper"
+  },
+  "cutover_completed_utc": "2026-11-29T11:35:29.843083+00:00",
+  "decisions_by_sport": [
+    {
+      "coverage": "window_not_evaluated",
+      "n": 2,
+      "outcome": "advance",
+      "reason": "advance",
+      "sport": "basketball"
+    },
+    {
+      "coverage": "source_gap",
+      "n": 256,
+      "outcome": "books_unavailable",
+      "reason": "books_unavailable",
+      "sport": "football"
+    },
+    {
+      "coverage": "window_not_evaluated",
+      "n": 44,
+      "outcome": "safety",
+      "reason": "safety",
+      "sport": "football"
+    },
+    {
+      "coverage": "window_not_evaluated",
+      "n": 31,
+      "outcome": "advance",
+      "reason": "advance",
+      "sport": "football"
+    },
+    {
+      "coverage": "source_gap",
+      "n": 23,
+      "outcome": "lineups_unconfirmed",
+      "reason": "lineups_unconfirmed",
+      "sport": "football"
+    }
+  ],
+  "eligible_rounds_with_any_displayed_candidates": 0,
+  "evidence_rows_with_registered_depth_entry": 0,
+  "evidence_rows_without_quote_timestamp_or_ask": 280,
+  "fixed_cutoff_utc": "2026-11-29T13:20:00+00:00",
+  "natural_service_successes": {
+    "basketball-scan": 11,
+    "basketball-study": 2,
+    "football-admission": 10,
+    "football-evidence": 104,
+    "football-scan": 10,
+    "football-study": 10,
+    "settlement": 105
+  },
+  "nba_approved_families": 0,
+  "nba_retests": [
+    {
+      "e_polymarket_at_bar": false,
+      "eligible_games": 162,
+      "gate_a": true,
+      "gate_b": false,
+      "gate_c": true,
+      "gate_d": true,
+      "gate_e": false,
+      "required_games": 90,
+      "retest_ready": true,
+      "totals_model_beats_coin": false,
+      "totals_strict_quote_games": 0,
+      "v": "nba"
+    },
+    {
+      "e_polymarket_at_bar": false,
+      "eligible_games": 162,
+      "gate_a": true,
+      "gate_b": true,
+      "gate_c": true,
+      "gate_d": true,
+      "gate_e": false,
+      "required_games": 90,
+      "retest_ready": true,
+      "totals_model_beats_coin": false,
+      "totals_strict_quote_games": 0,
+      "v": "nba_ratings"
+    }
+  ],
+  "positions_since_fx57_deployment": 0,
+  "receipts": {
+    "independent.json": "442a4f26f3b626a2e540f9fc2b98f8784d214dc96f29698c263ba21afe0c311d",
+    "observed.json": "9c65ecff6a227569d96529005222b1c215e7d3b75b0cdcc5c9458c458adaa019"
+  },
+  "round_member_reconciliation": {
+    "actual_review_receipts": 356,
+    "completed_rounds": 85,
+    "expected_member_visits": 356,
+    "explicit_budget_exhaustions": 0,
+    "mismatched_rounds": 0
+  },
+  "source_new_raw_books_sha256_mismatches": 0,
+  "source_raw_books_since_cutover": 502,
+  "through_utc_first_position_status": "2026-11-29T13:22:42.018505+00:00"
+}

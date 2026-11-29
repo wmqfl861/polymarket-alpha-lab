@@ -8,8 +8,11 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import runpy
+from statistics import fmean
 from types import SimpleNamespace
 
+from tools.analysis import sports_market_benchmarks as benchmarks
 from tools.analysis.sports_market_benchmarks import closing_odds
 from tools.historical_replay import new_five
 
@@ -76,7 +79,7 @@ def closing_columns(family, source):
     return tuple(stem + "C" + side for side in SIDES[family])
 
 
-def measure(directory):
+def registered_inputs(directory):
     csv_sources = register_csv(directory, frozen("new-five-sources.json.gz"))
     fixture_export = frozen("new-five-fixtures.json.gz")
     fixtures = defaultdict(list)
@@ -84,6 +87,11 @@ def measure(directory):
         fixtures[row["league"]].append(row)
     if set(fixtures) != set(new_five.LEAGUES):
         raise ValueError("Unexpected frozen league set")
+    return csv_sources, fixtures
+
+
+def measure(directory):
+    csv_sources, fixtures = registered_inputs(directory)
     scope = defaultdict(Counter)
     totals = {family: Counter() for family in SIDES}
     coverage = {family: {name: Counter() for name in SOURCES} for family in SIDES}
@@ -134,8 +142,73 @@ def measure(directory):
     }
 
 
+def compare_bet365(directory):
+    """Score the frozen predictions on complete, single-company Bet365 prices."""
+    csv_sources, fixtures = registered_inputs(directory)
+    pinnacle_archive = HISTORY.parent / "phase-zero-20261128" / "closing-odds.json.gz"
+    extract = json.loads(gzip.decompress(pinnacle_archive.read_bytes()))
+    original = {(league, fixture, family): case for league, fixture, _, family, case in benchmarks.paired_cases(extract)}
+    counts = Counter()
+    rows = defaultdict(list)
+    margins = defaultdict(list)
+    shared_margins = defaultdict(list)
+    for league, games in fixtures.items():
+        source = new_five.odds_rows(csv_sources.__getitem__, league)
+        for fixture, _, csv_row in mapped_rows(league, games, source):
+            for family in SIDES:
+                case = original.pop((league, fixture["fixture_id"], family), None)
+                if case is None:
+                    continue
+                model, average, pinnacle_probabilities, winner = case
+                groups = [(league, family), ("all", family)]
+                counts.update(groups)
+                bet365 = closing_odds(csv_row, closing_columns(family, "B365"))
+                if bet365 is None:
+                    continue
+                fair = benchmarks.power_probabilities(bet365)
+                margin = sum(1 / odd for odd in bet365) - 1
+                pinnacle = closing_odds(csv_row, closing_columns(family, "PS"))
+                archived_fair = benchmarks.power_probabilities(pinnacle) if pinnacle else None
+                if archived_fair != pinnacle_probabilities:
+                    raise ValueError(f"Pinnacle extract disagrees with CSV for {league} {fixture['fixture_id']}")
+                pinnacle_margin = sum(1 / odd for odd in pinnacle) - 1 if pinnacle else None
+                for group in groups:
+                    rows[group].append((model, average, fair, winner))
+                    margins[group].append(margin)
+                    if pinnacle_margin is not None:
+                        shared_margins[group].append((margin, pinnacle_margin))
+    if original:
+        raise ValueError("Published benchmark contains unmatched fixtures")
+
+    auditor = runpy.run_path(str(benchmarks.AUDITOR))
+    results = {}
+    for league in ["all", *sorted(fixtures)]:
+        results[league] = {}
+        for family in SIDES:
+            group = (league, family)
+            sample = rows[group]
+            shared = shared_margins[group]
+            results[league][family] = {
+                "published_n": counts[group], "bet365_n": len(sample),
+                "scores": {name: benchmarks.scores(sample, family, i, auditor["logistic"], auditor["logit"])
+                           for i, name in enumerate(("model", "average_proportional", "bet365_power"))},
+                "bet365_mean_overround": fmean(margins[group]) if sample else None,
+                "common_with_pinnacle_n": len(shared),
+                "common_bet365_mean_overround": fmean(b for b, _ in shared) if shared else None,
+                "common_pinnacle_mean_overround": fmean(p for _, p in shared) if shared else None,
+            }
+    return {
+        "benchmarks": results,
+        "csv_source_sha256": {name: sha256(raw).hexdigest() for name, (raw, _) in csv_sources.items()},
+        "fixtures_sha256": extract["fixtures_sha256"],
+        "pinnacle_extract_sha256": sha256(pinnacle_archive.read_bytes()).hexdigest(),
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv_directory", type=Path, help="Directory of the five registered csv-CODE.csv or csv-CODE.json.gz originals")
+    parser.add_argument("--bet365-scores", action="store_true", help="Report matched scores, calibration and observed overround")
     args = parser.parse_args()
-    print(json.dumps(measure(args.csv_directory), ensure_ascii=False, indent=2, sort_keys=True))
+    report = compare_bet365(args.csv_directory) if args.bet365_scores else measure(args.csv_directory)
+    print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))
