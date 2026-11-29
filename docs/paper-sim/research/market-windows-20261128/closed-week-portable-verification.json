@@ -1,0 +1,63 @@
+{
+  "changed_fixture_id_rejected_by_assessor": true,
+  "changed_public_json_rejected_before_summary_publication": true,
+  "coverage_implementation_commit": "ebc17a78f3eab2d836447aa817ce4f47469be384",
+  "earliest_two_complete_weeks_end_utc": "2026-12-14T00:00:00Z",
+  "expected_commit_for_actual_release": "ebc17a78f3eab2d836447aa817ce4f47469be384",
+  "first_complete_week_start_utc": "2026-11-30",
+  "historical_real_test_pair_used_for_rendering": "e4a50ca6d1ec1c0cd560fbfd1760b2a58490657f",
+  "installed_at_utc": "2026-11-29T12:52:59.395447+00:00",
+  "real_closed_weeks_credited_by_this_check": 0,
+  "recovery_after_local_receipt_loss_verified": true,
+  "scope": "Existing weekly collection and both public test profiles. This rehearsal used isolated PostgreSQL and a private disposable local Git repository. The two UTC weeks represented here are synthetic.",
+  "source_receipts_sha256": {
+    "portable-database-rehearsal.json": "6b501b601032637b5fbf152fa549cc57fe22f938771aa1f68c2f7a7ea046a297",
+    "portable-publication-rehearsal.txt": "792b354cc6004777242fdabed6c7825f4eea94f641a4627f854f74ac2fb505f3"
+  },
+  "synthetic_database_and_portable_file_results": {
+    "below": {
+      "code": 1,
+      "coverage": "BELOW_TARGET",
+      "download_json_sha256": {
+        "0": "d760cf68aec8cd1ea4bd0937bbfc0a4db7a596cc89d2546a0ea5b3677f3425b3",
+        "1": "af786034ede6a0071366b0d4f3005c7f738c57d7cf4cae2933b4a7407650d9ed"
+      },
+      "isolated_weekly_document_sha256s": {
+        "sports-market-coverage-week-v1/2026-11-30": "d959b4dc9e267737d281577252a4a43561e6c3eac8bdb4ddcdc2dc4ff201d1a2",
+        "sports-market-coverage-week-v1/2026-12-07": "d2a000f254c57094133bcc2ebfa8a9f8a6c6eee1592313677b2fe26ea1809a05"
+      },
+      "portable_report_byte_identical_to_managed": true,
+      "public_report_sha256": "b1b24cba841cd6564d2a65371ff39e92701ba5e948fd8e690f366874ca88bd99",
+      "test_profile_pair": "PASSED"
+    },
+    "missing": {
+      "code": 1,
+      "coverage": "INSUFFICIENT_EVIDENCE",
+      "download_json_sha256": {
+        "0": "ff428f573fd6e0284a8e15604ede75ee642bd41fdffdc68343151305ba058273"
+      },
+      "isolated_weekly_document_sha256s": {
+        "sports-market-coverage-week-v1/2026-11-30": "97f1c7e4366312609fd88296972d59c495324f9a6d8b0c39a05795b77a00883a"
+      },
+      "portable_report_byte_identical_to_managed": true,
+      "public_report_sha256": "76bc5789965f5ab100d9132bd1321f59784fa0999d70b52392cd8d551dd199bb",
+      "test_profile_pair": "PASSED"
+    },
+    "pass": {
+      "code": 0,
+      "coverage": "PASSED",
+      "download_json_sha256": {
+        "0": "ff428f573fd6e0284a8e15604ede75ee642bd41fdffdc68343151305ba058273",
+        "1": "af786034ede6a0071366b0d4f3005c7f738c57d7cf4cae2933b4a7407650d9ed"
+      },
+      "isolated_weekly_document_sha256s": {
+        "sports-market-coverage-week-v1/2026-11-30": "97f1c7e4366312609fd88296972d59c495324f9a6d8b0c39a05795b77a00883a",
+        "sports-market-coverage-week-v1/2026-12-07": "d2a000f254c57094133bcc2ebfa8a9f8a6c6eee1592313677b2fe26ea1809a05"
+      },
+      "portable_report_byte_identical_to_managed": true,
+      "public_report_sha256": "cd09c54d1745c545f4af45f7f6a04929049b9270357ac6597ed74e342888c51b",
+      "test_profile_pair": "PASSED"
+    }
+  },
+  "tests_during_rehearsal_did_not_send_or_write_business_data": true
+}

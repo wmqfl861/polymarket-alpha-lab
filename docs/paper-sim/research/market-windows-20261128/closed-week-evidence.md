@@ -24,3 +24,15 @@ PYTHONPATH=src python -m tools.sports_market_windows.assess \
 上述三行共使用 10 份独立赛历回执。挪超 `5105057` 的三个窗口分别从研究库按 SHA-256 读回了场次、盘口和接收时刻。NBA 有 46 场在该截点还没有任何报价，51 场都保留在分母内。法国篮甲的赛程原件确认当周零场。真实数据来自已发布的 W48 部分周，正式两周的结果仍待届时封存。[原部分周覆盖表](coverage-2026-W48-update-20261129.md) · [三行复算及逐窗 SHA](closed-week-evidence.json)
 
 提交 `ad9da399` 的专项在 PostgreSQL 18.6 上 98 项全部通过，离线 95 项通过、3 项按已有原生条件跳过。两个数学上不可能的三窗交集、缺独立赛历以及改写比赛身份的旧版本误判均已复现，新版本逐项报告缺证。有效的 9/10 合成例仍达标。[旧版与修复版逐例输出、环境与起止时间](closed-week-evidence.json)
+
+## 从公开周报独立复算
+
+从 11 月 30 日开始，每个完整 UTC 周封存后，逐联赛 Markdown 表及逐场 JSON 在同一个提交发布。表中给出下载文件和数据库封存件各自的 SHA-256。下载相邻两周的 JSON 后，在仓库根目录使用下列命令即可核对 31 个联赛的独立分母、三个时点和同场交集。两个文件按时间先后传入。
+
+```bash
+archives=docs/paper-sim/research/market-windows-20261128
+PYTHONPATH=src python -m tools.sports_market_windows.assess --first-week 2026-11-30 \
+  --archives "$archives/coverage-week-2026-11-30.json" "$archives/coverage-week-2026-12-07.json" --format markdown
+```
+
+截至 11 月 29 日，首个完整周尚待开周。在隔离 PostgreSQL 和本地 Git 中演练了三种情况。缺第二周时报告缺证，NBA 一周 8/10 时未达标，连续两周各 9/10 时达标。三份报告从下载文件和数据库得到的输出均逐字节一致。改动一个主队编号后，验收报出封存哈希不符。项目发布页面只在同一研究提交的两套全测都取得终态后登记整体结果。[隔离演练回执](closed-week-portable-verification.json)
