@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import importlib
 import json
 import re
@@ -18,6 +19,18 @@ BUSINESS = "football_notify"
 LEDGER = "football_notify_migrations"
 BASELINE = "20261129000000_existing_football_notify.sql"
 FORMAT = "sports-paper-migrations-v1"
+# These two exact files differ only in their ordinary DDL call paths. Both
+# must retain the previously validated peer/local-only runtime connector.
+RUNTIME_FILE_SHA256 = frozenset(
+    {
+        "01dc5ecfc2eb614144aef1a85db7873c19ce4fdee520e3f4a107342fab8ddf67",
+        "334a55b6129ade18725a9f5c2a0e2956caa76fd936c0e23a3bdf7a623ec5465e",
+    }
+)
+CONNECT_SOURCE_SHA256 = (
+    "4f26cc11b875e199c5088b8960d68144afc84663169b6855c8f4e088288b5987"
+)
+
 LOCK_KEY = 73198650
 # Non-shared catalogs for the existing database. Row operations on existing
 # business tables don't update these catalogs. Uncoordinated object creation
@@ -443,6 +456,23 @@ def run(conn, mode, dump, *, catalog_root=HERE):
     return status
 
 
+def check_runtime_connector(raw):
+    checked(digest(raw) in RUNTIME_FILE_SHA256, "runtime_connector_changed")
+    source = raw.decode("utf-8")
+    connectors = [
+        node
+        for node in ast.parse(source).body
+        if isinstance(node, ast.FunctionDef) and node.name == "connect"
+    ]
+    checked(len(connectors) == 1, "runtime_connector_definition_changed")
+    definition = ast.get_source_segment(source, connectors[0])
+    checked(
+        definition is not None
+        and digest(definition.encode("utf-8")) == CONNECT_SOURCE_SHA256,
+        "runtime_connector_definition_changed",
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("adopt", "verify", "changes"))
@@ -451,11 +481,7 @@ def main():
     args = parser.parse_args()
     try:
         path = args.runtime_scripts.absolute() / "football_store.py"
-        checked(
-            digest(read_file(path, 1048576))
-            == "01dc5ecfc2eb614144aef1a85db7873c19ce4fdee520e3f4a107342fab8ddf67",
-            "runtime_connector_changed",
-        )
+        check_runtime_connector(read_file(path, 1048576))
         sys.path.insert(0, str(path.parent))
         runtime = importlib.import_module("football_store")
         checked(

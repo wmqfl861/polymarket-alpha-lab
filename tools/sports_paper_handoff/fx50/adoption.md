@@ -4,7 +4,7 @@
 
 ## 现有库的登记和读回
 
-从含运行工具与已登记基线的同一检出运行以下命令。环境中的 `runtime_scripts` 指向现有应用脚本目录，`pg_dump` 指向已核验的 PostgreSQL 18 可执行文件。应用模块必须与登记哈希相符，并通过既有的本机连接核验。命令接受这两个文件系统参数，输出的 JSON 只含模式、迁移名、条数、UTC 时间与摘要。
+从含运行工具与已登记基线的同一检出运行以下命令。环境中的 `runtime_scripts` 指向现有应用脚本目录，`pg_dump` 指向已核验的 PostgreSQL 18 可执行文件。应用模块只认可普通运行入口收紧前、后的两份精确整文件 SHA-256。两个版本都另查同一份 `connect` 函数源码摘要，均须通过既有的本机连接核验。命令接受这两个文件系统参数，输出的 JSON 只含模式、迁移名、条数、UTC 时间与摘要。
 
 ```sh
 python -m tools.sports_paper_handoff.fx50.adoption adopt --runtime-scripts "$runtime_scripts" --pg-dump "$pg_dump"

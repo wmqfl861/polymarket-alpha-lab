@@ -157,6 +157,33 @@ def test_manifest_exact_bytes_and_protected_inventory(tmp_path):
         a.load_catalog(tmp_path)
 
 
+def test_runtime_connector_pins_both_field_files_and_the_same_local_function(
+    monkeypatch,
+):
+    assert a.RUNTIME_FILE_SHA256 == {
+        "01dc5ecfc2eb614144aef1a85db7873c19ce4fdee520e3f4a107342fab8ddf67",
+        "334a55b6129ade18725a9f5c2a0e2956caa76fd936c0e23a3bdf7a623ec5465e",
+    }
+    assert (
+        a.CONNECT_SOURCE_SHA256
+        == "4f26cc11b875e199c5088b8960d68144afc84663169b6855c8f4e088288b5987"
+    )
+    definition = b"def connect(read_only=False):\n    return read_only"
+    before = definition + b"\nordinary = 1\n"
+    after = before.replace(b"ordinary = 1", b"ordinary = 2")
+    bad = after.replace(b"return read_only", b"return True")
+    monkeypatch.setattr(
+        a, "RUNTIME_FILE_SHA256", {a.digest(raw) for raw in (before, after, bad)}
+    )
+    monkeypatch.setattr(a, "CONNECT_SOURCE_SHA256", a.digest(definition))
+    for raw in (before, after):
+        a.check_runtime_connector(raw)
+    with pytest.raises(a.AdoptionError, match="runtime_connector_changed"):
+        a.check_runtime_connector(after + b" ")
+    with pytest.raises(a.AdoptionError, match="runtime_connector_definition_changed"):
+        a.check_runtime_connector(bad)
+
+
 def test_change_file_cannot_escape_the_business_scope():
     ok = b"CREATE TABLE football_notify.study (n integer PRIMARY KEY, active boolean);\nALTER TABLE football_notify.study ADD COLUMN flag boolean DEFAULT false;"
     assert len(a.safe_statements(ok)) == 2
