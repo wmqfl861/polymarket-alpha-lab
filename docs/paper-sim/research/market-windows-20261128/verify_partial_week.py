@@ -137,10 +137,47 @@ def window_counts(store, connection, league, scheduled, cutoff, verified_books):
     }
 
 
+def check_fixture_index(store, connection, league, week, scheduled, cutoff, counts, seen):
+    namespace = (
+        sports_capture_windows.NAMESPACE
+        if league in euro_soccer_sources.LEAGUES
+        else operating_sports_capture.NAMESPACE
+    )
+    records = sports_capture_windows.week_records(store, namespace, [league], week, include_receipts=True)
+    fixtures = [
+        dict(league=code, fixture_id=fixture, home_id=home, away_id=away, kickoff=kickoff.isoformat())
+        for code, fixture, home, away, kickoff in scheduled
+    ]
+    report = sports_capture_windows.coverage(fixtures, records, week, cutoff, [league], include_receipts=True)
+    row = report["leagues"][league]
+    for name, value in counts.items():
+        check_equal(row[name], value, f"{league} indexed {name}")
+    index = row["fixture_receipts"]
+    check_equal(len(index), len(scheduled), f"{league} indexed schedule length")
+    identities = {sports_capture_windows.fixture_identity({**fixture, "league": league}) for fixture in index}
+    check_equal(identities, scheduled, f"{league} indexed schedule membership")
+    for fixture in index:
+        identity = sports_capture_windows.fixture_identity({**fixture, "league": league})
+        for slot, window in fixture["windows"].items():
+            digest = window["slot_record_sha256"]
+            if digest in seen:
+                raise ValueError("Duplicate archived receipt in fixture index")
+            seen.add(digest)
+            doc = json.loads(original(connection, digest))["document"]
+            check_equal(sports_capture_windows.fixture_identity(doc), identity, f"{league} receipt fixture")
+            check_equal(doc["slot"], slot, f"{league} receipt window")
+            for name in ("received_at", "book_sha256", "complete"):
+                check_equal(doc[name], window[name], f"{league} receipt {name}")
+            if slot == "lineup":
+                check_equal(doc["lineup_sha256"], window["lineup_sha256"], f"{league} lineup evidence")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--study-root", type=Path, required=True)
     parser.add_argument("--runtime-scripts", type=Path, required=True)
+    parser.add_argument("--check-fixture-index", action="store_true",
+                        help="also match every fixture and indexed window to the original stored document")
     args = parser.parse_args()
     sys.path.insert(0, str(args.runtime_scripts.resolve(strict=True)))
     import basketball_feed
@@ -158,6 +195,7 @@ def main():
     check_equal(report["source_commit"], proof["source_commit"], "report version")
     week = date.fromisoformat(report["week_start_utc"])
     verified_books, calendars, receipts = set(), set(), set()
+    indexed_windows = set()
     totals = {
         "leagues": len(scope),
         "scheduled": 0,
@@ -184,6 +222,8 @@ def main():
             counts = window_counts(
                 store, connection, league, scheduled, cutoff, verified_books
             )
+            if args.check_fixture_index:
+                check_fixture_index(store, connection, league, week, scheduled, cutoff, counts, indexed_windows)
             for field, value in counts.items():
                 check_equal(
                     value, report["leagues"][league][field], f"{league} {field}"
@@ -212,6 +252,10 @@ def main():
         f"{len(scope)} league rows verified from {len(receipts)} calendar receipts "
         f"and {len(verified_books)} distinct order books"
     )
+
+    if args.check_fixture_index:
+        print(f"{totals['scheduled']} scheduled fixtures and {len(indexed_windows)} distinct window originals matched; "
+              f"{totals['all_three_complete']} fixtures with three complete windows")
 
 
 if __name__ == "__main__":

@@ -77,6 +77,8 @@ PYTHONPATH=src .venv/bin/python docs/paper-sim/research/market-windows-20261128/
   --study-root "$study_checkout" --runtime-scripts "$PAL_OPERATING_SPORTS_SCRIPTS"
 ```
 
+在上面的命令后加 `--check-fixture-index`，可以把新周报的赛事索引与同一批原件逐场核对。在部分周的两个原发布截点，31 个联赛共有 1,046 场应采比赛、324 个不同的时点记录；9 场的三个时点均齐全。独立读取每个窗口的原件，核对了比赛、主客球队、时刻、盘口、齐全判定与首发依据。整周验收从 11 月 30 日 UTC 起算。[分联赛复算回执](coverage-2026-W48-fixture-index-verification.json)
+
 ## 两个完整周的验收
 
 把两个已封存 UTC 周的 `operating.py archive` 输出按时间顺序传给下列命令。也可将 `--archives` 和两个文件名换成 `--study-root "$study_checkout"`，直接只读复算。结果逐联赛、逐周列出独立分母、三窗均齐全场数和是否达到 90%。退出码 0 表示两个完整周均达标，1 表示存在缺口或尚未达标，2 表示输入或读取错误。2026-11-29 的首次读回为 `INSUFFICIENT_EVIDENCE`，两个完整周均尚未结束。[首次验收读回](two-week-assessment-20261129.json)
@@ -87,3 +89,11 @@ PYTHONPATH=src python -m tools.sports_market_windows.assess \
 ```
 
 从第二个完整 UTC 周结束后，既有采集任务在封存每份周报时，也把该周与前一周的逐联赛验收写入同份原件的 `two_week_assessment` 字段。字段使用上面同一条验收命令的计算方法。读取相应周的 `operating.py archive` 输出即可取得当时的结论和各联赛分母。首个可形成两周结论的周报从 2026-12-07 开始，须等到 2026-12-14 00:00 UTC 之后，且该周全部联赛的原件均已封存。
+
+
+用同一验收命令生成按周、逐联赛的 Markdown 表。它列出应采场数、每个时点收到盘口及同批齐全的场数、同场三窗齐全数和判定。独立赛历证实零场时显示零；证据不足时显示缺项。JSON 和 Markdown 使用同一个验收结果及退出码。[封存字段与核验](closed-week-evidence.md)
+
+```bash
+PYTHONPATH=src .venv/bin/python -m tools.sports_market_windows.assess \
+  --first-week 2026-11-30 --study-root "$study_checkout" --format markdown
+```

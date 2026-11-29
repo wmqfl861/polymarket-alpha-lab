@@ -1,0 +1,187 @@
+{
+  "closed_weeks_credited": 0,
+  "database_read_only": true,
+  "distinct_calendar_receipts_verified": 139,
+  "distinct_raw_books_verified": 319,
+  "distinct_raw_calendars_verified": 138,
+  "ended_utc": "2026-11-29T04:30:14.210305+00:00",
+  "implementation": "ad9da39941f4afd3b47d1529024000ed3ed691e4",
+  "league_rows": {
+    "aseanc": {
+      "all_three_complete": 0,
+      "indexed_windows": 0,
+      "scheduled": 0
+    },
+    "bel1": {
+      "all_three_complete": 2,
+      "indexed_windows": 10,
+      "scheduled": 9
+    },
+    "bkbbl": {
+      "all_three_complete": 0,
+      "indexed_windows": 0,
+      "scheduled": 0
+    },
+    "bkcl": {
+      "all_three_complete": 0,
+      "indexed_windows": 0,
+      "scheduled": 0
+    },
+    "bkeurocup": {
+      "all_three_complete": 0,
+      "indexed_windows": 0,
+      "scheduled": 0
+    },
+    "bkfr1": {
+      "all_three_complete": 0,
+      "indexed_windows": 0,
+      "scheduled": 0
+    },
+    "bkfr2": {
+      "all_three_complete": 0,
+      "indexed_windows": 0,
+      "scheduled": 0
+    },
+    "bkligend": {
+      "all_three_complete": 0,
+      "indexed_windows": 0,
+      "scheduled": 0
+    },
+    "bkseriea": {
+      "all_three_complete": 0,
+      "indexed_windows": 0,
+      "scheduled": 0
+    },
+    "bkvtb": {
+      "all_three_complete": 0,
+      "indexed_windows": 0,
+      "scheduled": 0
+    },
+    "bra": {
+      "all_three_complete": 0,
+      "indexed_windows": 3,
+      "scheduled": 14
+    },
+    "bun": {
+      "all_three_complete": 0,
+      "indexed_windows": 15,
+      "scheduled": 9
+    },
+    "cbb": {
+      "all_three_complete": 0,
+      "indexed_windows": 115,
+      "scheduled": 410
+    },
+    "col2": {
+      "all_three_complete": 0,
+      "indexed_windows": 0,
+      "scheduled": 0
+    },
+    "cwbb": {
+      "all_three_complete": 0,
+      "indexed_windows": 66,
+      "scheduled": 395
+    },
+    "elc": {
+      "all_three_complete": 0,
+      "indexed_windows": 21,
+      "scheduled": 24
+    },
+    "epl": {
+      "all_three_complete": 0,
+      "indexed_windows": 9,
+      "scheduled": 11
+    },
+    "ere": {
+      "all_three_complete": 0,
+      "indexed_windows": 9,
+      "scheduled": 9
+    },
+    "euroleague": {
+      "all_three_complete": 0,
+      "indexed_windows": 0,
+      "scheduled": 10
+    },
+    "fl1": {
+      "all_three_complete": 0,
+      "indexed_windows": 15,
+      "scheduled": 9
+    },
+    "lal": {
+      "all_three_complete": 0,
+      "indexed_windows": 9,
+      "scheduled": 10
+    },
+    "nba": {
+      "all_three_complete": 0,
+      "indexed_windows": 9,
+      "scheduled": 51
+    },
+    "nor": {
+      "all_three_complete": 2,
+      "indexed_windows": 6,
+      "scheduled": 7
+    },
+    "por": {
+      "all_three_complete": 4,
+      "indexed_windows": 12,
+      "scheduled": 7
+    },
+    "scop": {
+      "all_three_complete": 0,
+      "indexed_windows": 15,
+      "scheduled": 8
+    },
+    "sea": {
+      "all_three_complete": 0,
+      "indexed_windows": 7,
+      "scheduled": 9
+    },
+    "tur": {
+      "all_three_complete": 1,
+      "indexed_windows": 3,
+      "scheduled": 8
+    },
+    "ucl": {
+      "all_three_complete": 0,
+      "indexed_windows": 0,
+      "scheduled": 18
+    },
+    "uel": {
+      "all_three_complete": 0,
+      "indexed_windows": 0,
+      "scheduled": 18
+    },
+    "uru1": {
+      "all_three_complete": 0,
+      "indexed_windows": 0,
+      "scheduled": 2
+    },
+    "uzb1": {
+      "all_three_complete": 0,
+      "indexed_windows": 0,
+      "scheduled": 8
+    }
+  },
+  "new_data_requests": 0,
+  "previously_published_report_sha256": "2a35b9bc99ad7fd3acd854271051e6d14abc8bd20becc023ebf61a980d3f3ed8",
+  "public_verifier": "verify_partial_week.py --check-fixture-index",
+  "public_verifier_exit": 0,
+  "public_verifier_sha256": "e001a9e52e66ab383eb9625d66ee6b788a50e2628e43a09a8b75e599b6998f0c",
+  "public_verifier_stdout": [
+    "31 league rows verified from 139 calendar receipts and 319 distinct order books",
+    "1046 scheduled fixtures and 324 distinct window originals matched; 9 fixtures with three complete windows"
+  ],
+  "public_verifier_stdout_sha256": "2aa6867f8552d49759412abecdf0f68f8a1d974ed40767cfa9c7df3490c75877",
+  "published_cutoffs": {
+    "european": "2026-11-29T01:09:43.188611+00:00",
+    "operating": "2026-11-29T01:11:11.666344+00:00"
+  },
+  "started_utc": "2026-11-29T04:30:04.544562+00:00",
+  "totals": {
+    "all_three_complete": 9,
+    "indexed_windows": 324,
+    "scheduled": 1046
+  },
+  "week_start_utc": "2026-11-23"
+}
