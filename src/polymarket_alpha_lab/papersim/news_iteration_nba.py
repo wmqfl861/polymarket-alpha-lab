@@ -9,8 +9,6 @@ from contextlib import closing, nullcontext
 from datetime import UTC, date, datetime, timedelta
 from statistics import fmean
 
-import psycopg
-
 from .basketball_study.daily import CACHE
 from .basketball_study.models import ET
 from .basketball_study.public_data import (
@@ -28,7 +26,7 @@ from .sports_settlement.basketball import (
 )
 from .sports_settlement.forward import STUDY
 from .sports_settlement.models import NBA_RATINGS_VERSION, NBA_VERSION, quote
-from .store_psycopg import connect_sports_paper_peer
+from .store_psycopg import connect_sports_paper_peer, optional_driver_errors
 
 MAX_EVIDENCE = 8
 RELATIONS = """
@@ -472,6 +470,6 @@ def collect_nba_news_iteration(
         )
         with resource as peer, peer.transaction():
             return _collect(peer, report, as_of - timedelta(days=lookback_days), as_of, max_games)
-    except (psycopg.Error, StoreError, OSError):
+    except (StoreError, OSError, *optional_driver_errors()):
         # Driver messages and deployment bindings can contain private host information.
         return _initial(as_of, lookback_days, max_games)

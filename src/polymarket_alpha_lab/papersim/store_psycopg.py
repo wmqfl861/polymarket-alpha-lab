@@ -4799,3 +4799,13 @@ def driver_error_type():
     from psycopg import Error
 
     return Error
+
+
+def optional_driver_errors() -> tuple[type[Exception], ...]:
+    """Exception types raised by the native driver, if it is installed."""
+    try:
+        return (driver_error_type(),)
+    except ModuleNotFoundError as error:
+        if error.name != 'psycopg':
+            raise
+        return ()

@@ -2,7 +2,6 @@ import json
 from contextlib import nullcontext
 from datetime import UTC, datetime, timedelta
 
-import psycopg
 import pytest
 
 from polymarket_alpha_lab.papersim import news_iteration_nba as nba
@@ -271,7 +270,7 @@ def test_active_binding_read_only_or_redacted_unavailable(monkeypatch):
     assert peer.closed
 
     def unavailable(*, read_only):
-        raise psycopg.OperationalError("sensitive private deployment location")
+        raise nba.StoreError("sensitive private deployment location")
 
     monkeypatch.setattr(nba, "connect_sports_paper_peer", unavailable)
     out = nba.collect_nba_news_iteration(as_of=AS_OF)
@@ -282,6 +281,28 @@ def test_active_binding_read_only_or_redacted_unavailable(monkeypatch):
         nba.collect_nba_news_iteration(Peer(access=ACCESS | {"shots": False}), as_of=AS_OF)["status"]
         == "source_unavailable"
     )
+
+
+def test_native_driver_failure_is_redacted(monkeypatch):
+    psycopg = pytest.importorskip("psycopg", reason="Exercises the native PostgreSQL driver's OperationalError")
+
+    def unavailable(*, read_only):
+        assert read_only
+        raise psycopg.OperationalError("sensitive private deployment location")
+
+    monkeypatch.setattr(nba, "connect_sports_paper_peer", unavailable)
+    report = nba.collect_nba_news_iteration(as_of=AS_OF)
+    assert report["status"] == "source_unavailable" and report["evidence"] == []
+    assert "sensitive" not in json.dumps(report)
+
+
+def test_unrelated_failure_is_propagated(monkeypatch):
+    def invalid(*, read_only):
+        raise ValueError("invalid result")
+
+    monkeypatch.setattr(nba, "connect_sports_paper_peer", invalid)
+    with pytest.raises(ValueError, match="invalid result"):
+        nba.collect_nba_news_iteration(as_of=AS_OF)
 
 
 def test_queries_are_bounded_and_missing_optional_access_is_explicit():
