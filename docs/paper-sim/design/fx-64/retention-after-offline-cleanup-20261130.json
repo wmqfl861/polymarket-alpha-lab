@@ -1,0 +1,13 @@
+{
+  "matching_offline_test_directories": 0,
+  "measured_at_utc": "2026-11-30T01:46:51+00:00",
+  "native_tests_share_research_volume": false,
+  "offline_harness_exit": 0,
+  "offline_pytest_finished_utc": "2026-11-30T01:45:39+00:00",
+  "offline_tests_share_research_volume": true,
+  "registered_expansion_threshold_percent": 10,
+  "research_volume_available_bytes": 19481427968,
+  "research_volume_available_percent": 9.37,
+  "research_volume_capacity_bytes": 207929917440,
+  "tested_source": "94a046f45a1a13b8934146c9736f137a49f9cf14"
+}
