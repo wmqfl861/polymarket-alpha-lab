@@ -1,0 +1,23 @@
+{
+  "books": {
+    "body_sha256": "ab171ca52851d44f27479abcadfd6ed819b02ca4f8363c60a03963bff140b6ee",
+    "receipt_sha256": "1408a2fc853a0148c8f849b781c20a333e47d7fe22e153dfe2900f540e7973a6",
+    "source": "clob-books"
+  },
+  "markets": [
+    {
+      "body_sha256": "a00b02f405e1cd66e5f68e815d87b959aa0250fb727812700edf149d8eb3be76",
+      "receipt_sha256": "5fd2c348a93715aadffeb93837caaaa195186098c348df9bb937d9060dab24db",
+      "source": "gamma-epl",
+      "sport": "football",
+      "market_id": "7292547"
+    },
+    {
+      "body_sha256": "4c579007f0ac7fb04f4e19777f479c44fcfd56d80fee31b1ee07f66e864a80bb",
+      "receipt_sha256": "1141d16eebacc721059a8afdd5c7aef2f30d49b2971302c8d1c9d69f5ea89800",
+      "source": "gamma-nba",
+      "sport": "basketball",
+      "market_id": "7466321"
+    }
+  ]
+}

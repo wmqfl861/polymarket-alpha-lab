@@ -1,0 +1,85 @@
+{
+  "research_evidence_cutoff_utc": "2026-11-30T06:51:17.474818+00:00",
+  "fixture": {
+    "id": "gamma:epl:90114196",
+    "revision": 1,
+    "home": "Coventry City FC",
+    "away": "Ipswich Town FC",
+    "kickoff": "2026-12-01T20:00:00+00:00",
+    "first_seen": "2026-11-28T20:01:15.658036+00:00"
+  },
+  "model_inputs_common_to_both_observations": {
+    "sha256": "77ba495b699babd838baa2adba8d6f64ec8c8bc71d2f4eeaf67615a39fc823f4",
+    "fixture_id": "5795539",
+    "kickoff": "2026-12-01T20:00:00Z",
+    "team_ids": [
+      "8669",
+      "9902"
+    ],
+    "league": "EPL",
+    "season": "2026",
+    "history_count": [
+      24,
+      380
+    ],
+    "source": "https://www.fotmob.com/api/data/leagues?id=47&season=2026%2F2027",
+    "variant_count": 10
+  },
+  "mutable_operating_model_observations": [
+    {
+      "provenance": "First database read recorded in the investigation, before the research evidence cutoff.",
+      "model_observed_at": "2026-11-30T06:50:28.008793Z",
+      "fixture_last_seen": "2026-11-30T06:50:29.652211Z",
+      "input_sha256": "77ba495b699babd838baa2adba8d6f64ec8c8bc71d2f4eeaf67615a39fc823f4"
+    },
+    {
+      "provenance": "Subsequent database read, after the research evidence cutoff.",
+      "model_observed_at": "2026-11-30T07:20:29.068290Z",
+      "fixture_last_seen": "2026-11-30T07:20:31.369869+00:00",
+      "input_sha256": "77ba495b699babd838baa2adba8d6f64ec8c8bc71d2f4eeaf67615a39fc823f4",
+      "readback_file_written_utc": "2026-11-30T07:22:17.802528+00:00"
+    }
+  ],
+  "research_counts_for_exact_fixture": {
+    "forward_observation": 0,
+    "forward_contract": 0,
+    "forward_recommendation": 0,
+    "forward_chat_watch": 0,
+    "feedback": 0,
+    "forward_close": 0,
+    "forward_result": 0
+  },
+  "scheduled_stages": [
+    {
+      "stage": "advance",
+      "state": "pending",
+      "starts_at": "2026-12-01T17:00:00+00:00",
+      "accepted_at": null
+    },
+    {
+      "stage": "t90",
+      "state": "pending",
+      "starts_at": "2026-12-01T18:30:00+00:00",
+      "accepted_at": null
+    },
+    {
+      "stage": "t30",
+      "state": "pending",
+      "starts_at": "2026-12-01T19:30:00+00:00",
+      "accepted_at": null
+    },
+    {
+      "stage": "safety",
+      "state": "pending",
+      "starts_at": "2026-12-01T19:45:00+00:00",
+      "accepted_at": null
+    }
+  ],
+  "completed_studies_with_the_model_input_hash": {
+    "football_learning_study": 0,
+    "football_domestic_study": 0
+  },
+  "study_envelopes_checked": 1018,
+  "envelopes_with_model_input_hash": 0,
+  "assessment": "The operating table was refreshed during the investigation and reported the same input digest at both reads. The independent forward tables, completed studies, and 1,018 research envelopes yielded zero records sealing this input digest or a handicap probability for this fixture through the research cutoff."
+}

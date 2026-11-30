@@ -1,0 +1,63 @@
+{
+  "fixed_snapshot_and_settlement_cutoff_utc": "2026-11-30T06:49:00+00:00",
+  "query_sha256": "ffd3e1281263559b12b3d669e52c390e97f671adc2c85854ce183b206d1fe1f2",
+  "repo_commit": "3c078d5ae6adba246f0f8c445f1b9025dac039e2",
+  "runtime_registered": {
+    "dedup": {
+      "conflicting_terms_or_sides": 0,
+      "same_market_in_both": 1509,
+      "unique_across_both": 1509,
+      "unique_away_favorite": 686,
+      "unique_home_favorite": 823
+    },
+    "settlement_by_family": [
+      {
+        "directional_results": 90,
+        "distinct_markets": 45,
+        "family": "match_winner",
+        "fixture_revisions": 45,
+        "markets_with_both_sides": 45
+      }
+    ],
+    "windows": [
+      {
+        "distinct_games": 45,
+        "explicit_overtime": 0,
+        "first_kickoff_utc": "2026-11-22T20:30:00",
+        "last_kickoff_utc": "2026-11-29T01:30:00",
+        "listed_games": 45,
+        "listed_market_lines": 1509,
+        "observed_families": [
+          "match_winner",
+          "total"
+        ],
+        "overtime_unverified": 1509,
+        "phase": "closing",
+        "registered_spread_observation_rows": 0,
+        "signed_full_fixture_half_point_lines": 1509,
+        "snapshot_rows": 135,
+        "spread_games_with_direct_timed_book": 0,
+        "spread_games_with_frozen_observation_probability": 0
+      },
+      {
+        "distinct_games": 45,
+        "explicit_overtime": 0,
+        "first_kickoff_utc": "2026-11-22T20:30:00",
+        "last_kickoff_utc": "2026-11-29T01:30:00",
+        "listed_games": 45,
+        "listed_market_lines": 1509,
+        "observed_families": [
+          "match_winner",
+          "total"
+        ],
+        "overtime_unverified": 1509,
+        "phase": "forward",
+        "registered_spread_observation_rows": 0,
+        "signed_full_fixture_half_point_lines": 1509,
+        "snapshot_rows": 445,
+        "spread_games_with_direct_timed_book": 0,
+        "spread_games_with_frozen_observation_probability": 0
+      }
+    ]
+  }
+}

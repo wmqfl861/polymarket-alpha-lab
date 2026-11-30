@@ -6,6 +6,8 @@ paper-sim system (soccer lineage `r5c -> r15 -> r23`, crypto lineage
 models probabilities, gates paper entries, and builds reports. It never
 authenticates accounts, touches credentials, or signs/submits orders.
 
+For a replay of soccer and basketball spread prices, run the commands in the [handicap market study](research/handicap-markets-20261130/README.md).
+
 ## CLI
 
 Run inside the project virtualenv from the repository root:

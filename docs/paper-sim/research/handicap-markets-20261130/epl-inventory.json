@@ -1,0 +1,351 @@
+{
+  "cohort": "all eight fixtures in the two published English Premier League forward-window exports",
+  "published_archive_file_sha256": {
+    "epl-forward-sample-20261128.json.gz": "afbbf5d63dcc44ed8b9ef82eb358547600508df496997b1a4d1dfce03d80baf8",
+    "epl-forward-heldout-20261129.json.gz": "59199de4bd3fabef41378a58e993a883ec2fe1497c83261dd81840ddb4a4ca0b"
+  },
+  "fixtures": [
+    {
+      "fixture_id": "5795531",
+      "home": "Leeds United",
+      "away": "Coventry City",
+      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+      "forward_envelope_sha256": "aee59304c0b3a9a1c773c2e00d299445c36d77ca3053f2ec68d3b8c5afe40988",
+      "gamma_event": {
+        "slug": "epl-lee-cov-2026-11-28-more-markets",
+        "id": "1432306",
+        "url": "https://gamma-api.polymarket.com/events/1432306",
+        "received_at_utc": "2026-11-28T14:30:30.557958+00:00",
+        "body_sha256": "dd696f1ee7740476e4a221e8baad061d282f9c49f52d4a4eff12dacdff35705f",
+        "receipt_sha256": "ac4414a798bf54104012e8342092227a502686ed7590149b28a0d469f1801cc4"
+      },
+      "spread_contracts": 10,
+      "named_team_handicaps": {
+        "home": [
+          -1.5,
+          -2.5,
+          -3.5,
+          -4.5,
+          -5.5
+        ],
+        "away": [
+          -1.5,
+          -2.5,
+          -3.5,
+          -4.5,
+          -5.5
+        ]
+      },
+      "spread_assets": 20,
+      "forward_book": {
+        "received_at_utc": "2026-11-28T14:30:30.940681+00:00",
+        "receipt_sha256": "aee4a5240b94cde76d53703966f18139f3a32e4b032febf72b7afce9100192e2",
+        "body_sha256": "0d0b85be6e63d2152408b7eabed6ddcbf52a42fccf6687257d693a51d2269434",
+        "returned_assets": 50,
+        "spread_assets_returned": 0,
+        "spread_assets_in_sealed_contracts": 0
+      }
+    },
+    {
+      "fixture_id": "5795532",
+      "home": "Manchester United",
+      "away": "Brentford",
+      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+      "forward_envelope_sha256": "1f8108d89ae29b355e7215413769459707f6becec74df3d93e7647594f7f8b6e",
+      "gamma_event": {
+        "slug": "epl-mun-bre-2026-11-28-more-markets",
+        "id": "1432305",
+        "url": "https://gamma-api.polymarket.com/events/1432305",
+        "received_at_utc": "2026-11-28T14:30:28.558017+00:00",
+        "body_sha256": "46b6246525549b5a8ef5f720349f6cf042d1a8743226e14623e0e05ab3676fc8",
+        "receipt_sha256": "d2014f51a8ac48c287fbe758d9c7a8fe3b1e786c24d4db4efdc4733f9044bbb0"
+      },
+      "spread_contracts": 10,
+      "named_team_handicaps": {
+        "home": [
+          -1.5,
+          -2.5,
+          -3.5,
+          -4.5,
+          -5.5
+        ],
+        "away": [
+          -1.5,
+          -2.5,
+          -3.5,
+          -4.5,
+          -5.5
+        ]
+      },
+      "spread_assets": 20,
+      "forward_book": {
+        "received_at_utc": "2026-11-28T14:30:29.092067+00:00",
+        "receipt_sha256": "6214ff78ac60291b1b9c5d62cedad5916b71eb3db121ed209659a504b08d94ca",
+        "body_sha256": "6d2667ca934fcb0aa0964442f8572665209d1590b41ec032c3cab978af860b4d",
+        "returned_assets": 50,
+        "spread_assets_returned": 0,
+        "spread_assets_in_sealed_contracts": 0
+      }
+    },
+    {
+      "fixture_id": "5795530",
+      "home": "Ipswich Town",
+      "away": "Aston Villa",
+      "kickoff_utc": "2026-11-28T17:30:00+00:00",
+      "forward_envelope_sha256": "c9719bcba3fe10cea960462383989272dcbf4825f46df33107228ad5a875083a",
+      "gamma_event": {
+        "slug": "epl-ips-ast-2026-11-28-more-markets",
+        "id": "1432868",
+        "url": "https://gamma-api.polymarket.com/events/1432868",
+        "received_at_utc": "2026-11-28T17:00:16.490825+00:00",
+        "body_sha256": "48ed7c56396fa125ff264a55b8b98594d70a978af2e704835528edf92384106d",
+        "receipt_sha256": "051720ab25748c5382cd6db06ff30b05c4512a19752e39e3fbab4add476436e9"
+      },
+      "spread_contracts": 10,
+      "named_team_handicaps": {
+        "home": [
+          -1.5,
+          -2.5,
+          -3.5,
+          -4.5,
+          -5.5
+        ],
+        "away": [
+          -1.5,
+          -2.5,
+          -3.5,
+          -4.5,
+          -5.5
+        ]
+      },
+      "spread_assets": 20,
+      "forward_book": {
+        "received_at_utc": "2026-11-28T17:00:16.871054+00:00",
+        "receipt_sha256": "608392c7633eb44c01cc2dac950a698ce890c2e650ec4018eb45253551c817a2",
+        "body_sha256": "3cd4a104553704161e4fcd0837d5b4ce2c7e0a6f8ba05e9b94d0e71b3058ccce",
+        "returned_assets": 50,
+        "spread_assets_returned": 0,
+        "spread_assets_in_sealed_contracts": 0
+      }
+    },
+    {
+      "fixture_id": "5795528",
+      "home": "Everton",
+      "away": "Liverpool",
+      "kickoff_utc": "2026-11-29T12:00:00+00:00",
+      "forward_envelope_sha256": "2d666340a0af7628f4688c7291bca694f61c84d8bbc42e5e7ca94c228331e970",
+      "gamma_event": {
+        "slug": "epl-eve-liv-2026-11-29-more-markets",
+        "id": "1436824",
+        "url": "https://gamma-api.polymarket.com/events/1436824",
+        "received_at_utc": "2026-11-29T11:30:15.722517+00:00",
+        "body_sha256": "517cde60c0d2059e437560f648aebcb0c66c31b9933803782ccbe53bb96346c9",
+        "receipt_sha256": "cc81e7d9d0687f70ee906e6e1ebbd4e6ca28e62b5f9f80b9fa5ba89c523f282c"
+      },
+      "spread_contracts": 10,
+      "named_team_handicaps": {
+        "home": [
+          -1.5,
+          -2.5,
+          -3.5,
+          -4.5,
+          -5.5
+        ],
+        "away": [
+          -1.5,
+          -2.5,
+          -3.5,
+          -4.5,
+          -5.5
+        ]
+      },
+      "spread_assets": 20,
+      "forward_book": {
+        "received_at_utc": "2026-11-29T11:30:16.261079+00:00",
+        "receipt_sha256": "83570ddc2c1d573ece7b036e93bf124ed54b6db56aa5baf0020957eb3c0c290c",
+        "body_sha256": "9960b81bcd89692604ccd7b58505674423350db23452514eec45d58e8a0b4b54",
+        "returned_assets": 50,
+        "spread_assets_returned": 0,
+        "spread_assets_in_sealed_contracts": 0
+      }
+    },
+    {
+      "fixture_id": "5795526",
+      "home": "Brighton & Hove Albion",
+      "away": "Newcastle United",
+      "kickoff_utc": "2026-11-29T14:05:00+00:00",
+      "forward_envelope_sha256": "a1319413508218322fc1de3943d98ae5d636f1bd7b3a139659a618636e5ff9b7",
+      "gamma_event": {
+        "slug": "epl-bri-new-2026-11-29-more-markets",
+        "id": "1437280",
+        "url": "https://gamma-api.polymarket.com/events/1437280",
+        "received_at_utc": "2026-11-29T13:35:15.772049+00:00",
+        "body_sha256": "8409dbc583809cb0a4e5585bcce121aedd3fb2fa497daff5f10e4bf47a4b4e43",
+        "receipt_sha256": "6f8f6f2d3d1ec6ce4616f1cf88851cf712a371ecf017a78ce629c0d443e67ecf"
+      },
+      "spread_contracts": 10,
+      "named_team_handicaps": {
+        "home": [
+          -1.5,
+          -2.5,
+          -3.5,
+          -4.5,
+          -5.5
+        ],
+        "away": [
+          -1.5,
+          -2.5,
+          -3.5,
+          -4.5,
+          -5.5
+        ]
+      },
+      "spread_assets": 20,
+      "forward_book": {
+        "received_at_utc": "2026-11-29T13:35:16.315988+00:00",
+        "receipt_sha256": "ddc30f00e9b733737dd0dd92fd201e1d19b546df5fe74928253357b51ea244b0",
+        "body_sha256": "e14f052f49849dbca05f01d24faa2dbb3e426e300d877adb46b32c149c8bb9ac",
+        "returned_assets": 50,
+        "spread_assets_returned": 0,
+        "spread_assets_in_sealed_contracts": 0
+      }
+    },
+    {
+      "fixture_id": "5795527",
+      "home": "Crystal Palace",
+      "away": "Hull City",
+      "kickoff_utc": "2026-11-29T14:05:00+00:00",
+      "forward_envelope_sha256": "2f592bdf1be8ad217e88e5a24e6736849f7b52ed7e87089b20ab4af598236923",
+      "gamma_event": {
+        "slug": "epl-cry-hul-2026-11-29-more-markets",
+        "id": "1437274",
+        "url": "https://gamma-api.polymarket.com/events/1437274",
+        "received_at_utc": "2026-11-29T13:35:11.780459+00:00",
+        "body_sha256": "f2c0d68379967422f50c61839d4cfbc4832996c0e3060b79e6116f095ff15067",
+        "receipt_sha256": "e4ebf528d94123e43d625c583ad04f675d10ab476a722338620f5e8423379303"
+      },
+      "spread_contracts": 10,
+      "named_team_handicaps": {
+        "home": [
+          -1.5,
+          -2.5,
+          -3.5,
+          -4.5,
+          -5.5
+        ],
+        "away": [
+          -1.5,
+          -2.5,
+          -3.5,
+          -4.5,
+          -5.5
+        ]
+      },
+      "spread_assets": 20,
+      "forward_book": {
+        "received_at_utc": "2026-11-29T13:35:12.187698+00:00",
+        "receipt_sha256": "bf9093f5e2fb32f627f921e3eb033ccd4271b8ea6b0067074483e69aa66685a1",
+        "body_sha256": "2c1bcb7e1a146edddb29d1cc12bd4a8b4deab33be9cd123bf8dce6f15cea2f60",
+        "returned_assets": 50,
+        "spread_assets_returned": 0,
+        "spread_assets_in_sealed_contracts": 0
+      }
+    },
+    {
+      "fixture_id": "5795529",
+      "home": "Fulham",
+      "away": "AFC Bournemouth",
+      "kickoff_utc": "2026-11-29T14:05:00+00:00",
+      "forward_envelope_sha256": "c42b0800f3a53b893d2774f408d745c21d91d2c72d0b4ae43238b9e620459807",
+      "gamma_event": {
+        "slug": "epl-ful-bou-2026-11-29-more-markets",
+        "id": "1437282",
+        "url": "https://gamma-api.polymarket.com/events/1437282",
+        "received_at_utc": "2026-11-29T13:35:11.710072+00:00",
+        "body_sha256": "7ffbfa64d0555ab6d85b85c887f66a5d01565ffcd6376f9908c8e66fbbc31775",
+        "receipt_sha256": "5a4571cd2b015a62bba4ac243b0a34170d858e5c97617abdfa69b600190f3f44"
+      },
+      "spread_contracts": 10,
+      "named_team_handicaps": {
+        "home": [
+          -1.5,
+          -2.5,
+          -3.5,
+          -4.5,
+          -5.5
+        ],
+        "away": [
+          -1.5,
+          -2.5,
+          -3.5,
+          -4.5,
+          -5.5
+        ]
+      },
+      "spread_assets": 20,
+      "forward_book": {
+        "received_at_utc": "2026-11-29T13:35:12.080243+00:00",
+        "receipt_sha256": "e4f2f698a019d65f3107e5767f3f7e9361e6808588fae0715ae61636d915c998",
+        "body_sha256": "c06a540f95ddfbca719026becdeb5b9dd8c8abd31d8a9145e27c0824500a578d",
+        "returned_assets": 50,
+        "spread_assets_returned": 0,
+        "spread_assets_in_sealed_contracts": 0
+      }
+    },
+    {
+      "fixture_id": "5795534",
+      "home": "Sunderland",
+      "away": "Tottenham Hotspur",
+      "kickoff_utc": "2026-11-29T14:05:00+00:00",
+      "forward_envelope_sha256": "e1fcb0228313003aa08302a712f27bae09c3b485089ae935d87638765a94a19c",
+      "gamma_event": {
+        "slug": "epl-sun-tot-2026-11-29-more-markets",
+        "id": "1437271",
+        "url": "https://gamma-api.polymarket.com/events/1437271",
+        "received_at_utc": "2026-11-29T13:35:14.652409+00:00",
+        "body_sha256": "449b18db52ee7eb22d87a677c0508fba525bfecea4b86fbdefa5e85e50b6e249",
+        "receipt_sha256": "603e91c6b9d5a86f8fb87d816d6673b1e8823b4bae147aa2e677369339e7737f"
+      },
+      "spread_contracts": 10,
+      "named_team_handicaps": {
+        "home": [
+          -1.5,
+          -2.5,
+          -3.5,
+          -4.5,
+          -5.5
+        ],
+        "away": [
+          -1.5,
+          -2.5,
+          -3.5,
+          -4.5,
+          -5.5
+        ]
+      },
+      "spread_assets": 20,
+      "forward_book": {
+        "received_at_utc": "2026-11-29T13:35:15.151431+00:00",
+        "receipt_sha256": "d9155e9a640f04621670715c7e13bcdb60091f684325eb2c61bc82fd5ff01513",
+        "body_sha256": "6d4aa0b625e598b992321ec4cacf72c34c7b4d421cf51f53333a755bb2c2a6b3",
+        "returned_assets": 50,
+        "spread_assets_returned": 0,
+        "spread_assets_in_sealed_contracts": 0
+      }
+    }
+  ],
+  "totals": {
+    "fixture_count": 8,
+    "spread_contracts": 80,
+    "spread_assets": 160,
+    "contract_count_by_named_team_line": {
+      "-1.5": 16,
+      "-2.5": 16,
+      "-3.5": 16,
+      "-4.5": 16,
+      "-5.5": 16
+    },
+    "same_batch_spread_assets_returned": 0,
+    "sorted_condition_ids_sha256_no_trailing_newline": "3cf8970b830107d3c41a17c31cc11428e734809e3f96f78f79226b99772ea86a"
+  }
+}
