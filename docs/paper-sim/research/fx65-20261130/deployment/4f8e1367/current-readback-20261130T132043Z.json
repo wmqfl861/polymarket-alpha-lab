@@ -1,0 +1,77 @@
+{
+  "deployed_checkout": "4f8e1367cfd6aaddd4de95d5b48d6f6b069f2e81",
+  "deployment_readback_complete": true,
+  "news": {
+    "dispatcher_queue_messages": 0,
+    "natural_worker_lifecycle_events": {},
+    "stored_research_records_since_switch": {
+      "analysis_packet_records": 0,
+      "cycles": [],
+      "feed_day_records": 0,
+      "latest_cycle": {
+        "after_switch": false,
+        "amount_cny": 0,
+        "document_sha256": "d12cfb5d3badb034e3ca22f36710ef38605e6207b792dc63511ee55aa0bb999d",
+        "finished_utc": "2026-11-30T06:38:16.931955+00:00",
+        "model_calls": null,
+        "registered_utc": "2026-11-30T06:38:16.976959+00:00",
+        "research_only": true,
+        "status": "selected"
+      },
+      "model_attempt_records": [],
+      "model_call_reservations": [],
+      "opt14_structured_article_records": 0,
+      "opt14_success_records": 0,
+      "review_records": 0
+    },
+    "worker_unit_current_state": {
+      "ActiveState": "inactive",
+      "LoadState": "not-found",
+      "SubState": "dead"
+    },
+    "worker_unit_state_exit_code": 0
+  },
+  "observed_at_utc": "2026-11-30T13:20:43.432339+00:00",
+  "published_main_commit": "6cb45e08d02d92184c8d4930f24379c2ee3721f9",
+  "service_and_timer": {
+    "both_commands_zero_count": 0,
+    "command_exit_code_pair_counts": {
+      "[('european_research', 1), ('operating_market_windows', 0)]": 23
+    },
+    "first_run_utc": "2026-11-30T12:58:08.042262+00:00",
+    "last_trigger_utc": "Mon 2026-11-30 13:20:08 UTC",
+    "latest_run_finished_utc": "2026-11-30T13:20:10.481123+00:00",
+    "latest_service_state": "failed/failed",
+    "latest_unit_exit_status": "1",
+    "main_and_control_processes_zero": true,
+    "natural_run_count": 23,
+    "next_trigger_utc": "Mon 2026-11-30 13:21:08 UTC",
+    "source_gaps_by_league": {
+      "bel1": {
+        "current_calendar_unavailable": 23,
+        "fixed_window_source_unavailable": 23
+      },
+      "nor": {
+        "current_calendar_unavailable": 23,
+        "fixed_window_source_unavailable": 23
+      },
+      "por": {
+        "current_calendar_unavailable": 23,
+        "fixed_window_source_unavailable": 23
+      },
+      "scop": {
+        "current_calendar_unavailable": 23,
+        "fixed_window_source_unavailable": 23
+      },
+      "tur": {
+        "current_calendar_unavailable": 23,
+        "fixed_window_source_unavailable": 23
+      }
+    },
+    "timer_active_and_enabled": true,
+    "unit_exit_code_counts": {
+      "1": 23
+    }
+  },
+  "service_or_source_triggered_by_readback": false
+}
