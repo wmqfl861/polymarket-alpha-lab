@@ -1,0 +1,118 @@
+from copy import deepcopy
+from datetime import UTC, datetime, timedelta
+import gzip
+import json
+from pathlib import Path
+
+from polymarket_alpha_lab.papersim import news_iteration as iteration
+
+
+P = iteration.PREFIX
+HERE = Path(__file__).resolve().parents[1]
+NOW = datetime(2026, 11, 30, 12, tzinfo=UTC)
+
+
+class MemoryStore:
+    def __init__(self, originals=()):
+        self.docs = {key: (doc, digest) for key, doc, digest in originals}
+
+    def latest(self, key):
+        return self.docs[key][0] if key in self.docs else None
+
+    def save(self, key, document):
+        return self.docs.setdefault(key, (deepcopy(document), iteration.digest(document)))[0]
+
+    def keys(self, prefix):
+        return {key for key in self.docs if key.startswith(prefix)}
+
+    def records(self, prefix, *, with_sha256=False):
+        return [(key, *self.docs[key]) if with_sha256 else (key, self.docs[key][0])
+                for key in sorted(self.keys(prefix))]
+
+
+def stored_originals():
+    path = HERE / "docs/paper-sim/research/phase-zero-20261128/forward-20261129/increment-1517-originals.json.gz"
+    items = []
+    for digest, raw in json.loads(gzip.decompress(path.read_bytes()))["blobs"].items():
+        envelope = json.loads(raw)
+        if isinstance(envelope, dict) and "document" in envelope:
+            items.append((envelope["key"], envelope["document"], digest))
+    return MemoryStore(items)
+
+
+def nba(**_):
+    return {"evidence": [], "status": "no_registered_games", "coverage": {}, "model_comparison": {}}
+
+
+def run(store, now, analyst):
+    return iteration.run_cycle(store, clock=lambda: now, feeds_reader=lambda *_: [],
+                               nba_reader=nba, analyst=analyst)
+
+
+def choose(packet):
+    return {"candidate": "adaptive_mix", "reason": "Compare on independent forward matches.",
+            "evidence_ids": [packet["evidence"][0]["id"]]}
+
+
+def unexpected(*_):
+    raise AssertionError("The review must not be repeated")
+
+
+def test_daily_decision_uses_real_sealed_history_and_never_backfills_forecasts():
+    store = stored_originals()
+    first = run(store, NOW, choose)
+    assert first["counts"]["settled_pairs"] == 2
+    assert first["prospective"]["sealed"] == 0 and first["status"] == "selected"
+    packet = store.latest(first["packet_key"])
+    assert first["latest_choice"]["packet_sha256"] == iteration.digest(packet)
+    assert first["active_candidate"] == "adaptive_mix" and len(store.keys(P + "reviews/")) == 1
+    assert run(store, NOW + timedelta(minutes=5), unexpected)["repeat"]
+    next_day = run(store, NOW + timedelta(days=1), unexpected)
+    assert next_day["status"] == "unchanged_evidence" and next_day["active_decision_key"] == first["active_decision_key"]
+
+
+def test_failed_review_cannot_select_and_retry_uses_identical_frozen_packet():
+    store = stored_originals()
+    def wrong(packet):
+        return {**choose(packet), "evidence_ids": [packet["evidence"][1]["id"]]}
+
+    first = run(store, NOW, wrong)
+    assert first["status"] == "codex_missing_football_score_reference" and first["active_candidate"] is None
+    assert run(store, NOW + timedelta(minutes=2), unexpected)["repeat"]
+    packet = store.latest(first["packet_key"])
+    retry = run(store, NOW + timedelta(hours=1), choose)
+    assert retry["status"] == "selected" and retry["latest_choice"]["packet_sha256"] == iteration.digest(packet)
+    assert len(store.keys(P + "forecasts/")) == 0
+
+
+def test_only_prior_decision_is_sealed_and_scored_once_at_original_probabilities():
+    store = MemoryStore()
+    probs = {"home": .5, "draw": .3, "away": .2}
+    row = {"prediction_key": "test/forward", "fixture_id": "10", "league": "scop", "status": "upcoming",
+           "decision_at_utc": NOW.isoformat(), "observed_at_utc": NOW.isoformat(),
+           "kickoff_utc": (NOW + timedelta(minutes=26)).isoformat(), "observation_sha256": "f" * 64,
+           "baseline": probs, "news": {}, "market": probs, "prior_settled_pairs": 2,
+           "weights_before": {"baseline": .5, "context": .5}, "result": None,
+           "variant_probabilities": {"baseline": probs, "bayesian_average": probs, "context": None}}
+    report = {"predictions": [row]}
+    earlier = {"key": "older", "available_at_utc": (NOW - timedelta(minutes=5)).isoformat(),
+               "review": {"candidate": "team_news"}}
+    tied = {"key": "new", "available_at_utc": NOW.isoformat(), "review": {"candidate": "adaptive_mix"}}
+    iteration.record_live(store, report, [earlier, tied], NOW - timedelta(days=1), lambda: NOW + timedelta(minutes=1))
+    saved = store.records(P + "forecasts/")[0][1]
+    assert saved["decision_key"] == "older" and saved["context_fallback"] and saved["selected_probability"] == probs
+    iteration.record_live(store, report, [tied], NOW - timedelta(days=1), lambda: NOW + timedelta(minutes=3))
+    assert len(store.keys(P + "forecasts/")) == 1
+    later = (NOW + timedelta(hours=3)).isoformat()
+    row.update(status="settled", result={"label": "home", "available_at_utc": later},
+               variant_probabilities={"baseline": None})
+    scored = iteration.live_scores(store, [row])
+    assert scored["settled"] == 1 and scored["selected_vs_baseline"]["n"] == 1
+    assert scored["selected_vs_baseline"]["scores"]["codex_selected"]["brier"] == .38
+    assert scored["selected_vs_market"]["n"] == scored["adaptive_vs_market"]["n"] == 1
+    assert scored["paired"]["n"] == 0
+    row.update(status="conflicting_source_records")
+    assert iteration.live_scores(store, [row])["source_conflicts"] == 1
+    row.update(status="upcoming", prediction_key="late/forward")
+    iteration.record_live(store, report, [earlier], NOW, lambda: NOW + timedelta(minutes=8))
+    assert len(store.keys(P + "forecasts/")) == 1

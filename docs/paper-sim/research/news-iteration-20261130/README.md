@@ -24,3 +24,17 @@ python3 -B "$study/football/analyze.py"
 python3 -B "$study/football/verify_example.py" --repo .
 python3 -B "$study/basketball/count_diagnostic.py"
 ```
+
+## 自动执行与读回
+
+沿用原有欧洲研究定时器。两路原有采集结束后，已安装的附加启动项最多约每五分钟投递一次独立的限时任务。采集程序无需等待 Codex 返回。任务在项目私有研究 PostgreSQL 中读取封存数据，使用单独的数据库锁，只从已登记的足篮运行库读取 NBA 证据。日期、输入摘要、逐场预测与模型选择均采用只写一次的记录。若实际运行时已经错过了前向窗口，保留历史重放结果，该场的真实前向数不增加。
+
+每个 UTC 日先冻结分析包。Codex 引用其中的足球同场评分，再选一个候选；同日重复运行沿用已选结果。若输入与上一个成功选择完全相同，继续沿用那次选择。分析调用出错时将类别记入当时的研究回执，不写入虚构选择。新的赛果到达后，当天的自动模型权重仍可继续更新。两家俱乐部的新闻是球队背景；正式报告有比赛、球队、球员和时间依据时才向相应比赛模型提供人员信息。现阶段人工智能的权限仅限研究选择，账户由本机的 Codex 客户端管理。
+
+在实际研究检出及其既有数据库环境下读取。指令分别返回最新研究回执、最近一次封存分析包、已在原窗口写下的逐场预测。状态里的历史同场分和部署后的前向同场分各有自己的分母。
+
+```bash
+.venv/bin/python -B -m polymarket_alpha_lab.papersim.news_iteration status --repo-root .
+.venv/bin/python -B -m polymarket_alpha_lab.papersim.news_iteration packet --repo-root .
+.venv/bin/python -B -m polymarket_alpha_lab.papersim.news_iteration forecasts --repo-root .
+```
