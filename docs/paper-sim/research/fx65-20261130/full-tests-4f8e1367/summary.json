@@ -1,0 +1,64 @@
+{
+  "tested_main_commit": "4f8e1367cfd6aaddd4de95d5b48d6f6b069f2e81",
+  "collection": "Full default pytest collection from the pinned main revision.",
+  "profiles": {
+    "offline": {
+      "python_version": "3.12.3",
+      "pytest_version": "9.1.1",
+      "postgres_version": null,
+      "postgres_software_directory_provided": false,
+      "pytest_started_utc": "2026-11-30T10:01:22+00:00",
+      "pytest_finished_utc": "2026-11-30T10:56:27+00:00",
+      "test_command": "python -m pytest -q -ra -p no:cacheprovider -p tools.pytest_failure_evidence --tb=long --show-capture=all --capture=fd -o verbosity_assertions=2 --failure-evidence /gate/failures.jsonl --junitxml=<temporary-file>",
+      "counts": {
+        "passed": 44858,
+        "skipped": 585,
+        "failed": 0,
+        "errors": 0
+      },
+      "collected": 45443,
+      "exit_code": 0,
+      "harness_exit": 0,
+      "runner_sha256": "4fbaf6fee0d05027053316797d7f670f5464120d2d02907a9bca54506666fe28",
+      "original": {
+        "file": "full-r10-offline-4f8e1367cfd6.json",
+        "sha256": "6e72a0f8d953b6dec8ffb31afdedb568f96c38f4b9e1f3a5b25d7b7f4b6b21b0"
+      },
+      "failure_evidence": {
+        "file": "full-r10-offline-4f8e1367cfd6-failures.jsonl",
+        "sha256": "e679794517d1253e3bcb46e0b1461c92ece24c043f137132754faaa8045ef82c"
+      }
+    },
+    "native": {
+      "python_version": "3.12.3",
+      "pytest_version": "9.1.1",
+      "postgres_version": "postgres (PostgreSQL) 18.6 (Ubuntu 18.6-1.pgdg24.04+2)",
+      "postgres_software_directory_provided": true,
+      "pytest_started_utc": "2026-11-30T10:01:32+00:00",
+      "pytest_finished_utc": "2026-11-30T12:56:14+00:00",
+      "test_command": "python -m pytest -q -o cache_dir=/gate/cache/pytest -p tools.pytest_failure_evidence --tb=long --show-capture=all --capture=fd -o verbosity_assertions=2 --failure-evidence /gate/failures.jsonl --junitxml=<temporary-file>",
+      "counts": {
+        "passed": 45349,
+        "skipped": 94,
+        "failed": 0,
+        "errors": 0
+      },
+      "collected": 45443,
+      "exit_code": 0,
+      "harness_exit": 0,
+      "runner_sha256": "4fbaf6fee0d05027053316797d7f670f5464120d2d02907a9bca54506666fe28",
+      "original": {
+        "file": "full-r10-native-4f8e1367cfd6.json",
+        "sha256": "d5a581ab9d4c3fdfef741731375d31dd08298aaf3f1bea23ab66d0dc1e6e12b6"
+      },
+      "failure_evidence": {
+        "file": "full-r10-native-4f8e1367cfd6-failures.jsonl",
+        "sha256": "e679794517d1253e3bcb46e0b1461c92ece24c043f137132754faaa8045ef82c"
+      }
+    }
+  },
+  "native_disposable_archive_fixture": {
+    "file": "native-4f8e1367cfd6-archive-input.json",
+    "sha256": "8abe1cc5916c18c402a1419feb527ba42bb83a03f8c18e91b83629788f4e5ecd"
+  }
+}
