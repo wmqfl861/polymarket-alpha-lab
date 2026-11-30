@@ -1,0 +1,1253 @@
+{
+  "counts_on_verified_parts": {
+    "all_three_complete": 20,
+    "books_received": {
+      "closing": 277,
+      "forward": 273,
+      "lineup": 89
+    },
+    "same_batch_complete": {
+      "closing": 27,
+      "forward": 31,
+      "lineup": 30
+    },
+    "scheduled": 1046,
+    "window_elapsed": {
+      "closing": 1046,
+      "forward": 1046,
+      "lineup": 1046
+    }
+  },
+  "index_entries": 639,
+  "league_evidence_gaps": {
+    "aseanc": "independent_schedule_unavailable",
+    "bkfr2": "independent_schedule_unavailable"
+  },
+  "league_gap_details": {
+    "aseanc": {
+      "as_of_utc": "2026-11-30T00:00:12.991209+00:00",
+      "league_report_sha256": "8882c874b24d5ed18919b0002175a7ea33e70b0e58b6f2be2e26e6c1a17030f7",
+      "reason": "independent_calendar_unavailable_or_incomplete/KeyError"
+    },
+    "bkfr2": {
+      "as_of_utc": "2026-11-30T00:06:46.172917+00:00",
+      "league_report_sha256": "f7353dc8c9f5448ddc74ac0001a2f33959112dfa13be24344d46503486d4a955",
+      "reason": "independent_calendar_unavailable_or_incomplete/ValueError"
+    }
+  },
+  "league_receipts_so_far": 31,
+  "leagues": {
+    "bel1": {
+      "all_three_complete": 3,
+      "books_received": {
+        "closing": 8,
+        "forward": 8,
+        "lineup": 5
+      },
+      "league_report_sha256": "5ea2cc0e2fcc6bc21eb40aa31c533a0d7348b036d41b28e9803e79dc1b41f55a",
+      "same_batch_complete": {
+        "closing": 6,
+        "forward": 8,
+        "lineup": 5
+      },
+      "scheduled": 9,
+      "window_elapsed": {
+        "closing": 9,
+        "forward": 9,
+        "lineup": 9
+      }
+    },
+    "bkbbl": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "league_report_sha256": "0d5ded1013f2fb1ff87b965105722b03fdbec7df3fae0fd301779e3b79706d77",
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 0,
+      "window_elapsed": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      }
+    },
+    "bkcl": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "league_report_sha256": "cbce7039502046034fa853f9afeefa4f3362f3de30a2b6c4e16b1d888f5c5c71",
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 0,
+      "window_elapsed": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      }
+    },
+    "bkeurocup": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "league_report_sha256": "d4e609a252d94073ccdd7b66d2d2f66fe2d79c68dd547f910511bdd7093aa6d7",
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 0,
+      "window_elapsed": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      }
+    },
+    "bkfr1": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "league_report_sha256": "8642363be33cb4c1e33bed8246c888c5554c89fc590aaa47609bad425861954d",
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 0,
+      "window_elapsed": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      }
+    },
+    "bkligend": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "league_report_sha256": "6b56da8a93b68af37a54ee0ce10ce43fcf8f84c4afb8d16fcaaf4c2eaa0770e0",
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 0,
+      "window_elapsed": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      }
+    },
+    "bkseriea": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "league_report_sha256": "a6daa4c3943fd8e263e5f1029c581e6422d8ed0a4d4c0d1949edb7bbd1ae60bb",
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 0,
+      "window_elapsed": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      }
+    },
+    "bkvtb": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "league_report_sha256": "afbeffa964e8fc43b33c752d8b56ea7b9d2ff185d697cb73ed88823ffe2e02e8",
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 0,
+      "window_elapsed": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      }
+    },
+    "bra": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 7,
+        "forward": 7,
+        "lineup": 7
+      },
+      "league_report_sha256": "a4e0f5e43e1e9b00600bc1107107b4f1e4e580309818d216fa756b5371f19d54",
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 14,
+      "window_elapsed": {
+        "closing": 14,
+        "forward": 14,
+        "lineup": 14
+      }
+    },
+    "bun": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 8,
+        "forward": 8,
+        "lineup": 8
+      },
+      "league_report_sha256": "cd4e8e4acc519b047646c7e4ebed5ab6fec2b74e90f0287e997d8777fc77b81f",
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 1
+      },
+      "scheduled": 9,
+      "window_elapsed": {
+        "closing": 9,
+        "forward": 9,
+        "lineup": 9
+      }
+    },
+    "cbb": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 89,
+        "forward": 88,
+        "lineup": 0
+      },
+      "league_report_sha256": "888b0eeb8d107115c8812df13c45c91550f50d68e1fdf3fe1c92870559daa543",
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 410,
+      "window_elapsed": {
+        "closing": 410,
+        "forward": 410,
+        "lineup": 410
+      }
+    },
+    "col2": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "league_report_sha256": "63dd2e597732491bae76b0c7dd6238957439f7f7b16d50955172736d43477bd0",
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 0,
+      "window_elapsed": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      }
+    },
+    "cwbb": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 80,
+        "forward": 78,
+        "lineup": 0
+      },
+      "league_report_sha256": "d83a9e0fdff6814ce5f249a63aeaad2fa1d740af6de031a75ca960da8d0baf01",
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 395,
+      "window_elapsed": {
+        "closing": 395,
+        "forward": 395,
+        "lineup": 395
+      }
+    },
+    "elc": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 8,
+        "forward": 8,
+        "lineup": 8
+      },
+      "league_report_sha256": "f23d537d2b4470398ceb69c71530a851a16c8f6cf52b08492c636c45ab5a5e48",
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 24,
+      "window_elapsed": {
+        "closing": 24,
+        "forward": 24,
+        "lineup": 24
+      }
+    },
+    "epl": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 9,
+        "forward": 9,
+        "lineup": 9
+      },
+      "league_report_sha256": "db0a9f836bed729358823bf13758b335c02172e2e1aa847c190cb5ec36005bb5",
+      "same_batch_complete": {
+        "closing": 2,
+        "forward": 0,
+        "lineup": 1
+      },
+      "scheduled": 11,
+      "window_elapsed": {
+        "closing": 11,
+        "forward": 11,
+        "lineup": 11
+      }
+    },
+    "ere": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 8,
+        "forward": 8,
+        "lineup": 8
+      },
+      "league_report_sha256": "b5a647608b2d382d011bca9e2eac75ce3efbaaeff7860f42949fe2692a805284",
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 9,
+      "window_elapsed": {
+        "closing": 9,
+        "forward": 9,
+        "lineup": 9
+      }
+    },
+    "euroleague": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "league_report_sha256": "4edc379887a6d88f7f712721b3189e3a3e5280de2553a3719f3bdc90875ec5e2",
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 10,
+      "window_elapsed": {
+        "closing": 10,
+        "forward": 10,
+        "lineup": 10
+      }
+    },
+    "fl1": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 8,
+        "forward": 8,
+        "lineup": 8
+      },
+      "league_report_sha256": "19cd5106c43c89504a89ed0e3e8f402cf6ee4839dc853f614cac4877f27f42e9",
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 9,
+      "window_elapsed": {
+        "closing": 9,
+        "forward": 9,
+        "lineup": 9
+      }
+    },
+    "lal": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 7,
+        "forward": 7,
+        "lineup": 7
+      },
+      "league_report_sha256": "b4c21946f601b1207102438257665efee7724803089d0fd6ca2adff20004a268",
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 10,
+      "window_elapsed": {
+        "closing": 10,
+        "forward": 10,
+        "lineup": 10
+      }
+    },
+    "nba": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 13,
+        "forward": 13,
+        "lineup": 0
+      },
+      "league_report_sha256": "b6889ccbc5508dcc591d368dbcd07957d62feff01e4c3fb6277a46c315cdeaf3",
+      "same_batch_complete": {
+        "closing": 2,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 51,
+      "window_elapsed": {
+        "closing": 51,
+        "forward": 51,
+        "lineup": 51
+      }
+    },
+    "nor": {
+      "all_three_complete": 7,
+      "books_received": {
+        "closing": 7,
+        "forward": 7,
+        "lineup": 7
+      },
+      "league_report_sha256": "e9ca3efc0e22b3a8356642493a1ea667b500c30d12a972fe89dc4b7410820721",
+      "same_batch_complete": {
+        "closing": 7,
+        "forward": 7,
+        "lineup": 7
+      },
+      "scheduled": 7,
+      "window_elapsed": {
+        "closing": 7,
+        "forward": 7,
+        "lineup": 7
+      }
+    },
+    "por": {
+      "all_three_complete": 6,
+      "books_received": {
+        "closing": 6,
+        "forward": 6,
+        "lineup": 6
+      },
+      "league_report_sha256": "dfc76aee4a0f764fb4b10a9da1fc35a23492bbbd9c0f1fa398f7bc2b3d3c6b3d",
+      "same_batch_complete": {
+        "closing": 6,
+        "forward": 6,
+        "lineup": 6
+      },
+      "scheduled": 7,
+      "window_elapsed": {
+        "closing": 7,
+        "forward": 7,
+        "lineup": 7
+      }
+    },
+    "scop": {
+      "all_three_complete": 1,
+      "books_received": {
+        "closing": 6,
+        "forward": 6,
+        "lineup": 6
+      },
+      "league_report_sha256": "aac1172f9db5c7bfa7d2b44f8f93f746074ebc6cfcd2eb2ec48a2019b943136e",
+      "same_batch_complete": {
+        "closing": 1,
+        "forward": 6,
+        "lineup": 6
+      },
+      "scheduled": 8,
+      "window_elapsed": {
+        "closing": 8,
+        "forward": 8,
+        "lineup": 8
+      }
+    },
+    "sea": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 7,
+        "forward": 6,
+        "lineup": 6
+      },
+      "league_report_sha256": "a65afb5827860944403eae90b3d1473940f00c6b0c7ffefd56b6c7575505db85",
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 9,
+      "window_elapsed": {
+        "closing": 9,
+        "forward": 9,
+        "lineup": 9
+      }
+    },
+    "tur": {
+      "all_three_complete": 3,
+      "books_received": {
+        "closing": 4,
+        "forward": 4,
+        "lineup": 4
+      },
+      "league_report_sha256": "e8113c716a6f9a14dea379dfa0a72ec6895debf8374d2cee4b0260d14f524da0",
+      "same_batch_complete": {
+        "closing": 3,
+        "forward": 4,
+        "lineup": 4
+      },
+      "scheduled": 8,
+      "window_elapsed": {
+        "closing": 8,
+        "forward": 8,
+        "lineup": 8
+      }
+    },
+    "ucl": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "league_report_sha256": "c69638ed0b9adac91ee450fb22f7d53980ca98efcc569dbfc80fa6bb855e02f6",
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 18,
+      "window_elapsed": {
+        "closing": 18,
+        "forward": 18,
+        "lineup": 18
+      }
+    },
+    "uel": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "league_report_sha256": "93c16b0479514e7be87e6bc3afeabfb6e84fa0fe099e56eaaa95dbfa4e2368b1",
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 18,
+      "window_elapsed": {
+        "closing": 18,
+        "forward": 18,
+        "lineup": 18
+      }
+    },
+    "uru1": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "league_report_sha256": "0ec643f157e7b15cbf002b5a1864539cefa338134aaf29f0980516ee5111a243",
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 2,
+      "window_elapsed": {
+        "closing": 2,
+        "forward": 2,
+        "lineup": 2
+      }
+    },
+    "uzb1": {
+      "all_three_complete": 0,
+      "books_received": {
+        "closing": 2,
+        "forward": 2,
+        "lineup": 0
+      },
+      "league_report_sha256": "e2d026af586331bed9638a036c21b4dffa128a770bfd6bc51b047e26aaa94b8b",
+      "same_batch_complete": {
+        "closing": 0,
+        "forward": 0,
+        "lineup": 0
+      },
+      "scheduled": 8,
+      "window_elapsed": {
+        "closing": 8,
+        "forward": 8,
+        "lineup": 8
+      }
+    }
+  },
+  "natural_seal_present": true,
+  "previously_published_schedule_comparison": {
+    "added_receipts_index_sha256": "6fdee6d29294a5fdcb213a47d72e50291b6ba511aa326d7173ad77cb6ea75c94",
+    "added_slot_receipts_since_previous_table": 228,
+    "basis": "All fixture keys come from the previously published 16:12 UTC W48 independent schedules. These schedules are held constant for the comparison.",
+    "counts": {
+      "all_three_complete": 20,
+      "books_received": {
+        "closing": 280,
+        "forward": 277,
+        "lineup": 89
+      },
+      "same_batch_complete": {
+        "closing": 27,
+        "forward": 31,
+        "lineup": 30
+      },
+      "scheduled": 1046,
+      "window_elapsed": {
+        "closing": 1046,
+        "forward": 1046,
+        "lineup": 1046
+      }
+    },
+    "leagues": {
+      "aseanc": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 0,
+        "window_elapsed": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        }
+      },
+      "bel1": {
+        "all_three_complete": 3,
+        "books_received": {
+          "closing": 8,
+          "forward": 8,
+          "lineup": 5
+        },
+        "same_batch_complete": {
+          "closing": 6,
+          "forward": 8,
+          "lineup": 5
+        },
+        "scheduled": 9,
+        "window_elapsed": {
+          "closing": 9,
+          "forward": 9,
+          "lineup": 9
+        }
+      },
+      "bkbbl": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 0,
+        "window_elapsed": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        }
+      },
+      "bkcl": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 0,
+        "window_elapsed": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        }
+      },
+      "bkeurocup": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 0,
+        "window_elapsed": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        }
+      },
+      "bkfr1": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 0,
+        "window_elapsed": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        }
+      },
+      "bkfr2": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 0,
+        "window_elapsed": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        }
+      },
+      "bkligend": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 0,
+        "window_elapsed": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        }
+      },
+      "bkseriea": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 0,
+        "window_elapsed": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        }
+      },
+      "bkvtb": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 0,
+        "window_elapsed": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        }
+      },
+      "bra": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 7,
+          "forward": 7,
+          "lineup": 7
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 14,
+        "window_elapsed": {
+          "closing": 14,
+          "forward": 14,
+          "lineup": 14
+        }
+      },
+      "bun": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 8,
+          "forward": 8,
+          "lineup": 8
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 1
+        },
+        "scheduled": 9,
+        "window_elapsed": {
+          "closing": 9,
+          "forward": 9,
+          "lineup": 9
+        }
+      },
+      "cbb": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 91,
+          "forward": 90,
+          "lineup": 0
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 410,
+        "window_elapsed": {
+          "closing": 410,
+          "forward": 410,
+          "lineup": 410
+        }
+      },
+      "col2": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 0,
+        "window_elapsed": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        }
+      },
+      "cwbb": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 81,
+          "forward": 80,
+          "lineup": 0
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 395,
+        "window_elapsed": {
+          "closing": 395,
+          "forward": 395,
+          "lineup": 395
+        }
+      },
+      "elc": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 8,
+          "forward": 8,
+          "lineup": 8
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 24,
+        "window_elapsed": {
+          "closing": 24,
+          "forward": 24,
+          "lineup": 24
+        }
+      },
+      "epl": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 9,
+          "forward": 9,
+          "lineup": 9
+        },
+        "same_batch_complete": {
+          "closing": 2,
+          "forward": 0,
+          "lineup": 1
+        },
+        "scheduled": 11,
+        "window_elapsed": {
+          "closing": 11,
+          "forward": 11,
+          "lineup": 11
+        }
+      },
+      "ere": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 8,
+          "forward": 8,
+          "lineup": 8
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 9,
+        "window_elapsed": {
+          "closing": 9,
+          "forward": 9,
+          "lineup": 9
+        }
+      },
+      "euroleague": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 10,
+        "window_elapsed": {
+          "closing": 10,
+          "forward": 10,
+          "lineup": 10
+        }
+      },
+      "fl1": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 8,
+          "forward": 8,
+          "lineup": 8
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 9,
+        "window_elapsed": {
+          "closing": 9,
+          "forward": 9,
+          "lineup": 9
+        }
+      },
+      "lal": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 7,
+          "forward": 7,
+          "lineup": 7
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 10,
+        "window_elapsed": {
+          "closing": 10,
+          "forward": 10,
+          "lineup": 10
+        }
+      },
+      "nba": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 13,
+          "forward": 13,
+          "lineup": 0
+        },
+        "same_batch_complete": {
+          "closing": 2,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 51,
+        "window_elapsed": {
+          "closing": 51,
+          "forward": 51,
+          "lineup": 51
+        }
+      },
+      "nor": {
+        "all_three_complete": 7,
+        "books_received": {
+          "closing": 7,
+          "forward": 7,
+          "lineup": 7
+        },
+        "same_batch_complete": {
+          "closing": 7,
+          "forward": 7,
+          "lineup": 7
+        },
+        "scheduled": 7,
+        "window_elapsed": {
+          "closing": 7,
+          "forward": 7,
+          "lineup": 7
+        }
+      },
+      "por": {
+        "all_three_complete": 6,
+        "books_received": {
+          "closing": 6,
+          "forward": 6,
+          "lineup": 6
+        },
+        "same_batch_complete": {
+          "closing": 6,
+          "forward": 6,
+          "lineup": 6
+        },
+        "scheduled": 7,
+        "window_elapsed": {
+          "closing": 7,
+          "forward": 7,
+          "lineup": 7
+        }
+      },
+      "scop": {
+        "all_three_complete": 1,
+        "books_received": {
+          "closing": 6,
+          "forward": 6,
+          "lineup": 6
+        },
+        "same_batch_complete": {
+          "closing": 1,
+          "forward": 6,
+          "lineup": 6
+        },
+        "scheduled": 8,
+        "window_elapsed": {
+          "closing": 8,
+          "forward": 8,
+          "lineup": 8
+        }
+      },
+      "sea": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 7,
+          "forward": 6,
+          "lineup": 6
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 9,
+        "window_elapsed": {
+          "closing": 9,
+          "forward": 9,
+          "lineup": 9
+        }
+      },
+      "tur": {
+        "all_three_complete": 3,
+        "books_received": {
+          "closing": 4,
+          "forward": 4,
+          "lineup": 4
+        },
+        "same_batch_complete": {
+          "closing": 3,
+          "forward": 4,
+          "lineup": 4
+        },
+        "scheduled": 8,
+        "window_elapsed": {
+          "closing": 8,
+          "forward": 8,
+          "lineup": 8
+        }
+      },
+      "ucl": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 18,
+        "window_elapsed": {
+          "closing": 18,
+          "forward": 18,
+          "lineup": 18
+        }
+      },
+      "uel": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 18,
+        "window_elapsed": {
+          "closing": 18,
+          "forward": 18,
+          "lineup": 18
+        }
+      },
+      "uru1": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 2,
+        "window_elapsed": {
+          "closing": 2,
+          "forward": 2,
+          "lineup": 2
+        }
+      },
+      "uzb1": {
+        "all_three_complete": 0,
+        "books_received": {
+          "closing": 2,
+          "forward": 2,
+          "lineup": 0
+        },
+        "same_batch_complete": {
+          "closing": 0,
+          "forward": 0,
+          "lineup": 0
+        },
+        "scheduled": 8,
+        "window_elapsed": {
+          "closing": 8,
+          "forward": 8,
+          "lineup": 8
+        }
+      }
+    },
+    "observation_cutoff_utc": "2026-11-30T00:00:00+00:00",
+    "published_calendar_ref": "docs/paper-sim/research/market-windows-20261128/coverage-2026-W48-20261129T1612Z.json",
+    "published_calendar_report_sha256": "82c4f2efe807512402140468df8194f0cc9f5b0745b0ff8cc2e5904d1cd20526",
+    "schedule_cutoff_utc": "2026-11-29T16:12:06.009002+00:00",
+    "verified_calendar_receipts": 139,
+    "verified_distinct_books": 633,
+    "verified_slot_receipts": 646
+  },
+  "registered_leagues": 31,
+  "rows_with_sources_verified": 29,
+  "sealed_at_utc": "2026-11-30T00:31:10.009801+00:00",
+  "source_research_checkout_at_readback": "ca81ed198ef3724d69651733b77321408c2c8701",
+  "stored_report_coverage_complete_week": false,
+  "verified_calendar_receipts": 100,
+  "verified_distinct_order_books": 626,
+  "verified_slot_receipts": 639,
+  "week_archive_sha256": "d29c98f1f7ef3bde3bef6fb6ede2847f2fbd6204ce9f9e9abb1204c0bd055adb"
+}
