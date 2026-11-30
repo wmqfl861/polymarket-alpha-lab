@@ -1,0 +1,3318 @@
+{
+  "active_scopes": [
+    {
+      "league": "bun",
+      "line": null,
+      "market_kind": "btts",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "bun",
+      "line": null,
+      "market_kind": "match_winner",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "bun",
+      "line": "0.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "bun",
+      "line": "1.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "bun",
+      "line": "10.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "bun",
+      "line": "11.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "bun",
+      "line": "12.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "bun",
+      "line": "13.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "bun",
+      "line": "14.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "bun",
+      "line": "15.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "bun",
+      "line": "16.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "bun",
+      "line": "17.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "bun",
+      "line": "18.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "bun",
+      "line": "19.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "bun",
+      "line": "2.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "bun",
+      "line": "3.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "bun",
+      "line": "4.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "bun",
+      "line": "5.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "bun",
+      "line": "6.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "bun",
+      "line": "7.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "bun",
+      "line": "8.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "bun",
+      "line": "9.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "bun",
+      "line": "0.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "bun",
+      "line": "1.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "bun",
+      "line": "10.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "bun",
+      "line": "11.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "bun",
+      "line": "12.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "bun",
+      "line": "13.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "bun",
+      "line": "14.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "bun",
+      "line": "15.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "bun",
+      "line": "16.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "bun",
+      "line": "17.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "bun",
+      "line": "18.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "bun",
+      "line": "19.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "bun",
+      "line": "2.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "bun",
+      "line": "3.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "bun",
+      "line": "4.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "bun",
+      "line": "5.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "bun",
+      "line": "6.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "bun",
+      "line": "7.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "bun",
+      "line": "8.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "bun",
+      "line": "9.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "bun",
+      "line": "0.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "bun",
+      "line": "1.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "bun",
+      "line": "10.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "bun",
+      "line": "11.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "bun",
+      "line": "12.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "bun",
+      "line": "13.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "bun",
+      "line": "14.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "bun",
+      "line": "15.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "bun",
+      "line": "16.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "bun",
+      "line": "17.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "bun",
+      "line": "18.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "bun",
+      "line": "19.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "bun",
+      "line": "2.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "bun",
+      "line": "3.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "bun",
+      "line": "4.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "bun",
+      "line": "5.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "bun",
+      "line": "6.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "bun",
+      "line": "7.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "bun",
+      "line": "8.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "bun",
+      "line": "9.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "elc",
+      "line": null,
+      "market_kind": "btts",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "elc",
+      "line": "0.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "elc",
+      "line": "1.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "elc",
+      "line": "10.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "elc",
+      "line": "11.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "elc",
+      "line": "12.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "elc",
+      "line": "13.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "elc",
+      "line": "14.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "elc",
+      "line": "15.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "elc",
+      "line": "16.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "elc",
+      "line": "17.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "elc",
+      "line": "18.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "elc",
+      "line": "19.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "elc",
+      "line": "2.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "elc",
+      "line": "3.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "elc",
+      "line": "4.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "elc",
+      "line": "5.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "elc",
+      "line": "6.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "elc",
+      "line": "7.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "elc",
+      "line": "8.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "elc",
+      "line": "9.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "elc",
+      "line": "0.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "elc",
+      "line": "1.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "elc",
+      "line": "10.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "elc",
+      "line": "11.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "elc",
+      "line": "12.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "elc",
+      "line": "13.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "elc",
+      "line": "14.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "elc",
+      "line": "15.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "elc",
+      "line": "16.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "elc",
+      "line": "17.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "elc",
+      "line": "18.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "elc",
+      "line": "19.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "elc",
+      "line": "2.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "elc",
+      "line": "3.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "elc",
+      "line": "4.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "elc",
+      "line": "5.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "elc",
+      "line": "6.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "elc",
+      "line": "7.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "elc",
+      "line": "8.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "elc",
+      "line": "9.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "elc",
+      "line": "0.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "elc",
+      "line": "1.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "elc",
+      "line": "10.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "elc",
+      "line": "11.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "elc",
+      "line": "12.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "elc",
+      "line": "13.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "elc",
+      "line": "14.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "elc",
+      "line": "15.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "elc",
+      "line": "16.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "elc",
+      "line": "17.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "elc",
+      "line": "18.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "elc",
+      "line": "19.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "elc",
+      "line": "2.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "elc",
+      "line": "3.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "elc",
+      "line": "4.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "elc",
+      "line": "5.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "elc",
+      "line": "6.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "elc",
+      "line": "7.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "elc",
+      "line": "8.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "elc",
+      "line": "9.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "epl",
+      "line": null,
+      "market_kind": "btts",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "epl",
+      "line": null,
+      "market_kind": "match_winner",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "epl",
+      "line": "0.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "epl",
+      "line": "1.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "epl",
+      "line": "10.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "epl",
+      "line": "11.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "epl",
+      "line": "12.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "epl",
+      "line": "13.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "epl",
+      "line": "14.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "epl",
+      "line": "15.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "epl",
+      "line": "16.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "epl",
+      "line": "17.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "epl",
+      "line": "18.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "epl",
+      "line": "19.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "epl",
+      "line": "2.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "epl",
+      "line": "3.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "epl",
+      "line": "4.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "epl",
+      "line": "5.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "epl",
+      "line": "6.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "epl",
+      "line": "7.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "epl",
+      "line": "8.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "epl",
+      "line": "9.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "epl",
+      "line": "0.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "epl",
+      "line": "1.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "epl",
+      "line": "10.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "epl",
+      "line": "11.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "epl",
+      "line": "12.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "epl",
+      "line": "13.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "epl",
+      "line": "14.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "epl",
+      "line": "15.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "epl",
+      "line": "16.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "epl",
+      "line": "17.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "epl",
+      "line": "18.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "epl",
+      "line": "19.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "epl",
+      "line": "2.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "epl",
+      "line": "3.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "epl",
+      "line": "4.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "epl",
+      "line": "5.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "epl",
+      "line": "6.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "epl",
+      "line": "7.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "epl",
+      "line": "8.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "epl",
+      "line": "9.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "epl",
+      "line": "0.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "epl",
+      "line": "1.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "epl",
+      "line": "10.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "epl",
+      "line": "11.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "epl",
+      "line": "12.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "epl",
+      "line": "13.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "epl",
+      "line": "14.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "epl",
+      "line": "15.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "epl",
+      "line": "16.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "epl",
+      "line": "17.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "epl",
+      "line": "18.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "epl",
+      "line": "19.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "epl",
+      "line": "2.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "epl",
+      "line": "3.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "epl",
+      "line": "4.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "epl",
+      "line": "5.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "epl",
+      "line": "6.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "epl",
+      "line": "7.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "epl",
+      "line": "8.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "epl",
+      "line": "9.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "ere",
+      "line": null,
+      "market_kind": "btts",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "ere",
+      "line": "0.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "ere",
+      "line": "1.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "ere",
+      "line": "10.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "ere",
+      "line": "11.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "ere",
+      "line": "12.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "ere",
+      "line": "13.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "ere",
+      "line": "14.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "ere",
+      "line": "15.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "ere",
+      "line": "16.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "ere",
+      "line": "17.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "ere",
+      "line": "18.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "ere",
+      "line": "19.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "ere",
+      "line": "2.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "ere",
+      "line": "3.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "ere",
+      "line": "4.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "ere",
+      "line": "5.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "ere",
+      "line": "6.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "ere",
+      "line": "7.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "ere",
+      "line": "8.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "ere",
+      "line": "9.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "ere",
+      "line": "0.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "ere",
+      "line": "1.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "ere",
+      "line": "10.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "ere",
+      "line": "11.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "ere",
+      "line": "12.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "ere",
+      "line": "13.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "ere",
+      "line": "14.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "ere",
+      "line": "15.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "ere",
+      "line": "16.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "ere",
+      "line": "17.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "ere",
+      "line": "18.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "ere",
+      "line": "19.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "ere",
+      "line": "2.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "ere",
+      "line": "3.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "ere",
+      "line": "4.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "ere",
+      "line": "5.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "ere",
+      "line": "6.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "ere",
+      "line": "7.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "ere",
+      "line": "8.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "ere",
+      "line": "9.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "ere",
+      "line": "0.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "ere",
+      "line": "1.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "ere",
+      "line": "10.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "ere",
+      "line": "11.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "ere",
+      "line": "12.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "ere",
+      "line": "13.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "ere",
+      "line": "14.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "ere",
+      "line": "15.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "ere",
+      "line": "16.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "ere",
+      "line": "17.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "ere",
+      "line": "18.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "ere",
+      "line": "19.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "ere",
+      "line": "2.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "ere",
+      "line": "3.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "ere",
+      "line": "4.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "ere",
+      "line": "5.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "ere",
+      "line": "6.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "ere",
+      "line": "7.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "ere",
+      "line": "8.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "ere",
+      "line": "9.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "fl1",
+      "line": null,
+      "market_kind": "btts",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "fl1",
+      "line": null,
+      "market_kind": "match_winner",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "fl1",
+      "line": "0.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "fl1",
+      "line": "1.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "fl1",
+      "line": "10.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "fl1",
+      "line": "11.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "fl1",
+      "line": "12.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "fl1",
+      "line": "13.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "fl1",
+      "line": "14.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "fl1",
+      "line": "15.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "fl1",
+      "line": "16.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "fl1",
+      "line": "17.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "fl1",
+      "line": "18.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "fl1",
+      "line": "19.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "fl1",
+      "line": "2.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "fl1",
+      "line": "3.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "fl1",
+      "line": "4.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "fl1",
+      "line": "5.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "fl1",
+      "line": "6.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "fl1",
+      "line": "7.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "fl1",
+      "line": "8.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "fl1",
+      "line": "9.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "fl1",
+      "line": "0.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "fl1",
+      "line": "1.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "fl1",
+      "line": "10.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "fl1",
+      "line": "11.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "fl1",
+      "line": "12.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "fl1",
+      "line": "13.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "fl1",
+      "line": "14.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "fl1",
+      "line": "15.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "fl1",
+      "line": "16.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "fl1",
+      "line": "17.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "fl1",
+      "line": "18.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "fl1",
+      "line": "19.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "fl1",
+      "line": "2.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "fl1",
+      "line": "3.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "fl1",
+      "line": "4.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "fl1",
+      "line": "5.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "fl1",
+      "line": "6.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "fl1",
+      "line": "7.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "fl1",
+      "line": "8.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "fl1",
+      "line": "9.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "fl1",
+      "line": "0.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "fl1",
+      "line": "1.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "fl1",
+      "line": "10.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "fl1",
+      "line": "11.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "fl1",
+      "line": "12.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "fl1",
+      "line": "13.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "fl1",
+      "line": "14.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "fl1",
+      "line": "15.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "fl1",
+      "line": "16.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "fl1",
+      "line": "17.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "fl1",
+      "line": "18.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "fl1",
+      "line": "19.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "fl1",
+      "line": "2.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "fl1",
+      "line": "3.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "fl1",
+      "line": "4.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "fl1",
+      "line": "5.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "fl1",
+      "line": "6.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "fl1",
+      "line": "7.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "fl1",
+      "line": "8.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "fl1",
+      "line": "9.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "lal",
+      "line": null,
+      "market_kind": "btts",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "lal",
+      "line": null,
+      "market_kind": "match_winner",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "lal",
+      "line": "0.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "lal",
+      "line": "1.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "lal",
+      "line": "10.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "lal",
+      "line": "11.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "lal",
+      "line": "12.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "lal",
+      "line": "13.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "lal",
+      "line": "14.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "lal",
+      "line": "15.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "lal",
+      "line": "16.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "lal",
+      "line": "17.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "lal",
+      "line": "18.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "lal",
+      "line": "19.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "lal",
+      "line": "2.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "lal",
+      "line": "3.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "lal",
+      "line": "4.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "lal",
+      "line": "5.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "lal",
+      "line": "6.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "lal",
+      "line": "7.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "lal",
+      "line": "8.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "lal",
+      "line": "9.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "lal",
+      "line": "0.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "lal",
+      "line": "1.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "lal",
+      "line": "10.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "lal",
+      "line": "11.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "lal",
+      "line": "12.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "lal",
+      "line": "13.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "lal",
+      "line": "14.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "lal",
+      "line": "15.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "lal",
+      "line": "16.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "lal",
+      "line": "17.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "lal",
+      "line": "18.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "lal",
+      "line": "19.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "lal",
+      "line": "2.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "lal",
+      "line": "3.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "lal",
+      "line": "4.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "lal",
+      "line": "5.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "lal",
+      "line": "6.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "lal",
+      "line": "7.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "lal",
+      "line": "8.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "lal",
+      "line": "9.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "lal",
+      "line": "0.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "lal",
+      "line": "1.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "lal",
+      "line": "10.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "lal",
+      "line": "11.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "lal",
+      "line": "12.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "lal",
+      "line": "13.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "lal",
+      "line": "14.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "lal",
+      "line": "15.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "lal",
+      "line": "16.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "lal",
+      "line": "17.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "lal",
+      "line": "18.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "lal",
+      "line": "19.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "lal",
+      "line": "2.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "lal",
+      "line": "3.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "lal",
+      "line": "4.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "lal",
+      "line": "5.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "lal",
+      "line": "6.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "lal",
+      "line": "7.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "lal",
+      "line": "8.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "lal",
+      "line": "9.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "sea",
+      "line": null,
+      "market_kind": "btts",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "sea",
+      "line": null,
+      "market_kind": "match_winner",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "sea",
+      "line": "0.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "sea",
+      "line": "1.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "sea",
+      "line": "10.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "sea",
+      "line": "11.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "sea",
+      "line": "12.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "sea",
+      "line": "13.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "sea",
+      "line": "14.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "sea",
+      "line": "15.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "sea",
+      "line": "16.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "sea",
+      "line": "17.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "sea",
+      "line": "18.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "sea",
+      "line": "19.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "sea",
+      "line": "2.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "sea",
+      "line": "3.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "sea",
+      "line": "4.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "sea",
+      "line": "5.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "sea",
+      "line": "6.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "sea",
+      "line": "7.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "sea",
+      "line": "8.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "sea",
+      "line": "9.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "away"
+    },
+    {
+      "league": "sea",
+      "line": "0.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "sea",
+      "line": "1.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "sea",
+      "line": "10.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "sea",
+      "line": "11.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "sea",
+      "line": "12.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "sea",
+      "line": "13.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "sea",
+      "line": "14.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "sea",
+      "line": "15.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "sea",
+      "line": "16.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "sea",
+      "line": "17.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "sea",
+      "line": "18.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "sea",
+      "line": "19.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "sea",
+      "line": "2.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "sea",
+      "line": "3.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "sea",
+      "line": "4.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "sea",
+      "line": "5.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "sea",
+      "line": "6.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "sea",
+      "line": "7.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "sea",
+      "line": "8.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "sea",
+      "line": "9.5",
+      "market_kind": "team_total",
+      "model_version": "soccer-r23",
+      "team_side": "home"
+    },
+    {
+      "league": "sea",
+      "line": "0.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "sea",
+      "line": "1.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "sea",
+      "line": "10.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "sea",
+      "line": "11.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "sea",
+      "line": "12.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "sea",
+      "line": "13.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "sea",
+      "line": "14.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "sea",
+      "line": "15.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "sea",
+      "line": "16.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "sea",
+      "line": "17.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "sea",
+      "line": "18.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "sea",
+      "line": "19.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "sea",
+      "line": "2.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "sea",
+      "line": "3.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "sea",
+      "line": "4.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "sea",
+      "line": "5.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "sea",
+      "line": "6.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "sea",
+      "line": "7.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "sea",
+      "line": "8.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    },
+    {
+      "league": "sea",
+      "line": "9.5",
+      "market_kind": "total",
+      "model_version": "soccer-r23",
+      "team_side": null
+    }
+  ],
+  "effective_football_scopes": 432,
+  "focus_leagues": [
+    "bel1",
+    "bkbbl",
+    "bun",
+    "elc",
+    "epl",
+    "ere",
+    "fl1",
+    "lal",
+    "nba",
+    "nor",
+    "por",
+    "scop",
+    "sea",
+    "tur"
+  ],
+  "football_decision_sha256s": [
+    "0218533376c5164e960b4fafbba0582ccddd5390b095769a01ad447e6e0b0e57",
+    "025dea04499e212cfcb15f26b45f605e9bc65d6477f2191c92a1f7e23dae146d",
+    "02af9ad9d4a9dc58e5ad3f605739c353dab3f9c2d068d112c22e84846adf4dbd",
+    "031f35739e0b9810fdfaf79f7b09eda578ebdfeb84a3b5315c7e669a6b168169",
+    "03b082b7b028836d3f11414223ece890e0f71f7f0a2b39af219d3135b28d297d",
+    "0509ab75e4dd8a4eed975170f4cf070dce0dc1f3fa9bf6b60df7d6d1a83f7472",
+    "0a99f1ba0164ac6465f9b5c7d75278d4369ed03d9262a8f9a5de0028b0d7f607",
+    "0bfa3b7332ce06502eaf3b9b2e0fe05f19962a6c663cba97ccf4da89d855270c",
+    "0d147026022faf96dd0e261de8c9a61728faec12f0bc925a8301deb833042293",
+    "0d1c0c0c4fcb447bdc47d618733ee08ddf6b366e7e97aeab50be571245a2a640",
+    "0f063f98b2d86708a213e89af6a931b4544251648b6a7d90ffe796a274bfc4cc",
+    "101ae654fc87884f5073af078608c538df2b55f03681964d0178d8b3c6273fa2",
+    "1162e58a170136f7057ba0f655ce14e8f6a00120ab1f35a459c72f66343c9839",
+    "129e2feab8b3fc4ead3769ba02da56d26a38eb7265e15d1bb87f7517ad6ed901",
+    "12a475198cfec754c2a3114d5595aa3eef1f6f93c404b997179f2ee7c9fad559",
+    "15d781e75e6e732a716b3bacb03f14bc2cc54419f05e5eb7d803d8a003ea068b",
+    "160e4830d3c8cec96e86c68477640b4cc28db222b5cf58c131f299df838b88a9",
+    "16de97843ea4883fc5bf07aa57c12a6ab3dc72a0f6c4681d03be8cd6a3b7a7d8",
+    "1835741b793f65fb15bf2e53df3a9008b5ce2ec9f7e9d8f3684555e71fa0ae18",
+    "1a7a3242d67dceac24f7f03db9d3959c187e260a81b73f9b6ab1041c558effd9",
+    "1be246e0310ea3b4e22ca75db74330f1f1b911a9a4685f0bc10214ac9737ef56",
+    "1d1829be7c796781c67bc34dd592bd97e92d97829723b5b00fb68574c2670641",
+    "1e5707437bcd73bd996f41aa948dd839d16acdc83d532f3b9c720baec9ffdde6",
+    "20c94c94741902cb0bd757031fee105ef46639c9414d05579d0b72aa9458d0db",
+    "2120e668c3068352a2c4fa7083c82f34b5beb725997f54a24d15d0f35c908c51",
+    "21a8abdc2e7366b7d306b67930568d6464ade6f6268bf6154bfb37866255f91b",
+    "21f340fec5979c33524a988c646f580a7d1ec4077e92adc8902b8b5b83ac6d75",
+    "268b7dc0fe4f3f601ca889c0d573af18558e45cbf3c214a03e6bef565ad03166",
+    "292fac955c94341d77716031153448aad77888622a4fa12d6765eba45571a0c3",
+    "2a4d952d73c10a419442419e408975a47c168f8a422da987fd9ae262b0d8e56a",
+    "2a9abd24753bee56a0674b150e727a62798d3bf57cc0a936aa6a02671b10d1be",
+    "2adb6cabfc0e086d193b1ebe014cde6cf0959da9d14bb951be03cfc70ef9ee68",
+    "2be5bd9fc6dde0af7bb8131dabc4f44483b4bf163ee6de621269924f8fcc1617",
+    "2bef09e484021403ee4a8d4e6d6c22e5acb3ec8e7adbe2f458273369eda7a334",
+    "2cf23d832e4cebed4369e9920bd1e501d0f181409439dcdae290aa3efa35b5de",
+    "2d046a2857273bb5eb1875e05eccbcbaaab5879109e00d17796306116a0d0eeb",
+    "2f8e782ca5ff7a64a975991903c4557d3475db8e800457f180a7bba7206e6cc4",
+    "30bd70f68e89761a4040961bbc736e182989a0ac553cabc677932fc6796b9ca8",
+    "3150dbf1aa19a32194f1b590bc863795891a19dd7292b9e6757fbc9919835aed",
+    "32cc1244c3b5063be2c735e4d51a9b7d0dff30ea227b026dc8cdc0e3a8b04491",
+    "330681c82a675cdd4179c86494527fe05fe8d65829a4a3b2b515d95f86a4caad",
+    "3391f667097d6bcda118fc6468f1d1f70e3d9f942f883cf7ba3bc8b04a4a0f8a",
+    "33e6d54ce5dae3ce90d6fc30f1b7fa844e149c13d09fa1485da11e841585ef7e",
+    "3668975c993da9bdff941cd8f591de81d0cd7c0d5074e29d6d7076c62e8a8717",
+    "368797213326c79f02ea0c9a280c9801f17b69ed7ab842ab08cb96af67ab37ae",
+    "36c1a2c5a60b449bd24f312e59065697b0894c442ddddf558a64493c4e1679ba",
+    "37a5ca5adc9d3fbc43743a47ba04eaaa274dd6f5550ed39d337f855a02bbddaf",
+    "388c3016dce09d3bb9db9b282329372ccdaca1cab86b19b7ec35014d51a6c4c0",
+    "38c7715eac306ff8931eed6e857f220ba3f1f2758811958c558049f1e0dbe9ba",
+    "38f920a4b72a069fea537f7906e81b6ae051652652b5d77b07e476c388623200",
+    "3933e65ab2829ee3307767509a3ddf91fad92c7f0a4a77f3b99d948782408ace",
+    "395b1aeb5b8e3ee4e516a944887ef0e3ce7caab6b4cf856631a9e245683ac81f",
+    "3a81e1c639a0fd8b82d56194bd13758343cb4a49069b43de491684adc086ab2c",
+    "3ad3505e4cfa792f8b0addfed7b56175707aa6640bbf927a37fbed3838c2b3d3",
+    "3add4cbe020f7570b2735371ebb9e07fc405a9c4e247d2046c45a9992d9e9f95",
+    "3ba1a27b3278a32efb0b306b4e4a86d45093abdcf45592c8e561aeeb6b2027ba",
+    "3e5b0bf979e1fa6d9dcc375a1aa88c112821a85b16bbd8bb3c62d2be76e9a185",
+    "3ef008ba6c6c87e4076c6d7e650f91c74dc2f6030cf1d1550a1eb7c7124e3c60",
+    "40711f7f875877cdedc5a936135a3ca552cb860cb89eae937c4f35ae5f8e43f6",
+    "41b882d4fa57318ad8863f65de816dfefe6d1771ce8ef7cb9037f9eb13f786a6",
+    "41e680ed6966a2661abfe95e04a3faa2020e62d6e74a716305fb04e9dcf0e765",
+    "41ff54b6599e02fce1169fe001a370db40eda5456770a8e7745f6c822114fceb",
+    "434b69bb13cd3d734dee76839aec676104be8c6bfeb02d65c874e6934b5786d6",
+    "444d8593725f8513e865f757f0212077e24c50131714e0b2ad8af2a675990315",
+    "4558d07c3cae495127028465f26ca8a1e686fe656a9aeeec2789d3f1dcc518bf",
+    "46865a02e509ad53fe2f77c9811400ee572527d872c56438682c2e79f93d5383",
+    "4884dc27ab3415e019f55e8e4276d1693d7fb9a0df1758b29146fd0e3aed1097",
+    "48a2db0e0dbb3ccf3ec9c7e6bc0a26a4eb6ccb805015331a6a9e48ede2590524",
+    "4908982e69319b756d4764f3351e67d232d2c3203a67975999e55b22105277b2",
+    "4aab19c8202da1bfda79fb4e49f0c240d9f873c89c9ff13f7a25e8b6d0e1a09c",
+    "4b337b8542f810e8ba57576c9010f144787a6f5badb577d056a9789206692d4d",
+    "4e83f02a7e8d8856f2b817d9bfe94725dc5e2b934ad50a828b3f256eebbff50c",
+    "541a31ec042c991674f5a4b9671ca17e772a3af0e73d570b9a635fe64ca81687",
+    "54c59c72ec92754e5c2c60fc3c44e0016e7bb3ae5a41adedd6a6557501cdcbc3",
+    "55285eea091a05ca89208a7802b7738d25633602a018762b46565007b7979ef9",
+    "5576e86b8b76b9d246ccbc224c7818cf1cf5fdf03b131f4dd88d8581d776e4b0",
+    "55c29d51ef030b43a4d21f3f05e71651296aa2500fe4b6f354d5d4c62b7695b3",
+    "5690791c411ad1e074216103a7c93b76fab8a95b138507fea96738df566ba157",
+    "576631364e1a6760292d693cf9cd8ddb13043235d45f4297ee5a02a8d2441512",
+    "5775ff28a3532f282dfbbcabd76ad0fac2cc3660fd200e71e2c79b56e70067cf",
+    "57f08454b521de7531ce75e4a25b70f456439bfe56eaf117f5ed66e1935636b1",
+    "5877360dbab467a48eaec1aa3b14472933ea1ccdaf2b4a3b5588f55a155e24e3",
+    "590e00034a146428f061201a135625a18207f515d8cafa814f4103667b977952",
+    "5967122e5235f7980cedd04e760baeb15004287f9029bc51081ffc778be4fdb8",
+    "5a9937eadea001b60aa4418f0317efab8f60c5925199c04fda31c27839658bac",
+    "5bdcd08670abc6746837fb28fbd3aaa5a4600ead4677286f7937c1e0c22a08cb",
+    "5c54fbef49e27183478ae53006ce6b71c6e6277dae27d94766a8879807077488",
+    "5d430bf7b1f204d3c502563fbe885fff6ee52d545e3f837d97bb80936c88ec43",
+    "5dfa5610a0df05d4861ba855105bcc1312fd269b87599929ab7da6a4e06ec23b",
+    "5e856114a13a4a40cf7820ec810f657b214ce112d4ddedc193caa0df3ef5da90",
+    "5ebeae7524e0ff17982f3ced3fe1158f8d5f817a817c0c78d8ec00531fe082ba",
+    "5f0b6d17c190031ca0fb26ef5d55333b4aecd2de8f51894048f1776b85adc5bc",
+    "612862889e61d3275f4b1e74c194237930d7096d097f443b942a22a83b2788e9",
+    "61de3fedcba4d45d314ea06e2f75991b2d963a9dcb4c1f716b29e6e9fb788954",
+    "638b0cd06a124ca15b088e4547eee2b2ba304369a72982c6e41f31c7c3c1fb2f",
+    "63a2b12ddfbddf10902518e486a7ff3629ee8d92d217d7903b8adbd1aaa78050",
+    "649a48144ab5ff6ee659e6811ca6693a3c77c5767791ead3bc9b80c54239738c",
+    "64a3891c687916ce1f9ba188f8e9ab85a78e6be3ca988c15db38978654dd85d6",
+    "676611ea9c209f98121a52ca71d36a89e09759501f0e8a6a46f832f9cc36581c",
+    "68432a28a4ea44f9572fef519c57ae49357e133c8c16d8f9b146d44d08041d25",
+    "68ae78244d518f7de1bb46367acb5d66b26c30d6283ea0d9c26573772cbb51c6",
+    "6ac5574932bb3fe7b9d464cbb0797d3c1f29da00b2f9ae515e2bd11b5b6639e3",
+    "6c269952b6294bff749e7cc18beb88564e03f4f709b7201ab6658f5284b1ef65",
+    "6cd6876ee6b388d703557ef36e58032435724cf8ab56cfbc0bc3bbf62f5ed19e",
+    "6cdc6f532d95ef8265509cd3a0f4160dfef16d12f58681fa707632e80ad3013d",
+    "6fbe0c6531793f35d7248d1631627dbf512f72fd86302820eb9175f189041c2a",
+    "70910234985b0a4850ee8c25d51454d5fbbd207b9c074b7590d618c898566948",
+    "7327caf693084a19b3c93fd97458213b97d48fbb499064440a7479e6967385fa",
+    "74975a3605af360d82c82c61bed8b94008e981c1f7b02fa909c8096b2de2ac63",
+    "7497d684bd4789e647e14c115c32a24c8348734ffb3628222fee8f24b077c491",
+    "74ec95396ac4180b43a1db60a45b698b5d8e2746a2907886d2a9e89ef28689ce",
+    "7530db48364d90abecd58e1d8353f9c9334b575d6fd38ed9c4f0e5c3624a3e98",
+    "7563ca195d0dd9938651c0df5b3c18af383502e642ac8358de06656124ebadcf",
+    "7575e783d2b131033fb1286644ba41d81f92e6289e01b02858d6886014296e84",
+    "76f679abacf6ec196be83c44074e56e98bf2e5694f4e06c8efb8fcb80de01334",
+    "779d3516dc47e9cd1cf0e9e50ec6ed2b36ad1c29d5c2534a883735e20d9f9630",
+    "77facf05435f33c1baaebc5170099d8142c7c0fb987b31027128ce2ff7232109",
+    "78a09225054d7b94fb1f21146319a1cc5a50fdf9d7660b41ca0753607983ab54",
+    "78d8cca1dd9c681b256d2bab22565e4b8f14a33c5afd6e84654725ac1f6d06ce",
+    "7a2f38aa4b4a4d6cd20abbbb2d2adea5ddbcff2c3b2a3f34b4eafa08e6dd0ecc",
+    "7b7e189cff366a9085421f5c0297a83d35589b2e3df2abc2da0038153a1ac1eb",
+    "7ba4bac4f1375f1853ee54a9024a232aba965e4cd001920c9127fb9cf45353aa",
+    "7c33a5f32a149644b03b7c000d9f510228c4bf5971c94718ac1f0d18580f2a40",
+    "7c4778c32b7eb56bc3681cfbe05f4e100050588cc72636c0253016c743f9d0f7",
+    "7d578aebad85b8a084cd17c0eb0242120912d37ae13c54d8fa6eabab6b266ea1",
+    "81430ef9906136e127dd5882cbf09bd650d3ad21d4d6e9f4cf9a82e0fbf9c98f",
+    "828d9af3eac763d2dd3a893ff50e691f3167605ec265d83173af82db73efc718",
+    "84c186ad67241a2f1a30d25870adb589a20dc6eeb4f9da642088f1ea0e67beb7",
+    "85053149eaa05c46023b1c92c1634f4ecba36b691c47e5fb73eeadb3ec0bf488",
+    "86691a27227b19032f1f7c5303bf30cdce63c582b3cc3d661c1ff160f4e32fe4",
+    "87089ce9e77eaded670922a895f2b9dae8102f1c92f84235e4f21b5182beeeff",
+    "87c71c3e8762773e1e2dca0a6f06452a89e75c8ef429333a295bf32e45baed7e",
+    "8a15afe514d8424aee3e9debfa31a52aab27c3304a1072ebdef0cac45baa0294",
+    "8a68e46925bf0e7e8c07750f5858cfe72779e9a6959c5ce285ee6b76ce573535",
+    "8d214bea30ff9ec22d0b3e6afc42fb9eda90ddf680800142770e94bb0b83f40d",
+    "8d67ea7226826a53ff75ea1601dc61578a854f3e0ce901a435de519942921310",
+    "8f672e0543ffa012f8c40c1443ec8839d1241af4e38c5b146d45f14088930110",
+    "90cff69daa351d1abdf4df6e7a1c3dab2f2f16f7c20020b0253c9ba231f06661",
+    "92fc9fe2116cb99888e2232f879685b6ece382c95ce58cb2f6fccb9dd45c3106",
+    "959939692cfd80015675c9ed0732d518d0b7f16dfaedd062d0e2ba78b08994f2",
+    "95a3bd157d7be945d63a623d766f8342efe0f5001b66e0bbbffafda79e20d2ad",
+    "962930463255d429a715fd675d9cf2f7e0ab68eec0c6fafe3a8e953a9d02c0ec",
+    "962c4204cfde238643dab8dec26513d994cfada2e464d1bfacdbecaaa6c948d7",
+    "97c9308f7ffdbf83dfbf52b2ad2ab49fb0a3d7033ed32c91ce61f1f7c3fbb111",
+    "982a9a215322f6747747125d4be5cffb09c032aee78be596a6509b4af06fd9a2",
+    "9902096c926e9192c7554e5ed121f1a60dcde7bd8b467ac07d84a0592292596a",
+    "99450f3a41f7c3cfb47fd4f5b3c97fa523dd318e9b4976a1bae4b1f55bff1bd9",
+    "994eeb64dfeab49dc190ac8ddd796fbaf22ea4b12479b85cd5116d0a9163e5bc",
+    "9b6432d6f292ddeaa45f5b8aec81b872ef4f13c5a85d9fc963222e106631956b",
+    "9bd0eb6343510cf1b06d3f7f7218cb6dca77f5878428fbd2d26eabfb7c5f6044",
+    "9d2bc086db68e2e079dcb965e7ebb6a9fc70e5095b902866b5ad091a2611bd07",
+    "9e440aae23cc118b931826ec4b943a89995153bf52cd3cf42b4b32a701ae50dc",
+    "a0c8c61678430251943d243b21ca1c87102e766a1856262e2dfcc36c1453ba66",
+    "a27ec64853fdc10ef768f89b775a3b13a0aef120cfc966bf109dda794923726a",
+    "a2d4429a28e83160a4f5ee1c8c69dff71c813b21b405ce9d4adfed121fba2bac",
+    "a30348799e1e4d0d3cf32a33bb16ed30e73c0e2233a210ba557772b616b72390",
+    "a4cdaed63725a29238b3beb3475bb5e5bf28dec114958da6e50a72d3ead67703",
+    "a6f400246b501ea3e79cbbb62a701e92a8fdc4604817fdff242a3683d4930910",
+    "a99b5e274362e7bb6c98b6013b7c2b7da5a7d8c2874cf22e8952f9f9caba63fc",
+    "aa0168f2a16138dd817bc9acf9fff8bd76cfbc2698bbb622fbde458b24eef651",
+    "ab11e24d7b72f90809ff73dfd88d25bb8278ffa908fa878e2c5b1dbdfb88b288",
+    "ab582793606a882819d69b42416422fdbf4bb53553ee36ce468324ebcb0d12f7",
+    "abd2aed2e46cd3e81996a5c4853ff25ca74d65456099953ce2eade5b832f1471",
+    "ac16f88b773a1c140c2d2cfa1525609a9663d000ee386ad3e12325ef7d47a709",
+    "ad2d8b0d8eab49c33217fb277d579dde9398ac184ff4e5834a5ac6563c8456f2",
+    "ad91f708e81e380614e20294cd6562aec19c4ae75c4910f76103e6ecd9464bc0",
+    "ad959884c320835e61fcc068a065059e195f74efc6e9d94b372291a664109256",
+    "aea0c170b433278eeb7aacef8af0bbe28de2f50e7e7d40c0b119d808513ddac4",
+    "af2797062927f7a80719a88f557b7ab5172bb73c21d5239bbd8935dbba964019",
+    "af4357202968e55da56e627460d832326cda2895097599726dd2eb18adc2e03f",
+    "b051fa627e948a33ca1d4abd8299c98e8454082f18afe101c7fbee8ba0b525e7",
+    "b0950e4b19e7c6da096c2d0d54a6459ce82163e9500cdf50e37742269b049e4d",
+    "b098d2ad46f4d5d4edc30bc38602d6782f794fd1fbd11501149479bc983889b6",
+    "b10fd4d046d7838fc71de411c4ce280a2ca24e010576cbdb0196ace2a8f129cd",
+    "b2132f3a8166ebc3ee61e42ec205cd94db52146eca8fd9c14496b537118bdb56",
+    "b23463aaec25c0179115ee401eb674e7d7d55305c369aa5f5f1c3e4f66fcac17",
+    "b268abf26caa7d6cfe9bb10a7888020d53676789c9d256075a0a1c99be5e3a8c",
+    "b9e88ccc725694789bb47038dffd5fc84bea5b4c6f38ecdf33e623f881d87d12",
+    "bee6f76df944028877c3e31d13a0fd7df67423925a75f705d414a9ead7dcb6ec",
+    "bff90aa54fcc91624daf0f2936dbe377a9ece39b729fd694f44baafbb8be923e",
+    "c08d6bbd178d0061543bb8ee6b458eb398498ff1bf7ac3a8bdaa73bea68312f0",
+    "c1404254d1c01d789dfe04c206ba4e08cfc9fdfc4e9fe9d50e341f2444f746d9",
+    "c3cf1e624d3959e07c5025f48407e619910100d7850bda307b723b64ef7cecfd",
+    "c7e5352d46dbd49eff89e5172daf57c5df96d07b6bd2740dc4812bf859d8a5ca",
+    "c8215db8b91a13664694dbdc290daceedfa007184d118043102baa69d5b4f6bc",
+    "c853181c7301f2c07026f56f658cf9777a76f90aa209f2e24ad9cbd55dc016c2",
+    "c8db399f99ddbf2b30a11389d9689ee4604ad6fbd60a609db1058ce5851dbeb9",
+    "c96eadf6475929f9ed3e10b35c95247acb9c9b68bf3d2857e4081c6a7435ab7c",
+    "c9ddccffc8aec88432f72cf405e6801c22d671d18c9e428913153abef03579bd",
+    "ca25e1b8826333337ad82f326558458a4a28b10e42cdb83861f0094616b1f9c0",
+    "ce003b09ae6864f4b034b7e60cb73c0bcd64c3e09b307b1df0159a3753010039",
+    "ce2bcad13a58273c97c2e4914111e12301cdb4d31dece7135dc47ea7a74d8c4d",
+    "ce5c91d2578ac87293f192b59822bc49c0415f0969343a9ea9f05456e22ac0f6",
+    "cf85d98584f45483a0961d2f436515c9defebec18e4585342995c784aab8f123",
+    "d0257e7d0ed46d8cbe7e45133d9e910bc537c6d49602648a9160974370117d6f",
+    "d02c063f8e7f665f47e9b507f055fb05dda3e04800301b37e45773af2d728709",
+    "d2cca8215def02c45f6eb777c9eba54707fc986e7fda1ea2d1ef95ff57a344b2",
+    "d388e6ee8cecca540afe9446e1f57d214741db9f9908b691f0599d57ecf698ee",
+    "d3ce3af0f5aa64e32325a7a96b2b701a1ede5ee02bbae401292f158000245b16",
+    "d5beecda54c31ffd09e3176155da471b752f24ae16568848bde670759c4e011c",
+    "d7e37c7993772d9a4ee6b8b668831e07047351337a35eb6b8097b65ff7f08677",
+    "d7fe50d9f40c3c02bd1c4c520b8ace69eeb9ff2cddbc2d0c79649565568d6591",
+    "d83f15b173eb60dfba53b1edcd50fa0034b52c53666c94bdcc9baa0d2d0ff27c",
+    "d88d082399adfd4ba9772c8ce169d9308274c40b397dcd4ecb8844ca7e60ba5a",
+    "d89ccee2a30edffbaeca3b8610a9d5a21116ead8995add6f97a97980b5f643b9",
+    "d8e1069962594405392db5a00ff79d767d8028b9a11830e01d07a42492d2c4b3",
+    "d92bc9dd69c5834b42ef4ff303b0d1b39450276f7ec7169a986cefa88b24185b",
+    "da7ba5763f488f2ce21e971ae71a893c6a05754d09cfde1f5f143362e2b6d9c7",
+    "da93ce77244db5290682548126fe83a1e1fa69e4cd4ff5ddb2eaf444b492c238",
+    "dedbe81b99115cc610e19c6291eb4f1e012dfbab517d3dcfa050d5254f278dd5",
+    "df307416df2d22a2acac5aa2bc0b3c5d2fcfcb6f07b932d32836e1b5eb73667b",
+    "df60dcdeb24614fef301ef7b8b811da68361aa750cef7b4a70ef348d99147bec",
+    "dfb08b8d1da104dfbce4ab92aee5fce206a10fa420e78cbe01069b268b504262",
+    "e0278fb96349e65260ad941c78ebb48e2db1241ddf5bf03889ff2ca714274e27",
+    "e086a22f8d17f6c9516a97584e064c1791c8a29a3204f32cf8730cc1ecb9ef9b",
+    "e16a69423ac521bd5307c72f45158d26f5e8ee0b5eb7268b54f977f38e52a4f4",
+    "e31fdd2cbed8fa7bf668b70718d4d128f90cb94d38d9e3e7214e9a60f04e3f89",
+    "e3333d76ed8b1ab62d57203a03b3fc4a6878d9e6599258e47c3b351bf5736728",
+    "e36482c43ad6c77a3b562e92507900f679943b9464fad4f86e9a740b32bc17bb",
+    "e82cc6ebeb2763de519fe2a39b484bb8dbc5a66d298f53844bc3d31b349d352d",
+    "e95cbc8e675799e7f1ba41742488610197fdc031955057fe09d343a08fd42f20",
+    "ea28fdfaceca76e5ad127fa696ed32de30fb654d3e3723af538ba81df0fc44ca",
+    "eab83a08b091c36e8f2479a63d88603d4e8052a7f790aafaf261e848d49d1eed",
+    "ed421b29bd88966a6eef83e94fe39db38001524e250ddf7419518805df8b6a8e",
+    "ed4643591091c71d3755384a60cfab75fcd91d94652705357e81cf50f9c73198",
+    "ed757ec5f2b009eddfd227e102653b819d83f5b3fee2487ed011c63a48085ba7",
+    "ee00e5f32f4cd0d71b8f817145fd7bd2c04220deb8cc77f841262c75947730d4",
+    "ef3b21ea5bc58204092dc03146e8bf355d7d0ecc92d5d7630e52381733b1c3cd",
+    "f24f6dfd15cf98208cd3eb48b59f9f7162d2cb36bc743e83efc3844344a8e2be",
+    "f30541fa0f29b1ff16c72c956be4d0854a319c0c83d1b026067003a2282fdb71",
+    "f40c6927af6ad59163883434d78299742b93c6ccd21d77604c2090683f835712",
+    "f4183dba626ebc5b44198fdc3d34890aba85e68e10dfb22ddbbc1c1f82108965",
+    "f4ae1927dd4c5f3818f1b0a1ab4a6c21a48c7cccd0cde70357cc0371059af390",
+    "f55572ba638922d655d84e398a8e7d91aaa65eb9c749162c1d183c4d4a10d1cc",
+    "f78415d500e57b922592ebda558cf709a92bab886caeab352b3e5e299c1069c0",
+    "f84cf56e2a57a6977bef924e1b68784a72804cb980c7fa84489838edb9455450",
+    "f9b4bbced865e7da909b9018afc308a762fb43784836c5fb15e29c22cfc964b4",
+    "fa9ed6e9a1c3dc1936386c91f3b6500884b5fd7286d7c473499793620dbb3a2b",
+    "fabd524af060f117cf627f5336ba9e26d797bddf89084d9028537a0c3340bbce",
+    "fb4ef0ce3034579b82774f32839390dc0bab7a4f56c310a0d6ea2167d0c8d65c",
+    "fc77a37363b3089b92034adce76b5f531324a994746109508288496199353d0d",
+    "fdb8425ddb3ee5787e36c7e7ff521d383e090a463032ee2a061c9f327e578ecb",
+    "fef9d821dfc44fb5eb23eb2d46cbadb2884f2eb2b381a36a9f6a6fb24de45566",
+    "ffd13973e2efa6e627324db3634342072352df42a8cfb6233bb62e9000b1545d"
+  ],
+  "football_policy_version": "football-admission-2026-11-19/wp-p3-wp-p4-v1",
+  "football_status_counts": {
+    "conditional": 2,
+    "existing_approved": 159,
+    "shadow": 83
+  },
+  "independent_research_leagues": [
+    "bel1",
+    "nor",
+    "por",
+    "scop",
+    "tur"
+  ],
+  "managed_basketball_scopes": 0,
+  "managed_basketball_status": "managed_papersim_database_unavailable",
+  "nba_families": {},
+  "observed_utc": "2026-11-29T23:39:56.204401+00:00",
+  "schema_version": "fx63-admission-registration-v1",
+  "table_active_football_leagues": [
+    "bun",
+    "elc",
+    "epl",
+    "ere",
+    "fl1",
+    "lal",
+    "sea"
+  ]
+}

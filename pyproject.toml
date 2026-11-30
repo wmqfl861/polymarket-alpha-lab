@@ -23,6 +23,9 @@ polymarket-alpha-lab = "polymarket_alpha_lab.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+"polymarket_alpha_lab.papersim" = ["fx63_admission_scopes.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]

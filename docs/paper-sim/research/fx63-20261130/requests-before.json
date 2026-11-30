@@ -1,0 +1,58 @@
+{
+  "from_utc": "2026-11-29T22:30:00+00:00",
+  "leagues": {
+    "cbb": {
+      "calendar_days_without_evidence": [],
+      "calendar_receipts": [
+        "a3a3bd6f40fffa343defc988455c8fb74cb34d5c3be1817bbc8fb83734fdd0a2"
+      ],
+      "fixtures": [
+        {
+          "fixture_id": "401925830",
+          "kickoff_utc": "2026-11-29T23:30:00+00:00",
+          "receipts": 0
+        },
+        {
+          "fixture_id": "401925898",
+          "kickoff_utc": "2026-11-30T00:30:00+00:00",
+          "receipts": 15
+        }
+      ],
+      "scheduled_with_lineup_window": 2,
+      "sorted_request_receipts_sha256": "850a7304526e07bb1aad2590203ab60bd59711691cfc0a218fe82e3b9ff07d84",
+      "summary_request_receipts": 15
+    },
+    "cwbb": {
+      "calendar_days_without_evidence": [],
+      "calendar_receipts": [
+        "0ae76e23dc1f73561086493ac93e19c4847bd15011a3524af9fd3442a288d6ca"
+      ],
+      "fixtures": [
+        {
+          "fixture_id": "401918886",
+          "kickoff_utc": "2026-11-29T23:30:00+00:00",
+          "receipts": 30
+        },
+        {
+          "fixture_id": "401929191",
+          "kickoff_utc": "2026-11-29T23:30:00+00:00",
+          "receipts": 30
+        }
+      ],
+      "scheduled_with_lineup_window": 2,
+      "sorted_request_receipts_sha256": "f87040c9a09d32a9dd6829de47a4e46c25adf61553c281fa24173c6a4311792c",
+      "summary_request_receipts": 60
+    },
+    "nba": {
+      "calendar_days_without_evidence": [],
+      "calendar_receipts": [
+        "be98d310a0facad73163eb9db6992ba2760bcb982c744b0ceb9de307345ec013"
+      ],
+      "fixtures": [],
+      "scheduled_with_lineup_window": 0,
+      "sorted_request_receipts_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary_request_receipts": 0
+    }
+  },
+  "until_utc_exclusive": "2026-11-29T23:30:00+00:00"
+}

@@ -19,6 +19,7 @@ from polymarket_alpha_lab.papersim import operating_basketball_sources as basket
 from polymarket_alpha_lab.papersim import operating_sports_calendars as calendars
 from polymarket_alpha_lab.papersim import operating_sports_capture as capture
 from polymarket_alpha_lab.papersim import snapshots
+from polymarket_alpha_lab.papersim import sports_focus_archive as focus_archive
 from polymarket_alpha_lab.papersim.basketball_study import database as football_store
 from polymarket_alpha_lab.papersim.euro_soccer_coverage import read_coverage
 from polymarket_alpha_lab.papersim.football_evidence import public_data as football_feed
@@ -186,18 +187,23 @@ def seal_week(root, football_store, football, basketball, at):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("scan", "coverage", "archive"))
+    parser.add_argument("action", choices=("scan", "coverage", "archive", "focus-archive"))
     parser.add_argument("--repo-root", type=Path, required=True)
     parser.add_argument("--week-start", type=date.fromisoformat)
+    parser.add_argument("--markdown", action="store_true", help="render the paired focus archive")
     args = parser.parse_args()
-    if args.action == "archive":
+    if args.action in {"archive", "focus-archive"}:
         if args.week_start is None or args.week_start.weekday() != 0:
             parser.error("specify the archived UTC Monday with --week-start")
         with closing(connect_managed(args.repo_root)) as connection:
-            report = capture.MarketStore(connection).latest(WEEKLY_PREFIX + args.week_start.isoformat())
+            prefix = focus_archive.WEEK_PREFIX if args.action == "focus-archive" else WEEKLY_PREFIX
+            report = capture.MarketStore(connection).latest(prefix + args.week_start.isoformat())
         if report is None:
             parser.exit(1, "week has not been sealed\n")
-        print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))
+        if args.markdown and args.action == "focus-archive":
+            print(focus_archive.render(report), end="")
+        else:
+            print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))
         return
     at = datetime.now(UTC)
     week = args.week_start or week_start(at)
@@ -218,6 +224,11 @@ def main():
         result = scan(args.repo_root, infos, football_feed, basketball_feed)
         if sealed := seal_week(args.repo_root, football_store, football_feed, basketball_feed, datetime.now(UTC)):
             result["archived_week"] = sealed
+        archive_at = datetime.now(UTC)
+        if archive_at.date() >= date.fromisoformat(focus_archive.focus.FIRST_WEEK) + timedelta(weeks=1):
+            with closing(connect_managed(args.repo_root)) as connection:
+                if focus_week := focus_archive.seal_next(capture.MarketStore(connection), archive_at):
+                    result["archived_focus_week"] = focus_week
     print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2 if args.action == "coverage" else None))
 
 

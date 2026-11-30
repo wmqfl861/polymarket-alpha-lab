@@ -304,6 +304,10 @@ def capture_fixture(info, store, football, basketball, clock=lambda: datetime.no
     slot = scheduled_slot(game["league"], kickoff, clock())
     if not slot or info["league"] not in SCOPE:
         return False
+    # Historical ESPN pregame calls never yielded confirmed NBA or NCAA starters.
+    # Other basketball competitions retain their registered provider-specific path.
+    if slot == "lineup" and info["league"] in ESPN_CODES:
+        return False
     def slot_key(revision):
         fields = (revision[k] for k in ("league", "fixture_id", "home_id", "away_id", "kickoff"))
         return NAMESPACE + "/".join(str(field) for field in fields) + "/" + slot

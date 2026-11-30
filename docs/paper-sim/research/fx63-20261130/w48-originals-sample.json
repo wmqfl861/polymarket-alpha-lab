@@ -1,0 +1,340 @@
+{
+  "calendar_report": "coverage-2026-W48-20261129T1612Z.json",
+  "calendar_report_sha256": "82c4f2efe807512402140468df8194f0cc9f5b0745b0ff8cc2e5904d1cd20526",
+  "fixtures": {
+    "bel1": {
+      "applicable": [
+        "forward",
+        "closing",
+        "lineup"
+      ],
+      "complete": true,
+      "identity": {
+        "away_id": "9991",
+        "fixture_id": "5811823",
+        "home_id": "7978",
+        "kickoff": "2026-11-29T18:15:00+00:00"
+      },
+      "league": "bel1",
+      "lineup": {
+        "original": {
+          "receipt_sha256": "622b9c64f1d523613e0a8f158421055b87e816e0acde3f77f8ba586e4fde4443",
+          "received_at": "2026-11-29T17:44:12.598894+00:00",
+          "sha256": "0566b4929bd85feb5c92de1949fc21d92514d644448b01f04c6e42d1adb430ab"
+        },
+        "status": "confirmed"
+      },
+      "listing": {
+        "at": "2026-11-29T17:45:00+00:00",
+        "base_evidenced": [
+          "away",
+          "draw",
+          "home",
+          "ou2.5"
+        ],
+        "explicitly_opened_late": [],
+        "gamma_sources": [
+          "0070965dfde1901d003238036f9ec0648ba0b53d8dc67f72ef21045f6869e208",
+          "01661603450a9f95e12fa5daea77828fbbb7621a918037a6713daf6bca2aee9e",
+          "03c86263f53136aecf146ddbe0a2c0d2a902e48a290ccbe35acf288b4a7b5e6e",
+          "041938840f5a7cb47c162609bbec4862420bc708b31a3ad502b671452d4f3177",
+          "0480b4e9ada42b4071e2f7723db9926c10a6ce5ec4f3132a42eaff9f7e284e8d",
+          "049abed65553bd8a700cc9a2d79be69bb1e645c039ea2fbc469c97f0151b0c7c",
+          "094da84e09671f2f258b6901f5b084c352059c44fc443827d1ce156d87823a80",
+          "0c43b010b561bf524a16aafab616e8fe8d600498861a23c809931631cc3d0467",
+          "0c646f0b197a044415f6d856556ad46de62a4a7d750b134abeb83fe8132a5429",
+          "0c8c609b41276ed2b82613620fe5ce6a1dced7cf842d2c38f3c592cd7595efd5",
+          "100d1b922ff6add2e4c0f4134d57dd2874c5adeda021a29e53f0fab505ad1071",
+          "16f77983e459fc8ed82ca020e4e2c6694818e8f8b2ef5d7c5844c4258df126fc",
+          "1840a6f61059167e29ba6545d8cf674de3b656e27643485a64344ce610543e00",
+          "188b04e03b494588ddcd1e3f8a87015f2512894047c38fde0ce80d68fbfc30b4",
+          "1a331829bdabc7d3aaf14b22182419664c49527af1319796aaccb39d41ed1fc7",
+          "2044adc9f5c1f294eb4adf2fe90c81e25541abfc8feb925b5d5d470a708e551f",
+          "2081ed65937690c65658bd05b30d2c2b7898d48413a46407d7366810c6b6f812",
+          "2266e4af49cad18382873001e4ef447dcfc032d5f42100ed3f3c5ef56176807a",
+          "256926998a7ddd95a03be3a5bb027ca9b0f201092b98b02dacb57e1736ea597e",
+          "2a64a58effa30f2baeef580aea55c1e68e68a710e0ef7df8fa1c01cfc03cc32e",
+          "2bf8d4f5775df04a391a16533d037c9ad47606b54161497653e4cb424f998753",
+          "2d8093ee40b2f294ac0fc05ff6f639ec8f2a64abc177cc7948498f1dc538eecc",
+          "302830ab0439cdd78d8bf133e1687075b66d9a0bcc90ec474025fd511f9f0206",
+          "3064ede5bbb08c50e5e92a8a059d923050d4c57845fb3d56e99f853cbaf8b861",
+          "32d69d81ec22eab5ce620705db8a78e63ee97d97b908b79bdfd0cfcb8440f0c4",
+          "3385080a59d6aabe8f580a8b0d7c1ca3bf2a20b2130a72144c87815f3068cfa2",
+          "33b6af9d4e2b41cc69044ca44af6370764289dd9bad518596c3c2fc04095d764",
+          "369fcba5920a31377947bebe07fa2b0178f6c2679850d98a7b904e2fc78a6afc",
+          "383717ac6b349bc6d63ac2643caf830dc76b5a55945d1ed23ebd881be7e4e7d0",
+          "4c35f9cf924611b75368b2d10d8cad53dd5dd1f2f33893b357bbbdb98f085f9c",
+          "4c36f5c6b4b9451257aaddc7250e6b9d10ef3185ec03ffce69a2374926053b1d",
+          "4ef9c819acceeb4271ec1fc425de7a8d49fffc2e0f14a234169d36f566ba5b94",
+          "4f6d6e7582a8ac4d54b8c1fee6161689abf2bfd47c64ba4837e6bd3344d00029",
+          "5576fcf0b08c17d6c78695921aa3740c6631d74f8b4c92fe6462696cff96051c",
+          "5619ceba22e2e099e7607a087a2382aa33a6c80f3c5520735976aad08d482482",
+          "5ad19f266ca66eea98224d9acef919d868fd2e57b0a4928378acfc3109b58622",
+          "5d7ba7830aa292d8dcc0e1b886d72845ca7610720f73f699355dbb81bff648f2",
+          "5e12544fe0413c9bac5cd3443a0f417d5f1532f6859ba5960f6af78de3554492",
+          "60ccc26c5771d31986fefe05e4761204ae396f9da4d387d44411ec13c53a517d",
+          "637d5715062badc8aeaf430aa176a23567e6791be835be8848eff1db43c0e901",
+          "65382a400f40bc2d82d7f5703b12cfae3680676fcabb328f0a917dc25e855915",
+          "66d2e93da7c9121b0867f730932246e7536cc48cc0a3c07c292112397ebc51d2",
+          "6d6030f46e75ebb3d7cc93df7977e583522d18302521c2fd55bd92f1747ade39",
+          "6dd0ba9fc2ab936865a2036a85d31732e4dbae7ec6cb339e4872fc5f5bc8d699",
+          "6ea705e2e80192aa08bd88126e4e313ef6841a5486c51ec61ab02fdcbc1dabf0",
+          "72316878df5e82720d7be61e362b9dadfbc73e8026376ffbdc4c018a8d703b74",
+          "7982dac41402472d5f0296b7ff14a469a574967d5be1eb052b7a6297c33f16e5",
+          "798c4e48fc3bce75ef711d077fc2301aa12040409a37124ed8bb97f52935728e",
+          "79ad29419ef5a0827b2a8e592105b905f09f4438da904c88cf4d9392412f27ec",
+          "7a868a12fdaba55c1ed0ba167c09c9b3b9278ced2ac9b9ba974c06832f26e3fc",
+          "7cc03079fc622db2bb0edf0e662b170c36d7f79f920269b1c923b2dd7eb8f40c",
+          "7f895d1e0178302317ad313ec8cb5453c168b268317cc08a550a83822196cd68",
+          "82a00fbeb8b3388be42c156c6ac02bee670c8214158bdc7f36f8936b78ba851e",
+          "831f3c441574789c4b3404ff042585653ecdf03c68a59a24275179f5d3adc31b",
+          "8566c01055225dea48e14d81913cda8b02cd07c1d1efaeccddee4e1db7fcf87b",
+          "857635ed49971984ebb35e1a5254ff158d6d4bf006bf2b4fcb6f9722f8e6bd45",
+          "8705693d388c1a3931a859ba071727be0a8f5d1c743cd0e9ac672fdcbddd93ad",
+          "882819f795217d613fd32872ecb0b9e7ca51a7f1bf744ddad489a7ab4046d492",
+          "88afe2c4facb5e8b44290bf22d2401ede6cb54a41babd1c4c6dc2c190fcdc32e",
+          "8916cd3969157f978a1a526c1fe48b9d2e2b244cbd305ac6f51373a4b1688e7b",
+          "8fde3f43928655bcf50d4507048029e9697b7f5d4d0e44dfd6076ff6ebda6033",
+          "92a034895801608e8ca5f465e4604c99badccf084761c84c783af9a7ba13d1fb",
+          "94c6d163b9f79235d668a9aaf6a39f4ddab0f55cedf19fd3b27a44b287c58a32",
+          "998996f2d0c4165b316df574cda573799078bbbe1e2825aa1d30b1a2a66974f7",
+          "9cdcd82db3394d809d93e2039985eaed52f0924d7ed0b15bfe8e301938a8e467",
+          "9d0bf6089b03fb1b167d918a964ab95dae91727252eb61a815174fb73f27763f",
+          "9df5f44390a0cd13d07a4d191d327c2a4f6fc70fa0e5043bcb0d8e71141eef93",
+          "9e16415b4a1cd42854c0b721e95e99ab6d79e85ea7dd7008bebc9b4f23fbad69",
+          "a59d036385cd8003a8e43fb28356bc1c6a3b4775f4bd7526be6c803ba03da7df",
+          "a84db794e37619980a2946945f196543c61a888d0390655f50a98958cedaf34d",
+          "ae4fdff7fb6c3ee77c7ba1fd9186dd3045445c01c3e3fc47add5d345f7ae5779",
+          "afc06762f540fac6ed65fefcbd25e8a1243bd09f6003b2f785bfa6fe14535ff7",
+          "b04fd5809e27c34511581f0bf4e66267d28300d13765bba104893535759cceac",
+          "b1b8692d04d988cc52c0e678ace6ae47c0875c6e9e229fb31e5ff0d127916e16",
+          "b8e310f0941284bc21226df46e5b83f89748fcaaf3bcb90dec86bd41b39bd209",
+          "b929dea4ae01ea4de39d6daab39228ad4be7610a883fe21cc9efa1e0b984a4e4",
+          "bb68dac63270806da9f8c865f9d8b0eed38eddcc22dcef0230e2b0b03103b933",
+          "bba9ab863ae2f98f864d7b7b70cd98a2711659fcee7332119e898ad862bdb2f6",
+          "bccd28b6d2e586558289cf0e0ff1b9c090b9f59e4aff00662abb07844ffc5d8d",
+          "beeab97cdf3b66a3dc41bb6b62e56a59d153f1bf078906fb6775294d6668d996",
+          "bf548b275d5bcfe1e77b4fcdfcd15c44e99f0cb0a1b7e5b2f275554381f05f7f",
+          "bfd7f592edf6082c1478869de2132eeda51f978ec142d7e362c463a929bbc407",
+          "c3a0d22088512663c11741d855589346db54c45152199b33cec6b374cbfca79a",
+          "c3e53de667a0596574a162c58ab8206f1a2e444196cfa9917b67937b0679ab0e",
+          "cb438231d52f078182d648ed59bc37def5d7885f1f64256e6fdeb0a6fd7d84d3",
+          "cec59f57c55575fa6e982efa19d95fa35ebde8f1266b04bf112e9404c2dc32e0",
+          "cf35c590d22dfb576b76261f9d60b943408e0b76e2088c77148b413dcca7f5d6",
+          "cfe6ad4ba1bd0445d84a654b3af4dd13211f0d294f9bd2a0ef451ee2cc262bff",
+          "d095b39842b88d2b1a9d1550f3aa51f14f396807754e07532f4ceccb2614fa10",
+          "d8e205497a66a2e7bb0e776b8e66ad6b22dd5fef1b04cfe942b848f82f013208",
+          "d971704b38492b7afc9e57244c1e7909820548ddc3a88b3826bcc6c47cc6a8c1",
+          "d974e1d8114c8aaefc8d1fbe72bd260cb9ad016caccc593cc4e8f305766fc59e",
+          "daf491899b22ab3f8d584acf77e0bb2682e62b3e168ce40101e77c5a3a2b85e9",
+          "db7dda799e45a3c3dfed9a3e1b157dfebc7d91fe43c8a7eaadccc0c82c5c2f81",
+          "e0ffdb9ba403fb8b515fe7038b3dea361a8fbfbce60e0ed251b9de54a74e0e88",
+          "eb34189ca9aa439e9f76bdc3e75dc818ac895730d5bafdc87d95890e28c9f323",
+          "ed85c757fdf1431e566444291e17d07c87ab981437b4c69173843d3967302d87",
+          "edef582315270ef3ec1087379e5a63eb002e38262febc5c09dce77222f228349",
+          "f34c8186bb164d211421967ea146c539ecd6eb98d477d831e7b98e05d638ca7f",
+          "faac062ea166d42fd41be315107ae78b95c7bfcdd2e0fcf6b556e55b6ce6a210",
+          "fd025463e9e9f22705972fcd0819ff2e31aadf41d173590acd162b6ee5b5f5ad",
+          "fec2358f86ee57a3a3d27350292d260e90319f99c43f044b07238cffaaf13b93"
+        ],
+        "status": "listed"
+      },
+      "windows": {
+        "closing": {
+          "book_receipt": "ee2405369030f50ca0b04de22393bcb7d497899406f670b1b5e2269daf829c72",
+          "book_sha256": "2f2c6ba470f00d6b365711876b2d686a46bf8e762ee9e152caaa94d8ac33e8d0",
+          "complete": true,
+          "counted_contracts": 4,
+          "counted_tokens": 8,
+          "gaps": [],
+          "old_quotes": [],
+          "received_at": "2026-11-29T18:12:12.719552+00:00",
+          "slot_receipt": "f93f6ee6e7491e356af98437e69289621447835fc0e3bbb03e4fca1cdf5a9377"
+        },
+        "forward": {
+          "book_receipt": "fc3ce000deef429cea1623b255d0e293a5deeda5353d20e6ead52856a3070e47",
+          "book_sha256": "8085d30b8c4f2785da188a577e6d28d710963cf9cfc8798aa51c38d65b02251e",
+          "complete": true,
+          "counted_contracts": 4,
+          "counted_tokens": 8,
+          "gaps": [],
+          "old_quotes": [],
+          "received_at": "2026-11-29T17:45:12.518614+00:00",
+          "slot_receipt": "6e86243717a7b800723804e0ad4e3fbe118c221fd40cb86493ada5f39e115301"
+        },
+        "lineup": {
+          "book_receipt": "148d29e2fb30a4571f831af52b89901dedbb183c00d01a5e4ab8ced19ad74c2d",
+          "book_sha256": "b821cf68bd657b55992810478f62bc260d8c8dfd6526a2810249e525501a865c",
+          "complete": true,
+          "counted_contracts": 4,
+          "counted_tokens": 8,
+          "gaps": [],
+          "old_quotes": [],
+          "received_at": "2026-11-29T17:44:12.908189+00:00",
+          "slot_receipt": "c80630c92cde80d37338c6294ad181f0027eba84c5b0e134cf84c4191428f9a5"
+        }
+      }
+    },
+    "epl": {
+      "applicable": [
+        "forward",
+        "closing",
+        "lineup"
+      ],
+      "complete": false,
+      "identity": {
+        "away_id": "8456",
+        "fixture_id": "5795525",
+        "home_id": "9825",
+        "kickoff": "2026-11-29T16:30:00+00:00"
+      },
+      "league": "epl",
+      "lineup": {
+        "original": {
+          "receipt_sha256": "3235b87a8d5b0e6767271cdc364af77e061ba180c9bedad624ebb0dd429aaf04",
+          "received_at": "2026-11-29T15:20:09.717759+00:00",
+          "sha256": "8cc30e39e2ac301a43d2cff873c0c2f13829cc0d54e012b0503672bb97113142"
+        },
+        "status": "confirmed"
+      },
+      "listing": {
+        "at": "2026-11-29T16:00:00+00:00",
+        "base_evidenced": [
+          "away",
+          "draw",
+          "home",
+          "ou2.5"
+        ],
+        "explicitly_opened_late": [],
+        "gamma_sources": [
+          "418b1ea9794e179d8ebe10fd7b2853993e49cab0abf78740167f7d50424134d2",
+          "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+          "63786cf326640fa6ebe7e384748666eeff8fe17c43360b6326977170f7db19d2",
+          "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+          "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+          "fd1060153ed9cdf83d013dea946047d3234c6edf682efccf46dc264b6ed494a5"
+        ],
+        "status": "listed"
+      },
+      "windows": {
+        "closing": {
+          "book_receipt": "f0f3b9e076ab9e6042938978408c805c12e3ef77dceccd42f42acb13bb3cb82c",
+          "book_sha256": "6775b7097f40e1fb63f92ca32d4286a0718c8bffb91ed7b6430a2492ae15668f",
+          "complete": false,
+          "counted_contracts": 25,
+          "counted_tokens": 50,
+          "gaps": [
+            "missing_edge"
+          ],
+          "old_quotes": [],
+          "received_at": "2026-11-29T16:27:13.366559+00:00",
+          "slot_receipt": "e40ec6e11e2166e03ff586abe59af017cd48adf9f43f3c5dfc7318773b133146"
+        },
+        "forward": {
+          "book_receipt": "cd66f3004ac8ea05cdaf664fed2cdf4873902d59692ca8c1944701e70f910a42",
+          "book_sha256": "0aa29806da5f7e05c731b1535de6d24a0108635cbc8261f0afe38897fb1c39c5",
+          "complete": false,
+          "counted_contracts": 25,
+          "counted_tokens": 50,
+          "gaps": [
+            "missing_edge"
+          ],
+          "old_quotes": [],
+          "received_at": "2026-11-29T16:05:13.759534+00:00",
+          "slot_receipt": "7390dc3f29a09dbbf3d3610de142a4f4c20279bdd23d4c5c21b5939efc92275d"
+        },
+        "lineup": {
+          "book_receipt": "f1ff63dfd362f08172239c779660f647c0ec9f90f1429e837d57490318e3f2c8",
+          "book_sha256": "4734d114dacd00ca5845e6b29673f735540c27e4b59cb7bacbe120258605302d",
+          "complete": false,
+          "counted_contracts": 25,
+          "counted_tokens": 50,
+          "gaps": [
+            "missing_edge",
+            "stale"
+          ],
+          "old_quotes": [
+            {
+              "age_seconds": 362.904996,
+              "classification": "unproved",
+              "condition": "0x10de0517e59c6ced315907c53f3cccf294acef29e77a55e298af01a5296b8ab2",
+              "quote_at": "2026-11-29T15:14:10.465000+00:00",
+              "supporting_receipts": [],
+              "token": "70942732334464732707424863526108855413302122548430181997472470040235208062544"
+            },
+            {
+              "age_seconds": 362.904996,
+              "classification": "unproved",
+              "condition": "0x10de0517e59c6ced315907c53f3cccf294acef29e77a55e298af01a5296b8ab2",
+              "quote_at": "2026-11-29T15:14:10.465000+00:00",
+              "supporting_receipts": [],
+              "token": "75875138833924499391178429977185275285512388719144484739513586045006040894464"
+            }
+          ],
+          "received_at": "2026-11-29T15:20:13.369996+00:00",
+          "slot_receipt": "e3d29d95c66cd0e9b703254fe742adbfe9d7013aa50e9c4e61824c86cd57a183"
+        }
+      }
+    },
+    "nba": {
+      "applicable": [
+        "forward",
+        "closing"
+      ],
+      "complete": true,
+      "identity": {
+        "away_id": "19",
+        "fixture_id": "401910055",
+        "home_id": "8",
+        "kickoff": "2026-11-29T23:00:00+00:00"
+      },
+      "league": "nba",
+      "lineup": {
+        "status": "not_applicable"
+      },
+      "listing": {
+        "at": "2026-11-29T22:30:00+00:00",
+        "base_evidenced": [
+          "winner"
+        ],
+        "explicitly_opened_late": [],
+        "gamma_sources": [
+          "6ea29466fa9d7477c7e4b647a411597b45e6114c7f512b7e830ff7bfa4114643",
+          "98369ec65a7428cf0ba64ea72525b313496b9b07f7c6955b35ec61510aed08e5"
+        ],
+        "status": "listed"
+      },
+      "windows": {
+        "closing": {
+          "book_receipt": "632f51facd00845aa3ccbc3a63c4519f4bcd4692797adff6cec82191444e5114",
+          "book_sha256": "d006b36e5923123ffa8a8788b5d66efa4e24428d90615a91ead35f326f65d147",
+          "complete": true,
+          "counted_contracts": 1,
+          "counted_tokens": 2,
+          "gaps": [],
+          "old_quotes": [],
+          "received_at": "2026-11-29T22:57:15.217979+00:00",
+          "slot_receipt": "86e87b46860076a9c071d0e10e9a604c05dc535762edc3b5e33405711f4f9984"
+        },
+        "forward": {
+          "book_receipt": "fd1a4c6fd656a90f8e539c257f47fe4b6865a15c3dbfd5f99f6cf7b212342b7e",
+          "book_sha256": "be7d2bd8a2afcaa387f38a7b8dc7f75b0d88b9222e113029c4eae0f0bfcd8956",
+          "complete": true,
+          "counted_contracts": 1,
+          "counted_tokens": 2,
+          "gaps": [],
+          "old_quotes": [],
+          "received_at": "2026-11-29T22:30:13.652149+00:00",
+          "slot_receipt": "c42aab1c7a994fb5b9dbcc389701e4690ba0715d1fab437cc9e71fca9f727d96"
+        },
+        "lineup": {
+          "complete": false,
+          "gaps": [
+            "window_missing"
+          ]
+        }
+      }
+    }
+  },
+  "registered_weeks_credited": 0
+}

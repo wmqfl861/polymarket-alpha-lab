@@ -1,0 +1,91 @@
+{
+  "all_legacy_leagues": 31,
+  "focus": {
+    "bel1": {
+      "calendar_receipts": 1,
+      "league_report_sha256": "5ea2cc0e2fcc6bc21eb40aa31c533a0d7348b036d41b28e9803e79dc1b41f55a",
+      "scheduled": 9,
+      "windows_verified": 21
+    },
+    "bkbbl": {
+      "calendar_receipts": 20,
+      "league_report_sha256": "0d5ded1013f2fb1ff87b965105722b03fdbec7df3fae0fd301779e3b79706d77",
+      "scheduled": 0,
+      "windows_verified": 0
+    },
+    "bun": {
+      "calendar_receipts": 1,
+      "league_report_sha256": "cd4e8e4acc519b047646c7e4ebed5ab6fec2b74e90f0287e997d8777fc77b81f",
+      "scheduled": 9,
+      "windows_verified": 24
+    },
+    "elc": {
+      "calendar_receipts": 1,
+      "league_report_sha256": "f23d537d2b4470398ceb69c71530a851a16c8f6cf52b08492c636c45ab5a5e48",
+      "scheduled": 24,
+      "windows_verified": 24
+    },
+    "epl": {
+      "calendar_receipts": 1,
+      "league_report_sha256": "db0a9f836bed729358823bf13758b335c02172e2e1aa847c190cb5ec36005bb5",
+      "scheduled": 11,
+      "windows_verified": 27
+    },
+    "ere": {
+      "calendar_receipts": 1,
+      "league_report_sha256": "b5a647608b2d382d011bca9e2eac75ce3efbaaeff7860f42949fe2692a805284",
+      "scheduled": 9,
+      "windows_verified": 24
+    },
+    "fl1": {
+      "calendar_receipts": 1,
+      "league_report_sha256": "19cd5106c43c89504a89ed0e3e8f402cf6ee4839dc853f614cac4877f27f42e9",
+      "scheduled": 9,
+      "windows_verified": 24
+    },
+    "lal": {
+      "calendar_receipts": 1,
+      "league_report_sha256": "b4c21946f601b1207102438257665efee7724803089d0fd6ca2adff20004a268",
+      "scheduled": 10,
+      "windows_verified": 21
+    },
+    "nba": {
+      "calendar_receipts": 8,
+      "league_report_sha256": "b6889ccbc5508dcc591d368dbcd07957d62feff01e4c3fb6277a46c315cdeaf3",
+      "scheduled": 51,
+      "windows_verified": 26
+    },
+    "nor": {
+      "calendar_receipts": 1,
+      "league_report_sha256": "e9ca3efc0e22b3a8356642493a1ea667b500c30d12a972fe89dc4b7410820721",
+      "scheduled": 7,
+      "windows_verified": 21
+    },
+    "por": {
+      "calendar_receipts": 1,
+      "league_report_sha256": "dfc76aee4a0f764fb4b10a9da1fc35a23492bbbd9c0f1fa398f7bc2b3d3c6b3d",
+      "scheduled": 7,
+      "windows_verified": 18
+    },
+    "scop": {
+      "calendar_receipts": 1,
+      "league_report_sha256": "aac1172f9db5c7bfa7d2b44f8f93f746074ebc6cfcd2eb2ec48a2019b943136e",
+      "scheduled": 8,
+      "windows_verified": 18
+    },
+    "sea": {
+      "calendar_receipts": 1,
+      "league_report_sha256": "a65afb5827860944403eae90b3d1473940f00c6b0c7ffefd56b6c7575505db85",
+      "scheduled": 9,
+      "windows_verified": 19
+    },
+    "tur": {
+      "calendar_receipts": 1,
+      "league_report_sha256": "e8113c716a6f9a14dea379dfa0a72ec6895debf8374d2cee4b0260d14f524da0",
+      "scheduled": 8,
+      "windows_verified": 12
+    }
+  },
+  "week_sha256": "d29c98f1f7ef3bde3bef6fb6ede2847f2fbd6204ce9f9e9abb1204c0bd055adb",
+  "week_start_utc": "2026-11-23"
+}
