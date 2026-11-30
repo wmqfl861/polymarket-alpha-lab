@@ -1,0 +1,73 @@
+{
+  "deployed_checkout": "4f8e1367cfd6aaddd4de95d5b48d6f6b069f2e81",
+  "local_main_commit": "72fcd145d7da605877fbb441433be490ced214f3",
+  "natural_runs_after_previous_readback": {
+    "both_commands_zero": 0,
+    "count": 9,
+    "exit_code_pairs": {
+      "[('european_research', 1), ('operating_market_windows', 0)]": 9
+    },
+    "first_started_utc": "2026-11-30T13:21:08.295531+00:00",
+    "latest_finished_utc": "2026-11-30T13:29:11.381171+00:00",
+    "source_gaps_by_league": {
+      "bel1": {
+        "current_calendar_unavailable": 9,
+        "fixed_window_source_unavailable": 9
+      },
+      "nor": {
+        "current_calendar_unavailable": 9,
+        "fixed_window_source_unavailable": 9
+      },
+      "por": {
+        "current_calendar_unavailable": 9,
+        "fixed_window_source_unavailable": 9
+      },
+      "scop": {
+        "current_calendar_unavailable": 9,
+        "fixed_window_source_unavailable": 9
+      },
+      "tur": {
+        "current_calendar_unavailable": 9,
+        "fixed_window_source_unavailable": 9
+      }
+    },
+    "unit_exit_codes": {
+      "1": 9
+    }
+  },
+  "news_after_previous_readback": {
+    "dispatcher_queue_messages": 0,
+    "research_database_new_records": {
+      "attempts": [],
+      "calls": [],
+      "cycles": [],
+      "feeds": 0,
+      "opt14_articles": 0,
+      "opt14_success": 0,
+      "packets": 0,
+      "reviews": 0
+    },
+    "worker_natural_lifecycle_events": {},
+    "worker_unit_current_state": {
+      "ActiveState": "inactive",
+      "LoadState": "not-found",
+      "SubState": "dead"
+    }
+  },
+  "observed_at_utc": "2026-11-30T13:30:03.882252+00:00",
+  "previous_readback_utc": "2026-11-30T13:20:43.432339+00:00",
+  "remote_main_commit": "72fcd145d7da605877fbb441433be490ced214f3",
+  "service_current_state": {
+    "active_state": "failed",
+    "latest_exit_status": "1",
+    "main_and_control_pid_zero": true,
+    "substate": "failed"
+  },
+  "service_or_source_triggered_by_readback": false,
+  "timer_current_state": {
+    "active": true,
+    "enabled": true,
+    "last_trigger_utc": "Mon 2026-11-30 13:29:08 UTC",
+    "next_trigger_utc": "Mon 2026-11-30 13:30:08 UTC"
+  }
+}

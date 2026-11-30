@@ -5297,3 +5297,5 @@ FX-67 登记首次远端读回为 08:40:15.646687308 UTC。旧分数的 32 场�
 FX-65 修复提交 144357b5b897be64aaedffe60d3e235f72290a32 和最终研究检出 4f8e1367cfd6aaddd4de95d5b48d6f6b069f2e81 均完成默认离线及原生 PostgreSQL 全量。两次检出均已在现场读回。原定时器的欧洲研究和运行盘口分别保留了首次自然扫描退出码及来源缺口。[两组提交各自的全量、现场采集与新闻任务原件](docs/paper-sim/research/fx65-20261130/deployment/README.md)
 
 2026-11-30 13:20:43 UTC 再次只读核对最终现场检出。12:58:08 至 13:20:10 UTC 有 23 次自然运行，每次欧洲研究退出码 1、运行盘口退出码 0，五个研究联赛均持续报告 current_calendar_unavailable 和 fixed_window_source_unavailable。定时器仍启用，新闻调度及 worker 生命周期记录为 0，换版后的新闻周期、调用预留、文章提取与订阅记录均为 0。读回没有触发服务或数据请求。[续读原件](docs/paper-sim/research/fx65-20261130/deployment/4f8e1367/current-readback-20261130T132043Z.json)
+
+截至 2026-11-30 13:30:03 UTC，13:20 后追加 9 次自然运行，欧洲研究均退出 1，运行盘口均退出 0，五个研究联赛的两类赛历缺口各累计 32 次。新闻派发、worker 生命周期和换版后的研究库记录仍为 0，定时器当时启用。[13:30 UTC 续读原件](docs/paper-sim/research/fx65-20261130/deployment/4f8e1367/current-readback-20261130T133003Z.json)
