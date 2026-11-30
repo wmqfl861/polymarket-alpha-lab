@@ -46,3 +46,20 @@ python -B tools/sports_market_windows/lineup_request_counts.py --repo-root "$STU
 2026-11-30 00:42:11 UTC，既有定时器的研究检出切换到远端 `main` 的 `94a046f45a1a13b8934146c9736f137a49f9cf14`。00:43、00:44 两次自然触发中，欧洲研究返回 0，运行联赛采集返回 1。新源码连接器要求传入已登记的业务库和角色两个逻辑名称。现场核验项目原生数据库及原有接管回执后，给现有任务环境补入同一绑定。00:45、00:46、00:47 三次自然触发，两路均返回 0。现场导入的 15 个模块全部来自该提交的 `src/`。扫描 3,419 个测试文件和 85 个运行源码文件，对旧平铺目录的引用为 0。[前五次运行及现场导入](production-readback.json)
 
 切换前的登记时段为 22:30–23:30 UTC，4 场共 75 份请求回执。绑定修复后，00:45–00:51 UTC 的首次读回涉及 2 场 NBA 的赛前首发窗，请求回执 0 份。NCAA 男、女篮在这 6 分钟里没有适用赛程。两个时段长度不同，计数可分别从各自的原件核对。[修复后首次读回](requests-after-first-six-minutes.json)
+
+### 两个完整小时的赛前首发请求
+
+切换前取 11 月 29 日 22:30–23:30 UTC，切换后取 11 月 30 日 00:45–01:45 UTC。适用场次按该场开赛前 75 至 30 分钟与观测时段是否重叠计数。只统计重叠时段内的请求回执。[切换前原件](requests-before.json) · [切换后首小时原件](requests-after-first-full-hour.json)
+
+| 联赛 | 切换前适用场次 | 切换前请求数 | 切换后适用场次 | 切换后请求数 |
+| --- | ---: | ---: | ---: | ---: |
+| NBA | 0 | 0 | 2 | 0 |
+| NCAA 男篮 | 2 | 15 | 0 | 0 |
+| NCAA 女篮 | 2 | 60 | 0 | 0 |
+| 合计 | 4 | 75 | 2 | 0 |
+
+两个时段各核实三份赛历回执，缺少赛历的日期均为 0。切换后的两场 NBA 分别在 01:30、02:00 UTC 开赛。NCAA 男、女篮切换后的零请求对应零场适用比赛。从赛历原文和逐次请求回执独立重建的两个文件与发布件逐字节一致。首小时文件的 SHA-256 为 `89de062a5eeb3e517de81ca010f5cc370abe6b44f15ccf2c0b192ae8a3c033c5`。
+
+```bash
+python -B tools/sports_market_windows/lineup_request_counts.py --repo-root "$STUDY_CHECKOUT" --from-utc 2026-11-30T00:45:00+00:00 --until-utc 2026-11-30T01:45:00+00:00 | cmp - docs/paper-sim/research/fx63-20261130/requests-after-first-full-hour.json
+```
