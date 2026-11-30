@@ -1,0 +1,20 @@
+== A. ledger against the published comparison
+ledger lines: 2; candidates: ['euro-soccer-venue-lineups-20261128-v1', 'opt5-opponent-adjusted-poisson-v1']
+  line 1: cited digest equals the file at the cited commit: True; equals the file at 2f9bcedd: True
+  line 1: targets recomputed from the numbers [False, False, False]; recorded [False, False, False]; same: True
+  line 2: cited digest equals the file at the cited commit: True; equals the file at 2f9bcedd: True
+  line 2: targets recomputed from the numbers [False, True, False]; recorded [False, True, False]; same: True
+compared with the published comparison file: 22 numbers, largest absolute difference 0
+== B. development corpus recount
+corpus digest equals the published coverage table's: True
+  bel1: prior 312, development 312, {'date_or_team_unmatched': 36, 'matched': 276}, priced rows with an invalid triple: 0
+  nor: prior 240, development 240, {'date_or_team_unmatched': 30, 'empty_closing_quote': 210}, priced rows with an invalid triple: 0
+  por: prior 306, development 306, {'matched': 306}, priced rows with an invalid triple: 0
+  scop: prior 228, development 228, {'matched': 228}, priced rows with an invalid triple: 0
+  tur: prior 379, development 341, {'date_or_team_unmatched': 69, 'matched': 272}, priced rows with an invalid triple: 0
+totals: {'date_or_team_unmatched': 135, 'development': 1427, 'empty_closing_quote': 210, 'matched': 1082, 'prior': 1465}
+compared with the published coverage table: 50 counts, differing: 0
+== C. descriptive: clubs behind the unmatched fixtures (provider team identifiers)
+  bel1: 36 unmatched; clubs with every one of their fixtures unmatched: 1 (season fixtures [35]); unmatched fixtures involving them: 35
+  nor: 30 unmatched; clubs with every one of their fixtures unmatched: 1 (season fixtures [30]); unmatched fixtures involving them: 30
+  tur: 69 unmatched; clubs with every one of their fixtures unmatched: 2 (season fixtures [35, 36]); unmatched fixtures involving them: 69

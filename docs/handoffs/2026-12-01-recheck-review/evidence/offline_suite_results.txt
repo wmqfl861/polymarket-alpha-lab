@@ -1,0 +1,47 @@
+== 1. the repository's default offline command at the reviewed commit (run_offline_suite.sh)
+label=head commit=2f9bcedd539e28aa3a461ed4c2fe37acdedb35e0 python=3.12.3 pytest=9.1.1
+start=2026-11-30T16:10:27Z end=2026-11-30T16:33:07Z exit=0
+tracked files changed by the run: 0
+last line of the log: 44871 passed, 585 skipped, 38 warnings in 1346.58s (0:22:26)
+
+== 2. case-by-case comparison with the previous round's run at 3c078d5a (that run used --continue-on-collection-errors; its three collection errors are counted there as failed cases)
+base: 45348 cases; passed 44760, skipped 584, failed 4
+head: 45456 cases; passed 44871, skipped 585, failed 0
+cases only at head: 111 ([('passed', 110), ('skipped', 1)])
+cases only at base: 3 ([('failed', 3)])
+cases in both whose outcome changed: 1
+    tests/test_database_persistence_iron_rule.py::test_repo_wide_pins_constrain_env_reads_configs_connectors_and_shims: failed -> passed
+per test file (cases only at head as +outcome, only at base as -outcome):
+    : -failed 3
+    tests/test_football_development_set.py: +passed 5
+    tests/test_news_forward_fx67.py: +passed 4
+    tests/test_papersim_news_injury_features.py: +passed 13
+    tests/test_papersim_news_iteration_codex.py: +passed 7
+    tests/test_papersim_news_iteration_cycle.py: +passed 10
+    tests/test_papersim_news_iteration_facts.py: +passed 18
+    tests/test_papersim_news_iteration_nba.py: +passed 13, +skipped 1
+    tests/test_papersim_news_iteration_sources.py: +passed 16
+    tests/test_scottish_news_facts_report.py: +passed 11
+    tests/test_sports_handicap_quotes.py: +passed 13
+skipped at head and not skipped at base (file | reason | cases):
+    tests/test_papersim_news_iteration_nba.py | Exercises the native PostgreSQL driver's OperationalError | 1
+all skips at head, grouped by what the reason asks for:
+     513  needs a native PostgreSQL or another opt-in native proof
+      48  needs Windows or PowerShell
+      24  other (server-only fixtures, opt-in host proofs)
+
+== 3. reconciliation with the local team's published offline receipts (totals only; the auditor ran a later commit)
+local receipt at 144357b5: offline collected 45393, {'passed': 44808, 'skipped': 585, 'failed': 0, 'errors': 0}; native collected 45393, {'passed': 45299, 'skipped': 94, 'failed': 0, 'errors': 0}
+local receipt at 4f8e1367: offline collected 45443, {'passed': 44858, 'skipped': 585, 'failed': 0, 'errors': 0}; native collected 45443, {'passed': 45349, 'skipped': 94, 'failed': 0, 'errors': 0}
+test files changed between 4f8e1367 and the reviewed commit: tests/test_papersim_news_injury_features.py | 290 ++++++++++++++++++++++++++++
+cases in tests/test_papersim_news_injury_features.py in the auditor's run: 13 passed (section 2)
+auditor at 2f9bcedd: collected 45456 = 45443 + 13: True; passed 44871 = 44858 + 13: True; skipped 585 = 585: True
+
+== 4. the guard test and the three modules that could not be collected last round, read from the same run
+  tests.test_database_persistence_iron_rule: {'passed': 19}
+  tests.test_papersim_news_iteration_cycle: {'passed': 10}
+  tests.test_papersim_news_iteration_nba: {'passed': 13, 'skipped': 1}
+  tests.test_papersim_news_iteration_sources: {'passed': 16}
+
+== 5. compile step (run_compile_step.sh)
+compileall commit=2f9bcedd539e28aa3a461ed4c2fe37acdedb35e0 exit=0 tracked files changed: 0

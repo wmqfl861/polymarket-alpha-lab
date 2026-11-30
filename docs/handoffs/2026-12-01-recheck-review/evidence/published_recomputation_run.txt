@@ -1,0 +1,15 @@
+commit 2f9bcedd539e28aa3a461ed4c2fe37acdedb35e0; Python 3.13.18
+== handicap study, command 1 (quotes)
+exit 0
+byte-identical to docs/paper-sim/research/handicap-markets-20261130/quotes.json (2768 bytes)
+== handicap study, command 2 (weekend inventory)
+exit 0
+byte-identical to docs/paper-sim/research/handicap-markets-20261130/epl-inventory.json (11901 bytes)
+== candidate ledger check (third command of the development-set README)
+verified_ledger_records=2
+exit 0
+ledger at the reviewed commit is byte-identical to the one at its registration commit
+== digests the READMEs state
+development corpus: 3526e03abc4c59d89d2ee841ca30d524f2a0e827767ce5df84c6895565e49485 (README states 3526e03abc4c59d89d2ee841ca30d524f2a0e827767ce5df84c6895565e49485)
+forward-comparison registration text: c63876748517d34a07408446934e0f886325a153520855fcf85236576761f45f (publication receipt states c63876748517d34a07408446934e0f886325a153520855fcf85236576761f45f)
+tracked files changed by this run: 0

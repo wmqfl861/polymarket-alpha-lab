@@ -1,0 +1,6 @@
+base=3c078d5ae6adba246f0f8c445f1b9025dac039e2 head=2f9bcedd539e28aa3a461ed4c2fe37acdedb35e0 compressed files added: 5
+docs/paper-sim/research/handicap-markets-20261130/clob-books.json.gz: members 1, uncompressed bytes 8288, header or credential words 0, public IPv4-like strings 0, e-mail-like strings 0
+docs/paper-sim/research/handicap-markets-20261130/epl-gamma-originals.json.gz: members 1, uncompressed bytes 2836820, header or credential words 0, public IPv4-like strings 0, e-mail-like strings 0
+docs/paper-sim/research/handicap-markets-20261130/gamma-epl.json.gz: members 1, uncompressed bytes 328443, header or credential words 0, public IPv4-like strings 0, e-mail-like strings 0
+docs/paper-sim/research/handicap-markets-20261130/gamma-nba.json.gz: members 1, uncompressed bytes 1122761, header or credential words 0, public IPv4-like strings 0, e-mail-like strings 0
+docs/paper-sim/research/phase-zero-20261128/opt15/development.json.gz: members 1, uncompressed bytes 399878, header or credential words 0, public IPv4-like strings 0, e-mail-like strings 0

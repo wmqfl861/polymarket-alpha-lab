@@ -1,0 +1,26 @@
+observations: 57 ({'forward': 20, 'preview': 37})
+line-up status at the preview capture: {'previous': 28, 'predicted': 6, 'unpublished': 3}
+line-up status at the forward capture: {'confirmed': 18, 'previous': 2}
+fixtures: 37; with both captures: 20; of those with market probabilities at both: 18
+  tur 5904820: preview   6.4 h before kick-off, forward 29.8 min before; largest market move 1.53 pp; largest line-up adjustment at forward 1.57 pp
+  scop 5793987: preview   8.3 h before kick-off, forward 29.6 min before; largest market move 1.61 pp; largest line-up adjustment at forward 0.36 pp
+  scop 5793986: preview   8.3 h before kick-off, forward 29.6 min before; largest market move 1.01 pp; largest line-up adjustment at forward 0.28 pp
+  scop 5793983: preview   8.3 h before kick-off, forward 29.6 min before; largest market move 2.41 pp; largest line-up adjustment at forward 1.17 pp
+  bel1 5811826: preview   8.4 h before kick-off, forward 29.7 min before; largest market move 5.52 pp; largest line-up adjustment at forward 0.16 pp
+  scop 5793982: preview   8.4 h before kick-off, forward 29.7 min before; largest market move 1.00 pp; largest line-up adjustment at forward 0.77 pp
+  nor 5105057: preview   8.4 h before kick-off, forward 29.7 min before; largest market move 2.14 pp; largest line-up adjustment at forward 0.67 pp
+  por 5887686: preview   8.8 h before kick-off, forward 29.7 min before; largest market move 1.01 pp; largest line-up adjustment at forward 0.47 pp
+  por 5887682: preview   8.9 h before kick-off, forward 29.7 min before; largest market move 1.99 pp; largest line-up adjustment at forward 0.51 pp
+  tur 5904812: preview   9.3 h before kick-off, forward 29.7 min before; largest market move 2.50 pp; largest line-up adjustment at forward 0.13 pp
+  nor 5105059: preview  10.3 h before kick-off, forward 29.7 min before; largest market move 6.44 pp; largest line-up adjustment at forward 0.22 pp
+  bel1 5811819: preview  10.6 h before kick-off, forward 29.7 min before; largest market move 2.22 pp; largest line-up adjustment at forward 0.53 pp
+  por 5887681: preview  11.3 h before kick-off, forward 29.7 min before; largest market move 1.34 pp; largest line-up adjustment at forward 0.22 pp
+  bel1 5811822: preview  13.1 h before kick-off, forward 29.6 min before; largest market move 5.35 pp; largest line-up adjustment at forward n/a pp
+  bel1 5811820: preview  13.1 h before kick-off, forward 29.6 min before; largest market move 2.79 pp; largest line-up adjustment at forward 0.82 pp
+  por 5887689: preview  13.8 h before kick-off, forward 29.7 min before; largest market move 6.21 pp; largest line-up adjustment at forward 0.02 pp
+  bel1 5811825: preview  29.8 h before kick-off, forward 29.7 min before; largest market move 1.46 pp; largest line-up adjustment at forward 0.53 pp
+  tur 5904813: preview  30.3 h before kick-off, forward 29.7 min before; largest market move 3.63 pp; largest line-up adjustment at forward 1.22 pp
+hours from preview capture to kick-off: median 9.1, min 6.4, max 30.3
+largest three-way market move, preview to forward: mean 2.79 pp, median 2.18 pp, max 6.44 pp (n=18)
+largest line-up adjustment to the model at forward: mean 0.57 pp, median 0.51 pp (n=17)
+home-win leg: the line-up adjustment at forward has the same sign as the market's move since preview in 8 of 17 fixtures; correlation 0.16; mean absolute market move 2.29 pp, mean absolute adjustment 0.54 pp

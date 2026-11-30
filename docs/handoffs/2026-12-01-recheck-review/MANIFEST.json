@@ -1,0 +1,189 @@
+{
+ "format": "handoff-manifest-v1",
+ "directory": "docs/handoffs/2026-12-01-recheck-review",
+ "reviewed_commit": "2f9bcedd539e28aa3a461ed4c2fe37acdedb35e0",
+ "excluded": [
+  "04-local-agent-prompt.md",
+  "MANIFEST.json",
+  "MANIFEST.sha256"
+ ],
+ "file_count": 35,
+ "total_bytes": 257510,
+ "files": [
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/01-review-report.md",
+   "bytes": 28810,
+   "sha256": "36f5b03d70369571f806ef9095b585968769bf3ddc2cd95a557c38038b76b112"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/02-remediation-and-next-steps.md",
+   "bytes": 10205,
+   "sha256": "37fbd445f85cfeff159695318a5631a1b61006b1f2c8a25e9a61b47b62c9a2e8"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/03-optimization-opinions.md",
+   "bytes": 12953,
+   "sha256": "1e542a02a2b399c6f6e9f7f611f37abc05292e64591ef4c506c355f3e1479f18"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/README.md",
+   "bytes": 4467,
+   "sha256": "882fa83f4c27e94bf68a628bb38f26d3025158ef6827280df4c561f10d4b1187"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/README.md",
+   "bytes": 5059,
+   "sha256": "045031bfcd8b99bcae372e17ec3b7aa3b6a4318ea013f4dd0e9208f2a647d938"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/added_line_sensitive_scan.py",
+   "bytes": 6699,
+   "sha256": "0a34fffb6cd4a33fa7d71f5321859a22659731c8b3c923cf8a59e5fdda6309be"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/added_line_sensitive_scan_output.txt",
+   "bytes": 78,
+   "sha256": "d8e8e9ff1eaa60bad53e78a74fb96afe21f1719e3f4212865f1b705da74844bc"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/address_occurrence_diff.py",
+   "bytes": 3204,
+   "sha256": "1561d5518cd7f36864fe67356ca8a235b98b2190fdf5630917962e0c0e384f3e"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/address_occurrence_output.txt",
+   "bytes": 128,
+   "sha256": "c027de36548028b1517c8e6b4ca33f552e6c507c3e51021ed283d2008894e933"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/collect_api.sh",
+   "bytes": 2799,
+   "sha256": "64770810c74fa4cafac5632467dd022268c2af418a6f4bb53ee6a6aa5916a1c5"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/collect_local.sh",
+   "bytes": 19723,
+   "sha256": "a7b9e8717779b70ea484ee053cbbeea0ca2b2939b2a97cb8ec4b64a064567add"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/forward_gain_magnitude.py",
+   "bytes": 2658,
+   "sha256": "587ee8e50395f768f6ea745152cd1f1faa00c2a036c9035a303c81f4d91c7cb8"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/forward_gain_magnitude_output.txt",
+   "bytes": 523,
+   "sha256": "498e7da0fd2f605e0a69f99bbbdb28febf0b800b1cbaa0784717f0cfe6f116e8"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/independent_ledger_check.py",
+   "bytes": 6132,
+   "sha256": "b6e6d934d4b1f13066fe7590c74906aedf5093f1078dbcd0376958db838e42cb"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/independent_ledger_check_output.txt",
+   "bytes": 1995,
+   "sha256": "75dc28faa5e37b2d4d7170b0c10603e4c093be212013746afe466206358e5661"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/junit_compare.py",
+   "bytes": 3934,
+   "sha256": "929698288dda6472f164649e6be9d7eab111876aa05cc0b2898a38a2406e8a09"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/local_facts.txt",
+   "bytes": 13536,
+   "sha256": "df122cb57c359931b6a514efa79182371413a6caa070ae4bbdeeb48e6364c067"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/main_push_record.tsv",
+   "bytes": 867,
+   "sha256": "5c77c99df2f6416893526aa224df79d672785a53ad973c0184cddc0c33d8ddb6"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/make_test_env.sh",
+   "bytes": 2027,
+   "sha256": "e3c5cdd189a26d475a480ece2af14943ff80d92a344e1311027066b8aa97ec45"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/offline_suite.log",
+   "bytes": 97170,
+   "sha256": "6d9de9a181b4e2faaf1a376f295fc8b69b759d78e0fd98d72ee7d80ae48a3e0a"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/offline_suite_results.txt",
+   "bytes": 3345,
+   "sha256": "fbaa9eb623368af4c55fe1932da1ea64ab5a0cc5f3c8fca5f4589594302b82d6"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/opening_checks.txt",
+   "bytes": 1559,
+   "sha256": "2d4c3e17db0ae5dfc60dbf5cf4e0d13463d86ab1b51f3e2ca6551be8219b7b57"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/pr_states.tsv",
+   "bytes": 413,
+   "sha256": "eab5da2e3b1fac88dc4aa23da823f908e2c4ff758e16b79506eb8525aa620fbb"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/preview_to_forward_move.py",
+   "bytes": 4577,
+   "sha256": "265b7246066c3d8cb0972863770d15244631e4eb91809c76d3c4904f3c65f752"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/preview_to_forward_move_output.txt",
+   "bytes": 3435,
+   "sha256": "91238ef6401fa89df38a4e6f13c9bbc4af870ed1f4a0c785bbca50a14d475cba"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/published_archives_scan.py",
+   "bytes": 2925,
+   "sha256": "54c4760821b86e29af14fc52e518ea0b916686b6c1a9f1527830549f9ef10db0"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/published_archives_scan_output.txt",
+   "bytes": 1066,
+   "sha256": "c2521e395f663bc2f0d9a130979527b2d81eef0f36f6eda4e813b612c67c1caa"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/published_recomputation_run.txt",
+   "bytes": 979,
+   "sha256": "c9964dfc5518d4e8d0b2c5ae84ddb519dbbfabfa053a0af9f78d0dd5adf33914"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/refs_delta.py",
+   "bytes": 3002,
+   "sha256": "7549e0ebf9d4ce39183f29bf3353bd4d1b6563a4aa233399d870af5663306000"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/refs_delta_output.txt",
+   "bytes": 2452,
+   "sha256": "c033d2980db221886149a0774e315635c030d8cbe6cc1c5f1bbb027f4c3dacea"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/run_compile_step.sh",
+   "bytes": 729,
+   "sha256": "ae6e8e4dfdeecaba93546f7aa164c73d7557655732e277b35ba7d49e7f6a8356"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/run_offline_suite.sh",
+   "bytes": 1153,
+   "sha256": "0f3ae07a0ddbee0dae9e382217a73046c38b9089d1d6daac2752af2533dac66c"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/run_published_recomputations.sh",
+   "bytes": 2738,
+   "sha256": "09b503b8c415f092866823d36e518b4b72b568e68845b23a3ba5409c3b984a15"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/test_weakening_scan.py",
+   "bytes": 5775,
+   "sha256": "dfebe6186983895b2849c7d07904756f146bf32f65e2710557a8d621f4e9c32b"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-recheck-review/evidence/test_weakening_scan_output.txt",
+   "bytes": 395,
+   "sha256": "c2d517bebb004a170672ac84cbfdd3ae539001c86df8c02eefe39c1eb1526e2e"
+  }
+ ]
+}

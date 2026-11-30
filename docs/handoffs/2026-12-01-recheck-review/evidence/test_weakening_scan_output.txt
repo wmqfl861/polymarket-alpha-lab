@@ -1,0 +1,7 @@
+base=3c078d5ae6adba246f0f8c445f1b9025dac039e2 head=2f9bcedd539e28aa3a461ed4c2fe37acdedb35e0
+test python files: added=6 modified=3 deleted=0
+tests/test_papersim_news_iteration_nba.py: tests 8 -> 10
+    skip markers/calls: 0 -> 2
+modified files: test functions 20 -> 27
+totals: removed tests=0 tests with fewer checks=0 new skip markers=2 new xfail markers=0
+added files: 6 with 44 test functions

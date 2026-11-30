@@ -1,0 +1,117 @@
+== A. range 3c078d5ae6adba246f0f8c445f1b9025dac039e2..2f9bcedd539e28aa3a461ed4c2fe37acdedb35e0
+commits: 23; on the first-parent line: 19; merges on it: 1
+first and last committer time on the first-parent line: 2026-11-30T07:33:19+00:00 .. 2026-11-30T15:59:46+00:00
+ 138 files changed, 11129 insertions(+), 34 deletions(-)
+  src                                                            7 files changed, 767 insertions(+), 31 deletions(-)
+  tests                                                          9 files changed, 1043 insertions(+), 3 deletions(-)
+  tools                                                          6 files changed, 1102 insertions(+)
+  deploy
+  DELIVERY_PLAN.md                                               1 file changed, 50 insertions(+)
+  AGENTS.md                                                      1 file changed, 2 insertions(+)
+  pyproject.toml
+  docs/paper-sim/design                                          1 file changed, 63 insertions(+)
+  docs/paper-sim/research/fx64-followup-20261130                 4 files changed, 296 insertions(+)
+  docs/paper-sim/research/fx65-20261130                          35 files changed, 1505 insertions(+)
+  docs/paper-sim/research/handicap-markets-20261130              15 files changed, 869 insertions(+)
+  docs/paper-sim/research/news-forward-fx67-20261130             5 files changed, 599 insertions(+)
+  docs/paper-sim/research/opt14-20261130                         3 files changed, 123 insertions(+)
+  docs/paper-sim/research/phase-zero-20261128/opt15              6 files changed, 289 insertions(+)
+  docs/handoffs/2026-11-30-followup-review                       44 files changed, 4419 insertions(+)
+source files: added 2 (news_injury_features.py news_iteration_facts.py ), modified 5 (news_iteration.py news_iteration_codex.py news_iteration_nba.py news_iteration_sources.py store_psycopg.py )
+tool files added: tools/analysis/news_forward_fx67.py tools/analysis/scottish_news_facts.py tools/analysis/sports_handicap_quotes.py tools/historical_replay/football_development_set.py tools/historical_replay/football_development_sources.py tools/historical_replay/football_holdout_ledger.py
+previous package tip aa329601 is an ancestor of main: yes; merge commit: dcca17461b7e2513f456b69057dbaac38e921d87 2026-11-30T08:29:27+00:00
+previous package directory in main equals the retained branch tip: yes; paths under docs/ that were modified or deleted in the range: M docs/paper-sim/usage.md;
+unchanged in the range (number of changed paths, 0 means unchanged): gates.py+sports_paper_pricing.py+fees.py+optimize/ 0; uv.lock+scripts/+pyproject.toml+deploy/ 0; .github/ files at main 0
+five-league model files compared with the pinned release eaf6e814:
+  euro_soccer_model.py identical: yes
+  euro_soccer_sources.py identical: yes
+  euro_soccer_team_news.py identical: yes
+  soccer_model.py identical: yes
+  fotmob.py identical: yes
+  optimize/metrics.py identical: yes
+  euro_soccer_report.py identical: yes
+  euro_soccer_outcomes.py identical: yes
+  euro_soccer_markets.py identical: yes
+business packages, peer connection, yuan ledger and pricing changed in the range (empty means none):
+collector modules of the five-league study changed in the range (empty means none):
+
+== B. root rules
+AGENTS.md blob at baseline b4d54098b7c54c06ced385c1e54644ed2f956501, at main dbae3a6fb52a9fd3e75521d828a5f5d19f7d86b9
+added lines: 1; removed lines: 0
+the added sentence: 模拟盘主线可在机主明确批准的账户、用途、发送内容和每日调用上限内，用无工具、只读、限时的 Codex 客户端提取公开新闻中的结构化事实。
+commit that changed it: dbdb787a00c98f0835346d46019dd6849f0d1aad 2026-11-30T09:25:10+00:00
+that sentence present in any file of main before that commit's parent (count of files at dbdb787a^): 0
+
+== C. the owner's replies recorded in section 93 of DELIVERY_PLAN.md (quoted lines, in order, with the line before each)
+  line 5259: > 你是否加入了自动优化的迭代功能，我需要codex会帮助项目自动迭代模型，阅读数据和新闻，来优化模型。
+      preceded by: 机主关于新闻和模型迭代的原话（时间未留存）如下。
+  line 5279: > 都按你的推荐做
+      preceded by: 2026-11-30 09:16:56.289 UTC，机主对上述五项的原话如下。
+  line 5285: > 确认这三项具体安排
+      preceded by: 2026-11-30 09:23:05.013 UTC，机主对三项具体安排的原话如下。
+status-board row added in the range: 1
+lines of DELIVERY_PLAN.md at main that mention the handicap study or the injury modelling plan (handicap-markets, 让球, ai-injury, 伤停影响): 0
+lines of DELIVERY_PLAN.md added in the range that mention a next step for the calendar source gap (恢复, 退避, HTTP 状态): 0
+
+== D. the failing guard test (previous finding R11-1)
+tests/test_database_persistence_iron_rule.py blob at baseline and at main: 859d012888d6573a2b4e0b7b839d42f59fd68343 859d012888d6573a2b4e0b7b839d42f59fd68343
+repair commit 2026-11-30T08:40:11+00:00: files news_iteration_nba.py store_psycopg.py test_papersim_news_iteration_nba.py
+module-level 'import psycopg' lines in the news modules at main: 0 0 0 0 0 0 0
+module-level 'import psycopg' lines in the three test modules at main: 0 0 0
+full-suite receipts at 144357b5b897be64aaedffe60d3e235f72290a32:
+  offline: 2026-11-30T08:50:58+00:00 .. 2026-11-30T09:51:15+00:00; collected 45393; counts {'passed': 44808, 'skipped': 585, 'failed': 0, 'errors': 0}; exit 0/0; PostgreSQL software provided False
+  native: 2026-11-30T08:51:10+00:00 .. 2026-11-30T11:56:20+00:00; collected 45393; counts {'passed': 45299, 'skipped': 94, 'failed': 0, 'errors': 0}; exit 0/0; PostgreSQL software provided True
+  site switch to 144357b5 from 3c078d5a: 2026-11-30T12:03:11.919316+00:00 .. 2026-11-30T12:03:12.119045+00:00; unit files changed 0; units manually started or reloaded 0
+full-suite receipts at 4f8e1367cfd6aaddd4de95d5b48d6f6b069f2e81:
+  offline: 2026-11-30T10:01:22+00:00 .. 2026-11-30T10:56:27+00:00; collected 45443; counts {'passed': 44858, 'skipped': 585, 'failed': 0, 'errors': 0}; exit 0/0; PostgreSQL software provided False
+  native: 2026-11-30T10:01:32+00:00 .. 2026-11-30T12:56:14+00:00; collected 45443; counts {'passed': 45349, 'skipped': 94, 'failed': 0, 'errors': 0}; exit 0/0; PostgreSQL software provided True
+  site switch to 4f8e1367 from 144357b5: 2026-11-30T12:57:12.142882+00:00 .. 2026-11-30T12:57:12.361662+00:00; unit files changed 0; units manually started or reloaded 0
+targeted receipts: guard without the driver '19 passed in 47.05s' (driver installed False); three modules without the driver '34 passed, 1 skipped in 5.76s'; with the driver '35 passed in 5.52s'
+
+== E. forward comparison registration (previous fix item FX-67)
+registration commit 91835a54de838ea7bb69ebeadffb018dcea7cdcb committed 2026-11-30T08:40:11+00:00; remote readback recorded by the local team 2026-11-30T08:40:15.646687308Z
+registration text digest: recorded c63876748517d34a07408446934e0f886325a153520855fcf85236576761f45f; file at the registration commit c63876748517d34a07408446934e0f886325a153520855fcf85236576761f45f; file at main c63876748517d34a07408446934e0f886325a153520855fcf85236576761f45f
+previously scored fixtures listed: 32; with all three scores 30; with a forecast sealed by the iteration program before kickoff 0; kickoffs 2026-11-28T13:00:00+00:00 .. 2026-11-29T20:30:00+00:00
+report at registration: decision collecting; eligible 0
+numbers stated in the registration text: ['20261128', '2027-03-15', '300 场', '400 次', '95%']
+
+== F. club news measurement (previous optimisation item OPT-14)
+registration commit c0684f14191b267bccebcbd17e8ccc13223481ee committed 2026-11-30T09:27:24+00:00; remote readback recorded 2026-11-30T09:27:27.323360527Z
+formal window: 2026-12-07T00:00:00+00:00 .. 2027-01-04T00:00:00+00:00; status not_started
+first inventory: archived versions 40, before registration 40, extracted 0, team sheets with originals 2
+keys of the first inventory that could hold article text (excerpt, quote, title, text, body): []
+constants in the measurement module at main: SCHEMA_VERSION = "scottish-availability-v1";WEEK_START = datetime(2026, 12, 7, tzinfo=UTC);WEEK_END = datetime(2027, 1, 4, tzinfo=UTC);CLUB_NAMES = {"dundee-fc": {"dundee", "dundee fc"}, "hearts-fc": {"hearts", "heart of midlothian"}};STATES = ("absent", "doubtful", "returning");
+limits in the cycle and client modules at main: MAX_DAILY_RETRIES = 3;STOP_FOR_DAY = {"codex_auth_unavailable", "codex_rate_limited", "codex_provider_refused"}; MODEL = "gpt-6.2-sol";MODEL_REASONING_EFFORT = "low";REGISTERED_CLI_VERSION = "codex-cli 0.172.0";MAX_PACKET_BYTES = 256_000;
+feed collection cadence stated in the source module: """One fetch per club per UTC collection day. The analyst cutoff is taken after this returns."""
+excerpt window in the source module: start = max(0, match.start() - 100) if match is not None else 0;excerpt = text[start : start + 360];
+club items in the first analysis packet published last round: 6 items; quote lengths [0, 113, 360, 360, 360, 360]; at the 360-character cap: 4
+modules at main that import the measurement module: src/polymarket_alpha_lab/papersim/news_iteration.py ; that import the injury feature module: (empty means none)
+scheduled entry point calls the cycle as: result = run_cycle(store) if acquired else {"status": "worker_busy"}; default analyst in the signature: analyst=None, facts_extractor=None):
+
+== G. replay development set and candidate ledger (previous optimisation item OPT-15)
+registration commit committed 2026-11-30T09:21:54+00:00
+odds files received (from the published source list): [('csv-B1', '2026-11-30T09:28:30.977345+00:00', 200), ('csv-P1', '2026-11-30T09:28:28.318821+00:00', 200), ('csv-SC0', '2026-11-30T09:28:29.632610+00:00', 200), ('csv-T1', '2026-11-30T09:28:32.593946+00:00', 200)]
+ledger: lines 2; digest 3121bb4dfd9c70a4a34608695c2c895c10928a9df968ddb6515e28d4768b659b; identical to the registration commit's: yes
+coverage by league (development fixtures, with three-way closing odds): {'bel1': (312, 276), 'nor': (240, 0), 'por': (306, 306), 'scop': (228, 228), 'tur': (341, 272)}
+
+== H. research volume (previous fix item FX-64, continued)
+first cleanup: available after 19485585408 of 207929917440 bytes = 9.3712%
+second cleanup (2026-11-30T09:58:40.659968+00:00, authorisation recorded 2026-11-30T09:23:05.013Z): available 9.3452% -> 12.5272% of 207929917440 bytes
+  recomputed: bytes short of 15% on the current volume 5141700608 (published 5141700608); net new capacity needed 6049059539 (published 6049059539)
+  groups cleaned 20; evidence files re-hashed unchanged 115; bytes removed 6616559616
+inventory before cleanup, bytes by category: {'remaining_operator_home': 67887804416, 'other_test_sandbox_temporary_workspace': 60222259200, 'filesystem_used_bytes_not_attributed_by_readonly_walk': 26523672576, 'other_visible_files_and_root_directory': 18183258112, 'paper_research_working_area': 9851285504, 'main_project_checkout': 2564493312, 'test_sandbox_other': 1454628864, 'research_database_files': 1206673408, 'remaining_research_checkout': 531197952, 'verified_completed_offline_test_temporary_directories': 307617792}
+separate scratch file system for later offline suites: {'separate_filesystem': True, 'available_bytes': 16822775808, 'capacity_bytes': 16825987072, 'executable_probe_exit': 0}
+
+== I. site readbacks published by the local team (the auditor cannot reach the site)
+last successful five-league run before the gap: 2026-11-30T11:52:08.723678+00:00 .. 2026-11-30T11:52:11.156513+00:00
+same gap seen before the first switch: True (run started 2026-11-30T12:03:08.648649+00:00, switch started 2026-11-30T12:03:11.919316+00:00)
+runs after the first switch up to 2026-11-30T12:45:23.388810+00:00: 42, unit exit counts {'1': 42}; first recovery recorded: None
+diagnosis: calendar cache seconds 600; HTTP status kept by the collector on failure: False; last calendar receipts by league: {'bel1': '11:46:10', 'nor': '11:51:10', 'por': '11:43:10', 'scop': '11:42:10', 'tur': '11:48:11'}
+stated limit: The collector publishes a general source-error code, discards HTTP status on rejection, and archives bodies only on a successful fetch. No upstream cause is identified by these archived observations.
+last readback 2026-11-30T13:30:03.882252+00:00: checkout 4f8e1367; runs since the previous readback 9 with exit pairs {"[('european_research', 1), ('operating_market_windows', 0)]": 9}; service state failed; timer enabled True; news dispatches 0
+client version at the site: {'daily_failure_retries': 3, 'installed': 'codex-cli 0.172.0', 'matches': True, 'model_requests_for_readback': 0, 'registered': 'codex-cli 0.172.0'}
+model requests on that UTC day before the switch (reviews, failures): {'candidate_reviews': 1, 'failures': 1, 'reservations': 0, 'structured_success_receipts': 0}
+files under the deployment directory committed after the last readback commit a3bccc9d: 0
+how the scheduled unit chains the news dispatch: 1 ExecStartPost line(s) in the drop-in; service type Type=oneshot; runner returns: return european or operating
+collector error handling: calendar fetch cache CALENDAR_TTL = timedelta(minutes=10); errors folded into one gap code by SOURCE_ERRORS = (OSError, ValueError, KeyError, TypeError); HTTP rejection mapped to: raise ValueError("euro_study_http_rejected") from None
+calendar fetches per league in one run (calls to the calendar URL with a 10-minute cache): capture 1, study 1

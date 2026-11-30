@@ -1,0 +1,43 @@
+branches: 183 -> 183; pull-request heads: 138 -> 138
+new branches: 0; removed branches: 0; branches whose tip moved: 1
+moved:
+    main: 131a0bd144 -> 2f9bcedd53
+removed:
+new (tip, merged into the reviewed main?):
+new pull-request heads:
+pull-request heads that changed: none
+handoff/* branches (unchanged unless marked):
+    handoff/audit-2026-11-12: e84c36eac1 unchanged
+    handoff/audit-optimizer-2026-11-19: 27c66cee11 unchanged
+    handoff/completion-review-2026-11-26: 3a69bf5051 unchanged
+    handoff/followup-review-2026-11-30: aa32960100 unchanged
+    handoff/incremental-review-2026-11-24: 74467c2272 unchanged
+    handoff/m0-review-2026-11-13: 6687ace944 unchanged
+    handoff/optimizer-review-2026-11-21: 09cf06f8ff unchanged
+    handoff/phase-zero-review-2026-11-30: 13138e356a unchanged
+    handoff/pr-review-2026-11-21: 24b5882de4 unchanged
+    handoff/progress-review-2026-11-21: 5e4033c4a7 unchanged
+    handoff/prospective-crypto-launch-20260913: 45c7bdc47a unchanged
+    handoff/public-discovery-20260914: ca8944f0f2 unchanged
+    handoff/publish-probe-environment-20260920: c94a137c88 unchanged
+    handoff/requirements-review-2026-11-28: 061ef4f4d3 unchanged
+    handoff/resolution-worklist-20260913: a92185887e unchanged
+    handoff/runtime-publication-20260913: a3967144b6 unchanged
+    handoff/rv05-closure-20260922: 420b4efebb unchanged
+    handoff/rv05-linker-safety-20260922: 7ef1f0471d unchanged
+    handoff/sports-fx40-20261123: 7f92e03568 unchanged
+    handoff/sports-fx41-nba-v2-20261123: 256f8491c3 unchanged
+    handoff/sports-fx44-20261123: 3bc5a23402 unchanged
+    handoff/sports-runtime-20261123: bcce1b17f7 unchanged
+    handoff/validation-review-2026-11-28: dc3c0b640d unchanged
+    handoff/wp02-claude-cli-probe-20260920: caff22647e unchanged
+    handoff/wp02-claude-cli-probe-final-20260920: 3cf52f0815 unchanged
+    handoff/wp02-corrective-longtask-20260921: c08423704a unchanged
+    handoff/wp02-local-agent-capabilities-20260919: 9779f51d80 unchanged
+    handoff/wp02-parallel-review-20260921: 2d6553194e unchanged
+    handoff/wp02-probe-preparation-final-20260920: 81c7f52b77 unchanged
+    handoff/wp02-rv05-capacity-20260921: 6be24fae58 unchanged
+    handoff/wp02-seven-day-campaign-20260920: 787a6ac586 unchanged
+    handoff/wp03-task-output-20260917: 02bce72387 unchanged
+    handoff/wp05-paper-receipt-binding-20260917: dbc3ecc2b7 unchanged
+    handoff/wp06-backup-catalog-20260916: d80c9321e9 unchanged
