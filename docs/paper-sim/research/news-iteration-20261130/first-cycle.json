@@ -1,0 +1,238 @@
+{
+  "actual_prospective": {
+    "adaptive_vs_baseline": {
+      "n": 0,
+      "scores": {}
+    },
+    "adaptive_vs_market": {
+      "n": 0,
+      "scores": {}
+    },
+    "paired": {
+      "n": 0,
+      "scores": {}
+    },
+    "paired_with_market": {
+      "n": 0,
+      "scores": {}
+    },
+    "sealed": 0,
+    "selected_vs_baseline": {
+      "n": 0,
+      "scores": {}
+    },
+    "selected_vs_market": {
+      "n": 0,
+      "scores": {}
+    },
+    "settled": 0,
+    "source_conflicts": 0
+  },
+  "amount_cny": 0,
+  "archive": {
+    "decision_envelope_sha256": "3d2c2ac0eb549649c822905ad3b35770e61661934d69c9cef75cba07172fb470",
+    "decision_key": "news-model-iteration/v1/reviews/2026-11-30",
+    "packet_envelope_sha256": "75584696b2d77ecedd4cc75a028de6983122feb5ab908d547943095436f90582",
+    "packet_key": "news-model-iteration/v1/packets/2026-11-30",
+    "summary_envelope_sha256": "d12cfb5d3badb034e3ca22f36710ef38605e6207b792dc63511ee55aa0bb999d",
+    "summary_key": "news-model-iteration/v1/cycles/2026-11-30/e78d6b0c143eca083110b96bb341a35c0edecaceaf82c08f698f7691bbf84514/complete"
+  },
+  "club_feeds": [
+    {
+      "raw_sha256": "2e46ddc9c556b28d705b8492deaf810ca83e1cda427ce2749b4c07d1ee82f863",
+      "receipt_sha256": "98a2980a0d2bc5696f40fd5df2de6501192ef6a3e3bd0f465a8ae8124843c7bc",
+      "source": "dundee-fc",
+      "status": "archived"
+    },
+    {
+      "raw_sha256": "6041c5f9724334212759c079e4304d78429dd6cdb4e6396726152b8f136fbff4",
+      "receipt_sha256": "a4c6e75a5b3da74c42e060b6d0ce7fc9818d8a8b543455d222d4c354e6255634",
+      "source": "hearts-fc",
+      "status": "archived"
+    }
+  ],
+  "decision": {
+    "analyst": "codex",
+    "analyst_model": "gpt-6.2-sol",
+    "available_at_utc": "2026-11-30T06:38:16.878680+00:00",
+    "input_fingerprint": "58781abbe5c1a7ca853dbc972bd2fd8403950697a8c1ec50bbdfc1f120c8f162",
+    "key": "news-model-iteration/v1/reviews/2026-11-30",
+    "output_schema": "bounded-citations-v2",
+    "packet_envelope_sha256": "75584696b2d77ecedd4cc75a028de6983122feb5ab908d547943095436f90582",
+    "packet_key": "news-model-iteration/v1/packets/2026-11-30",
+    "packet_sha256": "490d7d1c6ce563881cd0755c0d59cb1ec9533ff8bb026017673dc801856d1b09",
+    "review": {
+      "candidate": "adaptive_mix",
+      "evidence_ids": [
+        "euro-scores/56512cd0fc09c2c85c0db355c388148753f9ea3e03456ad064bc514d9652fa17",
+        "euro-news/68ba0ea4088cbfd30874353ecfaffaaa652297e5f62e5d060fbeead5c96de7a3",
+        "euro-news/1bcc1c0aba2098c1464871a8b66a4db5bb1b55486ced2ba2d15ec3fc0bad5638",
+        "euro-news/32b49411c29a3adefff2dd37540d85d904dd8b89664d2e62474ea1d388568240",
+        "euro-news/2ff5d323f08ae51b37c533173169f32566ce4795249e243df573e8ebe74972ee",
+        "euro-news/519fa38a591a4ad32c50956a890473ad332b41e8b93d739a0c363773970efac3"
+      ],
+      "reason": "Five distinct fixtures had confirmed lineups before decision time. On 30 replay pairs, news edged the mix, but the mix narrowly beat baseline on both losses across all 32 settled matches, including two context gaps. No prospective pairs or uncertainty intervals establish a durable edge."
+    },
+    "status": "selected"
+  },
+  "evidence_available_through_utc": "2026-11-30T06:31:16.641303+00:00",
+  "evidence_by_scope": {
+    "club_background": 6,
+    "europe_fixture": 5,
+    "europe_one_x_two": 1,
+    "nba_coverage_only": 8
+  },
+  "expert_weights": {
+    "baseline": 0.4912423433106959,
+    "context": 0.5087576566893041
+  },
+  "finished_at_utc": "2026-11-30T06:38:16.931955+00:00",
+  "football_counts": {
+    "awaiting_result": 0,
+    "conflicting_source_records": 0,
+    "context_available": 30,
+    "context_gaps": {
+      "no_current_lineup_or_reported_absence": 1,
+      "no_usable_historical_contrast": 1
+    },
+    "gaps": {},
+    "market_available": 32,
+    "market_gaps": {},
+    "predictions": 32,
+    "settled": 32,
+    "settled_pairs": 30,
+    "upcoming": 0
+  },
+  "historical_scores": {
+    "all_settled": {
+      "n": 32,
+      "scores": {
+        "baseline": {
+          "brier": 0.581148789932578,
+          "log_loss": 0.9780662122012176
+        },
+        "bayesian_average": {
+          "brier": 0.5807924293350923,
+          "log_loss": 0.9775162614881532
+        }
+      }
+    },
+    "baseline_market": {
+      "n": 32,
+      "scores": {
+        "baseline": {
+          "brier": 0.581148789932578,
+          "log_loss": 0.9780662122012176
+        },
+        "bayesian_average": {
+          "brier": 0.5807924293350923,
+          "log_loss": 0.9775162614881532
+        },
+        "market": {
+          "brier": 0.5336619898196828,
+          "log_loss": 0.9062830707600791
+        }
+      }
+    },
+    "paired_experts": {
+      "n": 30,
+      "scores": {
+        "baseline": {
+          "brier": 0.5679238286599826,
+          "log_loss": 0.9594753452037795
+        },
+        "bayesian_average": {
+          "brier": 0.5675437106893312,
+          "log_loss": 0.9588887311098442
+        },
+        "context": {
+          "brier": 0.5671523932597216,
+          "log_loss": 0.9583075382130768
+        }
+      }
+    },
+    "paired_market": {
+      "n": 30,
+      "scores": {
+        "baseline": {
+          "brier": 0.5679238286599826,
+          "log_loss": 0.9594753452037795
+        },
+        "bayesian_average": {
+          "brier": 0.5675437106893312,
+          "log_loss": 0.9588887311098442
+        },
+        "context": {
+          "brier": 0.5671523932597216,
+          "log_loss": 0.9583075382130768
+        },
+        "market": {
+          "brier": 0.5454589115453115,
+          "log_loss": 0.922175297313448
+        }
+      }
+    }
+  },
+  "nba_coverage": {
+    "both_teams_list_players": 38,
+    "games_examined": 45,
+    "games_with_listed_out": 45,
+    "games_with_verified_leader_and_previous_minutes": 0,
+    "original_forecasts": 45,
+    "ratings_forecasts": 40,
+    "signed_status_snapshots": 45,
+    "source_access": {
+      "cache": true,
+      "notes": true,
+      "results": true,
+      "shots": true
+    },
+    "valid_occurrences": 45,
+    "verified_outcomes": 45,
+    "window_truncated": false
+  },
+  "nba_status": "available",
+  "nba_team_model_comparison": {
+    "cohort": "same_game_registered_T30_home_win_with_later_official_score",
+    "paired_games": 40,
+    "wp-nba-ratings-20261122-v1": {
+      "brier": 0.2448838608241441,
+      "log_loss": 0.6857611188617118
+    },
+    "wp-nba-v1": {
+      "brier": 0.20938920349194193,
+      "log_loss": 0.5987393537328791
+    }
+  },
+  "prior_unsuccessful_attempts": [
+    {
+      "at_utc": "2026-11-30T06:32:35.999508+00:00",
+      "envelope_sha256": "2302a60156d2c9d7cfcfc7e030ef5a3d48f582e39d96d4f8db80cd6f6aa2d1cd",
+      "key": "news-model-iteration/v1/attempts/2026-11-30/06",
+      "status": "codex_response_invalid"
+    }
+  ],
+  "public_packet": {
+    "omitted_background_fields": [
+      {
+        "evidence_id": "club/hearts-fc/4d6b91e73c2235536d9d0f2a48e2074bb79c62de38167cfb72c34c87b9a0b3d8",
+        "field": "quote",
+        "original_fact_sha256": "c3e0757179e8e52394e45be1e53f018a45d0a2d4d6d72aa71d432b9f3516579b"
+      }
+    ],
+    "scope": "All evidence rows. One uncited club contact passage omitted in the public export; original remains sealed.",
+    "uncompressed_sha256": "75555ce033d3b5c6958d2472988c2b1ea10ed3f64ea96bd26c56186f23892761"
+  },
+  "readback_utc": "2026-11-30T06:38:33.258438+00:00",
+  "registration": {
+    "amount_cny": 0,
+    "first_started_utc": "2026-11-30T06:31:12.540986+00:00",
+    "research_only": true,
+    "version": "euro-forward-bma-1x2-v1"
+  },
+  "research_only": true,
+  "running_code_commit": "9119cfdd8e48211ee9a54579ea7a54833e9f16e0",
+  "score_cutoff_utc": "2026-11-30T06:37:12.206590Z",
+  "timer_active_at_readback": true,
+  "trigger": "existing European study timer dispatch, finite worker"
+}

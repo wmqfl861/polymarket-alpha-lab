@@ -22,6 +22,7 @@ PERSONNEL = re.compile(
     r"\b(injur\w*|suspend\w*|ruled out|team news|availability|fitness|"
     r"recover\w*|doubtful|training|line[ -]?up|rotation)\b", re.I
 )
+CONTACT = re.compile(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}")
 
 
 class ClubFeedStore(StudyStore):
@@ -84,6 +85,8 @@ def articles(source, response):
             continue
         start = max(0, match.start() - 100)
         excerpt = text[start : start + 360]
+        if CONTACT.search(excerpt) or CONTACT.search(title):
+            continue
         version = "\n".join((source, timestamp.isoformat(), modified.isoformat() if modified else "", title, body))
         content_id = sha256(version.encode()).hexdigest()
         retained[content_id] = {

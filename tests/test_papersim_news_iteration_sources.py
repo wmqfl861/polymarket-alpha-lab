@@ -160,6 +160,11 @@ def test_background_enters_analyst_packet_only_after_its_raw_version_was_receive
     assert repeated["input_fingerprint"] == after["input_fingerprint"]
 
 
+def test_public_contact_prose_is_not_included_in_analyst_evidence():
+    notice = rss_item(body="<p>For training ticket availability, email tickets@example.invalid.</p>")
+    assert sources.articles("dundee-fc", archived(rss(notice))) == []
+
+
 class HTTPResponse(BytesIO):
     def __init__(self, body, url, media):
         super().__init__(body)

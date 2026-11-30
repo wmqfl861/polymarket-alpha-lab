@@ -38,3 +38,21 @@ python3 -B "$study/basketball/count_diagnostic.py"
 .venv/bin/python -B -m polymarket_alpha_lab.papersim.news_iteration packet --repo-root .
 .venv/bin/python -B -m polymarket_alpha_lab.papersim.news_iteration forecasts --repo-root .
 ```
+
+## 首次定时运行读回
+
+2026-11-30 06:31 UTC，原研究定时器投递第一轮任务。分析包包含一份欧洲足球同场评分、五份赛前球队资料、六段俱乐部官方新闻和八份 NBA 证据。欧洲研究库已封存 32 场终场，其中 30 场两种球队预测和同窗市场齐备。NBA 有 45 场赛前伤停快照和终场；两支球队均列出球员的有 38 场。两家俱乐部订阅的原文及各自抓取回执都已从研究库读回校验。
+
+06:32 UTC 首次返回的格式未通过校验，失败回执已保留。改用短引用编号并显式约束输出格式后，原定时器于 06:38 UTC 完成了对同一分析包的处理。Codex 选择自适应组合，留下六条可还原到原件的引用。运行代码为 `9119cfdd8e48211ee9a54579ea7a54833e9f16e0`。当时的球队基线权重为 49.12%，人员情景为 50.88%。30 场同场历史重放的三向 Brier 为基线 0.56792、阵容版 0.56715、组合 0.56754、市场 0.54546。该次读回时部署后新封存的预测为 0，后续结果单独累计。再次触发时读到原有选择。
+
+公开附件保留 20 条证据的标识，省去一条未被引用、含俱乐部联系方式的背景摘录；源分析包的完整校验值与原件仍保存在研究库。附件可核对本次选择引用的全部六条证据。[首次运行回执及失败记录](first-cycle.json) · [公开分析包](first-packet-public.json.gz)
+
+本次相关回归共 195 项，通过 195、跳过 0、失败 0。覆盖真实 CLI 在测试提供方的请求、引用绑定、拒绝与超时、按日去重、前向窗口和比分时序、现有欧洲研究与定时器。测试命令如下。
+
+```bash
+PAL_TEST_SPORTS_CODEX_CLI=1 .venv/bin/python -m pytest -q \
+  tests/test_papersim_news_iteration_*.py tests/test_sports_news_iteration_dispatch.py \
+  tests/test_sports_market_tick.py tests/test_papersim_euro_soccer_outcomes.py \
+  tests/test_papersim_euro_soccer_report.py tests/test_papersim_euro_soccer_model.py \
+  tests/test_papersim_euro_soccer_markets.py
+```
