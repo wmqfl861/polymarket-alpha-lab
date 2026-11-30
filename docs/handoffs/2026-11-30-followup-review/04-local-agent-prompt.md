@@ -1,4 +1,6 @@
-# 04 给本地 agent 的提示词（2026-11-30 第二次审核）
+# 04 给本地 agent 的提示词（2026-11-30 第二次审核，更正版）
+
+这一版固定到分支上最后一个交付提交 `3616b120d9a27dfdeded1f6b4f8102a675493a5f`。此前的一版提示词（提交 `2b4b11afb4db3917c481b756b2f54ea62eb2ef06`）作废，不要执行。改了什么，见 `README.md` 的更正记录。
 
 下面"提示词正文"一节可以整段转发给本地 agent。它写下了交付提交号和清单校验值，所以这个文件不在清单的覆盖范围内，放在交付提交之后的下一个提交里。
 
@@ -14,7 +16,7 @@
 
 审核期间你们又推了一个提交 `131a0bd14454a51334541fa57396ed81fd6543e9`（让球、让分盘口的报价研究）。它不在这一轮的范围和结论之内，下一轮看。审计方只核对了两件事：它没有碰下面各条发现所依据的文件；在它上面，守卫用例照样失败，三个测试文件照样导入失败。
 
-在这四个提交之前，上一轮交代的事审计方都认定成立：FX-62、FX-63、FX-48（续）、FX-64、两处记录、OPT-13、OPT-12、OPT-5 的第一份候选。你们发布的复算命令，审计方复跑，输出逐字节相同；审计方另写程序重算了 520 个数，都对得上。到 `94a046f4` 为止，审计方跑的全量测试和你们的回执逐项相同。新闻迭代的外壳，审计方读了全部源码，认为做得谨慎。
+在这四个提交之前，上一轮交代的事审计方都认定成立：FX-62、FX-48（续）、FX-64、两处记录、OPT-13、OPT-12、OPT-5 的第一份候选；FX-63 的口径已经更正，两周的采集表要到 12-14 之后才有。你们发布的复算命令，审计方复跑，输出逐字节相同；审计方另写程序重算了 520 个数，都对得上。审计方在 `3c078d5a` 上跑出的通过数和跳过数，和你们 `94a046f4` 的全量回执对得上。新闻迭代的外壳，审计方读了全部源码，认为做得谨慎。
 
 还开着 3 条 P2、2 条 P3。按下面的顺序做。
 
@@ -49,18 +51,18 @@
 | 仓库 | `https://github.com/wmqfl861/polymarket-alpha-lab`（命令里写完整地址，不依赖本地 `origin` 指向哪里） |
 | 交付分支 | `handoff/followup-review-2026-11-30` |
 | 被审核的提交 | `3c078d5ae6adba246f0f8c445f1b9025dac039e2` |
-| 交付提交 | `6b089b0667e9ff408eff3d5f4ab694aa577cc6e1` |
-| 交付目录 | `docs/handoffs/2026-11-30-followup-review/`，在交付提交上是 43 个文件，git 树对象 `a4e98a2a297940eb9f44e127078f6a11bacec4d3` |
-| 清单 | 该目录下的 `MANIFEST.sha256`：5901 字节，42 行，SHA-256 `d6cebd0705cc9b4b16260010ad2d6c7da717ae600a4790cc1bc189963aae9212` |
+| 交付提交 | `3616b120d9a27dfdeded1f6b4f8102a675493a5f` |
+| 交付目录 | `docs/handoffs/2026-11-30-followup-review/`，在交付提交上是 44 个文件（其中一个是上一版的提示词文件），git 树对象 `78b1aac541a7a17c5512d8b1bfdb0b1d93aa69db` |
+| 清单 | 该目录下的 `MANIFEST.sha256`：5901 字节，42 行，SHA-256 `31caefb58285708768766385ef99badbab963c490bb5517acb784fa3cfd17777` |
 
-交付分支上有两个提交：交付提交，和它后面放这份提示词的提交。
+交付分支上有四个提交：两个交付提交，每个后面跟着一个提示词提交。第二个交付提交是审计方更正自己的措辞，在同一个分支上往后追加，没有改写历史。以最后一个交付提交为准，下面固定的就是它。
 
 把下面的命令保存成仓库之外的一个脚本文件，在仓库检出的根目录用 `bash` 运行。它只读取，不改动任何东西；任何一步不符都会以非零状态退出，这时停下来把输出报告给我，不要继续，也不要换别的来源代替。校验读的是 git 对象而不是工作区文件，所以不受换行符转换的影响。
 
 ```bash
 set -euo pipefail
 REPO=https://github.com/wmqfl861/polymarket-alpha-lab.git
-DELIVERY=6b089b0667e9ff408eff3d5f4ab694aa577cc6e1
+DELIVERY=3616b120d9a27dfdeded1f6b4f8102a675493a5f
 BASE=3c078d5ae6adba246f0f8c445f1b9025dac039e2
 DIR=docs/handoffs/2026-11-30-followup-review
 
@@ -78,14 +80,14 @@ test "$(git diff --name-only "$DELIVERY" FETCH_HEAD)" = "$DIR/04-local-agent-pro
   || { echo "STOP: unexpected changes after the delivery commit"; exit 1; }
 
 # 3. pinned tree, file count and manifest
-test "$(git rev-parse "$DELIVERY:$DIR")" = "a4e98a2a297940eb9f44e127078f6a11bacec4d3" \
+test "$(git rev-parse "$DELIVERY:$DIR")" = "78b1aac541a7a17c5512d8b1bfdb0b1d93aa69db" \
   || { echo "STOP: directory tree mismatch"; exit 1; }
-test "$(git ls-tree -r --name-only "$DELIVERY" -- "$DIR" | wc -l)" -eq 43 \
+test "$(git ls-tree -r --name-only "$DELIVERY" -- "$DIR" | wc -l)" -eq 44 \
   || { echo "STOP: file count mismatch"; exit 1; }
 test "$(git cat-file blob "$DELIVERY:$DIR/MANIFEST.sha256" | wc -c)" -eq 5901 \
   || { echo "STOP: manifest size mismatch"; exit 1; }
 test "$(git cat-file blob "$DELIVERY:$DIR/MANIFEST.sha256" | sha256sum | cut -d' ' -f1)" \
-  = "d6cebd0705cc9b4b16260010ad2d6c7da717ae600a4790cc1bc189963aae9212" \
+  = "31caefb58285708768766385ef99badbab963c490bb5517acb784fa3cfd17777" \
   || { echo "STOP: manifest hash mismatch"; exit 1; }
 
 # 4. every file listed in the manifest matches its hash
@@ -96,7 +98,7 @@ done
 echo "handoff package verified: $DELIVERY"
 ```
 
-预期的最后一行输出是 `handoff package verified: 6b089b0667e9ff408eff3d5f4ab694aa577cc6e1`。
+预期的最后一行输出是 `handoff package verified: 3616b120d9a27dfdeded1f6b4f8102a675493a5f`。
 
 ### 4. 允许与禁止
 
@@ -148,7 +150,7 @@ echo "handoff package verified: $DELIVERY"
 ```bash
 set -euo pipefail
 REPO=https://github.com/wmqfl861/polymarket-alpha-lab.git
-DELIVERY=6b089b0667e9ff408eff3d5f4ab694aa577cc6e1
+DELIVERY=3616b120d9a27dfdeded1f6b4f8102a675493a5f
 DIR=docs/handoffs/2026-11-30-followup-review
 WORK=integrate/followup-review-2026-11-30
 
@@ -250,7 +252,7 @@ OPT-14 在两个条件都满足之后开始：我对步骤 3 第 1 条有了答�
 
 1. 只做苏超。用有官方订阅的俱乐部，照现有办法归档原文和回执；没有订阅的不抓网页。
 2. 模型对每篇文章给出结构化的事实：哪家俱乐部，哪名球员，缺阵、存疑还是复出，说的是哪场比赛（文章写明了才填），引用哪篇文章。输出照现在的做法限定格式，模型不带任何工具。
-3. 每条事实事后和开球时公布的确认首发、替补名单对答案；并标明文章收到的那一刻，现有结构化来源的伤停名单里有没有这个人。
+3. 每条事实事后和开球时公布的确认首发、替补名单对答案；留存的原文里没有替补名单的话，只按首发对，并写明。同时标明文章收到的那一刻，现有结构化来源的伤停名单里有没有这个人。
 4. 连续四个完整周之后报告四个数：事实的条数；对的比例；又新又对的条数；比开球早多少小时（中位数）。
 5. 这四周里，这些事实不进任何模型。公开件只放标识、时间、哈希和结构化事实，文章摘录留在研究库。
 6. Codex 每天选候选这件事，OD-AM 定了之后停掉。三条轨道（基线、阵容、自适应加权）照旧由程序算。
