@@ -30,12 +30,12 @@ def _lineup(store, game, clock):
     return response
 
 
-def capture_league(store, league, clock=lambda: datetime.now(UTC)):
+def capture_league(store, league, clock=lambda: datetime.now(UTC), *, calendar_response=None):
     """Pending lineups can be polled until the forward window opens. Seal the first book attempt."""
     at = clock()
     season = sources.seasons_for(league, at)[1]
-    response = store.fetch(sources.calendar_url(league, season), max_age=timedelta(minutes=10))
-    calendar = sources.parse_calendar(league, season, response.raw, observed_at=response.received_at)
+    response = calendar_response or store.fetch_calendar(league, season, timedelta(minutes=10))
+    calendar = response.payload
     due = []
     for game in calendar:
         slot = capture_window(game.kickoff, at)

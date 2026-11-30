@@ -28,6 +28,7 @@ _RECEIPT = "euro_soccer_public_receipt_v1"
 _DOCUMENT = "euro_soccer_study_document_v1"
 _SOURCE_PREFIX = _NAMESPACE + "/documents/"
 _SCAN_LOCK = _NAMESPACE + "/scan"
+_CALENDAR_PAUSE = "calendar-source/fotmob/paused"
 _FOTMOB_LEAGUES = {str(spec.fotmob_id): league for league, spec in sources.LEAGUES.items()}
 _GAMMA_PARAMS = frozenset(("tag_id", "sports_market_types", "closed", "active", "limit", "order",
                            "ascending", "end_date_min", "end_date_max", "offset"))
@@ -37,6 +38,19 @@ _GAMMA_PARAMS = frozenset(("tag_id", "sports_market_types", "closed", "active", 
 class ArchivedResponse(markets.PublicResponse):
     raw: bytes
     receipt_sha256: str
+
+
+class PublicFetchError(ValueError):
+    def __init__(self, reason, category, http_status=None):
+        super().__init__(reason)
+        self.category = category
+        self.http_status = http_status
+
+
+class CalendarUnavailable(ValueError):
+    def __init__(self, record):
+        super().__init__("euro_study_calendar_unavailable")
+        self.record = record
 
 
 def _utc_now() -> datetime:
@@ -96,6 +110,10 @@ def _download(request) -> bytes:
     opener = build_opener(ProxyHandler({}), pm._NoRedirect())
     try:
         with opener.open(message, timeout=contracts.DEFAULT_REQUEST_TIMEOUT_SECONDS) as response:
+            status = getattr(response, "status", None)
+            if type(status) is int and status != 200 and response.geturl() == request["url"]:
+                category = "http_refused" if status in (401, 403, 429) else "http_error"
+                raise PublicFetchError("euro_study_http_rejected", category, status)
             if media_type == "application/json":
                 pm._verify_public_response(response, request["url"])
             elif (response.status != 200 or response.geturl() != request["url"]
@@ -104,9 +122,14 @@ def _download(request) -> bytes:
             return read_public_body(response, contracts.HARD_MAX_RESPONSE_BYTES)
     except HTTPError as exc:
         exc.close()
-        raise ValueError("euro_study_http_rejected") from None
-    except (HTTPException, OSError, ValueError, pm._PublicReadError):
-        raise ValueError("euro_study_public_response_invalid") from None
+        refused = exc.code in (401, 403, 429)
+        raise PublicFetchError("euro_study_http_rejected", "http_refused" if refused else "http_error", exc.code) from None
+    except PublicFetchError:
+        raise
+    except OSError:
+        raise PublicFetchError("euro_study_connection_failed", "connection_error") from None
+    except (HTTPException, ValueError, pm._PublicReadError):
+        raise PublicFetchError("euro_study_public_response_invalid", "invalid_response") from None
 
 
 def _document_source(key: str, *, prefix=False) -> str:
@@ -195,8 +218,8 @@ class StudyStore:
                 raise ValueError("euro_study_cached_receipt_invalid")
             return registered["content"], row[1], digest, sha256(bytes(row[0])).hexdigest()
 
-    def fetch(self, url, body=None, *, max_age: timedelta | None = None) -> ArchivedResponse:
-        """Register the exact response and a distinct network receipt before decoding."""
+    def fetch(self, url, body=None, *, max_age: timedelta | None = None, decode_calendar=None) -> ArchivedResponse:
+        """Seal accepted calendar bytes and the distinct receipt before returning fixtures."""
         self._require_idle()
         request = self.validate_request(url, body)
         source = _NAMESPACE + "/requests/" + sha256(_encode(request)).hexdigest()
@@ -207,6 +230,8 @@ class StudyStore:
         if archive is None:
             raw = _download(request)
             received_at = _utc_now()
+            if decode_calendar is not None:
+                payload = decode_calendar(raw, received_at)
             with self.conn.transaction():
                 digest = self._register(raw, _RAW, source, received_at)["content_sha256"]
                 receipt = {"namespace": _NAMESPACE, "request_key": source, "receipt_id": str(uuid4()),
@@ -220,8 +245,56 @@ class StudyStore:
                 raise ValueError("euro_study_receipt_time_invalid")
         else:
             raw, received_at, digest, receipt_digest = archive
-        payload = json.loads(raw) if request.get("response_media_type", "application/json") == "application/json" else None
+            if decode_calendar is not None:
+                payload = decode_calendar(raw, received_at)
+        if decode_calendar is None:
+            payload = json.loads(raw) if request.get("response_media_type", "application/json") == "application/json" else None
         return ArchivedResponse(payload, received_at, digest, raw, receipt_digest)
+
+    def _last_calendar_attempt(self, prefix):
+        with self.conn.transaction():
+            row = self.conn.execute(
+                "SELECT source, content FROM papersim.snapshots WHERE kind = %s AND starts_with(source, %s) "
+                "ORDER BY fetched_at DESC, content_sha256 DESC LIMIT 1",
+                (_DOCUMENT, _document_source(prefix))).fetchone()
+        return _document(row[0].removeprefix(_SOURCE_PREFIX), row[1]) if row else {}
+
+    def fetch_calendar(self, league, season, max_age):
+        """Both scans share the validated calendar and the durable source failure policy."""
+        url = sources.calendar_url(league, season)
+        prefix = f"calendar-source/{league}/{season}/"
+        pause = self.latest(_CALENDAR_PAUSE)
+        if pause:
+            raise CalendarUnavailable(pause)
+        last = self._last_calendar_attempt(prefix)
+        attempt = last.get("consecutive_failures", 0)
+        now = _utc_now()
+        if attempt and now < datetime.fromisoformat(last["retry_after_utc"]):
+            raise CalendarUnavailable(last)
+
+        def decode(raw, received):
+            try:
+                return sources.parse_calendar(league, season, raw, observed_at=received)
+            except (ValueError, KeyError, TypeError, AttributeError, IndexError, OverflowError):
+                raise PublicFetchError("euro_study_calendar_invalid", "invalid_response") from None
+
+        try:
+            response = self.fetch(url, max_age=max_age, decode_calendar=decode)
+        except PublicFetchError as error:
+            at = _utc_now()
+            minutes = min(60, 5 * 2 ** min(attempt, 4))
+            record = {"league": league, "season": season, "category": error.category,
+                      "http_status": error.http_status, "failed_utc": at.isoformat(),
+                      "consecutive_failures": attempt + 1, "retry_after_utc": None}
+            if error.category == "http_refused":
+                record = self.save(_CALENDAR_PAUSE, record)
+            else:
+                record["retry_after_utc"] = (at + timedelta(minutes=minutes)).isoformat()
+                self.save(prefix + at.isoformat(), record)
+            raise CalendarUnavailable(record) from None
+        if attempt:
+            self.save(prefix + now.isoformat(), {"consecutive_failures": 0, "recovered_utc": now.isoformat()})
+        return response
 
     def _latest(self, key, source):
         row = self.conn.execute(

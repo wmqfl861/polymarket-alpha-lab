@@ -8,6 +8,7 @@ from io import BytesIO
 import json
 import os
 from threading import Barrier
+from urllib.error import HTTPError
 from urllib.request import Request
 
 import pytest
@@ -22,6 +23,67 @@ GAMMA = store.pm.GAMMA_MARKETS_BY_CONDITION_URL
 BOOKS = store.pm.CLOB_BASE_URL + "/books"
 NATIVE = pytest.mark.skipif(os.environ.get("POLYMARKET_ALPHA_LAB_RUN_NATIVE_PROJECT_POSTGRES") != "1",
                             reason="explicit native papersim proof is opt-in")
+
+
+@pytest.mark.parametrize("error,category,status", [
+    (HTTPError("https://example.invalid", 403, "private detail", {}, None), "http_refused", 403),
+    (HTTPError("https://example.invalid", 503, "private detail", {}, None), "http_error", 503),
+    (TimeoutError("private detail"), "connection_error", None),
+])
+def test_calendar_transport_errors_are_redacted(monkeypatch, error, category, status):
+    class Opener:
+        def open(self, *args, **kwargs):
+            raise error
+    monkeypatch.setattr(store, "build_opener", lambda *_: Opener())
+    with pytest.raises(store.PublicFetchError) as caught:
+        store._download(store._request(calendar_url("nor", "2026"), None))
+    assert (caught.value.category, caught.value.http_status) == (category, status)
+    assert "private" not in str(caught.value)
+
+
+def test_calendar_failure_survives_ticks_recovers_and_stops_provider_on_refusal(monkeypatch):
+    documents, attempts = {}, []
+    now = datetime(2026, 12, 1, tzinfo=UTC)
+    errors = ["malformed", "timeout", None, "refusal"]
+
+    class Store:
+        fetch_calendar = store.StudyStore.fetch_calendar
+        def latest(self, key):
+            return documents.get(key)
+        def save(self, key, record):
+            return documents.setdefault(key, record)
+        def _last_calendar_attempt(self, prefix):
+            return next((v for k, v in reversed(documents.items()) if k.startswith(prefix)), {})
+        def fetch(self, url, *, max_age, decode_calendar):
+            attempts.append(url)
+            error = errors.pop(0)
+            if error == "malformed":
+                return decode_calendar(b'{"private":"bad payload"}', now)
+            if error == "timeout":
+                raise store.PublicFetchError("timeout", "connection_error")
+            if error == "refusal":
+                raise store.PublicFetchError("refusal", "http_refused", 429)
+            return "accepted"
+    monkeypatch.setattr(store, "_utc_now", lambda: now)
+    def read(league="nor", season="2026"):
+        return Store().fetch_calendar(league, season, timedelta(minutes=10))
+    for minutes, category, count in [(0, "invalid_response", 1), (4, "invalid_response", 1),
+                                     (1, "connection_error", 2), (9, "connection_error", 2)]:
+        now += timedelta(minutes=minutes)
+        with pytest.raises(store.CalendarUnavailable) as exc:
+            read()
+        assert exc.value.record["category"] == category and len(attempts) == count
+    now += timedelta(minutes=1)
+    assert read() == "accepted"
+    assert list(documents.values())[-1]["consecutive_failures"] == 0
+    with pytest.raises(store.CalendarUnavailable) as exc:
+        read()
+    assert exc.value.record["http_status"] == 429 and exc.value.record["consecutive_failures"] == 1
+    now += timedelta(days=3)
+    with pytest.raises(store.CalendarUnavailable) as exc:
+        read("por", "2026/2027")
+    assert exc.value.record["retry_after_utc"] is None and len(attempts) == 4
+    assert "private" not in str(documents)
 
 
 @pytest.mark.parametrize("url,body", [
@@ -80,6 +142,24 @@ def test_network_request_uses_framing_and_cannot_follow_redirects(monkeypatch):
     final_url[0] = "https://example.invalid/"
     with pytest.raises(ValueError, match="euro_study_public_response_invalid"):
         store._download(store._request(url, None))
+
+
+@NATIVE
+def test_managed_calendar_rejection_retains_only_classification_and_cooldown(repo, monkeypatch):
+    with _managed_test_postgres(repo[0], monkeypatch) as (_, conn):
+        calls = []
+        def invalid_calendar(request):
+            calls.append(request)
+            return b'{"invalid_calendar":"body must not enter the archive"}'
+        monkeypatch.setattr(store, "_download", invalid_calendar)
+        for _ in range(2):
+            with pytest.raises(store.CalendarUnavailable) as exc:
+                store.StudyStore(conn).fetch_calendar("nor", "2026", timedelta(minutes=10))
+            assert exc.value.record["category"] == "invalid_response"
+        assert len(calls) == 1
+        with conn.transaction():
+            assert conn.execute("SELECT count(*) FROM papersim.snapshots WHERE kind IN (%s, %s)",
+                                (store._RAW, store._RECEIPT)).fetchone()[0] == 0
 
 
 @NATIVE

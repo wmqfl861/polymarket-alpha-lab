@@ -96,8 +96,10 @@ def test_report_uses_first_sealed_extraction_and_preserves_missing_feed_days(mon
         report.ROOT+"success/": [(report.ROOT+"success/"+day, {"articles": [recorded]}, "f"*64, ARTICLE+timedelta(hours=2))],
     }
     class Store:
-        def article_inventory(self, _):
+        def article_inventory(self, _, *, diagnostics=False):
             return [{"id": article, "version_received_utc": meta["received_utc"], "raw_sha256": meta["raw_sha256"],
+                     "published_utc": (ARTICLE-timedelta(hours=3)).isoformat(), "updated_utc": None,
+                     "body_keyword_hits": 2, "hits_in_excerpt": 1, "hits_outside_excerpt": 1,
                      "receipt_sha256": meta["receipt_sha256"], "quote": "article prose must stay private"}]
 
         def scottish_fixtures(self, _):
@@ -113,6 +115,13 @@ def test_report_uses_first_sealed_extraction_and_preserves_missing_feed_days(mon
     assert result["articles_pending_or_unread"] == []
     assert {"club_id": "dundee-fc", "date": day} in result["missing_completed_feed_days"]
     assert "article prose" not in str(result)
+    detailed = report.compile_report(None, Store(), KICK+timedelta(hours=1), measurement_details=True)
+    assert detailed["four_complete_weeks"] == result["four_complete_weeks"]
+    assert detailed["facts_by_article"][0]["publication_to_kickoff_hours"] == (KICK-ARTICLE).total_seconds()/3600 + 3
+    measurement = detailed["measurement_details"]
+    assert measurement["article_versions"][0]["publication_to_receipt_hours"] == 3
+    assert [r for r in measurement["utc_days"] if r["day"] == day][0]["extraction_success_sealed"]
+    assert "article prose" not in str(detailed)
     records[report.ROOT+"success/"] = []
     delayed = report.compile_report(None, Store(), KICK+timedelta(hours=1))
     assert delayed["four_complete_weeks"]["unknown"] == 1 and delayed["four_complete_weeks"]["judged"] == 0

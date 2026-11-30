@@ -203,18 +203,62 @@ def match_originals(conn, fixture, cutoff):
         yield bytes(row[0]), received, body_hash, receipt_hash
 
 
-def load(root, cutoff):
+def load(root, cutoff, *, measurement_details=False):
     with closing(connect_managed(root)) as conn:
         conn.read_only = True
         with conn.transaction():
             conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
             store = ClubFeedStore(conn)
-            return compile_report(conn, store, cutoff)
+            return compile_report(conn, store, cutoff, measurement_details=measurement_details)
 
 
-def compile_report(conn, store, cutoff):
+def measurement_tables(conn, cutoff, articles, feeds, agenda, stock):
+    versions = sorted(articles.values(), key=lambda row: (row["first_received_utc"], row["article_id"]))
+    windows = []
+    for fixture in sorted(agenda.values(), key=lambda f: (f.kickoff, f.fixture_id)):
+        if not REGISTERED - timedelta(days=8) <= fixture.kickoff <= min(cutoff, END):
+            continue
+        for club, team_id in CLUBS.items():
+            if team_id not in (fixture.home_id, fixture.away_id):
+                continue
+            rows = [row for row in versions if row["club_id"] == club
+                    and fixture.kickoff - timedelta(days=1) <= utc(row["published_utc"]) < fixture.kickoff]
+            windows.append({"club_id": club, "fixture_id": fixture.fixture_id, "kickoff_utc": fixture.kickoff.isoformat(),
+                            "versions_published_in_prior_24h": len(rows),
+                            "also_received_before_kickoff": sum(utc(row["first_received_utc"]) < fixture.kickoff for row in rows)})
+    cycles = defaultdict(Counter)
+    for _, doc, _, _ in documents(conn, PREFIX + "cycles/", cutoff):
+        measurement = doc.get("article_measurement")
+        if measurement:
+            day = utc(doc["source_cutoff_utc"]).date().isoformat()
+            cycles[day][measurement["status"]] += 1
+    attempts = defaultdict(Counter)
+    for key, doc, _, _ in documents(conn, PREFIX + "attempts/", cutoff):
+        if doc.get("output_schema") == "scottish-availability-v1":
+            attempts[key.rsplit("/", 3)[-3]][doc["status"]] += 1
+    packets = {key.rsplit("/", 1)[-1] for key, *_ in documents(conn, ROOT + "packets/", cutoff)}
+    successes = {key.rsplit("/", 1)[-1] for key, *_ in documents(conn, ROOT + "success/", cutoff)}
+    days = []
+    day = REGISTERED.date()
+    while day <= cutoff.date() and day < END.date():
+        iso = day.isoformat()
+        received = [row for row in versions if utc(row["first_received_utc"]).date() == day]
+        days.append({"day": iso, "complete_utc_day": day < cutoff.date(),
+                     "feeds": {club: next((r["status"] for r in feeds if r["date"] == iso and r["club_id"] == club),
+                                          "no_archive_record") for club in CLUBS},
+                     "versions_first_received": len(received),
+                     "new_after_registration_excluding_stock": sum(row["article_id"] not in stock
+                         and utc(row["first_received_utc"]) >= REGISTERED for row in received),
+                     "extraction_packet_sealed": iso in packets, "extraction_success_sealed": iso in successes,
+                     "classified_failures": dict(attempts[iso]), "worker_status_counts": dict(cycles[iso])})
+        day += timedelta(days=1)
+    return {"article_versions": versions, "club_match_windows": windows, "utc_days": days}
+
+
+def compile_report(conn, store, cutoff, *, measurement_details=False):
     feeds = []
     versions = {}
+    diagnostics = {}
     for key, feed, digest, _ in documents(conn, PREFIX + "feeds/", cutoff):
         club = feed.get("source")
         if club not in CLUBS:
@@ -223,7 +267,7 @@ def compile_report(conn, store, cutoff):
         if not REGISTERED.date().isoformat() <= day < END.date().isoformat():
             continue
         feed_row = {"club_id": club, "date": day, "status": feed["status"], "document_sha256": digest}
-        items = store.article_inventory(feed)
+        items = store.article_inventory(feed, diagnostics=True) if measurement_details else store.article_inventory(feed)
         feed_row["versions_in_original"] = len(items)
         if feed["status"] == "archived":
             feed_row.update(raw_sha256=feed["raw_sha256"], receipt_sha256=feed["receipt_sha256"])
@@ -232,6 +276,15 @@ def compile_report(conn, store, cutoff):
             previous = versions.get(item["id"])
             if previous is None or utc(meta[0]) < utc(previous[0]):
                 versions[item["id"]] = meta
+                if measurement_details:
+                    published = utc(item["published_utc"])
+                    diagnostics[item["id"]] = {
+                        "article_id": item["id"], "club_id": club, "published_utc": published.isoformat(),
+                        "updated_utc": item["updated_utc"], "first_received_utc": meta[0],
+                        "publication_to_receipt_hours": (utc(meta[0]) - published).total_seconds() / 3600,
+                        "raw_sha256": meta[1], "receipt_sha256": meta[2],
+                        **{k: item[k] for k in ("body_keyword_hits", "hits_in_excerpt", "hits_outside_excerpt")},
+                    }
         feeds.append(feed_row)
     article_docs = list(documents(conn, ROOT + "articles/", cutoff))
     success_seals = {}
@@ -292,6 +345,10 @@ def compile_report(conn, store, cutoff):
                     announced.home_id, announced.away_id, announced.kickoff):
                 target = None
             measured = standings(fact, received, max(extracted, first_seal), target, sheets, cutoff)
+            if measurement_details:
+                published = utc(diagnostics[article]["published_utc"])
+                measured.update(published_utc=published.isoformat(), publication_to_kickoff_hours=(
+                    (target.kickoff - published).total_seconds() / 3600 if target else None))
             entries.append({**{field: fact[field] for field in ("player","fixture_id","status","club_id","article_id")},
                             "received_utc": received.isoformat(), "extracted_at_utc": extracted.isoformat(),
                             "first_extraction_seal_utc": first_seal.isoformat(), "article_document_sha256": digest,
@@ -313,7 +370,8 @@ def compile_report(conn, store, cutoff):
     while day < min(cutoff.date(), END.date()):
         missing_days.extend({"club_id": club, "date": day.isoformat()} for club in CLUBS if (day.isoformat(),club) not in seen_days)
         day += timedelta(days=1)
-    return {"registration_commit": REGISTRATION, "remote_main_verified_at_utc": PUBLICATION_TIME, "as_of_utc": cutoff.isoformat(),
+    extra = {"measurement_details": measurement_tables(conn, cutoff, diagnostics, feeds, agenda, stock)} if measurement_details else {}
+    return {**extra, "registration_commit": REGISTRATION, "remote_main_verified_at_utc": PUBLICATION_TIME, "as_of_utc": cutoff.isoformat(),
             "four_week_start": START.isoformat(), "four_week_end_exclusive": END.isoformat(),
             "four_week_status": "complete_time_window" if cutoff >= END else "collecting" if cutoff >= START else "not_started",
             "feed_days": feeds, "missing_completed_feed_days": missing_days,
@@ -330,10 +388,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--study", type=Path, required=True, help="Registered European research study root")
     parser.add_argument("--as-of", type=utc, required=True)
+    parser.add_argument("--measurement-details", action="store_true",
+                        help="Include publication lead times, excerpt coverage and daily extraction receipts")
     args = parser.parse_args()
     if not REGISTERED <= args.as_of <= datetime.now(UTC):
         parser.error("Select a completed evidence cutoff on or after registration")
-    print(json.dumps(load(args.study, args.as_of), ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False))
+    print(json.dumps(load(args.study, args.as_of, measurement_details=args.measurement_details),
+                     ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False))
 
 
 if __name__ == "__main__":

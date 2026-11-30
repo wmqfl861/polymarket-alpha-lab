@@ -24,6 +24,16 @@ def archived(raw, received=AT):
     )
 
 
+def test_keyword_audit_counts_only_whole_body_matches_in_the_actual_excerpt():
+    body = "injury " + "x" * 360 + " fitness"
+    feed = archived(rss(rss_item(body=body)))
+    [original] = sources.articles("dundee-fc", feed, all_versions=True)
+    [audit] = sources.articles("dundee-fc", feed, all_versions=True, diagnostics=True)
+    assert audit["id"] == original["id"] and audit["quote"] == original["quote"]
+    assert (audit["body_keyword_hits"], audit["hits_in_excerpt"], audit["hits_outside_excerpt"]) == (2, 1, 1)
+    assert "body_keyword_hits" not in original
+
+
 def rss_item(title="First team training", published="Sat, 28 Nov 2026 22:45:42 +0000", body=None):
     if body is None:
         body = "<p>The manager confirmed the senior defender was ruled out.</p>"

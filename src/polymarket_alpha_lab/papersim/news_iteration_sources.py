@@ -37,7 +37,7 @@ class ClubFeedStore(StudyStore):
                 return {"method": "GET", "url": url, "body": None, "response_media_type": media_type}
         raise ValueError("unregistered_club_feed")
 
-    def article_inventory(self, feed):
+    def article_inventory(self, feed, *, diagnostics=False):
         """Read the exact official response already retained at the registered daily collection."""
         if feed["status"] != "archived":
             return []
@@ -57,7 +57,7 @@ class ClubFeedStore(StudyStore):
                 or record["request"] != self.validate_request(FEEDS[source][0], None)):
             raise ValueError("opt14_feed_original_mismatch")
         response = ArchivedResponse(None, received, raw_hash, raw, receipt_hash)
-        return articles(source, response, all_versions=True)
+        return articles(source, response, all_versions=True, diagnostics=diagnostics)
 
     def scottish_fixtures(self, at):
         """Identify matches from the Scottish schedule available at article receipt, using only retained bytes."""
@@ -94,7 +94,7 @@ def _time(value):
     return at.astimezone(UTC) if at.tzinfo is not None else None
 
 
-def articles(source, response, *, all_versions=False):
+def articles(source, response, *, all_versions=False, diagnostics=False):
     """Expose a bounded excerpt from the archived version; no link in the feed is followed."""
     if b"<!DOCTYPE" in response.raw.upper() or b"<!ENTITY" in response.raw.upper():
         raise ValueError("club_feed_unsupported_xml")
@@ -134,6 +134,11 @@ def articles(source, response, *, all_versions=False):
             "version_received_utc": response.received_at.isoformat(),
             "raw_sha256": response.sha256, "receipt_sha256": response.receipt_sha256,
         }
+        if diagnostics:
+            hits = list(PERSONNEL.finditer(text))
+            inside = sum(start <= hit.start() and hit.end() <= start + len(excerpt) for hit in hits)
+            retained[content_id].update(body_keyword_hits=len(hits), hits_in_excerpt=inside,
+                                        hits_outside_excerpt=len(hits) - inside)
     ordered = sorted(retained.values(), key=lambda r: (r["updated_utc"] or r["published_utc"], r["id"]),
                      reverse=True)
     return ordered if all_versions else ordered[:3]
@@ -157,7 +162,7 @@ def club_evidence(store, as_of):
                              "received_utc": fetched.received_at.isoformat(),
                              "raw_sha256": fetched.sha256, "receipt_sha256": fetched.receipt_sha256}
                 except (OSError, ValueError, ElementTree.ParseError) as exc:
-                    http_status = getattr(exc.__context__, "code", None)
+                    http_status = exc.http_status if isinstance(exc, archive.PublicFetchError) else getattr(exc.__context__, "code", None)
                     if isinstance(exc, HTTPError):
                         http_status = exc.code
                     if http_status in (401, 403, 429):

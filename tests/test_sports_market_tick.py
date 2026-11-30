@@ -9,11 +9,29 @@ import subprocess
 import sys
 
 import pytest
+from tools.sports_market_windows import run_scans as runner
 
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNNER = ROOT / "tools/sports_market_windows/run_scans.py"
 SERVICE = ROOT / "deploy/systemd/user/pal-euro-soccer-study.service"
+
+
+@pytest.mark.parametrize("owner,enabled,expected", [(True, True, True), (False, True, False), (True, False, False)])
+def test_failed_unit_uses_only_its_configured_news_hook(monkeypatch, owner, enabled, expected):
+    pid = str(os.getpid())
+    monkeypatch.setenv("SYSTEMD_EXEC_PID", pid)
+    calls = []
+    def run(argv, **kwargs):
+        calls.append(argv)
+        props = f"MainPID={pid if owner else '0'}\nExecStartPost="
+        if enabled:
+            props += f"{{ argv[]={sys.executable} -B {runner.NEWS_HOOK} ; ignore_errors=yes }}"
+        return subprocess.CompletedProcess(argv, 0, stdout=props)
+    monkeypatch.setattr(runner.subprocess, "run", run)
+    runner.dispatch_after_failure()
+    assert (calls[1:] == [[sys.executable, "-B", runner.NEWS_HOOK]]) == expected
+    assert len(calls) == (2 if expected else 1)
 
 # Each substitute records its own invocation and waits for its sibling. A sequential
 # or short-circuiting wrapper cannot pass even if both commands would normally succeed.

@@ -16,7 +16,7 @@ from . import euro_soccer_sources as sources
 from .euro_soccer_markets import HORIZON, capture_slot
 from .euro_soccer_model import MODEL_VERSION, forecast, parse_prematch_news
 from .euro_soccer_outcomes import score_outcome
-from .euro_soccer_store import StudyStore
+from .euro_soccer_store import CalendarUnavailable, StudyStore
 from .store_psycopg import connect_managed
 
 
@@ -46,8 +46,7 @@ def _identity(f):
 
 
 def _calendar(store, league, season, ttl):
-    evidence = store.fetch(sources.calendar_url(league, season), max_age=ttl)
-    return sources.parse_calendar(league, season, evidence.raw, observed_at=evidence.received_at)
+    return store.fetch_calendar(league, season, ttl).payload
 
 
 def _observe(store, target, calendar, listings, discovery_gaps, slot, clock):
@@ -124,15 +123,21 @@ def _record_results(store, calendar, keys, clock):
     return count
 
 
-def scan_league(store, league, *, clock=utc_now):
+def _league_report(league):
+    return {"league": league, "captured": {}, "results_added": 0, "gaps": []}
+
+
+def scan_league(store, league, *, clock=utc_now, current=None):
     at = clock()
     seasons = sources.seasons_for(league, at)
-    report = {"league": league, "captured": {}, "results_added": 0, "gaps": []}
-    try:
-        current = _calendar(store, league, seasons[1], CALENDAR_TTL)
-    except SOURCE_ERRORS:
-        report["gaps"].append("current_calendar_unavailable")
-        return report
+    report = _league_report(league)
+    if current is None:
+        try:
+            current = _calendar(store, league, seasons[1], CALENDAR_TTL)
+        except CalendarUnavailable as exc:
+            report["calendar_failure"] = exc.record
+            report["gaps"].append("current_calendar_unavailable")
+            return report
     keys = store.keys(f"{MODEL_VERSION}/{league}/")
     due = []
     for game in current:
@@ -149,7 +154,8 @@ def scan_league(store, league, *, clock=utc_now):
     if due_now or any(previous_prefix in key for key in keys):
         try:
             previous = _calendar(store, league, seasons[0], timedelta(days=1))
-        except SOURCE_ERRORS:
+        except CalendarUnavailable as exc:
+            report["previous_calendar_failure"] = exc.record
             report["gaps"].append("previous_calendar_unavailable")
     calendar = previous + current
     if due_now:
@@ -179,11 +185,17 @@ def scan_league(store, league, *, clock=utc_now):
 def _scan_managed_league(root, league):
     with closing(connect_managed(root)) as conn:
         store = StudyStore(conn)
+        season = sources.seasons_for(league, utc_now())[1]
         try:
-            captures = euro_soccer_capture.capture_league(store, league)
+            calendar = store.fetch_calendar(league, season, CALENDAR_TTL)
+        except CalendarUnavailable as exc:
+            return {**_league_report(league), "calendar_failure": exc.record,
+                    "gaps": ["current_calendar_unavailable", "fixed_window_source_unavailable"]}
+        try:
+            captures = euro_soccer_capture.capture_league(store, league, calendar_response=calendar)
         except SOURCE_ERRORS:
             captures = None
-        report = scan_league(store, league)
+        report = scan_league(store, league, current=calendar.payload)
         if captures is None:
             report["gaps"].append("fixed_window_source_unavailable")
         else:
