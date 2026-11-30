@@ -1,5 +1,11 @@
 """Render the registered weekly assessment using the counts in its two source archives."""
 
+from datetime import UTC, date, datetime, time, timedelta
+import json
+from pathlib import Path
+import subprocess
+import sys
+
 from polymarket_alpha_lab.papersim.sports_capture_windows import WINDOWS
 
 
@@ -16,6 +22,33 @@ LEAGUE_NAMES = {
 STATUS = {
     "PASSED": "达标", "BELOW_TARGET": "未达标", "NO_GAMES": "当周无比赛", "INSUFFICIENT_EVIDENCE": "证据不足",
 }
+
+
+def fx67_line(week, study_root=None, report=None):
+    """Publish the registered eligible count at this closed week's cutoff, independently of coverage."""
+    if week < date(2026, 11, 30):
+        return ""
+    cutoff = datetime.combine(week + timedelta(weeks=1), time(), UTC) - timedelta(microseconds=1)
+    if cutoff >= datetime.now(UTC):
+        return "FX-67 登记之后已合格场数待周末截止。"
+    # The registered FX-67 reader closes its cohort at this UTC deadline.
+    cutoff = min(cutoff, datetime(2027, 3, 15, 23, 59, 59, 999999, tzinfo=UTC))
+    if study_root is not None:
+        command = [sys.executable, "-B", "-m", "tools.analysis.news_forward_fx67", "report",
+                   "--study", str(study_root.resolve()), "--as-of", cutoff.isoformat()]
+        result = subprocess.run(command, cwd=Path(__file__).resolve().parents[2], capture_output=True)
+        if result.returncode:
+            raise ValueError("FX-67 registered report failed")
+        report = json.loads(result.stdout)
+    if report is None:
+        return f"FX-67 登记之后已合格场数待核（截至 {cutoff.isoformat()}，缺少该周的研究读回）。"
+    # The date and registration bind a portable companion to the same measure and week.
+    receipt = Path(__file__).resolve().parents[2] / "docs/paper-sim/research/news-forward-fx67-20261130/publication.json"
+    if (not isinstance(report, dict) or report.get("registration_commit") != json.loads(receipt.read_bytes())["registration_commit"]
+            or datetime.fromisoformat(report["as_of_utc"]) != cutoff
+            or type(report.get("eligible_at_cutoff")) is not int or report["eligible_at_cutoff"] < 0):
+        raise ValueError("FX-67 report has a different registration, cutoff or invalid count")
+    return f"FX-67 登记之后已合格 {report['eligible_at_cutoff']} 场（截至 {cutoff.isoformat()}）。"
 
 
 def _window_counts(source, window):

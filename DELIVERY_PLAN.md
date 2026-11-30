@@ -5320,3 +5320,25 @@ FX-65 修复提交 144357b5b897be64aaedffe60d3e235f72290a32 和最终研究检�
 11 月 30 日 22:42 UTC 前向合格数为 5/300，故障期间前向和收盘漏采均为 0。首日苏超存量版本 40 个，正文 36 处关键词中 16 处在摘录之外。开发集校正后严格可配报价 1,186 场；早窗研究可复算 27 场。均为研究结果，新增模拟准入 0。[现场损失表、苏超先导与回放结果](docs/paper-sim/research/recheck-20261201/README.md)
 
 11 月 30 日 23:06:41 UTC，研究卷可用 12.4826%。按当时用量，要达到 15% 需再腾出 5,234,417,664 字节，若扩容则至少净增 6,158,138,429 字节（约 6.16 GB）。GitHub 显示 `main` 保护状态为关闭，主分支与本轮保留的交接分支各有 0 条生效规则，仓库规则集为 0。依照 §93.1，扩容和 GitHub 设置由机主决定。OD-AQ、OD-AR、OD-AS 未收到另行答复，按机主常设指示补充登记，具体方法见登记原文。[容量与规则读数](docs/paper-sim/research/recheck-20261201/owner-readback.json)
+
+### 94.1 六项决定与后续读回
+
+| 项目 | 本轮依据 |
+| --- | --- |
+| OD-AP | 仅机主决定。08:48:21.748 UTC 的候选原文见 §93.1，仍待本轮文字确认。 |
+| OD-AN | 仅机主决定。最近一次研究卷读数与两种恢复 15% 所需字节数见 §94。按既有水位每周读回。 |
+| OD-M | 仅机主操作。11-30 23:06:41 UTC 读回的生效规则为零。 |
+| OD-AQ | owner 未另行答复，按常设指示办理。首日只有登记前存量，订阅及提取钟点看过，不改。16/36 处正文关键词在摘录外，现行上限 360 字符。 |
+| OD-AR | owner 未另行答复，按常设指示办理。事前读法与可放弃交易的零上限规则已于 GitHub 11-30 22:56:21 UTC 收到。 |
+| OD-AS | owner 未另行答复，按常设指示办理。同期登记四个名称对照及挪超处理，v2 的 1,186 场有三向 Bet365 收盘，历史两行台账和 v1 另存。 |
+
+[补充登记](docs/paper-sim/research/recheck-20261201/registration.md) · [先导三表、损失和两项研究结果](docs/paper-sim/research/recheck-20261201/README.md)
+
+11-30 和 12-07 开始的每个完整周，带原件的重点口径和原口径 Markdown 附“FX-67 登记之后已合格多少场”。计数使用已登记的只读程序，在各周最后一个 UTC 微秒截断；缺报告标注待核。现役定时器按原流程封存，在研究检出依次执行下列命令，归档内的历史计数和评价原件仍可复算。
+
+```bash
+export PYTHONPATH=src:.
+python -m tools.sports_market_windows.operating focus-archive --repo-root "$RESEARCH_CHECKOUT" --week-start 2026-11-30 --markdown
+python -m tools.sports_market_windows.operating focus-archive --repo-root "$RESEARCH_CHECKOUT" --week-start 2026-12-07 --markdown
+python -m tools.sports_market_windows.assess --study-root "$RESEARCH_CHECKOUT" --first-week 2026-11-30 --format markdown
+```

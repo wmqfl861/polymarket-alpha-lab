@@ -288,3 +288,53 @@ def test_managed_session_lock_and_racing_initial_writes(repo, monkeypatch):
             assert other.closed
             with first.scan_lock() as recovered:
                 assert recovered
+
+
+@pytest.mark.parametrize("media_type", ["text/html", "application/json"])
+def test_html_calendar_pauses_other_leagues_without_archiving_the_page(monkeypatch, media_type):
+    attempts = []
+    documents = {}
+
+    class Response(BytesIO):
+        status = 200
+        headers = Message()
+        headers["Content-Type"] = media_type
+
+        def geturl(self):
+            return calendar_url("nor", "2026")
+
+        def read(self, *args):
+            assert media_type == "application/json"
+            return super().read(*args)
+
+    class Opener:
+        def open(self, request, timeout):
+            attempts.append(request.full_url)
+            return Response(b"\xef\xbb\xbf  <!--notice--><!DOCTYPE html><html>sample interception page</html>")
+
+    class Store(store.StudyStore):
+        def __init__(self):
+            pass
+
+        def latest(self, key):
+            return documents.get(key)
+
+        def _last_calendar_attempt(self, prefix):
+            return {}
+
+        def save(self, key, document):
+            return documents.setdefault(key, document)
+
+        def fetch(self, url, *, max_age, decode_calendar):
+            raw = store._download(store._request(url, None))
+            return decode_calendar(raw, datetime.now(UTC))
+
+    monkeypatch.setattr(store, "build_opener", lambda *args: Opener())
+    for league, season in (("nor", "2026"), ("por", "2026/2027")):
+        with pytest.raises(store.CalendarUnavailable) as failure:
+            Store().fetch_calendar(league, season, timedelta(minutes=10))
+        assert failure.value.record["category"] == "html_instead_of_calendar"
+        assert failure.value.record["http_status"] == 200
+        assert failure.value.record["retry_after_utc"] is None
+    assert len(attempts) == len(documents) == 1
+    assert "sample interception" not in str(documents)

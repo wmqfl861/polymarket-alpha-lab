@@ -36,7 +36,11 @@ def main(argv=None):
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--archives", nargs=2, type=Path, metavar=("FIRST_JSON", "SECOND_JSON"))
     source.add_argument("--study-root", type=Path, help="existing managed research checkout")
+    parser.add_argument("--fx67-reports", nargs=2, type=Path, metavar=("FIRST_JSON", "SECOND_JSON"),
+                        help="FX-67 reports for the two UTC week ends when rendering portable archives")
     args = parser.parse_args(argv)
+    if args.fx67_reports and (not args.archives or args.format != "markdown"):
+        parser.error("--fx67-reports requires --archives and --format markdown")
     if args.first_week.weekday() != 0:
         parser.error("--first-week must be a UTC Monday")
     if args.archives:
@@ -59,7 +63,21 @@ def main(argv=None):
             parser.exit(2, f"could not read the research archives ({type(exc).__name__})\n")
     result = assess(args.first_week, documents, as_of=datetime.now(UTC))
     if args.format == "markdown":
+        notes = []
+        try:
+            for index, archive in enumerate(documents):
+                if archive is None:
+                    continue
+                week = args.first_week + timedelta(weeks=index)
+                report = json.loads(args.fx67_reports[index].read_bytes()) if args.fx67_reports else None
+                line = weekly_table.fx67_line(week, args.study_root, report)
+                if line:
+                    notes.append(line)
+        except (OSError, KeyError, ValueError, TypeError) as exc:
+            parser.exit(2, f"could not verify weekly FX-67 count ({type(exc).__name__})\n")
         print(weekly_table.render(result, documents))
+        if notes:
+            print("\n".join(notes))
     else:
         print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))
     return 0 if result["status"] == "PASSED" else 1

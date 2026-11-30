@@ -114,6 +114,12 @@ def _download(request) -> bytes:
             if type(status) is int and status != 200 and response.geturl() == request["url"]:
                 category = "http_refused" if status in (401, 403, 429) else "http_error"
                 raise PublicFetchError("euro_study_http_rejected", category, status)
+            endpoint = urlsplit(request["url"])
+            if (endpoint.netloc == fotmob.HOST and endpoint.path == "/api/data/leagues"
+                    and response.geturl() == request["url"] and status == 200
+                    and getattr(response, "headers", None) is not None
+                    and response.headers.get_content_type() in {"text/html", "application/xhtml+xml"}):
+                raise PublicFetchError("euro_study_calendar_html", "html_instead_of_calendar", status)
             if media_type == "application/json":
                 pm._verify_public_response(response, request["url"])
             elif (response.status != 200 or response.geturl() != request["url"]
@@ -273,6 +279,11 @@ class StudyStore:
             raise CalendarUnavailable(last)
 
         def decode(raw, received):
+            # Some interception pages are labelled JSON. Never retain the response body.
+            prefix = raw[:4096].removeprefix(b"\xef\xbb\xbf").lstrip()
+            if re.match(rb"(?:<!--.*?-->\s*|<\?xml[^>]*>\s*)*<(?:!doctype\s+html|html|head|body)\b",
+                        prefix, flags=re.DOTALL | re.I):
+                raise PublicFetchError("euro_study_calendar_html", "html_instead_of_calendar", 200)
             try:
                 return sources.parse_calendar(league, season, raw, observed_at=received)
             except (ValueError, KeyError, TypeError, AttributeError, IndexError, OverflowError):
@@ -286,7 +297,7 @@ class StudyStore:
             record = {"league": league, "season": season, "category": error.category,
                       "http_status": error.http_status, "failed_utc": at.isoformat(),
                       "consecutive_failures": attempt + 1, "retry_after_utc": None}
-            if error.category == "http_refused":
+            if error.category in {"http_refused", "html_instead_of_calendar"}:
                 record = self.save(_CALENDAR_PAUSE, record)
             else:
                 record["retry_after_utc"] = (at + timedelta(minutes=minutes)).isoformat()

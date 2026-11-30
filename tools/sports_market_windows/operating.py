@@ -201,7 +201,14 @@ def main():
         if report is None:
             parser.exit(1, "week has not been sealed\n")
         if args.markdown and args.action == "focus-archive":
+            if __package__:
+                from .weekly_table import fx67_line
+            else:
+                from weekly_table import fx67_line
+            line = fx67_line(args.week_start, args.repo_root)
             print(focus_archive.render(report), end="")
+            if line:
+                print("\n" + line)
         else:
             print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))
         return
