@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import argparse
 from contextlib import closing
-from datetime import date
+from datetime import date, datetime
 from hashlib import sha256
 import json
 from pathlib import Path
