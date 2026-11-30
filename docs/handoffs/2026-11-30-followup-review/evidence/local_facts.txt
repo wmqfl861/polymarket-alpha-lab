@@ -1,0 +1,110 @@
+== A. range 3412f874680910964edcab761467aa879254c69d..3c078d5ae6adba246f0f8c445f1b9025dac039e2
+commits: 46; on the first-parent line: 38; merges on it: 3
+first and last committer time on the first-parent line: 2026-11-29T17:48:58+00:00 .. 2026-11-30T06:41:30+00:00
+ 167 files changed, 32162 insertions(+), 26 deletions(-)
+  src                                                            12 files changed, 5943 insertions(+), 3 deletions(-)
+  tests                                                          30 files changed, 4280 insertions(+), 6 deletions(-)
+  tools                                                          21 files changed, 3004 insertions(+), 16 deletions(-)
+  deploy                                                         1 file changed, 2 insertions(+)
+  DELIVERY_PLAN.md                                               1 file changed, 38 insertions(+), 1 deletion(-)
+  pyproject.toml                                                 1 file changed, 3 insertions(+)
+  docs/paper-sim/research/market-self-check-20261130             4 files changed, 5355 insertions(+)
+  docs/paper-sim/research/phase-zero-20261128                    28 files changed, 3799 insertions(+)
+  docs/paper-sim/research/news-iteration-20261130                12 files changed, 2298 insertions(+)
+  docs/paper-sim/research/fx63-20261130                          7 files changed, 756 insertions(+)
+  docs/paper-sim/research/market-windows-20261128                6 files changed, 1557 insertions(+)
+  docs/paper-sim/design/fx-48                                    4 files changed, 1097 insertions(+)
+  docs/paper-sim/design/fx-64                                    4 files changed, 118 insertions(+)
+  docs/handoffs/2026-11-30-phase-zero-review                     36 files changed, 3912 insertions(+)
+source files: added 9, modified 3 (operating_sports_calendars.py operating_sports_capture.py models.py )
+previous delivery 86fd6a34 is an ancestor of main: yes; merge commit: cbbb245ab51414be70c8d04c3d115c7b78541d4a 2026-11-29T22:48:37+00:00
+previous package directory in main equals the retained branch tip 13138e35: yes; paths under docs/handoffs that were modified or deleted in the range: 0
+AGENTS.md blob: b4d54098b7c54c06ced385c1e54644ed2f956501 (unchanged since the baseline: yes)
+unchanged in the range (number of changed paths, 0 means unchanged): gates.py+sports_paper_pricing.py+fees.py+optimize/ 0; uv.lock+scripts/ 0; tests/test_database_persistence_iron_rule.py 0; .github/ files at main 0
+pyproject.toml change: +[tool.setuptools.package-data] +"polymarket_alpha_lab.papersim" = ["fx63_admission_scopes.json"]
+five-league model files compared with the pinned release eaf6e814:
+  euro_soccer_model.py identical: yes
+  euro_soccer_sources.py identical: yes
+  euro_soccer_team_news.py identical: yes
+  soccer_model.py identical: yes
+  fotmob.py identical: yes
+  optimize/metrics.py identical: yes
+  euro_soccer_report.py identical: yes
+  euro_soccer_outcomes.py identical: yes
+  euro_soccer_markets.py identical: yes
+business packages, peer connection, yuan ledger and pricing changed in the range: src/polymarket_alpha_lab/papersim/sports_settlement/models.py
+  the one change: -from ..basketball_study import nba_ratings as ratings +from ..basketball_scan import nba as ratings
+  basketball_scan/nba.py at main has 6 lines; it re-exports: from ..basketball_study.nba_ratings import VARIANTS, cutoff_for, fit, prior_finals
+deploy/ files added: deploy/systemd/user/pal-euro-soccer-study.service.d/news-iteration.conf
+
+== B. the owner's replies recorded in section 92 of DELIVERY_PLAN.md (quoted lines, in order, with the line before each)
+  line 5235: > OD-AI、OD-AJ、OD-AK 按推荐办，OD-M 我自己操作
+      preceded by: 机主于 2026-11-29 23:56 UTC 回复。以下保留收到的完整原话。
+  line 5241: > 继续使用免费来源
+      preceded by: 2026-11-30 01:16 UTC，在读到 OPT-12 的四组比较结果后，机主就实时赔率来源单独回复。
+lines of DELIVERY_PLAN.md at main that mention the news iteration (news-iteration, news_iteration or 新闻与模型迭代): 0
+files at main that contain the owner's sentence about Codex: docs/paper-sim/research/news-iteration-20261130/README.md
+  that sentence in context: 机主要求“我需要codex会帮助项目自动迭代模型，阅读数据和新闻，来优化模型。
+AGENTS.md lines on model calls and credential use:
+  5: 模拟盘（papersim）是本项目的主线。V1 的 WP-01 至 WP-06 为备线，状态为“未激活”。备线保持源码冻结，真实模型调用保持关闭。V1 的 Linux 原生数据库测试属于允许的维护范围。备线激活须由 owner 另行明示。（OD-A）
+  25: Do not read, print or move credentials. Only the owner can authorize real funds,
+  26: credential use or live orders separately. Statistical strategy validation and
+
+== C. the two findings about the test suite, from git objects
+declared dependencies: dependencies = ["tzdata>=2026.2"]; optional extras: dev = [ "pytest>=8.0" postgres = [ "psycopg[binary]>=3.2"
+driver imports at module level under src/polymarket_alpha_lab/papersim (path:line):
+  src/polymarket_alpha_lab/papersim/news_iteration_nba.py:12:import psycopg
+the only use of the driver in that module: 475:    except (psycopg.Error, StoreError, OSError):
+that module is in the frozen connector allowlist of tests/test_database_persistence_iron_rule.py: 0 occurrence(s); entries under papersim/ in the allowlist: "src/polymarket_alpha_lab/papersim/store_psycopg.py"
+the adapter's own statement of the convention (store_psycopg.py, lines 13-17):
+  - The driver import is lazy (a function-body ``import psycopg`` placed
+    after the audited validation) so a driverless offline environment still
+    gets the validator's rejection instead of ``ImportError`` at module
+    import time; the four connection entrypoints keep their signatures and
+    behavior (M1 CI fix: offline run 43741792290).
+new test modules that import the driver, directly or through the package, at module level:
+  tests/test_papersim_news_iteration_cycle.py: 7:from polymarket_alpha_lab.papersim import news_iteration as iteration
+  tests/test_papersim_news_iteration_nba.py: 5:import psycopg 8:from polymarket_alpha_lab.papersim import news_iteration_nba as nba
+  tests/test_papersim_news_iteration_sources.py: 15:from polymarket_alpha_lab.papersim.news_iteration import make_packet
+the local offline profile runs without the driver (full-tests-94a046f4/full-r10-offline-94a046f45a1a.json): psycopg_provided=False
+published full-suite receipts at 94a046f4: offline ({'passed': 44719, 'skipped': 583, 'failed': 0, 'errors': 0}, 45302); native ({'passed': 45209, 'skipped': 93, 'failed': 0, 'errors': 0}, 45302)
+full-suite receipt files added after 94a046f4, up to main: 7 (the seven files of the 94a046f4 run itself came with commit 8704abf8); added by the four news-iteration commits: 0
+the test command published with the news iteration (docs/paper-sim/research/news-iteration-20261130/README.md):
+  PAL_TEST_SPORTS_CODEX_CLI=1 .venv/bin/python -m pytest -q \
+    tests/test_papersim_news_iteration_*.py tests/test_sports_news_iteration_dispatch.py \
+    tests/test_sports_market_tick.py tests/test_papersim_euro_soccer_outcomes.py \
+    tests/test_papersim_euro_soccer_report.py tests/test_papersim_euro_soccer_model.py \
+    tests/test_papersim_euro_soccer_markets.py
+status-board figure 44,601 is now traceable: ('63ceddf8', {'passed': 44601, 'skipped': 546, 'failed': 0, 'errors': 0}, 45147)
+
+== D. the scheduled news iteration, as committed
+four commits: 3c078d5a 2026-11-30T06:41:30+00:00;9119cfdd 2026-11-30T06:34:35+00:00;67dd7c80 2026-11-30T06:29:45+00:00;2f1c3926 2026-11-30T05:51:08+00:00;
+footprint: 25 files changed, 5167 insertions(+); src files 5, tests 6, tools 1, deploy 1
+adapter constants: MODEL = "gpt-6.2-sol";MODEL_REASONING_EFFORT = "low";OUTPUT_SCHEMA_VERSION = "bounded-citations-v2";CANDIDATES = ("team_baseline", "team_news", "adaptive_mix");MAX_PACKET_BYTES = 256_000;MAX_REFERENCES = 24;MAX_REASON = 480;MAX_EVENT_BYTES = 64_000;
+adapter settings present (count of each literal in the file): approval_policy never 1; read-only sandbox 1; web_search disabled 1; mcp_servers 1; --ephemeral 1
+client version named in the file: codex-cli 0.172.0. ; lines that read or compare the installed client version: 0
+timeout and retries: def review_packet(packet: dict, *, timeout_seconds: int = 240) -> dict:;    A CodexReviewError carries a stable .code on failure. This call performs no retries.;
+one attempt slot per schema version and clock hour (src/polymarket_alpha_lab/papersim/news_iteration.py): 193:    attempt_key = PREFIX + "attempts/" + day + "/" + attempt_slot;
+dispatcher: 13:INTERVAL_NS = 5 * 60 * 1_000_000_000;24:        "--unit=" + UNIT, "--service-type=exec", "--working-directory=" + str(checkout),;25:        "--property=UMask=0077", "--property=RuntimeMaxSec=7min", "--property=TimeoutStopSec=10s",;27:        "--property=EnvironmentFile=-" + str(binding_file),;
+drop-in added to the existing research service: [Service] ExecStartPost=-%h/.local/share/polymarket-alpha-lab/euro-soccer/.venv/bin/python -B tools/sports_market_windows/dispatch_news_iteration.py
+club feeds registered: "dundee-fc" "hearts-fc" ; personnel filter words: PERSONNEL = re.compile(    r"\b(injur\w*|suspend\w*|ruled out|team news|availability|fitness|"    r"recover\w*|doubtful|training|line[ -]?up|rotation)\b", re.I)
+first cycle (docs/paper-sim/research/news-iteration-20261130/first-cycle.json): {'first_started': '2026-11-30T06:31:12', 'failed_attempt': [('2026-11-30T06:32:35', 'codex_response_invalid')], 'decision_at': '2026-11-30T06:38:16', 'candidate': 'adaptive_mix', 'model': 'gpt-6.2-sol', 'code': '9119cfdd', 'forward_sealed': 0, 'amount_cny': 0, 'evidence_by_scope': {'club_background': 6, 'europe_fixture': 5, 'europe_one_x_two': 1, 'nba_coverage_only': 8}}
+  replay scores on the same fixtures: {'baseline': 0.56792, 'bayesian_average': 0.56754, 'context': 0.56715, 'market': 0.54546} n=30
+  weights: {'baseline': 0.4912, 'context': 0.5088}
+  the reason text returned by the model: Five distinct fixtures had confirmed lineups before decision time. On 30 replay pairs, news edged the mix, but the mix narrowly beat baseline on both losses across all 32 settled matches, including two context gaps. No prospective pairs or uncertainty intervals establish a durable edge.
+registered rule for judging improvement (docs/paper-sim/research/news-iteration-20261130/README.md), every sentence containing 改善 or 评价: 动态观察新的独立比赛后再评价是否改善。
+numbers in that file that state a sample size or threshold for the forward comparison (lines containing 至少, 门槛 or 阈值): 0
+account statement in that file: 现阶段人工智能的权限仅限研究选择，账户由本机的 Codex 客户端管理。
+public packet (docs/paper-sim/research/news-iteration-20261130/first-packet-public.json.gz): 18405 bytes; {'europe_one_x_two': 1, 'europe_fixture': 5, 'club_background': 6, 'nba_coverage_only': 8} ; club excerpts whose title is about tickets: 2 ; task: Select one existing European football 1X2 candidate for subsequent observations. Cite the
+
+== E. round-10 items, from the local records
+FX-63 switch (docs/paper-sim/research/fx63-20261130/production-readback.json): {'main': '94a046f4', 'switch': '2026-11-30T00:42:11', 'runs': [('00:43', 1, 0), ('00:44', 1, 0), ('00:45', 0, 0), ('00:46', 0, 0), ('00:47', 0, 0)], 'flat_refs': 0, 'modules_from_src': 15}
+focus leagues registered (src/polymarket_alpha_lab/papersim/fx63_admission_scopes.json): (14, ['bel1', 'bkbbl', 'bun', 'elc', 'epl', 'ere', 'fl1', 'lal', 'nba', 'nor', 'por', 'scop', 'sea', 'tur'], {'conditional': 2, 'existing_approved': 159, 'shadow': 83}, '2026-11-29T23:39:56')
+per-league pass rule in code (src/polymarket_alpha_lab/papersim/sports_focus_coverage.py): 206:        if 4 * counts["all_required_complete"] >= 3 * listed
+FX-48 regression mapping (docs/paper-sim/design/fx-48/2026-11-30-source-runtime-regressions.json): {'historical_cases': {'source': 83, 'personal_only': 43, 'source_boundary': 7, 'formatter': 3}, 'native': {'collected': 92, 'passed': 92, 'skipped': 0, 'failed': 0, 'errors': 0}, 'offline': {'collected': 92, 'passed': 54, 'skipped': 38, 'failed': 0, 'errors': 0}, 'flat_refs': 0}
+tests/sports_runtime at main: 15 files
+FX-64 (docs/paper-sim/design/fx-64/retention-after-offline-cleanup-20261130.json): {'measured_at_utc': '2026-11-30T01:46:51+00:00', 'research_volume_available_percent': 9.37, 'registered_expansion_threshold_percent': 10, 'offline_tests_share_research_volume': True}
+OPT-5 targets (docs/paper-sim/research/phase-zero-20261128/opt5/comparison.json): (1098, {'all_three_joint_model_coefficients_nonnegative': False, 'brier_gap_at_least_halved': True, 'home_and_away_calibration_0_9_to_1_1': False})
+OPT-12 / OPT-13 decisions: (364, 'withdraw_opt8', 0) / (6, 'no_validated_cells_in_observed_contracts', 0)
+registration file first committed: d0d1edad 2026-11-29T22:59:01+00:00; last amended: e8ec1c3e 2026-11-29T23:36:04+00:00; results first committed: 743577ed 2026-11-30T00:51:22+00:00
+commit identities in the range (domains only):       6 anthropic.com      40 users.noreply.github.com

@@ -1,0 +1,6 @@
+base=3412f8746809 head=3c078d5ae6ad
+  assigned_identifier: 1
+  email_benign: 1
+  home_path_generic: 9
+  recipient_id: 14
+# all 25 matches were read by the auditor: the nine generic home paths are the auditor's own sandbox paths inside the previous review package, which was merged in this range; the fourteen identifier-shaped matches are snake_case or hyphenated code names (module, test and schema names) that happen to fit one of the four patterns; the assigned identifier is the dummy value "unrelated" in a test that checks the dispatcher does not pass such variables on; the benign e-mail is an example.invalid address in a test. None is a real address, credential or personal identifier.

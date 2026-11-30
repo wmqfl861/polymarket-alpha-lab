@@ -1,0 +1,80 @@
+== 1. the suite as the repository's default command runs it (no optional driver installed)
+label=head commit=3c078d5ae6adba246f0f8c445f1b9025dac039e2 python=3.12.3 pytest=9.1.1
+start=2026-11-30T06:46:03Z end=2026-11-30T06:49:54Z exit=2
+tracked files changed by the run: 0
+last line of the log: 3 errors in 225.71s (0:03:45)
+the full log is offline_suite_as_is.log
+
+== 2. the same suite with --continue-on-collection-errors, so that every other test runs
+label=head_continue commit=3c078d5ae6adba246f0f8c445f1b9025dac039e2 python=3.12.3 pytest=9.1.1
+extra import directory: -; extra pytest arguments: --continue-on-collection-errors
+start=2026-11-30T06:51:37Z end=2026-11-30T07:17:01Z exit=1
+tracked files changed by the run: 0
+last line of the log: 1 failed, 44760 passed, 584 skipped, 38 warnings, 3 errors in 1509.06s (0:25:09)
+ERROR tests/test_papersim_news_iteration_cycle.py
+ERROR tests/test_papersim_news_iteration_nba.py
+ERROR tests/test_papersim_news_iteration_sources.py
+FAILED tests/test_database_persistence_iron_rule.py::test_repo_wide_pins_constrain_env_reads_configs_connectors_and_shims
+the full log is offline_suite_continue.log
+
+== 3. comparison, test by test, with the previous round's result at 3412f874 (44,615 passed, 546 skipped)
+base: 45161 cases; passed 44615, skipped 546, failed 0
+head: 45348 cases; passed 44760, skipped 584, failed 4
+cases only at head: 187 ([('passed', 146), ('skipped', 38), ('failed', 3)])
+cases only at base: 0 ([])
+cases in both whose outcome changed: 1
+    tests/test_database_persistence_iron_rule.py::test_repo_wide_pins_constrain_env_reads_configs_connectors_and_shims: passed -> failed
+per test file (cases only at head as +outcome, only at base as -outcome):
+    : +failed 3
+    tests/sports_runtime.py: +passed 47, +skipped 37
+    tests/test_historical_football_opponent_ratings.py: +passed 2
+    tests/test_papersim_fx63_coverage.py: +passed 24
+    tests/test_papersim_fx63_request_scope.py: +passed 8
+    tests/test_papersim_news_iteration_codex.py: +passed 23, +skipped 1
+    tests/test_papersim_news_iteration_scoring.py: +passed 13
+    tests/test_pytest_failure_evidence.py: +passed 5
+    tests/test_sports_history_closes.py: +passed 3
+    tests/test_sports_history_freeze.py: +passed 4
+    tests/test_sports_history_scores.py: +passed 5
+    tests/test_sports_midpoint_scores.py: +passed 6
+    tests/test_sports_news_iteration_dispatch.py: +passed 6
+skipped at head and not skipped at base (file | reason | cases):
+    tests/sports_runtime.py | native project PostgreSQL binary profile required | 37
+    tests/test_papersim_news_iteration_codex.py | Explicit offline CLI protocol test requires installed Codex | 1
+all skips at head, grouped by what the reason asks for:
+     512  needs a native PostgreSQL or another opt-in native proof
+      48  needs Windows or PowerShell
+      24  other (server-only fixtures, opt-in host proofs)
+
+== 4. reconciliation with the repository's own offline receipt at 94a046f4 (44,719 passed, 583 skipped, 45,302 collected)
+tests added by the four later commits: 76 in six files (33 of them in the three modules that cannot be imported here; 42 pass; 1 is skipped because it needs an installed Codex client)
+44,719 + 42 = 44,761 would pass; the guard test that passed at 94a046f4 now fails, leaving 44,760; skipped 583 + 1 = 584. Both figures equal this run.
+
+== 5. the failing guard test, run alone
+E       AssertionError: src/polymarket_alpha_lab/papersim/news_iteration_nba.py:12: connector outside frozen allowlist psycopg
+tests/test_database_persistence_iron_rule.py:1356: AssertionError
+FAILED tests/test_database_persistence_iron_rule.py::test_repo_wide_pins_constrain_env_reads_configs_connectors_and_shims
+1 failed in 3.38s
+the whole file: 1 failed, 18 passed in 20.31s
+
+== 6. the three modules that cannot be imported, run with a two-name stand-in for the driver kept outside the repository
+stand-in (the whole file):
+    """Auditor's stand-in for the optional PostgreSQL driver, kept outside the repository.
+
+    It defines the two exception names that the news-iteration module and its test
+    refer to, and nothing else: no connection can be opened through it.
+    """
+
+
+    class Error(Exception):
+        pass
+
+
+    class OperationalError(Error):
+        pass
+33 passed in 2.45s
+
+== 7. compile step
+compileall commit=3c078d5ae6adba246f0f8c445f1b9025dac039e2 exit=0 tracked files changed: 0
+
+tracked files changed in the checkout after all of the above: 0

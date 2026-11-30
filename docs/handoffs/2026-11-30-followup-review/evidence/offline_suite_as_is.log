@@ -1,0 +1,46 @@
+
+==================================== ERRORS ====================================
+_________ ERROR collecting tests/test_papersim_news_iteration_cycle.py _________
+ImportError while importing test module '/home/claude/r11/run/head/tests/test_papersim_news_iteration_cycle.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_papersim_news_iteration_cycle.py:7: in <module>
+    from polymarket_alpha_lab.papersim import news_iteration as iteration
+src/polymarket_alpha_lab/papersim/news_iteration.py:18: in <module>
+    from .news_iteration_nba import collect_nba_news_iteration
+src/polymarket_alpha_lab/papersim/news_iteration_nba.py:12: in <module>
+    import psycopg
+E   ModuleNotFoundError: No module named 'psycopg'
+__________ ERROR collecting tests/test_papersim_news_iteration_nba.py __________
+ImportError while importing test module '/home/claude/r11/run/head/tests/test_papersim_news_iteration_nba.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_papersim_news_iteration_nba.py:5: in <module>
+    import psycopg
+E   ModuleNotFoundError: No module named 'psycopg'
+________ ERROR collecting tests/test_papersim_news_iteration_sources.py ________
+ImportError while importing test module '/home/claude/r11/run/head/tests/test_papersim_news_iteration_sources.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_papersim_news_iteration_sources.py:15: in <module>
+    from polymarket_alpha_lab.papersim.news_iteration import make_packet
+src/polymarket_alpha_lab/papersim/news_iteration.py:18: in <module>
+    from .news_iteration_nba import collect_nba_news_iteration
+src/polymarket_alpha_lab/papersim/news_iteration_nba.py:12: in <module>
+    import psycopg
+E   ModuleNotFoundError: No module named 'psycopg'
+=========================== short test summary info ============================
+ERROR tests/test_papersim_news_iteration_cycle.py
+ERROR tests/test_papersim_news_iteration_nba.py
+ERROR tests/test_papersim_news_iteration_sources.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 225.71s (0:03:45)
