@@ -168,3 +168,63 @@ def test_shared_legacy_quota_and_refusal_blocks_every_subsequent_fact_call_that_
     assert check(store, T, daily, limited)["status"] == "codex_rate_limited"
     assert check(store, T + timedelta(hours=7), daily, forbidden)["status"] == "codex_rate_limited"
     assert len(store.keys(iteration.PREFIX + "call-starts/")) == 1
+
+
+def test_before_midnight_limits_the_client_budget_and_will_not_start_at_the_boundary(monkeypatch):
+    store = setup()
+    at = T.replace(hour=23, minute=59, second=45)
+    daily = feed_day(store, at, [article(at)])
+    timeouts = []
+    def extractor(items, *, timeout_seconds):
+        timeouts.append(timeout_seconds)
+        return {r["article_id"]: [] for r in items}
+    monkeypatch.setattr(facts, "extract", extractor)
+    assert check(store, at, daily)["status"] == "extracted"
+    assert timeouts == [14]
+
+    store = setup()
+    at = facts.WEEK_END - timedelta(seconds=1)
+    daily = feed_day(store, at, [article(at)])
+    assert check(store, at, daily, forbidden)["status"] == "insufficient_time_before_cutoff"
+    assert check(store, facts.WEEK_END, daily, forbidden)["status"] == "measurement_closed"
+    assert not store.keys(iteration.PREFIX + "call-starts/")
+
+
+@pytest.mark.parametrize("failure", [False, True])
+def test_unexpected_midnight_completion_counts_against_the_actual_day(failure):
+    store = setup()
+    at = T.replace(hour=23, minute=59)
+    after = at + timedelta(seconds=61)
+    daily = feed_day(store, at, [article(at)])
+    def extractor(items):
+        if failure:
+            raise facts.client.CodexReviewError("codex_rate_limited")
+        return {r["article_id"]: [] for r in items}
+    reads = iter([at, at, after])
+    got = facts.measure(store, daily, at, clock=lambda: next(reads),
+                        blocked=iteration._attempt_block, extractor=extractor)
+    assert got["status"] == ("codex_rate_limited" if failure else "extracted")
+    next_day = feed_day(store, after, [article(after, "b")])
+    stopped = check(store, after + timedelta(minutes=1), next_day, forbidden)
+    assert stopped["status"] == ("codex_rate_limited" if failure else "codex_daily_success_limit")
+    assert len(store.keys(iteration.PREFIX + "call-starts/")) == 1
+
+
+def test_late_final_response_is_retained_only_as_a_diagnostic():
+    store = setup()
+    at = facts.WEEK_END - timedelta(seconds=90)
+    daily = feed_day(store, at, [article(at)])
+    reads = iter([at, at, facts.WEEK_END])
+    result = facts.measure(store, daily, at, clock=lambda: next(reads), blocked=iteration._attempt_block,
+                           extractor=lambda items: {r["article_id"]: [] for r in items})
+    assert result["status"] == "measurement_closed" and result["gap_count"] == 1
+    assert not store.keys(facts.ROOT + "articles/") and not store.keys(facts.ROOT + "success/")
+    assert len(store.keys(facts.ROOT + "late-completions/")) == 1
+
+
+def test_article_receipt_must_precede_an_extraction():
+    store = setup()
+    ahead = T + timedelta(minutes=1)
+    daily = feed_day(store, ahead, [article(ahead)])
+    assert check(store, T, daily, forbidden)["status"] == "awaiting_evidence_receipt"
+    assert not store.keys(iteration.PREFIX + "call-starts/")

@@ -111,7 +111,7 @@ def _validate(result, packet):
     return output
 
 
-def extract(packet):
+def extract(packet, *, timeout_seconds=240):
     """The provider receives only the fixed prompt, cited excerpts and public identifiers."""
     public = [{"article_id": row["article_id"], "club_id": row["club_id"], "excerpt": row["excerpt"],
                "fixtures": row["fixtures"]} for row in packet]
@@ -127,7 +127,8 @@ def extract(packet):
     if not public or len({row["article_id"] for row in public}) != len(public) or len(encoded) > client.MAX_PACKET_BYTES:
         raise client.CodexReviewError("codex_packet_invalid")
     try:
-        output = client._invoke(PROMPT.encode() + encoded, [], 240, schema=_schema(public), instructions_text=PROMPT)
+        output = client._invoke(PROMPT.encode() + encoded, [], timeout_seconds,
+                                schema=_schema(public), instructions_text=PROMPT)
     except (OSError, ValueError):
         raise client.CodexReviewError("codex_unavailable") from None
     return _validate(client._answer(output), public)
@@ -232,14 +233,24 @@ def measure(store, feeds, at, *, clock, blocked, extractor=None):
     attempted = clock().astimezone(UTC)
     if attempted.strftime("%Y-%m-%d/%H") != at.strftime("%Y-%m-%d/%H"):
         return {**summary, "status": "deferred_to_next_hour"}
+    if any(datetime.fromisoformat(item["received_utc"]) > attempted for item in items):
+        return {**summary, "status": "awaiting_evidence_receipt"}
     stop = blocked(store, attempted)
     if stop:
         return {**summary, "status": stop["status"]}
+    midnight = attempted.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)
+    deadline = min(midnight, WEEK_END)
+    if (deadline - attempted).total_seconds() < 2:
+        return {**summary, "status": "insufficient_time_before_cutoff"}
     hour = attempted.strftime("%H")
     start = PREFIX + "call-starts/" + day + "/" + hour
     store.save(start, {"at_utc": attempted.isoformat(), "output_schema": SCHEMA_VERSION})
+    # Compute the remaining budget after the reservation has actually reached PostgreSQL.
+    remaining = int((deadline - clock().astimezone(UTC)).total_seconds()) - 1
+    if remaining < 1:
+        return {**summary, "status": "insufficient_time_before_cutoff"}
     try:
-        facts = (extractor or extract)(items)
+        facts = extract(items, timeout_seconds=min(240, remaining)) if extractor is None else extractor(items)
     except client.CodexReviewError as exc:
         failure_key = PREFIX + "attempts/" + day + "/" + SCHEMA_VERSION + "/" + hour
         store.save(failure_key, {"status": exc.code, "start_key": start, "output_schema": SCHEMA_VERSION,
@@ -247,7 +258,14 @@ def measure(store, feeds, at, *, clock, blocked, extractor=None):
         calls = int(exc.code not in {"codex_version_mismatch", "codex_version_unavailable", "codex_packet_invalid",
                                      "codex_gateway_invalid", "codex_unavailable", "codex_packet_too_large"})
         return {**summary, "status": exc.code, "model_calls": calls}
-    finished = clock().astimezone(UTC).isoformat()
+    returned = clock().astimezone(UTC)
+    finished = returned.isoformat()
+    if returned < attempted:
+        raise ValueError("opt14_extraction_clock_invalid")
+    if returned >= WEEK_END:
+        store.save(ROOT + "late-completions/" + day, {
+            "at_utc": finished, "packet_key": key, "status": "completed_after_measurement"})
+        return {**summary, "status": "measurement_closed", "model_calls": 1}
     articles = [{**{key: row[key] for key in ("article_id", "club_id", "received_utc", "raw_sha256", "receipt_sha256")},
                  "extracted_at_utc": finished, "facts": facts[row["article_id"]]} for row in items]
     success = store.save(success_key, {"at_utc": finished, "articles": articles, "packet_key": key})

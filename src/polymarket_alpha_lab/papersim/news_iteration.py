@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import argparse
 from contextlib import closing, contextmanager
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from hashlib import sha256
 import json
 import math
@@ -193,6 +193,15 @@ def _attempt_block(store, at):
     prior_choice = store.latest(PREFIX + "reviews/" + day)
     if (prior_choice and prior_choice["status"] == "selected") or store.latest(FACTS_ROOT + "success/" + day):
         return {"status": "codex_daily_success_limit"}
+    yesterday = (at - timedelta(days=1)).date().isoformat()
+    previous_success = store.latest(FACTS_ROOT + "success/" + yesterday)
+    if previous_success and datetime.fromisoformat(previous_success["at_utc"]).astimezone(UTC).date() == at.date():
+        return {"status": "codex_daily_success_limit"}
+    previous_failures = store.records(PREFIX + "attempts/" + yesterday + "/")
+    for _, receipt in previous_failures:
+        if (receipt["status"] in STOP_FOR_DAY and receipt.get("at_utc")
+                and datetime.fromisoformat(receipt["at_utc"]).astimezone(UTC).date() == at.date()):
+            return receipt
     for _, receipt in attempts:
         if receipt["status"] in STOP_FOR_DAY:
             return receipt

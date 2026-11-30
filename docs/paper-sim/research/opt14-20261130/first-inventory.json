@@ -1,0 +1,87 @@
+{
+  "archived_article_versions": 40,
+  "articles_pending_or_unread": [],
+  "as_of_utc": "2026-11-30T09:28:00+00:00",
+  "confirmed_sheets_with_real_originals": [
+    {
+      "bench": 9,
+      "club_id": "dundee-fc",
+      "fixture_id": "5793982",
+      "raw_sha256": "6f9c2ecbae7b6d5246848aa4f2460166917726844c608bf4e51d7956d602ae0e",
+      "receipt_sha256": "c7bf0145c261d999c1e7f1023ff9fef87dd13e7bc8083af07ad1bac30b399939",
+      "received_utc": "2026-11-28T14:57:17.510692+00:00",
+      "starters": 11
+    },
+    {
+      "bench": 9,
+      "club_id": "hearts-fc",
+      "fixture_id": "5793984",
+      "raw_sha256": "db932f8e53af15efd1ac259a97f6861e7ef0d5a5652e7f6ad72d7152d19ab182",
+      "receipt_sha256": "4760ef8b1e828d7dcd0e862194bcb9e16cf29b0dc2c816daead1657480310178",
+      "received_utc": "2026-11-29T14:57:19.172060+00:00",
+      "starters": 11
+    }
+  ],
+  "extracted_article_versions": 0,
+  "extraction_failures": [],
+  "facts_by_article": [],
+  "feed_days": [
+    {
+      "club_id": "dundee-fc",
+      "date": "2026-11-30",
+      "document_sha256": "cb403a8495f780720ca75f178ec98769a052d57480f03e9cf325bc5a865a2a95",
+      "raw_sha256": "2e46ddc9c556b28d705b8492deaf810ca83e1cda427ce2749b4c07d1ee82f863",
+      "receipt_sha256": "98a2980a0d2bc5696f40fd5df2de6501192ef6a3e3bd0f465a8ae8124843c7bc",
+      "status": "archived",
+      "versions_in_original": 10
+    },
+    {
+      "club_id": "hearts-fc",
+      "date": "2026-11-30",
+      "document_sha256": "9a5f1efbbd87439d34b5efd3e587838cd8ce5f876fdd84f1231b2c14a506b355",
+      "raw_sha256": "6041c5f9724334212759c079e4304d78429dd6cdb4e6396726152b8f136fbff4",
+      "receipt_sha256": "a4c6e75a5b3da74c42e060b6d0ce7fc9818d8a8b543455d222d4c354e6255634",
+      "status": "archived",
+      "versions_in_original": 30
+    }
+  ],
+  "four_complete_weeks": {
+    "accuracy": null,
+    "accuracy_reasons": {},
+    "correct": 0,
+    "doubtful": 0,
+    "extracted_in_time": 0,
+    "facts": 0,
+    "judged": 0,
+    "lead_time_facts": 0,
+    "lead_time_fixtures": 0,
+    "median_hours_article_to_kickoff": null,
+    "new_and_correct": 0,
+    "novelty_counts": {},
+    "unknown": 0
+  },
+  "four_week_end_exclusive": "2027-01-04T00:00:00+00:00",
+  "four_week_start": "2026-12-07T00:00:00+00:00",
+  "four_week_status": "not_started",
+  "initial_stock_marked_by_worker": [],
+  "missing_completed_feed_days": [],
+  "missing_scottish_schedule_at_cutoff": false,
+  "pilot": {
+    "accuracy": null,
+    "accuracy_reasons": {},
+    "correct": 0,
+    "doubtful": 0,
+    "extracted_in_time": 0,
+    "facts": 0,
+    "judged": 0,
+    "lead_time_facts": 0,
+    "lead_time_fixtures": 0,
+    "median_hours_article_to_kickoff": null,
+    "new_and_correct": 0,
+    "novelty_counts": {},
+    "unknown": 0
+  },
+  "pre_registration_versions": 40,
+  "registration_commit": "c0684f14191b267bccebcbd17e8ccc13223481ee",
+  "remote_main_verified_at_utc": "2026-11-30T09:27:27.323360527Z"
+}
