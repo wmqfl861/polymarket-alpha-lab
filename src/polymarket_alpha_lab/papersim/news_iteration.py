@@ -22,6 +22,8 @@ from .store_psycopg import connect_managed
 
 
 CANDIDATES = {"team_baseline": "baseline", "team_news": "context", "adaptive_mix": "bayesian_average"}
+MAX_DAILY_RETRIES = 3
+STOP_FOR_DAY = {"codex_auth_unavailable", "codex_rate_limited", "codex_provider_refused"}
 
 
 def utc_now():
@@ -120,11 +122,12 @@ def live_scores(store, predictions):
             adaptive_market.append({"bayesian_average": one["bayesian_average"], "market": market})
             if "codex_selected" in one:
                 selected_market.append({"codex_selected": one["codex_selected"], "market": market})
-        if len(one) != len(probabilities):
+        fixed = {name: one[name] for name in ("baseline", "context", "bayesian_average") if name in one}
+        if len(fixed) != 3:
             continue
-        scores.append(one)
+        scores.append(fixed)
         if market:
-            matched_market.append({**one, "market": market})
+            matched_market.append({**fixed, "market": market})
 
     def summarize(cohort):
         return {"n": len(cohort), "scores": {name: {
@@ -180,14 +183,37 @@ def review_candidates(packet):
     return {**answer, "evidence_ids": [references[label] for label in answer["evidence_ids"]]}
 
 
+def _attempt_block(store, at):
+    """Count every schema's attempts, including attempts made before the daily limit was added."""
+    prefix = PREFIX + "attempts/" + at.date().isoformat() + "/"
+    attempts = store.records(prefix)
+    starts = store.keys(PREFIX + "call-starts/" + at.date().isoformat() + "/")
+    for _, receipt in attempts:
+        if receipt["status"] in STOP_FOR_DAY:
+            return receipt
+    # Legacy rows have no pre-call reservation. Each later failure names its original start.
+    consumed = len(starts) + sum(not receipt.get("start_key") for _, receipt in attempts)
+    if consumed >= 1 + MAX_DAILY_RETRIES:
+        return {"status": "codex_daily_retry_limit"}
+    for key, receipt in attempts:
+        if key.rsplit("/", 1)[-1] == at.strftime("%H"):
+            return receipt
+    if any(key.endswith("/" + at.strftime("%H")) for key in starts):
+        return {"status": "codex_hour_already_attempted"}
+    return None
+
+
 def run_cycle(store, *, clock=utc_now, nba_reader=collect_nba_news_iteration, feeds_reader=club_evidence,
-              analyst=review_candidates):
+              analyst=None):
+    """The scheduled path archives subscriptions and seals the three fixed statistical tracks."""
     source_keys = sorted(key for key in store.keys(MODEL_VERSION + "/") if key.endswith(("/result", "/forward")))
-    at = clock()
+    at = clock().astimezone(UTC)
     day = at.date().isoformat()
     registration = store.latest(PREFIX + "registration") or store.save(PREFIX + "registration", {
         "version": VERSION, "first_started_utc": at.isoformat(), "research_only": True, "amount_cny": 0})
     run = PREFIX + "cycles/" + day + "/" + digest(source_keys)
+    if analyst is None:
+        run += "/fixed-tracks"
     decision_key = PREFIX + "reviews/" + day
     attempt_slot = OUTPUT_SCHEMA_VERSION + "/" + at.strftime("%H")
     attempt_key = PREFIX + "attempts/" + day + "/" + attempt_slot
@@ -199,13 +225,24 @@ def run_cycle(store, *, clock=utc_now, nba_reader=collect_nba_news_iteration, fe
     keys = set(source_keys)
     included = (row for row in store.records(MODEL_VERSION + "/", with_sha256=True) if row[0] in keys)
     report = evaluate(build_europe_rows(included), as_of=at)
-    decisions = _decisions(store)
+    decisions = _decisions(store) if analyst is not None else []
     record_live(store, report, decisions, datetime.fromisoformat(registration["first_started_utc"]), clock)
     live = live_scores(store, report["predictions"])
+    if analyst is None:
+        feeds = feeds_reader(store, at)
+        return store.save(run + "/complete", {
+            "version": VERSION, "research_only": True, "amount_cny": 0,
+            "finished_at_utc": clock().isoformat(), "status": "fixed_tracks_only",
+            "latest_choice": None, "active_candidate": None, "active_decision_key": None,
+            "source_cutoff_utc": report["as_of_utc"], "historical": report["metrics"],
+            "weights": report["expert_weights"], "counts": report["counts"], "prospective": live,
+            "packet_key": None, "nba_status": None, "model_calls": 0,
+            "club_feed_status": {d["source"]: d["status"] for d in feeds},
+        })
     choice = store.latest(decision_key)
     packet_key = PREFIX + "packets/" + day
     packet = store.latest(packet_key)
-    failure = store.latest(attempt_key)
+    failure = _attempt_block(store, at)
     if choice is None and failure is None and report["counts"]["settled_pairs"]:
         if packet is None:
             feeds = feeds_reader(store, at)
@@ -217,12 +254,17 @@ def run_cycle(store, *, clock=utc_now, nba_reader=collect_nba_news_iteration, fe
                                 "continues": decisions[-1]["key"], "available_at_utc": available_at.isoformat(),
                                 "input_fingerprint": packet["input_fingerprint"]})
         else:
+            if available_at.astimezone(UTC).strftime("%Y-%m-%d/%H") != at.strftime("%Y-%m-%d/%H"):
+                return {"status": "deferred_to_next_hour", "amount_cny": 0, "model_calls": 0}
+            start_key = PREFIX + "call-starts/" + day + "/" + at.strftime("%H")
+            store.save(start_key, {"at_utc": at.isoformat(), "output_schema": OUTPUT_SCHEMA_VERSION})
             try:
                 review = analyst(packet)
                 if packet["evidence"][0]["id"] not in review["evidence_ids"]:
                     raise CodexReviewError("codex_missing_football_score_reference")
             except CodexReviewError as exc:
-                failure = store.save(attempt_key, {"status": exc.code, "output_schema": OUTPUT_SCHEMA_VERSION,
+                failure = store.save(attempt_key, {"status": exc.code, "start_key": start_key,
+                                                   "output_schema": OUTPUT_SCHEMA_VERSION,
                                                    "at_utc": clock().isoformat()})
             else:
                 choice = store.save(decision_key, {"key": decision_key, "status": "selected", "review": review,

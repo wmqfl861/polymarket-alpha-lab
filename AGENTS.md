@@ -4,6 +4,8 @@
 
 模拟盘（papersim）是本项目的主线。V1 的 WP-01 至 WP-06 为备线，状态为“未激活”。备线保持源码冻结，真实模型调用保持关闭。V1 的 Linux 原生数据库测试属于允许的维护范围。备线激活须由 owner 另行明示。（OD-A）
 
+模拟盘主线可在机主明确批准的账户、用途、发送内容和每日调用上限内，用无工具、只读、限时的 Codex 客户端提取公开新闻中的结构化事实。
+
 V1 covers BTC/ETH research on prospective terminal Yes/No contracts. WP-01/G1
 is delivered. The release tuple is Ubuntu 26.04.1 x86_64 with Python 3.12.14
 and a pinned PostgreSQL 18 build. The WP-02 probe runs in a rootless Linux

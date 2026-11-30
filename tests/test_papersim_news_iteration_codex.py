@@ -85,6 +85,45 @@ def test_bounds_and_process_codes(tmp_path):
         codex._run_cli([sys.executable, "-c", "import time; time.sleep(5)"], b"", {}, tmp_path, 1)
 
 
+@pytest.mark.parametrize("provider_code,expected", [
+    ("rate_limit_exceeded", "codex_rate_limited"), ("invalid_grant", "codex_auth_unavailable"),
+    ("forbidden", "codex_provider_refused"),
+])
+def test_structured_failed_turn_keeps_terminal_classification_with_zero_exit(provider_code, expected):
+    rows = [{"type": "thread.started"}, {"type": "turn.started"},
+            {"type": "turn.failed", "error": {"code": provider_code}}]
+    output = b"\n".join(json.dumps(row).encode() for row in rows)
+    with pytest.raises(codex.CodexReviewError, match=expected):
+        codex._decode(output, {"fixture-A"})
+
+@pytest.mark.parametrize("reported,expected", [
+    (b"codex-cli 0.172.1\n", "codex_version_mismatch"),
+    (b"codex-cli 0.172.0\nextra", "codex_version_mismatch"),
+    (None, "codex_version_unavailable"),
+    (b"codex-cli 0.172.0\n", None),
+])
+def test_version_is_checked_with_empty_input_before_inference(monkeypatch, reported, expected):
+    calls = []
+    def validator(args, prompt, env, work, timeout):
+        calls.append(args)
+        if args[1:] == ["--version"]:
+            assert prompt == b"" and timeout <= 5
+            assert env["HOME"] == env["CODEX_HOME"] == str(work.parent)
+            if reported is None:
+                raise codex.CodexReviewError("codex_timeout")
+            return reported
+        return stream(ANSWER)
+    monkeypatch.setattr(codex, "_cli", lambda: "fixture-cli")
+    monkeypatch.setattr(codex, "_run_cli", validator)
+    if expected:
+        with pytest.raises(codex.CodexReviewError, match=expected):
+            codex.review_packet(PACKET)
+        assert calls == [["fixture-cli", "--version"]]
+    else:
+        assert codex.review_packet(PACKET) == ANSWER
+        assert len(calls) == 2 and "exec" in calls[1]
+
+
 @pytest.mark.parametrize("url", ["https://external.invalid/v1", "http://localhost:123/v1", "http://127.0.0.1:12/v1?key=secret",
                                  "http://user@127.0.0.1:12/v1", "not an address"])
 def test_explicit_credential_free_gateway_is_local_and_has_no_identity(url):

@@ -16,6 +16,7 @@ from urllib.parse import urlsplit
 MODEL = "gpt-6.2-sol"
 MODEL_REASONING_EFFORT = "low"
 OUTPUT_SCHEMA_VERSION = "bounded-citations-v2"
+REGISTERED_CLI_VERSION = "codex-cli 0.172.0"
 CANDIDATES = ("team_baseline", "team_news", "adaptive_mix")
 MAX_PACKET_BYTES = 256_000
 MAX_IDS = 512
@@ -100,6 +101,11 @@ def _nonduplicate(pairs):
 def _decode(stream, ids):
     try:
         events = [json.loads(line, object_pairs_hook=_nonduplicate) for line in stream.splitlines() if line]
+        for event in events:
+            if event.get("type") in {"error", "turn.failed"}:
+                code = _failure(_json(event).encode(), b"")
+                if code != "codex_process_failed":
+                    raise CodexReviewError(code)
         if (not events or events[0].get("type") != "thread.started" or events[-1].get("type") != "turn.completed"
                 or sum(e.get("type") == "thread.started" for e in events) != 1
                 or sum(e.get("type") == "turn.started" for e in events) != 1):
@@ -183,9 +189,12 @@ def _failure(stdout, stderr):
     diagnostic = (bytes(stderr) + bytes(stdout)).lower()
     # Only this closed category leaves the process. Raw CLI output can contain private locations.
     for code, signatures in (
-        ("codex_rate_limited", (b"status 429", b"too many requests", b"rate limit", b"usage limit", b"quota exceeded")),
-        ("codex_auth_unavailable", (b"status 401", b"401 unauthorized", b"unauthorized", b"authentication", b"api key", b"api_key", b"sign in", b"logged in")),
-        ("codex_provider_refused", (b"status 403", b"forbidden", b"permission denied by provider")),
+        ("codex_rate_limited", (b"status 429", b'"status":429', b"too many requests", b"rate limit",
+                                b"rate_limit", b"usage limit", b"quota exceeded", b"insufficient_quota")),
+        ("codex_auth_unavailable", (b"status 401", b'"status":401', b"401 unauthorized", b"unauthorized",
+                                    b"authentication", b"api key", b"api_key", b"sign in", b"logged in",
+                                    b"invalid_grant", b"token_expired", b"invalid_token", b"refresh_token")),
+        ("codex_provider_refused", (b"status 403", b'"status":403', b"forbidden", b"permission denied by provider")),
         ("codex_model_unavailable", (b"model_not_found", b"model not found", b"does not support", b"unknown model")),
         ("codex_config_invalid", (b"error loading config", b"error loading configuration", b"unknown field", b"unknown feature", b"invalid configuration")),
         ("codex_transport_unavailable", (b"connection refused", b"error sending request", b"network", b"failed to connect")),
@@ -240,12 +249,21 @@ def _run_cli(argv, prompt, env, work, timeout_seconds):
 
 
 def _invoke(prompt, ids, timeout_seconds):
+    deadline = time.monotonic() + timeout_seconds
     binary = _cli()
     gateway = os.environ.get("PAL_SPORTS_CODEX_BASE_URL")
     with tempfile.TemporaryDirectory(prefix="sports-codex-") as tmp:
         root = Path(tmp)
         work = root / "work"
         work.mkdir()
+        # This local probe receives no packet, user configuration, or account environment.
+        probe_env = {"PATH": os.defpath, "HOME": tmp, "CODEX_HOME": tmp, "RUST_LOG": "off"}
+        try:
+            version = _run_cli([binary, "--version"], b"", probe_env, work, min(5, timeout_seconds))
+        except (CodexReviewError, OSError):
+            raise CodexReviewError("codex_version_unavailable") from None
+        if version.strip() != REGISTERED_CLI_VERSION.encode("ascii"):
+            raise CodexReviewError("codex_version_mismatch")
         home = Path.home()
         cli_home = Path(os.environ.get("CODEX_HOME", home / ".codex")).resolve()
         provider_args = []
@@ -282,7 +300,10 @@ def _invoke(prompt, ids, timeout_seconds):
             args.extend(["-c", override])
         args.append("-")
         env = {"PATH": os.defpath, "HOME": str(home), "CODEX_HOME": str(cli_home), "RUST_LOG": "off"}
-        return _run_cli(args, prompt, env, work, timeout_seconds)
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise CodexReviewError("codex_timeout")
+        return _run_cli(args, prompt, env, work, remaining)
 
 
 def review_packet(packet: dict, *, timeout_seconds: int = 240) -> dict:

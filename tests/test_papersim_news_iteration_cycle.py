@@ -4,6 +4,8 @@ import gzip
 import json
 from pathlib import Path
 
+import pytest
+
 from polymarket_alpha_lab.papersim import news_iteration as iteration
 
 
@@ -105,10 +107,75 @@ def test_updated_response_contract_keeps_failed_receipt_and_uses_the_same_packet
     assert len(first_attempts) == 1
     packet_key, packet = store.records(P + "packets/")[0]
     monkeypatch.setattr(iteration, "OUTPUT_SCHEMA_VERSION", "revised-schema")
-    result = run(store, NOW + timedelta(minutes=1), choose)
+    blocked = run(store, NOW + timedelta(minutes=1), unexpected)
+    assert blocked["status"] == "codex_response_invalid"
+    result = run(store, NOW + timedelta(hours=1), choose)
     assert result["status"] == "selected" and result["packet_key"] == packet_key
     assert result["latest_choice"]["packet_sha256"] == iteration.digest(packet)
     assert first_attempts == store.keys(P + "attempts/")
+
+
+@pytest.mark.parametrize("code", ["codex_rate_limited", "codex_auth_unavailable", "codex_provider_refused"])
+def test_terminal_receipt_stops_the_utc_day_through_schema_changes(monkeypatch, code):
+    store = stored_originals()
+    def refuse(_):
+        raise iteration.CodexReviewError(code)
+
+    assert run(store, NOW, refuse)["status"] == code
+    monkeypatch.setattr(iteration, "OUTPUT_SCHEMA_VERSION", "another-schema")
+    assert run(store, NOW + timedelta(hours=3), unexpected)["status"] == code
+    assert len(store.keys(P + "attempts/")) == 1
+    assert run(store, NOW + timedelta(days=1), choose)["status"] == "selected"
+
+
+def test_transient_retries_are_limited_across_old_failures_schema_and_unfinished_calls(monkeypatch):
+    store = stored_originals()
+    day = NOW.date().isoformat()
+    store.save(P + "attempts/" + day + "/old-schema/09", {"status": "codex_response_invalid"})
+    store.save(P + "call-starts/" + day + "/10", {"at_utc": NOW.replace(hour=10).isoformat()})
+    def fail(_):
+        raise iteration.CodexReviewError("codex_timeout")
+    assert run(store, NOW, fail)["status"] == "codex_timeout"
+    monkeypatch.setattr(iteration, "OUTPUT_SCHEMA_VERSION", "new-schema")
+    assert run(store, NOW + timedelta(hours=1), fail)["status"] == "codex_timeout"
+    assert run(store, NOW + timedelta(hours=2), unexpected)["status"] == "codex_daily_retry_limit"
+    assert run(store, NOW + timedelta(days=1), choose)["status"] == "selected"
+
+
+def test_scheduled_cycle_archives_feeds_and_seals_three_tracks_without_historical_choice(monkeypatch):
+    store = stored_originals()
+    historical = run(store, NOW, choose)
+    expected = historical["latest_choice"]
+    absolute = NOW + timedelta(minutes=1)
+    probs = {"home": .5, "draw": .3, "away": .2}
+    row = {"prediction_key": "new/forward", "fixture_id": "10", "league": "scop", "status": "upcoming",
+           "decision_at_utc": absolute.isoformat(), "observed_at_utc": absolute.isoformat(),
+           "kickoff_utc": (absolute + timedelta(minutes=26)).isoformat(), "observation_sha256": "a" * 64,
+           "baseline": probs, "news": {}, "market": probs, "prior_settled_pairs": 2,
+           "weights_before": {"baseline": .5, "context": .5}, "result": None,
+           "variant_probabilities": {"baseline": probs, "bayesian_average": probs, "context": probs}}
+    saved = iteration.evaluate
+    def evaluate(*args, **kwargs):
+        return {**saved(*args, **kwargs), "predictions": [row]}
+    monkeypatch.setattr(iteration, "evaluate", evaluate)
+    monkeypatch.setattr(iteration, "review_packet", unexpected)
+    feeds = []
+    def archive(*_):
+        feeds.append(absolute.date())
+        return [{"source": "club", "status": "archived"}]
+    cycle = iteration.run_cycle(store, clock=lambda: absolute, feeds_reader=archive, nba_reader=unexpected)
+    assert cycle["status"] == "fixed_tracks_only" and cycle["model_calls"] == 0
+    assert cycle["active_candidate"] is cycle["latest_choice"] is cycle["packet_key"] is None
+    assert cycle["weights"] == historical["weights"] and feeds == [absolute.date()]
+    assert cycle["club_feed_status"] == {"club": "archived"}
+    forecast = store.latest(P + "forecasts/new/forward")
+    assert forecast["probabilities"] == row["variant_probabilities"]
+    assert forecast["candidate"] is forecast["decision_key"] is forecast["selected_probability"] is None
+    assert store.latest(expected["key"]) == expected
+    row.update(status="settled", result={"label": "home", "available_at_utc": (NOW + timedelta(hours=4)).isoformat()})
+    data = iteration.live_scores(store, [row])
+    assert data["paired_with_market"]["n"] == 1 and data["selected_vs_baseline"]["n"] == 0
+    assert set(data["paired"]["scores"]) == set(row["variant_probabilities"])
 
 
 def test_only_prior_decision_is_sealed_and_scored_once_at_original_probabilities():
