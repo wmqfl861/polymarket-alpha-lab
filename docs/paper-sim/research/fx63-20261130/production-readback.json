@@ -1,0 +1,108 @@
+{
+  "existing_timer_ran_naturally": true,
+  "first_five_natural_runs": [
+    {
+      "minute_utc": "2026-11-30T00:43",
+      "scans": {
+        "european_research": {
+          "exit_code": 0,
+          "finished_utc": "2026-11-30T00:43:11.925737+00:00"
+        },
+        "operating_market_windows": {
+          "exit_code": 1,
+          "finished_utc": "2026-11-30T00:43:09.307311+00:00"
+        }
+      }
+    },
+    {
+      "minute_utc": "2026-11-30T00:44",
+      "scans": {
+        "european_research": {
+          "exit_code": 0,
+          "finished_utc": "2026-11-30T00:44:10.835284+00:00"
+        },
+        "operating_market_windows": {
+          "exit_code": 1,
+          "finished_utc": "2026-11-30T00:44:09.962372+00:00"
+        }
+      }
+    },
+    {
+      "minute_utc": "2026-11-30T00:45",
+      "scans": {
+        "european_research": {
+          "exit_code": 0,
+          "finished_utc": "2026-11-30T00:45:10.764503+00:00"
+        },
+        "operating_market_windows": {
+          "exit_code": 0,
+          "finished_utc": "2026-11-30T00:45:10.405728+00:00"
+        }
+      }
+    },
+    {
+      "minute_utc": "2026-11-30T00:46",
+      "scans": {
+        "european_research": {
+          "exit_code": 0,
+          "finished_utc": "2026-11-30T00:46:12.202031+00:00"
+        },
+        "operating_market_windows": {
+          "exit_code": 0,
+          "finished_utc": "2026-11-30T00:46:10.544354+00:00"
+        }
+      }
+    },
+    {
+      "minute_utc": "2026-11-30T00:47",
+      "scans": {
+        "european_research": {
+          "exit_code": 0,
+          "finished_utc": "2026-11-30T00:47:10.902178+00:00"
+        },
+        "operating_market_windows": {
+          "exit_code": 0,
+          "finished_utc": "2026-11-30T00:47:10.264919+00:00"
+        }
+      }
+    }
+  ],
+  "initial_failures": "operating collector missing its two preexisting logical database bindings in the research service environment",
+  "main_commit": "94a046f45a1a13b8934146c9736f137a49f9cf14",
+  "manual_restarts": 0,
+  "previous_main_commit": "ca81ed198ef3724d69651733b77321408c2c8701",
+  "source_checked_on_deployed_checkout": {
+    "default_and_migrated_test_modules_scanned": 3419,
+    "fixed_window_and_operating_source_modules_scanned": 85,
+    "flat_runtime_imports_or_paths": [],
+    "loaded_module_paths": {
+      "basketball_scan": "src/polymarket_alpha_lab/papersim/basketball_scan/__main__.py",
+      "basketball_study": "src/polymarket_alpha_lab/papersim/basketball_study/__main__.py",
+      "calendar_domestic": "src/polymarket_alpha_lab/papersim/football_study/domestic_model.py",
+      "calendar_research": "src/polymarket_alpha_lab/papersim/football_study/research.py",
+      "cny_portfolio": "src/polymarket_alpha_lab/papersim/sports_paper_portfolio.py",
+      "cny_portfolio_database": "src/polymarket_alpha_lab/papersim/sports_paper_portfolio_store.py",
+      "fixed_window_basketball": "src/polymarket_alpha_lab/papersim/operating_basketball_sources.py",
+      "fixed_window_football": "src/polymarket_alpha_lab/papersim/football_evidence/public_data.py",
+      "fixed_window_operations_connection": "src/polymarket_alpha_lab/papersim/basketball_study/database.py",
+      "football_admission": "src/polymarket_alpha_lab/papersim/football_admission/__main__.py",
+      "football_evidence": "src/polymarket_alpha_lab/papersim/football_evidence/__main__.py",
+      "football_scan": "src/polymarket_alpha_lab/papersim/football_scan/__main__.py",
+      "football_study": "src/polymarket_alpha_lab/papersim/football_study/__main__.py",
+      "settlement_nba_variants": "src/polymarket_alpha_lab/papersim/basketball_scan/nba.py",
+      "sports_settlement": "src/polymarket_alpha_lab/papersim/sports_settlement/__main__.py"
+    }
+  },
+  "switch_finished_utc": "2026-11-30T00:42:11.679347+00:00",
+  "verified_local_binding": {
+    "at": "2026-11-30T00:44:51.807339+00:00",
+    "names": [
+      "PAL_PG_DATABASE",
+      "PAL_PG_ROLE"
+    ],
+    "new_units": 0,
+    "preexisting_environment_file": true,
+    "service_restart": false,
+    "verified_source_connection": true
+  }
+}

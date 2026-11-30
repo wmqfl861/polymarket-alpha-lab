@@ -1,0 +1,2747 @@
+{
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261130,
+  "calibration": [
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "intercept": {
+          "estimate": 0.1499276931
+        },
+        "polymarket": {
+          "estimate": 1.2358688451
+        }
+      },
+      "fit": "identified",
+      "fitted_rows": 741,
+      "fixtures": 247,
+      "half": "discovery",
+      "market": "match_winner",
+      "sport": "football"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "intercept": {
+          "estimate": 0.0
+        },
+        "polymarket": {
+          "estimate": 0.8112242301
+        }
+      },
+      "fit": "identified",
+      "fitted_rows": 1362,
+      "fixtures": 681,
+      "half": "discovery",
+      "market": "total_2_5",
+      "sport": "football"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "intercept": {
+          "estimate": -2.2542e-05
+        },
+        "polymarket": {
+          "estimate": 0.8962313826
+        }
+      },
+      "fit": "identified",
+      "fitted_rows": 1052,
+      "fixtures": 526,
+      "half": "discovery",
+      "market": "basketball_moneyline",
+      "sport": "basketball"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "intercept": {
+          "estimate": -0.0049651854
+        },
+        "polymarket": {
+          "estimate": 0.9913379178
+        }
+      },
+      "fit": "identified",
+      "fitted_rows": 5788,
+      "fixtures": 1930,
+      "half": "validation",
+      "market": "match_winner",
+      "sport": "football"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "intercept": {
+          "estimate": -6.0261e-06
+        },
+        "polymarket": {
+          "estimate": 1.0665740691
+        }
+      },
+      "fit": "identified",
+      "fitted_rows": 3706,
+      "fixtures": 1853,
+      "half": "validation",
+      "market": "total_2_5",
+      "sport": "football"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "intercept": {
+          "estimate": 0.000113546
+        },
+        "polymarket": {
+          "estimate": 1.0417692327
+        }
+      },
+      "fit": "identified",
+      "fitted_rows": 3112,
+      "fixtures": 1556,
+      "half": "validation",
+      "market": "basketball_moneyline",
+      "sport": "basketball"
+    }
+  ],
+  "catalog_coverage": {
+    "aseanc": {
+      "archived_pages": 28,
+      "catalog_tag": "105917",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 0
+    },
+    "bel1": {
+      "archived_pages": 39,
+      "catalog_tag": "105725",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 240,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 0
+    },
+    "bkbbl": {
+      "archived_pages": 14,
+      "catalog_tag": "104345",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 218
+    },
+    "bkcl": {
+      "archived_pages": 14,
+      "catalog_tag": "103093",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 132
+    },
+    "bkeurocup": {
+      "archived_pages": 15,
+      "catalog_tag": "105266",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 0
+    },
+    "bkfr1": {
+      "archived_pages": 14,
+      "catalog_tag": "103098",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 312
+    },
+    "bkfr2": {
+      "archived_pages": 14,
+      "catalog_tag": "105829",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 0
+    },
+    "bkligend": {
+      "archived_pages": 14,
+      "catalog_tag": "103094",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 392
+    },
+    "bkseriea": {
+      "archived_pages": 14,
+      "catalog_tag": "103095",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 278
+    },
+    "bkvtb": {
+      "archived_pages": 14,
+      "catalog_tag": "104344",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 128
+    },
+    "bra": {
+      "archived_pages": 56,
+      "catalog_tag": "102648",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 1063
+    },
+    "bun": {
+      "archived_pages": 46,
+      "catalog_tag": "1494",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 1040
+    },
+    "cbb": {
+      "archived_pages": 14,
+      "catalog_tag": "101178",
+      "known_series_fixtures_without_verified_direction": 19,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 20,
+      "verified_directions": 2
+    },
+    "col2": {
+      "archived_pages": 43,
+      "catalog_tag": "105260",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 0
+    },
+    "cwbb": {
+      "archived_pages": 14,
+      "catalog_tag": "102003",
+      "known_series_fixtures_without_verified_direction": 20,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 20,
+      "verified_directions": 0
+    },
+    "elc": {
+      "archived_pages": 67,
+      "catalog_tag": "102643",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 1730
+    },
+    "epl": {
+      "archived_pages": 51,
+      "catalog_tag": "306",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 10,
+      "verified_directions": 1299
+    },
+    "ere": {
+      "archived_pages": 45,
+      "catalog_tag": "101735",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 871
+    },
+    "euroleague": {
+      "archived_pages": 15,
+      "catalog_tag": "102669",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 2
+    },
+    "fl1": {
+      "archived_pages": 46,
+      "catalog_tag": "102070",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 982
+    },
+    "lal": {
+      "archived_pages": 53,
+      "catalog_tag": "780",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 1269
+    },
+    "nba": {
+      "archived_pages": 43,
+      "catalog_tag": "745",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 2722
+    },
+    "nor": {
+      "archived_pages": 44,
+      "catalog_tag": "102651",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 145,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 465
+    },
+    "por": {
+      "archived_pages": 44,
+      "catalog_tag": "101772",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 306,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 869
+    },
+    "scop": {
+      "archived_pages": 39,
+      "catalog_tag": "102872",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 198,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 657
+    },
+    "sea": {
+      "archived_pages": 28,
+      "catalog_tag": "100618",
+      "known_series_fixtures_without_verified_direction": 6,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 7,
+      "verified_directions": 3
+    },
+    "tur": {
+      "archived_pages": 46,
+      "catalog_tag": "102564",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 306,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 790
+    },
+    "ucl": {
+      "archived_pages": 28,
+      "catalog_tag": "1234",
+      "known_series_fixtures_without_verified_direction": 4,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 4,
+      "verified_directions": 0
+    },
+    "uel": {
+      "archived_pages": 47,
+      "catalog_tag": "101787",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 595
+    },
+    "uru1": {
+      "archived_pages": 42,
+      "catalog_tag": "105241",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 10
+    },
+    "uzb1": {
+      "archived_pages": 38,
+      "catalog_tag": "105247",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 0
+    }
+  },
+  "cells": [
+    {
+      "bin": 0,
+      "brier": 0.0616800917,
+      "contracts": 30,
+      "fixed_by_discovery": false,
+      "fixtures": 25,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.2378645443,
+      "market": "match_winner",
+      "mean_price": 0.0666166667,
+      "proxy_cost_fixtures": 25,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": null,
+        "mean": -0.1886052777,
+        "n": 30,
+        "status": "fewer_than_eight_weeks",
+        "valid_draws": 0,
+        "weeks": 4
+      },
+      "sport": "football",
+      "yes_rate": 0.0666666667,
+      "yes_rate_minus_price": 5e-05,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 1,
+      "brier": 0.1075773437,
+      "contracts": 88,
+      "fixed_by_discovery": false,
+      "fixtures": 78,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.3689601204,
+      "market": "match_winner",
+      "mean_price": 0.1601420455,
+      "proxy_cost_fixtures": 78,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": null,
+        "mean": -0.327934219,
+        "n": 88,
+        "status": "fewer_than_eight_weeks",
+        "valid_draws": 0,
+        "weeks": 5
+      },
+      "sport": "football",
+      "yes_rate": 0.125,
+      "yes_rate_minus_price": -0.0351420455,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 2,
+      "brier": 0.178557051,
+      "contracts": 294,
+      "fixed_by_discovery": false,
+      "fixtures": 197,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.5421784871,
+      "market": "match_winner",
+      "mean_price": 0.2568537415,
+      "proxy_cost_fixtures": 197,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": null,
+        "mean": -0.1414002646,
+        "n": 294,
+        "status": "fewer_than_eight_weeks",
+        "valid_draws": 0,
+        "weeks": 5
+      },
+      "sport": "football",
+      "yes_rate": 0.2346938776,
+      "yes_rate_minus_price": -0.0221598639,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 3,
+      "brier": 0.2270301322,
+      "contracts": 121,
+      "fixed_by_discovery": false,
+      "fixtures": 67,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.6466738013,
+      "market": "match_winner",
+      "mean_price": 0.3383140496,
+      "proxy_cost_fixtures": 67,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": null,
+        "mean": -0.0155149385,
+        "n": 121,
+        "status": "fewer_than_eight_weeks",
+        "valid_draws": 0,
+        "weeks": 5
+      },
+      "sport": "football",
+      "yes_rate": 0.347107438,
+      "yes_rate_minus_price": 0.0087933884,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 4,
+      "brier": 0.2530211392,
+      "contracts": 88,
+      "fixed_by_discovery": true,
+      "fixtures": 88,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.6993207686,
+      "market": "match_winner",
+      "mean_price": 0.4476647727,
+      "proxy_cost_fixtures": 88,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": null,
+        "mean": 0.034575167,
+        "n": 88,
+        "status": "fewer_than_eight_weeks",
+        "valid_draws": 0,
+        "weeks": 5
+      },
+      "sport": "football",
+      "yes_rate": 0.4772727273,
+      "yes_rate_minus_price": 0.0296079545,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 5,
+      "brier": 0.2410967391,
+      "contracts": 69,
+      "fixed_by_discovery": true,
+      "fixtures": 69,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.6752343653,
+      "market": "match_winner",
+      "mean_price": 0.5492028986,
+      "proxy_cost_fixtures": 69,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": null,
+        "mean": 0.0190407039,
+        "n": 69,
+        "status": "fewer_than_eight_weeks",
+        "valid_draws": 0,
+        "weeks": 5
+      },
+      "sport": "football",
+      "yes_rate": 0.5797101449,
+      "yes_rate_minus_price": 0.0305072464,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 6,
+      "brier": 0.2230785714,
+      "contracts": 21,
+      "fixed_by_discovery": false,
+      "fixtures": 21,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.6382607001,
+      "market": "match_winner",
+      "mean_price": 0.6438095238,
+      "proxy_cost_fixtures": 21,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": null,
+        "mean": 0.0114068262,
+        "n": 21,
+        "status": "fewer_than_eight_weeks",
+        "valid_draws": 0,
+        "weeks": 5
+      },
+      "sport": "football",
+      "yes_rate": 0.6666666667,
+      "yes_rate_minus_price": 0.0228571429,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 7,
+      "brier": 0.127896875,
+      "contracts": 16,
+      "fixed_by_discovery": false,
+      "fixtures": 16,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.4320208597,
+      "market": "match_winner",
+      "mean_price": 0.74125,
+      "proxy_cost_fixtures": 16,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": null,
+        "mean": 0.1593648215,
+        "n": 16,
+        "status": "fewer_than_eight_weeks",
+        "valid_draws": 0,
+        "weeks": 5
+      },
+      "sport": "football",
+      "yes_rate": 0.875,
+      "yes_rate_minus_price": 0.13375,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 8,
+      "brier": 0.0280925,
+      "contracts": 10,
+      "fixed_by_discovery": false,
+      "fixtures": 10,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.1823855363,
+      "market": "match_winner",
+      "mean_price": 0.8335,
+      "proxy_cost_fixtures": 10,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": null,
+        "mean": 0.1836426623,
+        "n": 10,
+        "status": "fewer_than_eight_weeks",
+        "valid_draws": 0,
+        "weeks": 2
+      },
+      "sport": "football",
+      "yes_rate": 1.0,
+      "yes_rate_minus_price": 0.1665,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 9,
+      "brier": 0.20836875,
+      "contracts": 4,
+      "fixed_by_discovery": false,
+      "fixtures": 4,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.6450169639,
+      "market": "match_winner",
+      "mean_price": 0.90875,
+      "proxy_cost_fixtures": 4,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": null,
+        "mean": -0.1851924419,
+        "n": 4,
+        "status": "fewer_than_eight_weeks",
+        "valid_draws": 0,
+        "weeks": 2
+      },
+      "sport": "football",
+      "yes_rate": 0.75,
+      "yes_rate_minus_price": -0.15875,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 0,
+      "brier": null,
+      "contracts": 0,
+      "fixed_by_discovery": false,
+      "fixtures": 0,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": null,
+      "market": "total_2_5",
+      "mean_price": null,
+      "proxy_cost_fixtures": 0,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": null,
+        "mean": null,
+        "n": 0,
+        "status": "fewer_than_eight_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "sport": "football",
+      "yes_rate": null,
+      "yes_rate_minus_price": null,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 1,
+      "brier": 0.02607125,
+      "contracts": 5,
+      "fixed_by_discovery": false,
+      "fixtures": 5,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.1732251809,
+      "market": "total_2_5",
+      "mean_price": 0.1585,
+      "proxy_cost_fixtures": 5,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": null,
+        "mean": -1.0,
+        "n": 5,
+        "status": "fewer_than_eight_weeks",
+        "valid_draws": 0,
+        "weeks": 3
+      },
+      "sport": "football",
+      "yes_rate": 0.0,
+      "yes_rate_minus_price": -0.1585,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 2,
+      "brier": 0.2334276316,
+      "contracts": 19,
+      "fixed_by_discovery": false,
+      "fixtures": 19,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.6584736889,
+      "market": "total_2_5",
+      "mean_price": 0.2681578947,
+      "proxy_cost_fixtures": 19,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": null,
+        "mean": 0.245760548,
+        "n": 19,
+        "status": "fewer_than_eight_weeks",
+        "valid_draws": 0,
+        "weeks": 5
+      },
+      "sport": "football",
+      "yes_rate": 0.3684210526,
+      "yes_rate_minus_price": 0.1002631579,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 3,
+      "brier": 0.2453011364,
+      "contracts": 132,
+      "fixed_by_discovery": true,
+      "fixtures": 132,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.6839517947,
+      "market": "total_2_5",
+      "mean_price": 0.3656060606,
+      "proxy_cost_fixtures": 132,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.1093886772,
+          0.2761162276
+        ],
+        "mean": 0.0911170773,
+        "n": 132,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 10
+      },
+      "sport": "football",
+      "yes_rate": 0.4166666667,
+      "yes_rate_minus_price": 0.0510606061,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 4,
+      "brier": 0.2470840319,
+      "contracts": 501,
+      "fixed_by_discovery": false,
+      "fixtures": 501,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.6873108662,
+      "market": "total_2_5",
+      "mean_price": 0.4523752495,
+      "proxy_cost_fixtures": 501,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.0688680061,
+          0.0615914744
+        ],
+        "mean": -0.0082950167,
+        "n": 501,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 13
+      },
+      "sport": "football",
+      "yes_rate": 0.4670658683,
+      "yes_rate_minus_price": 0.0146906188,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 5,
+      "brier": 0.2471705993,
+      "contracts": 534,
+      "fixed_by_discovery": false,
+      "fixtures": 510,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.6874778437,
+      "market": "total_2_5",
+      "mean_price": 0.5418726592,
+      "proxy_cost_fixtures": 510,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.1075768268,
+          -0.008733603
+        ],
+        "mean": -0.0545953374,
+        "n": 534,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 13
+      },
+      "sport": "football",
+      "yes_rate": 0.5299625468,
+      "yes_rate_minus_price": -0.0119101124,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 6,
+      "brier": 0.2482741379,
+      "contracts": 145,
+      "fixed_by_discovery": false,
+      "fixtures": 145,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.6901305319,
+      "market": "total_2_5",
+      "mean_price": 0.6299310345,
+      "proxy_cost_fixtures": 145,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.2109417052,
+          -0.0133697366
+        ],
+        "mean": -0.1137605599,
+        "n": 145,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 10
+      },
+      "sport": "football",
+      "yes_rate": 0.5724137931,
+      "yes_rate_minus_price": -0.0575172414,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 7,
+      "brier": 0.2197678571,
+      "contracts": 21,
+      "fixed_by_discovery": false,
+      "fixtures": 21,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.6297309513,
+      "market": "total_2_5",
+      "mean_price": 0.7288095238,
+      "proxy_cost_fixtures": 21,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": null,
+        "mean": -0.1085288122,
+        "n": 21,
+        "status": "fewer_than_eight_weeks",
+        "valid_draws": 0,
+        "weeks": 5
+      },
+      "sport": "football",
+      "yes_rate": 0.6666666667,
+      "yes_rate_minus_price": -0.0621428571,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 8,
+      "brier": 0.02607125,
+      "contracts": 5,
+      "fixed_by_discovery": false,
+      "fixtures": 5,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.1732251809,
+      "market": "total_2_5",
+      "mean_price": 0.8415,
+      "proxy_cost_fixtures": 5,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": null,
+        "mean": 0.1737814759,
+        "n": 5,
+        "status": "fewer_than_eight_weeks",
+        "valid_draws": 0,
+        "weeks": 3
+      },
+      "sport": "football",
+      "yes_rate": 1.0,
+      "yes_rate_minus_price": 0.1585,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 9,
+      "brier": null,
+      "contracts": 0,
+      "fixed_by_discovery": false,
+      "fixtures": 0,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": null,
+      "market": "total_2_5",
+      "mean_price": null,
+      "proxy_cost_fixtures": 0,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": null,
+        "mean": null,
+        "n": 0,
+        "status": "fewer_than_eight_weeks",
+        "valid_draws": 0,
+        "weeks": 0
+      },
+      "sport": "football",
+      "yes_rate": null,
+      "yes_rate_minus_price": null,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 0,
+      "brier": 0.0073886364,
+      "contracts": 11,
+      "fixed_by_discovery": false,
+      "fixtures": 11,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.0889277848,
+      "market": "basketball_moneyline",
+      "mean_price": 0.085,
+      "proxy_cost_fixtures": 11,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": null,
+        "mean": -1.0,
+        "n": 11,
+        "status": "fewer_than_eight_weeks",
+        "valid_draws": 0,
+        "weeks": 6
+      },
+      "sport": "basketball",
+      "yes_rate": 0.0,
+      "yes_rate_minus_price": -0.085,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 1,
+      "brier": 0.1541372159,
+      "contracts": 88,
+      "fixed_by_discovery": true,
+      "fixtures": 88,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.4835553489,
+      "market": "basketball_moneyline",
+      "mean_price": 0.1557386364,
+      "proxy_cost_fixtures": 88,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.3238238594,
+          0.486461124
+        ],
+        "mean": 0.1051770157,
+        "n": 88,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 12
+      },
+      "sport": "basketball",
+      "yes_rate": 0.1931818182,
+      "yes_rate_minus_price": 0.0374431818,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 2,
+      "brier": 0.1983614662,
+      "contracts": 133,
+      "fixed_by_discovery": true,
+      "fixtures": 133,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.5847702731,
+      "market": "basketball_moneyline",
+      "mean_price": 0.2497368421,
+      "proxy_cost_fixtures": 133,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.3077517815,
+          0.3951143344
+        ],
+        "mean": 0.0359282579,
+        "n": 133,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 13
+      },
+      "sport": "basketball",
+      "yes_rate": 0.2781954887,
+      "yes_rate_minus_price": 0.0284586466,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 3,
+      "brier": 0.2316180743,
+      "contracts": 148,
+      "fixed_by_discovery": false,
+      "fixtures": 148,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.6558582786,
+      "market": "basketball_moneyline",
+      "mean_price": 0.3541554054,
+      "proxy_cost_fixtures": 148,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.2168668372,
+          0.2190593165
+        ],
+        "mean": -0.01393751,
+        "n": 148,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 13
+      },
+      "sport": "basketball",
+      "yes_rate": 0.3648648649,
+      "yes_rate_minus_price": 0.0107094595,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 4,
+      "brier": 0.252972089,
+      "contracts": 146,
+      "fixed_by_discovery": true,
+      "fixtures": 146,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.6991679226,
+      "market": "basketball_moneyline",
+      "mean_price": 0.4479794521,
+      "proxy_cost_fixtures": 146,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.1084179749,
+          0.2532170017
+        ],
+        "mean": 0.0640443534,
+        "n": 146,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 13
+      },
+      "sport": "basketball",
+      "yes_rate": 0.4931506849,
+      "yes_rate_minus_price": 0.0451712329,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 5,
+      "brier": 0.252972089,
+      "contracts": 146,
+      "fixed_by_discovery": false,
+      "fixtures": 146,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.6991679226,
+      "market": "basketball_moneyline",
+      "mean_price": 0.5520205479,
+      "proxy_cost_fixtures": 146,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.2617237487,
+          0.0315387906
+        ],
+        "mean": -0.1072345311,
+        "n": 146,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 13
+      },
+      "sport": "basketball",
+      "yes_rate": 0.5068493151,
+      "yes_rate_minus_price": -0.0451712329,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 6,
+      "brier": 0.2316180743,
+      "contracts": 148,
+      "fixed_by_discovery": false,
+      "fixtures": 148,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.6558582786,
+      "market": "basketball_moneyline",
+      "mean_price": 0.6458445946,
+      "proxy_cost_fixtures": 148,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.167674102,
+          0.0692171637
+        ],
+        "mean": -0.0402375215,
+        "n": 148,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 13
+      },
+      "sport": "basketball",
+      "yes_rate": 0.6351351351,
+      "yes_rate_minus_price": -0.0107094595,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 7,
+      "brier": 0.1983614662,
+      "contracts": 133,
+      "fixed_by_discovery": false,
+      "fixtures": 133,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.5847702731,
+      "market": "basketball_moneyline",
+      "mean_price": 0.7502631579,
+      "proxy_cost_fixtures": 133,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.1795952919,
+          0.0628862232
+        ],
+        "mean": -0.0578906872,
+        "n": 133,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 13
+      },
+      "sport": "basketball",
+      "yes_rate": 0.7218045113,
+      "yes_rate_minus_price": -0.0284586466,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 8,
+      "brier": 0.1542318182,
+      "contracts": 88,
+      "fixed_by_discovery": false,
+      "fixtures": 88,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.4838945871,
+      "market": "basketball_moneyline",
+      "mean_price": 0.8443181818,
+      "proxy_cost_fixtures": 88,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.1368653585,
+          0.0300604474
+        ],
+        "mean": -0.0586185741,
+        "n": 88,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 12
+      },
+      "sport": "basketball",
+      "yes_rate": 0.8068181818,
+      "yes_rate_minus_price": -0.0375,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 9,
+      "brier": 0.0073886364,
+      "contracts": 11,
+      "fixed_by_discovery": false,
+      "fixtures": 11,
+      "forward_check_candidate": false,
+      "half": "discovery",
+      "infinite_log_loss": false,
+      "log_loss": 0.0889277848,
+      "market": "basketball_moneyline",
+      "mean_price": 0.915,
+      "proxy_cost_fixtures": 11,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": null,
+        "mean": 0.0828226784,
+        "n": 11,
+        "status": "fewer_than_eight_weeks",
+        "valid_draws": 0,
+        "weeks": 6
+      },
+      "sport": "basketball",
+      "yes_rate": 1.0,
+      "yes_rate_minus_price": 0.085,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 0,
+      "brier": 0.0537735742,
+      "contracts": 192,
+      "fixed_by_discovery": false,
+      "fixtures": 165,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.2165586753,
+      "market": "match_winner",
+      "mean_price": 0.0717473958,
+      "proxy_cost_fixtures": 165,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.6386189969,
+          0.0498631215
+        ],
+        "mean": -0.3129243998,
+        "n": 192,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 20
+      },
+      "sport": "football",
+      "yes_rate": 0.0572916667,
+      "yes_rate_minus_price": -0.0144557292,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 1,
+      "brier": 0.1300063933,
+      "contracts": 818,
+      "fixed_by_discovery": false,
+      "fixtures": 684,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.4272251261,
+      "market": "match_winner",
+      "mean_price": 0.1589370416,
+      "proxy_cost_fixtures": 684,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.2681660265,
+          0.0672064188
+        ],
+        "mean": -0.1011600918,
+        "n": 818,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 21
+      },
+      "sport": "football",
+      "yes_rate": 0.1552567237,
+      "yes_rate_minus_price": -0.0036803178,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 2,
+      "brier": 0.1947166497,
+      "contracts": 2213,
+      "fixed_by_discovery": false,
+      "fixtures": 1523,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.5777194582,
+      "market": "match_winner",
+      "mean_price": 0.2559387709,
+      "proxy_cost_fixtures": 1523,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.0768242656,
+          0.0479638775
+        ],
+        "mean": -0.016010964,
+        "n": 2213,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 23
+      },
+      "sport": "football",
+      "yes_rate": 0.2666064166,
+      "yes_rate_minus_price": 0.0106676457,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 3,
+      "brier": 0.2196918697,
+      "contracts": 944,
+      "fixed_by_discovery": false,
+      "fixtures": 532,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.6312488298,
+      "market": "match_winner",
+      "mean_price": 0.3397298729,
+      "proxy_cost_fixtures": 532,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.1235763467,
+          -0.0442091648
+        ],
+        "mean": -0.0832551167,
+        "n": 944,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 21
+      },
+      "sport": "football",
+      "yes_rate": 0.3252118644,
+      "yes_rate_minus_price": -0.0145180085,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 4,
+      "brier": 0.2482826517,
+      "contracts": 651,
+      "fixed_by_discovery": true,
+      "fixtures": 651,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.6897407738,
+      "market": "match_winner",
+      "mean_price": 0.4468625192,
+      "proxy_cost_fixtures": 651,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.1133681368,
+          0.0690594451
+        ],
+        "mean": -0.0207525806,
+        "n": 651,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 22
+      },
+      "sport": "football",
+      "yes_rate": 0.4531490015,
+      "yes_rate_minus_price": 0.0062864823,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 5,
+      "brier": 0.2479078947,
+      "contracts": 475,
+      "fixed_by_discovery": true,
+      "fixtures": 475,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.6889241184,
+      "market": "match_winner",
+      "mean_price": 0.5465263158,
+      "proxy_cost_fixtures": 475,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.1166386169,
+          -0.0049768794
+        ],
+        "mean": -0.0640559245,
+        "n": 475,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 22
+      },
+      "sport": "football",
+      "yes_rate": 0.5284210526,
+      "yes_rate_minus_price": -0.0181052632,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 6,
+      "brier": 0.2285773132,
+      "contracts": 281,
+      "fixed_by_discovery": false,
+      "fixtures": 281,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.6497178466,
+      "market": "match_winner",
+      "mean_price": 0.645569395,
+      "proxy_cost_fixtures": 281,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.0667389283,
+          0.0231038015
+        ],
+        "mean": -0.0202197921,
+        "n": 281,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 21
+      },
+      "sport": "football",
+      "yes_rate": 0.6476868327,
+      "yes_rate_minus_price": 0.0021174377,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 7,
+      "brier": 0.1904761438,
+      "contracts": 153,
+      "fixed_by_discovery": false,
+      "fixtures": 153,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.5677406401,
+      "market": "match_winner",
+      "mean_price": 0.7481699346,
+      "proxy_cost_fixtures": 153,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.1341232245,
+          0.0524658071
+        ],
+        "mean": -0.0330165781,
+        "n": 153,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 21
+      },
+      "sport": "football",
+      "yes_rate": 0.7385620915,
+      "yes_rate_minus_price": -0.0096078431,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 8,
+      "brier": 0.1100046595,
+      "contracts": 58,
+      "fixed_by_discovery": false,
+      "fixtures": 58,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.3833217347,
+      "market": "match_winner",
+      "mean_price": 0.8459568966,
+      "proxy_cost_fixtures": 58,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.0602694488,
+          0.1155500513
+        ],
+        "mean": 0.0280143012,
+        "n": 58,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 18
+      },
+      "sport": "football",
+      "yes_rate": 0.8793103448,
+      "yes_rate_minus_price": 0.0333534483,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 9,
+      "brier": 0.0001081667,
+      "contracts": 3,
+      "fixed_by_discovery": false,
+      "fixtures": 3,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.0063880736,
+      "market": "match_winner",
+      "mean_price": 0.9936666667,
+      "proxy_cost_fixtures": 1,
+      "proxy_entry_above_one": 2,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": null,
+        "mean": 0.0125130924,
+        "n": 1,
+        "status": "fewer_than_eight_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "sport": "football",
+      "yes_rate": 1.0,
+      "yes_rate_minus_price": 0.0063333333,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 0,
+      "brier": 2.4625e-05,
+      "contracts": 2,
+      "fixed_by_discovery": false,
+      "fixtures": 2,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.00376237,
+      "market": "total_2_5",
+      "mean_price": 0.00375,
+      "proxy_cost_fixtures": 2,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": null,
+        "mean": -1.0,
+        "n": 2,
+        "status": "fewer_than_eight_weeks",
+        "valid_draws": 0,
+        "weeks": 2
+      },
+      "sport": "football",
+      "yes_rate": 0.0,
+      "yes_rate_minus_price": -0.00375,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 1,
+      "brier": 0.108375,
+      "contracts": 8,
+      "fixed_by_discovery": false,
+      "fixtures": 8,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.3730850751,
+      "market": "total_2_5",
+      "mean_price": 0.1775,
+      "proxy_cost_fixtures": 8,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": null,
+        "mean": -0.3990384615,
+        "n": 8,
+        "status": "fewer_than_eight_weeks",
+        "valid_draws": 0,
+        "weeks": 7
+      },
+      "sport": "football",
+      "yes_rate": 0.125,
+      "yes_rate_minus_price": -0.0525,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 2,
+      "brier": 0.178125,
+      "contracts": 103,
+      "fixed_by_discovery": false,
+      "fixtures": 103,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.5410137565,
+      "market": "total_2_5",
+      "mean_price": 0.2674271845,
+      "proxy_cost_fixtures": 103,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.4570836393,
+          0.0754658863
+        ],
+        "mean": -0.1859332908,
+        "n": 103,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 20
+      },
+      "sport": "football",
+      "yes_rate": 0.2330097087,
+      "yes_rate_minus_price": -0.0344174757,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 3,
+      "brier": 0.2221132494,
+      "contracts": 417,
+      "fixed_by_discovery": true,
+      "fixtures": 417,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.6362007974,
+      "market": "total_2_5",
+      "mean_price": 0.3607314149,
+      "proxy_cost_fixtures": 417,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.2404488873,
+          0.0114441407
+        ],
+        "mean": -0.1178085845,
+        "n": 417,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 21
+      },
+      "sport": "football",
+      "yes_rate": 0.3333333333,
+      "yes_rate_minus_price": -0.0273980815,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 4,
+      "brier": 0.2495921599,
+      "contracts": 1301,
+      "fixed_by_discovery": false,
+      "fixtures": 1301,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.6923612011,
+      "market": "total_2_5",
+      "mean_price": 0.4533589547,
+      "proxy_cost_fixtures": 1301,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.0605365275,
+          0.0314333079
+        ],
+        "mean": -0.0131752953,
+        "n": 1301,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 23
+      },
+      "sport": "football",
+      "yes_rate": 0.4627209839,
+      "yes_rate_minus_price": 0.0093620292,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 5,
+      "brier": 0.2498684398,
+      "contracts": 1330,
+      "fixed_by_discovery": false,
+      "fixtures": 1308,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.6929188515,
+      "market": "total_2_5",
+      "mean_price": 0.5445,
+      "proxy_cost_fixtures": 1308,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.0808265573,
+          -0.0084872507
+        ],
+        "mean": -0.045901801,
+        "n": 1330,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 23
+      },
+      "sport": "football",
+      "yes_rate": 0.5345864662,
+      "yes_rate_minus_price": -0.0099135338,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 6,
+      "brier": 0.2235112768,
+      "contracts": 419,
+      "fixed_by_discovery": false,
+      "fixtures": 419,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.6391569799,
+      "market": "total_2_5",
+      "mean_price": 0.6359785203,
+      "proxy_cost_fixtures": 419,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.0565635931,
+          0.0856721857
+        ],
+        "mean": 0.0170826152,
+        "n": 419,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 21
+      },
+      "sport": "football",
+      "yes_rate": 0.6634844869,
+      "yes_rate_minus_price": 0.0275059666,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 7,
+      "brier": 0.17859375,
+      "contracts": 116,
+      "fixed_by_discovery": false,
+      "fixtures": 116,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.5422679721,
+      "market": "total_2_5",
+      "mean_price": 0.7289224138,
+      "proxy_cost_fixtures": 116,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.074003374,
+          0.1311187515
+        ],
+        "mean": 0.0310868246,
+        "n": 116,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 20
+      },
+      "sport": "football",
+      "yes_rate": 0.7672413793,
+      "yes_rate_minus_price": 0.0383189655,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 8,
+      "brier": 0.108375,
+      "contracts": 8,
+      "fixed_by_discovery": false,
+      "fixtures": 8,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.3730850751,
+      "market": "total_2_5",
+      "mean_price": 0.8225,
+      "proxy_cost_fixtures": 8,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": null,
+        "mean": 0.0462653934,
+        "n": 8,
+        "status": "fewer_than_eight_weeks",
+        "valid_draws": 0,
+        "weeks": 7
+      },
+      "sport": "football",
+      "yes_rate": 0.875,
+      "yes_rate_minus_price": 0.0525,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 9,
+      "brier": 2.4625e-05,
+      "contracts": 2,
+      "fixed_by_discovery": false,
+      "fixtures": 2,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.00376237,
+      "market": "total_2_5",
+      "mean_price": 0.99625,
+      "proxy_cost_fixtures": 1,
+      "proxy_entry_above_one": 1,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": null,
+        "mean": 0.0019038176,
+        "n": 1,
+        "status": "fewer_than_eight_weeks",
+        "valid_draws": 0,
+        "weeks": 1
+      },
+      "sport": "football",
+      "yes_rate": 1.0,
+      "yes_rate_minus_price": 0.00375,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 0,
+      "brier": 0.0178187956,
+      "contracts": 126,
+      "fixed_by_discovery": false,
+      "fixtures": 126,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.1001359023,
+      "market": "basketball_moneyline",
+      "mean_price": 0.0574246032,
+      "proxy_cost_fixtures": 126,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -1.0,
+          -0.4912136345
+        ],
+        "mean": -0.8040141783,
+        "n": 126,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 19
+      },
+      "sport": "basketball",
+      "yes_rate": 0.0158730159,
+      "yes_rate_minus_price": -0.0415515873,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 1,
+      "brier": 0.1412212996,
+      "contracts": 277,
+      "fixed_by_discovery": true,
+      "fixtures": 277,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.4567481499,
+      "market": "basketball_moneyline",
+      "mean_price": 0.1521299639,
+      "proxy_cost_fixtures": 277,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.2017833839,
+          0.3165430098
+        ],
+        "mean": 0.0537128795,
+        "n": 277,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 24
+      },
+      "sport": "basketball",
+      "yes_rate": 0.1696750903,
+      "yes_rate_minus_price": 0.0175451264,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 2,
+      "brier": 0.1828449617,
+      "contracts": 333,
+      "fixed_by_discovery": true,
+      "fixtures": 333,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.5515129749,
+      "market": "basketball_moneyline",
+      "mean_price": 0.2511156156,
+      "proxy_cost_fixtures": 333,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.2542441492,
+          0.1134827395
+        ],
+        "mean": -0.0882451067,
+        "n": 333,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 25
+      },
+      "sport": "basketball",
+      "yes_rate": 0.2432432432,
+      "yes_rate_minus_price": -0.0078723724,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 3,
+      "brier": 0.2213831976,
+      "contracts": 391,
+      "fixed_by_discovery": false,
+      "fixtures": 391,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.6345476974,
+      "market": "basketball_moneyline",
+      "mean_price": 0.3461393862,
+      "proxy_cost_fixtures": 391,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.185295949,
+          0.0531771435
+        ],
+        "mean": -0.0738896064,
+        "n": 391,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 25
+      },
+      "sport": "basketball",
+      "yes_rate": 0.3375959079,
+      "yes_rate_minus_price": -0.0085434783,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 4,
+      "brier": 0.2464427725,
+      "contracts": 422,
+      "fixed_by_discovery": true,
+      "fixtures": 421,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.6859810116,
+      "market": "basketball_moneyline",
+      "mean_price": 0.4471090047,
+      "proxy_cost_fixtures": 421,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.083749994,
+          0.0672524862
+        ],
+        "mean": -0.0041961319,
+        "n": 422,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 26
+      },
+      "sport": "basketball",
+      "yes_rate": 0.4644549763,
+      "yes_rate_minus_price": 0.0173459716,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 5,
+      "brier": 0.2455767689,
+      "contracts": 424,
+      "fixed_by_discovery": false,
+      "fixtures": 416,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.6842230183,
+      "market": "basketball_moneyline",
+      "mean_price": 0.5496226415,
+      "proxy_cost_fixtures": 416,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.1087174541,
+          0.0047336289
+        ],
+        "mean": -0.0551522635,
+        "n": 424,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 26
+      },
+      "sport": "basketball",
+      "yes_rate": 0.5377358491,
+      "yes_rate_minus_price": -0.0118867925,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 6,
+      "brier": 0.2203580941,
+      "contracts": 396,
+      "fixed_by_discovery": false,
+      "fixtures": 396,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.6322393503,
+      "market": "basketball_moneyline",
+      "mean_price": 0.651375,
+      "proxy_cost_fixtures": 396,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.0841767345,
+          0.0511809092
+        ],
+        "mean": -0.0121097391,
+        "n": 396,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 26
+      },
+      "sport": "basketball",
+      "yes_rate": 0.6616161616,
+      "yes_rate_minus_price": 0.0102411616,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 7,
+      "brier": 0.1871892987,
+      "contracts": 339,
+      "fixed_by_discovery": false,
+      "fixtures": 339,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.5607975883,
+      "market": "basketball_moneyline",
+      "mean_price": 0.7478421829,
+      "proxy_cost_fixtures": 339,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.085488268,
+          0.0315269539
+        ],
+        "mean": -0.0219588032,
+        "n": 339,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 25
+      },
+      "sport": "basketball",
+      "yes_rate": 0.7463126844,
+      "yes_rate_minus_price": -0.0015294985,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 8,
+      "brier": 0.1418054348,
+      "contracts": 276,
+      "fixed_by_discovery": false,
+      "fixtures": 276,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.4584480436,
+      "market": "basketball_moneyline",
+      "mean_price": 0.8473188406,
+      "proxy_cost_fixtures": 276,
+      "proxy_entry_above_one": 0,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.0819366079,
+          0.0153831705
+        ],
+        "mean": -0.0330030172,
+        "n": 276,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 24
+      },
+      "sport": "basketball",
+      "yes_rate": 0.8297101449,
+      "yes_rate_minus_price": -0.0176086957,
+      "zero_realized_probability_rows": 0
+    },
+    {
+      "bin": 9,
+      "brier": 0.0177009453,
+      "contracts": 128,
+      "fixed_by_discovery": false,
+      "fixtures": 128,
+      "forward_check_candidate": false,
+      "half": "validation",
+      "infinite_log_loss": false,
+      "log_loss": 0.1002939788,
+      "market": "basketball_moneyline",
+      "mean_price": 0.9418359375,
+      "proxy_cost_fixtures": 114,
+      "proxy_entry_above_one": 14,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          0.0103974203,
+          0.064596114
+        ],
+        "mean": 0.0428598277,
+        "n": 114,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 19
+      },
+      "sport": "basketball",
+      "yes_rate": 0.984375,
+      "yes_rate_minus_price": 0.0425390625,
+      "zero_realized_probability_rows": 0
+    }
+  ],
+  "covered_fixtures": 4775,
+  "decision_on_observed_data": "no_validated_cells_in_observed_contracts",
+  "descriptive_only": true,
+  "discovery_cells_fixed": 6,
+  "endpoint_rejections": [
+    {
+      "body_sha256": "c41416270113dc211ff6b0879aff4ae832310fa87d072eb5be716ed4e21df1ee",
+      "endpoint": "events",
+      "receipt_sha256": "14e6b69bf8a3ac61066b06ea0ed3a359708f2a4bb42f4082fe7bc07716656a16",
+      "received_at": "2026-11-30T00:27:36.355319+00:00",
+      "status": 406
+    }
+  ],
+  "input_sha256": "9e10a2096adbc2d414d45873f5d6ea286a2e8ae6d2edb4fe8e45020fa1cfe049",
+  "minimum_weeks": 8,
+  "price_fixtures": 4753,
+  "price_gaps": [
+    {
+      "count": 2,
+      "direction": "away",
+      "league": "bkligend",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 2,
+      "direction": "away",
+      "league": "bkligend",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 2,
+      "direction": "home",
+      "league": "bkligend",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 2,
+      "direction": "home",
+      "league": "bkligend",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 4,
+      "direction": "away",
+      "league": "bkseriea",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 4,
+      "direction": "away",
+      "league": "bkseriea",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 4,
+      "direction": "home",
+      "league": "bkseriea",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 4,
+      "direction": "home",
+      "league": "bkseriea",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "away",
+      "league": "bkvtb",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "away",
+      "league": "bkvtb",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "home",
+      "league": "bkvtb",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "home",
+      "league": "bkvtb",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 2,
+      "direction": "away",
+      "league": "bra",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 2,
+      "direction": "away",
+      "league": "bra",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 2,
+      "direction": "draw",
+      "league": "bra",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 2,
+      "direction": "draw",
+      "league": "bra",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 2,
+      "direction": "home",
+      "league": "bra",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 2,
+      "direction": "home",
+      "league": "bra",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 3,
+      "direction": "over",
+      "league": "bra",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 3,
+      "direction": "over",
+      "league": "bra",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 3,
+      "direction": "under",
+      "league": "bra",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 3,
+      "direction": "under",
+      "league": "bra",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 4,
+      "direction": "away",
+      "league": "elc",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 4,
+      "direction": "away",
+      "league": "elc",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 4,
+      "direction": "draw",
+      "league": "elc",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 4,
+      "direction": "draw",
+      "league": "elc",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 4,
+      "direction": "home",
+      "league": "elc",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 4,
+      "direction": "home",
+      "league": "elc",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 3,
+      "direction": "over",
+      "league": "elc",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 3,
+      "direction": "over",
+      "league": "elc",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 3,
+      "direction": "under",
+      "league": "elc",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 3,
+      "direction": "under",
+      "league": "elc",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "away",
+      "league": "euroleague",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "away",
+      "league": "euroleague",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "home",
+      "league": "euroleague",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "home",
+      "league": "euroleague",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "away",
+      "league": "fl1",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "away",
+      "league": "fl1",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "draw",
+      "league": "fl1",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "draw",
+      "league": "fl1",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "home",
+      "league": "fl1",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "home",
+      "league": "fl1",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "over",
+      "league": "fl1",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "over",
+      "league": "fl1",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "under",
+      "league": "fl1",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "under",
+      "league": "fl1",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "away",
+      "league": "lal",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "away",
+      "league": "lal",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "draw",
+      "league": "lal",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "draw",
+      "league": "lal",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "home",
+      "league": "lal",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "home",
+      "league": "lal",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "over",
+      "league": "lal",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "over",
+      "league": "lal",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "under",
+      "league": "lal",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "under",
+      "league": "lal",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 2,
+      "direction": "away",
+      "league": "nba",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "away",
+      "league": "nba",
+      "market": "basketball_moneyline",
+      "reason": "window_has_no_quote_within_five_minutes",
+      "window": "30"
+    },
+    {
+      "count": 2,
+      "direction": "away",
+      "league": "nba",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 2,
+      "direction": "home",
+      "league": "nba",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "home",
+      "league": "nba",
+      "market": "basketball_moneyline",
+      "reason": "window_has_no_quote_within_five_minutes",
+      "window": "30"
+    },
+    {
+      "count": 2,
+      "direction": "home",
+      "league": "nba",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 2,
+      "direction": "away",
+      "league": "por",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 2,
+      "direction": "away",
+      "league": "por",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 2,
+      "direction": "draw",
+      "league": "por",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 2,
+      "direction": "draw",
+      "league": "por",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 2,
+      "direction": "home",
+      "league": "por",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 2,
+      "direction": "home",
+      "league": "por",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    }
+  ],
+  "priced_contracts": 15761,
+  "prospective_checks": [],
+  "study": "opt13"
+}

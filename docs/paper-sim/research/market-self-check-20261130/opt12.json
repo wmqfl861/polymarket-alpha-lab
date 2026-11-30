@@ -1,0 +1,2380 @@
+{
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261130,
+  "calibration": [
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "intercept": {
+          "estimate": 0.0978622499
+        },
+        "polymarket": {
+          "estimate": 1.1551397754
+        }
+      },
+      "directions": 1092,
+      "fit": "identified",
+      "fitted_rows": 1092,
+      "fixtures": 364,
+      "market": "match_winner",
+      "minutes_before_kickoff": 30,
+      "reference": "bet365_power",
+      "source": "polymarket"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "bet365_power": {
+          "estimate": 1.0749301982
+        },
+        "intercept": {
+          "estimate": 0.0471328253
+        }
+      },
+      "directions": 1092,
+      "fit": "identified",
+      "fitted_rows": 1092,
+      "fixtures": 364,
+      "market": "match_winner",
+      "minutes_before_kickoff": 30,
+      "reference": "bet365_power",
+      "source": "bet365_power"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "intercept": {
+          "estimate": 0.0978622499
+        },
+        "polymarket": {
+          "estimate": 1.1551397754
+        }
+      },
+      "directions": 1092,
+      "fit": "identified",
+      "fitted_rows": 1092,
+      "fixtures": 364,
+      "market": "match_winner",
+      "minutes_before_kickoff": 30,
+      "reference": "average_proportional",
+      "source": "polymarket"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "average_proportional": {
+          "estimate": 1.25213543
+        },
+        "intercept": {
+          "estimate": 0.1598970407
+        }
+      },
+      "directions": 1092,
+      "fit": "identified",
+      "fitted_rows": 1092,
+      "fixtures": 364,
+      "market": "match_winner",
+      "minutes_before_kickoff": 30,
+      "reference": "average_proportional",
+      "source": "average_proportional"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "intercept": {
+          "estimate": 0.0
+        },
+        "polymarket": {
+          "estimate": 1.2510298185
+        }
+      },
+      "directions": 728,
+      "fit": "identified",
+      "fitted_rows": 728,
+      "fixtures": 364,
+      "market": "total_2_5",
+      "minutes_before_kickoff": 30,
+      "reference": "bet365_power",
+      "source": "polymarket"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "bet365_power": {
+          "estimate": 1.2408846195
+        },
+        "intercept": {
+          "estimate": 0.0
+        }
+      },
+      "directions": 728,
+      "fit": "identified",
+      "fitted_rows": 728,
+      "fixtures": 364,
+      "market": "total_2_5",
+      "minutes_before_kickoff": 30,
+      "reference": "bet365_power",
+      "source": "bet365_power"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "intercept": {
+          "estimate": 0.0
+        },
+        "polymarket": {
+          "estimate": 1.2510298185
+        }
+      },
+      "directions": 728,
+      "fit": "identified",
+      "fitted_rows": 728,
+      "fixtures": 364,
+      "market": "total_2_5",
+      "minutes_before_kickoff": 30,
+      "reference": "average_proportional",
+      "source": "polymarket"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "average_proportional": {
+          "estimate": 1.3717213066
+        },
+        "intercept": {
+          "estimate": 0.0
+        }
+      },
+      "directions": 728,
+      "fit": "identified",
+      "fitted_rows": 728,
+      "fixtures": 364,
+      "market": "total_2_5",
+      "minutes_before_kickoff": 30,
+      "reference": "average_proportional",
+      "source": "average_proportional"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "intercept": {
+          "estimate": 0.0864526297
+        },
+        "polymarket": {
+          "estimate": 1.1389013466
+        }
+      },
+      "directions": 1092,
+      "fit": "identified",
+      "fitted_rows": 1092,
+      "fixtures": 364,
+      "market": "match_winner",
+      "minutes_before_kickoff": 5,
+      "reference": "bet365_power",
+      "source": "polymarket"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "bet365_power": {
+          "estimate": 1.0749301982
+        },
+        "intercept": {
+          "estimate": 0.0471328253
+        }
+      },
+      "directions": 1092,
+      "fit": "identified",
+      "fitted_rows": 1092,
+      "fixtures": 364,
+      "market": "match_winner",
+      "minutes_before_kickoff": 5,
+      "reference": "bet365_power",
+      "source": "bet365_power"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "intercept": {
+          "estimate": 0.0864526297
+        },
+        "polymarket": {
+          "estimate": 1.1389013466
+        }
+      },
+      "directions": 1092,
+      "fit": "identified",
+      "fitted_rows": 1092,
+      "fixtures": 364,
+      "market": "match_winner",
+      "minutes_before_kickoff": 5,
+      "reference": "average_proportional",
+      "source": "polymarket"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "average_proportional": {
+          "estimate": 1.25213543
+        },
+        "intercept": {
+          "estimate": 0.1598970407
+        }
+      },
+      "directions": 1092,
+      "fit": "identified",
+      "fitted_rows": 1092,
+      "fixtures": 364,
+      "market": "match_winner",
+      "minutes_before_kickoff": 5,
+      "reference": "average_proportional",
+      "source": "average_proportional"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "intercept": {
+          "estimate": 3.65547e-05
+        },
+        "polymarket": {
+          "estimate": 1.2909383029
+        }
+      },
+      "directions": 728,
+      "fit": "identified",
+      "fitted_rows": 728,
+      "fixtures": 364,
+      "market": "total_2_5",
+      "minutes_before_kickoff": 5,
+      "reference": "bet365_power",
+      "source": "polymarket"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "bet365_power": {
+          "estimate": 1.2408846195
+        },
+        "intercept": {
+          "estimate": 0.0
+        }
+      },
+      "directions": 728,
+      "fit": "identified",
+      "fitted_rows": 728,
+      "fixtures": 364,
+      "market": "total_2_5",
+      "minutes_before_kickoff": 5,
+      "reference": "bet365_power",
+      "source": "bet365_power"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "intercept": {
+          "estimate": 3.65547e-05
+        },
+        "polymarket": {
+          "estimate": 1.2909383029
+        }
+      },
+      "directions": 728,
+      "fit": "identified",
+      "fitted_rows": 728,
+      "fixtures": 364,
+      "market": "total_2_5",
+      "minutes_before_kickoff": 5,
+      "reference": "average_proportional",
+      "source": "polymarket"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "average_proportional": {
+          "estimate": 1.3717213066
+        },
+        "intercept": {
+          "estimate": 0.0
+        }
+      },
+      "directions": 728,
+      "fit": "identified",
+      "fitted_rows": 728,
+      "fixtures": 364,
+      "market": "total_2_5",
+      "minutes_before_kickoff": 5,
+      "reference": "average_proportional",
+      "source": "average_proportional"
+    }
+  ],
+  "catalog_coverage": {
+    "aseanc": {
+      "archived_pages": 28,
+      "catalog_tag": "105917",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 0
+    },
+    "bel1": {
+      "archived_pages": 39,
+      "catalog_tag": "105725",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 240,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 0
+    },
+    "bkbbl": {
+      "archived_pages": 14,
+      "catalog_tag": "104345",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 218
+    },
+    "bkcl": {
+      "archived_pages": 14,
+      "catalog_tag": "103093",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 132
+    },
+    "bkeurocup": {
+      "archived_pages": 15,
+      "catalog_tag": "105266",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 0
+    },
+    "bkfr1": {
+      "archived_pages": 14,
+      "catalog_tag": "103098",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 312
+    },
+    "bkfr2": {
+      "archived_pages": 14,
+      "catalog_tag": "105829",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 0
+    },
+    "bkligend": {
+      "archived_pages": 14,
+      "catalog_tag": "103094",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 392
+    },
+    "bkseriea": {
+      "archived_pages": 14,
+      "catalog_tag": "103095",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 278
+    },
+    "bkvtb": {
+      "archived_pages": 14,
+      "catalog_tag": "104344",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 128
+    },
+    "bra": {
+      "archived_pages": 56,
+      "catalog_tag": "102648",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 1063
+    },
+    "bun": {
+      "archived_pages": 46,
+      "catalog_tag": "1494",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 1040
+    },
+    "cbb": {
+      "archived_pages": 14,
+      "catalog_tag": "101178",
+      "known_series_fixtures_without_verified_direction": 19,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 20,
+      "verified_directions": 2
+    },
+    "col2": {
+      "archived_pages": 43,
+      "catalog_tag": "105260",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 0
+    },
+    "cwbb": {
+      "archived_pages": 14,
+      "catalog_tag": "102003",
+      "known_series_fixtures_without_verified_direction": 20,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 20,
+      "verified_directions": 0
+    },
+    "elc": {
+      "archived_pages": 67,
+      "catalog_tag": "102643",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 1730
+    },
+    "epl": {
+      "archived_pages": 51,
+      "catalog_tag": "306",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 10,
+      "verified_directions": 1299
+    },
+    "ere": {
+      "archived_pages": 45,
+      "catalog_tag": "101735",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 871
+    },
+    "euroleague": {
+      "archived_pages": 15,
+      "catalog_tag": "102669",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 2
+    },
+    "fl1": {
+      "archived_pages": 46,
+      "catalog_tag": "102070",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 982
+    },
+    "lal": {
+      "archived_pages": 53,
+      "catalog_tag": "780",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 1269
+    },
+    "nba": {
+      "archived_pages": 43,
+      "catalog_tag": "745",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 2722
+    },
+    "nor": {
+      "archived_pages": 44,
+      "catalog_tag": "102651",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 145,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 465
+    },
+    "por": {
+      "archived_pages": 44,
+      "catalog_tag": "101772",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 306,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 869
+    },
+    "scop": {
+      "archived_pages": 39,
+      "catalog_tag": "102872",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 198,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 657
+    },
+    "sea": {
+      "archived_pages": 28,
+      "catalog_tag": "100618",
+      "known_series_fixtures_without_verified_direction": 6,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 7,
+      "verified_directions": 3
+    },
+    "tur": {
+      "archived_pages": 46,
+      "catalog_tag": "102564",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 306,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 790
+    },
+    "ucl": {
+      "archived_pages": 28,
+      "catalog_tag": "1234",
+      "known_series_fixtures_without_verified_direction": 4,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 4,
+      "verified_directions": 0
+    },
+    "uel": {
+      "archived_pages": 47,
+      "catalog_tag": "101787",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 595
+    },
+    "uru1": {
+      "archived_pages": 42,
+      "catalog_tag": "105241",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 10
+    },
+    "uzb1": {
+      "archived_pages": 38,
+      "catalog_tag": "105247",
+      "known_series_fixtures_without_verified_direction": 0,
+      "missing_pages": 0,
+      "registered_bookmaker_fixtures": 0,
+      "season_fixture_ids_seen_on_available_series_pages": 0,
+      "verified_directions": 0
+    }
+  },
+  "coverage_gaps": [
+    {
+      "direction": "away",
+      "fixtures": 240,
+      "league": "bel1",
+      "market": "match_winner",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "draw",
+      "fixtures": 240,
+      "league": "bel1",
+      "market": "match_winner",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "home",
+      "fixtures": 240,
+      "league": "bel1",
+      "market": "match_winner",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "over",
+      "fixtures": 240,
+      "league": "bel1",
+      "market": "total_2_5",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "under",
+      "fixtures": 240,
+      "league": "bel1",
+      "market": "total_2_5",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "away",
+      "fixtures": 17,
+      "league": "nor",
+      "market": "match_winner",
+      "reason": "gamma_direction_missing",
+      "window": "both"
+    },
+    {
+      "direction": "away",
+      "fixtures": 88,
+      "league": "nor",
+      "market": "match_winner",
+      "reason": "no_registered_fixture_at_kickoff",
+      "window": "both"
+    },
+    {
+      "direction": "away",
+      "fixtures": 129,
+      "league": "nor",
+      "market": "match_winner",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "draw",
+      "fixtures": 17,
+      "league": "nor",
+      "market": "match_winner",
+      "reason": "gamma_direction_missing",
+      "window": "both"
+    },
+    {
+      "direction": "draw",
+      "fixtures": 88,
+      "league": "nor",
+      "market": "match_winner",
+      "reason": "no_registered_fixture_at_kickoff",
+      "window": "both"
+    },
+    {
+      "direction": "draw",
+      "fixtures": 129,
+      "league": "nor",
+      "market": "match_winner",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "home",
+      "fixtures": 16,
+      "league": "nor",
+      "market": "match_winner",
+      "reason": "gamma_direction_missing",
+      "window": "both"
+    },
+    {
+      "direction": "home",
+      "fixtures": 89,
+      "league": "nor",
+      "market": "match_winner",
+      "reason": "no_registered_fixture_at_kickoff",
+      "window": "both"
+    },
+    {
+      "direction": "home",
+      "fixtures": 129,
+      "league": "nor",
+      "market": "match_winner",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "over",
+      "fixtures": 16,
+      "league": "nor",
+      "market": "total_2_5",
+      "reason": "bet365_close_incomplete",
+      "window": "both"
+    },
+    {
+      "direction": "over",
+      "fixtures": 5,
+      "league": "nor",
+      "market": "total_2_5",
+      "reason": "gamma_direction_missing",
+      "window": "both"
+    },
+    {
+      "direction": "over",
+      "fixtures": 84,
+      "league": "nor",
+      "market": "total_2_5",
+      "reason": "no_registered_fixture_at_kickoff",
+      "window": "both"
+    },
+    {
+      "direction": "over",
+      "fixtures": 129,
+      "league": "nor",
+      "market": "total_2_5",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "under",
+      "fixtures": 16,
+      "league": "nor",
+      "market": "total_2_5",
+      "reason": "bet365_close_incomplete",
+      "window": "both"
+    },
+    {
+      "direction": "under",
+      "fixtures": 5,
+      "league": "nor",
+      "market": "total_2_5",
+      "reason": "gamma_direction_missing",
+      "window": "both"
+    },
+    {
+      "direction": "under",
+      "fixtures": 84,
+      "league": "nor",
+      "market": "total_2_5",
+      "reason": "no_registered_fixture_at_kickoff",
+      "window": "both"
+    },
+    {
+      "direction": "under",
+      "fixtures": 129,
+      "league": "nor",
+      "market": "total_2_5",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "away",
+      "fixtures": 2,
+      "league": "por",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "direction": "away",
+      "fixtures": 2,
+      "league": "por",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "direction": "away",
+      "fixtures": 4,
+      "league": "por",
+      "market": "match_winner",
+      "reason": "no_registered_fixture_at_kickoff",
+      "window": "both"
+    },
+    {
+      "direction": "away",
+      "fixtures": 26,
+      "league": "por",
+      "market": "match_winner",
+      "reason": "ordered_teams_unmatched",
+      "window": "both"
+    },
+    {
+      "direction": "away",
+      "fixtures": 147,
+      "league": "por",
+      "market": "match_winner",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "draw",
+      "fixtures": 2,
+      "league": "por",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "direction": "draw",
+      "fixtures": 2,
+      "league": "por",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "direction": "draw",
+      "fixtures": 4,
+      "league": "por",
+      "market": "match_winner",
+      "reason": "no_registered_fixture_at_kickoff",
+      "window": "both"
+    },
+    {
+      "direction": "draw",
+      "fixtures": 26,
+      "league": "por",
+      "market": "match_winner",
+      "reason": "ordered_teams_unmatched",
+      "window": "both"
+    },
+    {
+      "direction": "draw",
+      "fixtures": 147,
+      "league": "por",
+      "market": "match_winner",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "home",
+      "fixtures": 2,
+      "league": "por",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "direction": "home",
+      "fixtures": 2,
+      "league": "por",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "direction": "home",
+      "fixtures": 4,
+      "league": "por",
+      "market": "match_winner",
+      "reason": "no_registered_fixture_at_kickoff",
+      "window": "both"
+    },
+    {
+      "direction": "home",
+      "fixtures": 26,
+      "league": "por",
+      "market": "match_winner",
+      "reason": "ordered_teams_unmatched",
+      "window": "both"
+    },
+    {
+      "direction": "home",
+      "fixtures": 147,
+      "league": "por",
+      "market": "match_winner",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "over",
+      "fixtures": 38,
+      "league": "por",
+      "market": "total_2_5",
+      "reason": "gamma_direction_missing",
+      "window": "both"
+    },
+    {
+      "direction": "over",
+      "fixtures": 2,
+      "league": "por",
+      "market": "total_2_5",
+      "reason": "no_registered_fixture_at_kickoff",
+      "window": "both"
+    },
+    {
+      "direction": "over",
+      "fixtures": 17,
+      "league": "por",
+      "market": "total_2_5",
+      "reason": "ordered_teams_unmatched",
+      "window": "both"
+    },
+    {
+      "direction": "over",
+      "fixtures": 147,
+      "league": "por",
+      "market": "total_2_5",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "under",
+      "fixtures": 38,
+      "league": "por",
+      "market": "total_2_5",
+      "reason": "gamma_direction_missing",
+      "window": "both"
+    },
+    {
+      "direction": "under",
+      "fixtures": 2,
+      "league": "por",
+      "market": "total_2_5",
+      "reason": "no_registered_fixture_at_kickoff",
+      "window": "both"
+    },
+    {
+      "direction": "under",
+      "fixtures": 17,
+      "league": "por",
+      "market": "total_2_5",
+      "reason": "ordered_teams_unmatched",
+      "window": "both"
+    },
+    {
+      "direction": "under",
+      "fixtures": 147,
+      "league": "por",
+      "market": "total_2_5",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "away",
+      "fixtures": 32,
+      "league": "scop",
+      "market": "match_winner",
+      "reason": "no_registered_fixture_at_kickoff",
+      "window": "both"
+    },
+    {
+      "direction": "away",
+      "fixtures": 4,
+      "league": "scop",
+      "market": "match_winner",
+      "reason": "ordered_teams_unmatched",
+      "window": "both"
+    },
+    {
+      "direction": "away",
+      "fixtures": 93,
+      "league": "scop",
+      "market": "match_winner",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "draw",
+      "fixtures": 32,
+      "league": "scop",
+      "market": "match_winner",
+      "reason": "no_registered_fixture_at_kickoff",
+      "window": "both"
+    },
+    {
+      "direction": "draw",
+      "fixtures": 4,
+      "league": "scop",
+      "market": "match_winner",
+      "reason": "ordered_teams_unmatched",
+      "window": "both"
+    },
+    {
+      "direction": "draw",
+      "fixtures": 93,
+      "league": "scop",
+      "market": "match_winner",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "home",
+      "fixtures": 32,
+      "league": "scop",
+      "market": "match_winner",
+      "reason": "no_registered_fixture_at_kickoff",
+      "window": "both"
+    },
+    {
+      "direction": "home",
+      "fixtures": 4,
+      "league": "scop",
+      "market": "match_winner",
+      "reason": "ordered_teams_unmatched",
+      "window": "both"
+    },
+    {
+      "direction": "home",
+      "fixtures": 93,
+      "league": "scop",
+      "market": "match_winner",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "over",
+      "fixtures": 24,
+      "league": "scop",
+      "market": "total_2_5",
+      "reason": "gamma_direction_missing",
+      "window": "both"
+    },
+    {
+      "direction": "over",
+      "fixtures": 32,
+      "league": "scop",
+      "market": "total_2_5",
+      "reason": "no_registered_fixture_at_kickoff",
+      "window": "both"
+    },
+    {
+      "direction": "over",
+      "fixtures": 4,
+      "league": "scop",
+      "market": "total_2_5",
+      "reason": "ordered_teams_unmatched",
+      "window": "both"
+    },
+    {
+      "direction": "over",
+      "fixtures": 93,
+      "league": "scop",
+      "market": "total_2_5",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "under",
+      "fixtures": 24,
+      "league": "scop",
+      "market": "total_2_5",
+      "reason": "gamma_direction_missing",
+      "window": "both"
+    },
+    {
+      "direction": "under",
+      "fixtures": 32,
+      "league": "scop",
+      "market": "total_2_5",
+      "reason": "no_registered_fixture_at_kickoff",
+      "window": "both"
+    },
+    {
+      "direction": "under",
+      "fixtures": 4,
+      "league": "scop",
+      "market": "total_2_5",
+      "reason": "ordered_teams_unmatched",
+      "window": "both"
+    },
+    {
+      "direction": "under",
+      "fixtures": 93,
+      "league": "scop",
+      "market": "total_2_5",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "away",
+      "fixtures": 2,
+      "league": "tur",
+      "market": "match_winner",
+      "reason": "no_registered_fixture_at_kickoff",
+      "window": "both"
+    },
+    {
+      "direction": "away",
+      "fixtures": 146,
+      "league": "tur",
+      "market": "match_winner",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "draw",
+      "fixtures": 2,
+      "league": "tur",
+      "market": "match_winner",
+      "reason": "no_registered_fixture_at_kickoff",
+      "window": "both"
+    },
+    {
+      "direction": "draw",
+      "fixtures": 146,
+      "league": "tur",
+      "market": "match_winner",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "home",
+      "fixtures": 2,
+      "league": "tur",
+      "market": "match_winner",
+      "reason": "no_registered_fixture_at_kickoff",
+      "window": "both"
+    },
+    {
+      "direction": "home",
+      "fixtures": 146,
+      "league": "tur",
+      "market": "match_winner",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "over",
+      "fixtures": 10,
+      "league": "tur",
+      "market": "total_2_5",
+      "reason": "gamma_direction_missing",
+      "window": "both"
+    },
+    {
+      "direction": "over",
+      "fixtures": 1,
+      "league": "tur",
+      "market": "total_2_5",
+      "reason": "no_registered_fixture_at_kickoff",
+      "window": "both"
+    },
+    {
+      "direction": "over",
+      "fixtures": 146,
+      "league": "tur",
+      "market": "total_2_5",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    },
+    {
+      "direction": "under",
+      "fixtures": 10,
+      "league": "tur",
+      "market": "total_2_5",
+      "reason": "gamma_direction_missing",
+      "window": "both"
+    },
+    {
+      "direction": "under",
+      "fixtures": 1,
+      "league": "tur",
+      "market": "total_2_5",
+      "reason": "no_registered_fixture_at_kickoff",
+      "window": "both"
+    },
+    {
+      "direction": "under",
+      "fixtures": 146,
+      "league": "tur",
+      "market": "total_2_5",
+      "reason": "registered_fixture_without_exact_gamma_match",
+      "window": "both"
+    }
+  ],
+  "descriptive_only": true,
+  "differences": [
+    {
+      "absolute_gap_above_cost": 378,
+      "absolute_gap_above_cost_fraction": 0.3461538462,
+      "comparable_cost_proxy": 1092,
+      "directions": 1092,
+      "fixtures": 364,
+      "market": "match_winner",
+      "minutes_before_kickoff": 30,
+      "reference": "bet365_power",
+      "reference_above_cost": 173,
+      "reference_minus_polymarket": {
+        "mean": 3.47985e-05,
+        "mean_absolute": 0.0124180077,
+        "quantiles": {
+          "max": 0.0591311686,
+          "median": -0.0015239003,
+          "min": -0.0464547956,
+          "p10": -0.0184162336,
+          "p25": -0.0109935018,
+          "p75": 0.0102654192,
+          "p90": 0.0219025468
+        }
+      }
+    },
+    {
+      "absolute_gap_above_cost": 367,
+      "absolute_gap_above_cost_fraction": 0.3360805861,
+      "comparable_cost_proxy": 1092,
+      "directions": 1092,
+      "fixtures": 364,
+      "market": "match_winner",
+      "minutes_before_kickoff": 30,
+      "reference": "average_proportional",
+      "reference_above_cost": 225,
+      "reference_minus_polymarket": {
+        "mean": 3.47985e-05,
+        "mean_absolute": 0.0117364682,
+        "quantiles": {
+          "max": 0.0427613487,
+          "median": 0.0007784559,
+          "min": -0.0505749139,
+          "p10": -0.0203255141,
+          "p25": -0.0076101574,
+          "p75": 0.0111345882,
+          "p90": 0.0183942693
+        }
+      }
+    },
+    {
+      "absolute_gap_above_cost": 150,
+      "absolute_gap_above_cost_fraction": 0.206043956,
+      "comparable_cost_proxy": 728,
+      "directions": 728,
+      "fixtures": 364,
+      "market": "total_2_5",
+      "minutes_before_kickoff": 30,
+      "reference": "bet365_power",
+      "reference_above_cost": 75,
+      "reference_minus_polymarket": {
+        "mean": 0.0,
+        "mean_absolute": 0.0111431706,
+        "quantiles": {
+          "max": 0.0877736093,
+          "median": 0.0,
+          "min": -0.0877736093,
+          "p10": -0.0174959753,
+          "p25": -0.0079938422,
+          "p75": 0.0079938422,
+          "p90": 0.0174959753
+        }
+      }
+    },
+    {
+      "absolute_gap_above_cost": 88,
+      "absolute_gap_above_cost_fraction": 0.1208791209,
+      "comparable_cost_proxy": 728,
+      "directions": 728,
+      "fixtures": 364,
+      "market": "total_2_5",
+      "minutes_before_kickoff": 30,
+      "reference": "average_proportional",
+      "reference_above_cost": 44,
+      "reference_minus_polymarket": {
+        "mean": 0.0,
+        "mean_absolute": 0.0088882992,
+        "quantiles": {
+          "max": 0.0477027027,
+          "median": 0.0,
+          "min": -0.0477027027,
+          "p10": -0.0137210385,
+          "p25": -0.0077156693,
+          "p75": 0.0077156693,
+          "p90": 0.0137210385
+        }
+      }
+    },
+    {
+      "absolute_gap_above_cost": 327,
+      "absolute_gap_above_cost_fraction": 0.2994505495,
+      "comparable_cost_proxy": 1092,
+      "directions": 1092,
+      "fixtures": 364,
+      "market": "match_winner",
+      "minutes_before_kickoff": 5,
+      "reference": "bet365_power",
+      "reference_above_cost": 143,
+      "reference_minus_polymarket": {
+        "mean": -0.0001822344,
+        "mean_absolute": 0.01122775,
+        "quantiles": {
+          "max": 0.0432968961,
+          "median": -0.0006631114,
+          "min": -0.0401383009,
+          "p10": -0.0175125877,
+          "p25": -0.0100662874,
+          "p75": 0.0099134669,
+          "p90": 0.0181701872
+        }
+      }
+    },
+    {
+      "absolute_gap_above_cost": 382,
+      "absolute_gap_above_cost_fraction": 0.3498168498,
+      "comparable_cost_proxy": 1092,
+      "directions": 1092,
+      "fixtures": 364,
+      "market": "match_winner",
+      "minutes_before_kickoff": 5,
+      "reference": "average_proportional",
+      "reference_above_cost": 234,
+      "reference_minus_polymarket": {
+        "mean": -0.0001822344,
+        "mean_absolute": 0.0122457008,
+        "quantiles": {
+          "max": 0.0328831525,
+          "median": 0.0006659288,
+          "min": -0.0513007247,
+          "p10": -0.0223582056,
+          "p25": -0.0079834234,
+          "p75": 0.0117853792,
+          "p90": 0.0186983287
+        }
+      }
+    },
+    {
+      "absolute_gap_above_cost": 91,
+      "absolute_gap_above_cost_fraction": 0.125,
+      "comparable_cost_proxy": 728,
+      "directions": 728,
+      "fixtures": 364,
+      "market": "total_2_5",
+      "minutes_before_kickoff": 5,
+      "reference": "bet365_power",
+      "reference_above_cost": 46,
+      "reference_minus_polymarket": {
+        "mean": 6.8681e-06,
+        "mean_absolute": 0.008751983,
+        "quantiles": {
+          "max": 0.0592248203,
+          "median": 0.0,
+          "min": -0.0592248203,
+          "p10": -0.0137772339,
+          "p25": -0.0065935829,
+          "p75": 0.0065000303,
+          "p90": 0.01377807
+        }
+      }
+    },
+    {
+      "absolute_gap_above_cost": 107,
+      "absolute_gap_above_cost_fraction": 0.146978022,
+      "comparable_cost_proxy": 728,
+      "directions": 728,
+      "fixtures": 364,
+      "market": "total_2_5",
+      "minutes_before_kickoff": 5,
+      "reference": "average_proportional",
+      "reference_above_cost": 53,
+      "reference_minus_polymarket": {
+        "mean": 6.8681e-06,
+        "mean_absolute": 0.00954437,
+        "quantiles": {
+          "max": 0.0477027027,
+          "median": 0.0,
+          "min": -0.0477027027,
+          "p10": -0.014234444,
+          "p25": -0.0087549084,
+          "p75": 0.0087549084,
+          "p90": 0.0141489362
+        }
+      }
+    }
+  ],
+  "endpoint_rejections": [
+    {
+      "body_sha256": "c41416270113dc211ff6b0879aff4ae832310fa87d072eb5be716ed4e21df1ee",
+      "endpoint": "events",
+      "receipt_sha256": "14e6b69bf8a3ac61066b06ea0ed3a359708f2a4bb42f4082fe7bc07716656a16",
+      "received_at": "2026-11-30T00:27:36.355319+00:00",
+      "status": 406
+    }
+  ],
+  "input_sha256": "9e10a2096adbc2d414d45873f5d6ea286a2e8ae6d2edb4fe8e45020fa1cfe049",
+  "joint": [
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "bet365_power": {
+          "draws": 10000,
+          "estimate": -1.897252102,
+          "interval_95": [
+            -4.6313393323,
+            1.2280065252
+          ],
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 19
+        },
+        "intercept": {
+          "draws": 10000,
+          "estimate": 0.1623821643,
+          "interval_95": [
+            0.0226472946,
+            0.3251438214
+          ],
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 19
+        },
+        "polymarket": {
+          "draws": 10000,
+          "estimate": 3.1622053908,
+          "interval_95": [
+            0.0130049991,
+            6.0552179914
+          ],
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 19
+        }
+      },
+      "directions": 1092,
+      "fit": "identified",
+      "fitted_rows": 1092,
+      "fixtures": 364,
+      "market": "match_winner",
+      "minutes_before_kickoff": 30,
+      "reference": "bet365_power"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "average_proportional": {
+          "estimate": -1.5849546766
+        },
+        "intercept": {
+          "estimate": 0.0106943805
+        },
+        "polymarket": {
+          "estimate": 2.6063314696
+        }
+      },
+      "directions": 1092,
+      "fit": "identified",
+      "fitted_rows": 1092,
+      "fixtures": 364,
+      "market": "match_winner",
+      "minutes_before_kickoff": 30,
+      "reference": "average_proportional"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "bet365_power": {
+          "draws": 10000,
+          "estimate": 2.6244838152,
+          "interval_95": [
+            -1.1091427835,
+            6.4108971133
+          ],
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 19
+        },
+        "intercept": {
+          "draws": 10000,
+          "estimate": 0.0,
+          "interval_95": [
+            0.0,
+            0.0
+          ],
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 19
+        },
+        "polymarket": {
+          "draws": 10000,
+          "estimate": -1.4811595107,
+          "interval_95": [
+            -5.7673041234,
+            2.8083001398
+          ],
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 19
+        }
+      },
+      "directions": 728,
+      "fit": "identified",
+      "fitted_rows": 728,
+      "fixtures": 364,
+      "market": "total_2_5",
+      "minutes_before_kickoff": 30,
+      "reference": "bet365_power"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "average_proportional": {
+          "estimate": 1.6238595567
+        },
+        "intercept": {
+          "estimate": 0.0
+        },
+        "polymarket": {
+          "estimate": -0.2332578416
+        }
+      },
+      "directions": 728,
+      "fit": "identified",
+      "fitted_rows": 728,
+      "fixtures": 364,
+      "market": "total_2_5",
+      "minutes_before_kickoff": 30,
+      "reference": "average_proportional"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "bet365_power": {
+          "draws": 10000,
+          "estimate": -1.447702394,
+          "interval_95": [
+            -4.4238471119,
+            1.8334083257
+          ],
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 19
+        },
+        "intercept": {
+          "draws": 10000,
+          "estimate": 0.1259037147,
+          "interval_95": [
+            -0.0122569546,
+            0.2792988176
+          ],
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 19
+        },
+        "polymarket": {
+          "draws": 10000,
+          "estimate": 2.6562514782,
+          "interval_95": [
+            -0.661290777,
+            5.7290843981
+          ],
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 19
+        }
+      },
+      "directions": 1092,
+      "fit": "identified",
+      "fitted_rows": 1092,
+      "fixtures": 364,
+      "market": "match_winner",
+      "minutes_before_kickoff": 5,
+      "reference": "bet365_power"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "average_proportional": {
+          "estimate": -0.0165460087
+        },
+        "intercept": {
+          "estimate": 0.0854462969
+        },
+        "polymarket": {
+          "estimate": 1.1539063972
+        }
+      },
+      "directions": 1092,
+      "fit": "identified",
+      "fitted_rows": 1092,
+      "fixtures": 364,
+      "market": "match_winner",
+      "minutes_before_kickoff": 5,
+      "reference": "average_proportional"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "bet365_power": {
+          "draws": 10000,
+          "estimate": 0.6785323412,
+          "interval_95": [
+            -2.9720930047,
+            4.9686968987
+          ],
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 19
+        },
+        "intercept": {
+          "draws": 10000,
+          "estimate": 1.65559e-05,
+          "interval_95": [
+            -0.0001324464,
+            0.0004415309
+          ],
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 19
+        },
+        "polymarket": {
+          "draws": 10000,
+          "estimate": 0.5901831699,
+          "interval_95": [
+            -4.2257605592,
+            4.7502072274
+          ],
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 19
+        }
+      },
+      "directions": 728,
+      "fit": "identified",
+      "fitted_rows": 728,
+      "fixtures": 364,
+      "market": "total_2_5",
+      "minutes_before_kickoff": 5,
+      "reference": "bet365_power"
+    },
+    {
+      "boundary_rows": 0,
+      "coefficients": {
+        "average_proportional": {
+          "estimate": -4.1501420342
+        },
+        "intercept": {
+          "estimate": 0.0001467855
+        },
+        "polymarket": {
+          "estimate": 5.0321409486
+        }
+      },
+      "directions": 728,
+      "fit": "identified",
+      "fitted_rows": 728,
+      "fixtures": 364,
+      "market": "total_2_5",
+      "minutes_before_kickoff": 5,
+      "reference": "average_proportional"
+    }
+  ],
+  "mechanical": [
+    {
+      "directions": 1092,
+      "fixtures": 364,
+      "market": "match_winner",
+      "minutes_before_kickoff": 30,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.2686897181,
+          0.0564804089
+        ],
+        "mean": -0.1205261711,
+        "n": 173,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 19
+      },
+      "reference": "bet365_power",
+      "selected_directions": 173,
+      "selected_fixtures": 172
+    },
+    {
+      "directions": 1092,
+      "fixtures": 364,
+      "market": "match_winner",
+      "minutes_before_kickoff": 30,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.641367857,
+          -0.1935207696
+        ],
+        "mean": -0.4194708123,
+        "n": 225,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 19
+      },
+      "reference": "average_proportional",
+      "selected_directions": 225,
+      "selected_fixtures": 179
+    },
+    {
+      "directions": 728,
+      "fixtures": 364,
+      "market": "total_2_5",
+      "minutes_before_kickoff": 30,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.1220807702,
+          0.2194804215
+        ],
+        "mean": 0.0586813193,
+        "n": 75,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 18
+      },
+      "reference": "bet365_power",
+      "selected_directions": 75,
+      "selected_fixtures": 75
+    },
+    {
+      "directions": 728,
+      "fixtures": 364,
+      "market": "total_2_5",
+      "minutes_before_kickoff": 30,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.4766990532,
+          0.4129544642
+        ],
+        "mean": -0.0450745235,
+        "n": 44,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 17
+      },
+      "reference": "average_proportional",
+      "selected_directions": 44,
+      "selected_fixtures": 44
+    },
+    {
+      "directions": 1092,
+      "fixtures": 364,
+      "market": "match_winner",
+      "minutes_before_kickoff": 5,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.309765336,
+          -0.0020189699
+        ],
+        "mean": -0.1729903907,
+        "n": 143,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 19
+      },
+      "reference": "bet365_power",
+      "selected_directions": 143,
+      "selected_fixtures": 142
+    },
+    {
+      "directions": 1092,
+      "fixtures": 364,
+      "market": "match_winner",
+      "minutes_before_kickoff": 5,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.6369024531,
+          -0.2366672822
+        ],
+        "mean": -0.4482142482,
+        "n": 234,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 19
+      },
+      "reference": "average_proportional",
+      "selected_directions": 234,
+      "selected_fixtures": 184
+    },
+    {
+      "directions": 728,
+      "fixtures": 364,
+      "market": "total_2_5",
+      "minutes_before_kickoff": 5,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.3080540475,
+          0.1087779019
+        ],
+        "mean": -0.1062418486,
+        "n": 46,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 18
+      },
+      "reference": "bet365_power",
+      "selected_directions": 46,
+      "selected_fixtures": 46
+    },
+    {
+      "directions": 728,
+      "fixtures": 364,
+      "market": "total_2_5",
+      "minutes_before_kickoff": 5,
+      "proxy_unit_net_return": {
+        "draws": 10000,
+        "interval_95": [
+          -0.8711638885,
+          -0.1691172398
+        ],
+        "mean": -0.540187042,
+        "n": 53,
+        "status": "estimated",
+        "valid_draws": 10000,
+        "weeks": 18
+      },
+      "reference": "average_proportional",
+      "selected_directions": 53,
+      "selected_fixtures": 53
+    }
+  ],
+  "minimum_weeks": 8,
+  "observed_five_league_fixtures": 597,
+  "opt8_decision_on_observed_data": "withdraw_opt8",
+  "price_gaps": [
+    {
+      "count": 2,
+      "direction": "away",
+      "league": "bkligend",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 2,
+      "direction": "away",
+      "league": "bkligend",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 2,
+      "direction": "home",
+      "league": "bkligend",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 2,
+      "direction": "home",
+      "league": "bkligend",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 4,
+      "direction": "away",
+      "league": "bkseriea",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 4,
+      "direction": "away",
+      "league": "bkseriea",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 4,
+      "direction": "home",
+      "league": "bkseriea",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 4,
+      "direction": "home",
+      "league": "bkseriea",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "away",
+      "league": "bkvtb",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "away",
+      "league": "bkvtb",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "home",
+      "league": "bkvtb",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "home",
+      "league": "bkvtb",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 2,
+      "direction": "away",
+      "league": "bra",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 2,
+      "direction": "away",
+      "league": "bra",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 2,
+      "direction": "draw",
+      "league": "bra",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 2,
+      "direction": "draw",
+      "league": "bra",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 2,
+      "direction": "home",
+      "league": "bra",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 2,
+      "direction": "home",
+      "league": "bra",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 3,
+      "direction": "over",
+      "league": "bra",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 3,
+      "direction": "over",
+      "league": "bra",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 3,
+      "direction": "under",
+      "league": "bra",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 3,
+      "direction": "under",
+      "league": "bra",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 4,
+      "direction": "away",
+      "league": "elc",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 4,
+      "direction": "away",
+      "league": "elc",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 4,
+      "direction": "draw",
+      "league": "elc",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 4,
+      "direction": "draw",
+      "league": "elc",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 4,
+      "direction": "home",
+      "league": "elc",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 4,
+      "direction": "home",
+      "league": "elc",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 3,
+      "direction": "over",
+      "league": "elc",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 3,
+      "direction": "over",
+      "league": "elc",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 3,
+      "direction": "under",
+      "league": "elc",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 3,
+      "direction": "under",
+      "league": "elc",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "away",
+      "league": "euroleague",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "away",
+      "league": "euroleague",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "home",
+      "league": "euroleague",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "home",
+      "league": "euroleague",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "away",
+      "league": "fl1",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "away",
+      "league": "fl1",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "draw",
+      "league": "fl1",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "draw",
+      "league": "fl1",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "home",
+      "league": "fl1",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "home",
+      "league": "fl1",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "over",
+      "league": "fl1",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "over",
+      "league": "fl1",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "under",
+      "league": "fl1",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "under",
+      "league": "fl1",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "away",
+      "league": "lal",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "away",
+      "league": "lal",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "draw",
+      "league": "lal",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "draw",
+      "league": "lal",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "home",
+      "league": "lal",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "home",
+      "league": "lal",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "over",
+      "league": "lal",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "over",
+      "league": "lal",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 1,
+      "direction": "under",
+      "league": "lal",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "under",
+      "league": "lal",
+      "market": "total_2_5",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 2,
+      "direction": "away",
+      "league": "nba",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "away",
+      "league": "nba",
+      "market": "basketball_moneyline",
+      "reason": "window_has_no_quote_within_five_minutes",
+      "window": "30"
+    },
+    {
+      "count": 2,
+      "direction": "away",
+      "league": "nba",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 2,
+      "direction": "home",
+      "league": "nba",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 1,
+      "direction": "home",
+      "league": "nba",
+      "market": "basketball_moneyline",
+      "reason": "window_has_no_quote_within_five_minutes",
+      "window": "30"
+    },
+    {
+      "count": 2,
+      "direction": "home",
+      "league": "nba",
+      "market": "basketball_moneyline",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 2,
+      "direction": "away",
+      "league": "por",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 2,
+      "direction": "away",
+      "league": "por",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 2,
+      "direction": "draw",
+      "league": "por",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 2,
+      "direction": "draw",
+      "league": "por",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    },
+    {
+      "count": 2,
+      "direction": "home",
+      "league": "por",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "30"
+    },
+    {
+      "count": 2,
+      "direction": "home",
+      "league": "por",
+      "market": "match_winner",
+      "reason": "official_history_empty",
+      "window": "5"
+    }
+  ],
+  "registered_bookmaker_fixtures": 1195,
+  "strict_intersection_directions": 1820,
+  "strict_intersection_fixtures": 364,
+  "study": "opt12",
+  "supported_market_windows": []
+}

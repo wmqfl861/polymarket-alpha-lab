@@ -5235,3 +5235,11 @@ OD-AI、OD-AJ、OD-AK 按本轮审核建议办理，OD-M 由机主自行处理�
 > OD-AI、OD-AJ、OD-AK 按推荐办，OD-M 我自己操作
 
 前三项从此按机主的明确答复执行。OD-M 的 GitHub 规则由机主办理。
+
+### 92.2 11 月 30 日运行与回看
+
+经验证并运行的源码提交为 `94a046f45a1a13b8934146c9736f137a49f9cf14`。固定时刻采集、欧洲研究与运行连接的现场回执见 [FX-63 运行读回](docs/paper-sim/research/fx63-20261130/production-readback.json)。FX-62 新旧评分、FX-48 原生和离线分项、OPT-5 五联赛候选和容量读数均可逐项复算。[评分分解](docs/paper-sim/research/phase-zero-20261128/fx62/README.md) · [运行层专项](docs/paper-sim/design/fx-48/2026-11-30-source-runtime-regressions.json) · [离线候选](docs/paper-sim/research/phase-zero-20261128/opt5/README.md) · [容量登记](docs/paper-sim/design/fx-64/retention-20261130.md)
+
+两项市场回看于 2026-11-29 22:57 UTC 登记。OPT-13 前半季选出 6 个价位档，后半季达到前向候选标准的有 0 个。OPT-12 在 364 场严格交集上，四组比较达到付费来源建议标准的有 0 组。按事前登记撤下 OPT-8。冻结了研究库收妥时间截至 2026-11-30 00:39:45 UTC 的逐方向输入，包含 `/events` 的 HTTP 406 回执及可见目录缺口。两项结论均用于描述。[数据、四表与复算命令](docs/paper-sim/research/market-self-check-20261130/README.md)
+
+两个完整 UTC 周从 2026-11-30 和 2026-12-07 开始。既有研究定时器在各周结束后生成新旧口径封存；第二周结果引用第一周的快照摘要。12 月 14 日从同一研究库读回两周并向机主汇报。[归档和读回命令](docs/paper-sim/research/fx63-20261130/README.md)

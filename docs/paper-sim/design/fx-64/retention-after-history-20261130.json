@@ -1,0 +1,43 @@
+{
+  "as_of_utc": "2026-11-30T00:48:57.752116+00:00",
+  "hours": 24,
+  "paper_books": {
+    "available_divided_by_daily_stored_payload_days": 489.2,
+    "disk": {
+      "available_bytes": 49153220608,
+      "capacity_bytes": 83955572736
+    },
+    "logical_bytes": 611716877,
+    "new_logical_bytes_24h": 336045931,
+    "new_objects_24h": 3525,
+    "new_stored_payload_bytes_24h": 100476128,
+    "objects": 7125,
+    "stored_payload_bytes": 184251130,
+    "table_including_toast_indexes_bytes": 196435968
+  },
+  "research_snapshots": {
+    "available_divided_by_daily_stored_payload_days": 41.54,
+    "disk": {
+      "available_bytes": 19324039168,
+      "capacity_bytes": 207929917440
+    },
+    "logical_bytes": 3260281100,
+    "new_logical_bytes_24h": 1520440190,
+    "new_objects_24h": 48137,
+    "new_stored_payload_bytes_24h": 465225760,
+    "objects": 67510,
+    "sealed_windows": 840,
+    "stored_payload_bytes": 917641115,
+    "table_including_toast_indexes_bytes": 991559680,
+    "verified_window_objects": {
+      "available_divided_by_daily_stored_payload_days": 309.71,
+      "logical_bytes": 387318698,
+      "new_logical_bytes_24h": 198730677,
+      "new_objects_24h": 2783,
+      "new_stored_payload_bytes_24h": 62394780,
+      "objects": 5524,
+      "stored_payload_bytes": 124598693
+    }
+  },
+  "shared_filesystem": false
+}
