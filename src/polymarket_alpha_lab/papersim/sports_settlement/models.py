@@ -8,7 +8,7 @@ from ..basketball_study.models import (
     eurocl_fixture,
     normal_tail,
 )
-from ..basketball_study import nba_ratings as ratings
+from ..basketball_scan import nba as ratings
 from polymarket_alpha_lab.papersim import nba_model
 from statistics import median
 
