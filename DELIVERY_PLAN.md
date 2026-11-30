@@ -5236,6 +5236,10 @@ OD-AI、OD-AJ、OD-AK 按本轮审核建议办理，OD-M 由机主自行处理�
 
 前三项从此按机主的明确答复执行。OD-M 的 GitHub 规则由机主办理。
 
+2026-11-30 01:16 UTC，在读到 OPT-12 的四组比较结果后，机主就实时赔率来源单独回复。
+
+> 继续使用免费来源
+
 ### 92.2 11 月 30 日运行与回看
 
 经验证并运行的源码提交为 `94a046f45a1a13b8934146c9736f137a49f9cf14`。固定时刻采集、欧洲研究与运行连接的现场回执见 [FX-63 运行读回](docs/paper-sim/research/fx63-20261130/production-readback.json)。FX-62 新旧评分、FX-48 原生和离线分项、OPT-5 五联赛候选和容量读数均可逐项复算。[评分分解](docs/paper-sim/research/phase-zero-20261128/fx62/README.md) · [运行层专项](docs/paper-sim/design/fx-48/2026-11-30-source-runtime-regressions.json) · [离线候选](docs/paper-sim/research/phase-zero-20261128/opt5/README.md) · [容量登记](docs/paper-sim/design/fx-64/retention-20261130.md)
