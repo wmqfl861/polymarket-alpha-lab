@@ -14,6 +14,7 @@
 
 | 工作 | 已有证据 | 待完成 |
 | --- | --- | --- |
+| 新闻迭代与前向判定 | 机主的自动迭代需求原话见第 93 节。五联赛阵容情景对球队基线的判定已在 11 月 30 日登记。[前向登记](docs/paper-sim/research/news-forward-fx67-20261130/registration.md) | 登记后至少 300 场，最晚 2027-03-15 报告。苏超新闻测量按 OD-AL 的授权范围办理。 |
 | 优化线第一阶段 | [第一阶段交接书](docs/handoffs/2026-11-19-optimizer-phase1.md)已合入。NBA v2 唯一一次正式运行完成 4,811 个试验，终态为没有更好的。 | 第二阶段依赖 M2 切换后的真实扫描和连续周报。 |
 | M2 | FX-47、FX-40 已在主线。B1 和定时取价在隔离原生库读回同一份盘口时效登记。D1 两条运行命令已拒绝类型错误的授权字段，冻结模块 80 项用例通过。[时效登记](docs/paper-sim/design/fx-44/2026-11-26-book-age-registration.json) · [D1 回执](docs/paper-sim/design/fx-44/2026-11-26-d1-authorization-and-execution.json) | 四个历史案例完整原件为 0/4，合格并跑日为 0/7。冻结旧侧待接按登记方案验证过的隔离执行器，正式项目实例及自然 D1 调度待定位。FX-44 生效时须封存当时实际的旧队列成员。标准 F 从真实切换日期起算 30 天。[现场清点](docs/paper-sim/design/fx-44/2026-11-26-book-age-policy-custody.json) |
 | 足篮运行层 | FX-50 已接管 33 张业务表。11 月 29 日修复足篮盘口读取后，七个原定时器均在 `main` 提交 `63ceddf8` 上自然运行成功，七项业务结果都已在库里核实。运行层的 136 个既有回归用例中，134 项通过、2 项按原环境条件跳过。[数据库接管](docs/paper-sim/design/fx-50/2026-11-29-production-baseline.json) · [七项业务读回](docs/paper-sim/design/fx-48/2026-11-29-retained-quote-natural-jobs.json) · [运行层回归](docs/paper-sim/design/fx-48/2026-11-29-retained-quote-runtime-suite.json) | 同一运行提交的离线全量 44,601 项通过、546 项跳过，原生全量 45,054 项通过、93 项跳过。两套各收集 45,147 项，失败与错误均为 0。[两套回执](docs/paper-sim/design/fx-48/full-tests-63ceddf8.json) · [离线运行器原件](docs/paper-sim/design/fx-48/full-tests-63ceddf8-offline-original.json)。此前版本的原生全量有 1 项因隔离检出缺少历史输入而失败，补齐后同一用例通过。[原报告](docs/paper-sim/design/fx-48/full-tests-04bd76b7.json) · [缺件与补齐后的对照](docs/paper-sim/design/fx-48/2026-11-29-basketball-scan-archive-input.json) |
@@ -5249,3 +5250,26 @@ FX-64 已登记运行库盘口和研究库窗口原件的占用、日增量与�
 两个完整 UTC 周从 2026-11-30 和 2026-12-07 开始。既有研究定时器在各周结束后生成新旧口径封存；第二周结果引用第一周的快照摘要。12 月 14 日从同一研究库读回两周并向机主汇报。[归档和读回命令](docs/paper-sim/research/fx63-20261130/README.md)
 
 2026-11-30 两套全量在已部署的 `94a046f45a1a13b8934146c9736f137a49f9cf14` 上各收集 45,302 项。离线 44,719 项通过、583 项跳过，原生 PostgreSQL 18.6 环境 45,209 项通过、93 项跳过。两组均为 0 失败、0 错误，pytest 和运行器退出码均为 0。七份测试文件随提交 `8704abf8d79feb5bf77223a19ac9b600d333722d` 发布。[全量测试与 UTC 起止时间](docs/paper-sim/research/phase-zero-20261128/full-tests-94a046f4/README.md) · [测试原件与 SHA-256](docs/paper-sim/research/phase-zero-20261128/full-tests-94a046f4/summary.json)
+
+
+## 93. 11 月 30 日下午的测试修复与新闻研究
+
+机主关于新闻和模型迭代的原话（时间未留存）如下。
+
+> 你是否加入了自动优化的迭代功能，我需要codex会帮助项目自动迭代模型，阅读数据和新闻，来优化模型。
+
+新闻迭代从 `2f1c3926` 到 `3c078d5a` 的四个提交在部署时跑了 195 项相关用例。11 月 30 日下午审计发现数据库铁律守卫失败，三个新测试模块在无驱动环境收集失败。FX-65 修复提交为 `144357b5b897be64aaedffe60d3e235f72290a32`。该提交已启动离线和原生两个完整测点。铁律守卫 19 项通过。受影响的三个文件无驱动时 34 通过、1 跳过，有驱动时 35 通过。唯一需要驱动的用例 `test_native_driver_failure_is_redacted` 检查原生驱动异常的脱敏。[守卫及三个测试文件原件](docs/paper-sim/research/fx65-20261130/targeted/)
+
+11 月 30 日下午交接包合并提交为 `dcca17461b7e2513f456b69057dbaac38e921d87`。FX-67 的事前登记位于 `91835a54de838ea7bb69ebeadffb018dcea7cdcb`。独立研究卷的分项清点、可核实的离线测试临时目录清理及水位已登记。[交接包](docs/handoffs/2026-11-30-followup-review/README.md) · [FX-67 前向判定](docs/paper-sim/research/news-forward-fx67-20261130/registration.md) · [FX-64 分项与清理回执](docs/paper-sim/research/fx64-followup-20261130/README.md)
+
+### 93.1 本轮决定
+
+2026-11-30 08:48 UTC，已将五项依照交接包原文一并提交机主，并附研究卷分类、清理后水位及 OD-AL 根规则候选句。[五项原文](docs/handoffs/2026-11-30-followup-review/04-local-agent-prompt.md)
+
+| 项目 | 该时点的办理依据 |
+| --- | --- |
+| OD-AL 定时账户、每日上限、发送范围及根规则文字 | owner 尚未答复。待机主明确授权账户用途、次数和内容后才可开展 OPT-14。 |
+| OD-AN 研究卷处置 | owner 尚未答复。已清理本项目可验证的离线临时目录，清理后可用 9.37%。 |
+| OD-M 分支规则 | 本轮 owner 尚未答复。上轮机主原话见 §92.1，仓库设置由机主操作。 |
+| OD-AM 新闻用途与前向判定 | owner 未另行答复，按常设指示办理。程序计算三条轨道，结束 Codex 的每日候选选择；苏超四周测量另受 OD-AL 约束。 |
+| OD-AO 回放台开发集与候选台账 | owner 未另行答复，按常设指示办理。先登记已有两项，再按开发集门槛决定是否进行一次留出季检验。 |

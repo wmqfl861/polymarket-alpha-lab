@@ -1,0 +1,4 @@
+..............s....................                                      [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_papersim_news_iteration_nba.py:287: Exercises the native PostgreSQL driver's OperationalError
+34 passed, 1 skipped in 5.76s

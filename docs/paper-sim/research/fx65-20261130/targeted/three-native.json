@@ -1,0 +1,11 @@
+{
+  "profile": "three-native",
+  "start_utc": "2026-11-30T08:34:45.606170+00:00",
+  "end_utc": "2026-11-30T08:34:51.947412+00:00",
+  "python": "3.12.3",
+  "pytest": "9.1.1",
+  "driver_installed": true,
+  "exit_code": 0,
+  "pytest_summary": "35 passed in 5.52s",
+  "log_sha256": "ff68999d35f70387838395def4c0ebd0f533c10c1ad0a1cfa053871f55e681d0"
+}

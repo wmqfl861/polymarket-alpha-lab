@@ -1,0 +1,11 @@
+{
+  "profile": "guard-offline",
+  "start_utc": "2026-11-30T08:34:45.534417+00:00",
+  "end_utc": "2026-11-30T08:35:36.117186+00:00",
+  "python": "3.12.3",
+  "pytest": "9.1.1",
+  "driver_installed": false,
+  "exit_code": 0,
+  "pytest_summary": "19 passed in 47.05s",
+  "log_sha256": "fa0b33f822c5333a46d7f998bc411c2d23af565ff0d51ffa244a8d5c94c0674e"
+}
