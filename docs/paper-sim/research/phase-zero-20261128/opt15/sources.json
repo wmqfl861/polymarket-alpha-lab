@@ -1,0 +1,111 @@
+{
+  "calendar-bel1-2023-2024": {
+    "bytes": 775092,
+    "receipt_sha256": "a6f93fe27f025fcde1fb183a5661b0655d0b7203964c318ec18472446072d139",
+    "received_at": "2026-11-29T23:45:50.920403+00:00",
+    "sha256": "784754e975626d47da3a09faa4660348e11b0764e647c91ac74a9b546ffb3694",
+    "url": "https://www.fotmob.com/api/data/leagues?id=40&season=2023%2F2024"
+  },
+  "calendar-bel1-2024-2025": {
+    "bytes": 780029,
+    "receipt_sha256": "2951178200979378ccc2e179d540c62a597bbbec7e8b4a17d3f7df4eeabeca77",
+    "received_at": "2026-11-28T07:15:37.278507+00:00",
+    "sha256": "9467c7eb13ac3589c38a07c50c1663fc73673a64273391f1acce05fabb5da4bf",
+    "url": "https://www.fotmob.com/api/data/leagues?id=40&season=2024%2F2025"
+  },
+  "calendar-nor-2023": {
+    "bytes": 618449,
+    "receipt_sha256": "138b8161b6196cd9f7cb082d3792c84e7d6f2e2cd13cfdb73c3f62d8a1538d35",
+    "received_at": "2026-11-29T23:45:51.476454+00:00",
+    "sha256": "d413af3ebfaf5db59d1c7f2bdc7b4405cfbf874f5884c77a875f438f93085235",
+    "url": "https://www.fotmob.com/api/data/leagues?id=59&season=2023"
+  },
+  "calendar-nor-2024": {
+    "bytes": 623847,
+    "receipt_sha256": "c5c541f4cc00bcc207552b5dedae5e4abdd5ca1b7c2fc4370a91513b0c190a63",
+    "received_at": "2026-11-28T07:15:37.568156+00:00",
+    "sha256": "c73b2ced024ef33f22cdc36a19d161cd5c9b1f9b4a660528cb988ab356e4b309",
+    "url": "https://www.fotmob.com/api/data/leagues?id=59&season=2024"
+  },
+  "calendar-por-2023-2024": {
+    "bytes": 743715,
+    "receipt_sha256": "653eeae071beb853356d3f95cdbedfff528087f6f9904ea0cd6e4ad5c549bec2",
+    "received_at": "2026-11-29T23:45:48.965412+00:00",
+    "sha256": "a7fc3d7b9a67e3dde226f21881d55588560bc98b381d34c717e40d2aab1e3074",
+    "url": "https://www.fotmob.com/api/data/leagues?id=61&season=2023%2F2024"
+  },
+  "calendar-por-2024-2025": {
+    "bytes": 748597,
+    "receipt_sha256": "5b2d833f3ddb7a3cd212da32a2235d966fe2145e58a43320fc9956e6adc85c65",
+    "received_at": "2026-11-28T07:15:36.945290+00:00",
+    "sha256": "44997e956bef2c4a1f29c28f200f5e24d2172a2fcbfae72286320c383a5f9d68",
+    "url": "https://www.fotmob.com/api/data/leagues?id=61&season=2024%2F2025"
+  },
+  "calendar-scop-2023-2024": {
+    "bytes": 606009,
+    "receipt_sha256": "836fcd31882f3d5ba91f63249fb83f7c8cb74aa43d917a3a9de4be8d7c7184da",
+    "received_at": "2026-11-29T23:45:49.510547+00:00",
+    "sha256": "e765ba33ae7eb335bb41ef7d03d86811504388ee4f0a6cbeedb8aed0c66f5d8e",
+    "url": "https://www.fotmob.com/api/data/leagues?id=64&season=2023%2F2024"
+  },
+  "calendar-scop-2024-2025": {
+    "bytes": 609921,
+    "receipt_sha256": "c2711227d3662209d9900331b7b818f9bb7cfccfbf88b855f5ae64b6771b3bf1",
+    "received_at": "2026-11-28T07:15:36.557782+00:00",
+    "sha256": "7aee835798cf77cbeb285c3fe2ba4806f6316bb109d9b189f338dfd8c47f7237",
+    "url": "https://www.fotmob.com/api/data/leagues?id=64&season=2024%2F2025"
+  },
+  "calendar-tur-2023-2024": {
+    "bytes": 880053,
+    "receipt_sha256": "d8bc15aad1a162296531b4287b91b7ccdbb79dafecc1ebca99a75dc23eb782a0",
+    "received_at": "2026-11-29T23:45:52.635333+00:00",
+    "sha256": "7909bcad1d2ef0232bec00cf239da1c3f66273b3762189067b4157c1a1ed54d3",
+    "url": "https://www.fotmob.com/api/data/leagues?id=71&season=2023%2F2024"
+  },
+  "calendar-tur-2024-2025": {
+    "bytes": 807266,
+    "receipt_sha256": "378568668530f326a5e01e01a027f0667dcbe84b5bae8b5827b9d8359a6a7731",
+    "received_at": "2026-11-28T07:15:37.775896+00:00",
+    "sha256": "4da14812792e3e0eac07af24277e398a099184c9ee200a61caffac3299770df3",
+    "url": "https://www.fotmob.com/api/data/leagues?id=71&season=2024%2F2025"
+  },
+  "csv-B1": {
+    "bytes": 158659,
+    "receipt_sha256": "8fb790f27248531aab8e782a5b66c0c486ec545532ffbf4a9eb5f1aa9a6f81eb",
+    "received_at": "2026-11-30T09:28:30.977345+00:00",
+    "sha256": "fcc3ec3a7bdd57ec42df76bb03aa1858ee18be88886a379f42b4c7b2e7f5d0eb",
+    "status": 200,
+    "url": "https://football-data.co.uk/mmz4281/2425/B1.csv"
+  },
+  "csv-NOR": {
+    "bytes": 444759,
+    "receipt_sha256": "63430b8e9248a581913f6d5499dc06a2a159fe7e819ea6ef74df9c20fa9f7227",
+    "received_at": "2026-11-28T07:17:39.299211+00:00",
+    "sha256": "643eacb3da88b752a297267a09230adbe9b72d17249b5141e01a783426f17e9d",
+    "url": "https://football-data.co.uk/new/NOR.csv"
+  },
+  "csv-P1": {
+    "bytes": 153596,
+    "receipt_sha256": "6480b22969e6730c5c0e0ed869c02331a0924fe056725a9d687c3fd27b5d69d8",
+    "received_at": "2026-11-30T09:28:28.318821+00:00",
+    "sha256": "e3cceff81e471c59e72c1f60f81b2e62df21d1a58af167062d4915484da00255",
+    "status": 200,
+    "url": "https://football-data.co.uk/mmz4281/2425/P1.csv"
+  },
+  "csv-SC0": {
+    "bytes": 118635,
+    "receipt_sha256": "a2d3dd678611382737a2cdab489ee0361423035a1e2be0334903e658dc6c5aa1",
+    "received_at": "2026-11-30T09:28:29.632610+00:00",
+    "sha256": "a7e7c7512a04784c8c8d9a82a3bb24a3c67c9a6afa533a661d8fbbbbec293118",
+    "status": 200,
+    "url": "https://football-data.co.uk/mmz4281/2425/SC0.csv"
+  },
+  "csv-T1": {
+    "bytes": 173297,
+    "receipt_sha256": "01e76869e9a0f08e58135db67a0af226c116abae3eaf2739df7c7721ff48bd4c",
+    "received_at": "2026-11-30T09:28:32.593946+00:00",
+    "sha256": "fd91680cc815f356c94fdd733078431ca771707305994ec49c5f1270cf9c9f5c",
+    "status": 200,
+    "url": "https://football-data.co.uk/mmz4281/2425/T1.csv"
+  }
+}

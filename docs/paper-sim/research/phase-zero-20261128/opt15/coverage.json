@@ -1,0 +1,122 @@
+{
+  "corpus_sha256": "3526e03abc4c59d89d2ee841ca30d524f2a0e827767ce5df84c6895565e49485",
+  "leagues": {
+    "bel1": {
+      "csv_nonempty_rows_per_closing_column": {
+        "B365CA": 312,
+        "B365CD": 312,
+        "B365CH": 312
+      },
+      "csv_quote_counts": {
+        "matched": 312
+      },
+      "csv_season_rows": 312,
+      "development_90min_fixtures": 312,
+      "missing_closing_columns": [],
+      "outcomes": {
+        "ambiguous": 0,
+        "date_or_team_unmatched": 36,
+        "empty_closing_quote": 0,
+        "invalid_closing_quote": 0,
+        "matched": 276,
+        "missing_closing_columns": 0,
+        "score_mismatch": 0
+      },
+      "prior_90min_fixtures": 312
+    },
+    "nor": {
+      "csv_nonempty_rows_per_closing_column": {
+        "B365CA": 0,
+        "B365CD": 0,
+        "B365CH": 0
+      },
+      "csv_quote_counts": {
+        "empty_closing_quote": 242
+      },
+      "csv_season_rows": 242,
+      "development_90min_fixtures": 240,
+      "missing_closing_columns": [],
+      "outcomes": {
+        "ambiguous": 0,
+        "date_or_team_unmatched": 30,
+        "empty_closing_quote": 210,
+        "invalid_closing_quote": 0,
+        "matched": 0,
+        "missing_closing_columns": 0,
+        "score_mismatch": 0
+      },
+      "prior_90min_fixtures": 240
+    },
+    "por": {
+      "csv_nonempty_rows_per_closing_column": {
+        "B365CA": 306,
+        "B365CD": 306,
+        "B365CH": 306
+      },
+      "csv_quote_counts": {
+        "matched": 306
+      },
+      "csv_season_rows": 306,
+      "development_90min_fixtures": 306,
+      "missing_closing_columns": [],
+      "outcomes": {
+        "ambiguous": 0,
+        "date_or_team_unmatched": 0,
+        "empty_closing_quote": 0,
+        "invalid_closing_quote": 0,
+        "matched": 306,
+        "missing_closing_columns": 0,
+        "score_mismatch": 0
+      },
+      "prior_90min_fixtures": 306
+    },
+    "scop": {
+      "csv_nonempty_rows_per_closing_column": {
+        "B365CA": 228,
+        "B365CD": 228,
+        "B365CH": 228
+      },
+      "csv_quote_counts": {
+        "matched": 228
+      },
+      "csv_season_rows": 228,
+      "development_90min_fixtures": 228,
+      "missing_closing_columns": [],
+      "outcomes": {
+        "ambiguous": 0,
+        "date_or_team_unmatched": 0,
+        "empty_closing_quote": 0,
+        "invalid_closing_quote": 0,
+        "matched": 228,
+        "missing_closing_columns": 0,
+        "score_mismatch": 0
+      },
+      "prior_90min_fixtures": 228
+    },
+    "tur": {
+      "csv_nonempty_rows_per_closing_column": {
+        "B365CA": 342,
+        "B365CD": 342,
+        "B365CH": 342
+      },
+      "csv_quote_counts": {
+        "matched": 342
+      },
+      "csv_season_rows": 342,
+      "development_90min_fixtures": 341,
+      "missing_closing_columns": [],
+      "outcomes": {
+        "ambiguous": 0,
+        "date_or_team_unmatched": 69,
+        "empty_closing_quote": 0,
+        "invalid_closing_quote": 0,
+        "matched": 272,
+        "missing_closing_columns": 0,
+        "score_mismatch": 0
+      },
+      "prior_90min_fixtures": 379
+    }
+  },
+  "schema": "opt15-development-v1",
+  "source_manifest_sha256": "c47f2f87cc0c3b2f1eb9d3b3bc8a7d1e7392e9e356f6af323886ff1fc7db1edd"
+}
