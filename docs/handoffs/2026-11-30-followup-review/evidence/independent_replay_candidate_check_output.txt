@@ -1,0 +1,12 @@
+all five leagues: fixtures=1098 brier bet365=0.57007 old=0.60470 candidate=0.58510 old_gap=0.03463 candidate_gap=0.01503 reduction=56.61%
+bel1: fixtures=228 brier bet365=0.61685 old=0.63935 candidate=0.62390 old_gap=0.02250 candidate_gap=0.00705 reduction=68.68%
+nor: fixtures=100 brier bet365=0.49870 old=0.56563 candidate=0.53815 old_gap=0.06693 candidate_gap=0.03945 reduction=41.06%
+por: fixtures=295 brier bet365=0.53787 old=0.58074 candidate=0.55391 old_gap=0.04287 candidate_gap=0.01604 reduction=62.59%
+scop: fixtures=187 brier bet365=0.57727 old=0.60105 candidate=0.58333 old_gap=0.02378 candidate_gap=0.00606 reduction=74.52%
+tur: fixtures=288 brier bet365=0.58614 old=0.61774 candidate=0.60378 old_gap=0.03161 candidate_gap=0.01765 reduction=44.17%
+calibration slope home/draw/away, bet365: 1.040 1.096 1.136
+calibration slope home/draw/away, old: 1.574 1.151 1.667
+calibration slope home/draw/away, candidate: 1.133 1.127 1.259
+joint regression, model coefficient given Bet365, home/draw/away, old: -0.586 -1.038 -0.679 | Bet365 coefficient: +1.302 +1.380 +1.457
+joint regression, model coefficient given Bet365, home/draw/away, candidate: -0.140 -0.425 -0.018 | Bet365 coefficient: +1.144 +1.356 +1.150
+compared with the published comparison.json: 35 numbers, largest absolute difference 2.9e-15

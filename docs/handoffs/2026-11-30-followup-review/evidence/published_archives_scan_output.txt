@@ -1,0 +1,10 @@
+base=3412f874680910964edcab761467aa879254c69d head=3c078d5ae6adba246f0f8c445f1b9025dac039e2 compressed files added: 9
+docs/paper-sim/research/market-self-check-20261130/directions.json.gz: members 1, uncompressed bytes 15288913, header or credential words 0, public IPv4-like strings 0, e-mail-like strings 0
+docs/paper-sim/research/market-windows-20261128/coverage-2026-W48-sealed-original.json.gz: members 1, uncompressed bytes 380163, header or credential words 0, public IPv4-like strings 0, e-mail-like strings 0
+docs/paper-sim/research/market-windows-20261128/epl-nba-windows-20261129/heat-cavaliers-lineup-window.json.gz: members 1, uncompressed bytes 56357, header or credential words 0, public IPv4-like strings 0, e-mail-like strings 0
+docs/paper-sim/research/news-iteration-20261130/first-packet-public.json.gz: members 1, uncompressed bytes 18405, header or credential words 0, public IPv4-like strings 0, e-mail-like strings 0
+docs/paper-sim/research/news-iteration-20261130/pilot/football/evidence.json.gz: members 1, uncompressed bytes 512833, header or credential words 0, public IPv4-like strings 0, e-mail-like strings 0
+docs/paper-sim/research/news-iteration-20261130/pilot/football/westerlo-originals.json.gz: members 1, uncompressed bytes 5846768, header or credential words 0, public IPv4-like strings 0, e-mail-like strings 0
+docs/paper-sim/research/phase-zero-20261128/fx62/quote-originals.json.gz: members 1, uncompressed bytes 1535455, header or credential words 0, public IPv4-like strings 0, e-mail-like strings 0
+docs/paper-sim/research/phase-zero-20261128/opt5/inputs.json.gz: members 1, uncompressed bytes 521862, header or credential words 0, public IPv4-like strings 0, e-mail-like strings 0
+docs/paper-sim/research/phase-zero-20261128/opt5/predictions.json.gz: members 1, uncompressed bytes 617727, header or credential words 0, public IPv4-like strings 0, e-mail-like strings 0

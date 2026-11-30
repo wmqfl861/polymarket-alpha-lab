@@ -1,0 +1,25 @@
+commit=3c078d5ae6adba246f0f8c445f1b9025dac039e2 python=3.13.18 numpy=2.5.3
+
+== 1. FX-62 (docs/paper-sim/research/phase-zero-20261128/fx62/README.md)
+replay.py exit=0 bytes=247496
+scores.json identical: exit=0 sha256=edc2d5877f6ad6d2c7714333fb919a1e79698c772557d8ff309d8c3e631a23f0
+
+== 2. OPT-13 and OPT-12 (docs/paper-sim/research/market-self-check-20261130/README.md)
+opt13.json identical: exit=0 sha256=796df6ce2f7bc220a81b4f42901cdfe28a11541ed61d6fe34322a42ea0adaabc
+opt12.json identical: exit=0 sha256=1e6ef7383ab052bd10651f28d204cfe6a9666c11b082bbb3e31059fba63db400
+directions.json.gz sha256=9e10a2096adbc2d414d45873f5d6ea286a2e8ae6d2edb4fe8e45020fa1cfe049
+not run here: the third command (sports_history_freeze) rebuilds the frozen input from the research database
+
+== 3. OPT-5 (docs/paper-sim/research/phase-zero-20261128/opt5/README.md)
+comparison.json identical: exit=0
+predictions identical: exit=0
+not run here: the third command (football_opponent_inputs) checks the inputs against the research database
+
+== 4. news-iteration pilot (docs/paper-sim/research/news-iteration-20261130/README.md), on a scratch copy
+football/analyze.py exit=0
+  forward paired n=19 brier base=0.63455 personnel=0.63175 market=0.58926
+basketball/count_diagnostic.py exit=0
+count-diagnostic.json identical after rerun: exit=0
+football/verify_example.py --repo . exit=0 (replays one fixture from the distributed originals with the project's model; every assertion inside it held)
+
+tracked files changed in the checkout: 0

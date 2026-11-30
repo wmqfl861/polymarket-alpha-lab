@@ -1,0 +1,5 @@
+forward rows=20; with a baseline, a team-news forecast, a same-window market price and a result=19
+largest change the team-news layer makes to any of the three probabilities, per fixture: mean 0.61pp, median 0.51pp, max 1.57pp; fixtures changed by less than 1pp: 15
+largest distance between the baseline and the same-window market, per fixture: mean 9.87pp, median 6.44pp, max 33.23pp
+three-way Brier improvement, team-news layer over baseline: mean +0.00280, per-fixture sd 0.01338, standard error 0.00307; independent fixtures needed for a difference of this size to stand two standard errors clear of zero: about 88
+three-way Brier improvement, market over baseline: mean +0.04529, per-fixture sd 0.16484, standard error 0.03782; independent fixtures needed for a difference of this size to stand two standard errors clear of zero: about 51
