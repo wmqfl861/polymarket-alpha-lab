@@ -22,6 +22,8 @@ from tools.historical_replay.football_opponent_inputs import export_league_games
 FIELDS = ("B365CH", "B365CD", "B365CA")
 COUNTS = ("matched", "date_or_team_unmatched", "ambiguous", "score_mismatch",
           "missing_closing_columns", "empty_closing_quote", "invalid_closing_quote")
+DEVELOPMENT_NAMES = {"bel1": {"Beerschot": "Beerschot VA"}, "nor": {"Odds Ballklubb": "Odd"},
+                     "tur": {"Adana Demirspor": "Ad. Demirspor", "Bodrum FK": "Bodrumspor"}}
 
 
 def csv_index(league, raw):
@@ -72,7 +74,7 @@ def match_price(key, rows, score, missing_columns):
     return closing_price(row, missing_columns)
 
 
-def extract_league(league, originals):
+def extract_league(league, originals, *, updated_names=False):
     stages = []
     for season in sources.seasons(league):
         raw, received = originals[new_five.calendar_name(league, season)]
@@ -85,10 +87,12 @@ def extract_league(league, originals):
              for row in json.loads(raw)["fixtures"]["allMatches"]}
     csv_raw, _ = originals["csv-" + new_five._CODES[league]]
     missing, quotes = csv_index(league, csv_raw)
+    aliases = DEVELOPMENT_NAMES.get(league, {}) if updated_names else {}
     keys = {}
     for game in current["games"]:
         day = datetime.fromisoformat(game["kickoff"]).date()
-        keys[game["fixture_id"]] = day, *(new_five.normalized(league, team) for team in names[game["fixture_id"]])
+        keys[game["fixture_id"]] = day, *(new_five.normalized(league, aliases.get(team, team))
+                                         for team in names[game["fixture_id"]])
     cardinality = Counter(keys.values())
     counts = Counter(dict.fromkeys(COUNTS, 0))
     for game in current["games"]:
@@ -109,10 +113,22 @@ def extract_league(league, originals):
                 "csv_nonempty_rows_per_closing_column": nonempty,
                 "csv_quote_counts": dict(sorted(csv_odds.items())),
                 "outcomes": dict(sorted(counts.items()))}
+    if updated_names:
+        last_date = max((key[0] for key in quotes), default=None)
+        coverage["csv_last_fixture_date"] = last_date.isoformat() if last_date else None
+        coverage["csv_rows_with_average_closing_triple"] = sum(
+            benchmarks.closing_odds(row, ("AvgCH", "AvgCD", "AvgCA")) is not None
+            for group in quotes.values() for row in group
+        )
+        coverage["unmatched_fixtures"] = [
+            {"fixture_id": g["fixture_id"], "kickoff_utc": g["kickoff"],
+             "home": names[g["fixture_id"]][0], "away": names[g["fixture_id"]][1]}
+            for g in current["games"] if g["closing_quote_status"] == "date_or_team_unmatched"
+        ]
     return {"warmup": prior, "development": current}, coverage
 
 
-def extract(root):
+def extract(root, *, updated_names=False):
     source_bytes = (sources.REGISTER / "sources.json").read_bytes()
     manifest = json.loads(source_bytes)
     existing = sources.previous_sources()
@@ -127,8 +143,9 @@ def extract(root):
         originals = {key: sources.read_original(conn, entry) for key, entry in manifest.items()}
     leagues, coverage = {}, {}
     for league in new_five.LEAGUES:
-        leagues[league], coverage[league] = extract_league(league, originals)
-    document = {"schema": "opt15-development-v1", "source_manifest_sha256": sha256(source_bytes).hexdigest(),
+        leagues[league], coverage[league] = extract_league(league, originals, updated_names=updated_names)
+    document = {"schema": "opt15-development-v2" if updated_names else "opt15-development-v1",
+                "source_manifest_sha256": sha256(source_bytes).hexdigest(),
                 "leagues": leagues}
     return document, coverage
 
@@ -145,13 +162,14 @@ if __name__ == "__main__":
     p.add_argument("action", choices=["replay", "source-register"])
     p.add_argument("research_checkout", type=Path)
     p.add_argument("--corpus", type=Path, help="Write the reproducible portable development extract")
+    p.add_argument("--updated-names", action="store_true", help="Use the four preregistered development-season aliases")
     args = p.parse_args()
     if args.action == "source-register":
-        if args.corpus:
-            p.error("--corpus is only valid for replay")
+        if args.corpus or args.updated_names:
+            p.error("--corpus and --updated-names are only valid for replay")
         sys.stdout.buffer.write(encoded(sources.collect(args.research_checkout)))
     else:
-        data, report = extract(args.research_checkout)
+        data, report = extract(args.research_checkout, updated_names=args.updated_names)
         compressed = packed(data)
         if args.corpus:
             args.corpus.write_bytes(compressed)

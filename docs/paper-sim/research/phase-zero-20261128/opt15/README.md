@@ -33,3 +33,5 @@ python3 -m tools.historical_replay.football_holdout_ledger --previous "$scratch/
 ```
 
 开发集压缩文件 SHA-256 为 `3526e03abc4c59d89d2ee841ca30d524f2a0e827767ce5df84c6895565e49485`。只读重建与已发布格式逐字节一致。
+
+新候选冻结与预约使用另行登记的 v2 开发集及其摘要；回放 v1 的命令继续用于核验上面的原始交付。[四对名称、挪超口径和 v2 复算命令](../../recheck-20261201/README.md)

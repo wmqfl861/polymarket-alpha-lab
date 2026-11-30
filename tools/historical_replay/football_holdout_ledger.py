@@ -12,6 +12,7 @@ from tools.historical_replay.football_development_sources import REGISTER
 
 INITIAL_DIGEST = "3121bb4dfd9c70a4a34608695c2c895c10928a9df968ddb6515e28d4768b659b"
 LEDGER = REGISTER / "holdout-ledger.jsonl"
+DEVELOPMENT_COVERAGE = REGISTER.parents[1] / "recheck-20261201" / "opt15-coverage-v2.json"
 TARGETS = ("home_and_away_calibration_0_9_to_1_1", "brier_gap_at_least_halved",
            "all_three_joint_model_coefficients_nonnegative")
 
@@ -30,11 +31,11 @@ def passed(report):
     slopes = model["calibration_by_home_draw_away"]
     joint = model["model_coefficient_given_bet365_by_home_draw_away"]
     gap, candidate_gap = summary["old_brier_gap"], summary["candidate_brier_gap"]
-    corpus_digest = json.loads((REGISTER / "coverage.json").read_bytes())["corpus_sha256"]
+    coverage = json.loads(DEVELOPMENT_COVERAGE.read_bytes())
     market_brier = summary["scores"]["bet365"]["brier"]
     paired_gaps_agree = (isclose(gap, summary["scores"]["old"]["brier"] - market_brier, abs_tol=1e-15)
                          and isclose(candidate_gap, model["brier"] - market_brier, abs_tol=1e-15))
-    return (report["sample"] == "opt15-development-v1" and report["corpus_sha256"] == corpus_digest
+    return (report["sample"] == coverage["schema"] and report["corpus_sha256"] == coverage["corpus_sha256"]
             and summary["common_fixtures"] > 0 and paired_gaps_agree
             and len(slopes) == 3 and all(0.9 <= slopes[i]["slope"] <= 1.1 for i in (0, 2))
             and gap > 0 and candidate_gap <= gap / 2

@@ -1,0 +1,16 @@
+{
+  "github": {
+    "main_effective_rule_count": 0,
+    "main_reported_protected": false,
+    "repository_ruleset_count": 0,
+    "retained_review_branch_effective_rule_count": 0
+  },
+  "observed_utc": "2026-11-30T23:06:41+00:00",
+  "study_volume": {
+    "additional_usable_capacity_bytes_to_15_percent": 6158138429,
+    "available_percent": 12.4826,
+    "available_to_user_bytes": 25955069952,
+    "cleanup_bytes_to_15_percent": 5234417664,
+    "total_bytes": 207929917440
+  }
+}

@@ -14,11 +14,16 @@ def original_ledger():
     return b"".join(ledger.LEDGER.read_bytes().splitlines(keepends=True)[:2])
 
 
-def test_development_corpus_has_registered_seasons_receipts_and_complete_coverage():
+@pytest.mark.parametrize(("corpus_path", "coverage_path"), [
+    (sources.REGISTER / "development.json.gz", sources.REGISTER / "coverage.json"),
+    (ledger.DEVELOPMENT_COVERAGE.with_name("opt15-development-v2.json.gz"), ledger.DEVELOPMENT_COVERAGE),
+])
+def test_development_corpus_has_registered_seasons_receipts_and_complete_coverage(corpus_path, coverage_path):
     index = (sources.REGISTER / "sources.json").read_bytes()
-    packed = (sources.REGISTER / "development.json.gz").read_bytes()
+    packed = corpus_path.read_bytes()
     data = json.loads(gzip.decompress(packed))
-    coverage = json.loads((sources.REGISTER / "coverage.json").read_bytes())
+    coverage = json.loads(coverage_path.read_bytes())
+    assert coverage["schema"] == data["schema"]
     assert sha256(packed).hexdigest() == coverage["corpus_sha256"]
     assert sha256(index).hexdigest() == data["source_manifest_sha256"] == coverage["source_manifest_sha256"]
     assert len(json.loads(index)) == 15
@@ -29,6 +34,10 @@ def test_development_corpus_has_registered_seasons_receipts_and_complete_coverag
         assert samples["development"]["season"] == target
         games = samples["development"]["games"]
         group = coverage["leagues"][league]
+        if data["schema"] == "opt15-development-v2":
+            assert {r["fixture_id"] for r in group["unmatched_fixtures"]} == {
+                g["fixture_id"] for g in games if g["closing_quote_status"] == "date_or_team_unmatched"
+            }
         assert len(games) == sum(group["outcomes"].values()) == group["development_90min_fixtures"]
         assert len({r["fixture_id"] for r in games}) == len(games)
         assert all((g["closing_quote_status"] == "matched") == (g["bet365_decimal"] is not None) for g in games)
@@ -71,8 +80,8 @@ def test_ledger_preserves_published_bytes_and_blocks_repeat_holdout():
 def test_reservation_requires_passing_frozen_development_result(tmp_path):
     data = original_ledger()
     digest = "ab" * 32
-    corpus = json.loads((sources.REGISTER / "coverage.json").read_bytes())["corpus_sha256"]
-    score = {"sample": "opt15-development-v1", "candidate_sha256": digest, "corpus_sha256": corpus, "all_leagues": {
+    corpus = json.loads(ledger.DEVELOPMENT_COVERAGE.read_bytes())["corpus_sha256"]
+    score = {"sample": "opt15-development-v2", "candidate_sha256": digest, "corpus_sha256": corpus, "all_leagues": {
         "common_fixtures": 100, "candidate_brier_gap": 0.015, "old_brier_gap": 0.04,
         "scores": {"bet365": {"brier": 0.56}, "old": {"brier": 0.60},
                    "candidate": {"brier": 0.575, "calibration_by_home_draw_away": [{"slope": 1}] * 3,
@@ -86,6 +95,8 @@ def test_reservation_requires_passing_frozen_development_result(tmp_path):
         event["development_report"] = {"path": evidence.name, "sha256": sha256(evidence.read_bytes()).hexdigest()}
         return data + json.dumps(event).encode() + b"\n"
     assert ledger.validate(data, updated(), tmp_path) == 3
+    old = json.loads((sources.REGISTER / "coverage.json").read_bytes())
+    assert not ledger.passed({**score, "sample": old["schema"], "corpus_sha256": old["corpus_sha256"]})
     score["all_leagues"]["scores"]["candidate"]["model_coefficient_given_bet365_by_home_draw_away"][-1] = -0.01
     with pytest.raises(ValueError, match="did not pass"):
         ledger.validate(data, updated(), tmp_path)
