@@ -1,0 +1,181 @@
+{
+  "authorization_utc": "2026-11-30T09:23:05.013Z",
+  "before": {
+    "utc": "2026-11-30T09:58:23.290383+00:00",
+    "total_bytes": 207929917440,
+    "available_bytes": 19431452672
+  },
+  "after": {
+    "utc": "2026-11-30T09:58:40.659968+00:00",
+    "total_bytes": 207929917440,
+    "available_bytes": 26047787008
+  },
+  "verified_evidence_files_preserved": 115,
+  "sha256_of_sorted_evidence_digests": "1f72d605bb9d4d4368e23c7d30d84ae8fc60da5b32f3bd80cbb22ce73b1fad27",
+  "allocated_bytes_removed": 6616559616,
+  "observed_available_bytes_change": 6616334336,
+  "shortfall_to_15_percent_on_current_volume_bytes": 5141700608,
+  "minimum_net_new_capacity_for_15_percent_bytes": 6049059539,
+  "groups": [
+    {
+      "run": "native-baseline",
+      "category": "temporary_native_pgdata",
+      "terminal_result": "2 failed, 298 passed, 9 errors in 59.38s",
+      "targets": 1,
+      "allocated_bytes_before": 497463296,
+      "protected_fixture_directories_retained": 0
+    },
+    {
+      "run": "native-final-ac3889aa",
+      "category": "temporary_native_pgdata",
+      "terminal_result": "351 passed in 49.28s",
+      "targets": 1,
+      "allocated_bytes_before": 499347456,
+      "protected_fixture_directories_retained": 0
+    },
+    {
+      "run": "native-final-b1480092",
+      "category": "temporary_native_pgdata",
+      "terminal_result": "329 passed in 49.52s",
+      "targets": 1,
+      "allocated_bytes_before": 499351552,
+      "protected_fixture_directories_retained": 0
+    },
+    {
+      "run": "native-final-d3165c87",
+      "category": "temporary_native_pgdata",
+      "terminal_result": "322 passed in 57.13s",
+      "targets": 1,
+      "allocated_bytes_before": 499322880,
+      "protected_fixture_directories_retained": 0
+    },
+    {
+      "run": "native-final-d754f384",
+      "category": "temporary_native_pgdata",
+      "terminal_result": "340 passed in 51.85s",
+      "targets": 1,
+      "allocated_bytes_before": 499310592,
+      "protected_fixture_directories_retained": 0
+    },
+    {
+      "run": "native-matrix-rerun",
+      "category": "temporary_native_pgdata",
+      "terminal_result": "309 passed in 53.83s",
+      "targets": 1,
+      "allocated_bytes_before": 499326976,
+      "protected_fixture_directories_retained": 0
+    },
+    {
+      "run": "g7-partition",
+      "category": "temporary_native_pgdata",
+      "terminal_result": "389 passed in 113.35s (0:01:53)",
+      "targets": 1,
+      "allocated_bytes_before": 934989824,
+      "protected_fixture_directories_retained": 0
+    },
+    {
+      "run": "fx40-native-827dd28a-local",
+      "category": "temporary_native_pgdata",
+      "terminal_result": "81 passed, 29 warnings in 371.68s (0:06:11)",
+      "targets": 1,
+      "allocated_bytes_before": 1089306624,
+      "protected_fixture_directories_retained": 0
+    },
+    {
+      "run": "fx40-native-fixtures-827dd28a-local",
+      "category": "pytest_fixtures",
+      "terminal_result": "81 passed, 29 warnings in 371.68s (0:06:11)",
+      "targets": 0,
+      "allocated_bytes_before": 0,
+      "protected_fixture_directories_retained": 54
+    },
+    {
+      "run": "fx40-native-11d24be6",
+      "category": "temporary_native_pgdata",
+      "terminal_result": "245 passed, 30 warnings in 520.29s (0:08:40)",
+      "targets": 1,
+      "allocated_bytes_before": 1095970816,
+      "protected_fixture_directories_retained": 0
+    },
+    {
+      "run": "fx40-native-fixtures-11d24be6",
+      "category": "pytest_fixtures",
+      "terminal_result": "245 passed, 30 warnings in 520.29s (0:08:40)",
+      "targets": 6,
+      "allocated_bytes_before": 24576,
+      "protected_fixture_directories_retained": 54
+    },
+    {
+      "run": "fx40-11d24be6",
+      "category": "pytest_fixtures",
+      "terminal_result": "44057 passed, 473 skipped, 20 warnings in 4071.77s (1:07:51)",
+      "targets": 2956,
+      "allocated_bytes_before": 71741440,
+      "protected_fixture_directories_retained": 398
+    },
+    {
+      "run": "fx40-827dd28a",
+      "category": "pytest_fixtures",
+      "terminal_result": "2 failed, 44051 passed, 471 skipped, 20 warnings in 3493.62s (0:58:13)",
+      "targets": 2956,
+      "allocated_bytes_before": 71741440,
+      "protected_fixture_directories_retained": 398
+    },
+    {
+      "run": "fx40-a06d8894",
+      "category": "pytest_fixtures",
+      "terminal_result": "2 failed, 44050 passed, 469 skipped, 20 warnings in 3494.22s (0:58:14)",
+      "targets": 2956,
+      "allocated_bytes_before": 71741440,
+      "protected_fixture_directories_retained": 398
+    },
+    {
+      "run": "fx40-fd6db31c",
+      "category": "pytest_fixtures",
+      "terminal_result": "44057 passed, 473 skipped, 20 warnings in 3849.06s (1:04:09)",
+      "targets": 2956,
+      "allocated_bytes_before": 71741440,
+      "protected_fixture_directories_retained": 398
+    },
+    {
+      "run": "fx40-c1d0be53",
+      "category": "pytest_fixtures",
+      "terminal_result": "44057 passed, 473 skipped, 20 warnings in 3399.70s (0:56:39)",
+      "targets": 2956,
+      "allocated_bytes_before": 71741440,
+      "protected_fixture_directories_retained": 398
+    },
+    {
+      "run": "fx40-979a6abd",
+      "category": "pytest_fixtures",
+      "terminal_result": "44057 passed, 473 skipped, 20 warnings in 3486.82s (0:58:06)",
+      "targets": 2956,
+      "allocated_bytes_before": 71741440,
+      "protected_fixture_directories_retained": 398
+    },
+    {
+      "run": "registration-380ba64c",
+      "category": "pytest_fixtures",
+      "terminal_result": "43956 passed, 437 skipped, 20 warnings in 3257.48s (0:54:17)",
+      "targets": 2911,
+      "allocated_bytes_before": 71073792,
+      "protected_fixture_directories_retained": 393
+    },
+    {
+      "run": "fx47-documentation-126",
+      "category": "pytest_fixtures",
+      "terminal_result": "335 passed",
+      "targets": 60,
+      "allocated_bytes_before": 311296,
+      "protected_fixture_directories_retained": 1
+    },
+    {
+      "run": "fx47-documentation-127",
+      "category": "pytest_fixtures",
+      "terminal_result": "335 passed",
+      "targets": 60,
+      "allocated_bytes_before": 311296,
+      "protected_fixture_directories_retained": 1
+    }
+  ]
+}
