@@ -14,7 +14,7 @@ import sys
 from .euro_soccer_markets import capture_slot
 from .euro_soccer_model import MODEL_VERSION
 from .euro_soccer_store import document_bytes
-from .news_iteration_codex import MODEL as CODEX_MODEL, CodexReviewError, review_packet
+from .news_iteration_codex import MODEL as CODEX_MODEL, OUTPUT_SCHEMA_VERSION, CodexReviewError, review_packet
 from .news_iteration_nba import collect_nba_news_iteration
 from .news_iteration_scoring import VERSION, build_europe_rows, evaluate
 from .news_iteration_sources import PREFIX, ClubFeedStore, club_evidence
@@ -165,8 +165,23 @@ def make_packet(report, nba, feeds, live, *, available_at):
             "club_sources": [{k: v for k, v in feed.items() if k != "items"} for feed in feeds]}
 
 
+def review_candidates(packet):
+    # Use short display references in inference. The stored packet and the final decision use the
+    # original full evidence identifiers. The lookup is positional and contains only this frozen packet.
+    evidence = []
+    references = {}
+    for index, fact in enumerate(packet["evidence"], start=1):
+        label = f"E{index:02d}"
+        references[label] = fact["id"]
+        evidence.append({**fact, "id": label})
+    presentation = {**packet, "evidence": evidence,
+                    "task": packet["task"] + " E01 is the football score evidence. Cite the short E labels."}
+    answer = review_packet(presentation)
+    return {**answer, "evidence_ids": [references[label] for label in answer["evidence_ids"]]}
+
+
 def run_cycle(store, *, clock=utc_now, nba_reader=collect_nba_news_iteration, feeds_reader=club_evidence,
-              analyst=review_packet):
+              analyst=review_candidates):
     source_keys = sorted(key for key in store.keys(MODEL_VERSION + "/") if key.endswith(("/result", "/forward")))
     at = clock()
     day = at.date().isoformat()
@@ -174,8 +189,9 @@ def run_cycle(store, *, clock=utc_now, nba_reader=collect_nba_news_iteration, fe
         "version": VERSION, "first_started_utc": at.isoformat(), "research_only": True, "amount_cny": 0})
     run = PREFIX + "cycles/" + day + "/" + digest(source_keys)
     decision_key = PREFIX + "reviews/" + day
-    attempt_key = PREFIX + "attempts/" + day + "/" + at.strftime("%H")
-    previous_run = store.latest(run + "/complete") or store.latest(run + "/attempt-" + at.strftime("%H"))
+    attempt_slot = OUTPUT_SCHEMA_VERSION + "/" + at.strftime("%H")
+    attempt_key = PREFIX + "attempts/" + day + "/" + attempt_slot
+    previous_run = store.latest(run + "/complete") or store.latest(run + "/attempt-" + attempt_slot)
     if previous_run:
         return {**previous_run, "repeat": True}
 
@@ -206,11 +222,12 @@ def run_cycle(store, *, clock=utc_now, nba_reader=collect_nba_news_iteration, fe
                 if packet["evidence"][0]["id"] not in review["evidence_ids"]:
                     raise CodexReviewError("codex_missing_football_score_reference")
             except CodexReviewError as exc:
-                failure = store.save(attempt_key, {"status": exc.code, "at_utc": clock().isoformat()})
+                failure = store.save(attempt_key, {"status": exc.code, "output_schema": OUTPUT_SCHEMA_VERSION,
+                                                   "at_utc": clock().isoformat()})
             else:
                 choice = store.save(decision_key, {"key": decision_key, "status": "selected", "review": review,
                                     "available_at_utc": clock().isoformat(), "input_fingerprint": packet["input_fingerprint"],
-                                    "analyst": "codex", "analyst_model": CODEX_MODEL,
+                                    "analyst": "codex", "analyst_model": CODEX_MODEL, "output_schema": OUTPUT_SCHEMA_VERSION,
                                     "packet_key": packet_key, "packet_sha256": digest(packet),
                                     "packet_envelope_sha256": sha256(document_bytes(packet_key, packet)).hexdigest()})
     status = choice["status"] if choice else (failure["status"] if failure else "waiting_for_settled_pairs")
@@ -224,7 +241,7 @@ def run_cycle(store, *, clock=utc_now, nba_reader=collect_nba_news_iteration, fe
                "packet_key": packet_key if packet else None,
                "nba_status": packet["nba_status"] if packet else None,
                "club_feed_status": {d["source"]: d["status"] for d in packet["club_sources"]} if packet else {}}
-    suffix = "/complete" if choice or not failure else "/attempt-" + at.strftime("%H")
+    suffix = "/complete" if choice or not failure else "/attempt-" + attempt_slot
     return store.save(run + suffix, summary)
 
 

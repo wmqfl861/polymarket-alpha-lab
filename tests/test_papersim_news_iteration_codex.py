@@ -30,6 +30,11 @@ def test_valid_response_is_bound_to_supplied_evidence(monkeypatch):
     assert codex.review_packet(PACKET, timeout_seconds=10) == ANSWER
     assert captured[0][0].endswith(b'{"evidence":[{"id":"fixture-A","status":"source_missing"}]}')
     assert captured[0][1:] == (["fixture-A"], 10)
+    schema = codex._schema(["fixture-A"])["properties"]
+    assert schema["evidence_ids"]["items"]["enum"] == ["fixture-A"]
+    assert schema["evidence_ids"]["minItems"] == schema["evidence_ids"]["maxItems"] == 1
+    assert schema["reason"]["maxLength"] == codex.MAX_REASON
+    assert b"at most 300 characters" in captured[0][0]
 
 
 @pytest.mark.parametrize("answer", [

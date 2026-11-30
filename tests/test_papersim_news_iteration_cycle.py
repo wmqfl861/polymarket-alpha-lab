@@ -58,6 +58,16 @@ def unexpected(*_):
     raise AssertionError("The review must not be repeated")
 
 
+def test_display_references_bind_to_frozen_evidence_ids_without_changing_packet(monkeypatch):
+    packet = {"task": "Compare football.", "evidence": [{"id": "euro-scores/abc"}, {"id": "club/source/def"}]}
+    def answer(request):
+        assert [r["id"] for r in request["evidence"]] == ["E01", "E02"]
+        return {"candidate": "team_news", "reason": "Compare.", "evidence_ids": ["E01", "E02"]}
+    monkeypatch.setattr(iteration, "review_packet", answer)
+    assert iteration.review_candidates(packet)["evidence_ids"] == [r["id"] for r in packet["evidence"]]
+    assert packet["evidence"][0]["id"] == "euro-scores/abc"
+
+
 def test_daily_decision_uses_real_sealed_history_and_never_backfills_forecasts():
     store = stored_originals()
     first = run(store, NOW, choose)
@@ -83,6 +93,22 @@ def test_failed_review_cannot_select_and_retry_uses_identical_frozen_packet():
     retry = run(store, NOW + timedelta(hours=1), choose)
     assert retry["status"] == "selected" and retry["latest_choice"]["packet_sha256"] == iteration.digest(packet)
     assert len(store.keys(P + "forecasts/")) == 0
+
+
+def test_updated_response_contract_keeps_failed_receipt_and_uses_the_same_packet(monkeypatch):
+    store = stored_originals()
+    def invalid(_):
+        raise iteration.CodexReviewError("codex_response_invalid")
+
+    run(store, NOW, invalid)
+    first_attempts = store.keys(P + "attempts/")
+    assert len(first_attempts) == 1
+    packet_key, packet = store.records(P + "packets/")[0]
+    monkeypatch.setattr(iteration, "OUTPUT_SCHEMA_VERSION", "revised-schema")
+    result = run(store, NOW + timedelta(minutes=1), choose)
+    assert result["status"] == "selected" and result["packet_key"] == packet_key
+    assert result["latest_choice"]["packet_sha256"] == iteration.digest(packet)
+    assert first_attempts == store.keys(P + "attempts/")
 
 
 def test_only_prior_decision_is_sealed_and_scored_once_at_original_probabilities():
