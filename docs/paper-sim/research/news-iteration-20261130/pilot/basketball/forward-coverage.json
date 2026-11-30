@@ -1,0 +1,1255 @@
+{
+  "as_of_utc": "2026-11-30T05:15:00Z",
+  "nba_forward_public_game_rows": [
+    {
+      "clean_news_before_first_forward": true,
+      "espn_game": "401910029",
+      "first_forward_home_p": 0.45612202137792524,
+      "first_forward_utc": "2026-11-22T20:00:46.866555Z",
+      "listed_out_by_side": {
+        "away": 4,
+        "home": 5
+      },
+      "news_observed_at": "2026-11-22T17:30:03.365027Z",
+      "settled_pair": {
+        "away_score": 97,
+        "cut_utc": "2026-11-22T20:00:46.866555Z",
+        "home_score": 107,
+        "home_win": 1,
+        "market": 0.46499999999999997,
+        "original_model": 0.45612202137792524,
+        "ratings": null,
+        "settled_at": "2026-11-22T23:10:23.299377Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-22T20:30:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 113,
+        "home_score": 123,
+        "observed_at": "2026-11-23T02:04:22.263406Z"
+      },
+      "espn_game": "401910030",
+      "first_forward_home_p": 0.4737896898763505,
+      "first_forward_utc": "2026-11-22T22:30:47.118040Z",
+      "listed_out_by_side": {
+        "away": 4,
+        "home": 0
+      },
+      "news_observed_at": "2026-11-22T20:00:03.789653Z",
+      "settled_pair": {
+        "away_score": 113,
+        "cut_utc": "2026-11-22T22:30:47.118040Z",
+        "home_score": 123,
+        "home_win": 1,
+        "market": 0.635,
+        "original_model": 0.4737896898763505,
+        "ratings": null,
+        "settled_at": "2026-11-23T01:37:20.975430Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-22T23:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 151,
+        "home_score": 145,
+        "observed_at": "2026-11-23T03:04:22.524135Z"
+      },
+      "espn_game": "401910032",
+      "first_forward_home_p": 0.31797709155545306,
+      "first_forward_utc": "2026-11-22T23:30:48.140181Z",
+      "listed_out_by_side": {
+        "away": 1,
+        "home": 3
+      },
+      "news_observed_at": "2026-11-22T21:00:04.147778Z",
+      "settled_pair": {
+        "away_score": 151,
+        "cut_utc": "2026-11-22T23:30:48.140181Z",
+        "home_score": 145,
+        "home_win": 0,
+        "market": 0.225,
+        "original_model": 0.31797709155545306,
+        "ratings": null,
+        "settled_at": "2026-11-23T02:56:18.940243Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-23T00:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 116,
+        "home_score": 114,
+        "observed_at": "2026-11-23T03:04:22.655854Z"
+      },
+      "espn_game": "401910033",
+      "first_forward_home_p": 0.38326274914336067,
+      "first_forward_utc": "2026-11-22T23:30:48.364310Z",
+      "listed_out_by_side": {
+        "away": 3,
+        "home": 3
+      },
+      "news_observed_at": "2026-11-22T21:00:04.112441Z",
+      "settled_pair": {
+        "away_score": 116,
+        "cut_utc": "2026-11-22T23:30:48.364310Z",
+        "home_score": 114,
+        "home_win": 0,
+        "market": 0.445,
+        "original_model": 0.38326274914336067,
+        "ratings": null,
+        "settled_at": "2026-11-23T02:43:19.251893Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-23T00:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 96,
+        "home_score": 116,
+        "observed_at": "2026-11-23T03:04:22.489600Z"
+      },
+      "espn_game": "401910031",
+      "first_forward_home_p": 0.40311417204480027,
+      "first_forward_utc": "2026-11-22T23:30:48.436914Z",
+      "listed_out_by_side": {
+        "away": 4,
+        "home": 3
+      },
+      "news_observed_at": "2026-11-22T21:00:07.752123Z",
+      "settled_pair": {
+        "away_score": 96,
+        "cut_utc": "2026-11-22T23:30:48.436914Z",
+        "home_score": 116,
+        "home_win": 1,
+        "market": 0.355,
+        "original_model": 0.40311417204480027,
+        "ratings": null,
+        "settled_at": "2026-11-23T02:32:19.086785Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-23T00:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 106,
+        "home_score": 113,
+        "observed_at": "2026-11-23T04:04:22.608688Z"
+      },
+      "espn_game": "401910034",
+      "first_forward_home_p": 0.76637539265682,
+      "first_forward_utc": "2026-11-23T00:30:47.430194Z",
+      "listed_out_by_side": {
+        "away": 4,
+        "home": 2
+      },
+      "news_observed_at": "2026-11-22T22:00:03.289863Z",
+      "settled_pair": {
+        "away_score": 106,
+        "cut_utc": "2026-11-23T00:30:47.430194Z",
+        "home_score": 113,
+        "home_win": 1,
+        "market": 0.695,
+        "original_model": 0.76637539265682,
+        "ratings": 0.7263123243880012,
+        "settled_at": "2026-11-23T03:53:17.320822Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-23T01:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 87,
+        "home_score": 88,
+        "observed_at": "2026-11-23T04:04:22.438437Z"
+      },
+      "espn_game": "401910035",
+      "first_forward_home_p": 0.24723630270942787,
+      "first_forward_utc": "2026-11-23T01:00:47.266484Z",
+      "listed_out_by_side": {
+        "away": 2,
+        "home": 5
+      },
+      "news_observed_at": "2026-11-22T22:30:03.307215Z",
+      "settled_pair": {
+        "away_score": 87,
+        "cut_utc": "2026-11-23T01:00:47.266484Z",
+        "home_score": 88,
+        "home_win": 1,
+        "market": 0.245,
+        "original_model": 0.24723630270942787,
+        "ratings": 0.3643365493872882,
+        "settled_at": "2026-11-23T04:15:18.961463Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-23T01:30:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 117,
+        "home_score": 111,
+        "observed_at": "2026-11-24T03:04:22.340329Z"
+      },
+      "espn_game": "401910036",
+      "first_forward_home_p": 0.10176750448857866,
+      "first_forward_utc": "2026-11-23T23:30:47.726462Z",
+      "listed_out_by_side": {
+        "away": 5,
+        "home": 4
+      },
+      "news_observed_at": "2026-11-23T21:00:04.403331Z",
+      "settled_pair": {
+        "away_score": 117,
+        "cut_utc": "2026-11-23T23:30:47.726462Z",
+        "home_score": 111,
+        "home_win": 0,
+        "market": 0.425,
+        "original_model": 0.10176750448857866,
+        "ratings": 0.46499157975448757,
+        "settled_at": "2026-11-24T02:43:50.348521Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-24T00:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 128,
+        "home_score": 111,
+        "observed_at": "2026-11-24T03:04:22.258258Z"
+      },
+      "espn_game": "401910037",
+      "first_forward_home_p": 0.4721210557983112,
+      "first_forward_utc": "2026-11-23T23:30:48.010277Z",
+      "listed_out_by_side": {
+        "away": 4,
+        "home": 2
+      },
+      "news_observed_at": "2026-11-23T21:00:05.631624Z",
+      "settled_pair": {
+        "away_score": 128,
+        "cut_utc": "2026-11-23T23:30:48.010277Z",
+        "home_score": 111,
+        "home_win": 0,
+        "market": 0.505,
+        "original_model": 0.4721210557983112,
+        "ratings": 0.45186189098195045,
+        "settled_at": "2026-11-24T02:41:50.598330Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-24T00:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 116,
+        "home_score": 111,
+        "observed_at": "2026-11-24T04:04:22.756778Z"
+      },
+      "espn_game": "401910039",
+      "first_forward_home_p": 0.7988765407417627,
+      "first_forward_utc": "2026-11-24T00:00:48.490089Z",
+      "listed_out_by_side": {
+        "away": 0,
+        "home": 3
+      },
+      "news_observed_at": "2026-11-23T21:30:04.123613Z",
+      "settled_pair": {
+        "away_score": 116,
+        "cut_utc": "2026-11-24T00:00:48.490089Z",
+        "home_score": 111,
+        "home_win": 0,
+        "market": 0.795,
+        "original_model": 0.7988765407417627,
+        "ratings": 0.7932099244697535,
+        "settled_at": "2026-11-24T03:20:37.510282Z"
+      },
+      "teams_with_listed_status": 1,
+      "tip_utc": "2026-11-24T00:30:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 120,
+        "home_score": 125,
+        "observed_at": "2026-11-24T03:04:22.514423Z"
+      },
+      "espn_game": "401910038",
+      "first_forward_home_p": 0.33767746090211914,
+      "first_forward_utc": "2026-11-24T00:00:48.707495Z",
+      "listed_out_by_side": {
+        "away": 5,
+        "home": 4
+      },
+      "news_observed_at": "2026-11-23T21:30:03.378505Z",
+      "settled_pair": {
+        "away_score": 120,
+        "cut_utc": "2026-11-24T00:00:48.707495Z",
+        "home_score": 125,
+        "home_win": 1,
+        "market": 0.375,
+        "original_model": 0.33767746090211914,
+        "ratings": 0.2771176415101949,
+        "settled_at": "2026-11-24T03:10:35.715536Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-24T00:30:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 116,
+        "home_score": 142,
+        "observed_at": "2026-11-24T04:04:22.628628Z"
+      },
+      "espn_game": "401910040",
+      "first_forward_home_p": 0.9055462064794967,
+      "first_forward_utc": "2026-11-24T00:00:48.744433Z",
+      "listed_out_by_side": {
+        "away": 1,
+        "home": 3
+      },
+      "news_observed_at": "2026-11-23T21:30:03.385234Z",
+      "settled_pair": {
+        "away_score": 116,
+        "cut_utc": "2026-11-24T00:00:48.744433Z",
+        "home_score": 142,
+        "home_win": 1,
+        "market": 0.815,
+        "original_model": 0.9055462064794967,
+        "ratings": 0.8993837607576327,
+        "settled_at": "2026-11-24T03:16:36.923702Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-24T00:30:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 108,
+        "home_score": 122,
+        "observed_at": "2026-11-24T04:04:22.787106Z"
+      },
+      "espn_game": "401910041",
+      "first_forward_home_p": 0.2777720544108512,
+      "first_forward_utc": "2026-11-24T00:30:47.921196Z",
+      "listed_out_by_side": {
+        "away": 3,
+        "home": 2
+      },
+      "news_observed_at": "2026-11-23T22:00:03.744615Z",
+      "settled_pair": {
+        "away_score": 108,
+        "cut_utc": "2026-11-24T00:30:47.921196Z",
+        "home_score": 122,
+        "home_win": 1,
+        "market": 0.255,
+        "original_model": 0.2777720544108512,
+        "ratings": 0.24379045069920402,
+        "settled_at": "2026-11-24T03:42:54.364133Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-24T01:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 123,
+        "home_score": 119,
+        "observed_at": "2026-11-24T04:04:22.603905Z"
+      },
+      "espn_game": "401910042",
+      "first_forward_home_p": 0.2762182807132271,
+      "first_forward_utc": "2026-11-24T00:30:48.307003Z",
+      "listed_out_by_side": {
+        "away": 1,
+        "home": 3
+      },
+      "news_observed_at": "2026-11-23T22:00:03.620658Z",
+      "settled_pair": {
+        "away_score": 123,
+        "cut_utc": "2026-11-24T00:30:48.307003Z",
+        "home_score": 119,
+        "home_win": 0,
+        "market": 0.425,
+        "original_model": 0.2762182807132272,
+        "ratings": 0.3395999295218777,
+        "settled_at": "2026-11-24T04:05:05.326733Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-24T01:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 104,
+        "home_score": 116,
+        "observed_at": "2026-11-24T04:04:22.562469Z"
+      },
+      "espn_game": "401910043",
+      "first_forward_home_p": 0.8578792102747069,
+      "first_forward_utc": "2026-11-24T01:00:48.068074Z",
+      "listed_out_by_side": {
+        "away": 2,
+        "home": 0
+      },
+      "news_observed_at": "2026-11-23T22:30:02.949418Z",
+      "settled_pair": {
+        "away_score": 104,
+        "cut_utc": "2026-11-24T01:00:48.068074Z",
+        "home_score": 116,
+        "home_win": 1,
+        "market": 0.855,
+        "original_model": 0.8578792102747069,
+        "ratings": 0.7831588104220747,
+        "settled_at": "2026-11-24T04:07:24.391756Z"
+      },
+      "teams_with_listed_status": 1,
+      "tip_utc": "2026-11-24T01:30:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 94,
+        "home_score": 109,
+        "observed_at": "2026-11-24T06:04:23.039676Z"
+      },
+      "espn_game": "401910044",
+      "first_forward_home_p": 0.8409714703573846,
+      "first_forward_utc": "2026-11-24T02:30:47.768070Z",
+      "listed_out_by_side": {
+        "away": 4,
+        "home": 1
+      },
+      "news_observed_at": "2026-11-24T00:00:05.287308Z",
+      "settled_pair": {
+        "away_score": 94,
+        "cut_utc": "2026-11-24T02:30:47.768070Z",
+        "home_score": 109,
+        "home_win": 1,
+        "market": 0.855,
+        "original_model": 0.8409714703573846,
+        "ratings": 0.8717846654480379,
+        "settled_at": "2026-11-24T05:52:21.064505Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-24T03:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 123,
+        "home_score": 107,
+        "observed_at": "2026-11-24T06:04:22.928701Z"
+      },
+      "espn_game": "401910045",
+      "first_forward_home_p": 0.054998480831630295,
+      "first_forward_utc": "2026-11-24T02:30:47.825305Z",
+      "listed_out_by_side": {
+        "away": 2,
+        "home": 2
+      },
+      "news_observed_at": "2026-11-24T00:00:04.822654Z",
+      "settled_pair": {
+        "away_score": 123,
+        "cut_utc": "2026-11-24T02:30:47.825305Z",
+        "home_score": 107,
+        "home_win": 0,
+        "market": 0.275,
+        "original_model": 0.054998480831630295,
+        "ratings": 0.11408899317761934,
+        "settled_at": "2026-11-24T05:40:05.575991Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-24T03:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 104,
+        "home_score": 86,
+        "observed_at": "2026-11-25T03:04:21.951585Z"
+      },
+      "espn_game": "401909314",
+      "first_forward_home_p": 0.33375778407247714,
+      "first_forward_utc": "2026-11-24T23:30:47.367396Z",
+      "listed_out_by_side": {
+        "away": 4,
+        "home": 4
+      },
+      "news_observed_at": "2026-11-24T21:00:03.830500Z",
+      "settled_pair": {
+        "away_score": 104,
+        "cut_utc": "2026-11-24T23:30:47.367396Z",
+        "home_score": 86,
+        "home_win": 0,
+        "market": 0.545,
+        "original_model": 0.33375778407247714,
+        "ratings": 0.3226678943776282,
+        "settled_at": "2026-11-25T02:34:12.948048Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-25T00:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 131,
+        "home_score": 116,
+        "observed_at": "2026-11-25T04:04:22.458656Z"
+      },
+      "espn_game": "401909315",
+      "first_forward_home_p": 0.2042281455635961,
+      "first_forward_utc": "2026-11-25T00:30:47.252297Z",
+      "listed_out_by_side": {
+        "away": 1,
+        "home": 4
+      },
+      "news_observed_at": "2026-11-24T22:00:03.378936Z",
+      "settled_pair": {
+        "away_score": 131,
+        "cut_utc": "2026-11-25T00:30:47.252297Z",
+        "home_score": 116,
+        "home_win": 0,
+        "market": 0.215,
+        "original_model": 0.2042281455635961,
+        "ratings": 0.18742271650496362,
+        "settled_at": "2026-11-25T03:52:57.625897Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-25T01:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 120,
+        "home_score": 101,
+        "observed_at": "2026-11-25T06:04:22.264707Z"
+      },
+      "espn_game": "401909316",
+      "first_forward_home_p": 0.5993938710619436,
+      "first_forward_utc": "2026-11-25T02:30:46.575613Z",
+      "listed_out_by_side": {
+        "away": 4,
+        "home": 0
+      },
+      "news_observed_at": "2026-11-25T00:00:05.145692Z",
+      "settled_pair": {
+        "away_score": 120,
+        "cut_utc": "2026-11-25T02:30:46.575613Z",
+        "home_score": 101,
+        "home_win": 0,
+        "market": 0.705,
+        "original_model": 0.5993938710619436,
+        "ratings": 0.7019095904928334,
+        "settled_at": "2026-11-25T05:52:13.995465Z"
+      },
+      "teams_with_listed_status": 1,
+      "tip_utc": "2026-11-25T03:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 104,
+        "home_score": 111,
+        "observed_at": "2026-11-26T01:04:21.946400Z"
+      },
+      "espn_game": "401909317",
+      "first_forward_home_p": 0.4943876501997796,
+      "first_forward_utc": "2026-11-25T21:30:47.009907Z",
+      "listed_out_by_side": {
+        "away": 0,
+        "home": 1
+      },
+      "news_observed_at": "2026-11-25T19:00:04.209583Z",
+      "settled_pair": {
+        "away_score": 104,
+        "cut_utc": "2026-11-25T21:30:47.009907Z",
+        "home_score": 111,
+        "home_win": 1,
+        "market": 0.495,
+        "original_model": 0.4943876501997796,
+        "ratings": 0.4955390980800778,
+        "settled_at": "2026-11-26T00:49:14.089802Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-25T22:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 107,
+        "home_score": 105,
+        "observed_at": "2026-11-26T03:04:22.164355Z"
+      },
+      "espn_game": "401909318",
+      "first_forward_home_p": 0.36978507419432627,
+      "first_forward_utc": "2026-11-25T23:30:46.687575Z",
+      "listed_out_by_side": {
+        "away": 2,
+        "home": 4
+      },
+      "news_observed_at": "2026-11-25T21:00:03.604191Z",
+      "settled_pair": {
+        "away_score": 107,
+        "cut_utc": "2026-11-25T23:30:46.687575Z",
+        "home_score": 105,
+        "home_win": 0,
+        "market": 0.615,
+        "original_model": 0.36978507419432627,
+        "ratings": 0.6028155297656302,
+        "settled_at": "2026-11-26T02:42:11.034805Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-26T00:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 102,
+        "home_score": 121,
+        "observed_at": "2026-11-26T03:04:22.256084Z"
+      },
+      "espn_game": "401909319",
+      "first_forward_home_p": 0.6772165638711383,
+      "first_forward_utc": "2026-11-26T00:00:47.975005Z",
+      "listed_out_by_side": {
+        "away": 2,
+        "home": 2
+      },
+      "news_observed_at": "2026-11-25T21:30:03.230914Z",
+      "settled_pair": {
+        "away_score": 102,
+        "cut_utc": "2026-11-26T00:00:47.975005Z",
+        "home_score": 121,
+        "home_win": 1,
+        "market": 0.625,
+        "original_model": 0.6772165638711382,
+        "ratings": 0.6797421938034607,
+        "settled_at": "2026-11-26T03:14:46.205903Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-26T00:30:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 113,
+        "home_score": 106,
+        "observed_at": "2026-11-26T04:04:22.521244Z"
+      },
+      "espn_game": "401909320",
+      "first_forward_home_p": 0.31788612830986307,
+      "first_forward_utc": "2026-11-26T00:00:48.104762Z",
+      "listed_out_by_side": {
+        "away": 3,
+        "home": 5
+      },
+      "news_observed_at": "2026-11-25T21:30:03.260026Z",
+      "settled_pair": {
+        "away_score": 113,
+        "cut_utc": "2026-11-26T00:00:48.104762Z",
+        "home_score": 106,
+        "home_win": 0,
+        "market": 0.555,
+        "original_model": 0.31788612830986307,
+        "ratings": 0.4845170077119757,
+        "settled_at": "2026-11-26T03:25:21.105676Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-26T00:30:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 104,
+        "home_score": 97,
+        "observed_at": "2026-11-26T04:04:22.482516Z"
+      },
+      "espn_game": "401909322",
+      "first_forward_home_p": 0.49069253686152325,
+      "first_forward_utc": "2026-11-26T00:30:47.849761Z",
+      "listed_out_by_side": {
+        "away": 1,
+        "home": 0
+      },
+      "news_observed_at": "2026-11-25T22:00:03.609273Z",
+      "settled_pair": {
+        "away_score": 104,
+        "cut_utc": "2026-11-26T00:30:47.849761Z",
+        "home_score": 97,
+        "home_win": 0,
+        "market": 0.515,
+        "original_model": 0.49069253686152325,
+        "ratings": 0.5986746753233152,
+        "settled_at": "2026-11-26T03:40:43.158624Z"
+      },
+      "teams_with_listed_status": 1,
+      "tip_utc": "2026-11-26T01:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 97,
+        "home_score": 115,
+        "observed_at": "2026-11-26T04:04:22.433682Z"
+      },
+      "espn_game": "401909321",
+      "first_forward_home_p": 0.8894212081806979,
+      "first_forward_utc": "2026-11-26T00:30:48.036630Z",
+      "listed_out_by_side": {
+        "away": 2,
+        "home": 5
+      },
+      "news_observed_at": "2026-11-25T22:00:03.601769Z",
+      "settled_pair": {
+        "away_score": 97,
+        "cut_utc": "2026-11-26T00:30:48.036630Z",
+        "home_score": 115,
+        "home_win": 1,
+        "market": 0.705,
+        "original_model": 0.8894212081806979,
+        "ratings": 0.66937480409864,
+        "settled_at": "2026-11-26T03:36:41.918712Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-26T01:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 104,
+        "home_score": 116,
+        "observed_at": "2026-11-26T05:04:22.627307Z"
+      },
+      "espn_game": "401909323",
+      "first_forward_home_p": 0.7167576160346258,
+      "first_forward_utc": "2026-11-26T01:00:46.963386Z",
+      "listed_out_by_side": {
+        "away": 1,
+        "home": 0
+      },
+      "news_observed_at": "2026-11-25T22:30:03.383261Z",
+      "settled_pair": {
+        "away_score": 104,
+        "cut_utc": "2026-11-26T01:00:46.963386Z",
+        "home_score": 116,
+        "home_win": 1,
+        "market": 0.765,
+        "original_model": 0.7167576160346258,
+        "ratings": 0.6840067354922756,
+        "settled_at": "2026-11-26T04:19:50.384906Z"
+      },
+      "teams_with_listed_status": 1,
+      "tip_utc": "2026-11-26T01:30:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 111,
+        "home_score": 116,
+        "observed_at": "2026-11-26T06:04:22.795768Z"
+      },
+      "espn_game": "401909325",
+      "first_forward_home_p": 0.35034390082008776,
+      "first_forward_utc": "2026-11-26T02:30:50.666260Z",
+      "listed_out_by_side": {
+        "away": 3,
+        "home": 4
+      },
+      "news_observed_at": "2026-11-26T00:00:03.694996Z",
+      "settled_pair": {
+        "away_score": 111,
+        "cut_utc": "2026-11-26T02:30:50.666260Z",
+        "home_score": 116,
+        "home_win": 1,
+        "market": 0.405,
+        "original_model": 0.35034390082008776,
+        "ratings": 0.4222120594217623,
+        "settled_at": "2026-11-26T05:57:11.488906Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-26T03:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 110,
+        "home_score": 129,
+        "observed_at": "2026-11-26T06:04:26.495490Z"
+      },
+      "espn_game": "401909324",
+      "first_forward_home_p": 0.7826459824663818,
+      "first_forward_utc": "2026-11-26T02:30:50.933145Z",
+      "listed_out_by_side": {
+        "away": 3,
+        "home": 4
+      },
+      "news_observed_at": "2026-11-26T00:00:03.682650Z",
+      "settled_pair": {
+        "away_score": 110,
+        "cut_utc": "2026-11-26T02:30:50.933145Z",
+        "home_score": 129,
+        "home_win": 1,
+        "market": 0.745,
+        "original_model": 0.7826459824663818,
+        "ratings": 0.7382234570762256,
+        "settled_at": "2026-11-26T05:39:11.912243Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-26T03:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 108,
+        "home_score": 105,
+        "observed_at": "2026-11-28T03:04:22.642887Z"
+      },
+      "espn_game": "401909326",
+      "first_forward_home_p": 0.6781228114191972,
+      "first_forward_utc": "2026-11-27T23:30:46.951449Z",
+      "listed_out_by_side": {
+        "away": 0,
+        "home": 4
+      },
+      "news_observed_at": "2026-11-27T21:00:03.802679Z",
+      "settled_pair": {
+        "away_score": 108,
+        "cut_utc": "2026-11-27T23:30:46.951449Z",
+        "home_score": 105,
+        "home_win": 0,
+        "market": 0.595,
+        "original_model": 0.6781228114191972,
+        "ratings": 0.6790467783690699,
+        "settled_at": "2026-11-28T03:03:25.695272Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-28T00:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 98,
+        "home_score": 113,
+        "observed_at": "2026-11-28T03:04:22.592197Z"
+      },
+      "espn_game": "401909327",
+      "first_forward_home_p": 0.8842450261675241,
+      "first_forward_utc": "2026-11-28T00:00:48.394317Z",
+      "listed_out_by_side": {
+        "away": 1,
+        "home": 5
+      },
+      "news_observed_at": "2026-11-27T21:30:03.535505Z",
+      "settled_pair": {
+        "away_score": 98,
+        "cut_utc": "2026-11-28T00:00:48.394317Z",
+        "home_score": 113,
+        "home_win": 1,
+        "market": 0.785,
+        "original_model": 0.8842450261675241,
+        "ratings": 0.88643810463871,
+        "settled_at": "2026-11-28T03:14:11.494488Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-28T00:30:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 111,
+        "home_score": 87,
+        "observed_at": "2026-11-28T03:04:22.474922Z"
+      },
+      "espn_game": "401909328",
+      "first_forward_home_p": 0.39583785313244524,
+      "first_forward_utc": "2026-11-28T00:00:48.834202Z",
+      "listed_out_by_side": {
+        "away": 2,
+        "home": 2
+      },
+      "news_observed_at": "2026-11-27T21:30:03.554319Z",
+      "settled_pair": {
+        "away_score": 111,
+        "cut_utc": "2026-11-28T00:00:48.834202Z",
+        "home_score": 87,
+        "home_win": 0,
+        "market": 0.385,
+        "original_model": 0.39583785313244524,
+        "ratings": 0.41295356876955547,
+        "settled_at": "2026-11-28T03:15:25.695190Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-28T00:30:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 100,
+        "home_score": 124,
+        "observed_at": "2026-11-28T03:04:22.527314Z"
+      },
+      "espn_game": "401909329",
+      "first_forward_home_p": 0.7073080968613411,
+      "first_forward_utc": "2026-11-28T00:00:48.878771Z",
+      "listed_out_by_side": {
+        "away": 2,
+        "home": 3
+      },
+      "news_observed_at": "2026-11-27T21:30:03.525099Z",
+      "settled_pair": {
+        "away_score": 100,
+        "cut_utc": "2026-11-28T00:00:48.878771Z",
+        "home_score": 124,
+        "home_win": 1,
+        "market": 0.755,
+        "original_model": 0.7073080968613411,
+        "ratings": 0.7905631377402316,
+        "settled_at": "2026-11-28T03:19:15.814203Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-28T00:30:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 87,
+        "home_score": 86,
+        "observed_at": "2026-11-28T04:04:22.349067Z"
+      },
+      "espn_game": "401909330",
+      "first_forward_home_p": 0.702057830003361,
+      "first_forward_utc": "2026-11-28T00:30:46.700258Z",
+      "listed_out_by_side": {
+        "away": 5,
+        "home": 1
+      },
+      "news_observed_at": "2026-11-27T22:00:04.006409Z",
+      "settled_pair": {
+        "away_score": 87,
+        "cut_utc": "2026-11-28T00:30:46.700258Z",
+        "home_score": 86,
+        "home_win": 0,
+        "market": 0.765,
+        "original_model": 0.702057830003361,
+        "ratings": 0.698187755504557,
+        "settled_at": "2026-11-28T03:37:12.972858Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-28T01:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 114,
+        "home_score": 109,
+        "observed_at": "2026-11-28T04:04:22.387722Z"
+      },
+      "espn_game": "401909331",
+      "first_forward_home_p": 0.5568295521254347,
+      "first_forward_utc": "2026-11-28T01:00:46.569478Z",
+      "listed_out_by_side": {
+        "away": 3,
+        "home": 4
+      },
+      "news_observed_at": "2026-11-27T22:30:03.858331Z",
+      "settled_pair": {
+        "away_score": 114,
+        "cut_utc": "2026-11-28T01:00:46.569478Z",
+        "home_score": 109,
+        "home_win": 0,
+        "market": 0.585,
+        "original_model": 0.5568295521254347,
+        "ratings": 0.6940731499158616,
+        "settled_at": "2026-11-28T04:08:11.276427Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-28T01:30:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 113,
+        "home_score": 109,
+        "observed_at": "2026-11-28T05:04:22.587972Z"
+      },
+      "espn_game": "401909332",
+      "first_forward_home_p": 0.4950311866475952,
+      "first_forward_utc": "2026-11-28T01:30:46.653148Z",
+      "listed_out_by_side": {
+        "away": 4,
+        "home": 1
+      },
+      "news_observed_at": "2026-11-27T23:00:03.880385Z",
+      "settled_pair": {
+        "away_score": 113,
+        "cut_utc": "2026-11-28T01:30:46.653148Z",
+        "home_score": 109,
+        "home_win": 0,
+        "market": 0.605,
+        "original_model": 0.4950311866475952,
+        "ratings": 0.6030214840033645,
+        "settled_at": "2026-11-28T04:47:11.474137Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-28T02:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 120,
+        "home_score": 107,
+        "observed_at": "2026-11-28T05:04:22.512088Z"
+      },
+      "espn_game": "401909334",
+      "first_forward_home_p": 0.3451598942503915,
+      "first_forward_utc": "2026-11-28T02:00:49.149312Z",
+      "listed_out_by_side": {
+        "away": 0,
+        "home": 3
+      },
+      "news_observed_at": "2026-11-27T23:30:03.443576Z",
+      "settled_pair": {
+        "away_score": 120,
+        "cut_utc": "2026-11-28T02:00:49.149312Z",
+        "home_score": 107,
+        "home_win": 0,
+        "market": 0.225,
+        "original_model": 0.3451598942503915,
+        "ratings": 0.2980359253286444,
+        "settled_at": "2026-11-28T05:06:13.493502Z"
+      },
+      "teams_with_listed_status": 1,
+      "tip_utc": "2026-11-28T02:30:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 105,
+        "home_score": 104,
+        "observed_at": "2026-11-28T05:04:22.394132Z"
+      },
+      "espn_game": "401909335",
+      "first_forward_home_p": 0.5608303164121011,
+      "first_forward_utc": "2026-11-28T02:00:49.357105Z",
+      "listed_out_by_side": {
+        "away": 3,
+        "home": 2
+      },
+      "news_observed_at": "2026-11-27T23:30:03.890271Z",
+      "settled_pair": {
+        "away_score": 105,
+        "cut_utc": "2026-11-28T02:00:49.357105Z",
+        "home_score": 104,
+        "home_win": 0,
+        "market": 0.545,
+        "original_model": 0.5608303164121011,
+        "ratings": 0.6065242640930877,
+        "settled_at": "2026-11-28T05:14:27.074794Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-28T02:30:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 96,
+        "home_score": 99,
+        "observed_at": "2026-11-28T06:04:23.082016Z"
+      },
+      "espn_game": "401909333",
+      "first_forward_home_p": 0.676191259135601,
+      "first_forward_utc": "2026-11-28T02:00:49.451929Z",
+      "listed_out_by_side": {
+        "away": 0,
+        "home": 3
+      },
+      "news_observed_at": "2026-11-27T23:30:03.460788Z",
+      "settled_pair": {
+        "away_score": 96,
+        "cut_utc": "2026-11-28T02:00:49.451929Z",
+        "home_score": 99,
+        "home_win": 1,
+        "market": 0.675,
+        "original_model": 0.676191259135601,
+        "ratings": 0.6946866512025811,
+        "settled_at": "2026-11-28T05:30:11.169105Z"
+      },
+      "teams_with_listed_status": 1,
+      "tip_utc": "2026-11-28T02:30:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 94,
+        "home_score": 116,
+        "observed_at": "2026-11-28T05:04:22.552163Z"
+      },
+      "espn_game": "401909336",
+      "first_forward_home_p": 0.7099780902731633,
+      "first_forward_utc": "2026-11-28T02:00:49.569471Z",
+      "listed_out_by_side": {
+        "away": 4,
+        "home": 5
+      },
+      "news_observed_at": "2026-11-27T23:30:03.950125Z",
+      "settled_pair": {
+        "away_score": 94,
+        "cut_utc": "2026-11-28T02:00:49.569471Z",
+        "home_score": 116,
+        "home_win": 1,
+        "market": 0.745,
+        "original_model": 0.7099780902731633,
+        "ratings": 0.7334172577237001,
+        "settled_at": "2026-11-28T05:19:35.112718Z"
+      },
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-28T02:30:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 116,
+        "home_score": 91,
+        "observed_at": "2026-11-29T01:04:21.963950Z"
+      },
+      "espn_game": "401910046",
+      "first_forward_home_p": 0.5214621299179925,
+      "first_forward_utc": "2026-11-28T21:30:46.286467Z",
+      "listed_out_by_side": {
+        "away": 4,
+        "home": 4
+      },
+      "news_observed_at": "2026-11-28T19:00:05.614428Z",
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-28T22:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 118,
+        "home_score": 116,
+        "observed_at": "2026-11-29T02:04:22.755869Z"
+      },
+      "espn_game": "401910047",
+      "first_forward_home_p": 0.545927058626622,
+      "first_forward_utc": "2026-11-28T22:30:46.934538Z",
+      "listed_out_by_side": {
+        "away": 2,
+        "home": 3
+      },
+      "news_observed_at": "2026-11-28T20:00:03.224913Z",
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-28T23:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 111,
+        "home_score": 119,
+        "observed_at": "2026-11-29T04:04:22.165085Z"
+      },
+      "espn_game": "401910049",
+      "first_forward_home_p": 0.20465315681127783,
+      "first_forward_utc": "2026-11-29T00:30:47.742801Z",
+      "listed_out_by_side": {
+        "away": 5,
+        "home": 4
+      },
+      "news_observed_at": "2026-11-28T22:00:03.587290Z",
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-29T01:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 107,
+        "home_score": 108,
+        "observed_at": "2026-11-29T04:04:23.309275Z"
+      },
+      "espn_game": "401910048",
+      "first_forward_home_p": 0.5758515871455697,
+      "first_forward_utc": "2026-11-29T00:30:47.762401Z",
+      "listed_out_by_side": {
+        "away": 4,
+        "home": 2
+      },
+      "news_observed_at": "2026-11-28T22:00:03.110150Z",
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-29T01:00:00Z",
+      "valid_base_by_same_cut": true
+    },
+    {
+      "clean_news_before_first_forward": true,
+      "clocked_final": {
+        "away_score": 93,
+        "home_score": 131,
+        "observed_at": "2026-11-29T04:04:22.150878Z"
+      },
+      "espn_game": "401910050",
+      "first_forward_home_p": 0.6718920906518617,
+      "first_forward_utc": "2026-11-29T01:00:46.848846Z",
+      "listed_out_by_side": {
+        "away": 4,
+        "home": 1
+      },
+      "news_observed_at": "2026-11-28T22:30:03.464852Z",
+      "teams_with_listed_status": 2,
+      "tip_utc": "2026-11-29T01:30:00Z",
+      "valid_base_by_same_cut": true
+    }
+  ]
+}

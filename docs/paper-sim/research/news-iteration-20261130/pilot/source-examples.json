@@ -1,0 +1,132 @@
+{
+  "basketball": {
+    "denver_at_detroit": {
+      "additional_win_probability_from_these_reports": null,
+      "espn_estimated_return_local_date": "2026-11-30",
+      "espn_event_id": "401910062",
+      "espn_observed_at_utc": "2026-11-30T04:53:49.100346+00:00",
+      "espn_reported_at_utc": "2026-11-29T00:27:00+00:00",
+      "espn_status": "Out",
+      "official_rows": [
+        "11/30/2026 07:00 (ET) DEN@DET Denver Nuggets NOT YET SUBMITTED",
+        "Detroit Pistons NOT YET SUBMITTED"
+      ],
+      "player": "Cade Cunningham",
+      "player_status_for_this_game": "unconfirmed",
+      "tip_utc": "2026-12-01T00:00:00+00:00"
+    },
+    "nba_pdf_observed_at_utc": "2026-11-30T05:22:22+00:00",
+    "nba_pdf_report_time_et": "2026-11-30 00:15",
+    "nba_pdf_sha256": "6b4883371f47b36ea1558631681906ebc8ea5b526862de386d7c197c6f6c132f",
+    "nba_pdf_source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-30_12_15AM.pdf",
+    "washington_at_charlotte": {
+      "additional_win_probability_from_this_report": null,
+      "new_information_relative_to_baseline": null,
+      "official_quote": "Knueppel, Kon Out Injury/Illness - Left Hamstring Strain",
+      "player_status_for_this_game": "confirmed_out_as_of_report",
+      "team": "Charlotte Hornets"
+    }
+  },
+  "football": {
+    "club_match_preview_extraction": {
+      "acquired_as": "content:encoded",
+      "byline_scope": "Club-hosted preview with sponsor references. Individual source of the statistics is not established.",
+      "fact_fixture_away": "Dundee FC",
+      "fact_fixture_home": "Hibernian",
+      "fact_fixture_kickoff": "2026-11-24T19:45:00.000Z",
+      "fact_relates_to_fixture_id": "5793966",
+      "first_received_this_audit_utc": "2026-11-30T05:21:23.565012+00:00",
+      "historical_fixture_receipt_utc": "2026-11-28T06:38:11.845505+00:00",
+      "individual_win_probability_delta": null,
+      "item_title": "Preview: Aberdeen v Dundee",
+      "normalized_fact": "prior_match_starting_central_defender",
+      "published_preview_fixture_id": "5793982",
+      "publisher": "Dundee Football Club – Official Website",
+      "reported_player": {
+        "id": 480791,
+        "id_namespace": "FotMob",
+        "name": "Joe Wright",
+        "team_id": 8284
+      },
+      "retained_item_html_utf8_sha256": "9a8a62501e99e04969d1eae3178de4e1b09fdb3f18792a36939a55e9ce1f8bdb",
+      "retained_wire_sha256": "2e46ddc9c556b28d705b8492deaf810ca83e1cda427ce2749b4c07d1ee82f863",
+      "source_modified_utc": null,
+      "source_published_utc": "2026-11-27T19:00:37+00:00",
+      "supporting_verbatim_span": "Joe Wright, who started in the middle of Dundee’s back three",
+      "time_eligibility": "Late historical retrieval. Excluded from point-in-time feature or training for this game.",
+      "url": "https://dundeefc.co.uk/news/preview-aberdeen-v-dundee-2/",
+      "use_for_5793982": "Article identifies the prior role. It makes no current injury statement about Finlay Robertson. Sponsor content is disclosed in the item. Role and current availability are separate claims."
+    },
+    "corroborating_fixture": {
+      "away_id": "8284",
+      "away_name": "Dundee FC",
+      "fixture_id": "5793982",
+      "home_id": "8485",
+      "home_name": "Aberdeen",
+      "kickoff": "2026-11-28T15:00:00+00:00",
+      "league": "scop",
+      "phase": "regular",
+      "season": "2026/2027"
+    },
+    "official_interview_extraction": {
+      "acquired_as": "atom:content",
+      "attribution": "Graeme Jones, Sporting Director, speaking to Hearts TV",
+      "confidence": "Direct club attribution; player and fixture attribution absent.",
+      "first_received_this_audit_utc": "2026-11-30T05:23:36.591701+00:00",
+      "individual_win_probability_delta": null,
+      "item_title": "Graeme Jones Interview | The Headlines",
+      "normalized_fact": "Several unnamed players could return to first-team training; selection uncertain.",
+      "player_id": null,
+      "publisher": "Hearts - LATEST NEWS",
+      "retained_item_html_utf8_sha256": "be90b599e53c2f375ebab9e82614d58f387a8820d6b86e6f165491aee6eda2ba",
+      "retained_wire_sha256": "6041c5f9724334212759c079e4304d78429dd6cdb4e6396726152b8f136fbff4",
+      "source_modified_utc": "2026-11-16T12:08:07+00:00",
+      "source_published_utc": "2026-11-16T12:05:03+00:00",
+      "supporting_verbatim_span": "whether they're included in the squad it might be too soon",
+      "target_fixture_id": null,
+      "time_eligibility": "Retrospective, unnamed, no game-specific availability update. No individual training input.",
+      "url": "https://www.heartsfc.co.uk/blogs/news/graeme-jones-interview-the-headlines-1"
+    },
+    "scope": "Manual AI-assisted semantic extraction, rechecked against the literal retained fields and quotes. No fitting, probability adjustments or production writes.",
+    "soccer_structured_claim": {
+      "confidence": "Game, team, player ID and the provider’s wording verified. One independent source family for the injury claim. No club medical bulletin confirming it was identified.",
+      "confidence_in_effect": null,
+      "decision_utc": "2026-11-28T14:30:19.196988+00:00",
+      "dedup_and_conflict": "The earlier and later snapshots corroborate continuity inside one provider family. Keep both times and revisions, count one player fact for this fixture. No inconsistent starter ID in this version. A later correction changes only decisions after receipt.",
+      "earlier_preview_limitation": "The sealed preview attests ID and injury class. The exact return phrase below is verified only in the retained later wire body.",
+      "earlier_preview_source_sha256": "f0e47fb01f5e37472b97a15d5cab47fc3f16c25c604155456731f386ba05b1c3",
+      "earlier_sealed_preview_with_same_injury_id_and_status_utc": "2026-11-28T06:38:12.350089+00:00",
+      "individual_win_probability_delta": null,
+      "medical_return_date": null,
+      "normalized_status": "reported_out_injured_for_game",
+      "observation_sealed_utc": "2026-11-28T14:30:19.631096+00:00",
+      "original_pointer": "/content/lineup/awayTeam/unavailable/0/unavailability",
+      "player": {
+        "id": 1052338,
+        "id_namespace": "FotMob",
+        "name": "Finlay Robertson",
+        "team_id": 8284
+      },
+      "provider_players_in_unavailable": {
+        "away": 3,
+        "home": 7
+      },
+      "publisher_clock_for_player_record": "not present",
+      "raw_sha256": "4dfdd52d85dda8d971db730b747b6656173a5c87decc6a6caa349ccc4bee7591",
+      "source": "FotMob public match details",
+      "source_kind": "secondary, game-specific structured lineup data",
+      "source_published_at_utc": null,
+      "source_return_text": "Out for season",
+      "span_byte_offsets_half_open": [
+        29556,
+        29638
+      ],
+      "time_eligibility": "Point-in-time evidence for this historical decision. The later club article retrieval cannot corroborate this state at decision time.",
+      "upstream_lineup_source": "enetpulse",
+      "url": "https://www.fotmob.com/api/data/matchDetails?matchId=5793982",
+      "verbatim_json_span": "\"unavailability\":{\"injuryId\":76,\"type\":\"injury\",\"expectedReturn\":\"Out for season\"}",
+      "version_received_utc": "2026-11-28T14:30:19.129546+00:00",
+      "wire_bytes": 54560
+    }
+  }
+}

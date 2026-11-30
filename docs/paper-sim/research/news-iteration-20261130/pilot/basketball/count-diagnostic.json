@@ -1,0 +1,129 @@
+{
+  "cohort": 45,
+  "days": [
+    {
+      "day_ET": "2026-11-23",
+      "earliest_cut": "2026-11-23T23:30:47.726462+00:00",
+      "evaluable_games_this_day": 8,
+      "fitted_nonnegative_slope": 0.11831633944473754,
+      "largest_train_result_clock": "2026-11-23T04:04:22.438437+00:00",
+      "scores": {
+        "baseline": {
+          "brier": 0.16338402891619946,
+          "log_loss": 0.4706352333712996
+        },
+        "games": 8,
+        "listed_out_offset": {
+          "brier": 0.1587071454686834,
+          "log_loss": 0.45649342832414286
+        }
+      },
+      "training_outcomes_known": 7
+    },
+    {
+      "day_ET": "2026-11-24",
+      "earliest_cut": "2026-11-24T23:30:47.367396+00:00",
+      "evaluable_games_this_day": 2,
+      "fitted_nonnegative_slope": 0.1829666776055559,
+      "largest_train_result_clock": "2026-11-24T05:52:21.064505+00:00",
+      "scores": {
+        "baseline": {
+          "brier": 0.07655169693465783,
+          "log_loss": 0.31727236811525844
+        },
+        "games": 2,
+        "listed_out_offset": {
+          "brier": 0.06403002661815288,
+          "log_loss": 0.27216279577878455
+        }
+      },
+      "training_outcomes_known": 15
+    },
+    {
+      "day_ET": "2026-11-25",
+      "earliest_cut": "2026-11-25T21:30:47.009907+00:00",
+      "evaluable_games_this_day": 7,
+      "fitted_nonnegative_slope": 0.21550863580982094,
+      "largest_train_result_clock": "2026-11-25T03:52:57.625897+00:00",
+      "scores": {
+        "baseline": {
+          "brier": 0.1541641531311821,
+          "log_loss": 0.47850739420353733
+        },
+        "games": 7,
+        "listed_out_offset": {
+          "brier": 0.16219857202170848,
+          "log_loss": 0.4999322009936602
+        }
+      },
+      "training_outcomes_known": 17
+    },
+    {
+      "day_ET": "2026-11-27",
+      "earliest_cut": "2026-11-27T23:30:46.951449+00:00",
+      "evaluable_games_this_day": 9,
+      "fitted_nonnegative_slope": 0.1470748924012606,
+      "largest_train_result_clock": "2026-11-26T05:57:11.488906+00:00",
+      "scores": {
+        "baseline": {
+          "brier": 0.24024994354899246,
+          "log_loss": 0.6644570847791437
+        },
+        "games": 9,
+        "listed_out_offset": {
+          "brier": 0.2597985734989238,
+          "log_loss": 0.7216401051374749
+        }
+      },
+      "training_outcomes_known": 24
+    },
+    {
+      "day_ET": "2026-11-28",
+      "earliest_cut": "2026-11-28T21:30:46.286467+00:00",
+      "evaluable_games_this_day": 5,
+      "fitted_nonnegative_slope": 0.0,
+      "largest_train_result_clock": "2026-11-28T05:04:22.552163+00:00",
+      "scores": {
+        "baseline": {
+          "brier": 0.2980184767106657,
+          "log_loss": 0.8125037704202622
+        },
+        "games": 5,
+        "listed_out_offset": {
+          "brier": 0.2980184767106657,
+          "log_loss": 0.8125037704202622
+        }
+      },
+      "training_outcomes_known": 33
+    }
+  ],
+  "different_out_of_sample_probabilities_on_complete": 22,
+  "formula": "logit(p_shadow)=logit(p0)+beta*(away listed Out minus home listed Out). beta>=0. Training loss=sum(log loss)+beta^2/2; only prior dates with outcome published before the current block's earliest prediction. First Eastern date used only as warm-up, and no parameter search.",
+  "out_of_sample_dates": 5,
+  "research_question": "Whether a simple count of listed ESPN Out rows, regardless of player identity or role, improves an existing home probability; predictive association only.",
+  "tested_all_including_no_change_if_one_sided": {
+    "baseline": {
+      "brier": 0.20406143417270659,
+      "log_loss": 0.5864757968476728
+    },
+    "games": 38,
+    "listed_out_offset": {
+      "brier": 0.20852775505612575,
+      "log_loss": 0.5986144085767686
+    }
+  },
+  "tested_complete_both_sides": {
+    "baseline": {
+      "brier": 0.19973117976165958,
+      "log_loss": 0.5739293863786864
+    },
+    "games": 31,
+    "listed_out_offset": {
+      "brier": 0.20520602471552823,
+      "log_loss": 0.588808974949836
+    }
+  },
+  "warm_up_day_ET": "2026-11-22",
+  "warm_up_games": 7,
+  "with_bilateral_lists_on_all_dates": 38
+}

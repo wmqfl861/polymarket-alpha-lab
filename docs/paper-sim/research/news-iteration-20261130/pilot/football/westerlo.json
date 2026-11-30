@@ -1,0 +1,73 @@
+{
+  "fixture": {
+    "away_id": "1218969",
+    "away_name": "RAAL La Louvière",
+    "fixture_id": "5811826",
+    "home_id": "10001",
+    "home_name": "Westerlo",
+    "kickoff": "2026-11-28T15:00:00+00:00",
+    "league": "bel1",
+    "phase": "regular",
+    "season": "2026/2027"
+  },
+  "source": "https://www.fotmob.com/api/data/matchDetails?matchId=5811826",
+  "source_sha256": "4236fdc6f4845e95542e6f283152378f84ae66ab95764928d4a2392d8e7e5516",
+  "source_received_at": "2026-11-28T14:30:18.524880+00:00",
+  "forecast_at": "2026-11-28T14:30:18.557491+00:00",
+  "news_lineup_mode": "previous",
+  "raw_objects_verified": 32,
+  "official_forecast_all_fields_match": true,
+  "without_injuries_HDA": [
+    0.4324834908550095,
+    0.26847294975329566,
+    0.29904355939169486
+  ],
+  "with_injuries_HDA": [
+    0.4308353182567769,
+    0.2685899041971947,
+    0.3005747775460284
+  ],
+  "market_same_window": {
+    "away": 0.20603015075376885,
+    "draw": 0.24623115577889443,
+    "home": 0.5477386934673366
+  },
+  "player_removals": [
+    {
+      "team": "Westerlo",
+      "player": "Dylan Ourega",
+      "reason": "injury",
+      "historical_starts": 4,
+      "without_only_this_injury": [
+        0.4324834908550095,
+        0.26847294975329566,
+        0.29904355939169486
+      ],
+      "delta_pp": [
+        -0.1648172598232578,
+        0.011695444389903109,
+        0.15312181543335468
+      ]
+    },
+    {
+      "team": "RAAL La Louvière",
+      "player": "Joël Ito",
+      "reason": "injury",
+      "historical_starts": 0,
+      "without_only_this_injury": [
+        0.4308353182567769,
+        0.2685899041971947,
+        0.3005747775460284
+      ],
+      "delta_pp": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "regulation_90_minute_score": [
+    0,
+    2
+  ]
+}
