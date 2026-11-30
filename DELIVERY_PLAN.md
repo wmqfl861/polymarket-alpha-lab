@@ -5219,7 +5219,7 @@ OD-AG 先完成第 0 阶段，以现有模型、联赛、盘口取得证据。OD
 
 OD-AI、OD-AJ、OD-AK 按本轮审核建议办理，OD-M 由机主自行处理。四项决定原文及登记日期见本节配套文件 [2026-11-30 OPT 回看登记](docs/paper-sim/research/phase-zero-20261128/market-self-check-registration-20261130.md)。登记时间 2026-11-29 22:57 UTC，早于此后首次官方市场历史数据请求。评分与采集更正版的实施结果继续追加到本节。
 
-本轮三套并行工作分别负责 FX-62、FX-63 和 FX-48（续）。程序、测试和运行层现场均以受管协调目录的实际提交和原始回执为准。本节记录当前结果，不替代两周采集验收。FX-64 容量数据与状态板对应原件尚待追加。
+FX-64 已登记运行库盘口和研究库窗口原件的占用、日增量与扩容水位。页首状态板的 44,601 项离线通过可追溯到运行提交 `63ceddf8` 的原始回执。此后两套全量均逐项留存失败阶段的长回溯和捕获输出。[容量登记](docs/paper-sim/design/fx-64/retention-20261130.md) · [状态板离线原件](docs/paper-sim/design/fx-48/full-tests-63ceddf8-offline-original.json) · [失败原件的留存与复核](docs/paper-sim/research/phase-zero-20261128/full-test-failure-evidence.md)
 
 ### 92.1 本轮决定项答复
 
