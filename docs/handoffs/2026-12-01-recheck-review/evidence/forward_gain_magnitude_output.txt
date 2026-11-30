@@ -1,0 +1,5 @@
+forward observations with a result, both forecasts and a market price: 19
+mean three-way Brier: team baseline 0.63455, line-up scenario 0.63175, market 0.58926
+per-fixture gain (baseline minus line-up scenario): mean 0.00280, standard deviation 0.01338, standard error 0.00307; positive in 10 of 19
+baseline minus market: 0.04529; the mean gain is 6.2% of that distance
+with this spread, 1.96 standard errors at 300 independent fixtures would be 0.00151 (the registered interval resamples whole weeks and is usually wider)
