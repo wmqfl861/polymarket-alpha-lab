@@ -1,0 +1,519 @@
+{
+  "earlier_scored_1x2_games": 32,
+  "fixtures": [
+    {
+      "away": "Gençlerbirliği",
+      "fixture_id": "5904820",
+      "forward_sha256": "f1273cc74cb6eb54a708dee23f97104226c160cb88fbb0c6acab5ae130d6342a",
+      "home": "Samsunspor",
+      "kickoff": "2026-11-28T13:00:00+00:00",
+      "league": "tur",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "5c5966aec29fc587634d94c213cb75d73d97765be2c713b62082ffbe608c422b",
+      "score_registered_at": "2026-11-28T15:01:13.791591+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "RAAL La Louvière",
+      "fixture_id": "5811826",
+      "forward_sha256": "45df9db87a173269f163a093a343368393644da7215e958c16e3663ceac8bf90",
+      "home": "Westerlo",
+      "kickoff": "2026-11-28T15:00:00+00:00",
+      "league": "bel1",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "b0ca341ae31fc7ffd753c955a81b531ce922292ff7791465235efd5fe5521cf3",
+      "score_registered_at": "2026-11-28T16:58:10.158268+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "KFUM",
+      "fixture_id": "5105057",
+      "forward_sha256": "6634617181a34470469bab71b5d7c13e3ffd0a210222d4740b71ff3c58a6e839",
+      "home": "Bodø/Glimt",
+      "kickoff": "2026-11-28T15:00:00+00:00",
+      "league": "nor",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "dc652b383c39b92e2becce153eaf974a7a09761b51aa5a96b7765076af4fdcf6",
+      "score_registered_at": "2026-11-28T17:02:10.976426+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Dundee FC",
+      "fixture_id": "5793982",
+      "forward_sha256": "e281af0900bf036cea42c7eafa87f86d9330569fb9752ad49dae1d4f4b4415c6",
+      "home": "Aberdeen",
+      "kickoff": "2026-11-28T15:00:00+00:00",
+      "league": "scop",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "93b454a7f95b5c066a16099b6fbceb2bff926b09d448b1404f6b726611c5d51c",
+      "score_registered_at": "2026-11-28T17:01:10.841328+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "St. Johnstone",
+      "fixture_id": "5793983",
+      "forward_sha256": "50f9d82996af983382a1ffde28bab2daaeb1898c9a88a7e8b29ea49ad3fdf1d7",
+      "home": "Dundee United",
+      "kickoff": "2026-11-28T15:00:00+00:00",
+      "league": "scop",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "8d6be2c3644fd8929a460eb532883b9b48d9da01fb802cf65133020b2a25b3b6",
+      "score_registered_at": "2026-11-28T17:01:10.874232+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Falkirk",
+      "fixture_id": "5793986",
+      "forward_sha256": "63a5b2a3e16a046b6a872cc757beff11b46d4af12cd95d01237dc850c1caf4f8",
+      "home": "Rangers",
+      "kickoff": "2026-11-28T15:00:00+00:00",
+      "league": "scop",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "4aad5dbd673801a48000faede543d071554fb9aba8faeaed1161f6297e9ebf0e",
+      "score_registered_at": "2026-11-28T17:12:10.739074+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Kilmarnock",
+      "fixture_id": "5793987",
+      "forward_sha256": "06df2077c29c73a0fb5d16ea68bf9dddd04a8946208fb6d700077b74b7fa7889",
+      "home": "St. Mirren",
+      "kickoff": "2026-11-28T15:00:00+00:00",
+      "league": "scop",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "d157f4a1e95be5d8be5c5f8dec5d622758ecd8bf6e18802333c481182a1f0ddf",
+      "score_registered_at": "2026-11-28T17:01:10.904736+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Rio Ave",
+      "fixture_id": "5887682",
+      "forward_sha256": "1c43694b51b536fcea30bfa9c859fbe171e85eddc713f0361798d4ee74672d17",
+      "home": "Arouca",
+      "kickoff": "2026-11-28T15:30:00+00:00",
+      "league": "por",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "d6ad528b88178a8b0b63fb51ed899ed05ae592da0443f949dd5f78a9b7343a2f",
+      "score_registered_at": "2026-11-28T17:29:10.627586+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Santa Clara",
+      "fixture_id": "5887686",
+      "forward_sha256": "ab21d0ee75444be8653bd62bda000b6be2433ccab7c3deb4189ae74714c6b091",
+      "home": "Moreirense",
+      "kickoff": "2026-11-28T15:30:00+00:00",
+      "league": "por",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "da61dcd4c2beae9e3030a2f98fafd5a6d611b4b54d291b308a2b99cfdd9a882d",
+      "score_registered_at": "2026-11-28T17:29:10.664431+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Amed Sportif",
+      "fixture_id": "5904812",
+      "forward_sha256": "87aff60e3772752551a57b273d901c4b141f09aeacb61cc641d4a3d90ca7adb4",
+      "home": "Gaziantep FK",
+      "kickoff": "2026-11-28T16:00:00+00:00",
+      "league": "tur",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "bbed0edfee38f9d601417a3aeed935875c11a7cc1a345ebef7bc53060f96ce47",
+      "score_registered_at": "2026-11-28T17:56:11.153017+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Molde",
+      "fixture_id": "5105059",
+      "forward_sha256": "1bc53b281568150363d1bda9c8e226844ecc330cfb8ba89449cd4d46f6fe9f53",
+      "home": "Rosenborg",
+      "kickoff": "2026-11-28T17:00:00+00:00",
+      "league": "nor",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "7761707d7885f4c62637db3856c52c011f3fdee6ec01d8ee54e6aafa4f921ef0",
+      "score_registered_at": "2026-11-28T19:03:11.865079+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "KV Mechelen",
+      "fixture_id": "5811819",
+      "forward_sha256": "3459481ad3046e8402231cd1d8f92ff5dc9cfd96e28a34e9881d7450ec133f3e",
+      "home": "Cercle Brugge",
+      "kickoff": "2026-11-28T17:15:00+00:00",
+      "league": "bel1",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "f5af539f673f6275deeb75790fef9ac02397f76f73d14023aa734f7033c2008b",
+      "score_registered_at": "2026-11-28T19:18:10.681153+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Hibernian",
+      "fixture_id": "5793985",
+      "forward_sha256": "f97b98ae564a475383122d7d3c969c398339942751c3febbd5dbeb25d2012088",
+      "home": "Motherwell",
+      "kickoff": "2026-11-28T17:45:00+00:00",
+      "league": "scop",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "82231ee7d8a0620b9dcb9e4e633bab4ec40e0b9ea01387866cdf43a459df8fa0",
+      "score_registered_at": "2026-11-28T19:46:11.301674+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Alverca",
+      "fixture_id": "5887681",
+      "forward_sha256": "6d22246ccdd1b8dde7488a08639a493a0f2afbc0e5d0a7a2fd3ef8839a7182ba",
+      "home": "Académico Viseu",
+      "kickoff": "2026-11-28T18:00:00+00:00",
+      "league": "por",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "5573b568b22b9e553858b88d5aa53404effa43f8c893e816501a588843d1ec91",
+      "score_registered_at": "2026-11-28T20:02:10.903753+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "SK Beveren",
+      "fixture_id": "5811820",
+      "forward_sha256": "45860300906ce2e825ebc6b47b85fbc110b7879c92a9f48edb6edb409ff4d87e",
+      "home": "Sporting Charleroi",
+      "kickoff": "2026-11-28T19:45:00+00:00",
+      "league": "bel1",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "83877605dcf6339d6938d3f7487989620745453b65a6c317e7ba3410c721afaf",
+      "score_registered_at": "2026-11-28T21:41:11.058593+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Zulte Waregem",
+      "fixture_id": "5811822",
+      "forward_sha256": "c8321833a611d910fad3ba221a62fb2b742d5122b29d929dd94c1407415d9e63",
+      "home": "Lommel",
+      "kickoff": "2026-11-28T19:45:00+00:00",
+      "league": "bel1",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "c3ce57c53219032907d98a97af5ee51e3f10b37743b7140e440f9309d9a158f4",
+      "score_registered_at": "2026-11-28T21:41:11.174933+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "market"
+      ]
+    },
+    {
+      "away": "Estrela da Amadora",
+      "fixture_id": "5887689",
+      "forward_sha256": "73d87474ecb8eacd73f178fb8cd58d65a57b93fe9c6fdf6d1f6478e9d8d160b0",
+      "home": "Vitória de Guimarães",
+      "kickoff": "2026-11-28T20:30:00+00:00",
+      "league": "por",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "c428271f743b968d37921d6588bb90d60e4c250cfa42beffcf55af77e1b2bd02",
+      "score_registered_at": "2026-11-28T22:47:10.980864+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Kocaelispor",
+      "fixture_id": "5904817",
+      "forward_sha256": "350f04c6e0d91dc0aaf4454420a451d7a1eea5dfc5d755b2ca9c9f6a30ac9d23",
+      "home": "Çorum FK",
+      "kickoff": "2026-11-29T10:30:00+00:00",
+      "league": "tur",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "1561987bf3fbd2982c127636e7f0e5759ea84e79d849774ee95065a60759307f",
+      "score_registered_at": "2026-11-29T12:32:11.335527+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Genk",
+      "fixture_id": "5811825",
+      "forward_sha256": "47187c5b3e26b62abfb39926cae57a54ee0932ae5e3b8a836ee3543d55ba4f9e",
+      "home": "St.Truiden",
+      "kickoff": "2026-11-29T12:30:00+00:00",
+      "league": "bel1",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "979a7d106dc6847cf725185ffb9e9b8a6588f88baf0672ca1becd6668058db3f",
+      "score_registered_at": "2026-11-29T14:36:12.617484+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Başakşehir",
+      "fixture_id": "5904813",
+      "forward_sha256": "04ff5c725fdc9de113ce733ca67f2509404d029cd22586da3922a2069ec3aeee",
+      "home": "Eyüpspor",
+      "kickoff": "2026-11-29T13:00:00+00:00",
+      "league": "tur",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "5f54a7f63bb211270b92b682d53ed59200a393d1ac83a840c3ef96cd0bdc4c1f",
+      "score_registered_at": "2026-11-29T14:54:15.092502+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Aalesund",
+      "fixture_id": "5105061",
+      "forward_sha256": "5ea7b4348f74bfcbf545e1bea9bb6dd3482bfdf64a17fa40e85e27d4b8ba015c",
+      "home": "Fredrikstad",
+      "kickoff": "2026-11-29T13:30:00+00:00",
+      "league": "nor",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "30e32a114ea77debb58c063596cd7d27b5e28e07b568f500054e2bd15003a276",
+      "score_registered_at": "2026-11-29T15:33:11.960791+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Anderlecht",
+      "fixture_id": "5811818",
+      "forward_sha256": "62688560ae9face7e4356e405d298d9a47a3eb546cebca7c9e7207bc32c81011",
+      "home": "Royal Antwerp",
+      "kickoff": "2026-11-29T15:00:00+00:00",
+      "league": "bel1",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "f852575db01d87f1d733b75b6549ac16377762d272f3dd2b370e04b8bfd18259",
+      "score_registered_at": "2026-11-29T16:56:11.961541+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "market"
+      ]
+    },
+    {
+      "away": "Celtic",
+      "fixture_id": "5793984",
+      "forward_sha256": "bbad776eab9fa5a0922a1a94a7be233ccc403d6c2ead0f607e356956381350c7",
+      "home": "Heart of Midlothian",
+      "kickoff": "2026-11-29T15:00:00+00:00",
+      "league": "scop",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "b6888a20e9e99ac50e85a4eac548581190e3f704c49d74f29ed03564406755a2",
+      "score_registered_at": "2026-11-29T17:00:10.361857+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Kristiansund",
+      "fixture_id": "5105060",
+      "forward_sha256": "d2570dd52edf0e2123c2d852958338dff3e64e65e4235f99753320fc3d8815d3",
+      "home": "Brann",
+      "kickoff": "2026-11-29T16:00:00+00:00",
+      "league": "nor",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "d9c97590c6e6ea7d48b8192982b1c439c2f32bef007192d8b479e74808a51417",
+      "score_registered_at": "2026-11-29T17:55:11.145827+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Tromsø",
+      "fixture_id": "5105062",
+      "forward_sha256": "d1c468f3661cfeeea2b5cd78df6febf3c8ae0f53d023b3b6839f34cef8343902",
+      "home": "Sandefjord",
+      "kickoff": "2026-11-29T16:00:00+00:00",
+      "league": "nor",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "2639d210b2522f33a90a81bce279f132c321ee90d99d0c71d0722347d6aa360f",
+      "score_registered_at": "2026-11-29T17:55:11.219552+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Sarpsborg 08",
+      "fixture_id": "5105063",
+      "forward_sha256": "b19cd20e08ade202261cef6cd553ec7bcf5953f36529d17c35048a85446592cf",
+      "home": "Start",
+      "kickoff": "2026-11-29T16:00:00+00:00",
+      "league": "nor",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "f43ab82e54d10ed0b421881de4f32a23cddbc204dfec90cf8edaf83e347e5eb0",
+      "score_registered_at": "2026-11-29T17:55:11.302929+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Erzurumspor FK",
+      "fixture_id": "5904818",
+      "forward_sha256": "1e1d1b52978a46bc28399ef2cc35e8780c6ed409988d4e52976217efaad303c8",
+      "home": "Fenerbahçe",
+      "kickoff": "2026-11-29T16:00:00+00:00",
+      "league": "tur",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "f1b74c282603047c0ba1b3122bde40f30e6ced2d2a8a417e0cbcd1d7a3559a6d",
+      "score_registered_at": "2026-11-29T18:01:11.264175+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Club Brugge",
+      "fixture_id": "5811824",
+      "forward_sha256": "519fa38a591a4ad32c50956a890473ad332b41e8b93d739a0c363773970efac3",
+      "home": "Standard Liège",
+      "kickoff": "2026-11-29T17:30:00+00:00",
+      "league": "bel1",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "c56b2060a940e2bdffad075341779dbe1e16c9858efd935b957a88882c1a53c0",
+      "score_registered_at": "2026-11-29T19:50:10.784663+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Estoril",
+      "fixture_id": "5887684",
+      "forward_sha256": "2ff5d323f08ae51b37c533173169f32566ce4795249e243df573e8ebe74972ee",
+      "home": "Gil Vicente",
+      "kickoff": "2026-11-29T18:00:00+00:00",
+      "league": "por",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "96f8728ec2b83f1393012e3dd678e5fad85fb06bb4adf64376a20119668fe470",
+      "score_registered_at": "2026-11-29T19:57:11.321951+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Gent",
+      "fixture_id": "5811823",
+      "forward_sha256": "32b49411c29a3adefff2dd37540d85d904dd8b89664d2e62474ea1d388568240",
+      "home": "Union St.Gilloise",
+      "kickoff": "2026-11-29T18:15:00+00:00",
+      "league": "bel1",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "2d04ac8f1dfc3aded68d3a4044f540c4c20805056797fddd9117b3ddca7e37f8",
+      "score_registered_at": "2026-11-29T20:12:11.220959+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Vålerenga",
+      "fixture_id": "5105058",
+      "forward_sha256": "1bcc1c0aba2098c1464871a8b66a4db5bb1b55486ced2ba2d15ec3fc0bad5638",
+      "home": "Viking",
+      "kickoff": "2026-11-29T18:15:00+00:00",
+      "league": "nor",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "ee582bff0145380c2ef14443dc0260810ba3700b597d910f6e17f99547cf18e6",
+      "score_registered_at": "2026-11-29T20:18:11.595850+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    },
+    {
+      "away": "Sporting CP",
+      "fixture_id": "5887687",
+      "forward_sha256": "68ba0ea4088cbfd30874353ecfaffaaa652297e5f62e5d060fbeead5c96de7a3",
+      "home": "FC Porto",
+      "kickoff": "2026-11-29T20:30:00+00:00",
+      "league": "por",
+      "prospective_iteration_forecast_sha256": null,
+      "result_sha256": "a5d9af41f227d02d465ccb02f586feda4c4f748b1c51b1a7c4b61df3cd4d26c0",
+      "score_registered_at": "2026-11-29T22:42:11.271489+00:00",
+      "scored_tracks_1x2": [
+        "baseline",
+        "context",
+        "market"
+      ]
+    }
+  ],
+  "paired_with_market": 30,
+  "registered_at_utc": "2026-11-30T08:40:15.646687308Z",
+  "registration_commit": "91835a54de838ea7bb69ebeadffb018dcea7cdcb",
+  "with_prospective_iteration_seal": 0
+}

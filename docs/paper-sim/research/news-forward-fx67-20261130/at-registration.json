@@ -1,0 +1,32 @@
+{
+  "as_of_utc": "2026-11-30T08:40:15.646687308Z",
+  "decision": "collecting",
+  "decision_cohort": 0,
+  "eligible_at_cutoff": 0,
+  "fixtures": [],
+  "gaps": {},
+  "mean_brier_gain": null,
+  "mean_max_lineup_change_pp": null,
+  "registered_at_utc": "2026-11-30T08:40:15.646687308Z",
+  "registration_commit": "91835a54de838ea7bb69ebeadffb018dcea7cdcb",
+  "track_minus_market": {
+    "baseline": {
+      "mean": null,
+      "n": 0
+    },
+    "bayesian_average": {
+      "mean": null,
+      "n": 0
+    },
+    "context": {
+      "mean": null,
+      "n": 0
+    }
+  },
+  "utc_week_interval": {
+    "interval_95": null,
+    "status": "fewer_than_two_utc_weeks",
+    "valid_draws": 0,
+    "weeks": 0
+  }
+}

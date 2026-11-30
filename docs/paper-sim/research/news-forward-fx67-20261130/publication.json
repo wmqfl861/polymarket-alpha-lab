@@ -1,0 +1,7 @@
+{
+  "branch": "refs/heads/main",
+  "readback_method": "git ls-remote https://github.com/wmqfl861/polymarket-alpha-lab.git refs/heads/main",
+  "registration_commit": "91835a54de838ea7bb69ebeadffb018dcea7cdcb",
+  "registration_sha256": "c63876748517d34a07408446934e0f886325a153520855fcf85236576761f45f",
+  "remote_main_verified_at_utc": "2026-11-30T08:40:15.646687308Z"
+}
