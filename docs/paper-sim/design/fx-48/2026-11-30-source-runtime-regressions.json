@@ -1,0 +1,874 @@
+{
+  "source_test_commit": "5bf68a9dfb3c2492fb6c02c751e4e2433c712a36",
+  "collector_input_commit": "532c56c86bd011fe360a60450324d39169397ee0",
+  "original_file_checksums": "tools/sports_paper_handoff/fx48/test-files.json",
+  "historical_run": "2026-11-29-retained-quote-runtime-suite.json",
+  "historical_collection_only": {
+    "started_utc": "2026-11-29T23:57:07.639187+00:00",
+    "ended_utc": "2026-11-29T23:57:12.140105+00:00",
+    "original_modules_verified": 20,
+    "collected_modules": 19,
+    "excluded_formatter_modules": 1,
+    "collected": 133,
+    "executed": 0,
+    "exit_code": 0,
+    "versions": {
+      "pytest": "9.1.1",
+      "python": "3.12.3"
+    },
+    "historical_suite_total": 136,
+    "historical_formatter_cases": 3
+  },
+  "historical_case_counts": {
+    "source": 83,
+    "personal_only": 43,
+    "source_boundary": 7,
+    "formatter": 3
+  },
+  "profiles": {
+    "native": {
+      "python": "3.12.3",
+      "pytest": "9.1.1",
+      "started_utc": "2026-11-30T00:10:26.219509+00:00",
+      "ended_utc": "2026-11-30T00:11:45.099888+00:00",
+      "exit_code": 0,
+      "collected": 92,
+      "passed": 92,
+      "skipped": 0,
+      "failed": 0,
+      "errors": 0
+    },
+    "offline": {
+      "python": "3.12.3",
+      "pytest": "9.1.1",
+      "started_utc": "2026-11-30T00:10:26.136449+00:00",
+      "ended_utc": "2026-11-30T00:10:52.736483+00:00",
+      "exit_code": 0,
+      "collected": 92,
+      "passed": 54,
+      "skipped": 38,
+      "failed": 0,
+      "errors": 0
+    }
+  },
+  "native_database": "Independent, disposable PostgreSQL 18 clusters with the project fixture",
+  "offline_database": "PostgreSQL profile disabled and PostgreSQL prefix absent",
+  "network": "Internet socket connects prohibited for both focused runs",
+  "initial_native_failures": [
+    {
+      "regression": "tests/sports_runtime/test_football_admission.py::test_registered_brazil_scope_uses_native_a_to_f_and_exact_line",
+      "stage": "call",
+      "traceback": "tests/sports_runtime/test_football_admission.py:316: in test_registered_brazil_scope_uses_native_a_to_f_and_exact_line\n    assert exact[\"status\"] == \"market_admitted\", exact\nE   AssertionError: {'scope': {'league': 'bra', 'market_kind': 'total', 'line': '3.5', 'team_side': None, ...}, 'status': 'shadow', 'reaso...sed'], 'observation_counts': {'observations': 0, 'unavailable': 0, 'rejected': 0, 'shadow_screen_passes': 0, ...}, ...}\nE   assert 'shadow' == 'market_admitted'\nE     \nE     - market_admitted\nE     + shadow"
+    },
+    {
+      "regression": "tests/sports_runtime/test_sports_runtime.py::test_football_settlement_uses_original_result_and_token_only_once",
+      "stage": "call",
+      "traceback": "tests/sports_runtime/test_sports_runtime.py:39: in test_football_settlement_uses_original_result_and_token_only_once\n    assert runtime.settle(db, restart_key=\"synthetic-settlement\")[\"outcomes\"] == {\"win\":1}\nE   AssertionError: assert {} == {'win': 1}\nE     \nE     Right contains 1 more item:\nE     {'win': 1}\nE     Use -v to get more diff"
+    },
+    {
+      "regression": "tests/sports_runtime/test_weekend_basketball_model.py::test_discovery_publishes_both_versions_for_the_independently_matched_fixture",
+      "stage": "call",
+      "traceback": "tests/sports_runtime/test_weekend_basketball_model.py:90: in test_discovery_publishes_both_versions_for_the_independently_matched_fixture\n    assert scanner.approved_scopes(report, now=now, fixture=discovered[0]) == {(\"nba\", \"match_winner\", None, None, VERSION)}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/polymarket_alpha_lab/papersim/basketball_scan/league_feed.py:351: in approved_scopes\n    projections.append(_verified_model(fixture, official, now, ratings=True))\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/polymarket_alpha_lab/papersim/sports_settlement/basketball.py:458: in _verified_model\n    expected_variants = {models.NBA_RATINGS_VERSION: list(models.ratings.VARIANT_NAMES)}\n                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: module 'polymarket_alpha_lab.papersim.basketball_study.nba_ratings' has no attribute 'VARIANT_NAMES'"
+    },
+    {
+      "regression": "tests/sports_runtime/test_weekend_basketball_model.py::test_review_records_verified_candidate_alongside_original_on_the_same_market",
+      "stage": "call",
+      "traceback": "tests/sports_runtime/test_weekend_basketball_model.py:112: in test_review_records_verified_candidate_alongside_original_on_the_same_market\n    review = feed.review(fixture, now, \"forward\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/polymarket_alpha_lab/papersim/sports_settlement/basketball.py:648: in review\n    comparison_model = _verified_model(working, official, clock(), ratings=True) if official and info[\"league\"] == \"nba\" else None\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/polymarket_alpha_lab/papersim/sports_settlement/basketball.py:458: in _verified_model\n    expected_variants = {models.NBA_RATINGS_VERSION: list(models.ratings.VARIANT_NAMES)}\n                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: module 'polymarket_alpha_lab.papersim.basketball_study.nba_ratings' has no attribute 'VARIANT_NAMES'"
+    },
+    {
+      "regression": "tests/sports_runtime/test_weekend_basketball_model.py::test_current_evidence_allows_only_the_exact_model_and_market_family",
+      "stage": "call",
+      "traceback": "tests/sports_runtime/test_weekend_basketball_model.py:136: in test_current_evidence_allows_only_the_exact_model_and_market_family\n    assert scanner.approved_scopes(report, now=now, fixture=fixture) == {\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/polymarket_alpha_lab/papersim/basketball_scan/league_feed.py:351: in approved_scopes\n    projections.append(_verified_model(fixture, official, now, ratings=True))\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/polymarket_alpha_lab/papersim/sports_settlement/basketball.py:458: in _verified_model\n    expected_variants = {models.NBA_RATINGS_VERSION: list(models.ratings.VARIANT_NAMES)}\n                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: module 'polymarket_alpha_lab.papersim.basketball_study.nba_ratings' has no attribute 'VARIANT_NAMES'"
+    },
+    {
+      "regression": "tests/sports_runtime/test_weekend_basketball_model.py::test_paper_entry_and_payout_use_the_approved_immutable_version",
+      "stage": "call",
+      "traceback": "tests/sports_runtime/test_weekend_basketball_model.py:179: in test_paper_entry_and_payout_use_the_approved_immutable_version\n    fixture[\"_paper_scopes\"] = scanner.approved_scopes(report, now=now, fixture=fixture)\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/polymarket_alpha_lab/papersim/basketball_scan/league_feed.py:351: in approved_scopes\n    projections.append(_verified_model(fixture, official, now, ratings=True))\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/polymarket_alpha_lab/papersim/sports_settlement/basketball.py:458: in _verified_model\n    expected_variants = {models.NBA_RATINGS_VERSION: list(models.ratings.VARIANT_NAMES)}\n                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: module 'polymarket_alpha_lab.papersim.basketball_study.nba_ratings' has no attribute 'VARIANT_NAMES'"
+    }
+  ],
+  "source_imports": {
+    "flat_runtime_imports_or_paths": [],
+    "default_and_migrated_test_modules_scanned": 3411,
+    "fixed_window_and_operating_source_modules_scanned": 83,
+    "loaded_module_paths": {
+      "fixed_window_football": "src/polymarket_alpha_lab/papersim/football_evidence/public_data.py",
+      "fixed_window_basketball": "src/polymarket_alpha_lab/papersim/operating_basketball_sources.py",
+      "fixed_window_operations_connection": "src/polymarket_alpha_lab/papersim/basketball_study/database.py",
+      "calendar_domestic": "src/polymarket_alpha_lab/papersim/football_study/domestic_model.py",
+      "calendar_research": "src/polymarket_alpha_lab/papersim/football_study/research.py",
+      "settlement_nba_variants": "src/polymarket_alpha_lab/papersim/basketball_scan/nba.py",
+      "cny_portfolio": "src/polymarket_alpha_lab/papersim/sports_paper_portfolio.py",
+      "cny_portfolio_database": "src/polymarket_alpha_lab/papersim/sports_paper_portfolio_store.py",
+      "basketball_scan": "src/polymarket_alpha_lab/papersim/basketball_scan/__main__.py",
+      "basketball_study": "src/polymarket_alpha_lab/papersim/basketball_study/__main__.py",
+      "football_admission": "src/polymarket_alpha_lab/papersim/football_admission/__main__.py",
+      "football_evidence": "src/polymarket_alpha_lab/papersim/football_evidence/__main__.py",
+      "football_scan": "src/polymarket_alpha_lab/papersim/football_scan/__main__.py",
+      "football_study": "src/polymarket_alpha_lab/papersim/football_study/__main__.py",
+      "sports_settlement": "src/polymarket_alpha_lab/papersim/sports_settlement/__main__.py"
+    }
+  },
+  "historical_to_source": {
+    "test_basketball_bbl.py::test_board_keeps_official_overtime_and_home_orientation": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_basketball_bbl.py::test_board_keeps_official_overtime_and_home_orientation"
+      ]
+    },
+    "test_basketball_bbl.py::test_single_game_box_score_must_match_official_total": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_basketball_bbl.py::test_single_game_box_score_must_match_official_total"
+      ]
+    },
+    "test_basketball_feed.py::test_bbl_history_joins_official_calendar_and_preserves_official_score_on_conflict": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_basketball_feed.py::test_bbl_history_joins_official_calendar_and_preserves_official_score_on_conflict"
+      ]
+    },
+    "test_basketball_feed.py::test_cursor_pages_under_gamma_identity_encoding_limit": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_basketball_feed.py::test_cursor_pages_under_gamma_identity_encoding_limit"
+      ]
+    },
+    "test_basketball_feed.py::test_eurocup_official_team_rosters_fives_and_availability_change": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_basketball_feed.py::test_eurocup_official_team_rosters_fives_and_availability_change"
+      ]
+    },
+    "test_basketball_feed.py::test_eurocup_review_needs_live_scope_and_real_source_evidence_to_publish": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_basketball_feed.py::test_eurocup_review_needs_live_scope_and_real_source_evidence_to_publish"
+      ]
+    },
+    "test_basketball_feed.py::test_managed_europe_requires_exact_scope_current_model_and_direct_fixture_proof": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_basketball_feed.py::test_managed_europe_requires_exact_scope_current_model_and_direct_fixture_proof"
+      ]
+    },
+    "test_basketball_feed.py::test_pre_match_news_checks_genuine_earlier_espn_availability": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_basketball_feed.py::test_pre_match_news_checks_genuine_earlier_espn_availability"
+      ]
+    },
+    "test_basketball_feed.py::test_result_reconciles_overtime_and_token_before_payment": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_basketball_feed.py::test_result_reconciles_overtime_and_token_before_payment"
+      ]
+    },
+    "test_basketball_feed.py::test_result_requires_both_sources_to_confirm_a_changed_tip": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_basketball_feed.py::test_result_requires_both_sources_to_confirm_a_changed_tip"
+      ]
+    },
+    "test_basketball_feed.py::test_review_returns_qualifying_nba_signal_with_scopes_and_exact_requoted_price": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_basketball_feed.py::test_review_returns_qualifying_nba_signal_with_scopes_and_exact_requoted_price"
+      ]
+    },
+    "test_basketball_feed.py::test_scope_opens_automatically_per_market_and_closes_when_gate_regresses": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_basketball_feed.py::test_scope_opens_automatically_per_market_and_closes_when_gate_regresses"
+      ]
+    },
+    "test_basketball_feed.py::test_total_requires_same_exact_line_with_or_without_definite_article": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_basketball_feed.py::test_total_requires_same_exact_line_with_or_without_definite_article"
+      ]
+    },
+    "test_basketball_focus.py::test_college_best_ask_survives_thin_books_and_still_checks_fees_clock_and_models": {
+      "status": "personal_only",
+      "scope": "Personal shortlist selection, quotes and formatting"
+    },
+    "test_basketball_focus.py::test_live_api_reconciles_college_fixture_clock_and_leaves_ledger_untouched": {
+      "status": "personal_only",
+      "scope": "Personal shortlist selection, quotes and formatting"
+    },
+    "test_basketball_focus.py::test_match_winner_uses_the_verified_outcome_side_for_chinese_names": {
+      "status": "personal_only",
+      "scope": "Personal shortlist selection, quotes and formatting"
+    },
+    "test_basketball_focus.py::test_nba_focus_checks_both_original_models_and_envelope": {
+      "status": "personal_only",
+      "scope": "Personal shortlist selection, quotes and formatting"
+    },
+    "test_basketball_forward_pg.py::test_expired_window_is_not_backfilled_and_stale_book_is_a_gap": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_basketball_forward_pg.py::test_expired_window_is_not_backfilled_and_stale_book_is_a_gap"
+      ]
+    },
+    "test_basketball_forward_pg.py::test_native_gate_receipt_and_pause_are_required_for_exact_scope": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_basketball_forward_pg.py::test_native_gate_receipt_and_pause_are_required_for_exact_scope"
+      ]
+    },
+    "test_basketball_forward_pg.py::test_prospective_exact_market_rows_are_append_only_and_resolved": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_basketball_forward_pg.py::test_prospective_exact_market_rows_are_append_only_and_resolved"
+      ]
+    },
+    "test_expired_review_refresh.py::test_booking_during_refresh_is_deduplicated_before_submit": {
+      "status": "personal_only",
+      "scope": "Personal shortlist worker, lease, expiry and delivery"
+    },
+    "test_expired_review_refresh.py::test_expired_peer_can_join_a_live_quote_in_the_same_worker_round": {
+      "status": "personal_only",
+      "scope": "Personal shortlist worker, lease, expiry and delivery"
+    },
+    "test_expired_review_refresh.py::test_live_alternative_prevents_an_unnecessary_refresh": {
+      "status": "personal_only",
+      "scope": "Personal shortlist worker, lease, expiry and delivery"
+    },
+    "test_expired_review_refresh.py::test_refresh_checks_current_rights_and_room_for_collection[booked]": {
+      "status": "personal_only",
+      "scope": "Personal shortlist worker, lease, expiry and delivery"
+    },
+    "test_expired_review_refresh.py::test_refresh_checks_current_rights_and_room_for_collection[lease_lost]": {
+      "status": "personal_only",
+      "scope": "Personal shortlist worker, lease, expiry and delivery"
+    },
+    "test_expired_review_refresh.py::test_refresh_checks_current_rights_and_room_for_collection[paper_window]": {
+      "status": "personal_only",
+      "scope": "Personal shortlist worker, lease, expiry and delivery"
+    },
+    "test_expired_review_refresh.py::test_refresh_checks_current_rights_and_room_for_collection[research]": {
+      "status": "personal_only",
+      "scope": "Personal shortlist worker, lease, expiry and delivery"
+    },
+    "test_expired_review_refresh.py::test_refresh_checks_current_rights_and_room_for_collection[round_budget]": {
+      "status": "personal_only",
+      "scope": "Personal shortlist worker, lease, expiry and delivery"
+    },
+    "test_expired_review_refresh.py::test_short_live_alternative_sends_first_and_expired_peer_retries_next_minute": {
+      "status": "personal_only",
+      "scope": "Personal shortlist worker, lease, expiry and delivery"
+    },
+    "test_football_admission.py::test_deviation_over_six_points_fails_without_favorite_flip": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_football_admission.py::test_deviation_over_six_points_fails_without_favorite_flip"
+      ]
+    },
+    "test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration0-wp_p3_gate_e_incomplete]": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration0-wp_p3_gate_e_incomplete]"
+      ]
+    },
+    "test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration1-wp_p4_complete_matchweeks_missing]": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration1-wp_p4_complete_matchweeks_missing]"
+      ]
+    },
+    "test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration2-wp_p4_complete_matchweeks_missing]": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration2-wp_p4_complete_matchweeks_missing]"
+      ]
+    },
+    "test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration3-wp_p3_gate_e_incomplete]": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration3-wp_p3_gate_e_incomplete]"
+      ]
+    },
+    "test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration4-wp_p4_complete_matchweeks_missing]": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration4-wp_p4_complete_matchweeks_missing]"
+      ]
+    },
+    "test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration5-wp_p3_gate_e_failed]": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration5-wp_p3_gate_e_failed]"
+      ]
+    },
+    "test_football_admission.py::test_partial_calendar_does_not_predeclare_post_hoc_study": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_football_admission.py::test_partial_calendar_does_not_predeclare_post_hoc_study"
+      ]
+    },
+    "test_football_admission.py::test_registered_brazil_scope_uses_native_a_to_f_and_exact_line": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_football_admission.py::test_registered_brazil_scope_uses_native_a_to_f_and_exact_line"
+      ]
+    },
+    "test_football_admission.py::test_valid_prospective_evidence_opens_exact_scope[elc-12-24]": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_football_admission.py::test_valid_prospective_evidence_opens_exact_scope[elc-12-24]"
+      ]
+    },
+    "test_football_admission.py::test_valid_prospective_evidence_opens_exact_scope[ere-8-18]": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_football_admission.py::test_valid_prospective_evidence_opens_exact_scope[ere-8-18]"
+      ]
+    },
+    "test_football_domestic_study.py::DomesticStudyTest::test_market_replay_requires_same_line_and_regulation_score": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_football_domestic_study.py::DomesticStudyTest::test_market_replay_requires_same_line_and_regulation_score"
+      ]
+    },
+    "test_football_domestic_study.py::DomesticStudyTest::test_missing_actual_round_ids_or_seed_provenance_is_visible": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_football_domestic_study.py::DomesticStudyTest::test_missing_actual_round_ids_or_seed_provenance_is_visible"
+      ]
+    },
+    "test_football_domestic_study.py::DomesticStudyTest::test_missing_result_earlier_round_blocks_outer_fold": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_football_domestic_study.py::DomesticStudyTest::test_missing_result_earlier_round_blocks_outer_fold"
+      ]
+    },
+    "test_football_domestic_study.py::DomesticStudyTest::test_replays_real_procedure_and_distinguishes_prior_coverage": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_football_domestic_study.py::DomesticStudyTest::test_replays_real_procedure_and_distinguishes_prior_coverage"
+      ]
+    },
+    "test_football_research.py::ResearchTest::test_actual_archival_replay_separates_baseline_and_challenger": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_football_research.py::ResearchTest::test_actual_archival_replay_separates_baseline_and_challenger"
+      ]
+    },
+    "test_football_research.py::ResearchTest::test_archive_scopes_are_exact": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_football_research.py::ResearchTest::test_archive_scopes_are_exact"
+      ]
+    },
+    "test_football_research.py::ResearchTest::test_bookmaker_scope_and_market_time": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_football_research.py::ResearchTest::test_bookmaker_scope_and_market_time"
+      ]
+    },
+    "test_football_research.py::ResearchTest::test_forward_match_requires_full_concordant_scope": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_football_research.py::ResearchTest::test_forward_match_requires_full_concordant_scope"
+      ]
+    },
+    "test_football_research.py::ResearchTest::test_prematch_forecast_is_replayable_and_source_pinned": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_football_research.py::ResearchTest::test_prematch_forecast_is_replayable_and_source_pinned"
+      ]
+    },
+    "test_football_research.py::ResearchTest::test_research_requires_fresh_unique_calendar": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_football_research.py::ResearchTest::test_research_requires_fresh_unique_calendar"
+      ]
+    },
+    "test_football_research.py::ResearchTest::test_two_day_delay_matches_archive": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_football_research.py::ResearchTest::test_two_day_delay_matches_archive"
+      ]
+    },
+    "test_football_research_shortlist.py::test_admitted_forecast_reaches_the_shortlist_by_exact_line_and_version": {
+      "status": "personal_only",
+      "scope": "Personal shortlist decisions and reports"
+    },
+    "test_football_research_shortlist.py::test_research_only_fixtures_do_not_count_as_waiting_for_a_formal_window": {
+      "status": "personal_only",
+      "scope": "Personal shortlist decisions and reports"
+    },
+    "test_formal_quote_value.py::test_claim_rebuilds_for_same_fixture_when_best_value_expires": {
+      "status": "personal_only",
+      "scope": "Personal shortlist claim, refresh or rendering"
+    },
+    "test_formal_quote_value.py::test_exact_variant_beats_rounded_edges_at_the_stake_boundary": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_sports_portfolio_pg.py::test_exact_variant_beats_rounded_edges_at_the_stake_boundary"
+      ]
+    },
+    "test_formal_quote_value.py::test_five_full_directions_fit_one_native_body": {
+      "status": "personal_only",
+      "scope": "Personal shortlist claim, refresh or rendering"
+    },
+    "test_formal_quote_value.py::test_formal_ranks_all_directions_by_conservative_then_expected_roi": {
+      "status": "source_boundary",
+      "scope": "conservative and expected value, allocations and accounting",
+      "nodes": [
+        "tests/sports_runtime/test_sports_portfolio_pg.py::test_formal_direction_values_determine_the_native_allocations"
+      ]
+    },
+    "test_formal_quote_value.py::test_nonpositive_conservative_roi_rechecks_then_admits_fresh_quote": {
+      "status": "personal_only",
+      "scope": "Personal shortlist claim, refresh or rendering"
+    },
+    "test_owner_focus_delivery.py::test_focus_preview_claim_receipt_and_idempotency[False]": {
+      "status": "personal_only",
+      "scope": "Personal preview, claim, receipt and schedule"
+    },
+    "test_owner_focus_delivery.py::test_focus_preview_claim_receipt_and_idempotency[True]": {
+      "status": "personal_only",
+      "scope": "Personal preview, claim, receipt and schedule"
+    },
+    "test_owner_focus_delivery.py::test_focus_rechecks_fixture_and_ledger_at_durable_claim[already_booked]": {
+      "status": "personal_only",
+      "scope": "Personal preview, claim, receipt and schedule"
+    },
+    "test_owner_focus_delivery.py::test_focus_rechecks_fixture_and_ledger_at_durable_claim[revision]": {
+      "status": "personal_only",
+      "scope": "Personal preview, claim, receipt and schedule"
+    },
+    "test_owner_focus_delivery.py::test_focus_rejects_evidence_for_fixture_revised_during_generation": {
+      "status": "personal_only",
+      "scope": "Personal preview, claim, receipt and schedule"
+    },
+    "test_owner_focus_delivery.py::test_obsolete_cli_never_connects_or_creates_schedule_jobs": {
+      "status": "personal_only",
+      "scope": "Personal preview, claim, receipt and schedule"
+    },
+    "test_owner_focus_delivery.py::test_sweep_blocks_schedule_pages_changes_and_notes_preserving_history": {
+      "status": "personal_only",
+      "scope": "Personal preview, claim, receipt and schedule"
+    },
+    "test_sports_best_ask.py::test_best_ask_requires_valid_positive_resting_size": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_sports_best_ask.py::test_best_ask_requires_valid_positive_resting_size"
+      ]
+    },
+    "test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.5-variants1-0.4-0.05-False-news1]": {
+      "status": "source",
+      "nodes": [
+        "tests/test_papersim_sports_paper_pricing.py::test_displayed_price_keeps_every_other_gate[0.5-variants1-0.4-0.05-False-news1]"
+      ]
+    },
+    "test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants0-0.42-0.05-False-news0]": {
+      "status": "source",
+      "nodes": [
+        "tests/test_papersim_sports_paper_pricing.py::test_displayed_price_keeps_every_other_gate[0.63-variants0-0.42-0.05-False-news0]"
+      ]
+    },
+    "test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants2-0.42-0.05-False-news2]": {
+      "status": "source",
+      "nodes": [
+        "tests/test_papersim_sports_paper_pricing.py::test_displayed_price_keeps_every_other_gate[0.63-variants2-0.42-0.05-False-news2]"
+      ]
+    },
+    "test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants3-0.57-0.05-False-news3]": {
+      "status": "source",
+      "nodes": [
+        "tests/test_papersim_sports_paper_pricing.py::test_displayed_price_keeps_every_other_gate[0.63-variants3-0.57-0.05-False-news3]"
+      ]
+    },
+    "test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants4-0.55-0.05-True-news4]": {
+      "status": "source",
+      "nodes": [
+        "tests/test_papersim_sports_paper_pricing.py::test_displayed_price_keeps_every_other_gate[0.63-variants4-0.55-0.05-True-news4]"
+      ]
+    },
+    "test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants5-0.05-0.05-False-news5]": {
+      "status": "source",
+      "nodes": [
+        "tests/test_papersim_sports_paper_pricing.py::test_displayed_price_keeps_every_other_gate[0.63-variants5-0.05-0.05-False-news5]"
+      ]
+    },
+    "test_sports_best_ask.py::test_displayed_price_keeps_every_other_gate[0.63-variants6-0.42-0.05-False-None]": {
+      "status": "source",
+      "nodes": [
+        "tests/test_papersim_sports_paper_pricing.py::test_displayed_price_keeps_every_other_gate[0.63-variants6-0.42-0.05-False-None]"
+      ]
+    },
+    "test_sports_best_ask.py::test_ledger_estimates_simulated_units_at_displayed_ask_including_fee": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_sports_best_ask.py::test_ledger_estimates_simulated_units_at_displayed_ask_including_fee"
+      ]
+    },
+    "test_sports_best_ask.py::test_soccer_pair_uses_displayed_ask_but_registered_research_still_requires_depth": {
+      "status": "source_boundary",
+      "scope": "registered football evidence pricing",
+      "nodes": [
+        "tests/sports_runtime/test_sports_best_ask.py::test_registered_soccer_quote_retains_original_depth_and_fee_requirements"
+      ]
+    },
+    "test_sports_delivery_pg.py::test_a_wallet_change_at_booking_rolls_back_and_rebuilds_message[1-5]": {
+      "status": "personal_only",
+      "scope": "Personal notification worker with delivery-claim or message assertions"
+    },
+    "test_sports_delivery_pg.py::test_a_wallet_change_at_booking_rolls_back_and_rebuilds_message[66-1]": {
+      "status": "personal_only",
+      "scope": "Personal notification worker with delivery-claim or message assertions"
+    },
+    "test_sports_delivery_pg.py::test_baseline_survives_scan_and_ignores_wrong_fixture_revision": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_scan_settlement_boundaries.py::test_baseline_survives_scan_and_ignores_wrong_fixture_revision"
+      ]
+    },
+    "test_sports_delivery_pg.py::test_confirmed_football_scan_cannot_age_basketball_or_fake_fee": {
+      "status": "source_boundary",
+      "scope": "per-sport scan aging",
+      "nodes": [
+        "tests/sports_runtime/test_scan_settlement_boundaries.py::test_confirmed_football_scan_cannot_age_basketball"
+      ]
+    },
+    "test_sports_delivery_pg.py::test_football_display_names_wins_and_team_totals_and_preserves_fixed_direction": {
+      "status": "personal_only",
+      "scope": "Personal notification worker with delivery-claim or message assertions"
+    },
+    "test_sports_delivery_pg.py::test_preview_and_normal_worker_share_funded_mixed_shortlist": {
+      "status": "personal_only",
+      "scope": "Personal notification worker with delivery-claim or message assertions"
+    },
+    "test_sports_delivery_pg.py::test_research_only_basketball_bypasses_quotes_and_preserves_football": {
+      "status": "personal_only",
+      "scope": "Personal notification worker with delivery-claim or message assertions"
+    },
+    "test_sports_delivery_pg.py::test_revoked_scope_after_entry_rolls_back_atomic_claim": {
+      "status": "personal_only",
+      "scope": "Personal notification worker with delivery-claim or message assertions"
+    },
+    "test_sports_delivery_pg.py::test_saved_basketball_contract_settles_with_espn_overtime_and_gamma": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_scan_settlement_boundaries.py::test_saved_basketball_contract_settles_with_espn_overtime_and_gamma"
+      ]
+    },
+    "test_sports_focus.py::test_correction_deadline_and_incomplete_body": {
+      "status": "personal_only",
+      "scope": "Personal shortlist, message correction, ordering or rendering"
+    },
+    "test_sports_focus.py::test_correction_keeps_an_unknown_receipt_and_requotes_when_the_book_expires": {
+      "status": "personal_only",
+      "scope": "Personal shortlist, message correction, ordering or rendering"
+    },
+    "test_sports_focus.py::test_correction_uses_current_quotes_and_issues_only_one_submitted_notice": {
+      "status": "personal_only",
+      "scope": "Personal shortlist, message correction, ordering or rendering"
+    },
+    "test_sports_focus.py::test_focus_failure_retains_successful_sports_scan": {
+      "status": "personal_only",
+      "scope": "Personal shortlist, message correction, ordering or rendering"
+    },
+    "test_sports_focus.py::test_only_new_highlights_enter_past_the_first_five": {
+      "status": "personal_only",
+      "scope": "Personal shortlist, message correction, ordering or rendering"
+    },
+    "test_sports_focus.py::test_pick_ranks_fee_adjusted_edges_and_only_displays_live_new_fixtures": {
+      "status": "source_boundary",
+      "scope": "accounting fee and decimal odds",
+      "nodes": [
+        "tests/sports_runtime/test_sports_portfolio_pg.py::test_fee_adjusted_decimal_odds"
+      ]
+    },
+    "test_sports_focus.py::test_prefer_more_return_per_yuan_within_a_fixture_and_across_sports": {
+      "status": "personal_only",
+      "scope": "Personal shortlist, message correction, ordering or rendering"
+    },
+    "test_sports_focus.py::test_prior_watch_snapshots_use_their_original_fee_conventions": {
+      "status": "personal_only",
+      "scope": "Personal shortlist, message correction, ordering or rendering"
+    },
+    "test_sports_focus.py::test_scheduled_shortlist_sends_once_and_preserves_paper_account": {
+      "status": "personal_only",
+      "scope": "Personal shortlist, message correction, ordering or rendering"
+    },
+    "test_sports_portfolio_pg.py::test_account_stakes_value_and_skips_high_probability_without_positive_value": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_sports_portfolio_pg.py::test_account_stakes_value_and_skips_high_probability_without_positive_value"
+      ]
+    },
+    "test_sports_portfolio_pg.py::test_allocation_ranks_value_before_limit_and_same_fixture_deduplication": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_sports_portfolio_pg.py::test_allocation_ranks_value_before_limit_and_same_fixture_deduplication"
+      ]
+    },
+    "test_sports_portfolio_pg.py::test_changed_quote_or_closed_window_cannot_commit": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_sports_portfolio_pg.py::test_changed_quote_or_closed_window_cannot_commit"
+      ]
+    },
+    "test_sports_portfolio_pg.py::test_concurrent_sports_share_last_available_cash": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_sports_portfolio_pg.py::test_concurrent_sports_share_last_available_cash"
+      ]
+    },
+    "test_sports_portfolio_pg.py::test_equal_conservative_roi_uses_expected_roi_then_preserves_input_order": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_sports_portfolio_pg.py::test_equal_conservative_roi_uses_expected_roi_then_preserves_input_order"
+      ]
+    },
+    "test_sports_portfolio_pg.py::test_fee_inclusive_value_tiers_at_exact_decimal_boundaries[.50-None]": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_sports_portfolio_pg.py::test_fee_inclusive_value_tiers_at_exact_decimal_boundaries[.50-None]"
+      ]
+    },
+    "test_sports_portfolio_pg.py::test_fee_inclusive_value_tiers_at_exact_decimal_boundaries[.5125-None]": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_sports_portfolio_pg.py::test_fee_inclusive_value_tiers_at_exact_decimal_boundaries[.5125-None]"
+      ]
+    },
+    "test_sports_portfolio_pg.py::test_fee_inclusive_value_tiers_at_exact_decimal_boundaries[.512500001-low]": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_sports_portfolio_pg.py::test_fee_inclusive_value_tiers_at_exact_decimal_boundaries[.512500001-low]"
+      ]
+    },
+    "test_sports_portfolio_pg.py::test_fee_inclusive_value_tiers_at_exact_decimal_boundaries[.5637499-low]": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_sports_portfolio_pg.py::test_fee_inclusive_value_tiers_at_exact_decimal_boundaries[.5637499-low]"
+      ]
+    },
+    "test_sports_portfolio_pg.py::test_fee_inclusive_value_tiers_at_exact_decimal_boundaries[.56375-medium]": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_sports_portfolio_pg.py::test_fee_inclusive_value_tiers_at_exact_decimal_boundaries[.56375-medium]"
+      ]
+    },
+    "test_sports_portfolio_pg.py::test_fee_inclusive_value_tiers_at_exact_decimal_boundaries[.6149999-medium]": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_sports_portfolio_pg.py::test_fee_inclusive_value_tiers_at_exact_decimal_boundaries[.6149999-medium]"
+      ]
+    },
+    "test_sports_portfolio_pg.py::test_fee_inclusive_value_tiers_at_exact_decimal_boundaries[.615-high]": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_sports_portfolio_pg.py::test_fee_inclusive_value_tiers_at_exact_decimal_boundaries[.615-high]"
+      ]
+    },
+    "test_sports_portfolio_pg.py::test_higher_value_gets_remaining_cash_ahead_of_higher_probability": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_sports_portfolio_pg.py::test_higher_value_gets_remaining_cash_ahead_of_higher_probability"
+      ]
+    },
+    "test_sports_portfolio_pg.py::test_plan_is_read_only_and_entry_is_atomic": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_sports_portfolio_pg.py::test_plan_is_read_only_and_entry_is_atomic"
+      ]
+    },
+    "test_sports_portfolio_pg.py::test_quote_prefers_exact_variant_over_its_rounded_edge_at_tier_boundaries": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_sports_portfolio_pg.py::test_quote_prefers_exact_variant_over_its_rounded_edge_at_tier_boundaries"
+      ]
+    },
+    "test_sports_portfolio_pg.py::test_replayed_round_retains_pre_value_historical_stake_and_can_settle": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_sports_portfolio_pg.py::test_replayed_round_retains_pre_value_historical_stake_and_can_settle"
+      ]
+    },
+    "test_sports_portfolio_pg.py::test_restart_is_idempotent_and_preserves_existing_research": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_sports_portfolio_pg.py::test_restart_is_idempotent_and_preserves_existing_research"
+      ]
+    },
+    "test_sports_portfolio_pg.py::test_standalone_valuation_uses_every_independent_bound_and_checks_rounding_range": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_sports_portfolio_pg.py::test_standalone_valuation_uses_every_independent_bound_and_checks_rounding_range"
+      ]
+    },
+    "test_sports_portfolio_pg.py::test_win_loss_refund_and_half_payout_use_original_contract": {
+      "status": "source",
+      "nodes": [
+        "tests/test_sports_paper_cny_portfolio.py::test_win_loss_refund_and_half_payout_use_original_contract"
+      ]
+    },
+    "test_sports_runtime.py::test_basketball_scan_keeps_football_and_preserves_incomplete_sources": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_scan_settlement_boundaries.py::test_basketball_scan_keeps_football_and_preserves_incomplete_sources"
+      ]
+    },
+    "test_sports_runtime.py::test_basketball_settlement_rejects_changed_frozen_contract": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_sports_runtime.py::test_basketball_settlement_rejects_changed_frozen_contract"
+      ]
+    },
+    "test_sports_runtime.py::test_european_total_permission_is_checked_at_scan_review_and_submission": {
+      "status": "source_boundary",
+      "scope": "active-scope propagation during scanning",
+      "nodes": [
+        "tests/sports_runtime/test_scan_settlement_boundaries.py::test_scan_forwards_only_current_european_total_permission"
+      ]
+    },
+    "test_sports_runtime.py::test_football_settlement_uses_original_result_and_token_only_once": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_sports_runtime.py::test_football_settlement_uses_original_result_and_token_only_once"
+      ]
+    },
+    "test_weekend_basketball_model.py::test_current_evidence_allows_only_the_exact_model_and_market_family": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_weekend_basketball_model.py::test_current_evidence_allows_only_the_exact_model_and_market_family"
+      ]
+    },
+    "test_weekend_basketball_model.py::test_discovery_publishes_both_versions_for_the_independently_matched_fixture": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_weekend_basketball_model.py::test_discovery_publishes_both_versions_for_the_independently_matched_fixture"
+      ]
+    },
+    "test_weekend_basketball_model.py::test_hourly_retest_separates_model_evidence_and_stays_within_existing_admission": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_weekend_basketball_model.py::test_hourly_retest_separates_model_evidence_and_stays_within_existing_admission"
+      ]
+    },
+    "test_weekend_basketball_model.py::test_nba_ratings_excludes_future_same_day_late_finals_and_market_prices": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_weekend_basketball_model.py::test_nba_ratings_excludes_future_same_day_late_finals_and_market_prices"
+      ]
+    },
+    "test_weekend_basketball_model.py::test_paper_entry_and_payout_use_the_approved_immutable_version": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_weekend_basketball_model.py::test_paper_entry_and_payout_use_the_approved_immutable_version"
+      ]
+    },
+    "test_weekend_basketball_model.py::test_review_records_verified_candidate_alongside_original_on_the_same_market": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_weekend_basketball_model.py::test_review_records_verified_candidate_alongside_original_on_the_same_market"
+      ]
+    },
+    "test_weekend_basketball_model.py::test_rollover_retains_verified_finals_for_the_next_season_model": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_weekend_basketball_model.py::test_rollover_retains_verified_finals_for_the_next_season_model"
+      ]
+    },
+    "test_weekend_college_forward.py::test_college_neutral_identity_and_score_are_oriented_to_market": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_weekend_college_forward.py::test_college_neutral_identity_and_score_are_oriented_to_market"
+      ]
+    },
+    "test_weekend_college_forward.py::test_college_price_needs_explicit_overtime_and_two_books_from_the_window": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_weekend_college_forward.py::test_college_price_needs_explicit_overtime_and_two_books_from_the_window"
+      ]
+    },
+    "test_weekend_college_forward.py::test_college_slate_predictions_exclude_same_and_previous_et_day": {
+      "status": "source_boundary",
+      "scope": "college eligibility at zero, one and two Eastern days using the production collector",
+      "nodes": [
+        "tests/sports_runtime/test_weekend_college_forward.py::test_college_slate_predictions_exclude_same_and_previous_et_day[0]",
+        "tests/sports_runtime/test_weekend_college_forward.py::test_college_slate_predictions_exclude_same_and_previous_et_day[1]",
+        "tests/sports_runtime/test_weekend_college_forward.py::test_college_slate_predictions_exclude_same_and_previous_et_day[2]"
+      ]
+    },
+    "test_weekend_college_forward.py::test_college_terminal_void_and_immutable_contract_checks": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_weekend_college_forward.py::test_college_terminal_void_and_immutable_contract_checks"
+      ]
+    },
+    "test_weekend_college_forward.py::test_domestic_forward_keeps_original_and_requires_registered_prewindow": {
+      "status": "source",
+      "nodes": [
+        "tests/sports_runtime/test_weekend_college_forward.py::test_domestic_forward_keeps_original_and_requires_registered_prewindow"
+      ]
+    },
+    "test_weekend_review_coverage.py::test_overlapping_eligible_fixtures_get_two_ranked_rounds_and_single_entries": {
+      "status": "personal_only",
+      "scope": "Personal shortlist worker scheduling and refresh"
+    },
+    "test_weekend_review_coverage.py::test_preopening_confirmation_reaches_regular_review": {
+      "status": "source_boundary",
+      "scope": "opening-time lineup and news evidence",
+      "nodes": [
+        "tests/sports_runtime/test_football_lineup_boundary.py::test_preopening_confirmation_reaches_regular_evidence"
+      ]
+    },
+    "test_weekend_review_coverage.py::test_ready_quote_is_submitted_before_its_expiry_while_others_wait": {
+      "status": "personal_only",
+      "scope": "Personal shortlist worker scheduling and refresh"
+    },
+    "test_weekend_review_coverage.py::test_refresh_stops_at_the_regular_window_and_preserves_source_gaps": {
+      "status": "personal_only",
+      "scope": "Personal shortlist worker scheduling and refresh"
+    },
+    "test_weekend_review_coverage.py::test_zero_round_then_late_arrival_and_restart_get_fresh_prices": {
+      "status": "personal_only",
+      "scope": "Personal shortlist worker scheduling and refresh"
+    }
+  },
+  "offline_skipped_nodes": [
+    "tests/sports_runtime/test_basketball_forward_pg.py::test_prospective_exact_market_rows_are_append_only_and_resolved",
+    "tests/sports_runtime/test_basketball_forward_pg.py::test_expired_window_is_not_backfilled_and_stale_book_is_a_gap",
+    "tests/sports_runtime/test_basketball_forward_pg.py::test_native_gate_receipt_and_pause_are_required_for_exact_scope",
+    "tests/sports_runtime/test_football_admission.py::test_valid_prospective_evidence_opens_exact_scope[elc-12-24]",
+    "tests/sports_runtime/test_football_admission.py::test_valid_prospective_evidence_opens_exact_scope[ere-8-18]",
+    "tests/sports_runtime/test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration0-wp_p3_gate_e_incomplete]",
+    "tests/sports_runtime/test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration1-wp_p4_complete_matchweeks_missing]",
+    "tests/sports_runtime/test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration2-wp_p4_complete_matchweeks_missing]",
+    "tests/sports_runtime/test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration3-wp_p3_gate_e_incomplete]",
+    "tests/sports_runtime/test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration4-wp_p4_complete_matchweeks_missing]",
+    "tests/sports_runtime/test_football_admission.py::test_incomplete_failed_or_mismatched_proof_stays_shadow[alteration5-wp_p3_gate_e_failed]",
+    "tests/sports_runtime/test_football_admission.py::test_deviation_over_six_points_fails_without_favorite_flip",
+    "tests/sports_runtime/test_football_admission.py::test_partial_calendar_does_not_predeclare_post_hoc_study",
+    "tests/sports_runtime/test_football_admission.py::test_registered_brazil_scope_uses_native_a_to_f_and_exact_line",
+    "tests/sports_runtime/test_scan_settlement_boundaries.py::test_basketball_scan_keeps_football_and_preserves_incomplete_sources",
+    "tests/sports_runtime/test_scan_settlement_boundaries.py::test_scan_forwards_only_current_european_total_permission",
+    "tests/sports_runtime/test_scan_settlement_boundaries.py::test_confirmed_football_scan_cannot_age_basketball",
+    "tests/sports_runtime/test_scan_settlement_boundaries.py::test_saved_basketball_contract_settles_with_espn_overtime_and_gamma",
+    "tests/sports_runtime/test_scan_settlement_boundaries.py::test_baseline_survives_scan_and_ignores_wrong_fixture_revision",
+    "tests/sports_runtime/test_sports_best_ask.py::test_ledger_estimates_simulated_units_at_displayed_ask_including_fee",
+    "tests/sports_runtime/test_sports_portfolio_pg.py::test_restart_is_idempotent_and_preserves_existing_research",
+    "tests/sports_runtime/test_sports_portfolio_pg.py::test_plan_is_read_only_and_entry_is_atomic",
+    "tests/sports_runtime/test_sports_portfolio_pg.py::test_quote_prefers_exact_variant_over_its_rounded_edge_at_tier_boundaries",
+    "tests/sports_runtime/test_sports_portfolio_pg.py::test_account_stakes_value_and_skips_high_probability_without_positive_value",
+    "tests/sports_runtime/test_sports_portfolio_pg.py::test_allocation_ranks_value_before_limit_and_same_fixture_deduplication",
+    "tests/sports_runtime/test_sports_portfolio_pg.py::test_equal_conservative_roi_uses_expected_roi_then_preserves_input_order",
+    "tests/sports_runtime/test_sports_portfolio_pg.py::test_higher_value_gets_remaining_cash_ahead_of_higher_probability",
+    "tests/sports_runtime/test_sports_portfolio_pg.py::test_replayed_round_retains_pre_value_historical_stake_and_can_settle",
+    "tests/sports_runtime/test_sports_portfolio_pg.py::test_changed_quote_or_closed_window_cannot_commit",
+    "tests/sports_runtime/test_sports_portfolio_pg.py::test_concurrent_sports_share_last_available_cash",
+    "tests/sports_runtime/test_sports_portfolio_pg.py::test_formal_direction_values_determine_the_native_allocations",
+    "tests/sports_runtime/test_sports_portfolio_pg.py::test_exact_variant_beats_rounded_edges_at_the_stake_boundary",
+    "tests/sports_runtime/test_sports_runtime.py::test_football_settlement_uses_original_result_and_token_only_once",
+    "tests/sports_runtime/test_weekend_college_forward.py::test_college_slate_predictions_exclude_same_and_previous_et_day[0]",
+    "tests/sports_runtime/test_weekend_college_forward.py::test_college_slate_predictions_exclude_same_and_previous_et_day[1]",
+    "tests/sports_runtime/test_weekend_college_forward.py::test_college_slate_predictions_exclude_same_and_previous_et_day[2]",
+    "tests/sports_runtime/test_weekend_college_forward.py::test_college_neutral_identity_and_score_are_oriented_to_market",
+    "tests/test_sports_paper_cny_portfolio.py::test_win_loss_refund_and_half_payout_use_original_contract"
+  ]
+}

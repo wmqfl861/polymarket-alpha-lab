@@ -1,5 +1,35 @@
 # FX-48 足篮运行层回归
 
+## 仓内源码回归
+
+运行层历史套件共 136 项。20 份原测试模块的 SHA-256 均与登记相符。90 项含七个项目包或人民币模拟账本的业务断言。其中 83 项在普通 pytest 中沿用原用例名称，另 7 项覆盖混合用例中的项目行为。大学篮球的同一美东日、前一日和满两日分别验证，合计 92 个 pytest 用例。其余 43 项是个人提醒、候选消息和工作线程的测试，另有 3 项是个人格式化测试。每个历史用例的对应关系和每项离线跳过的原因可查阅回执。[原件校验值](test-files.json) · [逐项回执](../../../docs/paper-sim/design/fx-48/2026-11-30-source-runtime-regressions.json)
+
+首次原生运行中，4 项 NBA 回归触发同一个错误。结算代码在没有变体名称的历史回放模块里读取 `VARIANT_NAMES`。结算现在直接复用篮球扫描建模时使用的变体名称。另外两项分别修复了测试中的受管数据库发现和结算时钟。提交 `5bf68a9d` 在 Python 3.12.3、pytest 9.1.1 下的结果如下。
+
+| 专项测试环境 | 收集 | 通过 | 跳过 | 失败 | 错误 | 退出码 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 离线，未提供 PostgreSQL 软件目录 | 92 | 54 | 38 | 0 | 0 | 0 |
+| 一次性原生 PostgreSQL 18 | 92 | 92 | 0 | 0 | 0 | 0 |
+
+从仓库根目录运行。原生一组的 `PG_PREFIX` 指向含 `bin/postgres` 的 PostgreSQL 18 软件目录。夹具会创建独立的临时集群。
+
+```bash
+cases=(
+  tests/sports_runtime
+  tests/test_papersim_sports_paper_pricing.py::test_displayed_price_keeps_every_other_gate
+  tests/test_sports_paper_cny_portfolio.py::test_win_loss_refund_and_half_payout_use_original_contract
+)
+env -u POLYMARKET_ALPHA_LAB_RUN_NATIVE_PROJECT_POSTGRES -u POLYMARKET_ALPHA_LAB_NATIVE_PG_PREFIX \
+  PYTHONPATH=.:src python -m pytest -q "${cases[@]}"
+POLYMARKET_ALPHA_LAB_RUN_NATIVE_PROJECT_POSTGRES=1 POLYMARKET_ALPHA_LAB_NATIVE_PG_PREFIX="$PG_PREFIX" \
+  PYTHONPATH=.:src python -m pytest -q "${cases[@]}"
+PYTHONPATH=.:src python -m tools.sports_paper_handoff.fx48.verify_source_imports
+```
+
+导入检查读回固定时刻采集的足球、篮球、赛历和数据库依赖，以及七个入口、变体名称和人民币账本的加载路径。15 项均在仓库 `src/` 下。检查还扫描了 3,411 个默认测试目录内的 Python 文件和 83 个采集及运行层 Python 文件，对历史平铺模块和运行目录的引用为 0。历史对照还原程序及其证据另有归档。[检查程序](verify_source_imports.py)
+
+## 历史套件
+
 11 月 27 日两个原始日志都列出同样的 22 个失败用例。基线有 102 项通过，候选有 111 项通过，两边各有 2 项按现有条件跳过。重新运行了留存的 20 个测试模块，其中 21 个失败需要把模拟投递替身挂到工作线程实际调用的函数上，另一个需要在计划定时任务中核对首次阵容采集。该用例仍核对两次扫描、首次采集和随后无新增采集、原始阵容与时间，以及下游的正式模拟决策。用例中的工作线程启动映射到同一个单元选择函数，实际工作线程由用例按原顺序直接运行。[逐项结果](../../../docs/paper-sim/design/fx-48/2026-11-28-runtime-suite.json)
 
 | 运行镜像与断言 | 通过 | 既有条件跳过 | 失败 | 错误 |
