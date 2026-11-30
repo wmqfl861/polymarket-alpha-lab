@@ -1,0 +1,128 @@
+{
+  "after_first": {
+    "business_outputs_observed": [
+      "operating_market_windows",
+      "european_research"
+    ],
+    "command_exit_codes": {
+      "european_research": 1,
+      "operating_market_windows": 0
+    },
+    "dispatcher_queue_message": false,
+    "finished_utc": "2026-11-30T12:58:10.630496+00:00",
+    "league_gaps": {
+      "bel1": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "nor": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "por": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "scop": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "tur": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ]
+    },
+    "reported_http_statuses": [],
+    "started_utc": "2026-11-30T12:58:08.042262+00:00",
+    "unit_exit_code": 1
+  },
+  "after_latest": {
+    "business_outputs_observed": [
+      "operating_market_windows",
+      "european_research"
+    ],
+    "command_exit_codes": {
+      "european_research": 1,
+      "operating_market_windows": 0
+    },
+    "dispatcher_queue_message": false,
+    "finished_utc": "2026-11-30T12:58:10.630496+00:00",
+    "league_gaps": {
+      "bel1": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "nor": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "por": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "scop": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "tur": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ]
+    },
+    "reported_http_statuses": [],
+    "started_utc": "2026-11-30T12:58:08.042262+00:00",
+    "unit_exit_code": 1
+  },
+  "before": {
+    "business_outputs_observed": [
+      "operating_market_windows",
+      "european_research"
+    ],
+    "command_exit_codes": {
+      "european_research": 1,
+      "operating_market_windows": 0
+    },
+    "dispatcher_queue_message": false,
+    "finished_utc": "2026-11-30T12:57:11.205774+00:00",
+    "league_gaps": {
+      "bel1": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "nor": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "por": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "scop": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "tur": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ]
+    },
+    "reported_http_statuses": [],
+    "started_utc": "2026-11-30T12:57:08.715260+00:00",
+    "unit_exit_code": 1
+  },
+  "deployed_main_commit": "4f8e1367cfd6aaddd4de95d5b48d6f6b069f2e81",
+  "first_recovered": null,
+  "http_attribution": "no_http_status_in_business_record",
+  "http_status": null,
+  "last_success_before": null,
+  "manually_triggered_source_requests": 0,
+  "observation_end_utc": "2026-11-30T12:58:11.305359+00:00",
+  "observed_at_utc": "2026-11-30T12:58:11.305359+00:00",
+  "observed_post_switch_runs": 1,
+  "post_action": "skipped_after_main_exit",
+  "post_switch_unit_exit_counts": {
+    "1": 1
+  },
+  "previous_research_checkout": "144357b5b897be64aaedffe60d3e235f72290a32",
+  "same_gap_observed_before_switch": true
+}

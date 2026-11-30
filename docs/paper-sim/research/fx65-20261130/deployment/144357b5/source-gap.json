@@ -1,0 +1,148 @@
+{
+  "after_first": {
+    "business_outputs_observed": [
+      "operating_market_windows",
+      "european_research"
+    ],
+    "command_exit_codes": {
+      "european_research": 1,
+      "operating_market_windows": 0
+    },
+    "dispatcher_queue_message": false,
+    "finished_utc": "2026-11-30T12:04:11.099323+00:00",
+    "league_gaps": {
+      "bel1": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "nor": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "por": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "scop": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "tur": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ]
+    },
+    "reported_http_statuses": [],
+    "started_utc": "2026-11-30T12:04:08.723000+00:00",
+    "unit_exit_code": 1
+  },
+  "after_latest": {
+    "business_outputs_observed": [
+      "operating_market_windows",
+      "european_research"
+    ],
+    "command_exit_codes": {
+      "european_research": 1,
+      "operating_market_windows": 0
+    },
+    "dispatcher_queue_message": false,
+    "finished_utc": "2026-11-30T12:10:10.841167+00:00",
+    "league_gaps": {
+      "bel1": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "nor": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "por": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "scop": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "tur": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ]
+    },
+    "reported_http_statuses": [],
+    "started_utc": "2026-11-30T12:10:08.048311+00:00",
+    "unit_exit_code": 1
+  },
+  "before": {
+    "business_outputs_observed": [
+      "operating_market_windows",
+      "european_research"
+    ],
+    "command_exit_codes": {
+      "european_research": 1,
+      "operating_market_windows": 0
+    },
+    "dispatcher_queue_message": false,
+    "finished_utc": "2026-11-30T12:03:11.218599+00:00",
+    "league_gaps": {
+      "bel1": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "nor": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "por": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "scop": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "tur": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ]
+    },
+    "reported_http_statuses": [],
+    "started_utc": "2026-11-30T12:03:08.648649+00:00",
+    "unit_exit_code": 1
+  },
+  "deployed_main_commit": "144357b5b897be64aaedffe60d3e235f72290a32",
+  "first_recovered": null,
+  "http_attribution": "no_http_status_in_business_record",
+  "http_status": null,
+  "last_success_before": {
+    "business_outputs_observed": [
+      "operating_market_windows",
+      "european_research"
+    ],
+    "command_exit_codes": {
+      "european_research": 0,
+      "operating_market_windows": 0
+    },
+    "dispatcher_queue_message": true,
+    "finished_utc": "2026-11-30T11:52:11.156513+00:00",
+    "league_gaps": {
+      "bel1": [],
+      "nor": [],
+      "por": [],
+      "scop": [],
+      "tur": []
+    },
+    "reported_http_statuses": [],
+    "started_utc": "2026-11-30T11:52:08.723678+00:00",
+    "unit_exit_code": 0
+  },
+  "manually_triggered_source_requests": 0,
+  "observed_at_utc": "2026-11-30T12:10:58.989603+00:00",
+  "observed_post_switch_runs": 7,
+  "post_action": "skipped_after_main_exit",
+  "post_switch_unit_exit_counts": {
+    "1": 7
+  },
+  "previous_research_checkout": "3c078d5ae6adba246f0f8c445f1b9025dac039e2",
+  "same_gap_observed_before_switch": true
+}

@@ -1,0 +1,85 @@
+{
+  "all_seen_versions_by_club": null,
+  "archived_versions_by_club_before_scan": {
+    "dundee-fc": {
+      "feed_receipts": 1,
+      "versions": 10
+    },
+    "hearts-fc": {
+      "feed_receipts": 1,
+      "versions": 30
+    }
+  },
+  "article_measurement": {
+    "gap_count": null,
+    "model_calls": 0,
+    "period": "pilot",
+    "status": "skipped_after_main_exit"
+  },
+  "existing_research_exits": {
+    "european_research": 1,
+    "operating_market_windows": 0
+  },
+  "first_natural_scan": {
+    "command_exit_codes": {
+      "european_research": 1,
+      "operating_market_windows": 0
+    },
+    "existing_news_dropin_reported_queued": false,
+    "finished_utc": "2026-11-30T12:58:10.630496+00:00",
+    "started_utc": "2026-11-30T12:58:08.042262+00:00",
+    "unit_exit": 1
+  },
+  "initial_existing_versions_by_club": null,
+  "model_call_evidence": {
+    "first_scan_wall_clock_interval": {
+      "candidate_reviews": 0,
+      "failures": 0,
+      "reservations": 0,
+      "structured_success_receipts": 0
+    },
+    "utc_day_through_first_scan": {
+      "candidate_reviews": 1,
+      "failures": 1,
+      "reservations": 0,
+      "structured_success_receipts": 0
+    }
+  },
+  "natural_worker_observed": false,
+  "observed_client": {
+    "daily_failure_retries": 3,
+    "installed": "codex-cli 0.172.0",
+    "matches": true,
+    "model_requests_for_readback": 0,
+    "registered": "codex-cli 0.172.0"
+  },
+  "observed_main_commit": "4f8e1367cfd6aaddd4de95d5b48d6f6b069f2e81",
+  "previous_main_commit": "144357b5b897be64aaedffe60d3e235f72290a32",
+  "registered_daily_limits": {
+    "max_retries_after_initial": 3,
+    "max_successes": 1,
+    "terminal_failures_for_utc_day": [
+      "codex_auth_unavailable",
+      "codex_provider_refused",
+      "codex_rate_limited"
+    ]
+  },
+  "safety": {
+    "amount_cny": null,
+    "manual_provider_calls": 0,
+    "manual_starts_or_unit_reloads": 0
+  },
+  "study_periods": {
+    "full_four_weeks_complete_at_readback": false,
+    "full_four_weeks_end_exclusive": "2027-01-04T00:00:00+00:00",
+    "full_four_weeks_start": "2026-12-07T00:00:00+00:00",
+    "pilot_activation": null
+  },
+  "window_utc": {
+    "first_natural_scan_end": "2026-11-30T12:58:10.630496+00:00",
+    "natural_worker_end": null,
+    "natural_worker_start": null,
+    "news_registered": null,
+    "switch_finished": "2026-11-30T12:57:12.361662+00:00"
+  }
+}

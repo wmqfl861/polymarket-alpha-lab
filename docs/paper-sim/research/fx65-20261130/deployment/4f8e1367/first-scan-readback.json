@@ -1,0 +1,54 @@
+{
+  "archived_versions_by_club_before_scan": {
+    "dundee-fc": {
+      "feed_receipts": 1,
+      "versions": 10
+    },
+    "hearts-fc": {
+      "feed_receipts": 1,
+      "versions": 30
+    }
+  },
+  "first_natural_scan": {
+    "command_exit_codes": {
+      "european_research": 1,
+      "operating_market_windows": 0
+    },
+    "existing_news_dropin_reported_queued": false,
+    "finished_utc": "2026-11-30T12:58:10.630496+00:00",
+    "started_utc": "2026-11-30T12:58:08.042262+00:00",
+    "unit_exit": 1
+  },
+  "model_requests_for_this_readback": 0,
+  "natural_activation_seen_by_scan_end": false,
+  "observed_client": {
+    "daily_failure_retries": 3,
+    "installed": "codex-cli 0.172.0",
+    "matches": true,
+    "model_requests_for_readback": 0,
+    "registered": "codex-cli 0.172.0"
+  },
+  "observed_main_commit": "4f8e1367cfd6aaddd4de95d5b48d6f6b069f2e81",
+  "observed_utc": "2026-11-30T12:58:13.969345+00:00",
+  "registered_daily_limits": {
+    "max_retries_after_initial": 3,
+    "max_successes": 1,
+    "terminal_failures_for_utc_day": [
+      "codex_auth_unavailable",
+      "codex_provider_refused",
+      "codex_rate_limited"
+    ]
+  },
+  "shared_call_reservations_and_receipts_in_first_scan": {
+    "candidate_reviews": 0,
+    "failures": 0,
+    "reservations": 0,
+    "structured_success_receipts": 0
+  },
+  "utc_day_shared_reservations_and_receipts_through_scan_end": {
+    "candidate_reviews": 1,
+    "failures": 1,
+    "reservations": 0,
+    "structured_success_receipts": 0
+  }
+}
