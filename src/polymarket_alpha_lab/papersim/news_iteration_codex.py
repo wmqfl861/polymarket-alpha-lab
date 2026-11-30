@@ -98,7 +98,7 @@ def _nonduplicate(pairs):
     return result
 
 
-def _decode(stream, ids):
+def _answer(stream):
     try:
         events = [json.loads(line, object_pairs_hook=_nonduplicate) for line in stream.splitlines() if line]
         for event in events:
@@ -147,7 +147,14 @@ def _decode(stream, ids):
                 messages.append(item["text"])
         if not started or len(messages) != 1:
             raise ValueError
-        answer = json.loads(messages[0], object_pairs_hook=_nonduplicate)
+        return json.loads(messages[0], object_pairs_hook=_nonduplicate)
+    except (AttributeError, KeyError, TypeError, UnicodeError, ValueError, RecursionError):
+        raise CodexReviewError("codex_response_invalid") from None
+
+
+def _decode(stream, ids):
+    answer = _answer(stream)
+    try:
         if type(answer) is not dict or set(answer) != {"candidate", "evidence_ids", "reason"} or answer["candidate"] not in CANDIDATES:
             raise ValueError
         refs, reason = answer["evidence_ids"], answer["reason"]
@@ -248,7 +255,7 @@ def _run_cli(argv, prompt, env, work, timeout_seconds):
                 raise CodexReviewError("codex_cleanup_failed") from None
 
 
-def _invoke(prompt, ids, timeout_seconds):
+def _invoke(prompt, ids, timeout_seconds, *, schema=None, instructions_text=_PROMPT):
     deadline = time.monotonic() + timeout_seconds
     binary = _cli()
     gateway = os.environ.get("PAL_SPORTS_CODEX_BASE_URL")
@@ -275,9 +282,9 @@ def _invoke(prompt, ids, timeout_seconds):
         # For the normal provider, installed Codex owns its login and global account
         # instructions. This adapter never reads, copies or emits their contents.
         schema_file = root / "answer.schema.json"
-        schema_file.write_text(_json(_schema(ids)), encoding="utf-8")
+        schema_file.write_text(_json(_schema(ids) if schema is None else schema), encoding="utf-8")
         instructions = root / "instructions.txt"
-        instructions.write_text(_PROMPT.split("\n", 1)[0], encoding="utf-8")
+        instructions.write_text(instructions_text.split("\n", 1)[0], encoding="utf-8")
         overrides = [
             'approval_policy="never"', 'sandbox_mode="read-only"', 'web_search="disabled"',
             "mcp_servers={}", "hooks={}", "notify=[]", 'history.persistence="none"',

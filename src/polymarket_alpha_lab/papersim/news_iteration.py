@@ -17,6 +17,7 @@ from .euro_soccer_store import document_bytes
 from .news_iteration_codex import MODEL as CODEX_MODEL, OUTPUT_SCHEMA_VERSION, CodexReviewError, review_packet
 from .news_iteration_nba import collect_nba_news_iteration
 from .news_iteration_scoring import VERSION, build_europe_rows, evaluate
+from .news_iteration_facts import ROOT as FACTS_ROOT, measure as measure_news_facts
 from .news_iteration_sources import PREFIX, ClubFeedStore, club_evidence
 from .store_psycopg import connect_managed
 
@@ -188,6 +189,10 @@ def _attempt_block(store, at):
     prefix = PREFIX + "attempts/" + at.date().isoformat() + "/"
     attempts = store.records(prefix)
     starts = store.keys(PREFIX + "call-starts/" + at.date().isoformat() + "/")
+    day = at.date().isoformat()
+    prior_choice = store.latest(PREFIX + "reviews/" + day)
+    if (prior_choice and prior_choice["status"] == "selected") or store.latest(FACTS_ROOT + "success/" + day):
+        return {"status": "codex_daily_success_limit"}
     for _, receipt in attempts:
         if receipt["status"] in STOP_FOR_DAY:
             return receipt
@@ -204,7 +209,7 @@ def _attempt_block(store, at):
 
 
 def run_cycle(store, *, clock=utc_now, nba_reader=collect_nba_news_iteration, feeds_reader=club_evidence,
-              analyst=None):
+              analyst=None, facts_extractor=None):
     """The scheduled path archives subscriptions and seals the three fixed statistical tracks."""
     source_keys = sorted(key for key in store.keys(MODEL_VERSION + "/") if key.endswith(("/result", "/forward")))
     at = clock().astimezone(UTC)
@@ -213,11 +218,12 @@ def run_cycle(store, *, clock=utc_now, nba_reader=collect_nba_news_iteration, fe
         "version": VERSION, "first_started_utc": at.isoformat(), "research_only": True, "amount_cny": 0})
     run = PREFIX + "cycles/" + day + "/" + digest(source_keys)
     if analyst is None:
-        run += "/fixed-tracks"
+        run += "/fixed-tracks-opt14"
     decision_key = PREFIX + "reviews/" + day
     attempt_slot = OUTPUT_SCHEMA_VERSION + "/" + at.strftime("%H")
     attempt_key = PREFIX + "attempts/" + day + "/" + attempt_slot
-    previous_run = store.latest(run + "/complete") or store.latest(run + "/attempt-" + attempt_slot)
+    cache_key = (run + "/" + at.strftime("%H") if analyst is None else run + "/complete")
+    previous_run = store.latest(cache_key) or store.latest(run + "/attempt-" + attempt_slot)
     if previous_run:
         return {**previous_run, "repeat": True}
 
@@ -230,13 +236,20 @@ def run_cycle(store, *, clock=utc_now, nba_reader=collect_nba_news_iteration, fe
     live = live_scores(store, report["predictions"])
     if analyst is None:
         feeds = feeds_reader(store, at)
-        return store.save(run + "/complete", {
+        try:
+            measurement = measure_news_facts(store, feeds, at, clock=clock, blocked=_attempt_block,
+                                             extractor=facts_extractor)
+        except (KeyError, TypeError, ValueError) as exc:
+            measurement = {"status": "article_evidence_invalid", "error_type": type(exc).__name__,
+                           "gap_count": None, "model_calls": None}
+        return store.save(cache_key, {
             "version": VERSION, "research_only": True, "amount_cny": 0,
             "finished_at_utc": clock().isoformat(), "status": "fixed_tracks_only",
             "latest_choice": None, "active_candidate": None, "active_decision_key": None,
             "source_cutoff_utc": report["as_of_utc"], "historical": report["metrics"],
             "weights": report["expert_weights"], "counts": report["counts"], "prospective": live,
-            "packet_key": None, "nba_status": None, "model_calls": 0,
+            "packet_key": None, "nba_status": None, "model_calls": measurement["model_calls"],
+            "article_measurement": measurement,
             "club_feed_status": {d["source"]: d["status"] for d in feeds},
         })
     choice = store.latest(decision_key)
@@ -310,7 +323,8 @@ def main(argv=None):
                     result = max((doc for _, doc in rows), key=lambda d: d["finished_at_utc"],
                                  default={"status": "never_run"})
         print(json.dumps(result, sort_keys=True, ensure_ascii=False, allow_nan=False))
-        return int(args.action == "cycle" and result["status"].startswith("codex_"))
+        return int(args.action == "cycle" and (result["status"].startswith("codex_")
+                   or result.get("article_measurement", {}).get("status") in STOP_FOR_DAY))
     except Exception as exc:
         print(json.dumps({"status": "iteration_failed", "error_type": type(exc).__name__}), file=sys.stderr)
         return 1

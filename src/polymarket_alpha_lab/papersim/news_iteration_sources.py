@@ -4,11 +4,15 @@ from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from hashlib import sha256
 from html.parser import HTMLParser
+import json
 import re
 from urllib.error import HTTPError
 from xml.etree import ElementTree
 
-from .euro_soccer_store import StudyStore
+from . import euro_soccer_sources as schedules
+from . import euro_soccer_store as archive
+from .euro_soccer_store import ArchivedResponse, StudyStore
+from .snapshots import read_snapshot
 
 
 PREFIX = "news-model-iteration/v1/"
@@ -33,6 +37,40 @@ class ClubFeedStore(StudyStore):
                 return {"method": "GET", "url": url, "body": None, "response_media_type": media_type}
         raise ValueError("unregistered_club_feed")
 
+    def article_inventory(self, feed):
+        """Read the exact official response already retained at the registered daily collection."""
+        if feed["status"] != "archived":
+            return []
+        source = feed["source"]
+        raw_hash, receipt_hash = feed["raw_sha256"], feed["receipt_sha256"]
+        with self.conn.transaction():
+            body = read_snapshot(self.conn, raw_hash)
+            receipt = read_snapshot(self.conn, receipt_hash)
+        if body is None or receipt is None:
+            raise ValueError("opt14_feed_original_missing")
+        raw = bytes(body["content"])
+        original = bytes(receipt["content"])
+        record = json.loads(original)
+        received = _time(feed["received_utc"])
+        if (sha256(raw).hexdigest() != raw_hash or sha256(original).hexdigest() != receipt_hash
+                or record["body_sha256"] != raw_hash or _time(record["received_at"]) != received
+                or record["request"] != self.validate_request(FEEDS[source][0], None)):
+            raise ValueError("opt14_feed_original_mismatch")
+        response = ArchivedResponse(None, received, raw_hash, raw, receipt_hash)
+        return articles(source, response, all_versions=True)
+
+    def scottish_fixtures(self, at):
+        """Identify matches from the Scottish schedule available at article receipt, using only retained bytes."""
+        season = schedules.seasons_for("scop", at)[1]
+        url = schedules.calendar_url("scop", season)
+        request = StudyStore.validate_request(url, None)
+        key = archive._NAMESPACE + "/requests/" + sha256(archive._encode(request)).hexdigest()
+        archived = self._cached(key, at, timedelta(days=1))
+        if archived is None:
+            return []
+        raw, observed, _, _ = archived
+        return schedules.parse_calendar("scop", season, raw, observed_at=observed)
+
 
 class _Text(HTMLParser):
     def __init__(self):
@@ -56,7 +94,7 @@ def _time(value):
     return at.astimezone(UTC) if at.tzinfo is not None else None
 
 
-def articles(source, response):
+def articles(source, response, *, all_versions=False):
     """Expose a bounded excerpt from the archived version; no link in the feed is followed."""
     if b"<!DOCTYPE" in response.raw.upper() or b"<!ENTITY" in response.raw.upper():
         raise ValueError("club_feed_unsupported_xml")
@@ -81,11 +119,11 @@ def articles(source, response):
         reader.feed(body)
         text = " ".join(" ".join(reader.parts).split())
         match = PERSONNEL.search(text)
-        if match is None:
+        if match is None and not all_versions:
             continue
-        start = max(0, match.start() - 100)
+        start = max(0, match.start() - 100) if match is not None else 0
         excerpt = text[start : start + 360]
-        if CONTACT.search(excerpt) or CONTACT.search(title):
+        if (CONTACT.search(excerpt) or CONTACT.search(title)) and not all_versions:
             continue
         version = "\n".join((source, timestamp.isoformat(), modified.isoformat() if modified else "", title, body))
         content_id = sha256(version.encode()).hexdigest()
@@ -96,8 +134,9 @@ def articles(source, response):
             "version_received_utc": response.received_at.isoformat(),
             "raw_sha256": response.sha256, "receipt_sha256": response.receipt_sha256,
         }
-    return sorted(retained.values(), key=lambda r: (r["updated_utc"] or r["published_utc"], r["id"]),
-                  reverse=True)[:3]
+    ordered = sorted(retained.values(), key=lambda r: (r["updated_utc"] or r["published_utc"], r["id"]),
+                     reverse=True)
+    return ordered if all_versions else ordered[:3]
 
 
 def club_evidence(store, as_of):
