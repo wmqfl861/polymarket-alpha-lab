@@ -1756,13 +1756,15 @@ def plan_chain(leg: str, *, mirror_root: Path, staging_root: Path,
 
 def preflight_designated_chain(leg: str, *, mirror_root: Path, staging_root: Path,
                                repo_root: Path, manifest_sha256: str,
-                               batch_sha256: str) -> dict[str, Any]:
+                               batch_sha256: str, input_set_sha256: str | None = None,
+                               team: str | None = None) -> dict[str, Any]:
     """Verify and record a managed capture without starting frozen execution."""
     from polymarket_alpha_lab.papersim.d1compare import frozenexec
 
     return frozenexec.preflight(
         leg, mirror_root=mirror_root, staging_root=staging_root, repo_root=repo_root,
-        manifest_sha256=manifest_sha256, batch_sha256=batch_sha256,
+        manifest_sha256=manifest_sha256, batch_sha256=batch_sha256, input_set_sha256=input_set_sha256,
+        team=team,
     )
 
 

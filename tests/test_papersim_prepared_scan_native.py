@@ -695,6 +695,50 @@ def test_unregistered_policy_records_supported_refusals_for_managed_replay(separ
         assert replayed.returncode == 0 and json.loads(replayed.stdout)["matched"], replayed.stderr
 
 
+def test_frozen_cli_rechecks_the_same_prepared_policy_in_native_postgres(separate_project):
+    from polymarket_alpha_lab.papersim.d1compare import frozenexec
+    from tests.test_papersim_d1compare_archive_native import _cli, _receipt
+
+    case = _capture_setup(separate_project, "frozen-age-policy")
+    project = case.project
+    staging = case.directory / "stage"
+    archive = _receipt(_cli(project, "stage", staging, "--leg", "all"))["manifest_sha256"]
+    batch, prepared = (case.receipt[k] for k in ("batch_sha256", "input_set_sha256"))
+
+    def preflight(*args, leg="crypto"):
+        result = _cli(project, "run-frozen", staging, "--preflight", "--leg", leg, "--manifest-sha256", archive,
+                      "--batch-sha256", batch, *args)
+        assert result.returncode == 2 and not result.stderr, result.stderr
+        return json.loads(result.stdout)
+
+    flags = ("--prepare-from", prepared, "--team", _D1_TEAM)
+    raw = preflight()
+    shared = preflight(*flags)
+    assert raw["operation_key"] != shared["operation_key"] and raw["receipt_sha256"] != shared["receipt_sha256"]
+    assert set(raw["missing"]) == {*shared["missing"], "registered_book_age_policy_missing"}
+    assert "registered_book_age_policy_missing" not in shared["missing"]
+    assert shared["status"] == "incomplete" and not shared["child_started"] and shared["day_credit"] == 0
+    assert shared["readback"] == dict.fromkeys(("archive", "capture", "preparation"), "verified")
+    assert shared["coverage"]["book_age_passed_count"] == shared["coverage"]["fresh_two_sided_book_count"] == 2
+    wrong_team = preflight("--prepare-from", prepared, "--team", "another-team")
+    assert wrong_team["error_code"] == "frozen_preflight_preparation_team_mismatch"
+    assert wrong_team["denominator_sha256"] is None and wrong_team["readback"]["preparation"] == "unverified"
+    assert preflight("--prepare-from", prepared, "--team", "another-team")["attempt"] == 2
+    assert preflight(*flags, leg="soccer")["error_code"] == "frozen_preflight_preparation_leg_mismatch"
+    assert preflight(*flags) == {**shared, "reused": True}
+    assert preflight() == {**raw, "reused": True}
+    with pg.connect_managed(project.root) as reader, pg.d1_read_view(reader):
+        evidence = frozenexec._read_snapshot(reader, shared["denominator_sha256"], "denominator")
+        assert evidence["preparation"]["book_age_policy"] == _BOOK_AGE
+        assert evidence["preparation"]["policy_interval_sha256"] == case.project.interval_sha256
+        assert all(book["within_registered_age"] and book["usable_for_decision"] is None
+                   for book in evidence["book_targets"])
+        rows = reader.execute("SELECT phase, input_evidence FROM papersim.command_run_events "
+                              "WHERE operation_key=%s ORDER BY run_event_id", (shared["operation_key"],)).fetchall()
+        assert rows == [(phase, [archive, batch, prepared]) for phase in ("STARTED", "PREPARED", "FAILED")]
+        assert reader.execute("SELECT count(*) FROM papersim.entries").fetchone() == (0,)
+
+
 def _assert_one_soccer_source_set(captured, expected_fetches):
     fetches = captured["coverage"]["model_fetches"]
     assert len(fetches) == expected_fetches

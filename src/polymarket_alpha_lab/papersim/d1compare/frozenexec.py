@@ -1,13 +1,14 @@
 """Managed D1 frozen-input preflight, with its own nonqualifying operation."""
 
 from collections import defaultdict
+from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from decimal import Decimal
 import json
 import re
 from pathlib import Path
 
-from polymarket_alpha_lab.papersim import snapshots, store, store_psycopg
+from polymarket_alpha_lab.papersim import prepare, prepare_inputs, scan, snapshots, store, store_psycopg
 from polymarket_alpha_lab.papersim.adapters import polymarket
 from polymarket_alpha_lab.papersim.d1compare import acquire, frozenrun, journal
 from polymarket_alpha_lab.project_postgres import binding as project_binding
@@ -230,8 +231,62 @@ def _decision_as_of(document: dict) -> datetime | None:
     return cutoff
 
 
+@dataclass(frozen=True)
+class _PreparedScope:
+    input_set_sha256: str
+    team: str
+    config_sha256: str
+    input_event_key: str
+    queues: list[str]
+    policy_interval_sha256: str | None
+    book_age_policy: prepare.BookAgePolicy | None
+
+
+def _prepared_scope(connection, repo_root, binding, manifest, entries) -> _PreparedScope:
+    """Read the same preparation envelope as B1, independent of today's model registry."""
+    digest = binding["input_set_sha256"]
+    instance = binding["instance_id"]
+    try:
+        row, document, config_row = prepare_inputs._registered_input_set(connection, digest, instance)
+        if prepare_inputs._reference(document["capture"])[0] != binding["batch_sha256"]:
+            raise _ERROR("frozen_preflight_preparation_batch_mismatch")
+        config = prepare_inputs._scan_configuration(config_row["content"])
+        if config.team != binding["team"]:
+            raise _ERROR("frozen_preflight_preparation_team_mismatch")
+        queues = prepare_inputs._prepared_queues(document, config)
+        prefix = "club-soccer" if binding["leg"] == "soccer" else "crypto"
+        names = sorted(name for name, queue in queues.items()
+                       if prepare_inputs.scan_prefix_of(queue.lineage)[0] == prefix)
+        if not names:
+            raise _ERROR("frozen_preflight_preparation_leg_mismatch")
+        view, _, capture_event, end = prepare_inputs._read_capture(
+            connection, repo_root, document, row["fetched_at"], sealed_batch=(manifest, entries))
+        config_sha = config_row["content_sha256"]
+        event = prepare_inputs._input_receipt(connection, row, document, config_sha, view, capture_event)
+        policy, interval = prepare_inputs._book_age_policy(
+            connection, document["interval"], view.start, end, instance_id=instance, team=config.team)
+    except (prepare.PreparationError, scan.ScanError, store.PapersimStoreError) as error:
+        raise _ERROR("frozen_preflight_" + error.code) from None
+    return _PreparedScope(digest, config.team, config_sha, event["run_event_key"], names, interval, policy)
+
+
+def _assess_book_ages(scope: _PreparedScope, books: list[dict], coverage: dict, cutoff: datetime) -> None:
+    fresh = stale = two_sided = 0
+    for book in books:
+        within_age = None
+        if scope.book_age_policy is not None and book["readback_status"] == "verified":
+            within_age = scope.book_age_policy.accepts(
+                cutoff, _timestamp(book["source_observed_at"]), _timestamp(book["utc_fetched_at"]))
+            fresh += within_age
+            stale += not within_age
+            two_sided += within_age and book["ladder_status"] == "two_sided"
+        book.update(freshness_policy_ref=scope.policy_interval_sha256, within_registered_age=within_age)
+    coverage.update(book_age_passed_count=fresh, book_age_stale_count=stale,
+                    book_age_unassessed_count=len(books) - fresh - stale, fresh_two_sided_book_count=two_sided)
+
+
 def _denominator(binding: dict, stage: dict, capture_event: dict, document: dict,
-                 entries: tuple[journal.JournalEntry, ...]) -> dict:
+                 entries: tuple[journal.JournalEntry, ...], prepared_scope: _PreparedScope | None = None) -> dict:
     bodies = _observations(document, entries)
     requests = {row["sequence"]: row for row in document["requests"]}
     pages, markets = [], []
@@ -299,7 +354,10 @@ def _denominator(binding: dict, stage: dict, capture_event: dict, document: dict
         missing.append("a1_gamma_coverage_incomplete")
     if version == 1:
         missing.append("capture_v1_binding_evidence_incomplete")
-    if not coverage["a1_empty_proven"] or books:
+    if prepared_scope is not None:
+        _assess_book_ages(prepared_scope, books, coverage, cutoff)
+    has_policy = prepared_scope is not None and prepared_scope.book_age_policy is not None
+    if (not coverage["a1_empty_proven"] or books) and not has_policy:
         missing.append("registered_book_age_policy_missing")
     if coverage["book_readback_verified_count"] < len(books):
         missing.append("book_evidence_unresolved")
@@ -307,6 +365,7 @@ def _denominator(binding: dict, stage: dict, capture_event: dict, document: dict
         missing.append("original_observation_selection_unregistered")
     return {
         "denominator_version": _VERSION, "binding": binding, "stage": stage,
+        **({"preparation": asdict(prepared_scope)} if prepared_scope is not None else {}),
         "scope": document["scope"], "decision_as_of": document["decision_as_of"],
         "capture_version": version, "capture_event": capture_event,
         "discovery_coverage": tags,
@@ -348,12 +407,19 @@ def _read_snapshot(connection, digest: str, role: str) -> dict:
     return document
 
 
+def _input_digests(binding: dict) -> list[str]:
+    inputs = [binding["manifest_sha256"], binding["batch_sha256"]]
+    if "input_set_sha256" in binding:
+        inputs.append(binding["input_set_sha256"])
+    return inputs
+
+
 def _event(connection, operation: str, binding: dict, attempt: int, phase: str,
            when: datetime, *, outputs: list[str], error: str | None = None) -> None:
     result = store_psycopg.record_command_run_event(connection, store.CommandRunEventSubmission(
         operation_key=operation, attempt=attempt, phase=phase, command=_COMMAND,
         occurred_at=when, config_digest=_digest(binding),
-        input_evidence=[binding["manifest_sha256"], binding["batch_sha256"]],
+        input_evidence=_input_digests(binding),
         output_evidence=outputs, error_code=error,
     ))
     if not result["inserted"]:
@@ -394,8 +460,14 @@ def _terminal_receipt(connection, operation: str, binding: dict, key: str, attem
         if (previous_phase != "STARTED" or not isinstance(readback, dict)
                 or readback.get("archive") not in ("verified", "unverified")):
             raise _ERROR("frozen_preflight_receipt_conflict")
-        readback = {"archive": readback["archive"], "capture": "unverified"}
+        capture = readback.get("capture")
+        if capture != "unverified" and not ("input_set_sha256" in binding and
+                readback["archive"] == capture == "verified"):
+            raise _ERROR("frozen_preflight_receipt_conflict")
+        readback = {"archive": readback["archive"], "capture": capture}
         missing, coverage = [error], {}
+    if "input_set_sha256" in binding:
+        readback["preparation"] = "verified" if incomplete else "unverified"
     expected = {
         **_FLAGS, "receipt_version": _VERSION, "binding": binding, "operation_key": operation,
         "terminal_event_key": key, "attempt": attempt, "denominator_sha256": prepared,
@@ -409,7 +481,7 @@ def _terminal_receipt(connection, operation: str, binding: dict, key: str, attem
 
 
 def _existing(connection, operation: str, binding: dict):
-    expected = _digest(binding), [binding["manifest_sha256"], binding["batch_sha256"]]
+    expected = _digest(binding), _input_digests(binding)
     rows = connection.execute(
         f"SELECT {_EVENT_FIELDS} FROM papersim.command_run_events "
         "WHERE operation_key = %s ORDER BY run_event_id",
@@ -489,13 +561,23 @@ def _require_pinned_instance(declared_root: Path, root: Path, info: dict) -> Non
 
 
 def preflight(leg: str, *, mirror_root: Path, staging_root: Path, repo_root: Path,
-              manifest_sha256: str, batch_sha256: str) -> dict:
+              manifest_sha256: str, batch_sha256: str, input_set_sha256: str | None = None,
+              team: str | None = None) -> dict:
     """Publish engineering evidence using only the verified project instance."""
     frozenrun.designated_leg(leg)
-    if not all(frozenrun._valid_sha256(sha) for sha in (manifest_sha256, batch_sha256)):
+    if ((input_set_sha256 is None) != (team is None) or
+            (team is not None and not prepare_inputs._text(team))):
+        raise _ERROR("frozen_preflight_preparation_team_required")
+    digests = [manifest_sha256, batch_sha256]
+    if input_set_sha256 is not None:
+        digests.append(input_set_sha256)
+    if not all(frozenrun._valid_sha256(sha) for sha in digests):
         raise _ERROR("frozen_preflight_input_digest_invalid")
+    modules = (frozenrun, acquire, journal)
+    if input_set_sha256 is not None:
+        modules += (prepare, prepare_inputs, scan)
     code = {module.__name__: snapshots.snapshot_content_sha256(Path(module.__file__).read_bytes())
-            for module in (frozenrun, acquire, journal)}
+            for module in modules}
     code[__name__] = snapshots.snapshot_content_sha256(Path(__file__).read_bytes())
     declared_root = Path(repo_root).absolute()
     repo_root, info = _pin_instance(declared_root)
@@ -513,6 +595,8 @@ def preflight(leg: str, *, mirror_root: Path, staging_root: Path, repo_root: Pat
                 "batch_sha256": batch_sha256, "code_sha256": _digest(code),
                 "capability_evidence_sha256": None, "capability_status": "unproved",
             }
+            if input_set_sha256 is not None:
+                binding.update(input_set_sha256=input_set_sha256, team=team)
             operation = f"{_NAMESPACE}:{_digest(binding)}"
             # Session lock spans the independent evidence read and the two
             # commits. Closing or losing this managed connection releases it.
@@ -525,6 +609,8 @@ def preflight(leg: str, *, mirror_root: Path, staging_root: Path, repo_root: Pat
                 _event(connection, operation, binding, attempt, "STARTED", datetime.now(UTC), outputs=[])
 
         verified = {"archive": "unverified", "capture": "unverified"}
+        if input_set_sha256 is not None:
+            verified["preparation"] = "unverified"
         denominator = None
         reason = None
         try:
@@ -539,7 +625,11 @@ def preflight(leg: str, *, mirror_root: Path, staging_root: Path, repo_root: Pat
                     document, entries = acquire.read_capture(
                         repo_root=repo_root, batch_sha256=batch_sha256, _connection=connection)
                     capture_event = _capture_event(connection, document, batch_sha256)
-                    checked = _denominator(binding, staged.as_mapping(), capture_event, document, entries)
+                    scope = None
+                    if input_set_sha256 is not None:
+                        verified["capture"] = "verified"
+                        scope = _prepared_scope(connection, repo_root, binding, document, entries)
+                    checked = _denominator(binding, staged.as_mapping(), capture_event, document, entries, scope)
                     checked_sha = _digest(checked)
                     if prepared is not None and checked_sha != prepared:
                         raise _ERROR("frozen_preflight_denominator_recheck_conflict")
@@ -552,7 +642,7 @@ def preflight(leg: str, *, mirror_root: Path, staging_root: Path, repo_root: Pat
                     raise _ERROR("frozen_preflight_instance_binding_changed") from None
             _require_pinned_instance(declared_root, repo_root, info)
             denominator = checked
-            verified["capture"] = "verified"
+            verified = dict.fromkeys(verified, "verified")
         except (_ERROR, acquire.AcquisitionError) as error:
             reason = error.code
         except OSError:

@@ -42,6 +42,12 @@ class BookAgePolicy:
             if type(age) is not int or age < 0:
                 raise PreparationError("d1_capture_book_age_policy_invalid")
 
+    def accepts(self, cutoff: datetime, observed: datetime, received: datetime) -> bool:
+        microsecond = timedelta(microseconds=1)
+        return (observed <= received <= cutoff
+                and (cutoff - observed) // microsecond <= self.max_source_age_seconds * 1_000_000
+                and (cutoff - received) // microsecond <= self.max_receipt_age_seconds * 1_000_000)
+
 
 @dataclass(frozen=True)
 class SoccerInputs:
@@ -328,10 +334,8 @@ def _book(capture: _Capture, target: MarketTarget, token: str, policy: BookAgePo
             or book.book_observed_at != _utc(row["source_observed_at"])
             or book.book_observed_at > response.entry.utc_fetched_at):
         raise PreparationError("papersim_prepare_book_time_mismatch")
-    for stamp, limit in ((book.book_observed_at, policy.max_source_age_seconds),
-                         (response.entry.utc_fetched_at, policy.max_receipt_age_seconds)):
-        if (capture.cutoff - stamp) // timedelta(microseconds=1) > limit * 1_000_000:
-            raise _Excluded("d1_capture_book_stale")
+    if not policy.accepts(capture.cutoff, book.book_observed_at, response.entry.utc_fetched_at):
+        raise _Excluded("d1_capture_book_stale")
     asks = [(level.price, level.size) for level in book.asks]
     if not any(size > 0.0 for _, size in asks):
         raise _Excluded("papersim_prepare_book_asks_missing")

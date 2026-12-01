@@ -603,6 +603,61 @@ def test_policy_receipt_must_predate_the_registered_interval(monkeypatch):
         _resolve(case)
 
 
+@pytest.mark.parametrize(("change", "reason"), [
+    ("batch", "preparation_batch_mismatch"), ("team", "preparation_team_mismatch"),
+    ("leg", "preparation_leg_mismatch"), ("instance", "papersim_prepare_instance_mismatch"),
+    ("late_interval", "d1_capture_book_age_policy_binding_invalid"),
+    ("missing_input_receipt", "papersim_prepare_input_set_receipt_invalid"),
+    ("cutoff", "papersim_prepare_capture_scope_invalid"),
+])
+def test_frozen_preflight_rejects_unbound_preparation(monkeypatch, change, reason):
+    from polymarket_alpha_lab.papersim.d1compare import frozenexec, frozenrun
+
+    case = _case(monkeypatch)
+    if change == "cutoff":
+        case.doc["decision_as_of"] = CUTOFF + timedelta(microseconds=1)
+    binding = {"input_set_sha256": _seal(case), "instance_id": INSTANCE, "team": "fixture-team",
+               "leg": "crypto", "batch_sha256": case.doc["capture"]["sha256"]}
+    if change in ("team", "leg", "batch", "instance"):
+        key, value = {"team": ("team", "other"), "leg": ("leg", "soccer"),
+                      "batch": ("batch_sha256", "f" * 64), "instance": ("instance_id", "other")}[change]
+        binding[key] = value
+    elif change == "late_interval":
+        interval = case.db.receipts["d1:interval-binding:v1:" + case.doc["interval"]["sha256"]]
+        interval["occurred_at"] = CUTOFF
+    elif change == "missing_input_receipt":
+        del case.db.receipts[prepare_inputs.input_set_operation_key(case.doc["config"]["sha256"], case.manifest["scope"])]
+    with store_psycopg.d1_read_view(case.db), pytest.raises(frozenrun.FrozenRunError) as error:
+        frozenexec._prepared_scope(case.db, ROOT, binding, case.manifest, case.rows)
+    assert error.value.code == "frozen_preflight_" + reason
+    assert case.db.provider_reads == 0
+
+
+@pytest.mark.parametrize("registered", [False, True])
+def test_frozen_preparation_only_assesses_registered_book_ages(monkeypatch, registered):
+    from polymarket_alpha_lab.papersim.d1compare import frozenexec
+
+    case = _case(monkeypatch, policy=registered)
+    binding = {"input_set_sha256": _seal(case), "instance_id": INSTANCE, "team": "fixture-team",
+               "leg": "crypto", "batch_sha256": case.doc["capture"]["sha256"]}
+    with store_psycopg.d1_read_view(case.db):
+        scope = frozenexec._prepared_scope(case.db, ROOT, binding, case.manifest, case.rows)
+    assert scope.queues == ["prepared"] and case.db.provider_reads == 0
+    interval = case.doc["interval"]["sha256"] if registered else None
+    assert scope.policy_interval_sha256 == interval
+    old = CUTOFF - timedelta(seconds=POLICY.max_source_age_seconds)
+    books = [{"readback_status": status, "source_observed_at": source.isoformat(),
+              "utc_fetched_at": old.isoformat(), "ladder_status": "two_sided", "usable_for_decision": None}
+             for status, source in (("verified", old), ("verified", old - timedelta(microseconds=1)),
+                                    ("book_identity_mismatch", old))]
+    counts = {}
+    frozenexec._assess_book_ages(scope, books, counts, CUTOFF)
+    assert [row["within_registered_age"] for row in books] == ([True, False, None] if registered else [None] * 3)
+    assert all(row["usable_for_decision"] is None and row["freshness_policy_ref"] == interval for row in books)
+    assert counts == {"book_age_passed_count": int(registered), "book_age_stale_count": int(registered),
+                      "fresh_two_sided_book_count": int(registered), "book_age_unassessed_count": 1 if registered else 3}
+
+
 def test_present_but_unregistered_policy_limits_remain_unknown(monkeypatch):
     case = _case(monkeypatch, policy=False)
     case.doc["interval"] = _policy(case.db, case.manifest, limits=None)

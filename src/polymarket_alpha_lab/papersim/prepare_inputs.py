@@ -1240,33 +1240,49 @@ def _candidate_identity(view, selection, queue, target):
     }
 
 
-def _resolve(connection, repo_root: Path, config_bytes: bytes, config: scan.ScanConfig,
-             input_set_sha256: str, instance_id: str, *, pinned_specs=None) -> ResolvedPreparationInputs:
+def _registered_input_set(connection, input_set_sha256: str, instance_id: str):
     row = _read_snapshot(connection, input_set_sha256, kind=INPUT_SET_KIND, source=INPUT_SET_SOURCE)
     document = _document(row["content"], _INPUT_FIELDS, "papersim_prepare_input_set_invalid")
     _require(document["instance_id"] == instance_id, "papersim_prepare_instance_mismatch")
-    registered_at = _utc(row["fetched_at"])
     stored_config = _read_reference(connection, document["config"], kind=CONFIG_KIND, source=CONFIG_SOURCE)
-    _require(stored_config["content"] == config_bytes and _utc(stored_config["fetched_at"]) <= registered_at,
+    _require(_utc(stored_config["fetched_at"]) <= _utc(row["fetched_at"]),
              "papersim_prepare_config_binding_conflict")
+    return row, document, stored_config
+
+
+def _prepared_queues(document: dict, config: scan.ScanConfig) -> dict:
     queues_by_id = {queue.queue: queue for queue in config.queues}
     queue_ids = document["queues"]
     _require(type(queue_ids) is list and all(_text(key) and key in queues_by_id for key in queue_ids)
              and len(set(queue_ids)) == len(queue_ids), "papersim_prepare_queue_scope_invalid")
     queues = {key: queues_by_id[key] for key in queue_ids}
     _require(all(not queue.pack for queue in queues.values()), "papersim_prepare_queue_pack_ambiguous")
-    targets = _validate_targets(document["targets"], queues)
-    view, entries, receipt, end = _read_capture(connection, repo_root, document, registered_at)
+    return queues
+
+
+def _input_receipt(connection, row: dict, document: dict, config_sha256: str, view, capture_receipt: dict):
     input_receipt = _success_receipt(
-        connection, input_set_operation_key(stored_config["content_sha256"], view.manifest["scope"]),
+        connection, input_set_operation_key(config_sha256, view.manifest["scope"]),
         INPUT_SET_COMMAND, code="papersim_prepare_input_set_receipt_invalid",
     )
-    _require(input_receipt["output_evidence"] == operations._refs(input_set_sha256, row["byte_length"])
-             and input_receipt["config_digest"] == stored_config["content_sha256"]
+    _require(input_receipt["output_evidence"] == operations._refs(row["content_sha256"], row["byte_length"])
+             and input_receipt["config_digest"] == config_sha256
              and input_receipt["scheduled_for"] == view.start
-             and receipt["occurred_at"] <= registered_at == input_receipt["occurred_at"]
+             and capture_receipt["occurred_at"] <= _utc(row["fetched_at"]) == input_receipt["occurred_at"]
              and type(document["coverage"]) is dict,
              "papersim_prepare_input_set_receipt_invalid")
+    return input_receipt
+
+
+def _resolve(connection, repo_root: Path, config_bytes: bytes, config: scan.ScanConfig,
+             input_set_sha256: str, instance_id: str, *, pinned_specs=None) -> ResolvedPreparationInputs:
+    row, document, stored_config = _registered_input_set(connection, input_set_sha256, instance_id)
+    _require(stored_config["content"] == config_bytes, "papersim_prepare_config_binding_conflict")
+    registered_at = _utc(row["fetched_at"])
+    queues = _prepared_queues(document, config)
+    targets = _validate_targets(document["targets"], queues)
+    view, entries, receipt, end = _read_capture(connection, repo_root, document, registered_at)
+    _input_receipt(connection, row, document, stored_config["content_sha256"], view, receipt)
     digest = receipt["output_evidence"][0]
     policy, policy_digest = _book_age_policy(connection, document["interval"], view.start, end,
                                              instance_id=instance_id, team=config.team)

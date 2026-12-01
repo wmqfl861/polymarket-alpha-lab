@@ -69,6 +69,16 @@ To read a sealed capture, use the original UTC window, tag set, effective page s
 
 For a B1 retry, keep the operation key, config bytes and input digest from the same scan so its first `PREPARED` receipt still binds the input and model specification.
 
+The frozen preflight can check the same B1 preparation in its originating managed database. Supply the `batch_sha256` and `input_set_sha256` from one capture, the team from the scan config and the manifest digest from `stage`. The archive, raw responses, preparation receipt and prospective policy interval are verified together.
+
+```bash
+.venv/bin/python tools/d1_compare.py run-frozen --preflight --leg soccer \
+  --repo-root "$REPO" --staging-root "$STAGING_ROOT" --manifest-sha256 "$MANIFEST_SHA256" \
+  --batch-sha256 "$BATCH_SHA256" --prepare-from "$INPUT_SET_SHA256" --team "$TEAM"
+```
+
+`coverage.book_age_passed_count` counts verified books inside both age limits at the sealed cutoff. `fresh_two_sided_book_count` also requires bids and asks. Stale and unassessed books have separate counts. The denominator snapshot identifies the policy interval, source configuration and original preparation event. A missing policy leaves the ages unassessed. The preflight returns exit 2 with a durable receipt when formal requirements are outstanding. Omitting both `--prepare-from` and `--team` runs the raw-capture preflight under its own operation key. Neither preflight starts a frozen worker or increments the D1 day count.
+
 Read `coverage.tags` for the stopping reason and coverage of each tag. A response over the byte limit can report `public_response_too_large` even with HTTP 200. An original body that returns more events than the requested smaller page size is retained with `public_gamma_page_size_exceeded` and excluded from market discovery. Compare the scan's `candidate_ids` and `entry_ids` counts with the candidate and entry rows for the same scan.
 
 In the recorded Bundesliga-tagged window, 14 pages at offsets 0 through 13 returned 14 events containing 411 markets. Discovery stopped at `accumulation_cap`. The scan and ledger both recorded zero candidates and zero entries. The saved receipt records the requested tag and per-page digests. Individual event membership in the league remains unverified. [Capture and scan receipt](design/fx-44/2026-11-26-bundesliga-small-page-window.json) · [Event tag verification](design/fx-44/2026-11-26-gamma-event-scope.json)

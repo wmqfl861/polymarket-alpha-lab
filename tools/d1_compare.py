@@ -206,11 +206,14 @@ def command_run_frozen(args: argparse.Namespace) -> int:
             args.leg, mirror_root=Path(args.mirror_root),
             staging_root=Path(args.staging_root), repo_root=Path(args.repo_root),
             manifest_sha256=args.manifest_sha256, batch_sha256=args.batch_sha256,
+            input_set_sha256=args.prepare_from, team=args.team,
         )
         print(json.dumps(receipt, sort_keys=True))
         return 0 if receipt["status"] == "ready" else 2
     if args.batch_sha256 is not None:
         raise d1_frozenrun.FrozenRunError("--batch-sha256 requires --preflight")
+    if args.prepare_from is not None or args.team is not None:
+        raise d1_frozenrun.FrozenRunError("--prepare-from and --team require --preflight")
     authorization = _authorization(args)
     _refuse_gates(authorization)
     d1_frozenrun.execute_designated_chain(
@@ -437,6 +440,8 @@ def build_parser() -> argparse.ArgumentParser:
     run_frozen.add_argument("--preflight", action="store_true",
                             help="verify and record captured inputs without starting a frozen script")
     run_frozen.add_argument("--batch-sha256", help="managed capture batch to verify in preflight")
+    run_frozen.add_argument("--prepare-from", help="verify this B1 prepared input and its registered book ages")
+    run_frozen.add_argument("--team", help="expected team in the sealed B1 configuration (with --prepare-from)")
     run_frozen.add_argument("--authorization", default=None,
                             help="JSON document recording the plan section 5 "
                                  "gates (b2_b3_b4_merged_commit, g7_fix_evidence, "
