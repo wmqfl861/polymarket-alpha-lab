@@ -1,0 +1,25 @@
+{
+  "actual_excerpt": {
+    "checked_expression": "text[start:start + 360]",
+    "excerpt_characters": 360,
+    "observed_at_utc": "2026-12-01T14:23:01.751151+00:00",
+    "runtime_commit": "15aaf2e689f1ca302da6fd20a1253e6429c948be",
+    "runtime_excerpt_file_sha256": "1e7302e0f10b3e4a476b6ccaf7eb46adb51265e9f0b93346ab4da1c32b5954f1"
+  },
+  "at_utc": "2026-12-01T14:23:01.751151+00:00",
+  "capacity_read_at_utc": "2026-12-01T14:23:03.636940+00:00",
+  "current_feed_day_status": {
+    "dundee-fc": "archived",
+    "hearts-fc": "archived"
+  },
+  "future_product_files": [],
+  "latest_eligible_fx67": 5,
+  "natural_week_archives_present": {
+    "sports-focus-coverage-week-v1/2026-11-30": false,
+    "sports-focus-coverage-week-v1/2026-12-07": false,
+    "sports-market-coverage-week-v1/2026-11-30": false,
+    "sports-market-coverage-week-v1/2026-12-07": false
+  },
+  "news_status": "not_started",
+  "source": "653e998cfb41d1d66fd45e1b6a7596cff40f28b0"
+}
