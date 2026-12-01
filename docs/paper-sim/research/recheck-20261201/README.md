@@ -38,6 +38,24 @@
 
 OPT-16 截止 22:42 UTC 有 37 场配齐两个观察窗，27 场能绑定同一组完整可成交的三向合约和原始订单簿。预览卖一买入，前向买一卖出并扣入场费，事后总能选对方向的每份平均净变动为 **0.1783 美分**；允许放弃交易时上限为 **0.7618 美分**。主胜阵容调整与市场移动同号 10 场、异号 13 场，另有 2 场零变动和 2 场没有成对的阵容预测。样本集中于少量比赛日，结果仅作描述。全部 27 场列出了原始订单簿、回执和观察文档的摘要。[三向变动、各联赛和时间段的分母](preview-prices.json)
 
+## 12 月 14 日的两周报告
+
+两周分别从 11 月 30 日和 12 月 7 日的 UTC 周一开始。12 月 14 日 00:00 UTC 两周都结束后，从研究库导出每周的 `archive`（31 个联赛）和 `focus-archive`（14 个重点联赛）。若导出时显示 `week has not been sealed`，等现有采集定时器完成封存。用 `replay_focus_sample --verify-sealed-week` 核验两周的赛历和窗口原件。各周重点表的 `legacy_week_sha256` 应与同周复算输出的 `week_sha256` 一致，第二周的 `two_complete_weeks.first_week_sha256` 应与研究库内第一周重点表的原件摘要一致。[封存字段、覆盖门槛和原件核验命令](../fx63-20261130/README.md)
+
+逐周列 14 个重点联赛的分母、齐全场数、缺边、旧报价、无效报价及有凭证的盘口未变数，并附 31 个联赛的旧表。重点合计须达到 90%，每个有挂牌场次的重点联赛须达到 75%，两周分别判定。[逐周导表命令](../../../../DELIVERY_PLAN.md#941-六项决定与后续读回)
+
+每周的新旧两种表都列 **FX-67 自登记起截至该周末的累计合格场数**。在仓库根目录用项目 Python 环境执行以下命令，分别保存各周输出的 JSON，并与同周的两张表核对。缺少该周回执时标为待核。[FX-67 样本登记](../news-forward-fx67-20261130/registration.md)
+
+```bash
+export PYTHONPATH=src:.
+python -m tools.analysis.news_forward_fx67 report --study "$RESEARCH_CHECKOUT" --as-of 2026-12-06T23:59:59.999999+00:00
+python -m tools.analysis.news_forward_fx67 report --study "$RESEARCH_CHECKOUT" --as-of 2026-12-13T23:59:59.999999+00:00
+```
+
+用导出的文件复算旧表时，给 `assess --archives` 按周顺序传入 `--fx67-reports` 并选择 `--format markdown`。旧口径未达标和证据不足均返回退出码 1，具体判定见 Markdown 表头或默认 JSON 输出中的 `status`。
+
+在原会话向机主提交两周表、原件索引、可复算命令和实测结果。核对两组 FX-65 全量测试的原件与退出码，附上两组结果及第十二轮最终部署版本的回执。苏超四周的统计截止为 2027 年 1 月 4 日 00:00 UTC。[FX-65 第一组](../fx65-20261130/full-tests-144357b5/summary.json) · [FX-65 第二组](../fx65-20261130/full-tests-4f8e1367/summary.json) · [最终部署版本](runtime-15aaf2e6/README.md) · [苏超测量登记](../opt14-20261130/registration.md)
+
 ## 复算
 
 在仓库根目录运行。使用项目的 PostgreSQL Python 环境，令 `RESEARCH_CHECKOUT` 指向现有欧洲研究检出。以下分析均只读既有原件；故障复算另需同一台机器保留的 systemd 日志。
