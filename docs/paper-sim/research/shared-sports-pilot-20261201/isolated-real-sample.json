@@ -1,0 +1,109 @@
+{
+  "alpha": {
+    "alpha_available_at_utc": "2026-12-01T16:01:42.766619+00:00",
+    "alpha_first_verified_at_utc": "2026-12-01T16:01:42.742898+00:00",
+    "at_alpha_available_at": "verified",
+    "at_producer_observation_time": "publication_not_visible_at_cutoff",
+    "before_alpha_available_at": "publication_not_visible_at_cutoff",
+    "counts": {
+      "matches": 380,
+      "rounds": 38,
+      "teams": 20
+    },
+    "initial_rows": 0,
+    "publisher_clock_basis": "first producer local archive observation; individual historical file HTTP clock unknown",
+    "raw_bytes": 116149,
+    "raw_sha256": "8d09f0f9846981626cdfec48903e1f21e7c79aabe6f92535c9e092e8e79b808b",
+    "rows_after_identical_redelivery": 7,
+    "rows_after_import": 7,
+    "source_local_observed_at_utc": "2026-11-25T11:30:50.942097+00:00",
+    "source_published_at_utc": null
+  },
+  "alpha_tool_sha256": "f53a4faacc89f3cdced378d5a8fe92bb1c7bd101f2cbd4ea77c305072eff52ad",
+  "backup_scope": "logical pg_dump and pg_restore into a separate database in the disposable center cluster; same laboratory storage, roles precreated",
+  "center": {
+    "after_first_import": {
+      "distinct_source_bytes": 116149,
+      "payloads": 1,
+      "receipts": 1,
+      "registered_releases": 1
+    },
+    "after_identical_resend": {
+      "distinct_source_bytes": 116149,
+      "payloads": 1,
+      "receipts": 1,
+      "registered_releases": 1
+    },
+    "batch_id": 1,
+    "before": {
+      "distinct_source_bytes": null,
+      "payloads": 0,
+      "receipts": 0,
+      "registered_releases": 1
+    },
+    "center_export_role": "sports_share_alpha_reader",
+    "center_import_role": "sports_share_publisher",
+    "center_publication_id": "openfootball/epl/2022-23/1",
+    "center_received_utc": "2026-12-01T16:01:42.565355+00:00",
+    "complete_center_response_sha256": "6d22005d8e2e32a98b5e04cfc8d602a0886e13cca7e77e91f8fb4d2a154f6b28",
+    "exported_at_utc": "2026-12-01T16:01:42.717062+00:00",
+    "manifest_encoding": "JSON sorted keys, compact separators, UTF-8, single trailing LF",
+    "manifest_sha256": "e0ec65e33fe3470fa1420e4239763602486665866c169b87f2caf11bef55f0b6",
+    "physical_table_sizes": {
+      "approved_release_table_indexes_bytes": 49152,
+      "payload_table_toast_indexes_bytes": 81920,
+      "receipt_table_indexes_bytes": 49152
+    },
+    "source_bytes": 116149,
+    "source_payload_sha256": "8d09f0f9846981626cdfec48903e1f21e7c79aabe6f92535c9e092e8e79b808b"
+  },
+  "finished_and_temporary_clusters_removed_utc": "2026-12-01T16:01:45.171702+00:00",
+  "placement": "two_disposable_local_PostgreSQL_18_clusters",
+  "postgres_versions": {
+    "alpha": "18.6 (Ubuntu 18.6-1.pgdg24.04+2)",
+    "center": "18.6 (Ubuntu 18.6-1.pgdg24.04+2)"
+  },
+  "production_alpha_written": false,
+  "production_center_connected": false,
+  "publisher": {
+    "file_http_received_at_utc": null,
+    "first_local_archive_observed_utc": "2026-11-25T11:30:50.942097Z",
+    "independent_file_http_receipt_id": null,
+    "license": "CC0-1.0",
+    "observation_locator_sha256": "3327e7c889b33d335f47ee85af497b44f3e53724aa61cb50e0aed824c9985a52",
+    "original_bytes": 116149,
+    "original_sha256": "8d09f0f9846981626cdfec48903e1f21e7c79aabe6f92535c9e092e8e79b808b",
+    "package_manifest_sha256": "77a8bcfd333a8dacb30f3f021bb3e9d35102c34f350c873e53f2ec5c83dada46",
+    "previous_isolated_receipt_sha256": "a7ac728886ebdb1eaae2b7aad46933be1a76c13ed0519049e8167ed218df6244",
+    "previous_isolated_run_used_rehearsal_export_identity": true,
+    "publisher_receipt_id_basis": "publisher supplied stable locator for existing unique local archive observation, not an individual historical HTTP receipt",
+    "publisher_receipt_id_for_rehearsal": "observations/v1/31a80197dfd1804302b7f801cef457a00437fbea51bcdb8019e4c238b49a5a32",
+    "source_evidence_sha256": "cfcd69b2596f45637ced20185dca54a6be79df4f0d3edbb4fc8d950ca8df9be4",
+    "upstream_git_commit": "e6744429ee395bc86f247348c6184bb08d4eb361",
+    "upstream_path": "2022-23/en.1.json"
+  },
+  "restore": {
+    "all_manifest_fields_except_new_export_clock_equal": true,
+    "backup_bytes": 21855,
+    "backup_sha256": "ba48381c52e5882033444a32a9bb39869d33763218b6da5bbcf3422e414cf3ba",
+    "format": "pg_dump custom",
+    "restored_bytes": 116149,
+    "restored_counts": {
+      "distinct_source_bytes": 116149,
+      "payloads": 1,
+      "receipts": 1,
+      "registered_releases": 1
+    },
+    "restored_into_distinct_database": true,
+    "restored_readback_at_utc": "2026-12-01T16:01:43.126297+00:00",
+    "restored_sha256": "8d09f0f9846981626cdfec48903e1f21e7c79aabe6f92535c9e092e8e79b808b"
+  },
+  "scope": "isolated_rehearsal_only",
+  "sql_sha256": {
+    "export.sql": "57b09a97747ecf6f224398f6e1255eb43c6b8420e7fb2a5aebb15b900dd6fa95",
+    "ingest.sql": "4d35762fc84f9bce6840d33a371cdff41ca231f81f5f38707f4e200413e35151",
+    "schema.sql": "507d6d0c34077b860c1ade2d5aad8c59bb9c18d50ab5bdfa3c5aa30ba2465687"
+  },
+  "started_utc": "2026-12-01T16:01:22.557523+00:00",
+  "upstream_requests": 0
+}

@@ -1,0 +1,108 @@
+{
+  "format": "pm-share-d1-public-event-metadata-check-v1",
+  "source_project": "polymarket861",
+  "source_project_public_revision": "34788064a62d3be36414539e7c666f66bee7d3b8",
+  "scope": "Only the two preselected references, against existing schedule metadata. The peer-supplied IDs are labelled separately. No new upstream requests.",
+  "checks": [
+    {
+      "sport": "football",
+      "league": "English Premier League",
+      "peer_reference": {
+        "namespace": "FotMob",
+        "match_id": "5795525",
+        "home_team_id": "9825",
+        "away_team_id": "8456",
+        "scheduled_start_utc": "2026-11-29T16:30:00Z"
+      },
+      "stored_schedule_evidence_status": "verified",
+      "requested_namespace_crosswalk_status": "missing",
+      "requested_namespace_crosswalk_reason": "No registered FotMob event or team ID binding for this fixture. Local sources agree on the fixture at the preselected UTC slot. Their agreement does not verify the FotMob IDs.",
+      "conflict_observed": false,
+      "season": "2026-27",
+      "round": 12,
+      "stored_scheduled_start_utc": "2026-11-29T16:30:00Z",
+      "scheduled_league_date": "2026-11-29",
+      "league_calendar_timezone": "Europe/London",
+      "actual_kickoff_utc": null,
+      "actual_kickoff_note": "Stored clock is the scheduled start. No separate actual kickoff is asserted.",
+      "schedule_sources": [
+        {
+          "namespace": "OpenLigaDB.matchId",
+          "event_id": "86639",
+          "home_team_name": "FC Arsenal",
+          "away_team_name": "Manchester City",
+          "home_team_external_id": null,
+          "away_team_external_id": null
+        },
+        {
+          "namespace": "Polymarket.Gamma.event_id",
+          "event_id": "1437662",
+          "additional_public_game_identifier": {
+            "namespace": "Polymarket.Gamma.gameId",
+            "id": "90114181"
+          },
+          "home_team_name": "Arsenal FC",
+          "away_team_name": "Manchester City FC",
+          "home_team_external_id": null,
+          "away_team_external_id": null
+        }
+      ],
+      "evidence_level": "Two archived schedule summaries agree on participants and UTC; the schedule evidence digest was recomputed. Team identifiers in the requested namespace were not collected in these summaries.",
+      "schedule_evidence_sha256": "0caf67eb82d5955b63264512dbce1d34188b2c2720d56d05da4294be1cf94f74",
+      "shareable_scope": "Listed public fixture identifiers, team names, schedule clock and evidence digest only.",
+      "registered_public_document": {
+        "project_relative_path": "docs/five-leagues-0.5/LEAGUES-AND-SOURCES.md",
+        "sha256": "b14f745be6d5f68bac5dabab3293c9e77dcb9fc8df069bfc4f20489ebf309e20"
+      }
+    },
+    {
+      "sport": "basketball",
+      "league": "NBA",
+      "peer_reference": {
+        "namespace": "ESPN",
+        "event_id": "401910055",
+        "home_team_id": "8",
+        "away_team_id": "19",
+        "scheduled_start_utc": "2026-11-29T23:00:00Z"
+      },
+      "stored_schedule_evidence_status": "missing",
+      "requested_namespace_crosswalk_status": "missing",
+      "requested_namespace_crosswalk_reason": "BALLDONTLIE and Gamma schedule indices each have four matching-time fixtures with mutually consistent matchups. No local ESPN event or team crosswalk resolves the supplied ESPN IDs. No concurrent fixture is substituted.",
+      "conflict_observed": false,
+      "verified_exact_target": {
+        "event_id": null,
+        "home_team_name": null,
+        "away_team_name": null,
+        "home_team_external_id": null,
+        "away_team_external_id": null,
+        "stored_scheduled_start_utc": null,
+        "actual_kickoff_utc": null,
+        "league_game_date": null
+      },
+      "existing_schedule_window": {
+        "clock_utc": "2026-11-29T23:00:00Z",
+        "calendar_timezone": "America/New_York",
+        "league_game_date": "2026-11-29",
+        "number_of_same_clock_fixtures_in_each_schedule": 4,
+        "namespaces": [
+          "BALLDONTLIE.games.id",
+          "Polymarket.Gamma.gameId"
+        ]
+      },
+      "evidence_level": "Archived schedule-window corroboration; no verified ESPN event identity or target-specific team or clock record.",
+      "public_schedule_receipt_sha256": "e91f3afb325405d7e68a6538559957daabb28bfe1322cbe0753114c8f7db759c",
+      "shareable_scope": "Schedule-window metadata, count and registered source digest only. Private or licensed source payloads are excluded.",
+      "registered_public_documents": [
+        {
+          "project_relative_path": "docs/nba-plan/POLYMARKET.md",
+          "sha256": "5a365df5d3ef190f7b2a6ce7cce07b49dd65286083859dbfa87e022526baa650"
+        },
+        {
+          "project_relative_path": "docs/nba-plan/SOURCE-ACCEPTANCE.md",
+          "sha256": "cb177193156fed02fb96d97e61ddbf758a9947a20ee8f4a6329c923d7ee280ef"
+        }
+      ]
+    }
+  ],
+  "windows_shared_center_management_channel": "无已登记管理通道"
+}

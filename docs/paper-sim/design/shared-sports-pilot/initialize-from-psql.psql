@@ -1,0 +1,137 @@
+-- Run with \i from the authorized, idle Windows DBA psql session connected to postgres.
+-- The DBA prepares an ordinary tablespace directory and its service-account ACL in Explorer.
+\set ON_ERROR_STOP on
+\set QUIET 1
+\set ECHO none
+\set pilot_root 'D:/Projects/polymarket/shared-sports-pilot'
+\set pilot_dir :pilot_root '/tablespace'
+\set publisher_dir :pilot_root '/publisher'
+\set target_db pm_shared_sports_pilot
+-- psql's AUTOCOMMIT flag is not enough when a user manually opened BEGIN.
+-- The backend's own xact_start rejects that case without another client API.
+SELECT (:'AUTOCOMMIT'::boolean AND
+        (SELECT xact_start IS NULL OR xact_start >= statement_timestamp()
+         FROM pg_stat_activity WHERE pid = pg_backend_pid())) AS pilot_idle \gset
+\if :pilot_idle
+\if :{?expected_pgdata}
+\else
+\prompt 'Enter the service data directory (-D) verified in Windows Services: ' expected_pgdata
+\endif
+SET search_path = pg_catalog;
+SET client_encoding = 'UTF8';
+SELECT current_database() = 'postgres' AND (SELECT rolsuper FROM pg_roles WHERE rolname = current_user)
+    AND lower(translate(current_setting('data_directory'),chr(92),'/'))
+        = lower(translate(:'expected_pgdata',chr(92),'/')) AS pilot_target_ok \gset
+\if :pilot_target_ok
+\else
+DO $$ BEGIN RAISE EXCEPTION 'Expected the authorized DBA on the selected service, connected to postgres'; END $$;
+\endif
+
+-- Read only the fixed public package paths, by bounded byte length, before any DDL.
+-- Only verified body/locator bytes enter psql variables; never execute text from a source file.
+WITH pins(name, bytes, digest) AS (
+    VALUES
+      ('en.1.json', 116149, '8d09f0f9846981626cdfec48903e1f21e7c79aabe6f92535c9e092e8e79b808b'),
+      ('manifest.json', 1633, '77a8bcfd333a8dacb30f3f021bb3e9d35102c34f350c873e53f2ec5c83dada46'),
+      ('source-evidence.json', 6014, 'cfcd69b2596f45637ced20185dca54a6be79df4f0d3edbb4fc8d950ca8df9be4'),
+      ('producer-observation-locator.json', 3414, '3327e7c889b33d335f47ee85af497b44f3e53724aa61cb50e0aed824c9985a52')
+), files AS MATERIALIZED (
+    SELECT *, pg_read_binary_file(:'publisher_dir' || '/' || name, 0, bytes + 1) AS content FROM pins
+), checked AS (
+    SELECT bool_and(octet_length(content) = bytes AND encode(sha256(content), 'hex') = digest) AS ok FROM files
+)
+SELECT ok AS pilot_pins_ok,
+       CASE WHEN ok THEN (SELECT encode(content,'base64') FROM files WHERE name='en.1.json') END AS body_b64,
+       CASE WHEN ok THEN (SELECT encode(content,'base64') FROM files WHERE name='producer-observation-locator.json') END AS locator_b64
+FROM checked \gset
+\if :pilot_pins_ok
+\else
+DO $$ BEGIN RAISE EXCEPTION 'The four pinned publisher files did not match; provisioning has not started'; END $$;
+\endif
+
+WITH doc AS (SELECT convert_from(decode(:'locator_b64','base64'),'UTF8')::jsonb AS d),
+identity AS (
+    SELECT d, d->'existing_scoped_unique_key' AS k FROM doc
+), receipt AS (
+    SELECT k, 'observations/v1/' || encode(sha256((
+        SELECT string_agg(convert_to(field,'UTF8'), decode('00','hex') ORDER BY ord)
+        FROM unnest(ARRAY[d->>'producer_project',d->>'database_kind',d->>'table',k->>'source',
+            k->>'observed_at',k->>'sha256',k->>'metadata_text_as_stored']) WITH ORDINALITY AS fields(field,ord)
+    )), 'hex') AS id FROM identity
+)
+SELECT id AS original_receipt_id, k->>'observed_at' AS producer_observed_at,
+       k->'metadata'->>'revision' AS upstream_commit,
+       id = 'observations/v1/31a80197dfd1804302b7f801cef457a00437fbea51bcdb8019e4c238b49a5a32'
+       AND k->>'observed_at' = '2026-11-25T11:30:50.942097Z'
+       AND k->'metadata'->>'revision' = 'e6744429ee395bc86f247348c6184bb08d4eb361'
+       AS pilot_locator_ok FROM receipt \gset
+\unset locator_b64
+\if :pilot_locator_ok
+\else
+DO $$ BEGIN RAISE EXCEPTION 'Producer archive observation failed its fixed identity check'; END $$;
+\endif
+\set upstream_published_at ''
+\set supersedes_receipt_id ''
+
+-- A previously provisioned, marked tablespace is checked again by provision.psql.
+SELECT EXISTS (SELECT FROM pg_tablespace WHERE spcname = 'pm_shared_sports_pilot_ts') AS pilot_ts_exists \gset
+\if :pilot_ts_exists
+\else
+SELECT coalesce((pg_stat_file(:'pilot_dir',true)).isdir,false)
+    AND NOT EXISTS (SELECT FROM pg_ls_dir(:'pilot_dir',true,false)) AS pilot_directory_ready \gset
+\if :pilot_directory_ready
+\else
+DO $$ BEGIN RAISE EXCEPTION 'Prepare the empty dedicated tablespace directory and service-account access first'; END $$;
+\endif
+\endif
+\ir provision.psql
+\connect -reuse-previous=on pm_shared_sports_pilot
+\ir install.psql
+RESET ROLE;
+SET ROLE sports_share_publisher;
+\ir ingest.sql
+RESET ROLE;
+SET ROLE sports_share_alpha_reader;
+SELECT batch_id AS first_batch, imported_at::text AS first_imported_at
+FROM sports_share.openfootball_batches WHERE original_receipt_id = :'original_receipt_id'
+  AND body = decode(:'body_b64','base64') AND upstream_commit = :'upstream_commit'
+  AND producer_observed_at = :'producer_observed_at'::timestamptz AND upstream_published_at IS NULL \gset
+RESET ROLE;
+SET ROLE sports_share_publisher;
+\ir ingest.sql
+\unset body_b64
+RESET ROLE;
+SET ROLE sports_share_peer_reader;
+WITH receipt AS (
+    SELECT * FROM sports_share.openfootball_batches WHERE original_receipt_id=:'original_receipt_id'
+), matches AS (
+    SELECT m FROM receipt CROSS JOIN LATERAL jsonb_array_elements(convert_from(body,'UTF8')::jsonb->'matches') m
+), teams AS (
+    SELECT m->>'team1' AS team FROM matches UNION SELECT m->>'team2' FROM matches
+)
+SELECT (SELECT count(*) FROM receipt) = 1 AND EXISTS (
+        SELECT FROM receipt WHERE batch_id = :'first_batch'::bigint AND imported_at = :'first_imported_at'::timestamptz
+          AND producer_observed_at = :'producer_observed_at'::timestamptz AND upstream_published_at IS NULL
+          AND sha256_hex = encode(sha256(body),'hex') AND byte_length = 116149
+          AND sha256_hex = '8d09f0f9846981626cdfec48903e1f21e7c79aabe6f92535c9e092e8e79b808b')
+       AND (SELECT count(*) FROM matches) = 380 AND (SELECT count(DISTINCT m->>'round') FROM matches) = 38
+       AND (SELECT count(team) FROM teams) = 20 AS pilot_readback_ok \gset
+\if :pilot_readback_ok
+\else
+DO $$ BEGIN RAISE EXCEPTION 'Peer readback, counts or idempotent import failed'; END $$;
+\endif
+RESET ROLE;
+SET ROLE sports_share_alpha_reader;
+\ir readback.sql
+\echo 'Pilot receipt verified by both read roles. Current session is the Alpha reader in the pilot database.'
+-- Safe follow-on export from this read-only role, after creating a new empty folder
+-- and a new output path in Explorer. Never reuse an existing output path.
+--   \set export_base64 1
+--   \o D:/Projects/polymarket/shared-sports-pilot/exports/<new>/center-envelope.json
+--   \ir export.sql
+--   \o
+-- The output is one JSON envelope containing the manifest and Base64 body. Close
+-- this psql session before another process reads the newly created file.
+\else
+\warn 'Pilot not started. Use an idle postgres DBA session with AUTOCOMMIT on; the existing transaction was left alone.'
+\endif

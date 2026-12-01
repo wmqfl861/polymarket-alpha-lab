@@ -1,0 +1,83 @@
+{
+  "format": "shared-sports-pilot-native-regression-v1",
+  "date": "2026-12-01",
+  "engine": "PostgreSQL 18.6",
+  "client": "psql 18.6",
+  "environment": "Disposable native Linux database clusters using private local Unix sockets. Test clusters stopped and removed after each run.",
+  "scope": "Local integration of the portable SQL files. Contents and timing of the Windows PG19 instance and both operational consumer databases require their own receipts.",
+  "scripts_sha256": {
+    "provision.psql": "b4ec3e9e8a1b87d1629d1fffbc12016971eeb31ead50549d7857c49b99f81d3a",
+    "install.psql": "182298f8180dd6f77ce991bad07c2d6fb25028b58189ed4cc5da77ec34c5f4ba",
+    "schema.sql": "507d6d0c34077b860c1ade2d5aad8c59bb9c18d50ab5bdfa3c5aa30ba2465687",
+    "regression.sql": "87055173558b0b60c935cd9696563c0dd153df742e8a052ce719c4fedd96ec2d",
+    "ingest.sql": "4d35762fc84f9bce6840d33a371cdff41ca231f81f5f38707f4e200413e35151",
+    "readback.sql": "b551d43fa41e440897573645c178959493b78f8693b4460dfe8d471e37c1689f"
+  },
+  "provision_and_install": {
+    "start_utc": "2026-12-01T15:59:52Z",
+    "end_utc": "2026-12-01T15:59:55Z",
+    "provision_script_sha256": "837387ada61aa5ee9a4ae3091ccfb2bd197c5833b39bf3c5d292fe70e6053219",
+    "process_exit_code": 0,
+    "passed": [
+      "Wrong instance identity refused before provisioning.",
+      "Unmarked same-name role, tablespace and database independently refused before any other group was created. The previous role, tablespace, sentinel database row and empty target directory survived.",
+      "Initial provision and install, followed by a repeat of both scripts, succeeded.",
+      "The dedicated non-login group owned the target database and installed functions. The default tablespace was the selected test tablespace and the payload relation actually resided there.",
+      "Both independent reader logins selected the projection, were denied raw records and the ingest function, and lacked temporary-object and database creation privileges in the center.",
+      "The publisher login could execute ingestion but could neither insert into the receipt table directly nor create objects in the shared schema.",
+      "An unrelated login could not connect. The owner could administer the schema and the release registry without superuser or login privileges.",
+      "After a server restart the registered source digest, read-only view and outsider connection refusal persisted. The sentinel in the separate pre-existing database remained intact."
+    ]
+  },
+  "schema_and_transport": {
+    "start_utc": "2026-12-01T16:02:05Z",
+    "end_utc": "2026-12-01T16:02:09Z",
+    "process_exit_code": 0,
+    "transactional_output": "shared sports pilot transactional regression passed",
+    "passed": [
+      "Non-superuser owner installation and idempotent repeat. Unknown namespace and wrong database refused.",
+      "The rollback-only fixture was denied in the operationally named database and accepted in the dedicated regression database.",
+      "Identical publisher receipt replay returned its original cursor. A second genuine receipt for the same bytes remained distinct. An approved revision linked to the immutable older receipt.",
+      "Rejected conflicting bytes or timestamps for the same observation, truncated input, unregistered revision, and a revision referring to a missing parent.",
+      "Null source clocks, an actual server-generated import timestamp and reader separation were checked.",
+      "Rollback left the pinned registry with one release, zero payloads and zero receipts.",
+      "Client-side Base64 transmission preserved a synthetic UTF-8/CRLF payload byte for byte, its digest and its independently counted rounds, matches and teams.",
+      "A second concurrent publisher waited while the first publication remained uncommitted. No partial row was visible and the final committed cursor order was correct."
+    ]
+  },
+  "backup_and_drift_probe": {
+    "start_utc": "2026-12-01T16:02:05Z",
+    "end_utc": "2026-12-01T16:02:11Z",
+    "process_exit_code": 0,
+    "provision_script_sha256": "837387ada61aa5ee9a4ae3091ccfb2bd197c5833b39bf3c5d292fe70e6053219",
+    "reader_full_pg_dump": "Denied on a base table with insufficient privilege, as expected for a view-only consumer.",
+    "isolated_restore": "A distinct non-superuser with explicit permission to SET ROLE to the owner completed pg_dump -Fc and pg_restore into an isolated logical database. The pinned digest and both the restored projection and the role's SELECT access were verified.",
+    "restore_payload_count": 0,
+    "limitation": "The restored provision fixture contained the registered release and no imported season; this backup test does not claim restoration of the operational season file.",
+    "acl_drift": {
+      "status": "reproduced_on_previous_script_fixed_in_final_run",
+      "scenario": "After clean setup, grant an unrelated test role direct CONNECT on the marked logical database and repeat provision.",
+      "observed": "Provision returned zero; the unrelated role still connected through this explicit grant.",
+      "expectation": "Refuse to reuse a marked database that has unauthorized direct grants, leaving the existing ACL intact for an administrator to inspect.",
+      "reported_to_coordinator": true
+    },
+    "clocks": "The center records its own import time. Consumption and the consumer's first locally committed receipt must be measured at the consumer. No application receipt was inferred from a database read."
+  },
+  "final_provision_regression": {
+    "start_utc": "2026-12-01T16:03:46Z",
+    "end_utc": "2026-12-01T16:03:51Z",
+    "process_exit_code": 0,
+    "provision_script_sha256": "b4ec3e9e8a1b87d1629d1fffbc12016971eeb31ead50549d7857c49b99f81d3a",
+    "rerun": "Fresh provision, repeat provision and installation, three unmarked collisions, wrong data directory, real connection and dataset privileges, non-superuser owner capabilities, backup and isolated restore, and database restart all passed on the corrected script.",
+    "unexpected_permissions_refused": [
+      "Unrelated role granted direct database CONNECT",
+      "Consumer group granted database TEMP",
+      "Consumer group granted database CREATE",
+      "Authorized consumer CONNECT upgraded to WITH GRANT OPTION",
+      "Database CONNECT granted to PUBLIC",
+      "Unrelated role granted tablespace CREATE",
+      "Publisher group granted tablespace CREATE WITH GRANT OPTION"
+    ],
+    "effect": "Each of the seven preflight rejections left both ACLs byte-for-byte unchanged in their text catalog representation. After removing only that fixture grant, ordinary provisioning succeeded each time."
+  }
+}

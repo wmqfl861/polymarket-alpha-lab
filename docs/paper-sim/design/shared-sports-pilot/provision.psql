@@ -1,0 +1,71 @@
+\set ON_ERROR_STOP on
+\set marker 'Shared sports OpenFootball pilot, managed objects v1'
+SET search_path = pg_catalog;
+SELECT pg_advisory_lock(721013, 202213);
+SELECT current_database() = 'postgres' AND (SELECT rolsuper FROM pg_roles WHERE rolname=current_user)
+   AND lower(translate(current_setting('data_directory'),chr(92),'/')) =
+       lower(translate(:'expected_pgdata',chr(92),'/')) AS correct_instance \gset
+\if :correct_instance
+\else
+DO $$ BEGIN RAISE EXCEPTION 'Expected the selected local instance maintenance database and its DBA'; END $$;
+\endif
+
+-- Preflight all cluster-wide names before changing even one of them. An unmarked
+-- object (including a crash between CREATE and COMMENT) always needs DBA inspection.
+WITH role_conflict AS (
+    SELECT 1 FROM pg_roles r WHERE r.rolname IN ('sports_share_pilot_owner','sports_share_publisher',
+        'sports_share_alpha_reader','sports_share_peer_reader') AND (
+        shobj_description(r.oid,'pg_authid') IS DISTINCT FROM :'marker' OR
+        r.rolsuper OR r.rolcanlogin OR r.rolcreatedb OR r.rolcreaterole OR r.rolreplication OR r.rolbypassrls
+        OR EXISTS (SELECT FROM pg_auth_members m WHERE m.member=r.oid))
+), ts_conflict AS (
+    SELECT 1 FROM pg_tablespace t WHERE t.spcname='pm_shared_sports_pilot_ts' AND (
+        shobj_description(t.oid,'pg_tablespace') IS DISTINCT FROM :'marker' OR
+        pg_get_userbyid(t.spcowner) <> 'sports_share_pilot_owner' OR
+        EXISTS (SELECT FROM aclexplode(coalesce(t.spcacl,acldefault('t',t.spcowner))) a
+            WHERE a.grantee <> t.spcowner) OR
+        lower(translate(pg_tablespace_location(t.oid),chr(92),'/')) <> lower(translate(:'pilot_dir',chr(92),'/')))
+), db_conflict AS (
+    SELECT 1 FROM pg_database d JOIN pg_tablespace t ON t.oid=d.dattablespace
+    WHERE d.datname='pm_shared_sports_pilot' AND (shobj_description(d.oid,'pg_database') IS DISTINCT FROM :'marker'
+        OR pg_get_userbyid(d.datdba) <> 'sports_share_pilot_owner' OR t.spcname <> 'pm_shared_sports_pilot_ts'
+        OR EXISTS (SELECT FROM aclexplode(coalesce(d.datacl,acldefault('d',d.datdba))) a
+            WHERE a.grantee <> d.datdba
+              AND NOT (a.grantee=0 AND NOT d.datallowconn AND d.datacl IS NULL)
+              AND NOT (a.privilege_type='CONNECT' AND NOT a.is_grantable
+                  AND EXISTS (SELECT FROM pg_roles r WHERE r.oid=a.grantee AND r.rolname IN
+                      ('sports_share_alpha_reader','sports_share_peer_reader','sports_share_publisher')))))
+)
+SELECT NOT EXISTS (SELECT FROM role_conflict UNION ALL SELECT FROM ts_conflict UNION ALL SELECT FROM db_conflict)
+    AS compatible \gset
+\if :compatible
+\else
+DO $$ BEGIN RAISE EXCEPTION 'Name or location collision; inspect the existing object before continuing'; END $$;
+\endif
+
+BEGIN;
+SELECT format('CREATE ROLE %I NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS', n)
+FROM unnest(ARRAY['sports_share_pilot_owner','sports_share_publisher','sports_share_alpha_reader',
+    'sports_share_peer_reader']) AS n WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname=n) \gexec
+SELECT format('COMMENT ON ROLE %I IS %L', n, :'marker')
+FROM unnest(ARRAY['sports_share_pilot_owner','sports_share_publisher','sports_share_alpha_reader',
+    'sports_share_peer_reader']) AS n \gexec
+COMMIT;
+
+SELECT NOT EXISTS (SELECT FROM pg_tablespace WHERE spcname='pm_shared_sports_pilot_ts') AS new_ts \gset
+\if :new_ts
+CREATE TABLESPACE pm_shared_sports_pilot_ts OWNER sports_share_pilot_owner LOCATION :'pilot_dir';
+COMMENT ON TABLESPACE pm_shared_sports_pilot_ts IS :'marker';
+\endif
+SELECT NOT EXISTS (SELECT FROM pg_database WHERE datname='pm_shared_sports_pilot') AS new_db \gset
+\if :new_db
+CREATE DATABASE pm_shared_sports_pilot OWNER sports_share_pilot_owner TEMPLATE template0
+    TABLESPACE pm_shared_sports_pilot_ts ALLOW_CONNECTIONS false;
+COMMENT ON DATABASE pm_shared_sports_pilot IS :'marker';
+\endif
+BEGIN;
+REVOKE ALL ON DATABASE pm_shared_sports_pilot FROM PUBLIC;
+GRANT CONNECT ON DATABASE pm_shared_sports_pilot TO sports_share_publisher, sports_share_alpha_reader, sports_share_peer_reader;
+ALTER DATABASE pm_shared_sports_pilot ALLOW_CONNECTIONS true;
+COMMIT;
+-- Release the session lock at disconnect. schema.sql has a separate transaction lock.

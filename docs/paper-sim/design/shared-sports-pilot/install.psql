@@ -1,0 +1,13 @@
+\set ON_ERROR_STOP on
+SELECT current_database()='pm_shared_sports_pilot'
+    AND shobj_description(oid,'pg_database')='Shared sports OpenFootball pilot, managed objects v1'
+    AND pg_get_userbyid(datdba)='sports_share_pilot_owner'
+    AND lower(translate(current_setting('data_directory'),chr(92),'/')) =
+        lower(translate(:'expected_pgdata',chr(92),'/')) AS correct_target
+    FROM pg_database WHERE datname=current_database() \gset
+\if :correct_target
+\else
+DO $$ BEGIN RAISE EXCEPTION 'Expected the marked pilot database on the selected instance'; END $$;
+\endif
+SET ROLE sports_share_pilot_owner;
+\ir schema.sql
