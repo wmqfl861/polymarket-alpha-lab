@@ -1,0 +1,4 @@
+fixtures in the table: 27; with both windows 37; data cut-off 2026-11-30T22:42:00+00:00
+summary numbers recomputed from the per-fixture rows: 77, largest absolute difference 5e-07
+overall: always trading 0.1783 cents per share; with abstention 0.7618 cents per share
+fixtures whose best direction still loses after the entry fee: 16 of 27

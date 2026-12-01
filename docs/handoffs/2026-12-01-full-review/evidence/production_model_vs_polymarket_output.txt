@@ -1,0 +1,36 @@
+== A. the published per-league summary, re-derived from the published per-fixture inputs
+  league-by-market cells: 14; numbers compared: 98; largest absolute difference 2.2e-16
+  cells where the production model's log loss is worse than the market's: 12 of 14; better in: Serie_A O2.5, Eredivisie O2.5
+
+== B. all seven leagues together (log loss; intervals resample whole league rounds, 4,000 draws)
+  1X2: 369 fixtures in 44 league rounds; market 0.9731; production10 1.0036; recalibrated 1.0070
+    production10 minus market: +0.0306 [+0.0088, +0.0533]
+    recalibrated minus market: +0.0340 [+0.0130, +0.0552]
+  O2.5: 370 fixtures in 44 league rounds; market 0.6556; production10 0.6623; recalibrated 0.6659
+    production10 minus market: +0.0067 [-0.0082, +0.0212]
+    recalibrated minus market: +0.0103 [-0.0071, +0.0264]
+
+== C. calibration of the market, and the coefficient of each model given the market (1 = trust fully, 0 = adds nothing)
+  1X2: market calibration slope +1.037 [+0.847, +1.270]
+    production10: market +1.000 [+0.649, +1.474]; model +0.053 [-0.587, +0.537]
+    recalibrated: market +1.045 [+0.679, +1.510]; model -0.013 [-0.679, +0.571]
+  O2.5: market calibration slope +1.008 [+0.631, +1.443]
+    production10: market +0.859 [+0.016, +1.684]; model +0.192 [-0.614, +1.066]
+    recalibrated: market +0.976 [+0.196, +1.770]; model +0.051 [-0.999, +1.177]
+
+== D. what the frozen entry arithmetic selects (per share, cents): net edge = model - entry - fee >= 5 cents,
+   entry = price + half a cent, fee = 0.05 * entry * (1 - entry), entry within 0.10..0.92; second line adds the coin-flip haircut
+  1X2, production10: 196 bets; claimed net +9.81; realised net +0.37 [-4.73, +5.40]; return on stake +1.5 [-19.5, +21.4]%
+  1X2, production10, with haircut: 178 bets; claimed net +10.02; realised net +0.70 [-4.63, +5.80]; return on stake +3.0 [-20.3, +24.7]%
+  1X2, recalibrated: 195 bets; claimed net +8.99; realised net -1.68 [-6.60, +3.19]; return on stake -7.5 [-30.0, +14.1]%
+  1X2, recalibrated, with haircut: 187 bets; claimed net +9.05; realised net -1.56 [-6.31, +3.18]; return on stake -7.2 [-29.6, +14.5]%
+  O2.5, production10: 125 bets; claimed net +8.34; realised net -1.29 [-10.67, +7.59]; return on stake -3.1 [-25.5, +18.2]%
+  O2.5, production10, with haircut: 102 bets; claimed net +8.48; realised net -0.66 [-10.66, +9.04]; return on stake -1.6 [-25.6, +21.8]%
+  O2.5, recalibrated: 121 bets; claimed net +9.06; realised net -2.83 [-11.66, +6.25]; return on stake -7.8 [-32.2, +17.3]%
+  O2.5, recalibrated, with haircut: 88 bets; claimed net +9.78; realised net -3.90 [-13.71, +6.07]; return on stake -11.3 [-39.5, +17.5]%
+
+== E. the same selection without costs, by threshold (model minus price; realised = outcome minus price)
+  1X2, production10: 3 points: 321 bets, claimed +8.5, realised +0.4 [-4.2, +4.9]; 5 points: 234 bets, claimed +10.2, realised +0.3 [-4.2, +4.6]; 8 points: 142 bets, claimed +12.7, realised +3.8 [-2.9, +10.6]
+  1X2, recalibrated: 3 points: 346 bets, claimed +7.8, realised +0.6 [-3.7, +4.7]; 5 points: 249 bets, claimed +9.2, realised +0.0 [-4.7, +5.0]; 8 points: 133 bets, claimed +11.7, realised -0.2 [-6.0, +5.7]
+  O2.5, production10: 3 points: 251 bets, claimed +7.3, realised +0.8 [-5.3, +6.8]; 5 points: 173 bets, claimed +8.8, realised -0.4 [-8.3, +7.4]; 8 points: 94 bets, claimed +10.9, realised +2.1 [-6.6, +11.0]
+  O2.5, recalibrated: 3 points: 247 bets, claimed +7.7, realised +2.4 [-4.4, +9.5]; 5 points: 182 bets, claimed +9.1, realised +0.4 [-7.8, +9.2]; 8 points: 98 bets, claimed +11.4, realised -4.2 [-13.0, +5.4]

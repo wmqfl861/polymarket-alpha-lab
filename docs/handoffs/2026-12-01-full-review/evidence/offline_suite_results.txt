@@ -1,0 +1,71 @@
+== 1. the repository's default offline command at the reviewed commit, second run (run_offline_suite.sh; the pinned library objects are present locally)
+label=head2 commit=e27f6ce6577a2598a1b401859b426e7c87b1b5fe python=3.12.3 pytest=9.1.1
+start=2026-12-01T10:18:16Z end=2026-12-01T10:43:25Z exit=0
+tracked files changed by the run: 0
+last line of the log: 44897 passed, 587 skipped, 38 warnings in 1489.88s (0:24:49)
+
+== 2. first run of the same command (before the auditor's clone held the 16 file objects of the two pinned library commits)
+label=head commit=e27f6ce6577a2598a1b401859b426e7c87b1b5fe python=3.12.3 pytest=9.1.1
+start=2026-12-01T09:51:37Z end=2026-12-01T10:15:48Z exit=1
+tracked files changed by the run: 0
+last line of the log: 44877 passed, 587 skipped, 38 warnings, 20 errors in 1433.35s (0:23:53)
+the 20 cases that errored during set-up (all in one file; all passed in the previous round and in the second run):
+    tests/test_papersim_d1compare_frozenrun.py::test_materialize_library_archives_pin_from_local_objects
+    tests/test_papersim_d1compare_frozenrun.py::test_library_validator_rejects_tree_and_byte_mismatches[duplicate-frozen_library_archive_member_duplicate]
+    tests/test_papersim_d1compare_frozenrun.py::test_library_validator_rejects_tree_and_byte_mismatches[extra-frozen_library_archive_member_unexpected]
+    tests/test_papersim_d1compare_frozenrun.py::test_library_validator_rejects_tree_and_byte_mismatches[type-frozen_library_archive_type_mismatch]
+    tests/test_papersim_d1compare_frozenrun.py::test_library_validator_rejects_tree_and_byte_mismatches[blob-frozen_library_archive_content_mismatch]
+    tests/test_papersim_d1compare_frozenrun.py::test_library_validator_rejects_tree_and_byte_mismatches[trailer-frozen_library_archive_trailer_invalid]
+    tests/test_papersim_d1compare_frozenrun.py::test_legacy_library_validator_requires_one_mask_for_the_entire_tree[5]
+    tests/test_papersim_d1compare_frozenrun.py::test_legacy_library_validator_requires_one_mask_for_the_entire_tree[0]
+    tests/test_papersim_d1compare_frozenrun.py::test_import_original_refuses_anchored_invalid_archive[dir_mode-frozen_library_archive_mode_mismatch]
+    tests/test_papersim_d1compare_frozenrun.py::test_import_original_refuses_anchored_invalid_archive[file_mode-frozen_library_archive_mode_mismatch]
+    tests/test_papersim_d1compare_frozenrun.py::test_import_original_refuses_anchored_invalid_archive[link-frozen_library_archive_type_mismatch]
+    tests/test_papersim_d1compare_frozenrun.py::test_import_original_refuses_anchored_invalid_archive[duplicate-frozen_library_archive_member_duplicate]
+    tests/test_papersim_d1compare_frozenrun.py::test_import_original_refuses_anchored_invalid_archive[missing-frozen_library_archive_members_missing]
+    tests/test_papersim_d1compare_frozenrun.py::test_import_original_refuses_anchored_invalid_archive[unexpected-frozen_library_archive_member_unexpected]
+    tests/test_papersim_d1compare_frozenrun.py::test_import_original_refuses_anchored_invalid_archive[effective_path-frozen_library_archive_unsafe]
+    tests/test_papersim_d1compare_frozenrun.py::test_import_original_refuses_anchored_invalid_archive[blob-frozen_library_archive_content_mismatch]
+    tests/test_papersim_d1compare_frozenrun.py::test_import_original_refuses_anchored_invalid_archive[trailer-frozen_library_archive_trailer_invalid]
+    tests/test_papersim_d1compare_frozenrun.py::test_import_original_refuses_anchored_invalid_archive[script-frozen_archive_mirror_binding_mismatch]
+    tests/test_papersim_d1compare_frozenrun.py::test_mount_namespace_plan_is_recorded_not_executed
+    tests/test_papersim_d1compare_frozenrun.py::test_plan_chain_assembles_offline_plan_for_crypto_leg
+what failed: the module fixture links a temporary repository to the local object store and runs git archive on a pinned library commit; in a clone that
+fetches file objects on demand, 11 file objects of commit 19501719 and 5 of commit 1a2760bc were not present, and the temporary repository has no remote.
+after fetching them (git archive of both pinned commits in the auditor's own clone; byte counts 95211520 and 95262720, equal to the pinned sizes),
+the one file alone: 78 passed, 2 skipped, 0 failed, 0 errors
+
+== 3. case-by-case comparison of the second run with the previous round's run at 2f9bcedd
+base: 45456 cases; passed 44871, skipped 585, failed 0
+head: 45484 cases; passed 44897, skipped 587, failed 0
+cases only at head: 29 ([('passed', 27), ('skipped', 2)])
+cases only at base: 1 ([('passed', 1)])
+cases in both whose outcome changed: 0
+per test file (cases only at head as +outcome, only at base as -outcome):
+    tests/test_epl_historical_scores.py: +passed 2
+    tests/test_football_development_set.py: +passed 2, -passed 1
+    tests/test_papersim_euro_soccer_store.py: +passed 6, +skipped 1
+    tests/test_papersim_news_iteration_sources.py: +passed 1
+    tests/test_papersim_prepare_inputs.py: +passed 9
+    tests/test_papersim_prepared_scan_native.py: +skipped 1
+    tests/test_papersim_unbound_soccer_totals.py: +passed 3
+    tests/test_sports_market_tick.py: +passed 3
+    tests/test_sports_market_weekly_table.py: +passed 1
+skipped at head and not skipped at base (file | reason | cases):
+    tests/test_papersim_euro_soccer_store.py | explicit native papersim proof is opt-in | 1
+    tests/test_papersim_prepared_scan_native.py | explicit Linux native PostgreSQL proof is opt-in | 1
+all skips at head, grouped by what the reason asks for:
+     515  needs a native PostgreSQL or another opt-in native proof
+      48  needs Windows or PowerShell
+      24  other (server-only fixtures, opt-in host proofs)
+the one case that exists only at base was turned into two parametrised cases (the first and second development sets): test_development_corpus_has_registered_seasons_receipts_and_complete_coverage
+
+== 4. compile step (run_compile_step.sh)
+compileall commit=e27f6ce6577a2598a1b401859b426e7c87b1b5fe exit=0 tracked files changed: 0
+
+== 5. cross-check with the full-suite receipts published in main for commit 15aaf2e6 (offline: 44883 passed, 586 skipped, 0 failed, 0 errors; 45469 cases)
+cases at the reviewed commit: 45484 = 45469 + 15; test files changed by the 17 commits after 15aaf2e6:
+    +41 -0 tests/test_epl_historical_scores.py
+    +55 -0 tests/test_papersim_prepare_inputs.py
+    +45 -1 tests/test_papersim_prepared_scan_native.py
+    +17 -0 tests/test_papersim_unbound_soccer_totals.py

@@ -1,0 +1,175 @@
+== 1. tracked files at e27f6ce6577a: 8929; bytes 220856365
+  area | files | bytes | python files | python lines
+  first-generation and V1 package (everything else under src/) | 2831 | 92832008 | 2831 | 2466453
+  tests/ | 3443 | 57115204 | 3432 | 1518661
+  docs/paper-sim/ | 469 | 4193033 | 418 | 80169
+  papersim/(top level) | 70 | 2296440 | 69 | 47860
+  tools/ | 136 | 1267791 | 98 | 22682
+  papersim/optimize/ | 21 | 783276 | 21 | 17946
+  docs/paper-sim/research/ | 368 | 26956241 | 40 | 8197
+  papersim/d1compare/ | 9 | 345198 | 9 | 7094
+  papersim/adapters/ | 7 | 210610 | 7 | 5230
+  scripts/ | 25 | 235173 | 23 | 4746
+  project_postgres/ | 15 | 111241 | 15 | 2362
+  papersim/football_study/ | 11 | 109186 | 11 | 2244
+  papersim/sports_settlement/ | 11 | 116476 | 11 | 2224
+  papersim/basketball_study/ | 11 | 103639 | 11 | 2075
+  papersim/football_evidence/ | 10 | 100311 | 10 | 1996
+  papersim/football_scan/ | 9 | 68440 | 9 | 1395
+  papersim/football_admission/ | 8 | 59338 | 8 | 1236
+  docs/paper-sim/design/ | 597 | 5791541 | 7 | 922
+  papersim/basketball_scan/ | 8 | 36466 | 8 | 717
+  "docs/ | 1 | 12885 | 0 | 0
+  (repository root) | 10 | 817854 | 0 | 0
+  .codegraph/ | 1 | 229 | 0 | 0
+  database/ | 10 | 159887 | 0 | 0
+  deploy/ | 4 | 1261 | 0 | 0
+  docs/ | 348 | 6718024 | 0 | 0
+  docs/handoffs/ | 426 | 20092285 | 74 | 0
+  supabase/ | 70 | 322328 | 0 | 0
+
+== 2. the strategy line: largest program files under papersim/ (python lines)
+    7240  papersim/optimize/runner.py
+    4811  papersim/store_psycopg.py
+    3889  papersim/evaluation_f.py
+    3161  papersim/cli.py
+    2105  papersim/report.py
+    1798  papersim/d1compare/frozenrun.py
+    1754  papersim/intl_data.py
+    1743  papersim/evaluation.py
+    1730  papersim/store.py
+    1697  papersim/d1compare/acquire.py
+    1623  papersim/adapters/polymarket.py
+    1602  papersim/optimize/search.py
+    1584  papersim/pipeline.py
+    1402  papersim/espn_nba.py
+    1357  papersim/prepare_inputs.py
+    1332  papersim/nba_model.py
+    1256  papersim/adapters/prices.py
+    1211  papersim/scan.py
+    1127  papersim/d1compare/operations.py
+    1107  papersim/optimize/metrics.py
+    1101  papersim/intl_model.py
+    1101  papersim/capture.py
+    1053  papersim/settle.py
+    1036  papersim/optimize/dataset.py
+     948  papersim/basketball_study/research.py
+     909  papersim/adapters/understat.py
+     864  papersim/sports_settlement/basketball.py
+     857  papersim/gates.py
+
+== 3. tests: files and test functions by the area their name points to
+  other: 2078 files, 18248 test functions
+  papersim: 119 files, 2413 test functions
+  research (V1): 1181 files, 9494 test functions
+  tools and studies: 37 files, 193 test functions
+  all: 3415 files, 30348 test functions
+
+== 4. files that the standing prohibitions freeze: changed between base and head?
+  AGENTS.md: unchanged
+  pyproject.toml: unchanged
+  uv.lock: unchanged
+  src/polymarket_alpha_lab/papersim/gates.py: unchanged
+  src/polymarket_alpha_lab/papersim/fees.py: unchanged
+  src/polymarket_alpha_lab/papersim/risk_policy.py: unchanged
+  src/polymarket_alpha_lab/papersim/pipeline.py: unchanged
+  src/polymarket_alpha_lab/papersim/soccer_model.py: unchanged
+  src/polymarket_alpha_lab/papersim/xg.py: unchanged
+  src/polymarket_alpha_lab/papersim/nba_model.py: unchanged
+  src/polymarket_alpha_lab/papersim/crypto_model.py: unchanged
+  src/polymarket_alpha_lab/papersim/intl_model.py: unchanged
+  src/polymarket_alpha_lab/papersim/euro_soccer_model.py: unchanged
+  src/polymarket_alpha_lab/papersim/sports_paper_pricing.py: unchanged
+  src/polymarket_alpha_lab/papersim/sports_paper_portfolio.py: unchanged
+  src/polymarket_alpha_lab/papersim/ledger.py: unchanged
+  src/polymarket_alpha_lab/papersim/evaluation.py: unchanged
+  deploy/: 0 changed file(s)
+  src/polymarket_alpha_lab/papersim/optimize/: 0 changed file(s)
+  .github/: 0 changed file(s)
+  migrations/: 0 changed file(s)
+  first-generation and V1 package: 0 changed file(s)
+  files deleted in the range: 0; files changed in the range: 127
+  research files that already existed at base and were modified: 3: docs/paper-sim/research/fx63-20261130/README.md, docs/paper-sim/research/opt14-20261130/README.md, docs/paper-sim/research/phase-zero-20261128/opt15/README.md
+
+== 5. boundary scans over program files (src/, tools/, scripts/; tests and documents excluded)
+  signing or wallet libraries (eth_account, web3, py_clob_client, eip712, sign_typed) | strategy line, tools and scripts: 0 matches in 0 files
+  signing or wallet libraries (eth_account, web3, py_clob_client, eip712, sign_typed) | first-generation and V1 package: 2 matches in 2 files
+  private-key words (private_key, privateKey, mnemonic, seed phrase) | strategy line, tools and scripts: 0 matches in 0 files
+  private-key words (private_key, privateKey, mnemonic, seed phrase) | first-generation and V1 package: 254 matches in 216 files
+  order-placement words (post_order, place_order, create_order, submit_order, cancel_order) | strategy line, tools and scripts: 0 matches in 0 files
+  order-placement words (post_order, place_order, create_order, submit_order, cancel_order) | first-generation and V1 package: 15 matches in 8 files
+  HTTP methods other than GET (.post(, .put(, .delete(, .patch(, method='POST') | strategy line, tools and scripts: 2 matches in 2 files | most: papersim/football_evidence/public_data.py (1), papersim/sports_settlement/public_data.py (1)
+  HTTP methods other than GET (.post(, .put(, .delete(, .patch(, method='POST') | first-generation and V1 package: 2 matches in 2 files
+  urllib requests that carry a body (data=) | strategy line, tools and scripts: 3 matches in 3 files | most: papersim/euro_soccer_store.py (1), papersim/football_evidence/public_data.py (1), papersim/sports_settlement/public_data.py (1)
+  urllib requests that carry a body (data=) | first-generation and V1 package: 2 matches in 2 files
+
+== 6. public https hosts named in the strategy line, tools and scripts (host names only)
+  gamma-api.polymarket.com: named in 4 file(s)
+  site.api.espn.com: named in 4 file(s)
+  www.fotmob.com: named in 4 file(s)
+  clob.polymarket.com: named in 3 file(s)
+  www: named in 3 file(s)
+  www.nba.com: named in 3 file(s)
+  www.easycredit-bbl.de: named in 2 file(s)
+  api-live.euroleague.net: named in 2 file(s)
+  api.basketball-bundesliga.de: named in 2 file(s)
+  football-data.co.uk: named in 2 file(s)
+  example.invalid: named in 1 file(s)
+  api.kraken.com: named in 1 file(s)
+  api.exchange.coinbase.com: named in 1 file(s)
+  api.binance.com: named in 1 file(s)
+  understat.com: named in 1 file(s)
+  acb.com: named in 1 file(s)
+  www.legabasket.it: named in 1 file(s)
+  www.championsleague.basketball: named in 1 file(s)
+  www.euroleaguebasketball.net: named in 1 file(s)
+  api.vtb-league.com: named in 1 file(s)
+  r.jina.ai: named in 1 file(s)
+  www.betexplorer.com: named in 1 file(s)
+  docs.polymarket.com: named in 1 file(s)
+  www.football-data.co.uk: named in 1 file(s)
+  basket.staderochelais.com: named in 1 file(s)
+  www.chorale-roanne.com: named in 1 file(s)
+  www.espn.com: named in 1 file(s)
+  www.eloratings.net: named in 1 file(s)
+  raw.githubusercontent.com: named in 1 file(s)
+  www.uefa.com: named in 1 file(s)
+  dundeefc.co.uk: named in 1 file(s)
+  www.heartsfc.co.uk: named in 1 file(s)
+  api: named in 1 file(s)
+  api-live: named in 1 file(s)
+  www.basketball-reference.com: named in 1 file(s)
+  www.ecb.europa.eu: named in 1 file(s)
+  polymarket.com: named in 1 file(s)
+  www.ncaa.com: named in 1 file(s)
+  hosts that are bare IP addresses: 0 file occurrence(s)
+
+== 7. files in the strategy line, tools and scripts that start another program (subprocess) and name a language-model client (codex / claude / openai / anthropic)
+  scripts/claude_probe_environment.py: starts subprocesses; client words: 18
+  scripts/run_claude_probe_linux.py: starts subprocesses; client words: 14
+  scripts/verify_local.py: starts subprocesses; client words: 0
+  papersim/d1compare/frozenrun.py: starts subprocesses; client words: 0
+  papersim/football_scan/__main__.py: starts subprocesses; client words: 0
+  papersim/news_iteration_codex.py: starts subprocesses; client words: 10
+  papersim/scan.py: starts subprocesses; client words: 0
+  papersim/sports_paper_peer.py: starts subprocesses; client words: 0
+  project_postgres/distribution.py: starts subprocesses; client words: 0
+  project_postgres/files.py: starts subprocesses; client words: 0
+  tools/historical_replay/football_archives.py: starts subprocesses; client words: 0
+  tools/historical_replay/new_five.py: starts subprocesses; client words: 0
+  tools/sports_market_windows/dispatch_news_iteration.py: starts subprocesses; client words: 0
+  tools/sports_market_windows/run_scans.py: starts subprocesses; client words: 0
+  tools/sports_market_windows/weekly_table.py: starts subprocesses; client words: 0
+  tools/sports_paper_handoff/fx48/basketball_study/verify_native.py: starts subprocesses; client words: 0
+  tools/sports_paper_handoff/fx48/legacy_profile.py: starts subprocesses; client words: 0
+  tools/sports_paper_handoff/fx48/run_suite.py: starts subprocesses; client words: 0
+  tools/sports_paper_handoff/fx50/ordinary/transition.py: starts subprocesses; client words: 0
+  tools/sports_paper_handoff/fx50/ordinary/verify_candidate.py: starts subprocesses; client words: 0
+  tools/sports_paper_handoff/fx50/schema_export.py: starts subprocesses; client words: 0
+  tools/sports_paper_handoff/fx57_retained/restore.py: starts subprocesses; client words: 0
+  tools/sports_paper_handoff/restore.py: starts subprocesses; client words: 0
+  tools/sports_paper_handoff/tests/conftest.py: starts subprocesses; client words: 0
+  (a count of 0 means the file starts other programs, such as git or systemctl, and names no model client)
+
+== 8. commits and identities in the range
+  commits: 24; merges: 1; author names: {'ZCode': 20, 'Project Maintenance': 1, 'Project Coordinator': 1, 'Claude': 2}; author e-mail domains: {'users.noreply.github.com': 22, 'anthropic.com': 2}
