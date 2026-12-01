@@ -1,0 +1,230 @@
+{
+  "football_data": {
+    "2122": {
+      "bytes": 175363,
+      "columns_present": {
+        "asian_close": [
+          "AHCh",
+          "AvgCAHH",
+          "AvgCAHA"
+        ],
+        "shots": [
+          "HS",
+          "AS"
+        ],
+        "total_close": [
+          "AvgC>2.5",
+          "AvgC<2.5"
+        ],
+        "total_preclose": [
+          "Avg>2.5",
+          "Avg<2.5"
+        ],
+        "winner_close": [
+          "AvgCH",
+          "AvgCD",
+          "AvgCA"
+        ],
+        "winner_preclose": [
+          "AvgH",
+          "AvgD",
+          "AvgA"
+        ]
+      },
+      "method": "publisher_http",
+      "receipt_sha256": "7eecb44e04526d2292db7e350cfee4f758b36d9838d671dadb79abbe338e3a34",
+      "received_at": "2026-12-01T09:21:41.829239+00:00",
+      "sha256": "335afcbabeb2939fa10ab39ba3e8215072d0b577cb8d0705c1e44c56e934e703",
+      "started_at": "2026-12-01T09:21:40.584349+00:00",
+      "status": 200,
+      "url": "https://football-data.co.uk/mmz4281/2122/E0.csv"
+    },
+    "2223": {
+      "bytes": 176180,
+      "columns_present": {
+        "asian_close": [
+          "AHCh",
+          "AvgCAHH",
+          "AvgCAHA"
+        ],
+        "shots": [
+          "HS",
+          "AS"
+        ],
+        "total_close": [
+          "AvgC>2.5",
+          "AvgC<2.5"
+        ],
+        "total_preclose": [
+          "Avg>2.5",
+          "Avg<2.5"
+        ],
+        "winner_close": [
+          "AvgCH",
+          "AvgCD",
+          "AvgCA"
+        ],
+        "winner_preclose": [
+          "AvgH",
+          "AvgD",
+          "AvgA"
+        ]
+      },
+      "method": "publisher_http",
+      "receipt_sha256": "6ead5f885b95fc816754e1aa86b5df7bfbc8dc0e25beac928e98f34dc0eb1dec",
+      "received_at": "2026-12-01T09:21:43.449195+00:00",
+      "sha256": "8442792d3b614c94ea3cf381bd2736805889cc1713169035368fff19c3d02380",
+      "started_at": "2026-12-01T09:21:41.861162+00:00",
+      "status": 200,
+      "url": "https://football-data.co.uk/mmz4281/2223/E0.csv"
+    },
+    "2324": {
+      "bytes": 172196,
+      "columns_present": {
+        "asian_close": [
+          "AHCh",
+          "AvgCAHH",
+          "AvgCAHA"
+        ],
+        "shots": [
+          "HS",
+          "AS"
+        ],
+        "total_close": [
+          "AvgC>2.5",
+          "AvgC<2.5"
+        ],
+        "total_preclose": [
+          "Avg>2.5",
+          "Avg<2.5"
+        ],
+        "winner_close": [
+          "AvgCH",
+          "AvgCD",
+          "AvgCA"
+        ],
+        "winner_preclose": [
+          "AvgH",
+          "AvgD",
+          "AvgA"
+        ]
+      },
+      "method": "publisher_http",
+      "receipt_sha256": "9d523d42d92a9747ee105a9477f4bc66abf414c2f9c7651edee169ec3481b747",
+      "received_at": "2026-12-01T09:21:45.052624+00:00",
+      "sha256": "b2e057b0ed959f198b0f63d2391c01239f3608e6de5db68edab3f88e04d07ff3",
+      "started_at": "2026-12-01T09:21:43.476079+00:00",
+      "status": 200,
+      "url": "https://football-data.co.uk/mmz4281/2324/E0.csv"
+    },
+    "2425": {
+      "bytes": 197110,
+      "columns_present": {
+        "asian_close": [
+          "AHCh",
+          "AvgCAHH",
+          "AvgCAHA"
+        ],
+        "shots": [
+          "HS",
+          "AS"
+        ],
+        "total_close": [
+          "AvgC>2.5",
+          "AvgC<2.5"
+        ],
+        "total_preclose": [
+          "Avg>2.5",
+          "Avg<2.5"
+        ],
+        "winner_close": [
+          "AvgCH",
+          "AvgCD",
+          "AvgCA"
+        ],
+        "winner_preclose": [
+          "AvgH",
+          "AvgD",
+          "AvgA"
+        ]
+      },
+      "method": "publisher_http",
+      "receipt_sha256": "425327110a35bc9aec968f3476a439742e2093b878b0a3916a10a3c7fd22a0b8",
+      "received_at": "2026-12-01T09:21:46.521693+00:00",
+      "sha256": "d0c8ce4a96d886cf60cf101f570f4a3893844226f91c7bd769eb568c49edbfa4",
+      "started_at": "2026-12-01T09:21:45.076292+00:00",
+      "status": 200,
+      "url": "https://football-data.co.uk/mmz4281/2425/E0.csv"
+    },
+    "2526": {
+      "bytes": 203438,
+      "columns_present": {
+        "asian_close": [
+          "AHCh",
+          "AvgCAHH",
+          "AvgCAHA"
+        ],
+        "shots": [
+          "HS",
+          "AS"
+        ],
+        "total_close": [
+          "AvgC>2.5",
+          "AvgC<2.5"
+        ],
+        "total_preclose": [
+          "Avg>2.5",
+          "Avg<2.5"
+        ],
+        "winner_close": [
+          "AvgCH",
+          "AvgCD",
+          "AvgCA"
+        ],
+        "winner_preclose": [
+          "AvgH",
+          "AvgD",
+          "AvgA"
+        ]
+      },
+      "method": "previously_retained_copy",
+      "receipt_sha256": "163f3e0974bebc1f672cd62750f1650cbd2a43e6f32519cc5d5ef9507a99b0a2",
+      "received_at": "2026-12-01T09:21:46.550041+00:00",
+      "sha256": "3e3a8352f9ada6789c508d6ca184424421fed56a30400904a4a327c583407e62",
+      "started_at": "2026-12-01T09:21:46.548621+00:00",
+      "status": null,
+      "url": "https://football-data.co.uk/mmz4281/2526/E0.csv"
+    }
+  },
+  "frozen_sha256": {
+    "src/polymarket_alpha_lab/papersim/gates.py": "b3b417399e6629a8632e9a2483a0104f3961fd6f16ab9daf6651ea88e8195e9f",
+    "src/polymarket_alpha_lab/papersim/soccer_model.py": "e1c5df21dfa7db3cd9eac669921101c76fca743715b1ba72e9bd94a8f33c97ac",
+    "src/polymarket_alpha_lab/papersim/xg.py": "ea13d5898aac2ab9e74b7a932f54008236483597ef6d9a1575e2513b00952a99"
+  },
+  "production_fixture_results": null,
+  "production_score_status": "missing_verified_season_files",
+  "registration_main_commit": "afb28e2c0a09836a8b812bd7feb34bbe6b20d018",
+  "registration_received_utc": "2026-12-01T11:42:48+00:00",
+  "reviewed_commit": "e27f6ce6577a2598a1b401859b426e7c87b1b5fe",
+  "understat": {
+    "adapter_reason": "payload_parse_failed",
+    "bytes": 26719,
+    "content_type_family": "html",
+    "http_status": 200,
+    "league": "EPL",
+    "missing_warmup_and_scoring_season_start_years": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "received_utc": "2026-12-01T12:07:41.157327+00:00",
+    "requested_source": "understat.com/getLeagueData/EPL/2020",
+    "sha256": "5b30fb40930f2528f80af2978f919b833751e5ae74a6cfbd3289502df5fe1ea3",
+    "subsequent_seasons_requested": false,
+    "verification": "same registered client and endpoint",
+    "verified_seasons": []
+  }
+}
