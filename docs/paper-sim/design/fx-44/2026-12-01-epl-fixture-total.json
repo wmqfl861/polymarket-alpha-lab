@@ -1,0 +1,68 @@
+{
+  "condition_id": "0x5f13933bbddb5d73a176128a870a0bb3649e468d1ac3f345e1aee7ed87b318e2",
+  "cutoff": "2026-12-01T04:51:04.162073+00:00",
+  "envelope_sha256": "78f2e8a7900cc1f64a4f79cea17a89beb696745a09dc1ac95ff8c6051c795c9f",
+  "fixture_id": "5795539",
+  "formal_comparison_days_added": 0,
+  "kickoff": "2026-12-01T20:00:00+00:00",
+  "market_id": "7292559",
+  "originals": {
+    "books": {
+      "Over": {
+        "receipt_sha256": "cc2fcd9309ec38b8d201688ff32237bec7246f83a6a80ce443bd480d2ba0a4a2",
+        "received_at": "2026-12-01T04:51:03.798262+00:00",
+        "sha256": "690b5644bb99104617a7b605711e2eaa75a4232593ca928125b1de6d2d80ce73"
+      },
+      "Under": {
+        "receipt_sha256": "3737695376c541b11fbaa356efc4d4c23e4459dac92d53fcb1287b66171ed2fb",
+        "received_at": "2026-12-01T04:51:04.105494+00:00",
+        "sha256": "dfa97df1178f2c859b8b89264eb7a944d53a2ea01c74f7a62ec22276022e9ee6"
+      }
+    },
+    "calendar": {
+      "receipt_sha256": "f5dbc2da755a23fbc274aaab0ae0ae6e7de0e2090e569846c96e6381f997d0c7",
+      "received_at": "2026-11-29T05:14:01.274648+00:00",
+      "sha256": "ced4ed56500c1d9d6ac2362746fabcc710a8056a9d9e952049c8c14111b23aa1"
+    },
+    "event": {
+      "receipt_sha256": "b2fd11c2a84fd993bcc72948c5080257c119549ceb3b0cc876f9afc576ab86da",
+      "received_at": "2026-12-01T04:51:03.462539+00:00",
+      "sha256": "02630b3b4cb2a7b5fe9c918e409b3403a54958770da5a5b17af3775834964acf"
+    }
+  },
+  "quotes": {
+    "Over": {
+      "ask": [
+        0.57,
+        10200.61
+      ],
+      "bid": [
+        0.56,
+        13443.65
+      ],
+      "qualified": true,
+      "receipt_age_seconds": 0.363811,
+      "source_age_seconds": 4.476073,
+      "source_time": "2026-12-01T04:50:59.686000+00:00"
+    },
+    "Under": {
+      "ask": [
+        0.44,
+        13443.65
+      ],
+      "bid": [
+        0.43,
+        10200.61
+      ],
+      "qualified": true,
+      "receipt_age_seconds": 0.056579,
+      "source_age_seconds": 4.476073,
+      "source_time": "2026-12-01T04:50:59.686000+00:00"
+    }
+  },
+  "rules_sha256": "900892e3ee6a5079315396645484d639ee8bf02c0a012549f863e0f5ad3cf5f2",
+  "tokens": {
+    "Over": "72842178140229738219385008775887470102838513060308932637211910103597702443508",
+    "Under": "84793027728729409696373705177646118557677943557664280777466991908749585437108"
+  }
+}

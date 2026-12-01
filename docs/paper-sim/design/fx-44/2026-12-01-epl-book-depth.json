@@ -1,0 +1,81 @@
+{
+  "as_of": "2026-12-01T04:51:04.162073+00:00",
+  "compared_operation": "gates.walk_book on the original asks at the default USD 250 notional",
+  "condition_id": "0x5f13933bbddb5d73a176128a870a0bb3649e468d1ac3f345e1aee7ed87b318e2",
+  "fixture_id": "5795539",
+  "formal_comparison_days_added": 0,
+  "frozen_library_tar_sha256": "f4e8dde6e5ec42c5dbb6bbffe632b680e921f5c2651393cdba2e7ddd79e03931",
+  "frozen_soccer_commit": "1a2760bc411f1157647be6ec87a57cd368b2eb9a",
+  "identical_ask_walks": true,
+  "managed_research_commit": "15aaf2e689f1ca302da6fd20a1253e6429c948be",
+  "observed_batch_sha256": "78f2e8a7900cc1f64a4f79cea17a89beb696745a09dc1ac95ff8c6051c795c9f",
+  "source_books": {
+    "Over": {
+      "receipt_sha256": "cc2fcd9309ec38b8d201688ff32237bec7246f83a6a80ce443bd480d2ba0a4a2",
+      "received_at": "2026-12-01T04:51:03.798262+00:00",
+      "sha256": "690b5644bb99104617a7b605711e2eaa75a4232593ca928125b1de6d2d80ce73"
+    },
+    "Under": {
+      "receipt_sha256": "3737695376c541b11fbaa356efc4d4c23e4459dac92d53fcb1287b66171ed2fb",
+      "received_at": "2026-12-01T04:51:04.105494+00:00",
+      "sha256": "dfa97df1178f2c859b8b89264eb7a944d53a2ea01c74f7a62ec22276022e9ee6"
+    }
+  },
+  "staged_manifest_sha256": "cf5f4cfb25388ab86d84bfdf334300dc4c24b8a5c82f5842886dafaac9d306f2",
+  "tokens": {
+    "Over": "72842178140229738219385008775887470102838513060308932637211910103597702443508",
+    "Under": "84793027728729409696373705177646118557677943557664280777466991908749585437108"
+  },
+  "versions": {
+    "15aaf2e689f1ca302da6fd20a1253e6429c948be": {
+      "asks": {
+        "Over": {
+          "best": 0.57,
+          "depth_near2c": 25713.0,
+          "filled": true,
+          "filled_notional": 250.0,
+          "notional": 250.0,
+          "shares": 438.5965,
+          "side": "ask",
+          "vwap": 0.57
+        },
+        "Under": {
+          "best": 0.44,
+          "depth_near2c": 13343.0,
+          "filled": true,
+          "filled_notional": 250.0,
+          "notional": 250.0,
+          "shares": 568.1818,
+          "side": "ask",
+          "vwap": 0.44
+        }
+      },
+      "gates_sha256": "b3b417399e6629a8632e9a2483a0104f3961fd6f16ab9daf6651ea88e8195e9f"
+    },
+    "1a2760bc411f1157647be6ec87a57cd368b2eb9a": {
+      "asks": {
+        "Over": {
+          "best": 0.57,
+          "depth_near2c": 25713.0,
+          "filled": true,
+          "filled_notional": 250.0,
+          "notional": 250.0,
+          "shares": 438.5965,
+          "side": "ask",
+          "vwap": 0.57
+        },
+        "Under": {
+          "best": 0.44,
+          "depth_near2c": 13343.0,
+          "filled": true,
+          "filled_notional": 250.0,
+          "notional": 250.0,
+          "shares": 568.1818,
+          "side": "ask",
+          "vwap": 0.44
+        }
+      },
+      "gates_sha256": "e9da8d1456aae1406ea22bb91cf0c02ffca0c253c60e4257b654c462665d1545"
+    }
+  }
+}

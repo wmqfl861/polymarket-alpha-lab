@@ -1,0 +1,307 @@
+{
+  "as_of": "2026-12-01T04:00:00+00:00",
+  "calendar_index_sha256": "d35d531f4ff0f8673de0822703622d93150b847ff72f75422486d247611c8bcc",
+  "complete_weeks_added": 0,
+  "elapsed_listed_complete": {
+    "complete": 14,
+    "elapsed": 17,
+    "listed": 17
+  },
+  "incomplete_fixtures": [
+    {
+      "away": "Getafe",
+      "fixture_id": "5868145",
+      "home": "Espanyol",
+      "kickoff": "2026-11-30T20:00:00+00:00",
+      "league": "lal",
+      "windows": {
+        "closing": {
+          "base_quote_gaps_before_unchanged_checks": [],
+          "book_receipt_sha256": "1fae43399801027241bbb5fca3f083afb6691d77e3c8d48f9c19a61c6554364c",
+          "book_sha256": "c7574dc2008f1c205d1fc2041ac79fbe0e6e7b300d95fb4f21387005c7d24e78",
+          "contracts_missing_edges": [
+            {
+              "kind": "total",
+              "line": 8.5,
+              "market_id": "7266615",
+              "team_side": null
+            },
+            {
+              "kind": "team_total",
+              "line": 5.5,
+              "market_id": "7266628",
+              "team_side": "home"
+            },
+            {
+              "kind": "team_total",
+              "line": 5.5,
+              "market_id": "7266634",
+              "team_side": "away"
+            }
+          ],
+          "full_window_gaps": [
+            "missing_edge"
+          ],
+          "slot_record_sha256": "f10872b26b3bd18fe241cf9db277388f61bc7c0f2ddbe75645ed1d45a1cae8a3"
+        },
+        "forward": {
+          "base_quote_gaps_before_unchanged_checks": [],
+          "book_receipt_sha256": "f0ffb79669bf6124b241cda9cdeccae9d215b81802b474014fb81d187f840055",
+          "book_sha256": "cc53168e109fad4deb0da96f1a2410ac5e68f736e1cb5a5497736daec82776cf",
+          "contracts_missing_edges": [
+            {
+              "kind": "total",
+              "line": 8.5,
+              "market_id": "7266615",
+              "team_side": null
+            },
+            {
+              "kind": "team_total",
+              "line": 5.5,
+              "market_id": "7266628",
+              "team_side": "home"
+            },
+            {
+              "kind": "team_total",
+              "line": 5.5,
+              "market_id": "7266634",
+              "team_side": "away"
+            }
+          ],
+          "full_window_gaps": [
+            "missing_edge",
+            "stale"
+          ],
+          "slot_record_sha256": "97197325d7309354cabe7e6566d4865e1172c0d2e973e7c1ac8aa1100a69e042"
+        },
+        "lineup": {
+          "base_quote_gaps_before_unchanged_checks": [],
+          "book_receipt_sha256": "209f0d065890c69bf33ca82eb7388e45b07488d88eedf116fa4a9132c405ba7c",
+          "book_sha256": "74a9c07a99bda0c0c59a89df201b13f25220813965ad3127731d858987bd29d4",
+          "contracts_missing_edges": [
+            {
+              "kind": "total",
+              "line": 8.5,
+              "market_id": "7266615",
+              "team_side": null
+            },
+            {
+              "kind": "team_total",
+              "line": 5.5,
+              "market_id": "7266628",
+              "team_side": "home"
+            },
+            {
+              "kind": "team_total",
+              "line": 5.5,
+              "market_id": "7266634",
+              "team_side": "away"
+            }
+          ],
+          "full_window_gaps": [
+            "missing_edge",
+            "stale"
+          ],
+          "slot_record_sha256": "f10a06e02860dbd284f32f0a319b85dc7ed5fffd977cd4300766a6ba7a62a3a3"
+        }
+      }
+    },
+    {
+      "away": "Atalanta",
+      "fixture_id": "5749765",
+      "home": "Lecce",
+      "kickoff": "2026-11-30T17:30:00+00:00",
+      "league": "sea",
+      "windows": {
+        "closing": {
+          "base_quote_gaps_before_unchanged_checks": [],
+          "book_receipt_sha256": "099eb080ebcda4a74882f69cd0415ce915d962582df01e9fb900a288cb624f3e",
+          "book_sha256": "9fbe89cec1b592b1b3dff9c71dcaf8d3e465d3f45b9d723bfd5238e38026b045",
+          "contracts_missing_edges": [
+            {
+              "kind": "team_total",
+              "line": 5.5,
+              "market_id": "7261356",
+              "team_side": "home"
+            }
+          ],
+          "full_window_gaps": [
+            "missing_edge"
+          ],
+          "slot_record_sha256": "bc7496eabe1260647c27e2d2dec3d67b7351fa23df503f45665489bafced0d08"
+        },
+        "forward": {
+          "base_quote_gaps_before_unchanged_checks": [],
+          "book_receipt_sha256": "709e1494591860f282d48efd0ff5a1984c74b7f7150f79b789162c2fc5869e7c",
+          "book_sha256": "8972b59e86f80c33dedfa374a503f0e87687febddc4f03aa8156d54c7b646ce9",
+          "contracts_missing_edges": [
+            {
+              "kind": "team_total",
+              "line": 5.5,
+              "market_id": "7261356",
+              "team_side": "home"
+            }
+          ],
+          "full_window_gaps": [
+            "missing_edge",
+            "stale"
+          ],
+          "slot_record_sha256": "b1a2e18ecc12c495732647c3b70c617a2eff4967949b56095c1eb07ddc82e037"
+        },
+        "lineup": {
+          "base_quote_gaps_before_unchanged_checks": [],
+          "book_receipt_sha256": "d4c527651a2439de60c7c6d828b44d41d52e320e7025c638b6261e703c937b96",
+          "book_sha256": "95bbab9e5a5f11e63f8dba507d02981d82faf3ec39771fb425fddd8bf2cff9b5",
+          "contracts_missing_edges": [
+            {
+              "kind": "team_total",
+              "line": 5.5,
+              "market_id": "7261356",
+              "team_side": "home"
+            }
+          ],
+          "full_window_gaps": [
+            "missing_edge",
+            "stale"
+          ],
+          "slot_record_sha256": "e78a50fba649611020e493d1f409c4884390c97e9ec81ade095c0221c25c0f6d"
+        }
+      }
+    },
+    {
+      "away": "Milan",
+      "fixture_id": "5749761",
+      "home": "Cagliari",
+      "kickoff": "2026-11-30T19:45:00+00:00",
+      "league": "sea",
+      "windows": {
+        "closing": {
+          "base_quote_gaps_before_unchanged_checks": [],
+          "book_receipt_sha256": "48ccd90e70830f1c62be50ee45efde215b0e2032efbf43aa480101de69577f2a",
+          "book_sha256": "d6f17ce1a7494a6510c788c96b1d1b8e58bea86564c60e5270dd582d11db18e0",
+          "contracts_missing_edges": [
+            {
+              "kind": "team_total",
+              "line": 5.5,
+              "market_id": "7267436",
+              "team_side": "home"
+            }
+          ],
+          "full_window_gaps": [
+            "missing_edge"
+          ],
+          "slot_record_sha256": "75d75a6a429b2803f15b4dfdd3cbf7851c7c93751d0142ed2cf2680c774ca449"
+        },
+        "forward": {
+          "base_quote_gaps_before_unchanged_checks": [],
+          "book_receipt_sha256": "a69855df91dfd1306202da1244a1542a0f5bdc45d096a6347213d4a102355d00",
+          "book_sha256": "8d5653651ac9f3eca5e811ae4ea2999b9af2f2e87ca3b71317337773c0f2d1e2",
+          "contracts_missing_edges": [
+            {
+              "kind": "team_total",
+              "line": 5.5,
+              "market_id": "7267436",
+              "team_side": "home"
+            }
+          ],
+          "full_window_gaps": [
+            "missing_edge",
+            "stale"
+          ],
+          "slot_record_sha256": "2b3b8c423ecb602c54e774a1e1af34a558d87d46398104d9313b5c66ae6eb869"
+        },
+        "lineup": {
+          "base_quote_gaps_before_unchanged_checks": [],
+          "book_receipt_sha256": "0450e10247a1b9cf4de6dc0ca1a3e769e6f385f1108012984c4d6af1e807dbee",
+          "book_sha256": "4cd5dff715fb69f8f65c82710d48c3843d46da45bed0a505473f0bf876e440c1",
+          "contracts_missing_edges": [
+            {
+              "kind": "team_total",
+              "line": 5.5,
+              "market_id": "7267436",
+              "team_side": "home"
+            }
+          ],
+          "full_window_gaps": [
+            "missing_edge",
+            "stale"
+          ],
+          "slot_record_sha256": "be97a9b90acdb4cef50910ba94d1b9b2583a999cb4abcfc2bab63434c7e63ea8"
+        }
+      }
+    }
+  ],
+  "league_counts": {
+    "bel1": {
+      "complete": 0,
+      "elapsed": 0,
+      "listed": 0
+    },
+    "bkbbl": {
+      "complete": 0,
+      "elapsed": 0,
+      "listed": 0
+    },
+    "bun": {
+      "complete": 0,
+      "elapsed": 0,
+      "listed": 0
+    },
+    "elc": {
+      "complete": 0,
+      "elapsed": 0,
+      "listed": 0
+    },
+    "epl": {
+      "complete": 0,
+      "elapsed": 0,
+      "listed": 0
+    },
+    "ere": {
+      "complete": 0,
+      "elapsed": 0,
+      "listed": 0
+    },
+    "fl1": {
+      "complete": 0,
+      "elapsed": 0,
+      "listed": 0
+    },
+    "lal": {
+      "complete": 0,
+      "elapsed": 1,
+      "listed": 1
+    },
+    "nba": {
+      "complete": 9,
+      "elapsed": 9,
+      "listed": 9
+    },
+    "nor": {
+      "complete": 1,
+      "elapsed": 1,
+      "listed": 1
+    },
+    "por": {
+      "complete": 2,
+      "elapsed": 2,
+      "listed": 2
+    },
+    "scop": {
+      "complete": 0,
+      "elapsed": 0,
+      "listed": 0
+    },
+    "sea": {
+      "complete": 0,
+      "elapsed": 2,
+      "listed": 2
+    },
+    "tur": {
+      "complete": 2,
+      "elapsed": 2,
+      "listed": 2
+    }
+  },
+  "week_start": "2026-11-30"
+}

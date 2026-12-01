@@ -1,0 +1,197 @@
+{
+  "b1": {
+    "candidate_rows": 0,
+    "cash_rows": 0,
+    "coverage": [
+      "snapshot_sha256:a98a511fa65edc29098c9682afbcb9a50b27acbc8dba877e8033a95d4f91fe7e",
+      "snapshot_byte_length:65699"
+    ],
+    "entry_rows": 0,
+    "occurred_at": "2026-12-01T04:51:03.922175+00:00",
+    "scan_id": 1,
+    "scan_key": "e91498c69ff8e3899d560a8668a45ac77da65b9d411f69f67463124e08f5f120",
+    "scan_payload_sha256": "90a313a587e0de7c659134fc887daadc13f55a7b39104eb3618fc2f9ffeb4ae1"
+  },
+  "batch_sha256": "ffb618a74027eb848396803c5c60c97f8eb7672f1fa9c2e127876a0c10cc8825",
+  "clob_requests_sent": 200,
+  "clob_requests_with_original": 200,
+  "clob_targets": 200,
+  "conditions_with_two_qualified_tokens": 61,
+  "config_sha256": "c307b9c3addd5ad45689f5420583867224481f2ab9daff0ed9d39b05a4849335",
+  "decision_as_of": "2026-12-01T04:43:08.132481+00:00",
+  "events_with_returned_epl_or_premier_league_tag": 13,
+  "events_without_returned_tags": 0,
+  "formal_comparison_days_added": 0,
+  "frozen_preflight": {
+    "child_started": false,
+    "coverage": {
+      "a1_empty_proven": false,
+      "automatic_decisions": 0,
+      "book_readback_verified_count": 200,
+      "book_target_count": 200,
+      "duplicate_request_url_count": 0,
+      "expected_comparison_field_count": null,
+      "final_adoption_known": 0,
+      "final_adoption_unknown_lower_bound": 406,
+      "gamma_pages_seen": 13,
+      "incomplete_gamma_tags": [
+        "epl"
+      ],
+      "known_comparison_fields": 0,
+      "market_observation_count": 406,
+      "missing_or_unusable_gamma_sequences": [],
+      "observed_distinct_condition_ids": 406,
+      "observed_market_lower_bound": 406,
+      "request_count": 213,
+      "response_count": 213,
+      "unseen_a1_market_count": null,
+      "unseen_frozen_market_count": null
+    },
+    "day_credit": 0,
+    "denominator_revalidated": true,
+    "denominator_sha256": "1ae2c8b276bac6de90ada3ff2ecc0ec5510a81583c182c7319648adc957f017b",
+    "error_code": "frozen_preflight_requirements_unproved",
+    "manifest_sha256": "cf5f4cfb25388ab86d84bfdf334300dc4c24b8a5c82f5842886dafaac9d306f2",
+    "missing": [
+      "frozen_execution_capability_unproved",
+      "registered_comparison_scope_missing",
+      "frozen_gamma_pagination_limit_100",
+      "espn-soccer-schedule",
+      "understat-xg",
+      "fotmob-xg",
+      "soccer-kappa",
+      "a1_gamma_coverage_incomplete",
+      "registered_book_age_policy_missing"
+    ],
+    "occurred_at": "2026-12-01T04:43:42.437251+00:00",
+    "readback": {
+      "archive": "verified",
+      "capture": "verified"
+    },
+    "receipt_sha256": "7c1ccabe687574d771206067759b32b39b2be9edc7cfeec774eb3f8697fc81d1",
+    "status": "incomplete"
+  },
+  "gamma_coverage": [
+    {
+      "coverage_complete": false,
+      "pages_received": 13,
+      "pagination": {
+        "coverage_complete": false,
+        "duplicates_dropped": 0,
+        "pages_fetched": 13,
+        "stopped_reason": "accumulation_cap",
+        "truncated_to_cap": true,
+        "unique_markets_seen": 406
+      },
+      "reason_code": null,
+      "rejection_count": 143,
+      "status": "success",
+      "tag_slug": "epl"
+    }
+  ],
+  "gamma_market_occurrences_with_game_start_time": 0,
+  "input_set_sha256": "73e42000cd413d47b1fe340d7f3c5d650e6c88c7c5b83373a50c201326f1682f",
+  "original_responses": 213,
+  "overlapping_exclusions": {
+    "book_identity_mismatch": 0,
+    "invalid_book": 0,
+    "locked_or_crossed": 0,
+    "missing_edge": 32,
+    "missing_source_clock": 0,
+    "no_original": 0,
+    "receipt_clock_order": 0,
+    "receipt_too_old": 0,
+    "source_clock_order": 0,
+    "source_too_old": 59,
+    "unusable_response": 0
+  },
+  "pack_exclusions": {},
+  "per_book_rows_sha256": "1ced63f8860791128741242df0423e6e5b30b97dc28deef766cce433380274f2",
+  "prepared_model_responses": 0,
+  "prepared_records": 0,
+  "prepared_targets": 0,
+  "qualified_token_books": 123,
+  "receipt_age_seconds": {
+    "max": 52.51907,
+    "median": 26.5472625,
+    "min": 0.398542,
+    "n": 200
+  },
+  "registration": {
+    "basis_byte_length": 278,
+    "basis_fetched_at": "2026-12-01T04:36:05.333562+00:00",
+    "basis_sha256": "e84d1f4b3e1beab9996704c7590e29df59194ab970bd29ef52bc2ad93b9ef95d",
+    "book_age_policy": {
+      "max_receipt_age_seconds": 60,
+      "max_source_age_seconds": 300
+    },
+    "book_source": "polymarket-clob",
+    "byte_length": 384,
+    "code_commit": "15aaf2e689f1ca302da6fd20a1253e6429c948be",
+    "ends_at": "2026-12-01T04:47:00+00:00",
+    "interval_sha256": "14e50ff9bd2b5e860fbbb8f4375bd02e2c6c63c1014271e70a15eadd3219186d",
+    "registered_at": "2026-12-01T04:36:06.857735+00:00",
+    "starts_at": "2026-12-01T04:42:00+00:00"
+  },
+  "rejected_token_books": 77,
+  "requests": 213,
+  "returned_event_titles": {
+    "659518": [
+      "EPL: 2027 Champion"
+    ],
+    "839398": [
+      "Premier League: 2026-27 Runner-Up"
+    ],
+    "867346": [
+      "EPL: Team to qualify for the 2027-28 UEFA Champions League"
+    ],
+    "867540": [
+      "EPL: Team to qualify for the 2027-28 UEFA Europa League"
+    ],
+    "867541": [
+      "EPL: Team to qualify for the 2027-28 UEFA Conference League"
+    ],
+    "871869": [
+      "English Premier League: Top Goalscorer 2026-27"
+    ],
+    "872115": [
+      "English Premier League: Most Assists 2026-27"
+    ],
+    "872120": [
+      "English Premier League: Most Clean Sheets 2026-27"
+    ],
+    "904907": [
+      "Premier League: Teams relegated (2026-27)"
+    ],
+    "904933": [
+      "Premier League: 17th Place (Relegation Survivor) 2026-27"
+    ],
+    "904971": [
+      "Premier League: 3rd Place Finish 2026-27"
+    ],
+    "905005": [
+      "Premier League: Team with Most Clean Sheets 2026-27"
+    ],
+    "924594": [
+      "EPL: 2026-27 Top 2 Finishers"
+    ]
+  },
+  "sealed_at": "2026-12-01T04:43:08.132481+00:00",
+  "source_age_seconds": {
+    "max": 16204.384481,
+    "median": 58.416981,
+    "min": 3.427481,
+    "n": 200
+  },
+  "sports_market_type_by_gamma_occurrence": {
+    "missing": 406
+  },
+  "started_at": "2026-12-01T04:42:03.164459+00:00",
+  "unbound_market_reasons": {
+    "adapter_rejected": 143,
+    "adapter_unselected": 163,
+    "papersim_prepare_queue_binding_missing": 100
+  },
+  "unique_market_conditions": 406,
+  "unique_returned_events": 13
+}

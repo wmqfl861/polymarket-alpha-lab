@@ -1,0 +1,94 @@
+{
+  "d1_study_readback": {
+    "checked_at_utc": "2026-12-01T05:15:16.586477+00:00",
+    "named_project_user_timers": [
+      "pal-euro-soccer-study.timer",
+      "pal-football-learning-admission.timer",
+      "pal-football-learning-evidence.timer",
+      "pal-football-learning-study.timer",
+      "pal-football-notify-scan.timer",
+      "pal-football-notify-tick.timer",
+      "pal-sports-paper-scan.timer",
+      "pal-sports-paper-settle.timer",
+      "pal-sports-paper-study.timer"
+    ],
+    "scope": "The independent European research instance and named project timers of the current user.",
+    "successful_interval_registrations": 1,
+    "successful_slot_registrations": 0
+  },
+  "fx67": {
+    "as_of_utc": "2026-12-01T05:05:00+00:00",
+    "decision": "collecting",
+    "eligible_at_cutoff": 5,
+    "registration_commit": "91835a54de838ea7bb69ebeadffb018dcea7cdcb",
+    "report_sha256": "63aa9f9d772358ae879d0987f834aa682b6228a89105cb66e57f60edead5fad6"
+  },
+  "prepared_scan_native_module": {
+    "errors": 0,
+    "failures": 0,
+    "modules": [
+      "tests.test_papersim_prepared_scan_native"
+    ],
+    "passed": 14,
+    "skipped": 0,
+    "xml_sha256": "b04737aff483f1d366a81fc84acf2f4a4f1ec88c743d06ccacc9d94b592413c7"
+  },
+  "repo_guards": {
+    "errors": 0,
+    "failures": 0,
+    "modules": [
+      "tests.test_database_persistence_iron_rule",
+      "tests.test_project_database_persistence_rules",
+      "tests.test_tracked_public_address_hygiene"
+    ],
+    "passed": 26,
+    "skipped": 0,
+    "xml_sha256": "8acb48d8af1ff79d99831aa6ac2a773aa28c8432702c6f6c64cd273cd62ace59"
+  },
+  "scheduled_fixture": {
+    "matching_inventory_rows": [
+      {
+        "away": "Ipswich Town FC",
+        "base_slug": "epl-cov-ips-2026-12-01",
+        "game_id": "90114196",
+        "home": "Coventry City FC",
+        "identity": {
+          "away_id": "9902",
+          "fixture_id": "5795539",
+          "home_id": "8669",
+          "kickoff": "2026-12-01T20:00:00+00:00",
+          "league": "epl"
+        }
+      }
+    ],
+    "nominal_eligible_ticks_utc_at_second_08": {
+      "closing": [
+        "2026-12-01T19:57:08+00:00",
+        "2026-12-01T19:59:08+00:00"
+      ],
+      "forward": [
+        "2026-12-01T19:35:08+00:00",
+        "2026-12-01T19:39:08+00:00"
+      ],
+      "lineup": [
+        "2026-12-01T18:45:08+00:00",
+        "2026-12-01T19:29:08+00:00"
+      ]
+    },
+    "read_at": "2026-12-01T05:09:02.447358+00:00"
+  },
+  "study_runtime_commit": "15aaf2e689f1ca302da6fd20a1253e6429c948be",
+  "targeted_offline": {
+    "errors": 0,
+    "failures": 0,
+    "modules": [
+      "tests.test_papersim_close_registration",
+      "tests.test_papersim_prepare_inputs",
+      "tests.test_papersim_unbound_soccer_totals"
+    ],
+    "passed": 64,
+    "skipped": 0,
+    "xml_sha256": "26f07d389ff660b7ab21849caccb375325047b6d5bb8bc8b6706ede602103f9e"
+  },
+  "tested_parser_commit": "98571b2f233ac263f9fb65d730b3be97c2fdc5ea"
+}
