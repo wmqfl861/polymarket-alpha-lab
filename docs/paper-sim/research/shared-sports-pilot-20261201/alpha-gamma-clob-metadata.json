@@ -1,0 +1,2267 @@
+{
+  "alpha_source_project": "polymarket-alpha-lab",
+  "fixtures": {
+    "epl": {
+      "identity": {
+        "away_id": "8456",
+        "fixture_id": "5795525",
+        "home_id": "9825",
+        "kickoff": "2026-11-29T16:30:00+00:00"
+      },
+      "windows": {
+        "closing": {
+          "archived_complete_window": false,
+          "batch_request_tokens": 50,
+          "book_receipt_sha256": "f0f3b9e076ab9e6042938978408c805c12e3ef77dceccd42f42acb13bb3cb82c",
+          "book_response_sha256": "6775b7097f40e1fb63f92ca32d4286a0718c8bffb91ed7b6430a2492ae15668f",
+          "contracts": [
+            {
+              "condition_sha256": "aed077db5a946ca2e98da4f6951716596ecf51e3fbf4486af31aa85152dcad2e",
+              "gamma_event_id": "1437662",
+              "gamma_receipt_sha256": "63786cf326640fa6ebe7e384748666eeff8fe17c43360b6326977170f7db19d2",
+              "kind": "match_winner",
+              "line": null,
+              "market_id": "7232559",
+              "outcomes": {
+                "No": {
+                  "book_source_utc": "2026-11-29T16:27:12.872000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "7cd146cb541449d63b94128386ff8bca3e8c15f00de3685f7b91a653a558dca4"
+                },
+                "Yes": {
+                  "book_source_utc": "2026-11-29T16:27:12.872000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "564c080e426b534bc66f6a19151f00804fb189058296f9566486ad2bdbb400b1"
+                }
+              },
+              "token_set_sha256": "fbef82e19998174a8c33d0deef8818e3715f38665da66b2132b5330557406926"
+            },
+            {
+              "condition_sha256": "1f0003d77dd22b1afce72b2542261cccf8f3daa7ba04ba47816cdc0f16be1bc0",
+              "gamma_event_id": "1437662",
+              "gamma_receipt_sha256": "63786cf326640fa6ebe7e384748666eeff8fe17c43360b6326977170f7db19d2",
+              "kind": "match_winner",
+              "line": null,
+              "market_id": "7232560",
+              "outcomes": {
+                "No": {
+                  "book_source_utc": "2026-11-29T16:27:13.027000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "ee68842848e43e0281614a6910becbf5fe658aac2c459160c2d81afbb647bc86"
+                },
+                "Yes": {
+                  "book_source_utc": "2026-11-29T16:27:13.027000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "857e1914a2f64739ff0d7053318be73d26cd1f3ec49ed0612fd838b135e4c573"
+                }
+              },
+              "token_set_sha256": "fbd6fde3279e880aecd3f121582e9cbb0c146ae4c6eb88b954b056c90a17952f"
+            },
+            {
+              "condition_sha256": "d097489757669e513a9238b8ecf61f38a0dd102601eb982e7682893d104ac70b",
+              "gamma_event_id": "1437662",
+              "gamma_receipt_sha256": "63786cf326640fa6ebe7e384748666eeff8fe17c43360b6326977170f7db19d2",
+              "kind": "match_winner",
+              "line": null,
+              "market_id": "7232561",
+              "outcomes": {
+                "No": {
+                  "book_source_utc": "2026-11-29T16:27:12.226000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "b00442df71b7760135a9467c8ff3325df6ed5841dba55f4048de7c1815c35784"
+                },
+                "Yes": {
+                  "book_source_utc": "2026-11-29T16:27:12.226000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "12ab0aabca76ba42e96e268102ff38495c640f6e3d8a2396202c59635fa6d856"
+                }
+              },
+              "token_set_sha256": "f1e585f073f5bc090c003e11f2a1f785b8010d0d28e182cba360b0faafcdec8e"
+            },
+            {
+              "condition_sha256": "25dbf06dba6b6778ec3f25c5e5d0a76a8e3570ee1f217d04f26d370b5c2b0b9d",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+              "kind": "total",
+              "line": 0.5,
+              "market_id": "7233343",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:27:12.567000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "670e920b0da8e0459ce739d12b5193746e571b586913530a59581bacdb72ce94"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:27:12.567000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "27ddc37791e9e3764a30a517d021f7215995c61e19219dd4dfb506bdc6d35423"
+                }
+              },
+              "token_set_sha256": "a0accf6b512c21e58cb9655b8604f391b1bfcc4b86c973bf761fdeac68f94324"
+            },
+            {
+              "condition_sha256": "9b65959e321a91a576e6d2509128bf181a0074bc8fdde85c1aa08926f834e23a",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+              "kind": "total",
+              "line": 1.5,
+              "market_id": "7233344",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:27:12.581000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "48fc7d85df508365601d811132e31b7471f8be01d64bf6fff509c0a9aef483bc"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:27:12.581000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "a50bc25b90f96c96463a3f2c5e589e12cbadeb08f9567dabe141331e83a1437e"
+                }
+              },
+              "token_set_sha256": "37fdf9d9c24280874a76060bb4de4ca7869fd98cdb9625a0b14a89368797304e"
+            },
+            {
+              "condition_sha256": "74835fddfe6d52b0cf3329f6a9f6d81e49769d708e62fb9cd9f14e5e3ce2c271",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+              "kind": "total",
+              "line": 2.5,
+              "market_id": "7233345",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:27:10.075000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "61e52b1eb558b10fbdf7b9357d8fc229a24efda78f9135ba72e9115f0a651abe"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:27:10.075000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "f8673cedff3c912de20db22a0b7808a2b44678755a523d8dbd1558ccd1d50c3a"
+                }
+              },
+              "token_set_sha256": "1f67370ef6a77d7110a7455972bdff1ba180710ad68a808cb3ef9bc54849a712"
+            },
+            {
+              "condition_sha256": "024c6325c609ed66a39ce10989ce76b8525db7e453ff0f8695bdb1b70961a0be",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+              "kind": "total",
+              "line": 3.5,
+              "market_id": "7233346",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:27:11.383000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "d6b8fb30ca5924f210ba5ef76cc100132d232f5d532aae6c536861ae0705e202"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:27:11.383000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "6d7594b2a47ccd9a610c8ca0244a7331f106b09be4d677167fb0aace376d23c5"
+                }
+              },
+              "token_set_sha256": "814de1df6d20c18e54bee50738e98ca8a7b44be11ce0330f3ded33d628a54d1b"
+            },
+            {
+              "condition_sha256": "ca3f1155d9571cdbc630e3d2a6139a47c459a86cd7dbac72811f799a919f088c",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+              "kind": "total",
+              "line": 4.5,
+              "market_id": "7233347",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:27:09.777000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "ef1cb8740023971bd37ecabc76a3efdd25179c4003fc01f1284463f2e07311e6"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:27:09.777000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "2083a56027974f489e6bccb1f625c06695b7cbcd050c1045a4cea25ff00e31a0"
+                }
+              },
+              "token_set_sha256": "5b7a04d129532de2273f0e32557c3c2199f5efcd89799b32394a301e91bb6a4d"
+            },
+            {
+              "condition_sha256": "c7415b7b0bcbb21139cfd1a237fdd12bc6746a38ac4c4d5f9651fd8a4661370e",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+              "kind": "total",
+              "line": 5.5,
+              "market_id": "7233348",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:27:12.026000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "0962cab64dfcababa3a2c86b0cf1b59d6cb4fc9e4cfcb4737003e3ef98c318f6"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:27:12.026000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "cabc064148ced2d625c523e4f1e0906af3d8c34930665fe006a15ae6e7fa6ba2"
+                }
+              },
+              "token_set_sha256": "5e5b02426ea015f26e84096f2e12941fec347c0b9bae04e2cfb275725e5321f3"
+            },
+            {
+              "condition_sha256": "1e2cdf7fb2c9baaba570fdb79ed8fdf7ae49c612827ceae3ecc54ba9fb140585",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+              "kind": "total",
+              "line": 6.5,
+              "market_id": "7233349",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:26:57.335000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "3cb7d0f165636be1342ea32ecc3e63ed1a6e4fcf07e43800c72293710229a9e4"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:26:57.335000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "799fdafbc4d1ee9ff433a5573799f4f5b399a90227eb286627c0567bcbedc49a"
+                }
+              },
+              "token_set_sha256": "758ee08f02950ddaa876394ef3d860cd07b838dd8c46a68fd7630c496fd81ab3"
+            },
+            {
+              "condition_sha256": "921300e339403ba5d0d7531ee64478eb47197187f01befceb92655fc0c38a915",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+              "kind": "total",
+              "line": 7.5,
+              "market_id": "7233350",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:26:24.139000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "897c0e21e2f53994af4493b8f77e5ea5402d506034a702fa24bbc638534c6303"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:26:24.139000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "5eebd198bfcd281bf23c11b81bca50422bf6b67923acac99ccfcf69dd538d6c8"
+                }
+              },
+              "token_set_sha256": "722671e4ecc75b5c0b3825a14707946eb3286d32a0ff416dc1fef24e254c5328"
+            },
+            {
+              "condition_sha256": "fd57c3e7f13d26f279a22d71adfd934edd3adcdd547c93834fcf392703377ebe",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+              "kind": "total",
+              "line": 8.5,
+              "market_id": "7233351",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:26:34.494000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "bcbc2697f61b9a0bf16b73dc1b90fd61629985fc13f24fdd05247cd2925b4db0"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:26:34.494000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "13ae4a3d349e323192a02d1fa6e02d91d5bd1152820df2bc92a2e25642fb92e1"
+                }
+              },
+              "token_set_sha256": "2e144bc38f5a274a17adc3b4be121f11d475b335d5f1aabd6d3a0b47247a3d59"
+            },
+            {
+              "condition_sha256": "e7e6d3326ed489652e013b7038a14a512022446ac32a6aa695edbdda28309d68",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+              "kind": "btts",
+              "line": null,
+              "market_id": "7233352",
+              "outcomes": {
+                "No": {
+                  "book_source_utc": "2026-11-29T16:27:13.148000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "d2f5f2ca5cbc44251690b3cfb3233d7882f5665d6ec08b080d00e2c258251265"
+                },
+                "Yes": {
+                  "book_source_utc": "2026-11-29T16:27:13.148000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "486ed4c8bef07eaf3db250310523e98d53ada458a63a35c965444340c26d55bf"
+                }
+              },
+              "token_set_sha256": "e88d49903c2c25e8b02b01aa5183addd42809f18e963b6aec66c2420d71d76ee"
+            },
+            {
+              "condition_sha256": "ac3b2dd4a685fc340c88b70ebce006675d090b30d83c87cbe9fbbe2492924422",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+              "kind": "team_total",
+              "line": 0.5,
+              "market_id": "7233359",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:27:07.749000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "03a74cb032065e8e44f032af440497b63e5a644ae1ca05fd477b1d07ebe406f9"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:27:07.749000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "c389433759d8f2bef6aa1a2d69cb24371a4ea2e4b4a12771f89449daf9a59fe6"
+                }
+              },
+              "token_set_sha256": "f14ae4c25d769100615647cec755cdbf96fddbc2a8d475907b47d6fb9e3928ca"
+            },
+            {
+              "condition_sha256": "a8481c14fe2ef2de078c3a1eff945649a98ca33624ac0321421ab37b52f1f99e",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+              "kind": "team_total",
+              "line": 1.5,
+              "market_id": "7233360",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:27:10.603000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "3f41d4a1c3348a0649c112a94075e3273b53da982f1b7cad7536b18bc4b33eef"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:27:10.603000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "c6e8b27135515078eaf753da0ecb080dc6396751a57daa0351c0d0fdb17814f8"
+                }
+              },
+              "token_set_sha256": "39a19ae778c38738bdfa2307c1d0bbe063b171135f40e782a8f1cdd88c041365"
+            },
+            {
+              "condition_sha256": "76ac416649a7e498db3a21f15aadcbce9fffd515538e656c4721a6b10bc85b19",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+              "kind": "team_total",
+              "line": 2.5,
+              "market_id": "7233361",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:27:09.444000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "8711d4bfc09b8dda62914757120d4370655590310c608a23ad722c5c182744ff"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:27:09.444000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "239997f683b8b7a8c516b5273dd61cc7b74b50d6802ad8731c3dfca9c3013ec2"
+                }
+              },
+              "token_set_sha256": "ef7ae8554481f12311503c3da3a3eb448f741997a422d490051f984705bf75fc"
+            },
+            {
+              "condition_sha256": "fafcb83e7d1d9a5b719cf0560bb6bc72426e12d24cb0ca82e18b51b148d77344",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+              "kind": "team_total",
+              "line": 3.5,
+              "market_id": "7233362",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:27:01.011000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "4a55e23a21a9f432b2c37dbb7c3fc614bf480b55e84750ccc0d1ce8560cef268"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:27:01.011000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "65783cbc3406415313af9fe948cf10034669c3e6816dd885221f7aca9b220925"
+                }
+              },
+              "token_set_sha256": "07126b33c1cd9775495b0ccb60f995013d2164a68a9c16ab6273daae336b9ea1"
+            },
+            {
+              "condition_sha256": "ad221035a606a3cf731d78e176aee26d616cf6a7671a5cbf900f730de666ca86",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+              "kind": "team_total",
+              "line": 4.5,
+              "market_id": "7233363",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:27:01.129000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "cfd94b70fef84d84b0b6519729059c066f4a83a69944ac3b371345f259af24be"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:27:01.129000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "4b5923d56dd54771520aab313adba65a64f8e6a4077a5da7987d722663ec7b11"
+                }
+              },
+              "token_set_sha256": "53b0bc100b32acc2c8ff7c911ca34d6bfc933a61a58fcea9c68e5b841abd0062"
+            },
+            {
+              "condition_sha256": "a0851362a521efa8f7706ff89996806b992162bc6f2d304805aa6c40f32c59f0",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+              "kind": "team_total",
+              "line": 5.5,
+              "market_id": "7233364",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:27:09.003000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "24168f0a050f6f61e7ea47bc98aa7b58d0fdecb143259532e63e5695d986892b"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:27:09.003000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "53244532e53a7d7b5149ca1dffcb7286985c578d956a51dcb72b34d65a23b44e"
+                }
+              },
+              "token_set_sha256": "7bb8435b6f2fd9cca435608c77feceb5ff8f1dd32d1245b8beb15ea27085ee66"
+            },
+            {
+              "condition_sha256": "742c142a4a3e5937e53961b925f366bfff9655d9e21786014b0aa408a86b4f0a",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+              "kind": "team_total",
+              "line": 0.5,
+              "market_id": "7233365",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:27:04.406000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "d88c91e5c4e321b0c655e1cd7a73911e62d1cebc4111e152e5191921cdd8a914"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:27:04.406000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "fb3cf5651122011a6ffef32992efde718808bcaab4c6656cfa9dc4f0e66db589"
+                }
+              },
+              "token_set_sha256": "84457e3ef05f52f33e931b727b461a5f57d97afc28206e8b9055da9c40403bdf"
+            },
+            {
+              "condition_sha256": "6f4c1c0fe83c30f89387640b8534e9b6e11805c71c8e6bf0b1974c08aa289b60",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+              "kind": "team_total",
+              "line": 1.5,
+              "market_id": "7233366",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:27:09.409000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "3fccb2fd570204eb369f4bb14755ad0a20e8326265451c903d71076c0fa5501c"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:27:09.409000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "2f6a68d31c5e35d8f74e5e5b7cb78d2b541ab4c14778997aa3178dc3fef4057d"
+                }
+              },
+              "token_set_sha256": "b3fece48f6a8e17c14f647c29baa1ecff863c3ebb38b67b00e81f9cf62a5fed5"
+            },
+            {
+              "condition_sha256": "37bfa745eb9fcbb56950635cf4f1840a1b552eb4afe0f6faa8beaa6c7ec9c86f",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+              "kind": "team_total",
+              "line": 2.5,
+              "market_id": "7233367",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:27:02.935000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "7d32b940893ced07c5d76c81ef7ae8a879bcd8d4ce3445f68a40dcffb5a36112"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:27:02.935000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "0cfdceab38950d25a17e2a00a3db0d306326ac1ae07b2e461961c77899cc8018"
+                }
+              },
+              "token_set_sha256": "a63144b8b0afe47de5b8d69cfc9d59d61d48795bee92a541d8574478cdf619e5"
+            },
+            {
+              "condition_sha256": "697d1c891c62576467a9c3768a92b83f89e46e4f948e73f61cf6ef306c791bca",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+              "kind": "team_total",
+              "line": 3.5,
+              "market_id": "7233368",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:26:35.480000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "d4e3fb6ed4ddb06e0ccac9efdc02ac9f36599182dd450ee3600c8fb59b820f1a"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:26:35.480000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "6135706c7ea211ab2d2f68e9d953b3312c8088c1aabd9f9beab2774199580417"
+                }
+              },
+              "token_set_sha256": "d5591e8b7a41423417f495536b95ce67dee2d7f5d131ed4bce3a5e3a88142ef5"
+            },
+            {
+              "condition_sha256": "7fceb77eb04534fca2875ec290b71dc98f679fc4fb311e20a1791f2c6f767b37",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+              "kind": "team_total",
+              "line": 4.5,
+              "market_id": "7233369",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:26:48.156000+00:00",
+                  "has_ask": true,
+                  "has_bid": false,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": false,
+                  "token_sha256": "7290a2f13deade4aa8b890018afd42c4f0ceed11d683a136dcd82060af81ada9"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:26:48.156000+00:00",
+                  "has_ask": false,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": false,
+                  "token_sha256": "bd601c7c99cc201f1eb1b732ef6d61f34a5c5fb3ba8d90c578a5564a37900929"
+                }
+              },
+              "token_set_sha256": "322b4fab199066190ddc573287b49bba73d11e564930a5854b72b9ad3e6de639"
+            },
+            {
+              "condition_sha256": "858bc3fbcdb14e8f6b63290887c4020ea6368bf26cbd10f8aabb53f500fbca0f",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+              "kind": "team_total",
+              "line": 5.5,
+              "market_id": "7233370",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:26:47.524000+00:00",
+                  "has_ask": true,
+                  "has_bid": false,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": false,
+                  "token_sha256": "d72f2583728b2b3d57063ab19001640a35a16fc1d821d2918bad239ebc9a14ba"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:26:47.524000+00:00",
+                  "has_ask": false,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": false,
+                  "token_sha256": "ee638f998df7ab9f6798727cf57bf5270458bc1d76f726b30eb153239481c3e8"
+                }
+              },
+              "token_set_sha256": "fe18e10b5b0e6fc5830ed147e62b912083e6f9bdcd625d1dcca267819a5187b1"
+            }
+          ],
+          "counted_contracts": 25,
+          "counted_tokens": 50,
+          "gamma_receipts": [
+            {
+              "event_id": "1437662",
+              "game_id": "90114181",
+              "raw_sha256": "0f512abacae3ac8c9d336a71527a37fcb66663bff6a370febbc8c79232c36d3e",
+              "receipt_sha256": "63786cf326640fa6ebe7e384748666eeff8fe17c43360b6326977170f7db19d2",
+              "received_utc": "2026-11-29T16:27:11.453094+00:00",
+              "requested_utc": "2026-11-29T16:27:10.483522+00:00"
+            },
+            {
+              "event_id": "1437778",
+              "game_id": "90114181",
+              "raw_sha256": "9fdece119f035d2dd62ed263bedc51b26675ccddfbafa1b6dffc63cde9f3ff14",
+              "receipt_sha256": "518f5ba31d83c3eb618d1ecf8252f0c8620ff0c9ee359be154ba976429ddafa9",
+              "received_utc": "2026-11-29T16:27:12.935472+00:00",
+              "requested_utc": "2026-11-29T16:27:11.465053+00:00"
+            }
+          ],
+          "received_utc": "2026-11-29T16:27:13.366559+00:00",
+          "registered_gaps": [
+            "missing_edge"
+          ],
+          "request_tokens_sha256": "4e0651774c62e7ee3c2d258dd5affd26768beccedb4f5a7158d3a2d63a89932e",
+          "requested_utc": "2026-11-29T16:27:13.002797+00:00"
+        },
+        "forward": {
+          "archived_complete_window": false,
+          "batch_request_tokens": 50,
+          "book_receipt_sha256": "cd66f3004ac8ea05cdaf664fed2cdf4873902d59692ca8c1944701e70f910a42",
+          "book_response_sha256": "0aa29806da5f7e05c731b1535de6d24a0108635cbc8261f0afe38897fb1c39c5",
+          "contracts": [
+            {
+              "condition_sha256": "aed077db5a946ca2e98da4f6951716596ecf51e3fbf4486af31aa85152dcad2e",
+              "gamma_event_id": "1437662",
+              "gamma_receipt_sha256": "fd1060153ed9cdf83d013dea946047d3234c6edf682efccf46dc264b6ed494a5",
+              "kind": "match_winner",
+              "line": null,
+              "market_id": "7232559",
+              "outcomes": {
+                "No": {
+                  "book_source_utc": "2026-11-29T16:05:11.494000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "7cd146cb541449d63b94128386ff8bca3e8c15f00de3685f7b91a653a558dca4"
+                },
+                "Yes": {
+                  "book_source_utc": "2026-11-29T16:05:11.494000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "564c080e426b534bc66f6a19151f00804fb189058296f9566486ad2bdbb400b1"
+                }
+              },
+              "token_set_sha256": "fbef82e19998174a8c33d0deef8818e3715f38665da66b2132b5330557406926"
+            },
+            {
+              "condition_sha256": "1f0003d77dd22b1afce72b2542261cccf8f3daa7ba04ba47816cdc0f16be1bc0",
+              "gamma_event_id": "1437662",
+              "gamma_receipt_sha256": "fd1060153ed9cdf83d013dea946047d3234c6edf682efccf46dc264b6ed494a5",
+              "kind": "match_winner",
+              "line": null,
+              "market_id": "7232560",
+              "outcomes": {
+                "No": {
+                  "book_source_utc": "2026-11-29T16:05:10.461000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "ee68842848e43e0281614a6910becbf5fe658aac2c459160c2d81afbb647bc86"
+                },
+                "Yes": {
+                  "book_source_utc": "2026-11-29T16:05:10.461000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "857e1914a2f64739ff0d7053318be73d26cd1f3ec49ed0612fd838b135e4c573"
+                }
+              },
+              "token_set_sha256": "fbd6fde3279e880aecd3f121582e9cbb0c146ae4c6eb88b954b056c90a17952f"
+            },
+            {
+              "condition_sha256": "d097489757669e513a9238b8ecf61f38a0dd102601eb982e7682893d104ac70b",
+              "gamma_event_id": "1437662",
+              "gamma_receipt_sha256": "fd1060153ed9cdf83d013dea946047d3234c6edf682efccf46dc264b6ed494a5",
+              "kind": "match_winner",
+              "line": null,
+              "market_id": "7232561",
+              "outcomes": {
+                "No": {
+                  "book_source_utc": "2026-11-29T16:05:10.617000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "b00442df71b7760135a9467c8ff3325df6ed5841dba55f4048de7c1815c35784"
+                },
+                "Yes": {
+                  "book_source_utc": "2026-11-29T16:05:10.617000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "12ab0aabca76ba42e96e268102ff38495c640f6e3d8a2396202c59635fa6d856"
+                }
+              },
+              "token_set_sha256": "f1e585f073f5bc090c003e11f2a1f785b8010d0d28e182cba360b0faafcdec8e"
+            },
+            {
+              "condition_sha256": "25dbf06dba6b6778ec3f25c5e5d0a76a8e3570ee1f217d04f26d370b5c2b0b9d",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+              "kind": "total",
+              "line": 0.5,
+              "market_id": "7233343",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:04:52.367000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "670e920b0da8e0459ce739d12b5193746e571b586913530a59581bacdb72ce94"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:04:52.367000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "27ddc37791e9e3764a30a517d021f7215995c61e19219dd4dfb506bdc6d35423"
+                }
+              },
+              "token_set_sha256": "a0accf6b512c21e58cb9655b8604f391b1bfcc4b86c973bf761fdeac68f94324"
+            },
+            {
+              "condition_sha256": "9b65959e321a91a576e6d2509128bf181a0074bc8fdde85c1aa08926f834e23a",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+              "kind": "total",
+              "line": 1.5,
+              "market_id": "7233344",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:05:12.539000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "48fc7d85df508365601d811132e31b7471f8be01d64bf6fff509c0a9aef483bc"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:05:12.539000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "a50bc25b90f96c96463a3f2c5e589e12cbadeb08f9567dabe141331e83a1437e"
+                }
+              },
+              "token_set_sha256": "37fdf9d9c24280874a76060bb4de4ca7869fd98cdb9625a0b14a89368797304e"
+            },
+            {
+              "condition_sha256": "74835fddfe6d52b0cf3329f6a9f6d81e49769d708e62fb9cd9f14e5e3ce2c271",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+              "kind": "total",
+              "line": 2.5,
+              "market_id": "7233345",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:05:08.007000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "61e52b1eb558b10fbdf7b9357d8fc229a24efda78f9135ba72e9115f0a651abe"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:05:08.007000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "f8673cedff3c912de20db22a0b7808a2b44678755a523d8dbd1558ccd1d50c3a"
+                }
+              },
+              "token_set_sha256": "1f67370ef6a77d7110a7455972bdff1ba180710ad68a808cb3ef9bc54849a712"
+            },
+            {
+              "condition_sha256": "024c6325c609ed66a39ce10989ce76b8525db7e453ff0f8695bdb1b70961a0be",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+              "kind": "total",
+              "line": 3.5,
+              "market_id": "7233346",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:05:13.002000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "d6b8fb30ca5924f210ba5ef76cc100132d232f5d532aae6c536861ae0705e202"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:05:13.002000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "6d7594b2a47ccd9a610c8ca0244a7331f106b09be4d677167fb0aace376d23c5"
+                }
+              },
+              "token_set_sha256": "814de1df6d20c18e54bee50738e98ca8a7b44be11ce0330f3ded33d628a54d1b"
+            },
+            {
+              "condition_sha256": "ca3f1155d9571cdbc630e3d2a6139a47c459a86cd7dbac72811f799a919f088c",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+              "kind": "total",
+              "line": 4.5,
+              "market_id": "7233347",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:05:11.696000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "ef1cb8740023971bd37ecabc76a3efdd25179c4003fc01f1284463f2e07311e6"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:05:11.696000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "2083a56027974f489e6bccb1f625c06695b7cbcd050c1045a4cea25ff00e31a0"
+                }
+              },
+              "token_set_sha256": "5b7a04d129532de2273f0e32557c3c2199f5efcd89799b32394a301e91bb6a4d"
+            },
+            {
+              "condition_sha256": "c7415b7b0bcbb21139cfd1a237fdd12bc6746a38ac4c4d5f9651fd8a4661370e",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+              "kind": "total",
+              "line": 5.5,
+              "market_id": "7233348",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:05:12.294000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "0962cab64dfcababa3a2c86b0cf1b59d6cb4fc9e4cfcb4737003e3ef98c318f6"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:05:12.294000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "cabc064148ced2d625c523e4f1e0906af3d8c34930665fe006a15ae6e7fa6ba2"
+                }
+              },
+              "token_set_sha256": "5e5b02426ea015f26e84096f2e12941fec347c0b9bae04e2cfb275725e5321f3"
+            },
+            {
+              "condition_sha256": "1e2cdf7fb2c9baaba570fdb79ed8fdf7ae49c612827ceae3ecc54ba9fb140585",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+              "kind": "total",
+              "line": 6.5,
+              "market_id": "7233349",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:05:10.477000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "3cb7d0f165636be1342ea32ecc3e63ed1a6e4fcf07e43800c72293710229a9e4"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:05:10.477000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "799fdafbc4d1ee9ff433a5573799f4f5b399a90227eb286627c0567bcbedc49a"
+                }
+              },
+              "token_set_sha256": "758ee08f02950ddaa876394ef3d860cd07b838dd8c46a68fd7630c496fd81ab3"
+            },
+            {
+              "condition_sha256": "921300e339403ba5d0d7531ee64478eb47197187f01befceb92655fc0c38a915",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+              "kind": "total",
+              "line": 7.5,
+              "market_id": "7233350",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:05:13.466000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "897c0e21e2f53994af4493b8f77e5ea5402d506034a702fa24bbc638534c6303"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:05:13.466000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "5eebd198bfcd281bf23c11b81bca50422bf6b67923acac99ccfcf69dd538d6c8"
+                }
+              },
+              "token_set_sha256": "722671e4ecc75b5c0b3825a14707946eb3286d32a0ff416dc1fef24e254c5328"
+            },
+            {
+              "condition_sha256": "fd57c3e7f13d26f279a22d71adfd934edd3adcdd547c93834fcf392703377ebe",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+              "kind": "total",
+              "line": 8.5,
+              "market_id": "7233351",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:05:13.216000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "bcbc2697f61b9a0bf16b73dc1b90fd61629985fc13f24fdd05247cd2925b4db0"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:05:13.216000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "13ae4a3d349e323192a02d1fa6e02d91d5bd1152820df2bc92a2e25642fb92e1"
+                }
+              },
+              "token_set_sha256": "2e144bc38f5a274a17adc3b4be121f11d475b335d5f1aabd6d3a0b47247a3d59"
+            },
+            {
+              "condition_sha256": "e7e6d3326ed489652e013b7038a14a512022446ac32a6aa695edbdda28309d68",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+              "kind": "btts",
+              "line": null,
+              "market_id": "7233352",
+              "outcomes": {
+                "No": {
+                  "book_source_utc": "2026-11-29T16:05:01.663000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "d2f5f2ca5cbc44251690b3cfb3233d7882f5665d6ec08b080d00e2c258251265"
+                },
+                "Yes": {
+                  "book_source_utc": "2026-11-29T16:05:01.663000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "486ed4c8bef07eaf3db250310523e98d53ada458a63a35c965444340c26d55bf"
+                }
+              },
+              "token_set_sha256": "e88d49903c2c25e8b02b01aa5183addd42809f18e963b6aec66c2420d71d76ee"
+            },
+            {
+              "condition_sha256": "ac3b2dd4a685fc340c88b70ebce006675d090b30d83c87cbe9fbbe2492924422",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+              "kind": "team_total",
+              "line": 0.5,
+              "market_id": "7233359",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:04:57.809000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "03a74cb032065e8e44f032af440497b63e5a644ae1ca05fd477b1d07ebe406f9"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:04:57.809000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "c389433759d8f2bef6aa1a2d69cb24371a4ea2e4b4a12771f89449daf9a59fe6"
+                }
+              },
+              "token_set_sha256": "f14ae4c25d769100615647cec755cdbf96fddbc2a8d475907b47d6fb9e3928ca"
+            },
+            {
+              "condition_sha256": "a8481c14fe2ef2de078c3a1eff945649a98ca33624ac0321421ab37b52f1f99e",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+              "kind": "team_total",
+              "line": 1.5,
+              "market_id": "7233360",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:04:56.010000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "3f41d4a1c3348a0649c112a94075e3273b53da982f1b7cad7536b18bc4b33eef"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:04:56.010000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "c6e8b27135515078eaf753da0ecb080dc6396751a57daa0351c0d0fdb17814f8"
+                }
+              },
+              "token_set_sha256": "39a19ae778c38738bdfa2307c1d0bbe063b171135f40e782a8f1cdd88c041365"
+            },
+            {
+              "condition_sha256": "76ac416649a7e498db3a21f15aadcbce9fffd515538e656c4721a6b10bc85b19",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+              "kind": "team_total",
+              "line": 2.5,
+              "market_id": "7233361",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:05:06.011000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "8711d4bfc09b8dda62914757120d4370655590310c608a23ad722c5c182744ff"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:05:06.011000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "239997f683b8b7a8c516b5273dd61cc7b74b50d6802ad8731c3dfca9c3013ec2"
+                }
+              },
+              "token_set_sha256": "ef7ae8554481f12311503c3da3a3eb448f741997a422d490051f984705bf75fc"
+            },
+            {
+              "condition_sha256": "fafcb83e7d1d9a5b719cf0560bb6bc72426e12d24cb0ca82e18b51b148d77344",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+              "kind": "team_total",
+              "line": 3.5,
+              "market_id": "7233362",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:04:45.018000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "4a55e23a21a9f432b2c37dbb7c3fc614bf480b55e84750ccc0d1ce8560cef268"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:04:45.018000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "65783cbc3406415313af9fe948cf10034669c3e6816dd885221f7aca9b220925"
+                }
+              },
+              "token_set_sha256": "07126b33c1cd9775495b0ccb60f995013d2164a68a9c16ab6273daae336b9ea1"
+            },
+            {
+              "condition_sha256": "ad221035a606a3cf731d78e176aee26d616cf6a7671a5cbf900f730de666ca86",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+              "kind": "team_total",
+              "line": 4.5,
+              "market_id": "7233363",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:05:10.004000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "cfd94b70fef84d84b0b6519729059c066f4a83a69944ac3b371345f259af24be"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:05:10.004000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "4b5923d56dd54771520aab313adba65a64f8e6a4077a5da7987d722663ec7b11"
+                }
+              },
+              "token_set_sha256": "53b0bc100b32acc2c8ff7c911ca34d6bfc933a61a58fcea9c68e5b841abd0062"
+            },
+            {
+              "condition_sha256": "a0851362a521efa8f7706ff89996806b992162bc6f2d304805aa6c40f32c59f0",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+              "kind": "team_total",
+              "line": 5.5,
+              "market_id": "7233364",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:04:46.005000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "24168f0a050f6f61e7ea47bc98aa7b58d0fdecb143259532e63e5695d986892b"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:04:46.005000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "53244532e53a7d7b5149ca1dffcb7286985c578d956a51dcb72b34d65a23b44e"
+                }
+              },
+              "token_set_sha256": "7bb8435b6f2fd9cca435608c77feceb5ff8f1dd32d1245b8beb15ea27085ee66"
+            },
+            {
+              "condition_sha256": "742c142a4a3e5937e53961b925f366bfff9655d9e21786014b0aa408a86b4f0a",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+              "kind": "team_total",
+              "line": 0.5,
+              "market_id": "7233365",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:04:56.597000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "d88c91e5c4e321b0c655e1cd7a73911e62d1cebc4111e152e5191921cdd8a914"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:04:56.597000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "fb3cf5651122011a6ffef32992efde718808bcaab4c6656cfa9dc4f0e66db589"
+                }
+              },
+              "token_set_sha256": "84457e3ef05f52f33e931b727b461a5f57d97afc28206e8b9055da9c40403bdf"
+            },
+            {
+              "condition_sha256": "6f4c1c0fe83c30f89387640b8534e9b6e11805c71c8e6bf0b1974c08aa289b60",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+              "kind": "team_total",
+              "line": 1.5,
+              "market_id": "7233366",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:04:55.578000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "3fccb2fd570204eb369f4bb14755ad0a20e8326265451c903d71076c0fa5501c"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:04:55.578000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "2f6a68d31c5e35d8f74e5e5b7cb78d2b541ab4c14778997aa3178dc3fef4057d"
+                }
+              },
+              "token_set_sha256": "b3fece48f6a8e17c14f647c29baa1ecff863c3ebb38b67b00e81f9cf62a5fed5"
+            },
+            {
+              "condition_sha256": "37bfa745eb9fcbb56950635cf4f1840a1b552eb4afe0f6faa8beaa6c7ec9c86f",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+              "kind": "team_total",
+              "line": 2.5,
+              "market_id": "7233367",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:04:55.563000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "7d32b940893ced07c5d76c81ef7ae8a879bcd8d4ce3445f68a40dcffb5a36112"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:04:55.563000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "0cfdceab38950d25a17e2a00a3db0d306326ac1ae07b2e461961c77899cc8018"
+                }
+              },
+              "token_set_sha256": "a63144b8b0afe47de5b8d69cfc9d59d61d48795bee92a541d8574478cdf619e5"
+            },
+            {
+              "condition_sha256": "697d1c891c62576467a9c3768a92b83f89e46e4f948e73f61cf6ef306c791bca",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+              "kind": "team_total",
+              "line": 3.5,
+              "market_id": "7233368",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:05:12.001000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "d4e3fb6ed4ddb06e0ccac9efdc02ac9f36599182dd450ee3600c8fb59b820f1a"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:05:12.001000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "6135706c7ea211ab2d2f68e9d953b3312c8088c1aabd9f9beab2774199580417"
+                }
+              },
+              "token_set_sha256": "d5591e8b7a41423417f495536b95ce67dee2d7f5d131ed4bce3a5e3a88142ef5"
+            },
+            {
+              "condition_sha256": "7fceb77eb04534fca2875ec290b71dc98f679fc4fb311e20a1791f2c6f767b37",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+              "kind": "team_total",
+              "line": 4.5,
+              "market_id": "7233369",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:04:56.092000+00:00",
+                  "has_ask": true,
+                  "has_bid": false,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": false,
+                  "token_sha256": "7290a2f13deade4aa8b890018afd42c4f0ceed11d683a136dcd82060af81ada9"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:04:56.092000+00:00",
+                  "has_ask": false,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": false,
+                  "token_sha256": "bd601c7c99cc201f1eb1b732ef6d61f34a5c5fb3ba8d90c578a5564a37900929"
+                }
+              },
+              "token_set_sha256": "322b4fab199066190ddc573287b49bba73d11e564930a5854b72b9ad3e6de639"
+            },
+            {
+              "condition_sha256": "858bc3fbcdb14e8f6b63290887c4020ea6368bf26cbd10f8aabb53f500fbca0f",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+              "kind": "team_total",
+              "line": 5.5,
+              "market_id": "7233370",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T16:04:55.619000+00:00",
+                  "has_ask": true,
+                  "has_bid": false,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": false,
+                  "token_sha256": "d72f2583728b2b3d57063ab19001640a35a16fc1d821d2918bad239ebc9a14ba"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T16:04:55.619000+00:00",
+                  "has_ask": false,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": false,
+                  "token_sha256": "ee638f998df7ab9f6798727cf57bf5270458bc1d76f726b30eb153239481c3e8"
+                }
+              },
+              "token_set_sha256": "fe18e10b5b0e6fc5830ed147e62b912083e6f9bdcd625d1dcca267819a5187b1"
+            }
+          ],
+          "counted_contracts": 25,
+          "counted_tokens": 50,
+          "gamma_receipts": [
+            {
+              "event_id": "1437662",
+              "game_id": "90114181",
+              "raw_sha256": "15b17cb69f2bdf85f33727982a214020f86ef7bf9a38f900cb5a7b6f158b06be",
+              "receipt_sha256": "fd1060153ed9cdf83d013dea946047d3234c6edf682efccf46dc264b6ed494a5",
+              "received_utc": "2026-11-29T16:05:12.207800+00:00",
+              "requested_utc": "2026-11-29T16:05:11.669594+00:00"
+            },
+            {
+              "event_id": "1437778",
+              "game_id": "90114181",
+              "raw_sha256": "4a2f44aa8be64fff9ccd9a5cbe3e0deae5b3528ffc9f66196fcdfc73a4c2c1c5",
+              "receipt_sha256": "90351509cfa376870458c1373622d3ab6fee6c8a055f04a14bd2d24cb463e08c",
+              "received_utc": "2026-11-29T16:05:13.368751+00:00",
+              "requested_utc": "2026-11-29T16:05:12.224618+00:00"
+            }
+          ],
+          "received_utc": "2026-11-29T16:05:13.759534+00:00",
+          "registered_gaps": [
+            "missing_edge"
+          ],
+          "request_tokens_sha256": "4e0651774c62e7ee3c2d258dd5affd26768beccedb4f5a7158d3a2d63a89932e",
+          "requested_utc": "2026-11-29T16:05:13.426293+00:00"
+        },
+        "lineup": {
+          "archived_complete_window": false,
+          "batch_request_tokens": 50,
+          "book_receipt_sha256": "f1ff63dfd362f08172239c779660f647c0ec9f90f1429e837d57490318e3f2c8",
+          "book_response_sha256": "4734d114dacd00ca5845e6b29673f735540c27e4b59cb7bacbe120258605302d",
+          "contracts": [
+            {
+              "condition_sha256": "aed077db5a946ca2e98da4f6951716596ecf51e3fbf4486af31aa85152dcad2e",
+              "gamma_event_id": "1437662",
+              "gamma_receipt_sha256": "418b1ea9794e179d8ebe10fd7b2853993e49cab0abf78740167f7d50424134d2",
+              "kind": "match_winner",
+              "line": null,
+              "market_id": "7232559",
+              "outcomes": {
+                "No": {
+                  "book_source_utc": "2026-11-29T15:20:10.594000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "7cd146cb541449d63b94128386ff8bca3e8c15f00de3685f7b91a653a558dca4"
+                },
+                "Yes": {
+                  "book_source_utc": "2026-11-29T15:20:10.594000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "564c080e426b534bc66f6a19151f00804fb189058296f9566486ad2bdbb400b1"
+                }
+              },
+              "token_set_sha256": "fbef82e19998174a8c33d0deef8818e3715f38665da66b2132b5330557406926"
+            },
+            {
+              "condition_sha256": "1f0003d77dd22b1afce72b2542261cccf8f3daa7ba04ba47816cdc0f16be1bc0",
+              "gamma_event_id": "1437662",
+              "gamma_receipt_sha256": "418b1ea9794e179d8ebe10fd7b2853993e49cab0abf78740167f7d50424134d2",
+              "kind": "match_winner",
+              "line": null,
+              "market_id": "7232560",
+              "outcomes": {
+                "No": {
+                  "book_source_utc": "2026-11-29T15:20:09.828000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "ee68842848e43e0281614a6910becbf5fe658aac2c459160c2d81afbb647bc86"
+                },
+                "Yes": {
+                  "book_source_utc": "2026-11-29T15:20:09.828000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "857e1914a2f64739ff0d7053318be73d26cd1f3ec49ed0612fd838b135e4c573"
+                }
+              },
+              "token_set_sha256": "fbd6fde3279e880aecd3f121582e9cbb0c146ae4c6eb88b954b056c90a17952f"
+            },
+            {
+              "condition_sha256": "d097489757669e513a9238b8ecf61f38a0dd102601eb982e7682893d104ac70b",
+              "gamma_event_id": "1437662",
+              "gamma_receipt_sha256": "418b1ea9794e179d8ebe10fd7b2853993e49cab0abf78740167f7d50424134d2",
+              "kind": "match_winner",
+              "line": null,
+              "market_id": "7232561",
+              "outcomes": {
+                "No": {
+                  "book_source_utc": "2026-11-29T15:20:13.079000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "b00442df71b7760135a9467c8ff3325df6ed5841dba55f4048de7c1815c35784"
+                },
+                "Yes": {
+                  "book_source_utc": "2026-11-29T15:20:13.079000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "12ab0aabca76ba42e96e268102ff38495c640f6e3d8a2396202c59635fa6d856"
+                }
+              },
+              "token_set_sha256": "f1e585f073f5bc090c003e11f2a1f785b8010d0d28e182cba360b0faafcdec8e"
+            },
+            {
+              "condition_sha256": "25dbf06dba6b6778ec3f25c5e5d0a76a8e3570ee1f217d04f26d370b5c2b0b9d",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+              "kind": "total",
+              "line": 0.5,
+              "market_id": "7233343",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T15:19:32.022000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "670e920b0da8e0459ce739d12b5193746e571b586913530a59581bacdb72ce94"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T15:19:32.022000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "27ddc37791e9e3764a30a517d021f7215995c61e19219dd4dfb506bdc6d35423"
+                }
+              },
+              "token_set_sha256": "a0accf6b512c21e58cb9655b8604f391b1bfcc4b86c973bf761fdeac68f94324"
+            },
+            {
+              "condition_sha256": "9b65959e321a91a576e6d2509128bf181a0074bc8fdde85c1aa08926f834e23a",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+              "kind": "total",
+              "line": 1.5,
+              "market_id": "7233344",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T15:20:02.494000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "48fc7d85df508365601d811132e31b7471f8be01d64bf6fff509c0a9aef483bc"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T15:20:02.494000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "a50bc25b90f96c96463a3f2c5e589e12cbadeb08f9567dabe141331e83a1437e"
+                }
+              },
+              "token_set_sha256": "37fdf9d9c24280874a76060bb4de4ca7869fd98cdb9625a0b14a89368797304e"
+            },
+            {
+              "condition_sha256": "74835fddfe6d52b0cf3329f6a9f6d81e49769d708e62fb9cd9f14e5e3ce2c271",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+              "kind": "total",
+              "line": 2.5,
+              "market_id": "7233345",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T15:20:09.881000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "61e52b1eb558b10fbdf7b9357d8fc229a24efda78f9135ba72e9115f0a651abe"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T15:20:09.881000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "f8673cedff3c912de20db22a0b7808a2b44678755a523d8dbd1558ccd1d50c3a"
+                }
+              },
+              "token_set_sha256": "1f67370ef6a77d7110a7455972bdff1ba180710ad68a808cb3ef9bc54849a712"
+            },
+            {
+              "condition_sha256": "024c6325c609ed66a39ce10989ce76b8525db7e453ff0f8695bdb1b70961a0be",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+              "kind": "total",
+              "line": 3.5,
+              "market_id": "7233346",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T15:19:57.948000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "d6b8fb30ca5924f210ba5ef76cc100132d232f5d532aae6c536861ae0705e202"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T15:19:57.948000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "6d7594b2a47ccd9a610c8ca0244a7331f106b09be4d677167fb0aace376d23c5"
+                }
+              },
+              "token_set_sha256": "814de1df6d20c18e54bee50738e98ca8a7b44be11ce0330f3ded33d628a54d1b"
+            },
+            {
+              "condition_sha256": "ca3f1155d9571cdbc630e3d2a6139a47c459a86cd7dbac72811f799a919f088c",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+              "kind": "total",
+              "line": 4.5,
+              "market_id": "7233347",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T15:19:56.317000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "ef1cb8740023971bd37ecabc76a3efdd25179c4003fc01f1284463f2e07311e6"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T15:19:56.317000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "2083a56027974f489e6bccb1f625c06695b7cbcd050c1045a4cea25ff00e31a0"
+                }
+              },
+              "token_set_sha256": "5b7a04d129532de2273f0e32557c3c2199f5efcd89799b32394a301e91bb6a4d"
+            },
+            {
+              "condition_sha256": "c7415b7b0bcbb21139cfd1a237fdd12bc6746a38ac4c4d5f9651fd8a4661370e",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+              "kind": "total",
+              "line": 5.5,
+              "market_id": "7233348",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T15:20:09.501000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "0962cab64dfcababa3a2c86b0cf1b59d6cb4fc9e4cfcb4737003e3ef98c318f6"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T15:20:09.501000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "cabc064148ced2d625c523e4f1e0906af3d8c34930665fe006a15ae6e7fa6ba2"
+                }
+              },
+              "token_set_sha256": "5e5b02426ea015f26e84096f2e12941fec347c0b9bae04e2cfb275725e5321f3"
+            },
+            {
+              "condition_sha256": "1e2cdf7fb2c9baaba570fdb79ed8fdf7ae49c612827ceae3ecc54ba9fb140585",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+              "kind": "total",
+              "line": 6.5,
+              "market_id": "7233349",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T15:20:12.977000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "3cb7d0f165636be1342ea32ecc3e63ed1a6e4fcf07e43800c72293710229a9e4"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T15:20:12.977000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "799fdafbc4d1ee9ff433a5573799f4f5b399a90227eb286627c0567bcbedc49a"
+                }
+              },
+              "token_set_sha256": "758ee08f02950ddaa876394ef3d860cd07b838dd8c46a68fd7630c496fd81ab3"
+            },
+            {
+              "condition_sha256": "921300e339403ba5d0d7531ee64478eb47197187f01befceb92655fc0c38a915",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+              "kind": "total",
+              "line": 7.5,
+              "market_id": "7233350",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T15:20:03.682000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "897c0e21e2f53994af4493b8f77e5ea5402d506034a702fa24bbc638534c6303"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T15:20:03.682000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "5eebd198bfcd281bf23c11b81bca50422bf6b67923acac99ccfcf69dd538d6c8"
+                }
+              },
+              "token_set_sha256": "722671e4ecc75b5c0b3825a14707946eb3286d32a0ff416dc1fef24e254c5328"
+            },
+            {
+              "condition_sha256": "fd57c3e7f13d26f279a22d71adfd934edd3adcdd547c93834fcf392703377ebe",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+              "kind": "total",
+              "line": 8.5,
+              "market_id": "7233351",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T15:20:05.725000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "bcbc2697f61b9a0bf16b73dc1b90fd61629985fc13f24fdd05247cd2925b4db0"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T15:20:05.725000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "13ae4a3d349e323192a02d1fa6e02d91d5bd1152820df2bc92a2e25642fb92e1"
+                }
+              },
+              "token_set_sha256": "2e144bc38f5a274a17adc3b4be121f11d475b335d5f1aabd6d3a0b47247a3d59"
+            },
+            {
+              "condition_sha256": "e7e6d3326ed489652e013b7038a14a512022446ac32a6aa695edbdda28309d68",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+              "kind": "btts",
+              "line": null,
+              "market_id": "7233352",
+              "outcomes": {
+                "No": {
+                  "book_source_utc": "2026-11-29T15:20:12.989000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "d2f5f2ca5cbc44251690b3cfb3233d7882f5665d6ec08b080d00e2c258251265"
+                },
+                "Yes": {
+                  "book_source_utc": "2026-11-29T15:20:12.989000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "486ed4c8bef07eaf3db250310523e98d53ada458a63a35c965444340c26d55bf"
+                }
+              },
+              "token_set_sha256": "e88d49903c2c25e8b02b01aa5183addd42809f18e963b6aec66c2420d71d76ee"
+            },
+            {
+              "condition_sha256": "ac3b2dd4a685fc340c88b70ebce006675d090b30d83c87cbe9fbbe2492924422",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+              "kind": "team_total",
+              "line": 0.5,
+              "market_id": "7233359",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T15:18:34.432000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "03a74cb032065e8e44f032af440497b63e5a644ae1ca05fd477b1d07ebe406f9"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T15:18:34.432000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "c389433759d8f2bef6aa1a2d69cb24371a4ea2e4b4a12771f89449daf9a59fe6"
+                }
+              },
+              "token_set_sha256": "f14ae4c25d769100615647cec755cdbf96fddbc2a8d475907b47d6fb9e3928ca"
+            },
+            {
+              "condition_sha256": "a8481c14fe2ef2de078c3a1eff945649a98ca33624ac0321421ab37b52f1f99e",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+              "kind": "team_total",
+              "line": 1.5,
+              "market_id": "7233360",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T15:19:39.124000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "3f41d4a1c3348a0649c112a94075e3273b53da982f1b7cad7536b18bc4b33eef"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T15:19:39.124000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "c6e8b27135515078eaf753da0ecb080dc6396751a57daa0351c0d0fdb17814f8"
+                }
+              },
+              "token_set_sha256": "39a19ae778c38738bdfa2307c1d0bbe063b171135f40e782a8f1cdd88c041365"
+            },
+            {
+              "condition_sha256": "76ac416649a7e498db3a21f15aadcbce9fffd515538e656c4721a6b10bc85b19",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+              "kind": "team_total",
+              "line": 2.5,
+              "market_id": "7233361",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T15:19:52.882000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "8711d4bfc09b8dda62914757120d4370655590310c608a23ad722c5c182744ff"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T15:19:52.882000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "239997f683b8b7a8c516b5273dd61cc7b74b50d6802ad8731c3dfca9c3013ec2"
+                }
+              },
+              "token_set_sha256": "ef7ae8554481f12311503c3da3a3eb448f741997a422d490051f984705bf75fc"
+            },
+            {
+              "condition_sha256": "fafcb83e7d1d9a5b719cf0560bb6bc72426e12d24cb0ca82e18b51b148d77344",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+              "kind": "team_total",
+              "line": 3.5,
+              "market_id": "7233362",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T15:18:10.465000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "4a55e23a21a9f432b2c37dbb7c3fc614bf480b55e84750ccc0d1ce8560cef268"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T15:18:10.465000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "65783cbc3406415313af9fe948cf10034669c3e6816dd885221f7aca9b220925"
+                }
+              },
+              "token_set_sha256": "07126b33c1cd9775495b0ccb60f995013d2164a68a9c16ab6273daae336b9ea1"
+            },
+            {
+              "condition_sha256": "ad221035a606a3cf731d78e176aee26d616cf6a7671a5cbf900f730de666ca86",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+              "kind": "team_total",
+              "line": 4.5,
+              "market_id": "7233363",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T15:18:09.142000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "cfd94b70fef84d84b0b6519729059c066f4a83a69944ac3b371345f259af24be"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T15:18:09.142000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "4b5923d56dd54771520aab313adba65a64f8e6a4077a5da7987d722663ec7b11"
+                }
+              },
+              "token_set_sha256": "53b0bc100b32acc2c8ff7c911ca34d6bfc933a61a58fcea9c68e5b841abd0062"
+            },
+            {
+              "condition_sha256": "a0851362a521efa8f7706ff89996806b992162bc6f2d304805aa6c40f32c59f0",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+              "kind": "team_total",
+              "line": 5.5,
+              "market_id": "7233364",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T15:19:31.917000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "24168f0a050f6f61e7ea47bc98aa7b58d0fdecb143259532e63e5695d986892b"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T15:19:31.917000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "53244532e53a7d7b5149ca1dffcb7286985c578d956a51dcb72b34d65a23b44e"
+                }
+              },
+              "token_set_sha256": "7bb8435b6f2fd9cca435608c77feceb5ff8f1dd32d1245b8beb15ea27085ee66"
+            },
+            {
+              "condition_sha256": "742c142a4a3e5937e53961b925f366bfff9655d9e21786014b0aa408a86b4f0a",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+              "kind": "team_total",
+              "line": 0.5,
+              "market_id": "7233365",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T15:20:10.245000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "d88c91e5c4e321b0c655e1cd7a73911e62d1cebc4111e152e5191921cdd8a914"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T15:20:10.245000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "fb3cf5651122011a6ffef32992efde718808bcaab4c6656cfa9dc4f0e66db589"
+                }
+              },
+              "token_set_sha256": "84457e3ef05f52f33e931b727b461a5f57d97afc28206e8b9055da9c40403bdf"
+            },
+            {
+              "condition_sha256": "6f4c1c0fe83c30f89387640b8534e9b6e11805c71c8e6bf0b1974c08aa289b60",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+              "kind": "team_total",
+              "line": 1.5,
+              "market_id": "7233366",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T15:20:10.244000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "3fccb2fd570204eb369f4bb14755ad0a20e8326265451c903d71076c0fa5501c"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T15:20:10.244000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "2f6a68d31c5e35d8f74e5e5b7cb78d2b541ab4c14778997aa3178dc3fef4057d"
+                }
+              },
+              "token_set_sha256": "b3fece48f6a8e17c14f647c29baa1ecff863c3ebb38b67b00e81f9cf62a5fed5"
+            },
+            {
+              "condition_sha256": "37bfa745eb9fcbb56950635cf4f1840a1b552eb4afe0f6faa8beaa6c7ec9c86f",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+              "kind": "team_total",
+              "line": 2.5,
+              "market_id": "7233367",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T15:20:01.080000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "7d32b940893ced07c5d76c81ef7ae8a879bcd8d4ce3445f68a40dcffb5a36112"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T15:20:01.080000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "0cfdceab38950d25a17e2a00a3db0d306326ac1ae07b2e461961c77899cc8018"
+                }
+              },
+              "token_set_sha256": "a63144b8b0afe47de5b8d69cfc9d59d61d48795bee92a541d8574478cdf619e5"
+            },
+            {
+              "condition_sha256": "697d1c891c62576467a9c3768a92b83f89e46e4f948e73f61cf6ef306c791bca",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+              "kind": "team_total",
+              "line": 3.5,
+              "market_id": "7233368",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T15:14:10.465000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "d4e3fb6ed4ddb06e0ccac9efdc02ac9f36599182dd450ee3600c8fb59b820f1a"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T15:14:10.465000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "6135706c7ea211ab2d2f68e9d953b3312c8088c1aabd9f9beab2774199580417"
+                }
+              },
+              "token_set_sha256": "d5591e8b7a41423417f495536b95ce67dee2d7f5d131ed4bce3a5e3a88142ef5"
+            },
+            {
+              "condition_sha256": "7fceb77eb04534fca2875ec290b71dc98f679fc4fb311e20a1791f2c6f767b37",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+              "kind": "team_total",
+              "line": 4.5,
+              "market_id": "7233369",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T15:18:27.868000+00:00",
+                  "has_ask": true,
+                  "has_bid": false,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": false,
+                  "token_sha256": "7290a2f13deade4aa8b890018afd42c4f0ceed11d683a136dcd82060af81ada9"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T15:18:27.868000+00:00",
+                  "has_ask": false,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": false,
+                  "token_sha256": "bd601c7c99cc201f1eb1b732ef6d61f34a5c5fb3ba8d90c578a5564a37900929"
+                }
+              },
+              "token_set_sha256": "322b4fab199066190ddc573287b49bba73d11e564930a5854b72b9ad3e6de639"
+            },
+            {
+              "condition_sha256": "858bc3fbcdb14e8f6b63290887c4020ea6368bf26cbd10f8aabb53f500fbca0f",
+              "gamma_event_id": "1437778",
+              "gamma_receipt_sha256": "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+              "kind": "team_total",
+              "line": 5.5,
+              "market_id": "7233370",
+              "outcomes": {
+                "Over": {
+                  "book_source_utc": "2026-11-29T15:20:12.874000+00:00",
+                  "has_ask": true,
+                  "has_bid": false,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": false,
+                  "token_sha256": "d72f2583728b2b3d57063ab19001640a35a16fc1d821d2918bad239ebc9a14ba"
+                },
+                "Under": {
+                  "book_source_utc": "2026-11-29T15:20:12.874000+00:00",
+                  "has_ask": false,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": false,
+                  "token_sha256": "ee638f998df7ab9f6798727cf57bf5270458bc1d76f726b30eb153239481c3e8"
+                }
+              },
+              "token_set_sha256": "fe18e10b5b0e6fc5830ed147e62b912083e6f9bdcd625d1dcca267819a5187b1"
+            }
+          ],
+          "counted_contracts": 25,
+          "counted_tokens": 50,
+          "gamma_receipts": [
+            {
+              "event_id": "1437662",
+              "game_id": "90114181",
+              "raw_sha256": "6fadb8734718f7437e66c00b497b510230eb258d3be10f81501b139cfdedfa9c",
+              "receipt_sha256": "418b1ea9794e179d8ebe10fd7b2853993e49cab0abf78740167f7d50424134d2",
+              "received_utc": "2026-11-29T15:20:10.613314+00:00",
+              "requested_utc": "2026-11-29T15:20:09.734659+00:00"
+            },
+            {
+              "event_id": "1437778",
+              "game_id": "90114181",
+              "raw_sha256": "a407c112f679ecd2ac77f3d39f9e6f5bc15e2af97aeebb295032801245a439a0",
+              "receipt_sha256": "6cd1f8e1b5abf04c607a451cc790571ebd727a1e50afdb92674fb732d12cc4f7",
+              "received_utc": "2026-11-29T15:20:12.824534+00:00",
+              "requested_utc": "2026-11-29T15:20:10.625894+00:00"
+            }
+          ],
+          "received_utc": "2026-11-29T15:20:13.369996+00:00",
+          "registered_gaps": [
+            "missing_edge",
+            "stale"
+          ],
+          "request_tokens_sha256": "4e0651774c62e7ee3c2d258dd5affd26768beccedb4f5a7158d3a2d63a89932e",
+          "requested_utc": "2026-11-29T15:20:12.887427+00:00"
+        }
+      }
+    },
+    "nba": {
+      "identity": {
+        "away_id": "19",
+        "fixture_id": "401910055",
+        "home_id": "8",
+        "kickoff": "2026-11-29T23:00:00+00:00"
+      },
+      "windows": {
+        "closing": {
+          "archived_complete_window": true,
+          "batch_request_tokens": 128,
+          "book_receipt_sha256": "632f51facd00845aa3ccbc3a63c4519f4bcd4692797adff6cec82191444e5114",
+          "book_response_sha256": "d006b36e5923123ffa8a8788b5d66efa4e24428d90615a91ead35f326f65d147",
+          "contracts": [
+            {
+              "condition_sha256": "d93065f2005da166879a8dd375dc6bc6b962dcffaceccc978b8ba0914a172b40",
+              "gamma_event_id": "1392369",
+              "gamma_receipt_sha256": "98369ec65a7428cf0ba64ea72525b313496b9b07f7c6955b35ec61510aed08e5",
+              "kind": "match_winner",
+              "line": null,
+              "market_id": "7058818",
+              "outcomes": {
+                "Magic": {
+                  "book_source_utc": "2026-11-29T22:57:11.526000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "7247ac10b44852c3a7909703be097ea3d71055892a6a445d48fe9774250e031b"
+                },
+                "Pistons": {
+                  "book_source_utc": "2026-11-29T22:57:11.526000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "296fc4529bc9ab10b5b5c3f1cb297f70b67b534c1b0c22577bd579a8c9558117"
+                }
+              },
+              "token_set_sha256": "23250f3a57db2e3ff34d118dc6bc5f3ab95ceeca65418a9e2568009e1d087e3c"
+            }
+          ],
+          "counted_contracts": 1,
+          "counted_tokens": 2,
+          "gamma_receipts": [
+            {
+              "event_id": "1392369",
+              "game_id": "20024183",
+              "raw_sha256": "155567b5f377b5950da5bfdfc531f272a04a1375f8d41ab3a5397a0306fd81c8",
+              "receipt_sha256": "98369ec65a7428cf0ba64ea72525b313496b9b07f7c6955b35ec61510aed08e5",
+              "received_utc": "2026-11-29T22:57:13.469880+00:00",
+              "requested_utc": "2026-11-29T22:57:11.378629+00:00"
+            }
+          ],
+          "received_utc": "2026-11-29T22:57:15.217979+00:00",
+          "registered_gaps": [],
+          "request_tokens_sha256": "416bf8d74cc593086912f044051986501676a4ab71e2ed13e82e54e4e8a000dd",
+          "requested_utc": "2026-11-29T22:57:14.185118+00:00"
+        },
+        "forward": {
+          "archived_complete_window": true,
+          "batch_request_tokens": 128,
+          "book_receipt_sha256": "fd1a4c6fd656a90f8e539c257f47fe4b6865a15c3dbfd5f99f6cf7b212342b7e",
+          "book_response_sha256": "be7d2bd8a2afcaa387f38a7b8dc7f75b0d88b9222e113029c4eae0f0bfcd8956",
+          "contracts": [
+            {
+              "condition_sha256": "d93065f2005da166879a8dd375dc6bc6b962dcffaceccc978b8ba0914a172b40",
+              "gamma_event_id": "1392369",
+              "gamma_receipt_sha256": "6ea29466fa9d7477c7e4b647a411597b45e6114c7f512b7e830ff7bfa4114643",
+              "kind": "match_winner",
+              "line": null,
+              "market_id": "7058818",
+              "outcomes": {
+                "Magic": {
+                  "book_source_utc": "2026-11-29T22:30:13.456000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "7247ac10b44852c3a7909703be097ea3d71055892a6a445d48fe9774250e031b"
+                },
+                "Pistons": {
+                  "book_source_utc": "2026-11-29T22:30:13.456000+00:00",
+                  "has_ask": true,
+                  "has_bid": true,
+                  "matching_rows": 1,
+                  "noncrossed_bid_and_ask": true,
+                  "token_sha256": "296fc4529bc9ab10b5b5c3f1cb297f70b67b534c1b0c22577bd579a8c9558117"
+                }
+              },
+              "token_set_sha256": "23250f3a57db2e3ff34d118dc6bc5f3ab95ceeca65418a9e2568009e1d087e3c"
+            }
+          ],
+          "counted_contracts": 1,
+          "counted_tokens": 2,
+          "gamma_receipts": [
+            {
+              "event_id": "1392369",
+              "game_id": "20024183",
+              "raw_sha256": "74c755209579153638ad02f69bf8a1dca9963cbf35b305351014ced5ec3e9c7b",
+              "receipt_sha256": "6ea29466fa9d7477c7e4b647a411597b45e6114c7f512b7e830ff7bfa4114643",
+              "received_utc": "2026-11-29T22:30:11.828884+00:00",
+              "requested_utc": "2026-11-29T22:30:09.724047+00:00"
+            }
+          ],
+          "received_utc": "2026-11-29T22:30:13.652149+00:00",
+          "registered_gaps": [],
+          "request_tokens_sha256": "416bf8d74cc593086912f044051986501676a4ab71e2ed13e82e54e4e8a000dd",
+          "requested_utc": "2026-11-29T22:30:13.199617+00:00"
+        },
+        "lineup": {
+          "applicable": false,
+          "archived_receipt": false
+        }
+      }
+    }
+  },
+  "hashing": {
+    "condition_sha256": "SHA256 lowercase condition ID, UTF-8, no terminator",
+    "token_set_sha256": "SHA256 lexicographically sorted token strings, compact UTF-8 JSON array",
+    "token_sha256": "SHA256 literal UTF-8 token ID, no terminator"
+  },
+  "scope": "Only the preselected two fixtures; no prices, sizes, ladders, full token IDs or raw Gamma or CLOB responses.",
+  "sealed_sample": "docs/paper-sim/research/fx63-20261130/w48-originals-sample.json",
+  "sealed_sample_sha256": "7a832849f46360c8be73218b0b33e51ad11c198a81eb3bb9760439d2c009121f"
+}
