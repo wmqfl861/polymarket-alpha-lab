@@ -79,5 +79,7 @@ Alpha 在 12 月 1 日 13:29 UTC 有 70,432 份研究快照、963 个封存窗�
 
 ## 证据位置
 
+- 首批元数据核对回执保存在 `docs/paper-sim/research/shared-sports-pilot-20261201/`。英超和 NBA 的 Gamma/CLOB 批次只读摘要、合同缺侧和跨项目身份缺口见 `alpha-two-fixture-source-summary.json`，原样摘要 SHA-256 为 `a350ca228fdaabae68925afd173af8ef3890f87b78490e7141aa9e5a12c3ce57`。
+
 - `polymarket861` 的维护 Codex 通过 Herdr 提供并二次确认，2026-12-01 15:37 UTC 读回。该项目主要依据为提交 `1be86d1` 的 `docs/five-leagues-0.5/LEAGUES-AND-SOURCES.md`、`docs/football-11-plan/OPERATIONS.md`、`docs/nba-plan/SOURCE-ACCEPTANCE.md`、`docs/SPORTS-MARKET-ODDS.md` 和 `src/polymarket861/sports_odds_quotes.py`。英超固定版本由其核对 `docs/five-leagues-0.5/evidence/history.json` 与归档原件。
 - Alpha 依据提交 `d4510599` 的 `AGENTS.md`、`database/papersim/migrations/20261115000100_papersim_v2_core.sql`，以及 `docs/paper-sim/research/full-review-20261201/` 下的 `capacity-week49.json`、`book-results.md`、`fx74/receipt.json` 和 `runtime-466f13f2/calendar-after-natural-run.json`。这些文件分别记录存储边界、原件结构、计量基础与同批盘口、暂停证据。
