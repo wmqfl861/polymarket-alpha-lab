@@ -1,0 +1,28 @@
+{
+  "business_outputs_observed": [
+    "european_research",
+    "operating_market_windows"
+  ],
+  "codes": {
+    "european_research": 0,
+    "operating_market_windows": 0
+  },
+  "command_exit_codes": {
+    "european_research": 0,
+    "operating_market_windows": 0
+  },
+  "deployed_main_commit": "15aaf2e689f1ca302da6fd20a1253e6429c948be",
+  "exit_code": 0,
+  "failures": {},
+  "finished_utc": "2026-12-01T02:28:10+00:00",
+  "gaps": {
+    "bel1": [],
+    "nor": [],
+    "por": [],
+    "scop": [],
+    "tur": []
+  },
+  "result": "success",
+  "started_utc": "2026-12-01T02:28:08+00:00",
+  "triggered_utc": "2026-12-01T02:28:08+00:00"
+}
