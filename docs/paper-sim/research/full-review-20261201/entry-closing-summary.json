@@ -1,0 +1,53 @@
+{
+  "as_of_utc": "2026-12-01T11:37:00+00:00",
+  "registration": "afb28e2c0a09836a8b812bd7feb34bbe6b20d018",
+  "frozen_prototype": {
+    "entries": 71,
+    "covered": 22,
+    "coverage": 0.30985915492957744,
+    "assessment": "无法评估",
+    "status_counts": {
+      "ledger_records_wrong_event_or_contract": 3,
+      "measured": 22,
+      "no_single_game_kickoff": 18,
+      "no_verified_later_two_sided_quote": 28
+    },
+    "signed_clv_per_share": {
+      "n": 22,
+      "mean": -0.007109090909090909,
+      "interval_95": [
+        -0.0112,
+        -0.006250000000000001
+      ],
+      "blocks": 3,
+      "valid_draws": 4000,
+      "seed": 13
+    }
+  },
+  "cny_small_stake": {
+    "entries": 11,
+    "covered": 11,
+    "coverage": 1.0,
+    "assessment": "可评估",
+    "status_counts": {
+      "measured": 11
+    },
+    "signed_clv_per_share": {
+      "n": 11,
+      "mean": -0.009063636363636364,
+      "interval_95": null,
+      "blocks": 1,
+      "valid_draws": 0,
+      "seed": 13
+    }
+  },
+  "prototype_source_inventory": {
+    "files": 2103,
+    "bytes": 7554652094,
+    "decisions_sha256": "33614121151bdcd27ab3aeec8fd581f1f3eaa479b118f726ba764fdf05db0526",
+    "resolutions_sha256": "2df24707459991421b6fc14dfe192e7c938ecbd85117d50580331a8bd116ea40"
+  },
+  "unit": "closing midpoint minus booked purchase price per share",
+  "rows_file": "entry-closing-rows.json.gz",
+  "rows_file_sha256": "ed27776c33b14a5d0000b6aac2dbb6a2d39d63ae7407b23fa085ab856514e0eb"
+}
