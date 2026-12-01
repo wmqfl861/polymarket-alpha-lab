@@ -1,6 +1,6 @@
-# 04 给本地 agent 的提示词（2026-12-01 完整审核）
+# 04 给本地 agent 的提示词（2026-12-01 完整审核，更正版）
 
-下面"提示词正文"一节可以整段转发给本地 agent。它写下了交付提交号和清单校验值，所以这个文件不在清单的覆盖范围内，放在交付提交之后的下一个提交里。
+下面"提示词正文"一节可以整段转发给本地 agent。它写下了更正后的交付提交号和清单校验值，所以这个文件不在清单的覆盖范围内，放在更正后的交付提交之后的下一个提交里。第一版的提示词（固定到第一版交付提交 `95242fb31764234a1a25093eebf6544eeec243df`）不要再用。
 
 两段脚本和那条推送命令在临时克隆里各测过正常和异常的情况。分支推送之后，审计方再把两段脚本原样对 GitHub 跑一遍，结果写在给 owner 的回复里；那条推送命令只对临时仓库测过，审计方不对 GitHub 的 `main` 执行它。
 
@@ -15,10 +15,12 @@
 开着 4 条 P2、3 条 P3：
 
 - 赛历来源一旦返回 401、403、429 或者一张网页，五联赛研究会写一条暂停记录，而这条记录用的存储接口"一个键只封存一次"，写下之后清不掉也盖不掉；周表和使用说明里都没有这件事（R13-1）。
-- 策略的前提是"模型和市场不一致时对的是模型"，到今天没有证据支持它，这次回测也没有检验它：回放的不是现役模型，也没有回放入场规则。审计方在你们公布的逐场文件上补算：给定收盘价后模型的系数是负的；照抄闸门的净优势算式选出的押注，规则自称每份赚 8.6 美分，实际每份亏 4 到 5 美分（R13-2）。这是探索性的补算，用的是收盘赔率和研究公式，不是对现役策略的结论；现役模型是不是这样，要靠回放来回答。
+- 策略的前提是"模型和市场不一致时对的是模型"，到今天没有证据支持它，这次回测也没有检验它：回放的不是现役模型，也没有回放入场规则。审计方补算了两份数据。你们公布的英超逐场文件（研究公式，收盘赔率）：给定收盘价后模型的系数是负的；照抄闸门的净优势算式选出的押注，规则自称每份赚 8.6 美分，实际亏 4 到 5 美分。你们 11-19 公布的七联赛对照（现役十变体，Polymarket 开球前 60 分钟的价格，369／370 场）：胜平负上现役模型明显不如市场，大小球分不出；同样的算式选出 196 和 125 笔，规则自称 9.8 和 8.3 美分，实际 +0.4 和 −1.3，区间很宽（R13-2）。这些是探索性的补算；现役模型到底有没有市场没有的信息，要靠大样本的回放来回答。
 - 仓库内的扫描在真实取价里入场数全部是 0，它认不出现在盘面上结果标签为 Over／Under 的大小球合约；M2 并跑仍是 0/7（R13-3）。
 - 苏超新闻摘录 360 字，首日存量 36 处关键词命中有 16 处在摘录之外；正式窗口 12-07 00:00 UTC 开启，这件事等我定（R13-4）。
 - 三条 P3：清理记录缺"清了什么"和我的原话（R13-5）；M2 影子库是临时启动的，正式并跑用哪个实例等我定（R13-6）；同一套入场门槛两个文件各算一遍，评估时要分开统计（R13-7）。
+
+这个包在发布当天更正过一次（改了两处说错的地方，补了现役模型那一项计算，见 `README.md` 的更正记录）。下面的固定值指向更正后的交付提交。
 
 仍然不要求计划、复审、PR 或 CI。每一步只说要成立的事实，和拿什么证明它成立。
 
@@ -53,18 +55,18 @@
 | 仓库 | `https://github.com/wmqfl861/polymarket-alpha-lab`（命令里写完整地址，不依赖本地 `origin` 指向哪里） |
 | 交付分支 | `handoff/full-review-2026-12-01` |
 | 被审核的提交 | `e27f6ce6577a2598a1b401859b426e7c87b1b5fe` |
-| 交付提交 | `95242fb31764234a1a25093eebf6544eeec243df` |
-| 交付目录 | `docs/handoffs/2026-12-01-full-review/`，在交付提交上是 37 个文件，git 树对象 `f30f6a56e3161f9f2921aee44cd712cb094f7292` |
-| 清单 | 该目录下的 `MANIFEST.sha256`：4841 字节，36 行，SHA-256 `d784e970d5ce298ef96015360c58085b097dafb141111bb517257d7035b5ebec` |
+| 交付提交 | `3fa47ec29947ab2a0fd015e869751812cefcefe4` |
+| 交付目录 | `docs/handoffs/2026-12-01-full-review/`，在交付提交上是 40 个文件，git 树对象 `755d09d200e5d7a0b10cb34ef254ccca88f9a1de` |
+| 清单 | 该目录下的 `MANIFEST.sha256`：5141 字节，38 行，SHA-256 `e3fb7300ce367e3ba9e071263e3dfa557985c29171bff8a9e9f99d1ea81ff537` |
 
-交付分支上有两个提交：交付提交，后面跟着一个只加这份提示词的提交。
+交付分支上有四个提交：第一版的交付提交和它的提示词提交，更正后的交付提交（上表固定的就是它），最后是一个只换这份提示词的提交。
 
 把下面的命令保存成仓库之外的一个脚本文件，在仓库检出的根目录用 `bash` 运行。它只读取，不改动任何东西；任何一步不符都会以非零状态退出，这时停下来把输出报告给我，不要继续，也不要换别的来源代替。校验读的是 git 对象而不是工作区文件，所以不受换行符转换的影响。
 
 ```bash
 set -euo pipefail
 REPO=https://github.com/wmqfl861/polymarket-alpha-lab.git
-DELIVERY=95242fb31764234a1a25093eebf6544eeec243df
+DELIVERY=3fa47ec29947ab2a0fd015e869751812cefcefe4
 BASE=e27f6ce6577a2598a1b401859b426e7c87b1b5fe
 DIR=docs/handoffs/2026-12-01-full-review
 
@@ -82,14 +84,14 @@ test "$(git diff --name-only "$DELIVERY" FETCH_HEAD)" = "$DIR/04-local-agent-pro
   || { echo "STOP: unexpected changes after the delivery commit"; exit 1; }
 
 # 3. pinned tree, file count and manifest
-test "$(git rev-parse "$DELIVERY:$DIR")" = "f30f6a56e3161f9f2921aee44cd712cb094f7292" \
+test "$(git rev-parse "$DELIVERY:$DIR")" = "755d09d200e5d7a0b10cb34ef254ccca88f9a1de" \
   || { echo "STOP: directory tree mismatch"; exit 1; }
-test "$(git ls-tree -r --name-only "$DELIVERY" -- "$DIR" | wc -l)" -eq 37 \
+test "$(git ls-tree -r --name-only "$DELIVERY" -- "$DIR" | wc -l)" -eq 40 \
   || { echo "STOP: file count mismatch"; exit 1; }
-test "$(git cat-file blob "$DELIVERY:$DIR/MANIFEST.sha256" | wc -c)" -eq 4841 \
+test "$(git cat-file blob "$DELIVERY:$DIR/MANIFEST.sha256" | wc -c)" -eq 5141 \
   || { echo "STOP: manifest size mismatch"; exit 1; }
 test "$(git cat-file blob "$DELIVERY:$DIR/MANIFEST.sha256" | sha256sum | cut -d' ' -f1)" \
-  = "d784e970d5ce298ef96015360c58085b097dafb141111bb517257d7035b5ebec" \
+  = "e3fb7300ce367e3ba9e071263e3dfa557985c29171bff8a9e9f99d1ea81ff537" \
   || { echo "STOP: manifest hash mismatch"; exit 1; }
 
 # 4. every file listed in the manifest matches its hash
@@ -100,7 +102,7 @@ done
 echo "handoff package verified: $DELIVERY"
 ```
 
-预期的最后一行输出是 `handoff package verified: 95242fb31764234a1a25093eebf6544eeec243df`。
+预期的最后一行输出是 `handoff package verified: 3fa47ec29947ab2a0fd015e869751812cefcefe4`。
 
 ### 4. 允许与禁止
 
@@ -155,7 +157,7 @@ echo "handoff package verified: $DELIVERY"
 ```bash
 set -euo pipefail
 REPO=https://github.com/wmqfl861/polymarket-alpha-lab.git
-DELIVERY=95242fb31764234a1a25093eebf6544eeec243df
+DELIVERY=3fa47ec29947ab2a0fd015e869751812cefcefe4
 DIR=docs/handoffs/2026-12-01-full-review
 WORK=integrate/full-review-2026-12-01
 
@@ -194,7 +196,7 @@ git push https://github.com/wmqfl861/polymarket-alpha-lab.git integrate/full-rev
 
 **步骤 1：阅读**
 
-按顺序读 `docs/handoffs/2026-12-01-full-review/` 下的 `README.md`、`01-review-report.md`、`02-remediation-and-next-steps.md`、`03-optimization-report.md`。测试的原始输出在 `evidence/offline_suite_results.txt`。审计方的四个核对和分析程序在 `evidence/` 下，只用标准库，只读 git 对象，可以直接复跑：`independent_epl_replay_check.py`、`epl_strategy_diagnostics.py`、`opt16_summary_check.py`、`project_inventory.py`。
+按顺序读 `docs/handoffs/2026-12-01-full-review/` 下的 `README.md`、`01-review-report.md`、`02-remediation-and-next-steps.md`、`03-optimization-report.md`。测试的原始输出在 `evidence/offline_suite_results.txt`。审计方的五个核对和分析程序在 `evidence/` 下，只用标准库，只读 git 对象，可以直接复跑：`independent_epl_replay_check.py`、`epl_strategy_diagnostics.py`、`production_model_vs_polymarket.py`、`opt16_summary_check.py`、`project_inventory.py`。
 
 **步骤 2：把要我定的事一次列给我**
 
@@ -225,7 +227,7 @@ OD-AW、OD-AX，我答复了就把原话带时间记入 `DELIVERY_PLAN.md`，照
 
 **步骤 4：阶段一，对账，把两张表补进回测和周评**
 
-两张表的算法见 `03-optimization-report.md` 第 2.2 和 2.4 节，审计方的实现在 `evidence/epl_strategy_diagnostics.py`。
+两张表的算法见 `03-optimization-report.md` 第 2.2、2.4 和 2.8 节，审计方的实现在 `evidence/epl_strategy_diagnostics.py` 和 `evidence/production_model_vs_polymarket.py`。
 
 - 信息表：把市场概率和模型概率的对数一起放进条件回归解释赛果，报模型的系数和按开球周整块重抽的区间。
 - 兑现表：按现行闸门的净优势算式选出押注，报笔数、规则自称的净优势、实际净收益及区间；按门槛、按买入价分段各一张。
@@ -234,7 +236,7 @@ OD-AW、OD-AX，我答复了就把原话带时间记入 `DELIVERY_PLAN.md`，照
 
 1. OPT-17a：你们的工具对已公布的英超 `predictions.json.gz` 算出这两张表，闸门算式取自 `gates` 模块的常量和函数，不另抄一份。和审计方对上：照抄算式（买入价取收盘概率加半美分、体育费率、净优势至少 5 美分、买入价在 0.10 到 0.92 之间）的笔数是 342 和 420；自称 +8.56、+8.59；实际 −4.12、−4.90（每份美分）；联合检验的点估计 −0.14、−0.24。区间因种子不同允许小差异，写明种子。对不上就把差在哪一步告诉我，这本身是有用的结果。
 2. OPT-17b：对开发集 v2（1,186 场有 Bet365 收盘价）上的候选公式算同样两张表。先登记口径（样本、门槛、成本假设、重抽方式），后计算。
-3. OPT-17c：对已有的"Polymarket 开球前 30 分钟"样本和此后封存的同批订单簿算兑现表，买入价用当时卖盘的真实价格和项目的手续费函数；写明多少场有完整可成交的订单簿。先登记，后计算。
+3. OPT-17c：两件事。第一，对 11-19 那份七联赛对照（`docs/paper-sim/research/league-admission-20261119/europe-football/comparison-inputs.json.gz`）算这两张表，和审计方对上：笔数 196 和 125；自称 +9.81、+8.34；实际 +0.37、−1.29（每份美分）；给定市场后现役模型系数的点估计 +0.05、+0.19。这份数据是现成的，不用等。第二，对此后封存的同批订单簿做同样的事，买入价用当时卖盘的真实价格和项目的手续费函数；写明多少场有完整可成交的订单簿；先登记，后计算。
 4. OPT-17d：每个队列的每周评估输出里有这两张表；人民币小额层和仓库内扫描分开统计。附一条用构造数据验证两张表数字的测试。
 
 第 1、4 项在 M4 开始计时之前成立。
@@ -287,7 +289,7 @@ OD-AW、OD-AX，我答复了就把原话带时间记入 `DELIVERY_PLAN.md`，照
 - 合并有冲突：停下来报告，不要强行解决。
 - 推送被拒绝：照步骤 0 第 3 条重做，不要强推。
 - 来源方返回的是 401、403、429，或者不是数据而是一张拦截页：马上告诉我。这是"还用不用这个来源"的问题，由我定；不要换办法绕，不要自己去找替代来源接上，也不要手工改库恢复。
-- 步骤 4 第 1 项和审计方对不上：不要去凑数字。把你们的口径、每一步的中间数和审计方程序的对应位置列出来，告诉我差在哪里。
+- 步骤 4 第 1 项或第 3 项的对账和审计方对不上：不要去凑数字。把你们的口径、每一步的中间数和审计方程序的对应位置列出来，告诉我差在哪里。
 - 来源文件里没有步骤 5、6 说的那几组列（收盘前的赔率、射门、让分盘）：照实写没有，相关的那一小项不做，其余照做。
 - 补取历史 xG 时来源方拒绝或者限流：停下，告诉我。不要换来源，不要为数据花钱。
 - 回放的结果对现役模型不利：照实报告。不要为此改模型、改闸门、改样本范围，也不要重新跑到"好一点"为止；登记过的口径只算一次。
@@ -305,7 +307,7 @@ OD-AW、OD-AX，我答复了就把原话带时间记入 `DELIVERY_PLAN.md`，照
 1. 步骤 0 的结果：校验脚本的最后一行，合并提交号。
 2. 步骤 2 的五条，以及我的答复原话在库里的位置；没有另外答复的，写明登记的位置。
 3. FX-72：回归测试的名字和结果；使用说明里的位置；一行暂停状态输出的样例。如果换了版：两套全量的汇总，跑在同一个 `main` 提交上，各写提交号、Python 和 pytest 的版本、通过、跳过、失败、错误各多少、退出码、开始和结束的时间；现场运行提交的读回。审计方会自己再跑一遍离线的那部分来对数字。
-4. 阶段一：对账的六个数（两个笔数、两个自称、两个实际）和两个系数；OPT-17b、17c 的登记提交号、GitHub 收到的时间和结果文件；周评输出的样例。
+4. 阶段一：英超和七联赛两份对账各自的六个数（两个笔数、两个自称、两个实际）和两个系数；OPT-17b 和 17c 第二件事的登记提交号、GitHub 收到的时间和结果文件；周评输出的样例。
 5. 阶段二：数据清单；登记提交号和 GitHub 收到的时间；四样结果和逐场文件的位置；按两条线读出的结论。
 6. 阶段三：三项各自的登记提交号和结果文件；OPT-19a 的差值分布；OPT-19b 差值为正的次数和金额；OPT-20 的均值、区间和覆盖率。
 7. FX-74：真实取价的回执；两条测试的名字和结果。
