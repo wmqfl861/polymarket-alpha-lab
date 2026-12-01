@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 
 from polymarket_alpha_lab.papersim import crypto_model, fotmob, pipeline, prepare, prepare_inputs as inputs
-from polymarket_alpha_lab.papersim import queue_policy, snapshots, store, store_psycopg as pg, xg
+from polymarket_alpha_lab.papersim import named_soccer_total, queue_policy, snapshots, store, store_psycopg as pg, xg
 from polymarket_alpha_lab.papersim.adapters import contracts, polymarket, prices, sports, understat
 from polymarket_alpha_lab.papersim.d1compare import acquire, journal, operations
 from polymarket_alpha_lab.papersim.optimize.provider import scan_prefix_of
@@ -91,7 +91,8 @@ def _domestic_league(tags):
 
 
 def _soccer_scope(tag, event):
-    return _domestic_league({tag} | {item.get("slug") for item in event.get("tags") or [] if isinstance(item, dict)})
+    return _domestic_league({tag} | {item["slug"].lower() for item in event.get("tags") or []
+                                    if isinstance(item, dict) and isinstance(item.get("slug"), str)})
 
 
 def _soccer_proposition(event, question, kind):
@@ -167,7 +168,12 @@ def _targets(config, manifest, entries):
     )
     for market, event, body, tag, sighting in _page_rows(manifest, entries):
         identity = market["condition_id"]
-        if market["binding_status"] != "explicit_yes_no":
+        named = None
+        if domestic_totals and market["binding_status"] == "unresolved_outcomes":
+            named = named_soccer_total.bind(event, body)
+            if named and sorted((named.over, named.under)) != market["book_tokens"]:
+                named = None
+        if market["binding_status"] != "explicit_yes_no" and named is None:
             observation = {**sighting, "condition_id": identity, "reason_code": market["binding_status"]}
             if domestic_totals and market["binding_status"] == "unresolved_outcomes":
                 source_market = _unbound_soccer_total(tag, event, body)
@@ -187,13 +193,13 @@ def _targets(config, manifest, entries):
         for queue in queues:
             prefix, _ = scan_prefix_of(queue.lineage)
             kind = _queue_kind(queue, prefix)
-            if kind is None or event_id is None or end is None:
+            if kind is None or event_id is None or end is None or (named and kind != "total"):
                 continue
             if prefix == "crypto" and (category == "crypto" or tag in {"crypto", "bitcoin", "ethereum"}):
                 proposition = _crypto_proposition(body, kind)
                 boundary = end
             elif prefix == "club-soccer" and (category == "sports" or _soccer_scope(tag, event)):
-                proposition = _soccer_proposition(event, body.get("question", ""), kind)
+                proposition = ("over", "under", named.line) if named else _soccer_proposition(event, body.get("question", ""), kind)
                 try:
                     boundary = prepare._utc(body.get("gameStartTime"))
                 except prepare.PreparationError:
@@ -286,7 +292,7 @@ class _Capture:
         return ({"candles": candles, "spot": spot[0], "window_start": start, "window_end": end}
                 if spot else None)
 
-    def _soccer_sources(self, event, target, fixture_sources):
+    def _soccer_sources(self, event, target, fixture_sources, named=None):
         league = _soccer_scope(target["tag_slug"], event)
         if league is None:
             return None
@@ -331,7 +337,8 @@ class _Capture:
             if row["isResult"] or inputs._soccer_fixture_time(row["datetime"]) != kickoff:
                 continue
             home, away = row["h"]["title"], row["a"]["title"]
-            if title in (f"{home} versus {away}", f"{home} vs. {away}", f"{home} vs {away}"):
+            named_match = named is not None and named.matches_teams(home, away)
+            if title in (f"{home} versus {away}", f"{home} vs. {away}", f"{home} vs {away}") or named_match:
                 sources = {"provider": provider, "league": league, "season": season, "fixture_id": str(row["id"]),
                            "home_team_id": str(row["h"]["id"]), "away_team_id": str(row["a"]["id"]),
                            "projection_binding": None, "responses": sequences}
@@ -365,7 +372,8 @@ class _Capture:
                     crypto_sources[key] = self._crypto_sources(*key)
                 self.target_sources[condition] = crypto_sources[key]
             elif kind in inputs._SOCCER_TYPES:
-                self.target_sources[condition] = self._soccer_sources(event, target, soccer_sources)
+                self.target_sources[condition] = self._soccer_sources(
+                    event, target, soccer_sources, named_soccer_total.bind(event, body))
 
     def seal(self, conn, scope, batch_sha, manifest, entries):
         existing = pg.read_command_run_event(conn, self.operation_key, 1, "SUCCEEDED")

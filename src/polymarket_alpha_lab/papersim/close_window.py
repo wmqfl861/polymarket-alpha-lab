@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from . import capture, pipeline, prepare, prepare_inputs, snapshots, store, store_psycopg
+from . import capture, named_soccer_total, pipeline, prepare, prepare_inputs, snapshots, store, store_psycopg
 from .d1compare import acquire, journal, operations
 from .. import replay
 
@@ -10,7 +10,8 @@ from .. import replay
 def _market_boundary(view, candidate, request):
     market = view.markets.get(candidate["condition_id"])
     field = "endDate" if request.market_kind in pipeline.CRYPTO_KINDS else "gameStartTime"
-    if market is None or market["binding_status"] != "explicit_yes_no":
+    named_pair = market and market["binding_status"] == "unresolved_outcomes" and request.market_kind == "total"
+    if market is None or (market["binding_status"] != "explicit_yes_no" and not named_pair):
         raise capture.CaptureError("close_window_market_unverified")
     sides = {candidate["yes_token_id"]: "yes", candidate["no_token_id"]: "no"}
     saved = candidate["event_start_at"]
@@ -24,6 +25,11 @@ def _market_boundary(view, candidate, request):
         if match is None:
             raise capture.CaptureError("close_window_market_unverified")
         row, raw = match
+        if named_pair:
+            named = named_soccer_total.bind(view.event(sequence, path), raw)
+            if named is None or (named.over, named.under) != (candidate["yes_token_id"], candidate["no_token_id"]):
+                raise capture.CaptureError("close_window_market_unverified")
+            sides = {named.over: "over", named.under: "under"}
         if (row["condition_id"] != candidate["condition_id"] or row["market_id"] != request.market_id
                 or row["slug"] != candidate["market_slug"] or journal.gamma_outcomes_by_token(row) != sides
                 or raw.get("question") != request.question):

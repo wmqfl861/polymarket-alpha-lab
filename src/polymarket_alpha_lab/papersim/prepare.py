@@ -5,13 +5,14 @@ from __future__ import annotations
 import json
 import math
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, timedelta
 
 from polymarket_alpha_lab import replay
-from polymarket_alpha_lab.papersim import crypto_model, gates, pipeline, soccer_model
+from polymarket_alpha_lab.papersim import crypto_model, gates, named_soccer_total, pipeline, soccer_model
 from polymarket_alpha_lab.papersim.adapters import contracts, polymarket, prices
 from polymarket_alpha_lab.papersim.d1compare import acquire, journal, packbuild
+from polymarket_alpha_lab.papersim.football_evidence import public_data as soccer_feed
 from polymarket_alpha_lab.papersim.optimize.families.crypto import CRYPTO_GBM, DATA_CONTRACT, CryptoFamilyHistory
 from polymarket_alpha_lab.papersim.optimize.families.soccer_frozen import SOCCER_FROZEN
 from polymarket_alpha_lab.papersim.optimize.provider import LineageSpecs
@@ -208,6 +209,7 @@ class _Capture:
     markets: dict[str, dict]
     books: dict[tuple[str, str], dict]
     pages: dict[int, dict]
+    events: dict[int, list] = field(default_factory=dict)
 
     def page(self, sequence: int) -> dict:
         if sequence not in self.pages:
@@ -221,7 +223,12 @@ class _Capture:
                 body = raw[int(event_index)]["markets"][int(market_index)]
                 locations[row["path"]] = (row, body)
             self.pages[sequence] = locations
+            self.events[sequence] = raw
         return self.pages[sequence]
+
+    def event(self, sequence: int, path: str) -> dict:
+        self.page(sequence)
+        return self.events[sequence][int(path.split("/")[1])]
 
 
 def _capture_view(batch_sha256: str, manifest: dict,
@@ -267,7 +274,8 @@ def _gamma_market(capture: _Capture, target: MarketTarget, citations: list[dict]
     if not matches:
         raise _Excluded("papersim_prepare_market_tag_unavailable")
     matches.sort(key=lambda pair: (pair[0].entry.utc_fetched_at, pair[0].row["sequence"], pair[1]), reverse=True)
-    if found["binding_status"] != "explicit_yes_no":
+    named_pair = found["binding_status"] == "unresolved_outcomes" and target.plan.market_kind == "total"
+    if found["binding_status"] != "explicit_yes_no" and not named_pair:
         citations.extend(response.citation(path=path) for response, path in matches)
         raise _Excluded(found["binding_status"])
     eligible = [(response, path) for response, path in matches if response.eligible(capture.start, capture.cutoff)]
@@ -275,19 +283,30 @@ def _gamma_market(capture: _Capture, target: MarketTarget, citations: list[dict]
         citations.extend(response.citation(path=path) for response, path in matches)
         raise _Excluded("papersim_prepare_market_after_cutoff")
     appearances = []
+    first_named = None
     for response, path in eligible:
         try:
             row, payload = capture.page(response.row["sequence"])[path]
         except (KeyError, journal.JournalError) as error:
             raise PreparationError("papersim_prepare_gamma_location_invalid") from error
         observed_sides = journal.gamma_outcomes_by_token(row)
+        expected_sides = {token: side.lower() for side, token in found["side_tokens"].items()}
+        if named_pair:
+            event = capture.event(response.row["sequence"], path)
+            named = named_soccer_total.bind(event, payload)
+            if (named is None or sorted((named.over, named.under)) != found["book_tokens"]
+                    or (first_named is not None and named != first_named)):
+                raise _Excluded("papersim_prepare_soccer_contract_terms_unproved")
+            first_named = named
+            expected_sides = {named.over: "over", named.under: "under"}
+            normalized = named_soccer_total.binary_view(payload, named)
+        else:
+            normalized = payload
         if (row["condition_id"] != target.condition_id or row["market_id"] != found["market_id"]
-                or row["slug"] != found["slug"] or observed_sides != {
-                    token: side.lower() for side, token in found["side_tokens"].items()
-                }):
+                or row["slug"] != found["slug"] or observed_sides != expected_sides):
             raise PreparationError("papersim_prepare_gamma_identity_mismatch")
-        appearances.append((response, row, payload))
-    response, row, payload = appearances[0]
+        appearances.append((response, row, payload, normalized))
+    response, row, payload, normalized = appearances[0]
     citations.append(response.citation(path=row["path"], tag_slug=target.tag_slug, event_id=row["event_id"]))
     if (not target.terms_sha256 or any(item[1]["terms_sha256"] != target.terms_sha256 for item in appearances)):
         raise _Excluded("papersim_prepare_market_terms_mismatch")
@@ -295,9 +314,14 @@ def _gamma_market(capture: _Capture, target: MarketTarget, citations: list[dict]
     if (any(item[1]["event_id"] != event_id for item in appearances)
             or target.plan.gamma_event_id not in (None, event_id)):
         raise _Excluded("papersim_prepare_event_identity_mismatch")
-    market, refusal = acquire._parse_gamma_market(payload, response.entry.utc_fetched_at)
+    market, refusal = acquire._parse_gamma_market(normalized, response.entry.utc_fetched_at)
     if market is None or refusal is not None:
         raise _Excluded(refusal or "papersim_prepare_market_terms_unavailable")
+    if named_pair:
+        rate = soccer_feed._fee_rate(payload)
+        if rate is None or (market.fee_rate_bps is not None and market.fee_rate_bps != rate * 10_000):
+            raise _Excluded("papersim_prepare_soccer_fee_unverified")
+        market = replace(market, fee_rate_bps=rate * 10_000)
     tokens = {"YES": market.yes_token_id, "NO": market.no_token_id}
     if target.plan.buy_token not in (None, tokens[target.buy_side]):
         raise _Excluded("papersim_prepare_buy_token_mismatch")

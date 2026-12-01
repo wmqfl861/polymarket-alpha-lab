@@ -22,7 +22,7 @@ from types import MappingProxyType
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
 from polymarket_alpha_lab.papersim import capture, fotmob, gates, league_strength, pipeline, prepare, queue_policy, scan
-from polymarket_alpha_lab.papersim import snapshots, store, store_psycopg, xg
+from polymarket_alpha_lab.papersim import named_soccer_total, snapshots, store, store_psycopg, xg
 from polymarket_alpha_lab.papersim.adapters import contracts, polymarket, prices, understat
 from polymarket_alpha_lab.papersim.d1compare import acquire, journal, operations, packbuild
 from polymarket_alpha_lab.papersim.optimize.families import crypto, soccer_frozen
@@ -841,6 +841,15 @@ def _soccer_clubs(sources: dict, snapshot: dict, fixtures: dict, kickoff: dateti
 def _soccer_terms(target: dict, market: polymarket.PolymarketMarket, event: dict, raw: dict,
                   home: str, away: str) -> tuple[float | None, str | None]:
     """Match a literal binary regulation proposition to the frozen constructor."""
+    named = named_soccer_total.bind(event, raw)
+    if named is not None:
+        if not named.matches_teams(home, away):
+            raise prepare._Excluded("papersim_prepare_soccer_fixture_terms_unproved")
+        _require(target["market_kind"] == "total" and _exact_number(target["line"]) == _exact_number(named.line),
+                 "papersim_prepare_soccer_line_conflict")
+        _require(target["model_side"] == ("over" if target["buy_side"] == "YES" else "under"),
+                 "papersim_prepare_soccer_side_conflict")
+        return float(named.line), None
     fixture = f"{home} versus {away}"
     if event.get("title") not in (fixture, f"{home} vs. {away}", f"{home} vs {away}"):
         raise prepare._Excluded("papersim_prepare_soccer_fixture_terms_unproved")
@@ -1126,7 +1135,7 @@ def _resolve_target(connection, target: dict, selection: prepare.MarketTarget, q
     _require(market.slug == target["slug"] and event_id == target["gamma_event_id"]
              and market.end_at == _utc(target["expires_at"]), "papersim_prepare_target_identity_conflict")
     event = _find_event(view, event_cache, citations[-1])
-    tags = {item["slug"] for item in event.get("tags") or ()
+    tags = {item["slug"].lower() for item in event.get("tags") or ()
             if type(item) is dict and _text(item.get("slug"))}
     if {"nba", "basketball"}.intersection(tags | {selection.tag_slug}) or queue.lineage.startswith("nba/"):
         raise prepare._Excluded("papersim_prepare_market_kind_unsupported")
@@ -1175,7 +1184,7 @@ def _resolve_target(connection, target: dict, selection: prepare.MarketTarget, q
         materials, home, away = _soccer_materials(sources, selected, view, projection, kickoff, event, bridge)
         line, team_side = _soccer_terms(target, market, event, raw, home, away)
         materials = replace(materials, team_side=team_side)
-        fee_category = "sports" if market.category in ("sports", "Sports") else None
+        fee_category = "sports" if market.category in ("sports", "Sports") or named_soccer_total.bind(event, raw) else None
         plan = replace(plan, fixture=event["title"], home=home, away=away, league=materials.home_league,
                        line=line, fee_category=fee_category)
         _require(target["news"] is None, "papersim_prepare_soccer_news_binding_invalid")
