@@ -1,6 +1,9 @@
 """Preserve source evidence for observed regulation totals that cannot bind to a position."""
 
 from dataclasses import replace
+import gzip
+import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -50,10 +53,24 @@ def test_unbound_domestic_total_retains_its_source_terms_and_tag(outcomes):
     assert (row["sequence"], row["path"]) == (1, "/0/markets/0")
 
 
+def test_archived_coventry_total_with_uppercase_epl_tag():
+    source = Path(__file__).resolve().parents[1] / "docs/paper-sim/research/handicap-markets-20261130/gamma-epl.json.gz"
+    with gzip.open(source) as stream:
+        event = json.load(stream)
+    market, = [m for m in event["markets"] if m["id"] == "7292559"]
+    observation = coverage(event=event, market=market, tag="epl")
+    assert observation["source_market"] == {
+        "league": "EPL", "line": "2.5", "market_kind": "total", "outcomes": ["Over", "Under"],
+        "period": "regulation_plus_stoppage", "split_payout_mentioned": True,
+    }
+
+
 @pytest.mark.parametrize("overrides", [
     {"event": {"tags": []}}, {"event": {"tags": [{"slug": []}]}},
     {"event": {"tags": [{"slug": "bundesliga"}, {"slug": "champions-league"}]}},
     {"event": {"tags": [{"slug": "bundesliga"}, {"slug": "epl"}]}}, {"tag": "epl"},
+    {"event": {"tags": [{"slug": "EPL"}, {"slug": "UCL"}]}, "tag": "epl"},
+    {"event": {"tags": [{"slug": "EPL"}, {"slug": "Bundesliga"}]}, "tag": "soccer"},
     {"event": {"title": "Away vs. Home - More Markets"}},
     {"market": {"sportsMarketType": "total_corners"}}, {"market": {"sportsMarketType": "first_half_totals"}},
     {"market": {"sportsMarketType": "soccer_team_totals"}}, {"market": {"line": 1.5}},

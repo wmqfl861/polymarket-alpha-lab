@@ -83,12 +83,15 @@ def _queue_kind(queue, prefix):
                  and (lineage_kind or queue.market_type) in (kind, alias)), None)
 
 
-def _soccer_scope(tag, event):
-    tags = {tag} | {item.get("slug") for item in event.get("tags") or [] if isinstance(item, dict)}
+def _domestic_league(tags):
     if tags & inputs._SOCCER_CROSS_TAGS:
         return None
     eligible = [league for league, names in inputs._SOCCER_TAGS.items() if tags & names]
     return eligible[0] if len(eligible) == 1 else None
+
+
+def _soccer_scope(tag, event):
+    return _domestic_league({tag} | {item.get("slug") for item in event.get("tags") or [] if isinstance(item, dict)})
 
 
 def _soccer_proposition(event, question, kind):
@@ -123,7 +126,8 @@ def _unbound_soccer_total(tag, event, body):
     if not isinstance(tags, list) or not all(
             isinstance(item, dict) and isinstance(item.get("slug"), str) for item in tags):
         return None
-    league = _soccer_scope(None, event)
+    # Gamma also returns uppercase league and cup slugs on named-outcome totals.
+    league = _domestic_league({item["slug"].lower() for item in tags if item["slug"].isascii()})
     if league is None or (tag != "soccer" and tag not in inputs._SOCCER_TAGS[league]):
         return None
     outcomes = journal._gamma_array(body.get("outcomes"))

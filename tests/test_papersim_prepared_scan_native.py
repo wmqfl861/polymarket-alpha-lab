@@ -271,7 +271,7 @@ def _capture_setup(project, name, *, news=True, rules=True, cash=None, tag="cryp
                     "question": "Home vs. Away: O/U 2.5",
                     "description": ("If the match is cancelled, it will resolve 50-50. This market refers only to "
                                     "the outcome within the first 90 minutes of regular play plus stoppage time.")}]
-        extras["event_tags"] = [{"slug": tag}]
+        extras["event_tags"] = [{"slug": tag.upper()}]
     raw = _d1_json_path(directory, "capture-fixture.json", {**extras,
         "tag": tag, "title": title, "markets": markets, "books": books,
         "overreturn_gamma_page": overreturn_gamma_page,
