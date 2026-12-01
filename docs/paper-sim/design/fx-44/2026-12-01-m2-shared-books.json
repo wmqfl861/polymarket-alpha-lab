@@ -1,0 +1,175 @@
+{
+  "earlier_research": {
+    "archive_manifest_sha256": "cf5f4cfb25388ab86d84bfdf334300dc4c24b8a5c82f5842886dafaac9d306f2",
+    "b1_operation": "fx44-research-epl-20261201T0442-b1",
+    "batch_sha256": "ffb618a74027eb848396803c5c60c97f8eb7672f1fa9c2e127876a0c10cc8825",
+    "business_rows": {
+      "candidates": 0,
+      "cash_events": 0,
+      "entries": 0
+    },
+    "child_started": false,
+    "coverage_with_preparation": {
+      "a1_empty_proven": false,
+      "automatic_decisions": 0,
+      "book_age_passed_count": 141,
+      "book_age_stale_count": 59,
+      "book_age_unassessed_count": 0,
+      "book_readback_verified_count": 200,
+      "book_target_count": 200,
+      "duplicate_request_url_count": 0,
+      "expected_comparison_field_count": null,
+      "final_adoption_known": 0,
+      "final_adoption_unknown_lower_bound": 406,
+      "fresh_two_sided_book_count": 123,
+      "gamma_pages_seen": 13,
+      "incomplete_gamma_tags": [
+        "epl"
+      ],
+      "known_comparison_fields": 0,
+      "market_observation_count": 406,
+      "missing_or_unusable_gamma_sequences": [],
+      "observed_distinct_condition_ids": 406,
+      "observed_market_lower_bound": 406,
+      "request_count": 213,
+      "response_count": 213,
+      "unseen_a1_market_count": null,
+      "unseen_frozen_market_count": null
+    },
+    "day_credit": 0,
+    "decision_as_of": "2026-12-01T04:43:08.132481+00:00",
+    "formal_slots_by_receipt_time": 0,
+    "policy_registered_at": "2026-12-01T04:36:06.857735+00:00",
+    "preparation": {
+      "book_age_policy": {
+        "max_receipt_age_seconds": 60,
+        "max_source_age_seconds": 300
+      },
+      "config_sha256": "c307b9c3addd5ad45689f5420583867224481f2ab9daff0ed9d39b05a4849335",
+      "input_event_key": "cre|papersim:prepare-inputs:v1:17344e937b018c1cd83fd7bb82e8dbb8dc590613f2ea00d0de41df555cb391c1|1|SUCCEEDED",
+      "input_set_sha256": "73e42000cd413d47b1fe340d7f3c5d650e6c88c7c5b83373a50c201326f1682f",
+      "policy_interval_sha256": "14e50ff9bd2b5e860fbbb8f4375bd02e2c6c63c1014271e70a15eadd3219186d",
+      "queues": [
+        "fx44-epl-research"
+      ],
+      "team": "fx44-clob-research"
+    },
+    "remaining_with_preparation": [
+      "frozen_execution_capability_unproved",
+      "registered_comparison_scope_missing",
+      "frozen_gamma_pagination_limit_100",
+      "espn-soccer-schedule",
+      "understat-xg",
+      "fotmob-xg",
+      "soccer-kappa",
+      "a1_gamma_coverage_incomplete"
+    ],
+    "scan_at": "2026-12-01T04:51:03.922175+00:00",
+    "scan_commit": "15aaf2e689f1ca302da6fd20a1253e6429c948be",
+    "scan_id": 1,
+    "scope": {
+      "gamma_page_size": 1,
+      "tag_slugs": [
+        "epl"
+      ],
+      "window_end": "2026-12-01T04:47:00+00:00",
+      "window_start": "2026-12-01T04:42:00+00:00"
+    },
+    "stored_denominator_sha256": "1ae2c8b276bac6de90ada3ff2ecc0ec5510a81583c182c7319648adc957f017b",
+    "stored_preflight_at": "2026-12-01T04:43:42.437251+00:00",
+    "stored_preflight_bound_preparation": false,
+    "stored_preflight_receipt_sha256": "7c1ccabe687574d771206067759b32b39b2be9edc7cfeec774eb3f8697fc81d1",
+    "stored_preflight_status": "incomplete",
+    "stored_readback": {
+      "archive": "verified",
+      "capture": "verified"
+    }
+  },
+  "engineering_shadow": {
+    "archive_manifest_sha256": "cf5f4cfb25388ab86d84bfdf334300dc4c24b8a5c82f5842886dafaac9d306f2",
+    "b1_operation": "m2-d1-engineering-epl-20261201T083916-b1",
+    "batch_sha256": "213c60f5195575faf7f9c9be36f63308635b9cafd1a30378b3010d37e3441c48",
+    "business_rows": {
+      "candidates": 0,
+      "cash_events": 0,
+      "entries": 0
+    },
+    "child_started": false,
+    "coverage_with_preparation": {
+      "a1_empty_proven": false,
+      "automatic_decisions": 0,
+      "book_age_passed_count": 143,
+      "book_age_stale_count": 57,
+      "book_age_unassessed_count": 0,
+      "book_readback_verified_count": 200,
+      "book_target_count": 200,
+      "duplicate_request_url_count": 0,
+      "expected_comparison_field_count": null,
+      "final_adoption_known": 0,
+      "final_adoption_unknown_lower_bound": 406,
+      "fresh_two_sided_book_count": 125,
+      "gamma_pages_seen": 13,
+      "incomplete_gamma_tags": [
+        "epl"
+      ],
+      "known_comparison_fields": 0,
+      "market_observation_count": 406,
+      "missing_or_unusable_gamma_sequences": [],
+      "observed_distinct_condition_ids": 406,
+      "observed_market_lower_bound": 406,
+      "request_count": 213,
+      "response_count": 213,
+      "unseen_a1_market_count": null,
+      "unseen_frozen_market_count": null
+    },
+    "day_credit": 0,
+    "decision_as_of": "2026-12-01T08:40:24.101109+00:00",
+    "formal_slots_by_receipt_time": 0,
+    "policy_registered_at": "2026-12-01T08:38:48.198806+00:00",
+    "preparation": {
+      "book_age_policy": {
+        "max_receipt_age_seconds": 60,
+        "max_source_age_seconds": 300
+      },
+      "config_sha256": "32038fffc57c6de408fcf03142b54a68a71991c72a6e8e8fd7d0a755e62dfee4",
+      "input_event_key": "cre|papersim:prepare-inputs:v1:27c6e0a0c8495281136675c071740f1db657c7f3f50381dc5311cb7687158b68|1|SUCCEEDED",
+      "input_set_sha256": "b730ad0ebdd10c0ccf3fa171264dd9c17fd787e05dc86636b9a9a25792ecf663",
+      "policy_interval_sha256": "11188cb49787af8d46e5eb61941e64d9331bf0816c6fbf02247b6a0fb1a1c3e4",
+      "queues": [
+        "epl-total"
+      ],
+      "team": "m2-d1-engineering"
+    },
+    "remaining_with_preparation": [
+      "frozen_execution_capability_unproved",
+      "registered_comparison_scope_missing",
+      "frozen_gamma_pagination_limit_100",
+      "espn-soccer-schedule",
+      "understat-xg",
+      "fotmob-xg",
+      "soccer-kappa",
+      "a1_gamma_coverage_incomplete"
+    ],
+    "scan_at": "2026-12-01T08:47:12.406054+00:00",
+    "scan_commit": "afb71113097f02ca9dded6ebf3e65913bc974485",
+    "scan_id": 1,
+    "scope": {
+      "gamma_page_size": 1,
+      "tag_slugs": [
+        "epl"
+      ],
+      "window_end": "2026-12-01T08:45:16+00:00",
+      "window_start": "2026-12-01T08:39:16+00:00"
+    },
+    "stored_denominator_sha256": "064f434382eeac2b68971776acc806e13da7b378a57dc94a14101003d87aebd0",
+    "stored_preflight_at": "2026-12-01T08:47:23.326033+00:00",
+    "stored_preflight_bound_preparation": true,
+    "stored_preflight_receipt_sha256": "64dbdc34e2a1575728bc08a4656a0c8ca8e8bcd4cde28280a7f2ce6b2d3c9079",
+    "stored_preflight_status": "incomplete",
+    "stored_readback": {
+      "archive": "verified",
+      "capture": "verified",
+      "preparation": "verified"
+    }
+  }
+}
