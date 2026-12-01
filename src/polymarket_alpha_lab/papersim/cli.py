@@ -897,6 +897,14 @@ def _cmd_evaluate(args) -> int:
     from polymarket_alpha_lab.papersim import evaluation
 
     try:
+        if args.week_start is not None:
+            from .strategy_weekly import managed_week
+            if not args.managed:
+                raise ValueError("weekly evaluation requires the managed B1 and registered sports instances")
+            start = datetime.datetime.combine(args.week_start, datetime.time.min, tzinfo=datetime.timezone.utc)
+            until = min(start + datetime.timedelta(weeks=1), datetime.datetime.now(datetime.timezone.utc))
+            print(json.dumps(managed_week(Path(args.repo_root), start, until), sort_keys=True, allow_nan=False))
+            return 0
         if args.json_input is not None:
             candidates = _evaluation_candidates_from_json(Path(args.json_input))
         else:
@@ -2713,6 +2721,8 @@ def _build_parser() -> argparse.ArgumentParser:
             "Read-only: no order, account or credential surface."
         ),
     )
+    evaluate_parser.add_argument("--week-start", type=datetime.date.fromisoformat,
+                                 help="UTC Monday for weekly repository and small-CNY strategy tables")
     evaluate_parser.add_argument(
         "--pnl-basis", choices=("recorded", "recomputed"), default="recorded",
         help="gross-PnL basis for ROI metrics (default: recorded; store reads "

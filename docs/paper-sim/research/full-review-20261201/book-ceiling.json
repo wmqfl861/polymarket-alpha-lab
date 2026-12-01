@@ -1,0 +1,291 @@
+{
+  "by_league_window": {
+    "lal/closing": {
+      "both_primary_and_secondary_ask": 1,
+      "both_primary_complete": 1,
+      "difference_5_50_95_per_share": [
+        -0.13207213645409838,
+        -0.020674298472276455,
+        -0.007385142879367393
+      ],
+      "measured_directions": 39,
+      "measured_windows": 1,
+      "positive_average_difference_per_share": null,
+      "positive_directions": 0,
+      "positive_range_per_share": null,
+      "positive_visible_ask_usd_sum": 0,
+      "windows": 1,
+      "with_secondary_ask": 1
+    },
+    "lal/forward": {
+      "both_primary_and_secondary_ask": 1,
+      "both_primary_complete": 1,
+      "difference_5_50_95_per_share": [
+        -0.05174719848278457,
+        -0.02158777931616334,
+        -0.00903314156615494
+      ],
+      "measured_directions": 38,
+      "measured_windows": 1,
+      "positive_average_difference_per_share": null,
+      "positive_directions": 0,
+      "positive_range_per_share": null,
+      "positive_visible_ask_usd_sum": 0,
+      "windows": 1,
+      "with_secondary_ask": 1
+    },
+    "lal/lineup": {
+      "both_primary_and_secondary_ask": 1,
+      "both_primary_complete": 1,
+      "difference_5_50_95_per_share": [
+        -0.10576018240919821,
+        -0.021758636871334128,
+        -0.00903314156615494
+      ],
+      "measured_directions": 38,
+      "measured_windows": 1,
+      "positive_average_difference_per_share": null,
+      "positive_directions": 0,
+      "positive_range_per_share": null,
+      "positive_visible_ask_usd_sum": 0,
+      "windows": 1,
+      "with_secondary_ask": 1
+    },
+    "nor/closing": {
+      "both_primary_and_secondary_ask": 0,
+      "both_primary_complete": 1,
+      "difference_5_50_95_per_share": null,
+      "measured_directions": 0,
+      "measured_windows": 0,
+      "positive_average_difference_per_share": null,
+      "positive_directions": 0,
+      "positive_range_per_share": null,
+      "positive_visible_ask_usd_sum": 0,
+      "windows": 1,
+      "with_secondary_ask": 0
+    },
+    "nor/forward": {
+      "both_primary_and_secondary_ask": 0,
+      "both_primary_complete": 1,
+      "difference_5_50_95_per_share": null,
+      "measured_directions": 0,
+      "measured_windows": 0,
+      "positive_average_difference_per_share": null,
+      "positive_directions": 0,
+      "positive_range_per_share": null,
+      "positive_visible_ask_usd_sum": 0,
+      "windows": 1,
+      "with_secondary_ask": 0
+    },
+    "nor/lineup": {
+      "both_primary_and_secondary_ask": 0,
+      "both_primary_complete": 1,
+      "difference_5_50_95_per_share": null,
+      "measured_directions": 0,
+      "measured_windows": 0,
+      "positive_average_difference_per_share": null,
+      "positive_directions": 0,
+      "positive_range_per_share": null,
+      "positive_visible_ask_usd_sum": 0,
+      "windows": 1,
+      "with_secondary_ask": 0
+    },
+    "por/closing": {
+      "both_primary_and_secondary_ask": 0,
+      "both_primary_complete": 2,
+      "difference_5_50_95_per_share": null,
+      "measured_directions": 0,
+      "measured_windows": 0,
+      "positive_average_difference_per_share": null,
+      "positive_directions": 0,
+      "positive_range_per_share": null,
+      "positive_visible_ask_usd_sum": 0,
+      "windows": 2,
+      "with_secondary_ask": 0
+    },
+    "por/forward": {
+      "both_primary_and_secondary_ask": 0,
+      "both_primary_complete": 2,
+      "difference_5_50_95_per_share": null,
+      "measured_directions": 0,
+      "measured_windows": 0,
+      "positive_average_difference_per_share": null,
+      "positive_directions": 0,
+      "positive_range_per_share": null,
+      "positive_visible_ask_usd_sum": 0,
+      "windows": 2,
+      "with_secondary_ask": 0
+    },
+    "por/lineup": {
+      "both_primary_and_secondary_ask": 0,
+      "both_primary_complete": 2,
+      "difference_5_50_95_per_share": null,
+      "measured_directions": 0,
+      "measured_windows": 0,
+      "positive_average_difference_per_share": null,
+      "positive_directions": 0,
+      "positive_range_per_share": null,
+      "positive_visible_ask_usd_sum": 0,
+      "windows": 2,
+      "with_secondary_ask": 0
+    },
+    "sea/closing": {
+      "both_primary_and_secondary_ask": 2,
+      "both_primary_complete": 2,
+      "difference_5_50_95_per_share": [
+        -0.06113441436943175,
+        -0.022397070026104932,
+        -0.008777298368822264
+      ],
+      "measured_directions": 82,
+      "measured_windows": 2,
+      "positive_average_difference_per_share": null,
+      "positive_directions": 0,
+      "positive_range_per_share": null,
+      "positive_visible_ask_usd_sum": 0,
+      "windows": 2,
+      "with_secondary_ask": 2
+    },
+    "sea/forward": {
+      "both_primary_and_secondary_ask": 2,
+      "both_primary_complete": 2,
+      "difference_5_50_95_per_share": [
+        -0.054191187162375344,
+        -0.022932718531277776,
+        -0.010021920965244596
+      ],
+      "measured_directions": 80,
+      "measured_windows": 2,
+      "positive_average_difference_per_share": 0.001518508921869553,
+      "positive_directions": 1,
+      "positive_range_per_share": [
+        0.001518508921869553,
+        0.001518508921869553
+      ],
+      "positive_visible_ask_usd_sum": 4270.916,
+      "windows": 2,
+      "with_secondary_ask": 2
+    },
+    "sea/lineup": {
+      "both_primary_and_secondary_ask": 2,
+      "both_primary_complete": 2,
+      "difference_5_50_95_per_share": [
+        -0.04877607398746008,
+        -0.023209777799457428,
+        -0.008824817715679632
+      ],
+      "measured_directions": 75,
+      "measured_windows": 2,
+      "positive_average_difference_per_share": null,
+      "positive_directions": 0,
+      "positive_range_per_share": null,
+      "positive_visible_ask_usd_sum": 0,
+      "windows": 2,
+      "with_secondary_ask": 2
+    },
+    "tur/closing": {
+      "both_primary_and_secondary_ask": 0,
+      "both_primary_complete": 2,
+      "difference_5_50_95_per_share": null,
+      "measured_directions": 0,
+      "measured_windows": 0,
+      "positive_average_difference_per_share": null,
+      "positive_directions": 0,
+      "positive_range_per_share": null,
+      "positive_visible_ask_usd_sum": 0,
+      "windows": 2,
+      "with_secondary_ask": 0
+    },
+    "tur/forward": {
+      "both_primary_and_secondary_ask": 0,
+      "both_primary_complete": 2,
+      "difference_5_50_95_per_share": null,
+      "measured_directions": 0,
+      "measured_windows": 0,
+      "positive_average_difference_per_share": null,
+      "positive_directions": 0,
+      "positive_range_per_share": null,
+      "positive_visible_ask_usd_sum": 0,
+      "windows": 2,
+      "with_secondary_ask": 0
+    },
+    "tur/lineup": {
+      "both_primary_and_secondary_ask": 0,
+      "both_primary_complete": 2,
+      "difference_5_50_95_per_share": null,
+      "measured_directions": 0,
+      "measured_windows": 0,
+      "positive_average_difference_per_share": null,
+      "positive_directions": 0,
+      "positive_range_per_share": null,
+      "positive_visible_ask_usd_sum": 0,
+      "windows": 2,
+      "with_secondary_ask": 0
+    }
+  },
+  "excluded_basketball_by_league": {
+    "cbb": {
+      "fixtures": 16,
+      "windows": 31
+    },
+    "cwbb": {
+      "fixtures": 25,
+      "windows": 50
+    },
+    "nba": {
+      "fixtures": 9,
+      "windows": 18
+    }
+  },
+  "fixed_window_start": "2026-11-30T00:41:30+00:00",
+  "fixture_file_sha256": "9e12b06fff511b2522a9f7c571666cfb2d05e90422f26a4e208077d4fd6813ca",
+  "football_fixtures": 8,
+  "fx63_scope_commit": "94a046f4",
+  "opt19a_abs_error_90": 0.009146185651615,
+  "opt19a_report_sha256": "f801d5b8e3f142aced64e331364c6622e00e476d1f316303bc4821c8f418722d",
+  "overall": {
+    "both_primary_and_secondary_ask": 9,
+    "both_primary_complete": 24,
+    "difference_5_50_95_per_share": [
+      -0.054476256147651655,
+      -0.022232042960578423,
+      -0.008630695679396219
+    ],
+    "measured_directions": 352,
+    "measured_windows": 9,
+    "positive_average_difference_per_share": 0.001518508921869553,
+    "positive_directions": 1,
+    "positive_range_per_share": [
+      0.001518508921869553,
+      0.001518508921869553
+    ],
+    "positive_visible_ask_usd_sum": 4270.916,
+    "windows": 24,
+    "with_secondary_ask": 9
+  },
+  "registration": "afb28e2c0a09836a8b812bd7feb34bbe6b20d018",
+  "registration_main_received_at": "2026-12-01T11:42:48Z",
+  "sealed_through": "2026-12-01T11:37:00+00:00",
+  "supplemental_spread_batch": {
+    "book_sha256": "ab171ca52851d44f27479abcadfd6ed819b02ca4f8363c60a03963bff140b6ee",
+    "included_in_fixed_window_denominators": false,
+    "markets": [
+      {
+        "event": "epl-cov-ips-2026-12-01-more-markets",
+        "exclusion": "no_primary_in_same_request",
+        "market_id": "7292547",
+        "sides": 2,
+        "sport": "football"
+      },
+      {
+        "event": "nba-was-cha-2026-11-30",
+        "exclusion": "basketball_outside_football_conversion",
+        "market_id": "7466321",
+        "sides": 2,
+        "sport": "basketball"
+      }
+    ],
+    "received_at": "2026-11-30T06:51:17.474818+00:00"
+  },
+  "unique_fixtures_with_measurable_directions": 3
+}

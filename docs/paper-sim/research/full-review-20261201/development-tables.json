@@ -1,0 +1,149 @@
+{
+  "coverage": {
+    "bel1": {
+      "development": 312,
+      "matched": 311
+    },
+    "nor": {
+      "development": 240,
+      "matched": 0
+    },
+    "por": {
+      "development": 306,
+      "matched": 306
+    },
+    "scop": {
+      "development": 228,
+      "matched": 228
+    },
+    "tur": {
+      "development": 341,
+      "matched": 341
+    }
+  },
+  "families": {
+    "winner": {
+      "information": {
+        "blocks": 41,
+        "draws": 400,
+        "fixtures": 1186,
+        "market": {
+          "estimate": 1.1078912433039085,
+          "interval_95": [
+            0.81719797783637,
+            1.434264817282845
+          ]
+        },
+        "model": {
+          "estimate": -0.07372224424269654,
+          "interval_95": [
+            -0.39435277482351727,
+            0.2548735871006097
+          ]
+        },
+        "seed": 17,
+        "status": "estimated",
+        "valid_draws": 400
+      },
+      "realization": {
+        "bootstrap_draws": 4000,
+        "bootstrap_seed": 13,
+        "by_entry_price": [
+          {
+            "bets": 275,
+            "claimed_cents": 9.015852278000382,
+            "lower": 0.1,
+            "realized_cents": -5.834551937546932,
+            "realized_ci95_cents": [
+              -10.20360179746027,
+              -1.1152049751007378
+            ],
+            "upper": 0.3,
+            "valid_draws": 4000
+          },
+          {
+            "bets": 150,
+            "claimed_cents": 9.997913517011304,
+            "lower": 0.3,
+            "realized_cents": -5.282006142735134,
+            "realized_ci95_cents": [
+              -11.867065758052332,
+              1.9273651874985875
+            ],
+            "upper": 0.45,
+            "valid_draws": 4000
+          },
+          {
+            "bets": 41,
+            "claimed_cents": 10.13181473308328,
+            "lower": 0.45,
+            "realized_cents": 2.485368235945726,
+            "realized_ci95_cents": [
+              -14.306594022757976,
+              17.365835055284016
+            ],
+            "upper": 0.55,
+            "valid_draws": 4000
+          },
+          {
+            "bets": 21,
+            "claimed_cents": 8.721949127660086,
+            "lower": 0.55,
+            "realized_cents": 5.639466770138536,
+            "realized_ci95_cents": [
+              -16.06141809154003,
+              23.044161756465748
+            ],
+            "upper": 0.92,
+            "valid_draws": 4000
+          }
+        ],
+        "by_minimum_net_edge": {
+          "0.03": {
+            "bets": 751,
+            "claimed_cents": 7.490080700049171,
+            "realized_cents": -2.826295022917781,
+            "realized_ci95_cents": [
+              -5.5633639107764905,
+              -0.05744216734444287
+            ],
+            "valid_draws": 4000
+          },
+          "0.05": {
+            "bets": 487,
+            "claimed_cents": 9.399613428622335,
+            "realized_cents": -4.4691453888891015,
+            "realized_ci95_cents": [
+              -8.236408402739594,
+              -0.5129281418878779
+            ],
+            "valid_draws": 4000
+          },
+          "0.08": {
+            "bets": 264,
+            "claimed_cents": 11.94227016323398,
+            "realized_cents": -4.1031327602031595,
+            "realized_ci95_cents": [
+              -8.501283480603915,
+              0.5077502104280994
+            ],
+            "valid_draws": 4000
+          }
+        },
+        "primary": {
+          "bets": 487,
+          "claimed_cents": 9.399613428622335,
+          "realized_cents": -4.4691453888891015,
+          "realized_ci95_cents": [
+            -8.236408402739594,
+            -0.5129281418878779
+          ],
+          "valid_draws": 4000
+        }
+      }
+    }
+  },
+  "row_file_sha256": "99e7d0714fbcf89821e909d4a23e9ba2f9b78d83fba4f160fa5a9e2cdda5d9cd",
+  "source": "recheck-20261201/opt15-development-v2.json.gz",
+  "source_sha256": "89fb594aa06bd8db74cf20a40e49ba4bfa786dce8ef05e0ce7c2106ffdf4ffdc"
+}

@@ -1,0 +1,1025 @@
+{
+  "as_of_utc": "2026-11-30T00:00:00+00:00",
+  "layers": {
+    "repository_scan": {
+      "all": {
+        "coverage": {},
+        "information": {
+          "blocks": 0,
+          "draws": 400,
+          "fixtures": 0,
+          "market": {
+            "estimate": null,
+            "interval_95": null
+          },
+          "model": {
+            "estimate": null,
+            "interval_95": null
+          },
+          "seed": 17,
+          "status": "unidentifiable",
+          "valid_draws": 0
+        },
+        "price_basis_rows": {},
+        "realization": {
+          "bootstrap_draws": 4000,
+          "bootstrap_seed": 13,
+          "by_entry_price": [
+            {
+              "bets": 0,
+              "claimed_cents": null,
+              "lower": 0.1,
+              "realized_cents": null,
+              "realized_ci95_cents": null,
+              "upper": 0.3,
+              "valid_draws": 0
+            },
+            {
+              "bets": 0,
+              "claimed_cents": null,
+              "lower": 0.3,
+              "realized_cents": null,
+              "realized_ci95_cents": null,
+              "upper": 0.45,
+              "valid_draws": 0
+            },
+            {
+              "bets": 0,
+              "claimed_cents": null,
+              "lower": 0.45,
+              "realized_cents": null,
+              "realized_ci95_cents": null,
+              "upper": 0.55,
+              "valid_draws": 0
+            },
+            {
+              "bets": 0,
+              "claimed_cents": null,
+              "lower": 0.55,
+              "realized_cents": null,
+              "realized_ci95_cents": null,
+              "upper": 0.92,
+              "valid_draws": 0
+            }
+          ],
+          "by_minimum_net_edge": {
+            "0.03": {
+              "bets": 0,
+              "claimed_cents": null,
+              "realized_cents": null,
+              "realized_ci95_cents": null,
+              "valid_draws": 0
+            },
+            "0.05": {
+              "bets": 0,
+              "claimed_cents": null,
+              "realized_cents": null,
+              "realized_ci95_cents": null,
+              "valid_draws": 0
+            },
+            "0.08": {
+              "bets": 0,
+              "claimed_cents": null,
+              "realized_cents": null,
+              "realized_ci95_cents": null,
+              "valid_draws": 0
+            }
+          },
+          "primary": {
+            "bets": 0,
+            "claimed_cents": null,
+            "realized_cents": null,
+            "realized_ci95_cents": null,
+            "valid_draws": 0
+          }
+        },
+        "wire_verified_best_ask_realization": {
+          "bootstrap_draws": 4000,
+          "bootstrap_seed": 13,
+          "by_entry_price": [
+            {
+              "bets": 0,
+              "claimed_cents": null,
+              "lower": 0.1,
+              "realized_cents": null,
+              "realized_ci95_cents": null,
+              "upper": 0.3,
+              "valid_draws": 0
+            },
+            {
+              "bets": 0,
+              "claimed_cents": null,
+              "lower": 0.3,
+              "realized_cents": null,
+              "realized_ci95_cents": null,
+              "upper": 0.45,
+              "valid_draws": 0
+            },
+            {
+              "bets": 0,
+              "claimed_cents": null,
+              "lower": 0.45,
+              "realized_cents": null,
+              "realized_ci95_cents": null,
+              "upper": 0.55,
+              "valid_draws": 0
+            },
+            {
+              "bets": 0,
+              "claimed_cents": null,
+              "lower": 0.55,
+              "realized_cents": null,
+              "realized_ci95_cents": null,
+              "upper": 0.92,
+              "valid_draws": 0
+            }
+          ],
+          "by_minimum_net_edge": {
+            "0.03": {
+              "bets": 0,
+              "claimed_cents": null,
+              "realized_cents": null,
+              "realized_ci95_cents": null,
+              "valid_draws": 0
+            },
+            "0.05": {
+              "bets": 0,
+              "claimed_cents": null,
+              "realized_cents": null,
+              "realized_ci95_cents": null,
+              "valid_draws": 0
+            },
+            "0.08": {
+              "bets": 0,
+              "claimed_cents": null,
+              "realized_cents": null,
+              "realized_ci95_cents": null,
+              "valid_draws": 0
+            }
+          },
+          "primary": {
+            "bets": 0,
+            "claimed_cents": null,
+            "realized_cents": null,
+            "realized_ci95_cents": null,
+            "valid_draws": 0
+          }
+        }
+      },
+      "queues": {}
+    },
+    "small_cny": {
+      "all": {
+        "coverage": {
+          "missing_mid_or_binary_outcome": 10,
+          "source_rows": 11
+        },
+        "information": {
+          "blocks": 1,
+          "draws": 400,
+          "fixtures": 1,
+          "market": {
+            "estimate": null,
+            "interval_95": null
+          },
+          "model": {
+            "estimate": null,
+            "interval_95": null
+          },
+          "seed": 17,
+          "status": "unidentifiable",
+          "valid_draws": 0
+        },
+        "price_basis_rows": {
+          "legacy_booked_price": 6,
+          "reported_best_ask_without_wire": 4,
+          "wire_verified_best_ask": 1
+        },
+        "realization": {
+          "bootstrap_draws": 4000,
+          "bootstrap_seed": 13,
+          "by_entry_price": [
+            {
+              "bets": 3,
+              "claimed_cents": 15.48304877485243,
+              "lower": 0.1,
+              "realized_cents": 40.393,
+              "realized_ci95_cents": null,
+              "upper": 0.3,
+              "valid_draws": 0
+            },
+            {
+              "bets": 2,
+              "claimed_cents": 8.619628848507539,
+              "lower": 0.3,
+              "realized_cents": -35.122,
+              "realized_ci95_cents": null,
+              "upper": 0.45,
+              "valid_draws": 0
+            },
+            {
+              "bets": 2,
+              "claimed_cents": 7.325765551069165,
+              "lower": 0.45,
+              "realized_cents": -4.2450000000000045,
+              "realized_ci95_cents": null,
+              "upper": 0.55,
+              "valid_draws": 0
+            },
+            {
+              "bets": 4,
+              "claimed_cents": 6.263475645023141,
+              "lower": 0.55,
+              "realized_cents": 5.937555112499998,
+              "realized_ci95_cents": null,
+              "upper": 0.92,
+              "valid_draws": 0
+            }
+          ],
+          "by_minimum_net_edge": {
+            "0.03": {
+              "bets": 11,
+              "claimed_cents": 9.399439791254842,
+              "realized_cents": 6.017747313636363,
+              "realized_ci95_cents": null,
+              "valid_draws": 0
+            },
+            "0.05": {
+              "bets": 11,
+              "claimed_cents": 9.399439791254842,
+              "realized_cents": 6.017747313636363,
+              "realized_ci95_cents": null,
+              "valid_draws": 0
+            },
+            "0.08": {
+              "bets": 6,
+              "claimed_cents": 12.045219874976548,
+              "realized_cents": 15.948833333333333,
+              "realized_ci95_cents": null,
+              "valid_draws": 0
+            }
+          },
+          "primary": {
+            "bets": 11,
+            "claimed_cents": 9.399439791254842,
+            "realized_cents": 6.017747313636363,
+            "realized_ci95_cents": null,
+            "valid_draws": 0
+          }
+        },
+        "wire_verified_best_ask_realization": {
+          "bootstrap_draws": 4000,
+          "bootstrap_seed": 13,
+          "by_entry_price": [
+            {
+              "bets": 0,
+              "claimed_cents": null,
+              "lower": 0.1,
+              "realized_cents": null,
+              "realized_ci95_cents": null,
+              "upper": 0.3,
+              "valid_draws": 0
+            },
+            {
+              "bets": 0,
+              "claimed_cents": null,
+              "lower": 0.3,
+              "realized_cents": null,
+              "realized_ci95_cents": null,
+              "upper": 0.45,
+              "valid_draws": 0
+            },
+            {
+              "bets": 0,
+              "claimed_cents": null,
+              "lower": 0.45,
+              "realized_cents": null,
+              "realized_ci95_cents": null,
+              "upper": 0.55,
+              "valid_draws": 0
+            },
+            {
+              "bets": 1,
+              "claimed_cents": 7.348852830712406,
+              "lower": 0.55,
+              "realized_cents": 38.800000000000004,
+              "realized_ci95_cents": null,
+              "upper": 0.92,
+              "valid_draws": 0
+            }
+          ],
+          "by_minimum_net_edge": {
+            "0.03": {
+              "bets": 1,
+              "claimed_cents": 7.348852830712406,
+              "realized_cents": 38.800000000000004,
+              "realized_ci95_cents": null,
+              "valid_draws": 0
+            },
+            "0.05": {
+              "bets": 1,
+              "claimed_cents": 7.348852830712406,
+              "realized_cents": 38.800000000000004,
+              "realized_ci95_cents": null,
+              "valid_draws": 0
+            },
+            "0.08": {
+              "bets": 0,
+              "claimed_cents": null,
+              "realized_cents": null,
+              "realized_ci95_cents": null,
+              "valid_draws": 0
+            }
+          },
+          "primary": {
+            "bets": 1,
+            "claimed_cents": 7.348852830712406,
+            "realized_cents": 38.800000000000004,
+            "realized_ci95_cents": null,
+            "valid_draws": 0
+          }
+        }
+      },
+      "queues": {
+        "football/soccer-r23/btts": {
+          "coverage": {
+            "source_rows": 1
+          },
+          "information": {
+            "blocks": 1,
+            "draws": 400,
+            "fixtures": 1,
+            "market": {
+              "estimate": null,
+              "interval_95": null
+            },
+            "model": {
+              "estimate": null,
+              "interval_95": null
+            },
+            "seed": 17,
+            "status": "unidentifiable",
+            "valid_draws": 0
+          },
+          "price_basis_rows": {
+            "wire_verified_best_ask": 1
+          },
+          "realization": {
+            "bootstrap_draws": 4000,
+            "bootstrap_seed": 13,
+            "by_entry_price": [
+              {
+                "bets": 0,
+                "claimed_cents": null,
+                "lower": 0.1,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "upper": 0.3,
+                "valid_draws": 0
+              },
+              {
+                "bets": 0,
+                "claimed_cents": null,
+                "lower": 0.3,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "upper": 0.45,
+                "valid_draws": 0
+              },
+              {
+                "bets": 0,
+                "claimed_cents": null,
+                "lower": 0.45,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "upper": 0.55,
+                "valid_draws": 0
+              },
+              {
+                "bets": 1,
+                "claimed_cents": 7.348852830712406,
+                "lower": 0.55,
+                "realized_cents": 38.800000000000004,
+                "realized_ci95_cents": null,
+                "upper": 0.92,
+                "valid_draws": 0
+              }
+            ],
+            "by_minimum_net_edge": {
+              "0.03": {
+                "bets": 1,
+                "claimed_cents": 7.348852830712406,
+                "realized_cents": 38.800000000000004,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              },
+              "0.05": {
+                "bets": 1,
+                "claimed_cents": 7.348852830712406,
+                "realized_cents": 38.800000000000004,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              },
+              "0.08": {
+                "bets": 0,
+                "claimed_cents": null,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              }
+            },
+            "primary": {
+              "bets": 1,
+              "claimed_cents": 7.348852830712406,
+              "realized_cents": 38.800000000000004,
+              "realized_ci95_cents": null,
+              "valid_draws": 0
+            }
+          },
+          "wire_verified_best_ask_realization": {
+            "bootstrap_draws": 4000,
+            "bootstrap_seed": 13,
+            "by_entry_price": [
+              {
+                "bets": 0,
+                "claimed_cents": null,
+                "lower": 0.1,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "upper": 0.3,
+                "valid_draws": 0
+              },
+              {
+                "bets": 0,
+                "claimed_cents": null,
+                "lower": 0.3,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "upper": 0.45,
+                "valid_draws": 0
+              },
+              {
+                "bets": 0,
+                "claimed_cents": null,
+                "lower": 0.45,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "upper": 0.55,
+                "valid_draws": 0
+              },
+              {
+                "bets": 1,
+                "claimed_cents": 7.348852830712406,
+                "lower": 0.55,
+                "realized_cents": 38.800000000000004,
+                "realized_ci95_cents": null,
+                "upper": 0.92,
+                "valid_draws": 0
+              }
+            ],
+            "by_minimum_net_edge": {
+              "0.03": {
+                "bets": 1,
+                "claimed_cents": 7.348852830712406,
+                "realized_cents": 38.800000000000004,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              },
+              "0.05": {
+                "bets": 1,
+                "claimed_cents": 7.348852830712406,
+                "realized_cents": 38.800000000000004,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              },
+              "0.08": {
+                "bets": 0,
+                "claimed_cents": null,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              }
+            },
+            "primary": {
+              "bets": 1,
+              "claimed_cents": 7.348852830712406,
+              "realized_cents": 38.800000000000004,
+              "realized_ci95_cents": null,
+              "valid_draws": 0
+            }
+          }
+        },
+        "football/soccer-r23/match_winner": {
+          "coverage": {
+            "missing_mid_or_binary_outcome": 1,
+            "source_rows": 1
+          },
+          "information": {
+            "blocks": 0,
+            "draws": 400,
+            "fixtures": 0,
+            "market": {
+              "estimate": null,
+              "interval_95": null
+            },
+            "model": {
+              "estimate": null,
+              "interval_95": null
+            },
+            "seed": 17,
+            "status": "unidentifiable",
+            "valid_draws": 0
+          },
+          "price_basis_rows": {
+            "legacy_booked_price": 1
+          },
+          "realization": {
+            "bootstrap_draws": 4000,
+            "bootstrap_seed": 13,
+            "by_entry_price": [
+              {
+                "bets": 1,
+                "claimed_cents": 19.531501856962734,
+                "lower": 0.1,
+                "realized_cents": 73.038,
+                "realized_ci95_cents": null,
+                "upper": 0.3,
+                "valid_draws": 0
+              },
+              {
+                "bets": 0,
+                "claimed_cents": null,
+                "lower": 0.3,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "upper": 0.45,
+                "valid_draws": 0
+              },
+              {
+                "bets": 0,
+                "claimed_cents": null,
+                "lower": 0.45,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "upper": 0.55,
+                "valid_draws": 0
+              },
+              {
+                "bets": 0,
+                "claimed_cents": null,
+                "lower": 0.55,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "upper": 0.92,
+                "valid_draws": 0
+              }
+            ],
+            "by_minimum_net_edge": {
+              "0.03": {
+                "bets": 1,
+                "claimed_cents": 19.531501856962734,
+                "realized_cents": 73.038,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              },
+              "0.05": {
+                "bets": 1,
+                "claimed_cents": 19.531501856962734,
+                "realized_cents": 73.038,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              },
+              "0.08": {
+                "bets": 1,
+                "claimed_cents": 19.531501856962734,
+                "realized_cents": 73.038,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              }
+            },
+            "primary": {
+              "bets": 1,
+              "claimed_cents": 19.531501856962734,
+              "realized_cents": 73.038,
+              "realized_ci95_cents": null,
+              "valid_draws": 0
+            }
+          },
+          "wire_verified_best_ask_realization": {
+            "bootstrap_draws": 4000,
+            "bootstrap_seed": 13,
+            "by_entry_price": [
+              {
+                "bets": 0,
+                "claimed_cents": null,
+                "lower": 0.1,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "upper": 0.3,
+                "valid_draws": 0
+              },
+              {
+                "bets": 0,
+                "claimed_cents": null,
+                "lower": 0.3,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "upper": 0.45,
+                "valid_draws": 0
+              },
+              {
+                "bets": 0,
+                "claimed_cents": null,
+                "lower": 0.45,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "upper": 0.55,
+                "valid_draws": 0
+              },
+              {
+                "bets": 0,
+                "claimed_cents": null,
+                "lower": 0.55,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "upper": 0.92,
+                "valid_draws": 0
+              }
+            ],
+            "by_minimum_net_edge": {
+              "0.03": {
+                "bets": 0,
+                "claimed_cents": null,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              },
+              "0.05": {
+                "bets": 0,
+                "claimed_cents": null,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              },
+              "0.08": {
+                "bets": 0,
+                "claimed_cents": null,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              }
+            },
+            "primary": {
+              "bets": 0,
+              "claimed_cents": null,
+              "realized_cents": null,
+              "realized_ci95_cents": null,
+              "valid_draws": 0
+            }
+          }
+        },
+        "football/soccer-r23/team_total": {
+          "coverage": {
+            "missing_mid_or_binary_outcome": 5,
+            "source_rows": 5
+          },
+          "information": {
+            "blocks": 0,
+            "draws": 400,
+            "fixtures": 0,
+            "market": {
+              "estimate": null,
+              "interval_95": null
+            },
+            "model": {
+              "estimate": null,
+              "interval_95": null
+            },
+            "seed": 17,
+            "status": "unidentifiable",
+            "valid_draws": 0
+          },
+          "price_basis_rows": {
+            "legacy_booked_price": 2,
+            "reported_best_ask_without_wire": 3
+          },
+          "realization": {
+            "bootstrap_draws": 4000,
+            "bootstrap_seed": 13,
+            "by_entry_price": [
+              {
+                "bets": 1,
+                "claimed_cents": 17.862445013753465,
+                "lower": 0.1,
+                "realized_cents": -21.8295,
+                "realized_ci95_cents": null,
+                "upper": 0.3,
+                "valid_draws": 0
+              },
+              {
+                "bets": 1,
+                "claimed_cents": 8.261187283629052,
+                "lower": 0.3,
+                "realized_cents": -35.122,
+                "realized_ci95_cents": null,
+                "upper": 0.45,
+                "valid_draws": 0
+              },
+              {
+                "bets": 0,
+                "claimed_cents": null,
+                "lower": 0.45,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "upper": 0.55,
+                "valid_draws": 0
+              },
+              {
+                "bets": 3,
+                "claimed_cents": 5.901683249793386,
+                "lower": 0.55,
+                "realized_cents": -5.016593183333337,
+                "realized_ci95_cents": null,
+                "upper": 0.92,
+                "valid_draws": 0
+              }
+            ],
+            "by_minimum_net_edge": {
+              "0.03": {
+                "bets": 5,
+                "claimed_cents": 8.765736409352536,
+                "realized_cents": -14.400255910000002,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              },
+              "0.05": {
+                "bets": 5,
+                "claimed_cents": 8.765736409352536,
+                "realized_cents": -14.400255910000002,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              },
+              "0.08": {
+                "bets": 2,
+                "claimed_cents": 13.061816148691259,
+                "realized_cents": -28.475749999999998,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              }
+            },
+            "primary": {
+              "bets": 5,
+              "claimed_cents": 8.765736409352536,
+              "realized_cents": -14.400255910000002,
+              "realized_ci95_cents": null,
+              "valid_draws": 0
+            }
+          },
+          "wire_verified_best_ask_realization": {
+            "bootstrap_draws": 4000,
+            "bootstrap_seed": 13,
+            "by_entry_price": [
+              {
+                "bets": 0,
+                "claimed_cents": null,
+                "lower": 0.1,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "upper": 0.3,
+                "valid_draws": 0
+              },
+              {
+                "bets": 0,
+                "claimed_cents": null,
+                "lower": 0.3,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "upper": 0.45,
+                "valid_draws": 0
+              },
+              {
+                "bets": 0,
+                "claimed_cents": null,
+                "lower": 0.45,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "upper": 0.55,
+                "valid_draws": 0
+              },
+              {
+                "bets": 0,
+                "claimed_cents": null,
+                "lower": 0.55,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "upper": 0.92,
+                "valid_draws": 0
+              }
+            ],
+            "by_minimum_net_edge": {
+              "0.03": {
+                "bets": 0,
+                "claimed_cents": null,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              },
+              "0.05": {
+                "bets": 0,
+                "claimed_cents": null,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              },
+              "0.08": {
+                "bets": 0,
+                "claimed_cents": null,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              }
+            },
+            "primary": {
+              "bets": 0,
+              "claimed_cents": null,
+              "realized_cents": null,
+              "realized_ci95_cents": null,
+              "valid_draws": 0
+            }
+          }
+        },
+        "football/soccer-r23/total": {
+          "coverage": {
+            "missing_mid_or_binary_outcome": 4,
+            "source_rows": 4
+          },
+          "information": {
+            "blocks": 0,
+            "draws": 400,
+            "fixtures": 0,
+            "market": {
+              "estimate": null,
+              "interval_95": null
+            },
+            "model": {
+              "estimate": null,
+              "interval_95": null
+            },
+            "seed": 17,
+            "status": "unidentifiable",
+            "valid_draws": 0
+          },
+          "price_basis_rows": {
+            "legacy_booked_price": 3,
+            "reported_best_ask_without_wire": 1
+          },
+          "realization": {
+            "bootstrap_draws": 4000,
+            "bootstrap_seed": 13,
+            "by_entry_price": [
+              {
+                "bets": 1,
+                "claimed_cents": 9.05519945384109,
+                "lower": 0.1,
+                "realized_cents": 69.9705,
+                "realized_ci95_cents": null,
+                "upper": 0.3,
+                "valid_draws": 0
+              },
+              {
+                "bets": 1,
+                "claimed_cents": 8.978070413386027,
+                "lower": 0.3,
+                "realized_cents": -35.122,
+                "realized_ci95_cents": null,
+                "upper": 0.45,
+                "valid_draws": 0
+              },
+              {
+                "bets": 2,
+                "claimed_cents": 7.325765551069165,
+                "lower": 0.45,
+                "realized_cents": -4.2450000000000045,
+                "realized_ci95_cents": null,
+                "upper": 0.55,
+                "valid_draws": 0
+              },
+              {
+                "bets": 0,
+                "claimed_cents": null,
+                "lower": 0.55,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "upper": 0.92,
+                "valid_draws": 0
+              }
+            ],
+            "by_minimum_net_edge": {
+              "0.03": {
+                "bets": 4,
+                "claimed_cents": 8.171200242341362,
+                "realized_cents": 6.589624999999998,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              },
+              "0.05": {
+                "bets": 4,
+                "claimed_cents": 8.171200242341362,
+                "realized_cents": 6.589624999999998,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              },
+              "0.08": {
+                "bets": 3,
+                "claimed_cents": 8.87206169850468,
+                "realized_cents": 26.5355,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              }
+            },
+            "primary": {
+              "bets": 4,
+              "claimed_cents": 8.171200242341362,
+              "realized_cents": 6.589624999999998,
+              "realized_ci95_cents": null,
+              "valid_draws": 0
+            }
+          },
+          "wire_verified_best_ask_realization": {
+            "bootstrap_draws": 4000,
+            "bootstrap_seed": 13,
+            "by_entry_price": [
+              {
+                "bets": 0,
+                "claimed_cents": null,
+                "lower": 0.1,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "upper": 0.3,
+                "valid_draws": 0
+              },
+              {
+                "bets": 0,
+                "claimed_cents": null,
+                "lower": 0.3,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "upper": 0.45,
+                "valid_draws": 0
+              },
+              {
+                "bets": 0,
+                "claimed_cents": null,
+                "lower": 0.45,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "upper": 0.55,
+                "valid_draws": 0
+              },
+              {
+                "bets": 0,
+                "claimed_cents": null,
+                "lower": 0.55,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "upper": 0.92,
+                "valid_draws": 0
+              }
+            ],
+            "by_minimum_net_edge": {
+              "0.03": {
+                "bets": 0,
+                "claimed_cents": null,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              },
+              "0.05": {
+                "bets": 0,
+                "claimed_cents": null,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              },
+              "0.08": {
+                "bets": 0,
+                "claimed_cents": null,
+                "realized_cents": null,
+                "realized_ci95_cents": null,
+                "valid_draws": 0
+              }
+            },
+            "primary": {
+              "bets": 0,
+              "claimed_cents": null,
+              "realized_cents": null,
+              "realized_ci95_cents": null,
+              "valid_draws": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "week_start_utc": "2026-11-23T00:00:00+00:00"
+}

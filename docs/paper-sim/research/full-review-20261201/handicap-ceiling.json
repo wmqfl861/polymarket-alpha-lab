@@ -1,0 +1,12 @@
+{
+  "n": 1900,
+  "excluded_missing_by_season": {},
+  "signed_difference_5_50_95": [
+    -0.010746937556733421,
+    0.0003111909332196572,
+    0.00831685361716157
+  ],
+  "absolute_error_90": 0.009146185651615,
+  "rows_sha256": "6b1f7518c3559db684020a104c52c226e061bf98aab6caf4bab540fd630e9cf2",
+  "registration": "afb28e2c0a09836a8b812bd7feb34bbe6b20d018"
+}

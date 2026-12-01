@@ -1,0 +1,417 @@
+{
+  "excluded_basketball_by_league": {
+    "cbb": {
+      "fixtures": 16,
+      "windows": 31
+    },
+    "cwbb": {
+      "fixtures": 25,
+      "windows": 50
+    },
+    "nba": {
+      "fixtures": 9,
+      "windows": 18
+    }
+  },
+  "fixed_window_start": "2026-11-30T00:41:30+00:00",
+  "fixture_file_sha256": "9e12b06fff511b2522a9f7c571666cfb2d05e90422f26a4e208077d4fd6813ca",
+  "football_fixtures": 8,
+  "fx63_scope_commit": "94a046f4",
+  "match_winner": {
+    "by_league_window": {
+      "lal/closing": {
+        "complete_book": 1,
+        "timely_bound_model": 1,
+        "windows": 1
+      },
+      "lal/forward": {
+        "complete_book": 1,
+        "timely_bound_model": 0,
+        "windows": 1
+      },
+      "lal/lineup": {
+        "complete_book": 1,
+        "timely_bound_model": 0,
+        "windows": 1
+      },
+      "nor/closing": {
+        "complete_book": 1,
+        "timely_bound_model": 0,
+        "windows": 1
+      },
+      "nor/forward": {
+        "complete_book": 1,
+        "timely_bound_model": 0,
+        "windows": 1
+      },
+      "nor/lineup": {
+        "complete_book": 1,
+        "timely_bound_model": 0,
+        "windows": 1
+      },
+      "por/closing": {
+        "complete_book": 2,
+        "timely_bound_model": 0,
+        "windows": 2
+      },
+      "por/forward": {
+        "complete_book": 2,
+        "timely_bound_model": 0,
+        "windows": 2
+      },
+      "por/lineup": {
+        "complete_book": 2,
+        "timely_bound_model": 0,
+        "windows": 2
+      },
+      "sea/closing": {
+        "complete_book": 2,
+        "timely_bound_model": 2,
+        "windows": 2
+      },
+      "sea/forward": {
+        "complete_book": 2,
+        "timely_bound_model": 0,
+        "windows": 2
+      },
+      "sea/lineup": {
+        "complete_book": 2,
+        "timely_bound_model": 0,
+        "windows": 2
+      },
+      "tur/closing": {
+        "complete_book": 2,
+        "timely_bound_model": 0,
+        "windows": 2
+      },
+      "tur/forward": {
+        "complete_book": 2,
+        "timely_bound_model": 0,
+        "windows": 2
+      },
+      "tur/lineup": {
+        "complete_book": 2,
+        "timely_bound_model": 0,
+        "windows": 2
+      }
+    },
+    "complete_executable_book_fixtures": 8,
+    "fixtures": 8,
+    "intersection": 3,
+    "missing_complete_book": 0,
+    "missing_pre_kickoff_model": 5,
+    "missing_result": 0,
+    "missing_timely_bound_model": 5,
+    "selected_fixtures": [
+      {
+        "book_sha256": "c7574dc2008f1c205d1fc2041ac79fbe0e6e7b300d95fb4f21387005c7d24e78",
+        "fixture_id": "5868145",
+        "league": "lal",
+        "slot": "closing"
+      },
+      {
+        "book_sha256": "d6f17ce1a7494a6510c788c96b1d1b8e58bea86564c60e5270dd582d11db18e0",
+        "fixture_id": "5749761",
+        "league": "sea",
+        "slot": "closing"
+      },
+      {
+        "book_sha256": "9fbe89cec1b592b1b3dff9c71dcaf8d3e465d3f45b9d723bfd5238e38026b045",
+        "fixture_id": "5749765",
+        "league": "sea",
+        "slot": "closing"
+      }
+    ],
+    "tables": {
+      "information": {
+        "blocks": 1,
+        "draws": 400,
+        "fixtures": 3,
+        "market": {
+          "estimate": null,
+          "interval_95": null
+        },
+        "model": {
+          "estimate": null,
+          "interval_95": null
+        },
+        "seed": 17,
+        "status": "unidentifiable",
+        "valid_draws": 0
+      },
+      "realization": {
+        "bootstrap_draws": 4000,
+        "bootstrap_seed": 13,
+        "by_entry_price": [
+          {
+            "bets": 2,
+            "claimed_cents": 5.1677906714075075,
+            "lower": 0.1,
+            "realized_cents": -21.31375,
+            "realized_ci95_cents": null,
+            "upper": 0.3,
+            "valid_draws": 0
+          },
+          {
+            "bets": 0,
+            "claimed_cents": null,
+            "lower": 0.3,
+            "realized_cents": null,
+            "realized_ci95_cents": null,
+            "upper": 0.45,
+            "valid_draws": 0
+          },
+          {
+            "bets": 0,
+            "claimed_cents": null,
+            "lower": 0.45,
+            "realized_cents": null,
+            "realized_ci95_cents": null,
+            "upper": 0.55,
+            "valid_draws": 0
+          },
+          {
+            "bets": 0,
+            "claimed_cents": null,
+            "lower": 0.55,
+            "realized_cents": null,
+            "realized_ci95_cents": null,
+            "upper": 0.92,
+            "valid_draws": 0
+          }
+        ],
+        "by_minimum_net_edge": {
+          "0.03": {
+            "bets": 3,
+            "claimed_cents": 4.734844310401351,
+            "realized_cents": -30.291,
+            "realized_ci95_cents": null,
+            "valid_draws": 0
+          },
+          "0.05": {
+            "bets": 2,
+            "claimed_cents": 5.1677906714075075,
+            "realized_cents": -21.31375,
+            "realized_ci95_cents": null,
+            "valid_draws": 0
+          },
+          "0.08": {
+            "bets": 0,
+            "claimed_cents": null,
+            "realized_cents": null,
+            "realized_ci95_cents": null,
+            "valid_draws": 0
+          }
+        },
+        "primary": {
+          "bets": 2,
+          "claimed_cents": 5.1677906714075075,
+          "realized_cents": -21.31375,
+          "realized_ci95_cents": null,
+          "valid_draws": 0
+        }
+      }
+    },
+    "windows": 24
+  },
+  "registration": "afb28e2c0a09836a8b812bd7feb34bbe6b20d018",
+  "registration_main_received_at": "2026-12-01T11:42:48Z",
+  "sealed_through": "2026-12-01T11:37:00+00:00",
+  "total_2_5": {
+    "by_league_window": {
+      "lal/closing": {
+        "complete_book": 1,
+        "timely_bound_model": 1,
+        "windows": 1
+      },
+      "lal/forward": {
+        "complete_book": 1,
+        "timely_bound_model": 0,
+        "windows": 1
+      },
+      "lal/lineup": {
+        "complete_book": 1,
+        "timely_bound_model": 0,
+        "windows": 1
+      },
+      "nor/closing": {
+        "complete_book": 1,
+        "timely_bound_model": 0,
+        "windows": 1
+      },
+      "nor/forward": {
+        "complete_book": 1,
+        "timely_bound_model": 0,
+        "windows": 1
+      },
+      "nor/lineup": {
+        "complete_book": 1,
+        "timely_bound_model": 0,
+        "windows": 1
+      },
+      "por/closing": {
+        "complete_book": 2,
+        "timely_bound_model": 0,
+        "windows": 2
+      },
+      "por/forward": {
+        "complete_book": 2,
+        "timely_bound_model": 0,
+        "windows": 2
+      },
+      "por/lineup": {
+        "complete_book": 2,
+        "timely_bound_model": 0,
+        "windows": 2
+      },
+      "sea/closing": {
+        "complete_book": 2,
+        "timely_bound_model": 2,
+        "windows": 2
+      },
+      "sea/forward": {
+        "complete_book": 2,
+        "timely_bound_model": 0,
+        "windows": 2
+      },
+      "sea/lineup": {
+        "complete_book": 2,
+        "timely_bound_model": 0,
+        "windows": 2
+      },
+      "tur/closing": {
+        "complete_book": 2,
+        "timely_bound_model": 0,
+        "windows": 2
+      },
+      "tur/forward": {
+        "complete_book": 2,
+        "timely_bound_model": 0,
+        "windows": 2
+      },
+      "tur/lineup": {
+        "complete_book": 2,
+        "timely_bound_model": 0,
+        "windows": 2
+      }
+    },
+    "complete_executable_book_fixtures": 8,
+    "fixtures": 8,
+    "intersection": 3,
+    "missing_complete_book": 0,
+    "missing_pre_kickoff_model": 5,
+    "missing_result": 0,
+    "missing_timely_bound_model": 5,
+    "selected_fixtures": [
+      {
+        "book_sha256": "c7574dc2008f1c205d1fc2041ac79fbe0e6e7b300d95fb4f21387005c7d24e78",
+        "fixture_id": "5868145",
+        "league": "lal",
+        "slot": "closing"
+      },
+      {
+        "book_sha256": "d6f17ce1a7494a6510c788c96b1d1b8e58bea86564c60e5270dd582d11db18e0",
+        "fixture_id": "5749761",
+        "league": "sea",
+        "slot": "closing"
+      },
+      {
+        "book_sha256": "9fbe89cec1b592b1b3dff9c71dcaf8d3e465d3f45b9d723bfd5238e38026b045",
+        "fixture_id": "5749765",
+        "league": "sea",
+        "slot": "closing"
+      }
+    ],
+    "tables": {
+      "information": {
+        "blocks": 1,
+        "draws": 400,
+        "fixtures": 3,
+        "market": {
+          "estimate": null,
+          "interval_95": null
+        },
+        "model": {
+          "estimate": null,
+          "interval_95": null
+        },
+        "seed": 17,
+        "status": "unidentifiable",
+        "valid_draws": 0
+      },
+      "realization": {
+        "bootstrap_draws": 4000,
+        "bootstrap_seed": 13,
+        "by_entry_price": [
+          {
+            "bets": 0,
+            "claimed_cents": null,
+            "lower": 0.1,
+            "realized_cents": null,
+            "realized_ci95_cents": null,
+            "upper": 0.3,
+            "valid_draws": 0
+          },
+          {
+            "bets": 0,
+            "claimed_cents": null,
+            "lower": 0.3,
+            "realized_cents": null,
+            "realized_ci95_cents": null,
+            "upper": 0.45,
+            "valid_draws": 0
+          },
+          {
+            "bets": 0,
+            "claimed_cents": null,
+            "lower": 0.45,
+            "realized_cents": null,
+            "realized_ci95_cents": null,
+            "upper": 0.55,
+            "valid_draws": 0
+          },
+          {
+            "bets": 0,
+            "claimed_cents": null,
+            "lower": 0.55,
+            "realized_cents": null,
+            "realized_ci95_cents": null,
+            "upper": 0.92,
+            "valid_draws": 0
+          }
+        ],
+        "by_minimum_net_edge": {
+          "0.03": {
+            "bets": 1,
+            "claimed_cents": 3.7453388537550523,
+            "realized_cents": -55.242000000000004,
+            "realized_ci95_cents": null,
+            "valid_draws": 0
+          },
+          "0.05": {
+            "bets": 0,
+            "claimed_cents": null,
+            "realized_cents": null,
+            "realized_ci95_cents": null,
+            "valid_draws": 0
+          },
+          "0.08": {
+            "bets": 0,
+            "claimed_cents": null,
+            "realized_cents": null,
+            "realized_ci95_cents": null,
+            "valid_draws": 0
+          }
+        },
+        "primary": {
+          "bets": 0,
+          "claimed_cents": null,
+          "realized_cents": null,
+          "realized_ci95_cents": null,
+          "valid_draws": 0
+        }
+      }
+    },
+    "windows": 24
+  }
+}
