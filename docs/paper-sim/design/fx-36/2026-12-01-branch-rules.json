@@ -1,0 +1,60 @@
+{
+  "observed_at_utc": "2026-12-01T04:14:35+00:00",
+  "source": "GitHub REST API",
+  "repository": "wmqfl861/polymarket-alpha-lab",
+  "ruleset": {
+    "id": 28447768,
+    "name": "Protect main and retained handoff branches",
+    "target": "branch",
+    "enforcement": "active",
+    "created_at": "2026-12-01T04:12:44.335Z"
+  },
+  "ref_name_conditions": {
+    "exclude": [],
+    "include": [
+      "refs/heads/main",
+      "refs/heads/handoff/**/*"
+    ]
+  },
+  "rule_types": [
+    "deletion",
+    "non_fast_forward"
+  ],
+  "bypass_actors": [],
+  "main": {
+    "protected": true,
+    "effective_rules": [
+      "deletion",
+      "non_fast_forward"
+    ]
+  },
+  "retained_handoff_branches": {
+    "checked": 35,
+    "with_both_rules": 35,
+    "review_branch": "handoff/recheck-review-2026-12-01",
+    "review_branch_effective_rules": [
+      "deletion",
+      "non_fast_forward"
+    ]
+  },
+  "additional_effective_rule_checks": {
+    "uncreated_nested_name": "handoff/od-m-readback/nested/example",
+    "nested_effective_rules": [
+      "deletion",
+      "non_fast_forward"
+    ],
+    "out_of_scope_existing_branch": "archive/fx18-pr-a-rel",
+    "out_of_scope_effective_rules": []
+  },
+  "public_unauthenticated_get": {
+    "main_branch_http": 200,
+    "main_protected": true,
+    "main_effective_rules_http": 200,
+    "review_branch_effective_rules_http": 200,
+    "both_returned_ruleset_id": 28447768,
+    "both_returned_types": [
+      "deletion",
+      "non_fast_forward"
+    ]
+  }
+}
