@@ -15,7 +15,7 @@
 在现场策略允许文件脚本且已有 DBA 认证的 PowerShell 会话中，也可以使用下面的入口自动生成导出目录。脚本使用现场已经授权的 PostgreSQL 管理身份。只检查身份和原件时可追加 `-CheckOnly`。如果数据库管理员角色名与 Windows 用户名不同，可追加 `-DatabaseRole` 和现场角色名。程序按 Windows 服务配置和数据库自行报告的数据目录确认实例。进入数据库之前就校验发布方四个文件的固定摘要。已有同名异物、非预期权限或输入冲突会终止操作。
 
 ```powershell
-& 'D:\Projects\polymarket\shared-sports-pilot\center-v2\Initialize-Pilot-v2.ps1'
+& 'D:\Projects\polymarket\shared-sports-pilot\center-v2\Initialize-Pilot-f84e65bf.ps1'
 ```
 
 脚本建立专属表空间和逻辑库，使用四个无登录角色分别担任对象所有者、来源发布者和两项目的读者。发布时切换到发布组，再送一次相同观测并检查批次号。随后分别以两个读者角色调用受限视图，将实际读出的英超原件与 Alpha 格式清单写进新的导出目录。成功时控制台返回批次、目录名、正文与清单的 SHA-256；最后写入该目录的 `complete.json`。中途退出可以重跑。尚未标明归属的同名对象须由 DBA 核实。通过授权角色从读口读取，和两个项目各自的业务进程实际收到数据，是两项独立的事实。[SQL 接口细节](sql-operations.md)

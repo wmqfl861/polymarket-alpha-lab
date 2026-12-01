@@ -21,6 +21,58 @@ function BytesDigest([byte[]]$data) {
     try {return [BitConverter]::ToString($sha.ComputeHash($data)).Replace('-','').ToLowerInvariant()}
     finally {$sha.Dispose()}
 }
+function Resolve-ServiceSid([string]$Account) {
+    $name = $Account.Trim()
+    switch -Regex ($name) {
+        '^(?:NT AUTHORITY\\)?(?:LocalSystem|SYSTEM)$' {return [Security.Principal.SecurityIdentifier]::new('S-1-5-18')}
+        '^(?:NT AUTHORITY\\)?Local ?Service$' {return [Security.Principal.SecurityIdentifier]::new('S-1-5-19')}
+        '^(?:NT AUTHORITY\\)?Network ?Service$' {return [Security.Principal.SecurityIdentifier]::new('S-1-5-20')}
+    }
+    if ($name.StartsWith('.\')) {$name = $env:COMPUTERNAME + $name.Substring(1)}
+    try {return [Security.Principal.NTAccount]::new($name).Translate([Security.Principal.SecurityIdentifier])}
+    catch {throw 'PostgreSQL service account could not be resolved for the new tablespace ACL.'}
+}
+function Read-CenterTime($Value) {
+    if ($Value -isnot [string] -or $Value -cnotmatch '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,7})?(?:Z|[+-]\d{2}:\d{2})$') {
+        throw 'Missing or invalid center timestamp in the reader manifest.'
+    }
+    return [DateTimeOffset]::Parse($Value, [Globalization.CultureInfo]::InvariantCulture)
+}
+function Read-PilotExport($Envelope, [string]$Role, [string]$ExpectedSha, [int]$ExpectedBytes, [Text.Encoding]$Encoding) {
+    if ($Envelope.body_b64 -isnot [string] -or $Envelope.manifest_b64 -isnot [string]) {
+        throw "$Role export is missing encoded payload or manifest bytes."
+    }
+    $bodyBytes = [Convert]::FromBase64String($Envelope.body_b64)
+    $manifestBytes = [Convert]::FromBase64String($Envelope.manifest_b64)
+    $manifest = $Encoding.GetString($manifestBytes) | ConvertFrom-Json
+    $digest = BytesDigest $bodyBytes
+    if ($digest -cne $ExpectedSha -or $bodyBytes.Length -ne $ExpectedBytes -or
+        -not [object]::Equals($manifest.sha256, $digest) -or -not [object]::Equals($manifest.bytes, $bodyBytes.Length)) {
+        throw "$Role payload or manifest differs from the registered bytes."
+    }
+    $received = Read-CenterTime $manifest.center_received_at
+    $read = Read-CenterTime $manifest.center_read_at
+    if ($read -lt $received) {throw "$Role center read precedes receipt."}
+    return [PSCustomObject]@{BodyBytes=$bodyBytes;ManifestBytes=$manifestBytes;Manifest=$manifest}
+}
+function Assert-SamePublication($Alpha, $Peer, [string]$ExpectedPublicationId, [string]$ExpectedReceiptId) {
+    # Each read has its own statement_timestamp(). The publication fields describe one stable batch.
+    $fields = @('publication_id','publisher_project','publisher_receipt_id','source_family','season','path','license',
+        'upstream_commit','sha256','bytes','source_published_at','publisher_received_at','center_received_at',
+        'supersedes_publication_id')
+    foreach ($field in $fields) {
+        $left = $Alpha.Manifest.PSObject.Properties[$field]
+        $right = $Peer.Manifest.PSObject.Properties[$field]
+        if ($null -eq $left -or $null -eq $right -or $left.Name -cne $field -or $right.Name -cne $field -or
+            -not [object]::Equals($left.Value, $right.Value)) {
+            throw "Independent reader manifests disagree or omit required field: $field"
+        }
+    }
+    if (-not [object]::Equals($Alpha.Manifest.publication_id, $ExpectedPublicationId) -or
+        -not [object]::Equals($Alpha.Manifest.publisher_receipt_id, $ExpectedReceiptId)) {
+        throw 'Independent reader manifests do not match the registered observation.'
+    }
+}
 function Invoke-Sql([string]$phase, [string]$database, [string[]]$options, [string]$inputLine) {
     $clientArgs = @('-X','-w','-qAt','-h','localhost','-p',$pgPort,'-d',$database,'-v','ON_ERROR_STOP=1') + $options
     if ($DatabaseRole) {$clientArgs = @('-U',$DatabaseRole) + $clientArgs}
@@ -83,25 +135,9 @@ if (!$profile.ts) {
     $null = [IO.Directory]::CreateDirectory($tablespace)
     Assert-PlainDirectory $tablespace
     if (@(Get-ChildItem -LiteralPath $tablespace -Force).Count -ne 0) {throw 'New tablespace directory must be empty.'}
-    $account = [string]$service.StartName
-    $accountLeaf = if ($account.Contains('\')) {$account.Substring($account.LastIndexOf('\') + 1)} else {$account}
-    switch ($accountLeaf.Replace(' ','').ToLowerInvariant()) {
-        'localsystem' { $account = 'NT AUTHORITY\SYSTEM'; break }
-        'networkservice' { $account = 'NT AUTHORITY\NETWORK SERVICE'; break }
-        'localservice' { $account = 'NT AUTHORITY\LOCAL SERVICE'; break }
-    }
-    if ($account.StartsWith('.\')) {$account = $env:COMPUTERNAME + $account.Substring(1)}
-    try {
-        # Resolve ordinary names through NTAccount. Constructing a
-        # SecurityIdentifier directly only accepts SID strings and rejects
-        # custom service accounts.
-        $ntAccount = New-Object System.Security.Principal.NTAccount($account)
-        $sid = $ntAccount.Translate([System.Security.Principal.SecurityIdentifier])
-        $account = $sid.Translate([System.Security.Principal.NTAccount]).Value
-    }
-    catch {throw 'PostgreSQL service account could not be resolved for the new tablespace ACL.'}
+    $sid = Resolve-ServiceSid ([string]$service.StartName)
     $access = Get-Acl -LiteralPath $tablespace
-    $rule = New-Object System.Security.AccessControl.FileSystemAccessRule($account,'Modify','ContainerInherit,ObjectInherit','None','Allow')
+    $rule = New-Object System.Security.AccessControl.FileSystemAccessRule($sid,'Modify','ContainerInherit,ObjectInherit','None','Allow')
     $access.AddAccessRule($rule)
     Set-Acl -LiteralPath $tablespace -AclObject $access
 } else {Assert-PlainDirectory $tablespace}
@@ -117,35 +153,10 @@ if ($first -notmatch '^[1-9][0-9]*$' -or $second -cne $first) {throw 'Batch chan
 $exportArgs = @('-v',"original_receipt_id=$receipt",'-f',(Join-Path $PSScriptRoot 'export.sql'))
 $envelope = (Invoke-Sql 'read Alpha view' $db (@('-c','SET ROLE sports_share_alpha_reader')+$exportArgs)) | ConvertFrom-Json
 $peer = (Invoke-Sql 'read peer view' $db (@('-c','SET ROLE sports_share_peer_reader')+$exportArgs)) | ConvertFrom-Json
-$alphaBytes = [Convert]::FromBase64String($envelope.body_b64)
-$peerBytes = [Convert]::FromBase64String($peer.body_b64)
-if ((BytesDigest $alphaBytes) -cne $pins['en.1.json'] -or
-    (BytesDigest $peerBytes) -cne $pins['en.1.json'] -or
-    $peer.body_b64 -cne $envelope.body_b64) {
-    throw 'Independent reader exports do not match the registered source bytes.'
-}
-if ([string]::IsNullOrWhiteSpace($envelope.manifest_b64) -or [string]::IsNullOrWhiteSpace($peer.manifest_b64)) {
-    throw 'Center did not return a manifest for each independent read.'
-}
-$alphaManifestBytes = [Convert]::FromBase64String($envelope.manifest_b64)
-$peerManifestBytes = [Convert]::FromBase64String($peer.manifest_b64)
-$alphaManifest = $encoding.GetString($alphaManifestBytes) | ConvertFrom-Json
-$peerManifest = $encoding.GetString($peerManifestBytes) | ConvertFrom-Json
-if ($alphaManifest.center_read_at -eq $peerManifest.center_read_at) {
-    throw 'Independent center reads did not produce distinct center_read_at values.'
-}
-$stableManifestFields = @('publication_id','publisher_project','publisher_receipt_id','source_family','season','path','license',
-    'upstream_commit','sha256','bytes','source_published_at','publisher_received_at','center_received_at','supersedes_publication_id')
-foreach ($field in $stableManifestFields) {
-    if (($alphaManifest.$field | Out-String).Trim() -cne ($peerManifest.$field | Out-String).Trim()) {
-        throw "Independent reader manifests differ in stable field: $field"
-    }
-}
-if ($alphaManifest.publication_id -cne "openfootball/epl/2022-23/$first" -or
-    $alphaManifest.publisher_receipt_id -cne $receipt) {
-    throw 'Independent reader manifests do not match the registered observation.'
-}
-$returned = $alphaBytes
+$alphaExport = Read-PilotExport $envelope 'Alpha' $pins['en.1.json'] 116149 $encoding
+$peerExport = Read-PilotExport $peer 'Peer' $pins['en.1.json'] 116149 $encoding
+Assert-SamePublication $alphaExport $peerExport "openfootball/epl/2022-23/$first" $receipt
+$returned = $alphaExport.BodyBytes
 $matches = @(($encoding.GetString($returned) | ConvertFrom-Json).matches)
 $rounds = @($matches.round | Sort-Object -Unique).Count
 $teams = @((@($matches.team1)+@($matches.team2)) | Sort-Object -Unique).Count
@@ -157,11 +168,11 @@ $folderName = [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ')+'-'+[Guid]::NewGui
 $folder = Join-Path $exports $folderName
 $null = New-Item -ItemType Directory -Path $folder -ErrorAction Stop
 Write-New (Join-Path $folder 'en.1.json') $returned
-Write-New (Join-Path $folder 'manifest.json') $alphaManifestBytes
+Write-New (Join-Path $folder 'manifest.json') $alphaExport.ManifestBytes
 $hash = FileDigest (Join-Path $folder 'manifest.json')
 $checkedRaw = FileDigest (Join-Path $folder 'en.1.json')
-if ($checkedRaw -cne $pins['en.1.json'] -or $hash -cne (BytesDigest $alphaManifestBytes)) {throw 'Export readback mismatch.'}
-$result = [ordered]@{export=$folderName;publication_id=$alphaManifest.publication_id;manifest_sha256=$hash;
+if ($checkedRaw -cne $pins['en.1.json'] -or $hash -cne (BytesDigest $alphaExport.ManifestBytes)) {throw 'Export readback mismatch.'}
+$result = [ordered]@{export=$folderName;publication_id=$alphaExport.Manifest.publication_id;manifest_sha256=$hash;
     raw_sha256=$checkedRaw;bytes=$returned.Length;teams=$teams;rounds=$rounds;matches=$matches.Count;
     same_batch_on_repeat=$true;two_reader_roles_verified=$true;exported_utc=[DateTime]::UtcNow.ToString('o')}
 Write-New (Join-Path $folder 'complete.json') ($encoding.GetBytes((ConvertTo-Json $result -Compress)))

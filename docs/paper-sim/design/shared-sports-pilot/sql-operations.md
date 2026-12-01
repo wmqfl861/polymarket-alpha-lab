@@ -39,7 +39,7 @@ psql -X -d pm_shared_sports_pilot -v ON_ERROR_STOP=1 -v "original_receipt_id=$re
 if ($LASTEXITCODE -ne 0) { throw 'Shared sports readback failed' }
 ```
 
-预期初始原件为 116,149 字节，重新计算的 SHA-256 为 `8d09f0f9846981626cdfec48903e1f21e7c79aabe6f92535c9e092e8e79b808b`，20 队、38 轮、380 场。读回在单个只读事务中按 UTC 展示时刻。导出模式返回一行 JSON，其中 `body_b64` 是原文件，`manifest_b64` 是中心在同一只读语句中生成的 UTF-8 清单字节，`manifest` 仅供便捷查看。以下示例读取 `body_b64` 写入一个全新的本地文件，`$exportFile` 由操作者指定。
+预期初始原件为 116,149 字节，重新计算的 SHA-256 为 `8d09f0f9846981626cdfec48903e1f21e7c79aabe6f92535c9e092e8e79b808b`，20 队、38 轮、380 场。读回在单个只读事务中按 UTC 展示时刻。导出模式返回一行 JSON，其中 `body_b64` 是原文件，`manifest_b64` 是中心在同一只读语句中生成的 UTF-8 清单字节，`manifest` 仅供便捷查看。两个角色分别读回时，按各自清单核对原文，再对比发布批次的稳定字段。`center_read_at` 由各自的读取语句记时。Alpha 保存自己收到的清单原字节。以下示例由操作者将 `$exportDir` 设为尚未使用的本地目录名。目录或文件已存在时，操作报错。
 
 ```powershell
 $response = @(psql -X -qAt -d pm_shared_sports_pilot -v ON_ERROR_STOP=1 -v "original_receipt_id=$receiptId" -f export.sql)
@@ -47,7 +47,9 @@ if ($LASTEXITCODE -ne 0 -or $response.Count -ne 1) { throw 'Incomplete shared sp
 $envelope = $response[0] | ConvertFrom-Json
 $bytes = [Convert]::FromBase64String($envelope.body_b64)
 $manifestBytes = [Convert]::FromBase64String($envelope.manifest_b64)
-$manifestPath = Join-Path (Split-Path $exportFile) 'manifest.json'
+$null = New-Item -ItemType Directory -Path $exportDir -ErrorAction Stop
+$exportFile = Join-Path $exportDir 'en.1.json'
+$manifestPath = Join-Path $exportDir 'manifest.json'
 $manifestStream = [IO.File]::Open($manifestPath, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write)
 try { $manifestStream.Write($manifestBytes, 0, $manifestBytes.Length) } finally { $manifestStream.Dispose() }
 $stream = [IO.File]::Open($exportFile, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write)
