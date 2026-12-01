@@ -101,7 +101,7 @@ TERMINAL_PHASES = (PHASE_SUCCEEDED, PHASE_FAILED)
 # an independently established in-window legacy import remains a bypass.
 BANKROLL_BASE_REASONS = ("INITIAL", "ADJUSTMENT", "LEGACY_IMPORT")
 BANKROLL_ENTRY_LINKED_REASONS = (
-    "SETTLE_NATURAL", "SETTLE_EXIT", "VOIDED_REFUND", "FEE",
+    "SETTLE_NATURAL", "SETTLE_EXIT", "VOIDED_REFUND", "SETTLE_SPLIT", "FEE",
 )
 BANKROLL_REVERSAL_REASON = "REVERSAL"
 
@@ -436,6 +436,7 @@ class EntryRecord:
     entry_fee: Decimal | float | int | None = None
     content_sha256: str | None = None
 
+    shares: Decimal | _Projection = field(default=_MISSING, kw_only=True)
     price: Decimal | _Projection = field(default=_MISSING, kw_only=True)
     fee_category: str | _Projection = field(default=_MISSING, kw_only=True)
     fee_source: str | _Projection = field(default=_MISSING, kw_only=True)
@@ -1470,7 +1471,7 @@ _FIELDS_ADDED_SINCE_INVENTORY = {
     RunEventRecord: {"output_order_available"},
     ScanRunRecord: {"finished_at"},
     CandidateLinkRecord: {"side", *_MARKET_COLUMNS},
-    EntryRecord: {"price", "fee_category", "fee_source", "is_legacy"},
+    EntryRecord: {"shares", "price", "fee_category", "fee_source", "is_legacy"},
     EntryChildRecord: {
         "win_loss", "pnl_gross", "fee_total", "fee_source", "pnl_net",
         "exit_price", "exit_mark_id", "confirmed_by",
@@ -1797,6 +1798,7 @@ def _capture_packs(event: RunEventRecord) -> tuple[dict, tuple[str, ...]]:
 
 _BANKROLL_SETTLEMENT_REASONS = {
     "NATURAL": "SETTLE_NATURAL",
+    "SPLIT": "SETTLE_SPLIT",
     "VOIDED_REFUND": "VOIDED_REFUND",
 }
 
@@ -3028,6 +3030,10 @@ class _LedgerEvidence:
                for name in ("win_loss", "pnl_gross", "fee_total", "fee_source", "pnl_net",
                             "exit_price", "exit_mark_id", "confirmed_by")},
         }
+        if row.classification == "SPLIT":
+            if not revision.booked_fees:
+                return _Link(failure="SPLIT pre-dates its registered settlement writer")
+            required["entry.shares"] = entry.shares
         if revision.booked_fees:
             required["entry.is_legacy"] = entry.is_legacy
         elif row.classification == "NATURAL":
@@ -3037,6 +3043,9 @@ class _LedgerEvidence:
             missing.append("entry.stake")
         if revision.booked_fees and entry.entry_fee is None:
             missing.append("entry.entry_fee")
+        if row.classification == "SPLIT" and entry.shares is not _MISSING:
+            if _decimal(entry.shares) is None or _decimal(entry.shares) <= 0 or outcome.source_kind != "gamma_close":
+                return _Link(failure="SPLIT has invalid held shares or outcome source")
         if missing:
             return _Link(shortfall=f"missing B3 projection {', '.join(missing)} (R3)")
         market_values = tuple(getattr(item, column) for item in (candidate, outcome)
@@ -3068,6 +3077,7 @@ class _LedgerEvidence:
                 entry_id, candidate.candidate_id, "criterion-f", candidate.side, stake, price,
                 "criterion-f", entry.written_at, fee_source=entry.fee_source,
                 entry_fee=fee, is_legacy=entry.is_legacy, opening_cash=opening,
+                shares=entry.shares if row.classification == "SPLIT" else None,
                 outcome=_captured_outcome(outcome), **dict(identity.keys()),
             )
             expected = settle.plan_settlement(snapshot, operator=row.confirmed_by).record
@@ -3149,7 +3159,7 @@ class _LedgerEvidence:
     ) -> _Link:
         selected_id = selected.outcome_id
         if (type(selected_id) is not int or selected_id < 1
-                or selected.outcome not in (*store.NATURAL_OUTCOME_TOKENS, "VOIDED")):
+                or selected.outcome not in (*store.NATURAL_OUTCOME_TOKENS, "VOIDED", "SPLIT")):
             return _Link(failure=f"invalid settlement source_outcome_id {selected_id!r}")
         captured_selected = _captured_outcome(selected)
         if revision.booked_fees and (

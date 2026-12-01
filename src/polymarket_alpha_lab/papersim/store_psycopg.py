@@ -360,6 +360,11 @@ def record_market_outcome(conn, observation: MarketOutcomeObservation) -> dict:
     try:
         with conn.transaction():
             cursor = conn.cursor()
+            if observation.outcome == 'SPLIT':
+                from .split_settlement import verify_observation
+
+                snapshot = split_source_snapshot(conn, observation.source_snapshot_sha256)
+                verify_observation(snapshot, observation)
             cursor.execute('INSERT INTO papersim.market_outcomes (' + _OUTCOME_COLUMNS + ') '
                            'VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING outcome_id', params)
             return {'outcome_id': int(cursor.fetchone()[0]), 'inserted': True}
@@ -375,6 +380,22 @@ def record_market_outcome(conn, observation: MarketOutcomeObservation) -> dict:
         if _normalize(stored[column]) != _normalize(value):
             raise PapersimStoreError('papersim_outcome_evidence_conflict')
     return {'outcome_id': int(stored['outcome_id']), 'inserted': False}
+
+
+def record_split_from_snapshot(conn, *, team: str, entry_id: int, digest: str) -> dict:
+    """Bind an already registered terminal response to the tokens of one paper entry."""
+    with conn.transaction():
+        entries = d1_resolution_entries(conn, team=team, entry_ids=[entry_id])
+        snapshot = split_source_snapshot(conn, digest)
+        if entry_id not in entries or snapshot is None:
+            raise PapersimStoreError('papersim_split_source_missing')
+        entry = entries[entry_id]
+        stamp = snapshot.get('receipt', snapshot)['fetched_at']
+        observation = MarketOutcomeObservation(
+            **{key: entry[key] for key in (*_IDENTITY_COLUMNS, 'yes_token_id', 'no_token_id')},
+            outcome='SPLIT', source_kind='gamma_close', observed_at=stamp, confirmed_at=stamp,
+            source_ref=snapshot.get('request_url', snapshot['source']), source_snapshot_sha256=digest)
+        return record_market_outcome(conn, observation)
 
 
 _IDENTITY_COLUMNS = ('condition_id', 'market_id', 'market_slug')
@@ -1118,6 +1139,8 @@ def _terminal_cash_rows(cursor, entry_id: int, event_key: str) -> list[dict]:
 
 def _record_settlement(conn, record: SettlementRecord, *, automatic) -> dict:
     record.validate()
+    if record.classification == 'SPLIT' and automatic is None:
+        raise PapersimStoreError('papersim_split_automatic_evidence_required')
     values = _settlement_values(record)
     with conn.transaction():
         cursor = conn.cursor()
@@ -1173,7 +1196,7 @@ def _record_settlement(conn, record: SettlementRecord, *, automatic) -> dict:
 
 _ENTRY_JOIN = ('FROM papersim.entries e '
                'JOIN papersim.candidates c ON c.candidate_id = e.candidate_id ')
-_ENTRY_COLUMNS = ('e.entry_id, e.candidate_id, c.team, c.side, e.stake, e.price, '
+_ENTRY_COLUMNS = ('e.entry_id, e.candidate_id, c.team, c.side, e.stake, e.price, e.shares, '
                   'e.fee_category, e.fee_source, e.entered_at, c.condition_id, c.market_id, '
                   'c.market_slug, c.scan_id, e.entry_fee, e.is_legacy')
 _OPEN_ENTRIES_SQL = (
@@ -1255,6 +1278,23 @@ def _validate_automatic_settlement(cursor, record, values, automatic) -> Decimal
             or identity.match(actual.identity) != automatic.market_match):
         raise PapersimStoreError('papersim_automatic_settlement_evidence_mismatch')
 
+    if actual.outcome == 'SPLIT':
+        from .split_settlement import verify_observation
+
+        cursor.execute("SELECT c.yes_token_id, c.no_token_id FROM papersim.candidates c "
+                       "WHERE c.candidate_id = %s", (entry['candidate_id'],))
+        candidate_tokens = cursor.fetchone()
+        cursor.execute("SELECT " + _OUTCOME_COLUMNS + " FROM papersim.market_outcomes WHERE outcome_id = %s",
+                       (actual.outcome_id,))
+        outcome = _outcome_row(cursor)
+        outcome.pop('evidence_key')
+        evidence = MarketOutcomeObservation(**outcome)
+        if (not candidate_tokens or candidate_tokens != (evidence.yes_token_id, evidence.no_token_id)
+                or entry['condition_id'] != evidence.condition_id or entry['market_id'] != evidence.market_id):
+            raise PapersimStoreError('papersim_split_market_conflict')
+        snapshot = split_source_snapshot(cursor.connection, evidence.source_snapshot_sha256)
+        verify_observation(snapshot, evidence, entered_at=entry['entered_at'])
+
     opening = _opening_cash(cursor, entry)
     if isinstance(opening, settle.EntryCashDiscrepancy):
         raise settle.EntryCashMismatch(opening)
@@ -1319,6 +1359,22 @@ def d1_read_settlement_snapshot(conn, sha256: str) -> dict | None:
                             or snapshots.snapshot_content_sha256(row['content']) != sha256):
         raise PapersimStoreError('d1_settlement_source_snapshot_conflict')
     return row
+
+
+def split_source_snapshot(conn, digest):
+    """A direct Gamma body or an operating-study receipt citing the immutable HTTP body."""
+    from . import euro_soccer_store as archive, split_settlement
+
+    cited = d1_read_settlement_snapshot(conn, digest)
+    if cited is None or cited['kind'] != archive._RECEIPT:
+        return cited
+    body_digest, url = split_settlement.study_receipt(cited)
+    body = d1_read_settlement_snapshot(conn, body_digest)
+    if body is None or body['fetched_at'] > cited['fetched_at']:
+        raise PapersimStoreError('papersim_split_source_conflict')
+    # The content-addressed body can be shared across endpoints. The independently
+    # hashed receipt attests which URL returned those bytes at this particular time.
+    return {**body, 'request_url': url, 'receipt': {k: v for k, v in cited.items() if k != 'content'}}
 
 
 def d1_resolution_entries(conn, *, team: str, entry_ids: list[int]) -> dict[int, dict]:

@@ -38,7 +38,7 @@ from hashlib import sha256
 import json
 import math
 
-OUTCOME_TOKENS = ('YES', 'NO', 'YES-basket', 'VOIDED', 'UNKNOWN')
+OUTCOME_TOKENS = ('YES', 'NO', 'YES-basket', 'VOIDED', 'SPLIT', 'UNKNOWN')
 NATURAL_OUTCOME_TOKENS = ('YES', 'NO', 'YES-basket')
 OUTCOME_SOURCE_KINDS = ('gamma_close', 'clob_terminal_price', 'data_api_resolution',
                         'operator_attestation', 'legacy_import')
@@ -47,11 +47,11 @@ MARKET_REF_KINDS = ('condition_id', 'market_id', 'token_id', 'market_slug')
 SIDE_TOKENS = ('YES', 'NO', 'YES-basket', 'NO-basket')
 MARKET_KINDS = ('terminal', 'touch', 'other')
 CONCLUSIONS = ('ACCEPTED', 'REJECTED', 'CONSTRUCTION_FAILED')
-SETTLEMENT_CLASSIFICATIONS = ('NATURAL', 'EXIT', 'VOIDED_REFUND')
+SETTLEMENT_CLASSIFICATIONS = ('NATURAL', 'EXIT', 'VOIDED_REFUND', 'SPLIT')
 WIN_LOSS_TOKENS = ('win', 'loss')
 FEE_SOURCES = ('schedule', 'estimated')
 BANKROLL_REASONS = ('INITIAL', 'SCAN_ENTRY', 'SETTLE_NATURAL', 'SETTLE_EXIT',
-                    'VOIDED_REFUND', 'FEE', 'ADJUSTMENT', 'REVERSAL', 'LEGACY_IMPORT')
+                    'VOIDED_REFUND', 'SETTLE_SPLIT', 'FEE', 'ADJUSTMENT', 'REVERSAL', 'LEGACY_IMPORT')
 STAKE_SHARE_TOLERANCE = Decimal('0.01')
 
 # M2 closed-loop operations (S0, M2 plan sections 3.1, 3.2 and 5.3).
@@ -61,7 +61,7 @@ QUEUE_CONTROL_KINDS = ('PAUSE', 'RESUME')
 BANKROLL_BASE_REASONS = ('INITIAL', 'ADJUSTMENT', 'LEGACY_IMPORT')
 BANKROLL_TOLERANCE = Decimal('0.005')
 SETTLEMENT_CASH_REASONS = {'NATURAL': 'SETTLE_NATURAL', 'EXIT': 'SETTLE_EXIT',
-                           'VOIDED_REFUND': 'VOIDED_REFUND'}
+                           'VOIDED_REFUND': 'VOIDED_REFUND', 'SPLIT': 'SETTLE_SPLIT'}
 
 
 class PapersimStoreError(ValueError):
@@ -296,7 +296,7 @@ def validate_legacy_source(is_legacy, legacy_source_id) -> None:
 
 
 def validate_settlement_consistency(classification, win_loss) -> None:
-    """NATURAL carries win/loss; EXIT and VOIDED_REFUND never do (P3-7)."""
+    """Only a NATURAL resolution carries a win/loss (P3-7, FX-74)."""
     if classification not in SETTLEMENT_CLASSIFICATIONS:
         _fail('papersim_classification_invalid')
     if classification == 'NATURAL':
@@ -455,6 +455,12 @@ class MarketOutcomeObservation:
         _optional_timestamp(self.confirmed_at, 'confirmed_at')
         if self.outcome == 'UNKNOWN' and self.confirmed_at is not None:
             _fail('papersim_outcome_unknown_confirmed')
+        if self.outcome == 'SPLIT':
+            if (self.source_kind != 'gamma_close' or self.source_snapshot_sha256 is None
+                    or self.confirmed_at != self.observed_at or self.yes_token_id == self.no_token_id):
+                _fail('papersim_split_evidence_invalid')
+            for field in ('condition_id', 'market_id', 'yes_token_id', 'no_token_id', 'source_ref'):
+                _require_text(getattr(self, field), field)
         _optional_hash64(self.source_snapshot_sha256, 'source_snapshot_sha256')
         return self
 
@@ -1103,6 +1109,10 @@ class SettlementRecord:
             _fail('papersim_entry_id_invalid')
         validate_settlement_consistency(self.classification, self.win_loss)
         _optional_interval_closed(self.exit_price, 'exit_price')
+        if self.classification == 'SPLIT' and (
+                self.outcome_label != 'SPLIT' or self.source_outcome_id is None
+                or self.exit_price is not None or self.exit_mark_id is not None):
+            _fail('papersim_split_evidence_invalid')
         if self.classification == 'EXIT' and self.exit_price is None:
             _fail('papersim_settlement_exit_price_missing')
         exit_fee = _as_decimal(_require_number(self.exit_fee, 'exit_fee'))

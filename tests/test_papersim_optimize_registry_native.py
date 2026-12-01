@@ -91,7 +91,7 @@ def _migrated_app() -> tuple[str, str]:
     with _connect(owner_dsn) as bootstrap, bootstrap.cursor() as cursor:
         cursor.execute(sql.bootstrap_sql(uuid.uuid4().hex, 'b' * 64, system_id))
     with _connect(owner_dsn, autocommit=False) as owner:
-        assert pm.apply_pending_migrations(owner, ROOT) == {'applied': 6, 'pending_before': 6}
+        assert pm.apply_pending_migrations(owner, ROOT) == {'applied': 7, 'pending_before': 7}
     return owner_dsn, owner_dsn.replace('user=pal_owner', 'user=pal_app')
 
 

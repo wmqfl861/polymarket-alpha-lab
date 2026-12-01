@@ -202,7 +202,7 @@ _TRADE_NATURAL_OUTCOMES = (
     *ledger.NATURAL_OUTCOMES,
     *ledger.SETTLED_LABEL_OUTCOMES,
 )
-_COUNTED_OUTCOMES = (*_TRADE_NATURAL_OUTCOMES, ledger.EXITED_OUTCOME)
+_COUNTED_OUTCOMES = (*_TRADE_NATURAL_OUTCOMES, ledger.EXITED_OUTCOME, ledger.SPLIT_OUTCOME)
 _ALLOWED_OUTCOMES = (*_COUNTED_OUTCOMES, ledger.VOIDED_OUTCOME, None)
 _ALLOWED_SIDES = ("YES", "NO", "YES-basket", "NO-basket")
 
@@ -257,6 +257,7 @@ class EvaluationCandidate:
     close_price: float | None = None  # later market mark, P(side)
     match_key: str | None = None
     market_outcome_authoritative: bool = False
+    recorded_fee: float | None = None
 
     def __post_init__(self) -> None:
         for name in (
@@ -289,6 +290,13 @@ class EvaluationCandidate:
             raise ValueError("fill_price must be in the open interval (0, 1)")
         if self.recorded_pnl is not None:
             _require_finite(self.recorded_pnl, "recorded_pnl")
+        if self.recorded_fee is not None:
+            _require_finite(self.recorded_fee, "recorded_fee")
+            if self.recorded_fee < 0 or self.outcome != ledger.SPLIT_OUTCOME:
+                raise ValueError("recorded_fee is the booked nonnegative SPLIT fee")
+        if self.outcome == ledger.SPLIT_OUTCOME and self.accepted and self.stake is not None:
+            if self.recorded_pnl is None or self.recorded_fee is None:
+                raise ValueError("a booked SPLIT requires the actual gross PnL and fee")
         if self.outcome not in _ALLOWED_OUTCOMES:
             raise ValueError(f"unknown resolution outcome: {self.outcome!r}")
         if self.natural_outcome is not None and (
@@ -321,7 +329,7 @@ class EvaluationCandidate:
             getattr(self, name) is not None
             for name in (
                 "stake", "fill_price", "fee_category", "fill_provenance",
-                "recorded_pnl",
+                "recorded_pnl", "recorded_fee",
             )
         ):
             raise ValueError(
@@ -413,6 +421,7 @@ class QueueCounts:
     exited: int
     unresolved: int
     voided: int
+    split: int = 0
 
 
 @dataclass(frozen=True)
@@ -1095,7 +1104,7 @@ def _row_gross_pnl(
     outcome = candidate.outcome
     stake = float(candidate.stake)
     price = float(candidate.fill_price)
-    if pnl_basis == PNL_BASIS_RECORDED or outcome == ledger.EXITED_OUTCOME:
+    if pnl_basis == PNL_BASIS_RECORDED or outcome in (ledger.EXITED_OUTCOME, ledger.SPLIT_OUTCOME):
         if candidate.recorded_pnl is None:
             raise ValueError(
                 "recorded mode and EXITED rows require a recorded 'pnl'"
@@ -1144,7 +1153,8 @@ def _roi_metrics(
         rate = fees.taker_fee_rate(candidate.fee_category)
         stake = float(candidate.stake)
         price = float(candidate.fill_price)
-        entry_fee = fees.entry_fee(stake, price, rate)
+        entry_fee = (candidate.recorded_fee if candidate.outcome == ledger.SPLIT_OUTCOME
+                     else fees.entry_fee(stake, price, rate))
         exit_fee = 0.0
         if candidate.outcome == ledger.EXITED_OUTCOME:
             shares = stake / price
@@ -1412,6 +1422,7 @@ def _evaluate_queue(
         exited=len(exited),
         unresolved=sum(1 for c in candidates if c.outcome is None),
         voided=sum(1 for c in candidates if c.outcome == ledger.VOIDED_OUTCOME),
+        split=sum(1 for c in entered if c.outcome == ledger.SPLIT_OUTCOME),
     )
     roi, roi_rows = _roi_metrics(counted, pnl_basis)
 

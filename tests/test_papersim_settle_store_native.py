@@ -1378,7 +1378,9 @@ def test_later_cash_insert_failure_rolls_back_its_settlement_and_keeps_receipts(
 @NATIVE
 def test_active_cash_enforcement_matches_the_released_migrations(cash_faces):
     app, _reader, _dsn = cash_faces
-    assert len(pm.papersim_migration_catalog(ROOT)) == 6
+    migrations = pm.papersim_migration_catalog(ROOT)
+    assert len(migrations) == 7
+    assert migrations[-1][0] == '20261201133000_papersim_split_settlement.sql'
     protected = ('bankroll_events', 'entries', 'market_outcomes', 'settlements')
     assert app.execute(
         'SELECT c.relname, t.tgtype, t.tgenabled, p.proname '
@@ -1877,3 +1879,64 @@ def test_d1_settle_books_completed_basketball_including_overtime_and_explicit_pu
             assert proof["final_score"] == {"home": 118, "away": 112}
             assert proof["overtime_periods"] == 1 and proof["resolution_period"] == "full_game_including_overtime"
         assert plan[1]["binding"]["winning_token_id"] is None
+
+
+@NATIVE
+@pytest.mark.parametrize("archive_format", ["direct_body", "operating_receipt"])
+def test_fx74_split_terminal_snapshot_books_one_cash_leg_per_held_token(app, repo, archive_format):
+    from polymarket_alpha_lab.papersim import snapshots, store_psycopg
+    from tests.test_papersim_split_settlement import AT, MARKET, source
+
+    entries = []
+    for side, stake, price, shares in (("YES", "10", "0.40", "25.01"), ("NO", "12", "0.60", "19.99")):
+        submission = _prepare_scan(
+            MARKET["slug"], condition=MARKET["conditionId"], market=MARKET["id"],
+            stake=stake, price=price, shares=shares, fee="0.11")
+        candidate, = submission.candidates
+        candidate = replace(candidate, side=side, yes_token_id="73", no_token_id="72",
+                            price_evidence=(replace(candidate.price_evidence[0], side=side),))
+        scanned = store_psycopg.record_scan(app, replace(submission, candidates=(candidate,)))
+        candidate_id = scanned["candidate_ids"][candidate.candidate_key]
+        entry_id, = app.execute("SELECT entry_id FROM papersim.entries WHERE candidate_id=%s",
+                                (candidate_id,)).fetchone()
+        entries.append(entry_id)
+
+    def register(market, entry_id):
+        from polymarket_alpha_lab.papersim import euro_soccer_store as archive
+        from polymarket_alpha_lab.papersim.adapters import polymarket
+        if archive_format == "operating_receipt":
+            url = f"{polymarket.GAMMA_EVENTS_URL}/52"
+            body = archive._encode({"id": "52", "markets": [market]})
+            request = {"method": "GET", "url": url, "body": None}
+            key = archive._NAMESPACE + "/requests/" + snapshots.snapshot_content_sha256(archive._encode(request))
+            body_row = snapshots.register_snapshot(app, snapshots.SnapshotRegistration(body, archive._RAW, key, AT))
+            document = {"namespace": archive._NAMESPACE, "request_key": key, "request": request,
+                        "body_sha256": body_row["content_sha256"], "requested_at": AT.isoformat(),
+                        "received_at": AT.isoformat()}
+            row = snapshots.SnapshotRegistration(archive._encode(document), archive._RECEIPT, key, AT)
+        else:
+            data, _obs = source(market)
+            row = snapshots.SnapshotRegistration(data["content"], data["kind"], data["source"], AT)
+        registered = snapshots.register_snapshot(app, row)
+        return store_psycopg.record_split_from_snapshot(
+            app, team="crypto_eth", entry_id=entry_id, digest=registered["content_sha256"])
+
+    for invalid in (dict(MARKET, closed=False), dict(MARKET, clobTokenIds='["72","75"]'),
+                    dict(MARKET, conditionId="other"), dict(MARKET, outcomePrices='[0.499,0.501]')):
+        with pytest.raises(store.PapersimStoreError):
+            register(invalid, entries[0])
+    assert app.execute("SELECT count(*) FROM papersim.market_outcomes").fetchone() == (0,)
+    evidence = register(MARKET, entries[0])
+    assert register(MARKET, entries[1]) == dict(evidence, inserted=False)
+    when = AT + datetime.timedelta(minutes=10)
+    receipt = _run(app, repo[0], operation_key="fx74-split", moment=when)
+    assert receipt["settled_count"] == 2 and receipt["pending_count"] == 0
+    assert _run(app, repo[0], operation_key="fx74-split-again", moment=when)["settled_count"] == 0
+    assert app.execute(
+        "SELECT s.entry_id, s.classification, s.win_loss, s.proceeds, s.fee_total, s.pnl_net, b.amount "
+        "FROM papersim.settlements s JOIN papersim.bankroll_events b ON b.entry_id=s.entry_id "
+        "WHERE b.reason='SETTLE_SPLIT' ORDER BY s.entry_id"
+    ).fetchall() == [
+        (entries[0], "SPLIT", None, Decimal("12.505"), Decimal("0.11"), Decimal("2.395"), Decimal("12.505")),
+        (entries[1], "SPLIT", None, Decimal("9.995"), Decimal("0.11"), Decimal("-2.115"), Decimal("9.995")),
+    ]

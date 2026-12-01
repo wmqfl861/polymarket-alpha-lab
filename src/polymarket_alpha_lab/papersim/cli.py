@@ -777,7 +777,7 @@ def _evaluation_candidates_from_rows(candidate_rows, evidence_rows, outcome_rows
         model_probability = None if decision is None else _number(decision["model_probability"])
         market_mid = _decision_mid(decision)
         entered = row["stake"] is not None
-        recorded_pnl = None
+        recorded_pnl = recorded_fee = None
         classification = row["classification"] if entered else None
         trade_observation = None
         if entered and classification is None:
@@ -785,7 +785,7 @@ def _evaluation_candidates_from_rows(candidate_rows, evidence_rows, outcome_rows
             captured = settle.select_entry_outcome(
                 row["entry_id"], row["entered_at"], typed_identity,
                 settle.captured_for_identity(entry_observations, typed_identity))
-            if captured is not None and captured.is_effective:
+            if captured is not None and captured.is_effective and captured.outcome != ledger.SPLIT_OUTCOME:
                 outcome, settled_at = captured.outcome, settle.utc_instant(captured.evidence_time)
                 trade_observation = captured
             else:
@@ -806,6 +806,11 @@ def _evaluation_candidates_from_rows(candidate_rows, evidence_rows, outcome_rows
                     )
                 outcome = row["win_loss"]
                 recorded_pnl = _number(row["pnl_gross"])
+                settled_at = row["confirmed_at"]
+            elif classification == "SPLIT":
+                outcome = ledger.SPLIT_OUTCOME
+                recorded_pnl = _number(row["pnl_gross"])
+                recorded_fee = _number(row["fee_total"])
                 settled_at = row["confirmed_at"]
             elif classification == "VOIDED_REFUND":
                 outcome = ledger.VOIDED_OUTCOME
@@ -852,7 +857,7 @@ def _evaluation_candidates_from_rows(candidate_rows, evidence_rows, outcome_rows
             outcome=outcome,
             natural_outcome=natural_outcome,
             market_outcome_authoritative=True,
-            recorded_pnl=recorded_pnl,
+            recorded_pnl=recorded_pnl, recorded_fee=recorded_fee,
             decision_time=row["evaluated_at"],
             settled_time=settled_at,
             close_price=close_price,

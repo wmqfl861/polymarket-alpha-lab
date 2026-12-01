@@ -24,7 +24,7 @@ from un-captured sources.
 
 Scope boundary: early EXIT settlement stays manual / operator-attested
 (``ledger.settle_exit`` plus ``exit_mark_id``) -- this module automates
-NATURAL win/loss and VOIDED_REFUND only.  An exit-marked entry without
+NATURAL win/loss, VOIDED_REFUND and confirmed SPLIT payouts.  An exit-marked entry without
 natural/voided evidence is reported PENDING with reason
 ``exit_manual_attestation``; an exit needs a decision, not just captured
 evidence.
@@ -374,6 +374,7 @@ class OpenSettleEntry:
     is_legacy: bool = False
     opening_cash: OpeningCash | None = None
     cash_discrepancy: EntryCashDiscrepancy | None = None
+    shares: Decimal | float | int | None = None
 
     @property
     def identity(self) -> MarketIdentity:
@@ -474,12 +475,19 @@ def plan_settlement(entry: OpenSettleEntry, *,
         proceeds = stake
         gross = fee_total = net = Decimal(0)
     else:
-        classification = "NATURAL"
-        paper = ledger.settle_natural(float(entry.stake), float(entry.price),
-                                      entry.side, captured.outcome)
-        win_loss = paper.win_loss
-        # Keep the frozen payoff representation, then account for it exactly.
-        proceeds = Decimal(str(paper.proceeds))
+        if captured.outcome == "SPLIT":
+            shares = store._as_decimal(store._require_number(entry.shares, "shares"))
+            if shares <= 0 or captured.source_kind != "gamma_close":
+                raise SettleError("papersim_split_evidence_invalid")
+            classification, win_loss = "SPLIT", None
+            proceeds = store._exact_product(shares, Decimal("0.50"))
+        else:
+            classification = "NATURAL"
+            paper = ledger.settle_natural(float(entry.stake), float(entry.price),
+                                          entry.side, captured.outcome)
+            win_loss = paper.win_loss
+            # Keep the frozen payoff representation, then account for it exactly.
+            proceeds = Decimal(str(paper.proceeds))
         gross = store.exact_sum(proceeds, stake.copy_negate())
         fee_total = fee
         net = store.exact_sum(gross, fee_total.copy_negate())
@@ -722,7 +730,7 @@ def _d1_basketball_result(conn, candidate: dict, selected: dict, snapshot: dict,
 
 def _d1_outcome_binding(conn, entry: dict, candidate: dict, selected: dict, buy: dict,
                         as_of: datetime.datetime) -> dict:
-    from polymarket_alpha_lab.papersim import report
+    from polymarket_alpha_lab.papersim import report, store_psycopg
 
     source_ref = selected["source_ref"]
     if isinstance(source_ref, str) and source_ref.startswith(_D1_RESOLUTION_SOURCE):
@@ -737,13 +745,32 @@ def _d1_outcome_binding(conn, entry: dict, candidate: dict, selected: dict, buy:
         *MARKET_IDENTITY_COLUMNS, "yes_token_id", "no_token_id", "outcome", "outcome_detail",
         "observed_at", "confirmed_at", "source_kind", "source_ref", "source_snapshot_sha256")})
     _d1_require(observation.evidence_key() == selected["evidence_key"], "d1_settlement_outcome_key_conflict")
-    snapshot = _d1_snapshot(conn, selected["source_snapshot_sha256"])
+    if observation.outcome == "SPLIT":
+        try:
+            snapshot = store_psycopg.split_source_snapshot(conn, selected["source_snapshot_sha256"])
+        except store.PapersimStoreError as error:
+            raise SettleError(error.code) from error
+        _d1_require(snapshot is not None, "d1_settlement_snapshot_missing")
+    else:
+        snapshot = _d1_snapshot(conn, selected["source_snapshot_sha256"])
     observed, confirmed = observation.observed_at, observation.confirmed_at
-    fetched = _d1_time(snapshot["fetched_at"])
+    fetched = _d1_time(snapshot.get("receipt", snapshot)["fetched_at"])
     _d1_require(fetched is not None and entry["entered_at"] <= observed <= (confirmed or observed) <= as_of
                 and entry["entered_at"] <= fetched <= as_of,
                 "d1_settlement_outcome_time_conflict")
-    if report.is_basketball_candidate(candidate):
+    if observation.outcome == "SPLIT":
+        from .split_settlement import verify_observation
+
+        try:
+            market = verify_observation(snapshot, observation, entered_at=entry["entered_at"])
+        except store.PapersimStoreError as error:
+            raise SettleError(error.code) from error
+        _d1_require(market.get("question") == buy["question"], "d1_settlement_outcome_market_conflict")
+        winner = None
+        proof = {"type": "registered_gamma_split", "snapshot": _d1_citation(snapshot.get("receipt", snapshot)),
+                 "body_sha256": snapshot["content_sha256"],
+                 "payout_per_share": {token: "0.50" for token in buy["side_tokens"].values()}}
+    elif report.is_basketball_candidate(candidate):
         winner, proof = _d1_basketball_result(conn, candidate, selected, snapshot, buy, as_of)
     else:
         winner, proof = _d1_gamma_result(snapshot, entry, selected, buy)
@@ -818,7 +845,7 @@ def _d1_frozen_settlement(target: dict, *, operator: str) -> SettleDecision:
 
     raw = target["entry"]
     entry = {**raw, "entered_at": _d1_time(raw["entered_at"]),
-             **{key: Decimal(raw[key]) for key in ("stake", "price", "entry_fee")}}
+             **{key: Decimal(raw[key]) for key in ("stake", "price", "entry_fee", "shares") if key in raw}}
     row = target["binding"]["selected_outcome"]
     outcome = CapturedOutcome.from_row({**row, "observed_at": _d1_time(row["observed_at"]),
                                         "confirmed_at": _d1_time(row["confirmed_at"])})
@@ -840,7 +867,11 @@ def _d1_recheck_entry(conn, target: dict, latest: dict, *, as_of: datetime.datet
     binding = {"entry": entry, "candidate": candidate, "outcomes": outcomes}
     reason = None
     try:
-        _d1_require(entry is not None and operations.canonical_document(entry) == target["entry"],
+        # Older PREPARED operations did not freeze shares for natural/voided entries.
+        comparable = dict(entry or {})
+        if "shares" not in target["entry"] and target["record"]["classification"] != "SPLIT":
+            comparable.pop("shares", None)
+        _d1_require(entry is not None and operations.canonical_document(comparable) == target["entry"],
                     "d1_settlement_entry_changed")
         _d1_require(len(outcomes) == 1 and outcomes[0]["outcome_id"] == target["source_outcome_id"],
                     "d1_settlement_selected_outcome_missing")

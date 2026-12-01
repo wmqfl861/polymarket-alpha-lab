@@ -133,6 +133,7 @@ SETTLED_LABEL_OUTCOMES = (WIN_OUTCOME, LOSS_OUTCOME)
 # VOIDED markets refund the stake (recorded pnl 0.00, payoff = stake):
 # excluded from performance with zero fees, never a win or a loss.
 VOIDED_OUTCOME = "VOIDED"
+SPLIT_OUTCOME = "SPLIT"
 
 
 @dataclass(frozen=True)
