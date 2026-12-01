@@ -5348,3 +5348,5 @@ python -m tools.sports_market_windows.assess --study-root "$RESEARCH_CHECKOUT" -
 运行修复 `c25536c4` 已完成默认离线和原生 PostgreSQL 全量，均为零失败、零错误。现场为 `c25536c4`，两路自然扫描退出码 0 / 0。截至 2026-12-01T01:39:12+00:00，当天已封存成功提取回执。[全量结果、新闻任务与五联赛读回](docs/paper-sim/research/recheck-20261201/runtime/README.md)
 
 运行修复 `15aaf2e6` 已完成默认离线和原生 PostgreSQL 全量，均为零失败、零错误。现场为 `15aaf2e6`，两路自然扫描退出码 0 / 0。截至 2026-12-01T02:28:14+00:00，当天已封存成功提取回执。[全量结果、新闻任务与五联赛读回](docs/paper-sim/research/recheck-20261201/runtime-15aaf2e6/README.md)
+
+12 月 1 日 02:29:01 UTC，现场换版后研究卷总容量 207,929,917,440 字节，普通用户可用 25,902,772,224 字节（12.4575%）。按当前用量，达到 15% 需腾出 5,286,715,392 字节，或者净扩容至少 6,219,665,168 字节（约 6.22 GB）。同一分钟复查 GitHub，`main` 与本轮交接分支的生效规则数均为 0，仓库规则集为 0。处置归机主。[前次读数与处置依据](docs/paper-sim/research/recheck-20261201/owner-readback.json)
