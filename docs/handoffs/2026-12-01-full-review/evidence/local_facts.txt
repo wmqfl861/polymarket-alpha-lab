@@ -1,0 +1,141 @@
+== A. range 2f9bcedd539e28aa3a461ed4c2fe37acdedb35e0..e27f6ce6577a2598a1b401859b426e7c87b1b5fe
+commits: 24; on the first-parent line: 22; merges: 1
+all files:  127 files changed, 12472 insertions(+), 82 deletions(-)
+files outside docs/handoffs/:  89 files changed, 8896 insertions(+), 82 deletions(-)
+by top-level area (files changed):
+       44 docs/paper-sim/research
+       38 docs/handoffs/2026-12-01-recheck-review
+       15 docs/paper-sim/design
+       10 tests
+        9 tools
+        2 src/.../d1compare
+        1 src/.../prepare_inputs.py
+        1 src/.../prepare_capture.py
+        1 src/.../prepare.py
+        1 src/.../news_iteration_sources.py
+        1 src/.../euro_soccer_study.py
+        1 src/.../euro_soccer_store.py
+        1 src/.../euro_soccer_capture.py
+        1 docs/paper-sim/usage.md
+        1 DELIVERY_PLAN.md
+program files changed under src/ and tools/:
+  +101 -11 src/polymarket_alpha_lab/papersim/d1compare/frozenexec.py
+  +4 -2 src/polymarket_alpha_lab/papersim/d1compare/frozenrun.py
+  +3 -3 src/polymarket_alpha_lab/papersim/euro_soccer_capture.py
+  +90 -6 src/polymarket_alpha_lab/papersim/euro_soccer_store.py
+  +25 -13 src/polymarket_alpha_lab/papersim/euro_soccer_study.py
+  +9 -4 src/polymarket_alpha_lab/papersim/news_iteration_sources.py
+  +8 -4 src/polymarket_alpha_lab/papersim/prepare.py
+  +7 -3 src/polymarket_alpha_lab/papersim/prepare_capture.py
+  +26 -10 src/polymarket_alpha_lab/papersim/prepare_inputs.py
+  +67 -6 tools/analysis/scottish_news_facts.py
+  +5 -0 tools/d1_compare.py
+  +190 -0 tools/historical_replay/epl_scores.py
+  +26 -8 tools/historical_replay/football_development_set.py
+  +3 -2 tools/historical_replay/football_holdout_ledger.py
+  +18 -0 tools/sports_market_windows/assess.py
+  +7 -0 tools/sports_market_windows/operating.py
+  +22 -0 tools/sports_market_windows/run_scans.py
+  +33 -0 tools/sports_market_windows/weekly_table.py
+test files changed:
+  +41 -0 tests/test_epl_historical_scores.py
+  +16 -5 tests/test_football_development_set.py
+  +130 -0 tests/test_papersim_euro_soccer_store.py
+  +10 -0 tests/test_papersim_news_iteration_sources.py
+  +55 -0 tests/test_papersim_prepare_inputs.py
+  +45 -1 tests/test_papersim_prepared_scan_native.py
+  +17 -0 tests/test_papersim_unbound_soccer_totals.py
+  +10 -1 tests/test_scottish_news_facts_report.py
+  +18 -0 tests/test_sports_market_tick.py
+  +23 -0 tests/test_sports_market_weekly_table.py
+
+== B. root rules
+AGENTS.md blob at base: dbae3a6fb52a9fd3e75521d828a5f5d19f7d86b9; at head: dbae3a6fb52a9fd3e75521d828a5f5d19f7d86b9; lines: 86; sha256: 804759208e4b0adbf248a8405b992a9e7ffc758211d221b86b34eaaceadee697
+
+== C. the calendar-source pause (finding R13-1)
+every line in program and test files that names the pause record:
+  src/polymarket_alpha_lab/papersim/euro_soccer_store.py:31:_CALENDAR_PAUSE = "calendar-source/fotmob/paused"
+  src/polymarket_alpha_lab/papersim/euro_soccer_store.py:272:        pause = self.latest(_CALENDAR_PAUSE)
+  src/polymarket_alpha_lab/papersim/euro_soccer_store.py:301:                record = self.save(_CALENDAR_PAUSE, record)
+the store's save method (first lines):
+      def save(self, key: str, document: dict) -> dict:
+          """Seal a slot once and return the original document to any later callers."""
+          self._require_idle()
+          source = _document_source(key)
+          if not isinstance(document, dict):
+              raise ValueError("euro_study_document_invalid")
+          raw = document_bytes(key, document)
+          with self.conn.transaction():
+              self.conn.execute("SET TRANSACTION ISOLATION LEVEL READ COMMITTED")
+              self.conn.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", (source,))
+              existing = self._latest(key, source)
+              if existing is not None:
+                  return existing
+the branch that writes the pause record:
+  115:                category = "http_refused" if status in (401, 403, 429) else "http_error"
+  122:                raise PublicFetchError("euro_study_calendar_html", "html_instead_of_calendar", status)
+  132:        raise PublicFetchError("euro_study_http_rejected", "http_refused" if refused else "http_error", exc.code) from None
+  286:                raise PublicFetchError("euro_study_calendar_html", "html_instead_of_calendar", 200)
+  300:            if error.category in {"http_refused", "html_instead_of_calendar"}:
+  301:                record = self.save(_CALENDAR_PAUSE, record)
+mentions of the pause in the usage guide: 0
+mentions of the pause in the weekly table and scan runner: 0, 0
+
+== D. what the in-repository scan can turn into a candidate (finding R13-3)
+  121:def _unbound_soccer_total(tag, event, body):
+  122:    """Describe an observed regulation total without assigning tokens or accepting its terms."""
+  134:    if outcomes not in (["Over", "Under"], ["Under", "Over"]):
+  170:        if market["binding_status"] != "explicit_yes_no":
+published counts for the real captures (delivery plan lines that state candidates and entries):
+  line 18: 正式并跑仍为 0/7
+  line 19: 四个历史案例完整原件为 0/4; 合格并跑日为 0/7
+  line 5040: 正式并跑为 0/7
+  line 5042: 0 个候选、0 笔入场
+  line 5062: frozen_run_executor_not_wired
+  line 5366: 单场候选为 0
+  line 5370: 候选、入场和现金事件均为零; D1 为 0/7
+
+== E. the three places that evaluate the same entry thresholds
+  src/polymarket_alpha_lab/papersim/gates.py: lines 857; uses of exec_edge_min: 4; of worst_edge_min: 3; of variant_spread_max: 3; of liq_min: 3
+  src/polymarket_alpha_lab/papersim/sports_paper_pricing.py: lines 188; uses of exec_edge_min: 1; of worst_edge_min: 1; of variant_spread_max: 1; of liq_min: 0
+  src/polymarket_alpha_lab/papersim/pipeline.py: lines 1584; uses of exec_edge_min: 0; of worst_edge_min: 1; of variant_spread_max: 0; of liq_min: 0
+  80:GATES: Mapping[str, float] = MappingProxyType(
+  82:        "variant_spread_max": 0.06,
+  83:        "worst_edge_min": 0.04,
+  84:        "exec_edge_min": 0.05,
+  85:        "liq_min": 5000.0,
+  94:ENTRY_WINDOW: tuple[float, float] = (0.10, 0.92)
+  97:DEFAULT_NOTIONAL_USD = 250.0
+  106:FEE_RATE_CRYPTO = 0.07
+  107:FEE_RATE_SPORTS = 0.05
+  114:UNDER_RISK_EXEC_EDGE_MIN = 0.08
+  139:HAIRCUT_BAND = (0.45, 0.55)
+  140:HAIRCUT_FACTOR = 0.5
+  713:    exec_bar = UNDER_RISK_EXEC_EDGE_MIN if under_risk else GATES["exec_edge_min"]
+  716:        "variant_spread<=6c": variant_spread <= GATES["variant_spread_max"] + GATE_EPSILON,
+  718:        and worst_edge >= GATES["worst_edge_min"] - GATE_EPSILON,
+  720:        "liq>=5k": liq >= GATES["liq_min"],
+  849:    if variant_spread > GATES["variant_spread_max"] + GATE_EPSILON:
+  851:    if worst_variant_edge < GATES["worst_edge_min"] - GATE_EPSILON:
+  853:    if median_exec_edge < GATES["exec_edge_min"] - GATE_EPSILON:
+  855:    if gamma_liquidity < GATES["liq_min"]:
+
+== F. the replay tool: what it scores
+  20:from tools.historical_replay.football_opponent_ratings import league_ratings
+  24:SEASONS = ("2122", "2223", "2324", "2425", "2526")
+  26:RESULT_LAG = timedelta(hours=48)
+  27:FIELDS = {"over_2_5": ("AvgC>2.5", "AvgC<2.5"), "winner": ("AvgCH", "AvgCD", "AvgCA")}
+  95:    grid = soccer_model.variant_outputs(home_rate, away_rate)
+  96:    over = soccer_model.over_probability(grid, 2.5)
+  112:        home_rate, away_rate, attack, defense, count = league_ratings(history[:eligible], cutoff)
+imports of the gate module in the replay tool: 0
+  8:HALF_LIFE_DAYS = 365
+  9:PRIOR_GOALS = 8
+
+== G. the records this round's findings quote
+  5329:| OD-AN | 按机主清理后继续采集的决定，12 月 1 日研究卷可用比例回到 32.01%，继续每周复测。[清理后回执](docs/paper-sim/research/recheck-20261201/
+  5354:12 月 1 日 03:28 UTC，FX-64 的容量项（R12-5、OD-AN）达到登记水位。清理后研究卷可用 66.57 GB（32.01%），两卷按各自最近 24 小时的表内增量衡量均超过 30 天。机
+  5358:> 我都同意，OD-M 这个你能操作么？你能操作就你操作
+  14:早批使用原研究实例的只读事务。原始预检的时效缺项仍保留在 04:43 的回执中，独立重算逐字节恢复了原汇总。新批在研究卷上单独初始化项目私有 PostgreSQL 18.6，应用 70 项基础迁移和 6 项模拟盘迁
+cleanup record keys: ['net_available_bytes_recovered', 'original_content_and_metadata_sha256_after', 'original_content_and_metadata_sha256_before', 'original_snapshots_verified_after_cleanup', 'research_volume_total_bytes_added', 'snapshots_at_baseline', 'snapshots_present_at_verification', 'started_from_utc', 'verified_utc']
+delivery plan lines: 5374; status-board heading: 13:## 状态板（2026-11-29）

@@ -1,0 +1,7 @@
+base=2f9bcedd539e head=e27f6ce6577a
+  home_path_generic: 9
+  recipient_id: 4
+    recipient_id	docs/handoffs/2026-12-01-recheck-review/evidence/collect_local.sh:122	aaaaa-aaaaaaa-99999999a9999a
+    recipient_id	docs/handoffs/2026-12-01-recheck-review/evidence/independent_ledger_check_output.txt:2	aaaaaaaa-aaaaaaaa-aaaaaaa-a9
+    recipient_id	docs/paper-sim/design/fx-36/2026-12-01-branch-rules.json:46	aaa_aa_aaaaa_aaaaaaaa_aaaaaa
+    recipient_id	docs/paper-sim/design/fx-36/2026-12-01-branch-rules.json:47	aaa_aa_aaaaa_aaaaaaaaa_aaaaa

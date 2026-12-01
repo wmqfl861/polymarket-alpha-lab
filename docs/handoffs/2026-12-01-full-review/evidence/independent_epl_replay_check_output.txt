@@ -1,0 +1,9 @@
+fixtures in the predictions file: 1140; uncompressed digest equals the one in the results file: True
+== A and B. published results recomputed from the per-fixture file
+scores, counts and means compared with the published results: 140 numbers, largest absolute difference 0
+bootstrap interval ends compared with the published results: 32 numbers, largest absolute difference 0
+  all seasons, over_2_5: Brier league 0.24323, team 0.24342, closing 0.23805; team minus closing +0.00537 [+0.00169, +0.00895]
+  all seasons, winner: Brier league 0.64991, team 0.58550, closing 0.56989; team minus closing +0.01561 [+0.00906, +0.02251]
+== C. the 2025/26 forecasts rebuilt from published scores only
+fixtures rebuilt: 380 at 229 distinct kick-off times; training counts equal to the published ones: 380 of 380
+probabilities compared with the published per-fixture file: 3800 numbers, largest absolute difference 1.67e-16
