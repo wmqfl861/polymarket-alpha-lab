@@ -7,13 +7,13 @@
   "MANIFEST.json",
   "MANIFEST.sha256"
  ],
- "file_count": 35,
- "total_bytes": 294658,
+ "file_count": 37,
+ "total_bytes": 316546,
  "files": [
   {
    "path": "docs/handoffs/2026-12-01-full-review/01-review-report.md",
-   "bytes": 33560,
-   "sha256": "f93ea8f2949225fe518c29721c45a3e1342da16ada1eded364fa399c478c831a"
+   "bytes": 35056,
+   "sha256": "78637728cf80da109b9e5fcc4930174e53875461860fd91f680eff19edf03c1b"
   },
   {
    "path": "docs/handoffs/2026-12-01-full-review/02-remediation-and-next-steps.md",
@@ -22,18 +22,18 @@
   },
   {
    "path": "docs/handoffs/2026-12-01-full-review/03-optimization-report.md",
-   "bytes": 27930,
-   "sha256": "f176e678b00fa6c70ac3b5ae39bcdb7497469d9d245211c087d9d05d9e339c85"
+   "bytes": 32098,
+   "sha256": "df7974ebca17a6415cdab0b6b00dcfeab3c681af91f042f0bba49ef8205f4775"
   },
   {
    "path": "docs/handoffs/2026-12-01-full-review/README.md",
-   "bytes": 3620,
-   "sha256": "c0f48f0a7f02c99add1f11de8652043b48615d2e74ffc365f9cab3cfb1843bbe"
+   "bytes": 5235,
+   "sha256": "d69ccda42f6f2b8a81b5dad24191b8e92839e8c4c90712c2771c6e7cb65eba51"
   },
   {
    "path": "docs/handoffs/2026-12-01-full-review/evidence/README.md",
-   "bytes": 3902,
-   "sha256": "62a144d173edac498b3c8fa34ca197ae30ea50470f29bd8021c615a3b3730856"
+   "bytes": 4336,
+   "sha256": "eae0eba3c37a2659af555c0e43672c1abb4fc563194cb8b7623468cdef865591"
   },
   {
    "path": "docs/handoffs/2026-12-01-full-review/evidence/added_line_sensitive_scan.py",
@@ -134,6 +134,16 @@
    "path": "docs/handoffs/2026-12-01-full-review/evidence/pr_states.tsv",
    "bytes": 413,
    "sha256": "eab5da2e3b1fac88dc4aa23da823f908e2c4ff758e16b79506eb8525aa620fbb"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-full-review/evidence/production_model_vs_polymarket.py",
+   "bytes": 10574,
+   "sha256": "78943a69fc365f6df8b3b415d5be43a525382e2066092a133eff193d8ba8a182"
+  },
+  {
+   "path": "docs/handoffs/2026-12-01-full-review/evidence/production_model_vs_polymarket_output.txt",
+   "bytes": 3601,
+   "sha256": "b42281b3a1a28119295871dc38d81c7c4f2cbd50e3b9428f461906c79690f09d"
   },
   {
    "path": "docs/handoffs/2026-12-01-full-review/evidence/project_inventory.py",

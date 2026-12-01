@@ -10,10 +10,11 @@
 | `independent_epl_replay_check.py` | 从公布的逐场文件重算英超回放的全部汇总数；按登记做法重做整周重抽；只用比分从头重建 2025/26 一季的预测 | `independent_epl_replay_check_output.txt` |
 | `epl_strategy_diagnostics.py` | 在同一份逐场文件上的十三张探索性补算表：平均概率、校准斜率、联合检验、按分歧分组、入场规则选中了什么、混合权重、差距在哪里、联赛水平平移、对数损失、样本量、按价格分段、含折扣的照抄、反向 | `epl_strategy_diagnostics_output.txt` |
 | `opt16_summary_check.py` | 从公布的逐场表重算 OPT-16 的汇总 | `opt16_summary_check_output.txt` |
+| `production_model_vs_polymarket.py`（更正时新增） | 仓库 11 月 19 日七联赛对照：先重算它公布的分联赛汇总，再算现役模型对 Polymarket 价格的合并差值、给定市场后的系数、闸门算式选中了什么 | `production_model_vs_polymarket_output.txt` |
 | `project_inventory.py` | 全仓库清点；冻结文件是否改动；边界扫描（签名与钱包库、私钥字样、下单字样、非 GET 请求、联网主机名、启动外部程序的位置）；区间内的提交身份 | `project_inventory_output.txt` |
 | `collect_local.sh` | 发现所依据的本地事实：区间统计、根规则摘要、暂停记录的全部引用、合约绑定的代码行、三处实现、回放工具评的是什么、被引用的记录 | `local_facts.txt` |
 
-`epl_strategy_diagnostics.py` 的表没有事前登记。价格是发布方的平均收盘赔率按比例归一，不是 Polymarket 的成交价；模型是回放用的研究公式，不是现役模型。读法见 [03 号文件](../03-optimization-report.md) 第 2 节。
+`epl_strategy_diagnostics.py` 和 `production_model_vs_polymarket.py` 的补算表没有事前登记。后者的价格来自公开的价格历史接口，不是可成交的卖一价。前者：价格是发布方的平均收盘赔率按比例归一，不是 Polymarket 的成交价；模型是回放用的研究公式，不是现役模型。读法见 [03 号文件](../03-optimization-report.md) 第 2 节。
 
 ## 沿用往轮的程序
 

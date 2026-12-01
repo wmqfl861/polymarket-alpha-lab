@@ -1,9 +1,9 @@
-f93ea8f2949225fe518c29721c45a3e1342da16ada1eded364fa399c478c831a  docs/handoffs/2026-12-01-full-review/01-review-report.md
+78637728cf80da109b9e5fcc4930174e53875461860fd91f680eff19edf03c1b  docs/handoffs/2026-12-01-full-review/01-review-report.md
 89e1d9e8c9e877bcf7fa7e182f871fb11986c816fbcece7788d2dfd33dac5406  docs/handoffs/2026-12-01-full-review/02-remediation-and-next-steps.md
-f176e678b00fa6c70ac3b5ae39bcdb7497469d9d245211c087d9d05d9e339c85  docs/handoffs/2026-12-01-full-review/03-optimization-report.md
-81f598304130dd140b0ea80cea5677ec24e55c1f964b036df8e960add234c4ab  docs/handoffs/2026-12-01-full-review/MANIFEST.json
-c0f48f0a7f02c99add1f11de8652043b48615d2e74ffc365f9cab3cfb1843bbe  docs/handoffs/2026-12-01-full-review/README.md
-62a144d173edac498b3c8fa34ca197ae30ea50470f29bd8021c615a3b3730856  docs/handoffs/2026-12-01-full-review/evidence/README.md
+df7974ebca17a6415cdab0b6b00dcfeab3c681af91f042f0bba49ef8205f4775  docs/handoffs/2026-12-01-full-review/03-optimization-report.md
+e695566beffa2de7cb1580f68ca978e7c261a00a3d07dcbdcb8dfc91015b6caf  docs/handoffs/2026-12-01-full-review/MANIFEST.json
+d69ccda42f6f2b8a81b5dad24191b8e92839e8c4c90712c2771c6e7cb65eba51  docs/handoffs/2026-12-01-full-review/README.md
+eae0eba3c37a2659af555c0e43672c1abb4fc563194cb8b7623468cdef865591  docs/handoffs/2026-12-01-full-review/evidence/README.md
 0a34fffb6cd4a33fa7d71f5321859a22659731c8b3c923cf8a59e5fdda6309be  docs/handoffs/2026-12-01-full-review/evidence/added_line_sensitive_scan.py
 ff5dce2f91eaa6b51259e29aacebf27b05c89b7518dfed217a247ee57e0dc87f  docs/handoffs/2026-12-01-full-review/evidence/added_line_sensitive_scan_output.txt
 1561d5518cd7f36864fe67356ca8a235b98b2190fdf5630917962e0c0e384f3e  docs/handoffs/2026-12-01-full-review/evidence/address_occurrence_diff.py
@@ -24,6 +24,8 @@ dfd9a4c0008a24b204ecb11ec087225c5dc3c3e443ab1619c6e15d976024b6b0  docs/handoffs/
 5670d56d4a88070b38a7e7449b2911aa919dad7548151164602624031796b8ef  docs/handoffs/2026-12-01-full-review/evidence/opt16_summary_check.py
 02c76f22de877817bfa809ec15e31456aba9327a4b31523fbf032b39c425141f  docs/handoffs/2026-12-01-full-review/evidence/opt16_summary_check_output.txt
 eab5da2e3b1fac88dc4aa23da823f908e2c4ff758e16b79506eb8525aa620fbb  docs/handoffs/2026-12-01-full-review/evidence/pr_states.tsv
+78943a69fc365f6df8b3b415d5be43a525382e2066092a133eff193d8ba8a182  docs/handoffs/2026-12-01-full-review/evidence/production_model_vs_polymarket.py
+b42281b3a1a28119295871dc38d81c7c4f2cbd50e3b9428f461906c79690f09d  docs/handoffs/2026-12-01-full-review/evidence/production_model_vs_polymarket_output.txt
 c4ed931ac57698bebdbb766c3911644720c4f3587823f2483666644e17be45aa  docs/handoffs/2026-12-01-full-review/evidence/project_inventory.py
 ccf6a29be20fefa6dc447ef3f2a60ba5528260f8bc743ae45a340ccbb168d3d3  docs/handoffs/2026-12-01-full-review/evidence/project_inventory_output.txt
 54c4760821b86e29af14fc52e518ea0b916686b6c1a9f1527830549f9ef10db0  docs/handoffs/2026-12-01-full-review/evidence/published_archives_scan.py
