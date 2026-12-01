@@ -1,0 +1,118 @@
+{
+  "as_of_utc": "2026-12-01T01:39:12+00:00",
+  "decision": "collecting",
+  "decision_cohort": 5,
+  "eligible_at_cutoff": 5,
+  "fixtures": [
+    {
+      "brier": {
+        "baseline": 0.6059619930806985,
+        "bayesian_average": 0.6091734548275454,
+        "context": 0.6122839598965466,
+        "market": 0.44226155905153913
+      },
+      "fixture_id": "5904816",
+      "forward_sha256": "4cba429c39c69983c9a9dc79c469a0263af67f3686a29437c8d2bfc25d13c1a3",
+      "gain": -0.006321966815848068,
+      "kickoff": "2026-11-30T16:00:00+00:00",
+      "league": "tur",
+      "max_change_pp": 0.31864285498808265,
+      "prospective_iteration_forecast_sha256": "d17568ee28bc95a4dec015a3de92702548fed277bfd0bbee5263d26a495e8311",
+      "result_available_at": "2026-11-30T18:01:12.228797+00:00",
+      "result_sha256": "a4b7dbc716a83e764aeed165c3b28fe51252493923821a09c308543c5bcc7b5e"
+    },
+    {
+      "brier": {
+        "baseline": 0.8078334884144079,
+        "bayesian_average": 0.8076669004631072,
+        "context": 0.8075174764395994,
+        "market": 0.8442716093027954
+      },
+      "fixture_id": "5904819",
+      "forward_sha256": "12abe5f7147d0c6248c6549415bb1d9c4b3b337fee3f438439dfa9b7ff939c35",
+      "gain": 0.0003160119748085721,
+      "kickoff": "2026-11-30T18:00:00+00:00",
+      "league": "tur",
+      "max_change_pp": 0.34574264116898346,
+      "prospective_iteration_forecast_sha256": "ba3c0c1f5922132ae1a96e8b98a0d6993073e8a482c626d1c2c4f1a70341b287",
+      "result_available_at": "2026-11-30T20:02:10.954400+00:00",
+      "result_sha256": "a236ab85c88bd137b4b49d25ce0fe889cb42d5da03c80a6c26cd11711a006555"
+    },
+    {
+      "brier": {
+        "baseline": 0.407594364314853,
+        "bayesian_average": 0.41445377993705246,
+        "context": 0.42114497282061225,
+        "market": 0.28756713942724194
+      },
+      "fixture_id": "5105064",
+      "forward_sha256": "69a9c9b55b73712cfd0bd7db785146f17282c7122edcf58978ab98568becc076",
+      "gain": -0.013550608505759232,
+      "kickoff": "2026-11-30T18:00:00+00:00",
+      "league": "nor",
+      "max_change_pp": 0.8409131150532712,
+      "prospective_iteration_forecast_sha256": "80c7cec0ae51c06e75fcfd4fe369804c5d87587bf10e154f42ba0c2a3a54c072",
+      "result_available_at": "2026-11-30T20:04:11.060313+00:00",
+      "result_sha256": "64dd05daa00c8713b22ca62ff755adf58fc1edc5f62f740675fc90595d75a056"
+    },
+    {
+      "brier": {
+        "baseline": 0.30189276629180467,
+        "bayesian_average": 0.3008632016773862,
+        "context": 0.29986333973254425,
+        "market": 0.03590818413676422
+      },
+      "fixture_id": "5887688",
+      "forward_sha256": "276bce8c78ed5a68418741202a548af65b08e4476876ee04d8d53d9a12ed7c84",
+      "gain": 0.0020294265592604166,
+      "kickoff": "2026-11-30T20:15:00+00:00",
+      "league": "por",
+      "max_change_pp": 0.18283849548033082,
+      "prospective_iteration_forecast_sha256": "b819059b4b3da6b300d190e557140323041126f3595ba5fa75a8cda01aaa1121",
+      "result_available_at": "2026-11-30T22:15:10.922443+00:00",
+      "result_sha256": "be8340fbebc21c1156711977a9fdc99a5e1b3e2b0daf514ecf1a59dc8d2328a3"
+    },
+    {
+      "brier": {
+        "baseline": 0.8648319658448548,
+        "bayesian_average": 0.8619788464618713,
+        "context": 0.8592082322762702,
+        "market": 1.0532907601296997
+      },
+      "fixture_id": "5887683",
+      "forward_sha256": "51233afa8be9561b23fec7767af7e7b82d9e2a412f0186c7fdfec6e201e8cb75",
+      "gain": 0.005623733568584588,
+      "kickoff": "2026-11-30T20:15:00+00:00",
+      "league": "por",
+      "max_change_pp": 0.33766983005216744,
+      "prospective_iteration_forecast_sha256": "92394e2516796b1bb12a95cc44b6b1910a4ce5ec59e7e52e92d02339ab2350ac",
+      "result_available_at": "2026-11-30T22:26:11.663545+00:00",
+      "result_sha256": "7749d761753992403a0ce7e555426693854ed0f70ba1513d0898aa8dbf5882fa"
+    }
+  ],
+  "gaps": {},
+  "mean_brier_gain": -0.0023806806437907447,
+  "mean_max_lineup_change_pp": 0.4051613873485671,
+  "registered_at_utc": "2026-11-30T08:40:15.646687308Z",
+  "registration_commit": "91835a54de838ea7bb69ebeadffb018dcea7cdcb",
+  "track_minus_market": {
+    "baseline": {
+      "mean": 0.0649630651797157,
+      "n": 5
+    },
+    "bayesian_average": {
+      "mean": 0.06616738626378442,
+      "n": 5
+    },
+    "context": {
+      "mean": 0.06734374582350645,
+      "n": 5
+    }
+  },
+  "utc_week_interval": {
+    "interval_95": null,
+    "status": "fewer_than_two_utc_weeks",
+    "valid_draws": 0,
+    "weeks": 1
+  }
+}

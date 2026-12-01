@@ -1,0 +1,31 @@
+{
+  "clean": true,
+  "deployed_main_commit": "c25536c4248cd4811f1a350c144fe78d649e5c39",
+  "finished_utc": "2026-12-01T01:35:24.939813+00:00",
+  "previous_research_checkout": "4f8e1367cfd6aaddd4de95d5b48d6f6b069f2e81",
+  "protected_by_scan_worker_and_dispatch_locks": true,
+  "readback_after_interruption": false,
+  "remote_main": "abeb3e609ee87b60ea5052c785ef2d2182a5300f",
+  "research_service_and_worker_inactive": true,
+  "source_sha256": {
+    "src/polymarket_alpha_lab/papersim/euro_soccer_capture.py": "06d508d61d1588002d0cde6f5a4ae738a694d4953324e63d336421d879dcc63f",
+    "src/polymarket_alpha_lab/papersim/euro_soccer_store.py": "de1f74c63892e223e791ce338aea3e866f9e63f444267c731f4f5cab05a962e0",
+    "src/polymarket_alpha_lab/papersim/euro_soccer_study.py": "140c5c2f09cf7132a89804723f2cd40df6e32af5a7dbaca55ce4739f5ed36eb3",
+    "src/polymarket_alpha_lab/papersim/news_iteration.py": "5ea7ec404e0148cf4a9aa2716e071d97418cc7e5ea30f2c45609a326edcf2dcc",
+    "src/polymarket_alpha_lab/papersim/news_iteration_codex.py": "d43214052ac972234c4abc3f3aad9b92e6bb5f485308b6f86bedfb61dcc3c326",
+    "src/polymarket_alpha_lab/papersim/news_iteration_nba.py": "2fe9b68d6f7dfdb0f586baab10d19fd11339b596b2e72b80ce50ac0f47b98ec4",
+    "src/polymarket_alpha_lab/papersim/news_iteration_sources.py": "1e7302e0f10b3e4a476b6ccaf7eb46adb51265e9f0b93346ab4da1c32b5954f1",
+    "src/polymarket_alpha_lab/papersim/store_psycopg.py": "be857870668d40fc68c077969406db74d1a6ab7ed6c08694bd634ae86d2f4a81",
+    "tools/analysis/scottish_news_facts.py": "6a7921b9d67282313f1b7ae53cce47a38da1e272b69c6c4f373c467e8db69134",
+    "tools/sports_market_windows/dispatch_news_iteration.py": "69c20167da11b034ca2ecdb6d093b34f8e39ee991498a238656dd9018d28a559",
+    "tools/sports_market_windows/run_scans.py": "20f508064c32058767a3d8a8e7b8f9172ee9b01fd84ecce59741a36a78dabffc"
+  },
+  "started_utc": "2026-12-01T01:35:24.754655+00:00",
+  "unit_and_dropin_sha256": {
+    "pal-euro-soccer-study.service": "5460676f260910c6446588afa7a5d5aea01201020c4c91a3de7568c38d58f40f",
+    "pal-euro-soccer-study.service.d/news-iteration.conf": "6efb643987a47c98150fdc744b6beeeff5fd9696edd483af70815c908e6eea4b",
+    "pal-euro-soccer-study.timer": "785f96fdfc71b3f0b939c53ce83bd9381a48b5f2fc94b0e05bc9248b46fb0aa7"
+  },
+  "unit_files_changed": 0,
+  "units_manually_started_or_reloaded": 0
+}

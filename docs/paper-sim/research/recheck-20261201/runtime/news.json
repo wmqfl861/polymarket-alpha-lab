@@ -1,0 +1,31 @@
+{
+  "client_version": {
+    "daily_failure_retries": 3,
+    "installed": "codex-cli 0.172.0",
+    "matches": true,
+    "model_requests_for_readback": 0,
+    "registered": "codex-cli 0.172.0"
+  },
+  "deployed_main_commit": "c25536c4248cd4811f1a350c144fe78d649e5c39",
+  "latest_stored_cycle": {
+    "active_decision_recorded": false,
+    "amount_cny": 0,
+    "created_after_switch": false,
+    "cycle_finished_utc": "2026-12-01T01:05:14.375156+00:00",
+    "cycle_status": "fixed_tracks_only",
+    "document_sha256": "70147a381b94af9d13c990a59b9504e63d7473736a9ce8aef1e3cdac2abee9ae",
+    "model_calls_reported": 0,
+    "packet_recorded": false,
+    "present": true,
+    "registered_utc": "2026-12-01T01:05:14.425524+00:00",
+    "research_only": true,
+    "settled_pairs": 35
+  },
+  "natural_worker": {
+    "existing_dropin_reported_queued": true,
+    "finished_utc": "2026-12-01T01:39:12.012702+00:00",
+    "started_utc": "2026-12-01T01:39:10.645760+00:00",
+    "worker_result": "success"
+  },
+  "verified_utc": "2026-12-01T01:39:12+00:00"
+}
