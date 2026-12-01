@@ -47,7 +47,9 @@ if ($LASTEXITCODE -ne 0 -or $response.Count -ne 1) { throw 'Incomplete shared sp
 $envelope = $response[0] | ConvertFrom-Json
 $bytes = [Convert]::FromBase64String($envelope.body_b64)
 $manifestBytes = [Convert]::FromBase64String($envelope.manifest_b64)
-[IO.File]::WriteAllBytes((Join-Path (Split-Path $exportFile) 'manifest.json'), $manifestBytes)
+$manifestPath = Join-Path (Split-Path $exportFile) 'manifest.json'
+$manifestStream = [IO.File]::Open($manifestPath, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write)
+try { $manifestStream.Write($manifestBytes, 0, $manifestBytes.Length) } finally { $manifestStream.Dispose() }
 $stream = [IO.File]::Open($exportFile, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write)
 try { $stream.Write($bytes, 0, $bytes.Length) } finally { $stream.Dispose() }
 Get-FileHash -Algorithm SHA256 -LiteralPath $exportFile
