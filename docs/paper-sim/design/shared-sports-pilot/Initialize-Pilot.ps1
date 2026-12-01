@@ -83,13 +83,22 @@ if (!$profile.ts) {
     $null = [IO.Directory]::CreateDirectory($tablespace)
     Assert-PlainDirectory $tablespace
     if (@(Get-ChildItem -LiteralPath $tablespace -Force).Count -ne 0) {throw 'New tablespace directory must be empty.'}
-    $account = $service.StartName
-    if ($account -eq 'LocalSystem') {$account = 'S-1-5-18'}
-    elseif ($account -match '^(?i)(NT AUTHORITY\)?NetworkService$') {$account = 'S-1-5-20'}
-    elseif ($account -match '^(?i)(NT AUTHORITY\)?LocalService$') {$account = 'S-1-5-19'}
-    elseif ($account.StartsWith('.\')) {$account = $env:COMPUTERNAME + $account.Substring(1)}
-    try {$sid = New-Object System.Security.Principal.SecurityIdentifier($account)
-         $account = $sid.Translate([System.Security.Principal.NTAccount]).Value}
+    $account = [string]$service.StartName
+    $accountLeaf = if ($account.Contains('\')) {$account.Substring($account.LastIndexOf('\') + 1)} else {$account}
+    switch ($accountLeaf.Replace(' ','').ToLowerInvariant()) {
+        'localsystem' { $account = 'NT AUTHORITY\SYSTEM'; break }
+        'networkservice' { $account = 'NT AUTHORITY\NETWORK SERVICE'; break }
+        'localservice' { $account = 'NT AUTHORITY\LOCAL SERVICE'; break }
+    }
+    if ($account.StartsWith('.\')) {$account = $env:COMPUTERNAME + $account.Substring(1)}
+    try {
+        # Resolve ordinary names through NTAccount. Constructing a
+        # SecurityIdentifier directly only accepts SID strings and rejects
+        # custom service accounts.
+        $ntAccount = New-Object System.Security.Principal.NTAccount($account)
+        $sid = $ntAccount.Translate([System.Security.Principal.SecurityIdentifier])
+        $account = $sid.Translate([System.Security.Principal.NTAccount]).Value
+    }
     catch {throw 'PostgreSQL service account could not be resolved for the new tablespace ACL.'}
     $access = Get-Acl -LiteralPath $tablespace
     $rule = New-Object System.Security.AccessControl.FileSystemAccessRule($account,'Modify','ContainerInherit,ObjectInherit','None','Allow')
@@ -108,16 +117,35 @@ if ($first -notmatch '^[1-9][0-9]*$' -or $second -cne $first) {throw 'Batch chan
 $exportArgs = @('-v',"original_receipt_id=$receipt",'-f',(Join-Path $PSScriptRoot 'export.sql'))
 $envelope = (Invoke-Sql 'read Alpha view' $db (@('-c','SET ROLE sports_share_alpha_reader')+$exportArgs)) | ConvertFrom-Json
 $peer = (Invoke-Sql 'read peer view' $db (@('-c','SET ROLE sports_share_peer_reader')+$exportArgs)) | ConvertFrom-Json
-$returned = [Convert]::FromBase64String($envelope.body_b64)
-if ([string]::IsNullOrWhiteSpace($envelope.manifest_b64)) {throw 'Center did not return the exact manifest bytes.'}
-$manifestBytes = [Convert]::FromBase64String($envelope.manifest_b64)
-$manifest = $encoding.GetString($manifestBytes) | ConvertFrom-Json
-if ((BytesDigest $returned) -cne $pins['en.1.json'] -or
-    $peer.body_b64 -cne $envelope.body_b64 -or $peer.manifest_b64 -cne $envelope.manifest_b64 -or
-    $manifest.publication_id -cne "openfootball/epl/2022-23/$first" -or
-    $manifest.publisher_receipt_id -cne $receipt -or $peer.manifest.publication_id -cne $manifest.publication_id) {
-    throw 'Independent reader exports do not match the registered observation.'
+$alphaBytes = [Convert]::FromBase64String($envelope.body_b64)
+$peerBytes = [Convert]::FromBase64String($peer.body_b64)
+if ((BytesDigest $alphaBytes) -cne $pins['en.1.json'] -or
+    (BytesDigest $peerBytes) -cne $pins['en.1.json'] -or
+    $peer.body_b64 -cne $envelope.body_b64) {
+    throw 'Independent reader exports do not match the registered source bytes.'
 }
+if ([string]::IsNullOrWhiteSpace($envelope.manifest_b64) -or [string]::IsNullOrWhiteSpace($peer.manifest_b64)) {
+    throw 'Center did not return a manifest for each independent read.'
+}
+$alphaManifestBytes = [Convert]::FromBase64String($envelope.manifest_b64)
+$peerManifestBytes = [Convert]::FromBase64String($peer.manifest_b64)
+$alphaManifest = $encoding.GetString($alphaManifestBytes) | ConvertFrom-Json
+$peerManifest = $encoding.GetString($peerManifestBytes) | ConvertFrom-Json
+if ($alphaManifest.center_read_at -eq $peerManifest.center_read_at) {
+    throw 'Independent center reads did not produce distinct center_read_at values.'
+}
+$stableManifestFields = @('publication_id','publisher_project','publisher_receipt_id','source_family','season','path','license',
+    'upstream_commit','sha256','bytes','source_published_at','publisher_received_at','center_received_at','supersedes_publication_id')
+foreach ($field in $stableManifestFields) {
+    if (($alphaManifest.$field | Out-String).Trim() -cne ($peerManifest.$field | Out-String).Trim()) {
+        throw "Independent reader manifests differ in stable field: $field"
+    }
+}
+if ($alphaManifest.publication_id -cne "openfootball/epl/2022-23/$first" -or
+    $alphaManifest.publisher_receipt_id -cne $receipt) {
+    throw 'Independent reader manifests do not match the registered observation.'
+}
+$returned = $alphaBytes
 $matches = @(($encoding.GetString($returned) | ConvertFrom-Json).matches)
 $rounds = @($matches.round | Sort-Object -Unique).Count
 $teams = @((@($matches.team1)+@($matches.team2)) | Sort-Object -Unique).Count
@@ -129,11 +157,11 @@ $folderName = [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ')+'-'+[Guid]::NewGui
 $folder = Join-Path $exports $folderName
 $null = New-Item -ItemType Directory -Path $folder -ErrorAction Stop
 Write-New (Join-Path $folder 'en.1.json') $returned
-Write-New (Join-Path $folder 'manifest.json') $manifestBytes
+Write-New (Join-Path $folder 'manifest.json') $alphaManifestBytes
 $hash = FileDigest (Join-Path $folder 'manifest.json')
 $checkedRaw = FileDigest (Join-Path $folder 'en.1.json')
-if ($checkedRaw -cne $pins['en.1.json'] -or $hash -cne (BytesDigest $manifestBytes)) {throw 'Export readback mismatch.'}
-$result = [ordered]@{export=$folderName;publication_id=$manifest.publication_id;manifest_sha256=$hash;
+if ($checkedRaw -cne $pins['en.1.json'] -or $hash -cne (BytesDigest $alphaManifestBytes)) {throw 'Export readback mismatch.'}
+$result = [ordered]@{export=$folderName;publication_id=$alphaManifest.publication_id;manifest_sha256=$hash;
     raw_sha256=$checkedRaw;bytes=$returned.Length;teams=$teams;rounds=$rounds;matches=$matches.Count;
     same_batch_on_repeat=$true;two_reader_roles_verified=$true;exported_utc=[DateTime]::UtcNow.ToString('o')}
 Write-New (Join-Path $folder 'complete.json') ($encoding.GetBytes((ConvertTo-Json $result -Compress)))
