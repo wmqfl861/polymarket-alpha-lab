@@ -1,0 +1,49 @@
+{
+  "as_of_utc": "2026-12-01T00:18:00+00:00",
+  "completed_cycles": [
+    {
+      "articles": 2,
+      "document_sha256": "d34592848e6ca2b805ba4c3bbf9f281bfe33ca59e9a4b38d42363f3ed5297dc7",
+      "facts": 0,
+      "finished_utc": "2026-12-01T00:04:45.285437+00:00",
+      "gap_count": 1,
+      "model_calls": 1,
+      "period": "pilot",
+      "registered_utc": "2026-12-01T00:04:45.319048+00:00",
+      "source_cutoff_utc": "2026-12-01T00:03:12.210440Z",
+      "status": "extracted"
+    }
+  ],
+  "natural_worker": {
+    "existing_dropin_reported_queued": true,
+    "finished_utc": "2026-12-01T00:04:45.466110+00:00",
+    "started_utc": "2026-12-01T00:03:11.181896+00:00",
+    "worker_result": "success"
+  },
+  "packets": [
+    {
+      "document_sha256": "8603ebe61d46b761d405122718c4ec93e0a11c26a3452b1cd6bca86c64ec0ddd",
+      "eligible_article_versions": 2,
+      "excluded_article_versions": 1,
+      "registered_utc": "2026-12-01T00:03:16.954909+00:00"
+    }
+  ],
+  "reservations": [
+    {
+      "document_sha256": "a89ee95380eae3d3f7bf2b7d8cf89ef0131eb281e4fe72d0967b4a13e96f34f7",
+      "output_schema": "scottish-availability-v1",
+      "registered_utc": "2026-12-01T00:03:17.517850+00:00",
+      "reserved_utc": "2026-12-01T00:03:17.038704+00:00"
+    }
+  ],
+  "site_commit": "4f8e1367cfd6aaddd4de95d5b48d6f6b069f2e81",
+  "successes": [
+    {
+      "article_versions": 2,
+      "document_sha256": "8b0cf0c6efb3c0716e85e13dc2ad82a6f26d5c5d7b6d54c894505b22b141a55e",
+      "extracted_facts": 0,
+      "finished_utc": "2026-12-01T00:04:45.165952+00:00",
+      "registered_utc": "2026-12-01T00:04:45.209945+00:00"
+    }
+  ]
+}

@@ -5342,3 +5342,5 @@ python -m tools.sports_market_windows.operating focus-archive --repo-root "$RESE
 python -m tools.sports_market_windows.operating focus-archive --repo-root "$RESEARCH_CHECKOUT" --week-start 2026-12-07 --markdown
 python -m tools.sports_market_windows.assess --study-root "$RESEARCH_CHECKOUT" --first-week 2026-11-30 --format markdown
 ```
+
+12 月 1 日 00:04:45 UTC，FX-70 已取得首次真实提取成功回执。现场检出 `4f8e1367` 的自然定时任务归档两家订阅，收到 3 个新版本，封存 2 篇符合条件的摘录并调用 1 次。两篇合计 0 条人员事实，另 1 个版本有摘录缺口。先导期完成了真实提取核验，正式四周仍定于 12 月 7 日 00:00 UTC 开始。[现场回执与按日复算](docs/paper-sim/research/recheck-20261201/README.md)

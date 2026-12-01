@@ -22,6 +22,8 @@
 
 截至 22:42 UTC，邓迪 10 个、哈茨 30 个版本均属登记前存量。恢复后的自然周期中有 16 份「无新文」记录，没有当天合格的新稿或提取回执。库内留存的 40 个版本正文共有 36 处人员关键词命中，截取范围内有 20 处，范围外 16 处。已有赛历中，两场邓迪比赛开球前 24 小时分别发布过 2 篇和 1 篇，均在开球后作为初始存量收到；另一场哈茨比赛为 0 篇。首日不能据此估计常规采集延迟或模型准确率。按版本的发布至收件延迟、关键词覆盖、按比赛的赛前收件和每日状态均可从原件重算。[首日先导表](opt14-20261130T2242Z.json) · [采集钟点、摘录与读法](registration.md)
 
+12 月 1 日 00:03 至 00:04 UTC，现场仍运行 `4f8e1367`。定时器自然派发了登记后的首次真实提取。邓迪收到 1 个新版本，哈茨收到 2 个。00:03:16 封存提取包，其中 2 个版本符合发送条件，1 个标记为 `excerpt_unavailable`。00:03:17 预约调用一次，00:04:45 封存成功回执，两篇合计返回 0 条符合定义的人员事实，准确率分母为 0。截至 00:18 UTC，当天成功 1 次，分类失败 0 次。维持 12 月 7 日 00:00 UTC 的正式起点与已批准的摘录范围。[自然任务、预约与成功回执](opt14-first-extraction.json) · [12 月 1 日 00:18 UTC 可复算先导表](opt14-20261201T0018Z.json)
+
 ## 开发集与早窗报价
 
 按补充登记添加 4 对名称后，在同一批原件的 1,427 场开发季比赛中，1,186 场具有严格匹配的 Bet365 三向收盘报价，原版为 1,082 场。比甲 311/312，土超 341/341，葡超 306/306，苏超 228/228。比甲唯一未匹配的比赛为 2025-05-29 安特卫普对沙勒罗瓦（4793332）；登记的 CSV 在 05-25 结束。挪超 240 场现已全部匹配比赛身份，Bet365 三个字段仍全部为空。该来源 242 行均有平均收盘三列，但补充登记沿用 Bet365 比较基准。新版单独保存，原开发集、原覆盖表和留出季台账前两行均可逐字节复算。新的留出季预约核对 v2 数据摘要。[开发集 v2](opt15-development-v2.json.gz) · [覆盖表](opt15-coverage-v2.json)
@@ -39,6 +41,7 @@ evidence=docs/paper-sim/research/recheck-20261201
 python "$evidence/outage_readback.py" "$RESEARCH_CHECKOUT" | cmp - "$evidence/calendar-outage.json"
 python -m tools.analysis.news_forward_fx67 report --study "$RESEARCH_CHECKOUT" --as-of 2026-11-30T22:42:00Z | cmp - "$evidence/fx67-20261130T2242Z.json"
 python -m tools.analysis.scottish_news_facts --study "$RESEARCH_CHECKOUT" --as-of 2026-11-30T22:42:00Z --measurement-details | cmp - "$evidence/opt14-20261130T2242Z.json"
+python -m tools.analysis.scottish_news_facts --study "$RESEARCH_CHECKOUT" --as-of 2026-12-01T00:18:00Z --measurement-details | cmp - "$evidence/opt14-20261201T0018Z.json"
 python "$evidence/preview_prices.py" "$RESEARCH_CHECKOUT" | cmp - "$evidence/preview-prices.json"
 corpus=$(mktemp)
 python -m tools.historical_replay.football_development_set replay "$RESEARCH_CHECKOUT" --updated-names --corpus "$corpus" | cmp - "$evidence/opt15-coverage-v2.json"
