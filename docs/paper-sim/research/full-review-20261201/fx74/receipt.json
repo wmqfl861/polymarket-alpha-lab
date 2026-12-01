@@ -1,0 +1,425 @@
+{
+  "away": "Ipswich Town FC",
+  "book_age_policy": {
+    "max_receipt_age_seconds": 60,
+    "max_source_age_seconds": 300
+  },
+  "candidates": [
+    {
+      "book_sha256": "3edce8827585009d200dd0a1c50d5f8ba15daf5634201a778d85564df8593c91",
+      "buy_token": "84793027728729409696373705177646118557677943557664280777466991908749585437108",
+      "candidate_id": 2,
+      "candidate_key": "7292559|no|total",
+      "conclusion": "REJECTED",
+      "gate_report": {
+        "acceptance_walk": null,
+        "accepted": false,
+        "actual_walk": {
+          "best": 0.45,
+          "depth_near2c": 32027.0,
+          "filled": true,
+          "filled_notional": 250.0,
+          "notional": 250.0,
+          "shares": 555.5556,
+          "side": "ask",
+          "vwap": 0.45
+        },
+        "bridge_sha256": null,
+        "code_sha256": "a18e51eae3a4a0d6f6801663c91e1dd93fa35767db6574a22508ca0770bf940e",
+        "cross_league_mw": {
+          "failed": [],
+          "passed": true
+        },
+        "crypto_evidence": null,
+        "entry_fee": 6.875,
+        "fee_category": "sports",
+        "fee_rate": 0.05,
+        "fixture": "Coventry City FC vs. Ipswich Town FC",
+        "gate_checks": null,
+        "gate_version": "gates-2026-11-07+fees-2026-11-12+risk-2026-11-07+crypto-fx13-2026-11-12",
+        "market_class": "standard",
+        "market_id": "7292559",
+        "market_kind": "total",
+        "market_rate": 0.05,
+        "model_version": "soccer-r23",
+        "notional": 250.0,
+        "pipeline_version": "papersim-pipeline-fx08-2026-11-14",
+        "reasons": [
+          "bankroll_insufficient",
+          "model_evidence_missing"
+        ],
+        "steps": [
+          {
+            "detail": "book age 0.0s",
+            "reasons": [],
+            "status": "pass",
+            "step": "book_freshness"
+          },
+          {
+            "detail": "policy=ELIGIBLE eligible",
+            "reasons": [],
+            "status": "pass",
+            "step": "suspension_policy"
+          },
+          {
+            "detail": "category=sports rate=0.05 (market_rate=0.05)",
+            "reasons": [],
+            "status": "pass",
+            "step": "fee_category"
+          },
+          {
+            "detail": "under_risk screen not applicable to this kind/side",
+            "reasons": [],
+            "status": "pass",
+            "step": "under_risk_screen"
+          },
+          {
+            "detail": "no model evidence for a total market",
+            "reasons": [
+              "model_evidence_missing"
+            ],
+            "status": "blocked",
+            "step": "crypto_direction"
+          },
+          {
+            "detail": "gate evaluation blocked: no usable model quote (see upstream steps)",
+            "reasons": [],
+            "status": "blocked",
+            "step": "gate_evaluate"
+          },
+          {
+            "detail": "bridge=not validated; worst_variant_edge=n/a; failed=none",
+            "reasons": [],
+            "status": "pass",
+            "step": "cross_league_mw"
+          },
+          {
+            "detail": "no held position in the same direction on this fixture",
+            "reasons": [],
+            "status": "pass",
+            "step": "held_fixture"
+          },
+          {
+            "detail": "class=standard tier=FULL_EDGE notional=250.0 fragile_pass=False",
+            "reasons": [],
+            "status": "pass",
+            "step": "sizing"
+          },
+          {
+            "detail": "actual walk: vwap=0.45 shares=555.5556",
+            "reasons": [],
+            "status": "pass",
+            "step": "actual_walk"
+          },
+          {
+            "detail": "notional 250.0",
+            "reasons": [],
+            "status": "pass",
+            "step": "notional_cap"
+          },
+          {
+            "detail": "team exposure 0.0 + 250.0 fits cap 1900.0",
+            "reasons": [],
+            "status": "pass",
+            "step": "team_cap"
+          },
+          {
+            "detail": "available 0.0 does not cover notional 250.0 + entry fee 6.875 (principal + fee, charged once)",
+            "reasons": [
+              "bankroll_insufficient"
+            ],
+            "status": "fail",
+            "step": "bankroll_cash"
+          }
+        ],
+        "tier": {
+          "max_notional": 250.0,
+          "min_notional": 250.0,
+          "reason": "clean full-edge pass: standard unit",
+          "tier": "FULL_EDGE"
+        },
+        "under_risk_flagged": false
+      },
+      "paper_entry": false,
+      "rejection_reasons": [
+        "bankroll_insufficient",
+        "model_evidence_missing"
+      ],
+      "side": "NO"
+    },
+    {
+      "book_sha256": "3edce8827585009d200dd0a1c50d5f8ba15daf5634201a778d85564df8593c91",
+      "buy_token": "72842178140229738219385008775887470102838513060308932637211910103597702443508",
+      "candidate_id": 1,
+      "candidate_key": "7292559|yes|total",
+      "conclusion": "REJECTED",
+      "gate_report": {
+        "acceptance_walk": null,
+        "accepted": false,
+        "actual_walk": {
+          "best": 0.56,
+          "depth_near2c": 91101.0,
+          "filled": true,
+          "filled_notional": 250.0,
+          "notional": 250.0,
+          "shares": 446.4286,
+          "side": "ask",
+          "vwap": 0.56
+        },
+        "bridge_sha256": null,
+        "code_sha256": "a18e51eae3a4a0d6f6801663c91e1dd93fa35767db6574a22508ca0770bf940e",
+        "cross_league_mw": {
+          "failed": [],
+          "passed": true
+        },
+        "crypto_evidence": null,
+        "entry_fee": 5.5,
+        "fee_category": "sports",
+        "fee_rate": 0.05,
+        "fixture": "Coventry City FC vs. Ipswich Town FC",
+        "gate_checks": null,
+        "gate_version": "gates-2026-11-07+fees-2026-11-12+risk-2026-11-07+crypto-fx13-2026-11-12",
+        "market_class": "standard",
+        "market_id": "7292559",
+        "market_kind": "total",
+        "market_rate": 0.05,
+        "model_version": "soccer-r23",
+        "notional": 250.0,
+        "pipeline_version": "papersim-pipeline-fx08-2026-11-14",
+        "reasons": [
+          "bankroll_insufficient",
+          "model_evidence_missing",
+          "under_risk_inputs_missing"
+        ],
+        "steps": [
+          {
+            "detail": "book age 0.0s",
+            "reasons": [],
+            "status": "pass",
+            "step": "book_freshness"
+          },
+          {
+            "detail": "policy=ELIGIBLE eligible",
+            "reasons": [],
+            "status": "pass",
+            "step": "suspension_policy"
+          },
+          {
+            "detail": "category=sports rate=0.05 (market_rate=0.05)",
+            "reasons": [],
+            "status": "pass",
+            "step": "fee_category"
+          },
+          {
+            "detail": "under_risk screen applies but materials missing or invalid: o25_hits, lambda_home, lambda_away",
+            "reasons": [
+              "under_risk_inputs_missing"
+            ],
+            "status": "blocked",
+            "step": "under_risk_screen"
+          },
+          {
+            "detail": "no model evidence for a total market",
+            "reasons": [
+              "model_evidence_missing"
+            ],
+            "status": "blocked",
+            "step": "crypto_direction"
+          },
+          {
+            "detail": "gate evaluation blocked: no usable model quote (see upstream steps)",
+            "reasons": [],
+            "status": "blocked",
+            "step": "gate_evaluate"
+          },
+          {
+            "detail": "bridge=not validated; worst_variant_edge=n/a; failed=none",
+            "reasons": [],
+            "status": "pass",
+            "step": "cross_league_mw"
+          },
+          {
+            "detail": "no held position in the same direction on this fixture",
+            "reasons": [],
+            "status": "pass",
+            "step": "held_fixture"
+          },
+          {
+            "detail": "class=standard tier=FULL_EDGE notional=250.0 fragile_pass=False",
+            "reasons": [],
+            "status": "pass",
+            "step": "sizing"
+          },
+          {
+            "detail": "actual walk: vwap=0.56 shares=446.4286",
+            "reasons": [],
+            "status": "pass",
+            "step": "actual_walk"
+          },
+          {
+            "detail": "notional 250.0",
+            "reasons": [],
+            "status": "pass",
+            "step": "notional_cap"
+          },
+          {
+            "detail": "team exposure 0.0 + 250.0 fits cap 1900.0",
+            "reasons": [],
+            "status": "pass",
+            "step": "team_cap"
+          },
+          {
+            "detail": "available 0.0 does not cover notional 250.0 + entry fee 5.5 (principal + fee, charged once)",
+            "reasons": [
+              "bankroll_insufficient"
+            ],
+            "status": "fail",
+            "step": "bankroll_cash"
+          }
+        ],
+        "tier": {
+          "max_notional": 250.0,
+          "min_notional": 250.0,
+          "reason": "clean full-edge pass: standard unit",
+          "tier": "FULL_EDGE"
+        },
+        "under_risk_flagged": false
+      },
+      "paper_entry": false,
+      "rejection_reasons": [
+        "bankroll_insufficient",
+        "model_evidence_missing",
+        "under_risk_inputs_missing"
+      ],
+      "side": "YES"
+    }
+  ],
+  "code_commit": "c655efd94fd8089c4f25b225692b9e4aa3480eb7",
+  "condition_id": "0x5f13933bbddb5d73a176128a870a0bb3649e468d1ac3f345e1aee7ed87b318e2",
+  "config_sha256": "c307b9c3addd5ad45689f5420583867224481f2ab9daff0ed9d39b05a4849335",
+  "cutoff": "2026-12-01T13:36:38.110660+00:00",
+  "event_id": "1449690",
+  "event_source": "scheduled_fixture_gamma_ids",
+  "fixture_id": "5795539",
+  "fixture_key": "gamma:epl:90114196",
+  "formal_comparison_days_added": 0,
+  "history_count": [
+    24,
+    380
+  ],
+  "home": "Coventry City FC",
+  "input_document_sha256": "ca3df87a5b75f63d636bf20b0b33c21e5d72ff24b30d5950729434ad372feedf",
+  "kickoff": "2026-12-01T20:00:00+00:00",
+  "league": "EPL",
+  "line": 2.5,
+  "liquidity": 183982.5961,
+  "market_checks": [
+    {
+      "acceptance_walk": {
+        "best": 0.56,
+        "depth_near2c": 91101.0,
+        "filled": true,
+        "filled_notional": 250.0,
+        "notional": 250.0,
+        "shares": 446.4286,
+        "side": "ask",
+        "vwap": 0.56
+      },
+      "best_ask": 0.56,
+      "best_bid": 0.55,
+      "book_age_qualified": true,
+      "book_source_at": "2026-12-01T13:36:29.402000+00:00",
+      "checks": {
+        "entry_window": true,
+        "exec_edge": null,
+        "fill_250": true,
+        "liq>=5k": true,
+        "news_concordant": false,
+        "variant_spread<=6c": null,
+        "worst>=+4c": null
+      },
+      "receipt_age_seconds": 0.008095,
+      "side": "over",
+      "side_token": "72842178140229738219385008775887470102838513060308932637211910103597702443508",
+      "source_age_seconds": 8.70866,
+      "source_time": "2026-12-01T13:36:29.402000+00:00",
+      "two_sided_book": true
+    },
+    {
+      "acceptance_walk": {
+        "best": 0.45,
+        "depth_near2c": 32027.0,
+        "filled": true,
+        "filled_notional": 250.0,
+        "notional": 250.0,
+        "shares": 555.5556,
+        "side": "ask",
+        "vwap": 0.45
+      },
+      "best_ask": 0.45,
+      "best_bid": 0.44,
+      "book_age_qualified": true,
+      "book_source_at": "2026-12-01T13:36:29.402000+00:00",
+      "checks": {
+        "entry_window": true,
+        "exec_edge": null,
+        "fill_250": true,
+        "liq>=5k": true,
+        "news_concordant": false,
+        "variant_spread<=6c": null,
+        "worst>=+4c": null
+      },
+      "receipt_age_seconds": 0.008095,
+      "side": "under",
+      "side_token": "84793027728729409696373705177646118557677943557664280777466991908749585437108",
+      "source_age_seconds": 8.70866,
+      "source_time": "2026-12-01T13:36:29.402000+00:00",
+      "two_sided_book": true
+    }
+  ],
+  "market_id": "7292559",
+  "market_rate": 0.05,
+  "model_eligible": false,
+  "model_max_age_seconds": 1500.0,
+  "model_observed_at": "2026-12-01T09:01:21.589730Z",
+  "model_sha256": "77ba495b699babd838baa2adba8d6f64ec8c8bc71d2f4eeaf67615a39fc823f4",
+  "operation_key": "fx74/2026-12-01/cov-ips-2pt5",
+  "originals": {
+    "cached_model_inputs": "b09cf5edee088767e92d52f8ab55ab4f4fc49ff86162d4142e13958cd7d6e386",
+    "clob_batch": {
+      "byte_length": 5480,
+      "receipt_sha256": "8bead0e413276ceeffdac28cac3250261c43a1f103800134492442f02e281ead",
+      "received_at": "2026-12-01T13:36:38.102565+00:00",
+      "sha256": "3edce8827585009d200dd0a1c50d5f8ba15daf5634201a778d85564df8593c91"
+    },
+    "gamma": [
+      {
+        "byte_length": 23543,
+        "receipt_sha256": "f12ada4f0e87019e196c5a143ea4bdb1d098791ca1381a021fd699bcb9531be6",
+        "received_at": "2026-12-01T13:36:36.582843+00:00",
+        "sha256": "3d2d53eecc766c3955992e9fe996523577b684862650affd3f59d524363d85ea"
+      },
+      {
+        "byte_length": 334437,
+        "receipt_sha256": "6e01d6ba1bc851981119366e9c5f9399c706b37ff21423857f27ea1c1b2d9887",
+        "received_at": "2026-12-01T13:36:37.770298+00:00",
+        "sha256": "aaa272a1388b367055a225f515c2290358141ca82b9b44d7c55ff295402ea815"
+      }
+    ],
+    "selected_gamma": {
+      "byte_length": 334437,
+      "receipt_sha256": "6e01d6ba1bc851981119366e9c5f9399c706b37ff21423857f27ea1c1b2d9887",
+      "received_at": "2026-12-01T13:36:37.770298+00:00",
+      "sha256": "aaa272a1388b367055a225f515c2290358141ca82b9b44d7c55ff295402ea815"
+    }
+  },
+  "rules_sha256": "900892e3ee6a5079315396645484d639ee8bf02c0a012549f863e0f5ad3cf5f2",
+  "run_event_id": 11,
+  "run_succeeded_at": "2026-12-01T13:36:38.283742+00:00",
+  "scan_id": 2,
+  "slug": "epl-cov-ips-2026-12-01-total-2pt5",
+  "tokens": {
+    "NO": "84793027728729409696373705177646118557677943557664280777466991908749585437108",
+    "YES": "72842178140229738219385008775887470102838513060308932637211910103597702443508"
+  }
+}
