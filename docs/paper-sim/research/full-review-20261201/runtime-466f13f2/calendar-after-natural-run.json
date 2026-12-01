@@ -1,0 +1,21 @@
+{
+  "calendar_source": {
+    "category": "http_refused",
+    "http_status": 401,
+    "pause_sha256": "c1c77bddf03982a92cdb86b470ea1b07d8a98eb92ee685c388d974254d1b8ade",
+    "since_utc": "2026-12-01T15:00:09.998840+00:00",
+    "status": "paused"
+  },
+  "deployed_main_commit": "466f13f273785977b8edb118c5dcf9eb52e1abbc",
+  "fresh_successful_requests": [],
+  "new_refusal": {
+    "category": "http_refused",
+    "failed_utc": "2026-12-01T15:00:09.998840+00:00",
+    "http_status": 401,
+    "league": "nor",
+    "retry_after_utc": null,
+    "season": "2026"
+  },
+  "observed_utc": "2026-12-01T15:00:41.893817+00:00",
+  "recovery_utc": "2026-12-01T14:59:15.999846+00:00"
+}

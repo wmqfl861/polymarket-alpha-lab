@@ -1,0 +1,48 @@
+{
+  "client_version": {
+    "daily_failure_retries": 3,
+    "installed": "codex-cli 0.172.0",
+    "matches": true,
+    "model_requests_for_readback": 0,
+    "registered": "codex-cli 0.172.0"
+  },
+  "deployed_main_commit": "466f13f273785977b8edb118c5dcf9eb52e1abbc",
+  "latest_stored_cycle": {
+    "active_decision_recorded": false,
+    "amount_cny": 0,
+    "created_after_switch": true,
+    "cycle_finished_utc": "2026-12-01T15:05:15.738957+00:00",
+    "cycle_status": "fixed_tracks_only",
+    "document_sha256": "8d594b7d9d08039bd5a3d6b324ad952a349e43ac3fc7e481b1688b08b8ccaf89",
+    "model_calls_reported": 0,
+    "packet_recorded": false,
+    "present": true,
+    "registered_utc": "2026-12-01T15:05:15.774786+00:00",
+    "research_only": true,
+    "settled_pairs": 35
+  },
+  "natural_worker": {
+    "existing_dropin_reported_queued": true,
+    "finished_utc": "2026-12-01T15:05:15.933324+00:00",
+    "started_utc": "2026-12-01T15:05:11.097957+00:00",
+    "worker_result": "success"
+  },
+  "recovered_utc": "2026-12-01T14:59:15.999846+00:00",
+  "registered_window_status": "not_started",
+  "utc_day": {
+    "classified_failures": {},
+    "complete_utc_day": false,
+    "day": "2026-12-01",
+    "extraction_packet_sealed": true,
+    "extraction_success_sealed": true,
+    "feeds": {
+      "dundee-fc": "archived",
+      "hearts-fc": "archived"
+    },
+    "worker_status_counts": {
+      "already_extracted": 15,
+      "extracted": 1
+    }
+  },
+  "verified_utc": "2026-12-01T15:05:53.914918+00:00"
+}

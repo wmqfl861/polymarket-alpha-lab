@@ -1,0 +1,8 @@
+{
+  "last_recovery": {
+    "basis": "\u6388\u6743\u539f\u8bf7\u6c42\u6062\u590d\u4e00\u6b21\uff082026-12-01 \u673a\u4e3b\u7b54\u590d\uff0c\u89c1 DELIVERY_PLAN.md \u00a795.1\uff09",
+    "pause_sha256": "4499f94e4b219a41ca2efc607776e094c208cb0d9cdad1836370398c1094258d",
+    "recovered_utc": "2026-12-01T14:59:15.999846+00:00"
+  },
+  "status": "active"
+}

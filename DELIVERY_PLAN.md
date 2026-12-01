@@ -12,6 +12,8 @@
 
 ## 状态板（2026-12-01）
 
+12 月 1 日 15:00 UTC，欧洲研究现场已切到 `466f13f2`。FotMob 在本轮获准恢复后，对挪超 2026 赛历再次返回 HTTP 401，五联赛赛历共用的新暂停已经生效。该轮运行盘口退出 0。阶段二离线评分程序已发布，六份指定历史 xG 原件仍缺。[现场与研究进度](#953-现场换版与恢复后的首次自然采集)
+
 | 工作 | 已有证据 | 待完成 |
 | --- | --- | --- |
 | 新闻迭代与前向判定 | 机主的自动迭代需求原话见第 93 节。五联赛阵容情景对球队基线的判定已在 11 月 30 日登记。[前向登记](docs/paper-sim/research/news-forward-fx67-20261130/registration.md) | 登记后至少 300 场，最晚 2027-03-15 报告。苏超新闻测量按 OD-AL 的授权范围办理。 |
@@ -5407,3 +5409,13 @@ GitHub 于 04:12:44 UTC 启用规则集 `28447768`。04:14:35 UTC 逐分支核�
 13:36:38 UTC，仓库 B1 对英超考文垂与伊普斯维奇的大小 2.5 实盘给出大、小两侧候选；卖一分别为 0.56、0.45。盘口时效、深度、价格窗均通过，现役模型观察过期且没有新闻核验，两侧均拒绝。正式 M2 并跑累计仍为 0/7 天。[公开取价原件与 B1 判定](docs/paper-sim/research/full-review-20261201/fx74/README.md)
 
 第 49 周容量读数见本轮索引。12 月 1 日 13:29:14 UTC，FX-67 登记之后已合格 5 场。[计数及截点](docs/paper-sim/research/full-review-20261201/fx67-week49-to-date.json)
+
+### 95.3 现场换版与恢复后的首次自然采集
+
+两套全量均使用 `466f13f273785977b8edb118c5dcf9eb52e1abbc`、Python 3.12.3 和 pytest 9.1.1。离线 44,897 项通过、588 项跳过。PostgreSQL 18.6 原生 45,391 项通过、94 项跳过。两套均为 0 失败、0 错误，pytest 和外层运行器退出码均为 0。现场于 14:59:13 UTC 在扫描和新闻工作进程都空闲时完成换版。[两套原件与定向回归](docs/paper-sim/research/full-review-20261201/runtime-466f13f2/suites.md) · [现场版本读回](docs/paper-sim/research/full-review-20261201/runtime-466f13f2/switch.json)
+
+14:59:15.999846 UTC，针对 09:14:10 UTC 的土超 401 追加一次授权恢复记录。15:00:09.998840 UTC，既有定时器随后对挪超 2026 赛历发出请求，FotMob 再次返回 401，新的暂停摘要为 `c1c77bddf03982a92cdb86b470ea1b07d8a98eb92ee685c388d974254d1b8ade`。同轮五联赛均报告赛历及其固定窗口缺口，欧洲研究退出 1，运行盘口退出 0。恢复后的原件里成功的赛历请求数为 0。此次新拒绝已告知机主，是否继续取数待机主针对新事件决定。[原暂停](docs/paper-sim/research/full-review-20261201/runtime-466f13f2/calendar-before.json) · [恢复时刻与依据](docs/paper-sim/research/full-review-20261201/runtime-466f13f2/calendar-recovery.json) · [新暂停与来源状态](docs/paper-sim/research/full-review-20261201/runtime-466f13f2/calendar-after-natural-run.json) · [自然扫描](docs/paper-sim/research/full-review-20261201/runtime-466f13f2/natural-scan.json)
+
+阶段二逐时点回放与评分程序已在 `20d8d9d3` 发布。真实研究库只读检查列出 2020 至 2025 六个缺少的赛季起始年，退出码 2，生成评分文件 0 份。构造赛季与原 WP-P4 的关联测试共 16 项通过。苏超 12 月 7 日按已定的 360 字开窗，两张采集表覆盖 11 月 30 日和 12 月 7 日开始的完整 UTC 周。12 月 1 日的自然预检成功，开窗读回与两周覆盖数在对应日期取件。[评分及逐场复算命令](docs/paper-sim/research/full-review-20261201/epl-production-scoring.md) · [排程与取件](docs/paper-sim/research/full-review-20261201/calendar-delivery.md)
+
+15:05:11–15:05:15 UTC，原定时器派发的独立新闻任务成功结束。现场客户端与登记版本相同，本轮模型调用为 0，两家订阅的当日原件均已封存。[新闻读回](docs/paper-sim/research/full-review-20261201/runtime-466f13f2/natural-news.json)

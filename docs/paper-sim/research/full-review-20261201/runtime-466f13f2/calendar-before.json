@@ -1,0 +1,7 @@
+{
+  "category": "http_refused",
+  "http_status": 401,
+  "pause_sha256": "4499f94e4b219a41ca2efc607776e094c208cb0d9cdad1836370398c1094258d",
+  "since_utc": "2026-12-01T09:14:10.688948+00:00",
+  "status": "paused"
+}

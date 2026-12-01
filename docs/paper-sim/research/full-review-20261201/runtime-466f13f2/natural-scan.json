@@ -1,0 +1,87 @@
+{
+  "business_outputs_observed": [
+    "operating_market_windows",
+    "european_research"
+  ],
+  "command_exit_codes": {
+    "european_research": {
+      "exit_code": 1,
+      "observed_completed_utc": "2026-12-01T15:00:10.953969+00:00"
+    },
+    "operating_market_windows": {
+      "exit_code": 0,
+      "observed_completed_utc": "2026-12-01T15:00:10.279557+00:00"
+    }
+  },
+  "deployed_main_commit": "466f13f273785977b8edb118c5dcf9eb52e1abbc",
+  "finished_utc": "2026-12-01T15:00:11.166765+00:00",
+  "five_leagues_with_no_journal_result": [],
+  "leagues": {
+    "bel1": {
+      "gaps": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "source_failure": {
+        "category": "http_refused",
+        "failed_utc": "2026-12-01T15:00:09.998840+00:00",
+        "http_status": 401,
+        "retry_after_utc": null
+      }
+    },
+    "nor": {
+      "gaps": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "source_failure": {
+        "category": "http_refused",
+        "failed_utc": "2026-12-01T15:00:09.998840+00:00",
+        "http_status": 401,
+        "retry_after_utc": null
+      }
+    },
+    "por": {
+      "gaps": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "source_failure": {
+        "category": "http_refused",
+        "failed_utc": "2026-12-01T15:00:09.998840+00:00",
+        "http_status": 401,
+        "retry_after_utc": null
+      }
+    },
+    "scop": {
+      "gaps": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "source_failure": {
+        "category": "http_refused",
+        "failed_utc": "2026-12-01T15:00:09.998840+00:00",
+        "http_status": 401,
+        "retry_after_utc": null
+      }
+    },
+    "tur": {
+      "gaps": [
+        "current_calendar_unavailable",
+        "fixed_window_source_unavailable"
+      ],
+      "source_failure": {
+        "category": "http_refused",
+        "failed_utc": "2026-12-01T15:00:09.998840+00:00",
+        "http_status": 401,
+        "retry_after_utc": null
+      }
+    }
+  },
+  "recovered_utc": "2026-12-01T14:59:15.999846+00:00",
+  "separate_child_start_timestamps": "unavailable_in_wrapper_journal",
+  "service_result": "exit-code",
+  "started_utc": "2026-12-01T15:00:08.039467+00:00",
+  "timer_unit": "pal-euro-soccer-study.timer",
+  "worker_dispatch_observations": []
+}

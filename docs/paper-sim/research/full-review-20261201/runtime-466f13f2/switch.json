@@ -1,0 +1,36 @@
+{
+  "clean": true,
+  "deployed_main_commit": "466f13f273785977b8edb118c5dcf9eb52e1abbc",
+  "finished_utc": "2026-12-01T14:59:13.140290+00:00",
+  "previous_research_checkout": "15aaf2e689f1ca302da6fd20a1253e6429c948be",
+  "protected_by_scan_worker_and_dispatch_locks": true,
+  "readback_after_interruption": false,
+  "remote_main": "20d8d9d3109c2296cd1a196ee528ee10445a09d7",
+  "research_service_and_worker_inactive": true,
+  "source_sha256": {
+    "src/polymarket_alpha_lab/papersim/cli.py": "ad23a7f0c84a7ed21713c289517a85f67c4335cc79c2e0e5de9d1a288f11b12b",
+    "src/polymarket_alpha_lab/papersim/d1compare/frozenexec.py": "c5a4d4bfd515536caf96bdbf62e50e31a6b82e1df3106ceee17336ce3dad40bc",
+    "src/polymarket_alpha_lab/papersim/d1compare/frozenrun.py": "95ec78b4c58c15391013bbb67ba2375d0c888a692f766df09a8cdf9b46f7edc4",
+    "src/polymarket_alpha_lab/papersim/euro_soccer_store.py": "26c46406523a928904be22e08ef400bf100e6bfe2cfe8203dd0d9af3c1a6f3fa",
+    "src/polymarket_alpha_lab/papersim/euro_soccer_study.py": "1f9a5bf600ba55fe8c6b8bfb7bb853ce5d22759ac03f619583fd63addb91ee39",
+    "src/polymarket_alpha_lab/papersim/news_iteration.py": "5ea7ec404e0148cf4a9aa2716e071d97418cc7e5ea30f2c45609a326edcf2dcc",
+    "src/polymarket_alpha_lab/papersim/news_iteration_codex.py": "d43214052ac972234c4abc3f3aad9b92e6bb5f485308b6f86bedfb61dcc3c326",
+    "src/polymarket_alpha_lab/papersim/news_iteration_nba.py": "2fe9b68d6f7dfdb0f586baab10d19fd11339b596b2e72b80ce50ac0f47b98ec4",
+    "src/polymarket_alpha_lab/papersim/prepare.py": "3e6cd40f5d3e26fade186c4ee195242d5b8e484ffd7133dc8e08e66b1fbed9b8",
+    "src/polymarket_alpha_lab/papersim/prepare_capture.py": "5c77a2b99b6d8b53baa87e89f2e154e3cc58fb080dd4b71ef4e468478bc66994",
+    "src/polymarket_alpha_lab/papersim/prepare_inputs.py": "e7c6912f7cdf2c16f868492302357f20b76414e3518d8c951d33bc43e2a02774",
+    "src/polymarket_alpha_lab/papersim/store_psycopg.py": "be857870668d40fc68c077969406db74d1a6ab7ed6c08694bd634ae86d2f4a81",
+    "tools/d1_compare.py": "b61787358e2fcf769937842aa2a607b3637697416811a42ea7bd5dba106a02a8",
+    "tools/historical_replay/epl_scores.py": "7915f5836c61914d728d24d4eae8906b10aa8ee3189d6e4a8e2ff58680111b8f",
+    "tools/sports_market_windows/dispatch_news_iteration.py": "69c20167da11b034ca2ecdb6d093b34f8e39ee991498a238656dd9018d28a559",
+    "tools/sports_market_windows/run_scans.py": "20f508064c32058767a3d8a8e7b8f9172ee9b01fd84ecce59741a36a78dabffc"
+  },
+  "started_utc": "2026-12-01T14:59:12.816083+00:00",
+  "unit_and_dropin_sha256": {
+    "pal-euro-soccer-study.service": "5460676f260910c6446588afa7a5d5aea01201020c4c91a3de7568c38d58f40f",
+    "pal-euro-soccer-study.service.d/news-iteration.conf": "6efb643987a47c98150fdc744b6beeeff5fd9696edd483af70815c908e6eea4b",
+    "pal-euro-soccer-study.timer": "785f96fdfc71b3f0b939c53ce83bd9381a48b5f2fc94b0e05bc9248b46fb0aa7"
+  },
+  "unit_files_changed": 0,
+  "units_manually_started_or_reloaded": 0
+}
