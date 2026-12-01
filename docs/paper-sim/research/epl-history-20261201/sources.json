@@ -1,0 +1,52 @@
+{
+  "2122": {
+    "bytes": 175363,
+    "method": "publisher_http",
+    "receipt_sha256": "7eecb44e04526d2292db7e350cfee4f758b36d9838d671dadb79abbe338e3a34",
+    "received_at": "2026-12-01T09:21:41.829239+00:00",
+    "sha256": "335afcbabeb2939fa10ab39ba3e8215072d0b577cb8d0705c1e44c56e934e703",
+    "started_at": "2026-12-01T09:21:40.584349+00:00",
+    "status": 200,
+    "url": "https://football-data.co.uk/mmz4281/2122/E0.csv"
+  },
+  "2223": {
+    "bytes": 176180,
+    "method": "publisher_http",
+    "receipt_sha256": "6ead5f885b95fc816754e1aa86b5df7bfbc8dc0e25beac928e98f34dc0eb1dec",
+    "received_at": "2026-12-01T09:21:43.449195+00:00",
+    "sha256": "8442792d3b614c94ea3cf381bd2736805889cc1713169035368fff19c3d02380",
+    "started_at": "2026-12-01T09:21:41.861162+00:00",
+    "status": 200,
+    "url": "https://football-data.co.uk/mmz4281/2223/E0.csv"
+  },
+  "2324": {
+    "bytes": 172196,
+    "method": "publisher_http",
+    "receipt_sha256": "9d523d42d92a9747ee105a9477f4bc66abf414c2f9c7651edee169ec3481b747",
+    "received_at": "2026-12-01T09:21:45.052624+00:00",
+    "sha256": "b2e057b0ed959f198b0f63d2391c01239f3608e6de5db68edab3f88e04d07ff3",
+    "started_at": "2026-12-01T09:21:43.476079+00:00",
+    "status": 200,
+    "url": "https://football-data.co.uk/mmz4281/2324/E0.csv"
+  },
+  "2425": {
+    "bytes": 197110,
+    "method": "publisher_http",
+    "receipt_sha256": "425327110a35bc9aec968f3476a439742e2093b878b0a3916a10a3c7fd22a0b8",
+    "received_at": "2026-12-01T09:21:46.521693+00:00",
+    "sha256": "d0c8ce4a96d886cf60cf101f570f4a3893844226f91c7bd769eb568c49edbfa4",
+    "started_at": "2026-12-01T09:21:45.076292+00:00",
+    "status": 200,
+    "url": "https://football-data.co.uk/mmz4281/2425/E0.csv"
+  },
+  "2526": {
+    "bytes": 203438,
+    "method": "previously_retained_copy",
+    "receipt_sha256": "163f3e0974bebc1f672cd62750f1650cbd2a43e6f32519cc5d5ef9507a99b0a2",
+    "received_at": "2026-12-01T09:21:46.550041+00:00",
+    "sha256": "3e3a8352f9ada6789c508d6ca184424421fed56a30400904a4a327c583407e62",
+    "started_at": "2026-12-01T09:21:46.548621+00:00",
+    "status": null,
+    "url": "https://football-data.co.uk/mmz4281/2526/E0.csv"
+  }
+}

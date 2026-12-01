@@ -1,0 +1,458 @@
+{
+  "predictions_uncompressed_sha256": "d9ce1561a4134c7b97f97603097381c01ba6fba87ba128724139966e12947ed7",
+  "results": {
+    "2324": {
+      "over_2_5": {
+        "all": {
+          "league": {
+            "brier": 0.23462328916840552,
+            "log_loss": 0.6622039543239124
+          },
+          "team": {
+            "brier": 0.2359101285176454,
+            "log_loss": 0.6646768908898114
+          }
+        },
+        "all_over_rate": {
+          "league": 0.5690072857002365,
+          "observed": 0.6473684210526316,
+          "team": 0.5606220395239122
+        },
+        "fixtures": 380,
+        "market_paired": 380,
+        "missing_market": 0,
+        "paired": {
+          "close": {
+            "brier": 0.22663135583583394,
+            "log_loss": 0.6451091973597892
+          },
+          "league": {
+            "brier": 0.23462328916840552,
+            "log_loss": 0.6622039543239124
+          },
+          "team": {
+            "brier": 0.2359101285176454,
+            "log_loss": 0.6646768908898114
+          }
+        },
+        "team_minus_close": {
+          "draws": 10000,
+          "interval_95": [
+            0.004339148128847651,
+            0.013973224436192625
+          ],
+          "mean": 0.009278772681811504,
+          "n": 380,
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 37
+        },
+        "team_minus_league": {
+          "draws": 10000,
+          "interval_95": [
+            -0.008215705174902001,
+            0.011028302774038731
+          ],
+          "mean": 0.001286839349239877,
+          "n": 380,
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 37
+        }
+      },
+      "winner": {
+        "all": {
+          "league": {
+            "brier": 0.6385648404039241,
+            "log_loss": 1.0564475402021298
+          },
+          "team": {
+            "brier": 0.5517691436031854,
+            "log_loss": 0.9361815471057474
+          }
+        },
+        "fixtures": 380,
+        "market_paired": 380,
+        "missing_market": 0,
+        "paired": {
+          "close": {
+            "brier": 0.5267458308911198,
+            "log_loss": 0.9007013128279795
+          },
+          "league": {
+            "brier": 0.6385648404039241,
+            "log_loss": 1.0564475402021298
+          },
+          "team": {
+            "brier": 0.5517691436031854,
+            "log_loss": 0.9361815471057474
+          }
+        },
+        "team_minus_close": {
+          "draws": 10000,
+          "interval_95": [
+            0.012128803172047174,
+            0.038096831880558964
+          ],
+          "mean": 0.025023312712065603,
+          "n": 380,
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 37
+        },
+        "team_minus_league": {
+          "draws": 10000,
+          "interval_95": [
+            -0.11711555841840718,
+            -0.055960693958114024
+          ],
+          "mean": -0.08679569680073876,
+          "n": 380,
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 37
+        }
+      }
+    },
+    "2425": {
+      "over_2_5": {
+        "all": {
+          "league": {
+            "brier": 0.24661879687099653,
+            "log_loss": 0.6864241921584102
+          },
+          "team": {
+            "brier": 0.24303439315848507,
+            "log_loss": 0.6791754515572068
+          }
+        },
+        "all_over_rate": {
+          "league": 0.5974651019957252,
+          "observed": 0.5657894736842105,
+          "team": 0.579663183968155
+        },
+        "fixtures": 380,
+        "market_paired": 380,
+        "missing_market": 0,
+        "paired": {
+          "close": {
+            "brier": 0.24233276206713775,
+            "log_loss": 0.6775835325727733
+          },
+          "league": {
+            "brier": 0.24661879687099653,
+            "log_loss": 0.6864241921584102
+          },
+          "team": {
+            "brier": 0.24303439315848507,
+            "log_loss": 0.6791754515572068
+          }
+        },
+        "team_minus_close": {
+          "draws": 10000,
+          "interval_95": [
+            -0.006506461035757725,
+            0.007755970082235717
+          ],
+          "mean": 0.0007016310913473201,
+          "n": 380,
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 36
+        },
+        "team_minus_league": {
+          "draws": 10000,
+          "interval_95": [
+            -0.011562653804483031,
+            0.004726871297313859
+          ],
+          "mean": -0.0035844037125114746,
+          "n": 380,
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 36
+        }
+      },
+      "winner": {
+        "all": {
+          "league": {
+            "brier": 0.6552874025120525,
+            "log_loss": 1.0804301543710246
+          },
+          "team": {
+            "brier": 0.5885486135770287,
+            "log_loss": 0.985579313192038
+          }
+        },
+        "fixtures": 380,
+        "market_paired": 380,
+        "missing_market": 0,
+        "paired": {
+          "close": {
+            "brier": 0.5751877511794847,
+            "log_loss": 0.9667334134817074
+          },
+          "league": {
+            "brier": 0.6552874025120525,
+            "log_loss": 1.0804301543710246
+          },
+          "team": {
+            "brier": 0.5885486135770287,
+            "log_loss": 0.985579313192038
+          }
+        },
+        "team_minus_close": {
+          "draws": 10000,
+          "interval_95": [
+            0.002376988901525195,
+            0.024256188508011818
+          ],
+          "mean": 0.01336086239754396,
+          "n": 380,
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 36
+        },
+        "team_minus_league": {
+          "draws": 10000,
+          "interval_95": [
+            -0.08757723763634309,
+            -0.045249422486822455
+          ],
+          "mean": -0.0667387889350238,
+          "n": 380,
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 36
+        }
+      }
+    },
+    "2526": {
+      "over_2_5": {
+        "all": {
+          "league": {
+            "brier": 0.24844897762187723,
+            "log_loss": 0.6900697047960885
+          },
+          "team": {
+            "brier": 0.2513045769729715,
+            "log_loss": 0.6963944010459313
+          }
+        },
+        "all_over_rate": {
+          "league": 0.5660206180334896,
+          "observed": 0.55,
+          "team": 0.5477631756131353
+        },
+        "fixtures": 380,
+        "market_paired": 380,
+        "missing_market": 0,
+        "paired": {
+          "close": {
+            "brier": 0.24518657858768567,
+            "log_loss": 0.6835927465061196
+          },
+          "league": {
+            "brier": 0.24844897762187723,
+            "log_loss": 0.6900697047960885
+          },
+          "team": {
+            "brier": 0.2513045769729715,
+            "log_loss": 0.6963944010459313
+          }
+        },
+        "team_minus_close": {
+          "draws": 10000,
+          "interval_95": [
+            0.00026190391342388223,
+            0.011941813570606103
+          ],
+          "mean": 0.006117998385285793,
+          "n": 380,
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 36
+        },
+        "team_minus_league": {
+          "draws": 10000,
+          "interval_95": [
+            -0.005111287147032984,
+            0.010332129469563748
+          ],
+          "mean": 0.0028555993510942373,
+          "n": 380,
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 36
+        }
+      },
+      "winner": {
+        "all": {
+          "league": {
+            "brier": 0.6558721721552209,
+            "log_loss": 1.0833492191351808
+          },
+          "team": {
+            "brier": 0.6161685898436557,
+            "log_loss": 1.027772705778031
+          }
+        },
+        "fixtures": 380,
+        "market_paired": 380,
+        "missing_market": 0,
+        "paired": {
+          "close": {
+            "brier": 0.6077370146246498,
+            "log_loss": 1.0117668726695337
+          },
+          "league": {
+            "brier": 0.6558721721552209,
+            "log_loss": 1.0833492191351808
+          },
+          "team": {
+            "brier": 0.6161685898436557,
+            "log_loss": 1.027772705778031
+          }
+        },
+        "team_minus_close": {
+          "draws": 10000,
+          "interval_95": [
+            -0.001821652257422696,
+            0.018682960040801434
+          ],
+          "mean": 0.00843157521900594,
+          "n": 380,
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 36
+        },
+        "team_minus_league": {
+          "draws": 10000,
+          "interval_95": [
+            -0.061562941883376895,
+            -0.017438912611085728
+          ],
+          "mean": -0.03970358231156506,
+          "n": 380,
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 36
+        }
+      }
+    },
+    "all": {
+      "over_2_5": {
+        "all": {
+          "league": {
+            "brier": 0.2432303545537598,
+            "log_loss": 0.6795659504261371
+          },
+          "team": {
+            "brier": 0.24341636621636734,
+            "log_loss": 0.6800822478309831
+          }
+        },
+        "all_over_rate": {
+          "league": 0.5774976685764838,
+          "observed": 0.5877192982456141,
+          "team": 0.5626827997017341
+        },
+        "fixtures": 1140,
+        "market_paired": 1140,
+        "missing_market": 0,
+        "paired": {
+          "close": {
+            "brier": 0.23805023216355242,
+            "log_loss": 0.6687618254795608
+          },
+          "league": {
+            "brier": 0.2432303545537598,
+            "log_loss": 0.6795659504261371
+          },
+          "team": {
+            "brier": 0.24341636621636734,
+            "log_loss": 0.6800822478309831
+          }
+        },
+        "team_minus_close": {
+          "draws": 10000,
+          "interval_95": [
+            0.001687853194493699,
+            0.008946404644767413
+          ],
+          "mean": 0.005366134052814873,
+          "n": 1140,
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 109
+        },
+        "team_minus_league": {
+          "draws": 10000,
+          "interval_95": [
+            -0.004827079290257282,
+            0.0051522659161789735
+          ],
+          "mean": 0.0001860116626075465,
+          "n": 1140,
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 109
+        }
+      },
+      "winner": {
+        "all": {
+          "league": {
+            "brier": 0.6499081383570658,
+            "log_loss": 1.073408971236112
+          },
+          "team": {
+            "brier": 0.5854954490079566,
+            "log_loss": 0.9831778553586055
+          }
+        },
+        "fixtures": 1140,
+        "market_paired": 1140,
+        "missing_market": 0,
+        "paired": {
+          "close": {
+            "brier": 0.5698901988984182,
+            "log_loss": 0.9597338663264068
+          },
+          "league": {
+            "brier": 0.6499081383570658,
+            "log_loss": 1.073408971236112
+          },
+          "team": {
+            "brier": 0.5854954490079566,
+            "log_loss": 0.9831778553586055
+          }
+        },
+        "team_minus_close": {
+          "draws": 10000,
+          "interval_95": [
+            0.009062769579397691,
+            0.022510549548161212
+          ],
+          "mean": 0.0156052501095385,
+          "n": 1140,
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 109
+        },
+        "team_minus_league": {
+          "draws": 10000,
+          "interval_95": [
+            -0.0790325548422491,
+            -0.049736550368649324
+          ],
+          "mean": -0.0644126893491092,
+          "n": 1140,
+          "status": "estimated",
+          "valid_draws": 10000,
+          "weeks": 109
+        }
+      }
+    }
+  },
+  "source_manifest_sha256": "ce61cfb14fbcbb2bfc355de39f68211f48189241c135c3c41fc2ba1944409cfc"
+}
