@@ -2687,7 +2687,9 @@ def _build_parser() -> argparse.ArgumentParser:
     euro_parser = subparsers.add_parser(
         "euro-soccer", help="collect or summarize prospective European football research",
     )
-    euro_parser.add_argument("action", choices=("scan", "status"))
+    euro_parser.add_argument("action", choices=("scan", "status", "resume-calendar"))
+    euro_parser.add_argument("--pause-sha256", help="pause digest shown by status")
+    euro_parser.add_argument("--basis", help="owner decision authorizing this specific recovery")
     euro_parser.add_argument("--repo-root", default=".", help="root of the managed research instance")
     subparsers.add_parser(
         "selfcheck",
@@ -3129,6 +3131,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "euro-soccer":
         from .euro_soccer_study import command
 
+        if args.action == "resume-calendar":
+            if not args.pause_sha256 or not args.basis:
+                parser.error("resume-calendar requires --pause-sha256 and --basis")
+            return command(args.action, args.repo_root, pause_id=args.pause_sha256, basis=args.basis)
         return command(args.action, args.repo_root)
     if args.command == "selfcheck":
         return _cmd_selfcheck()

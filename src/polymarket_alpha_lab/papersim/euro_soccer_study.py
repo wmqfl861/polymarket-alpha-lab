@@ -203,18 +203,25 @@ def _scan_managed_league(root, league):
         return report
 
 
-def _command(action, repo_root):
+def _command(action, repo_root, *, pause_id=None, basis=None):
+    from .euro_soccer_store import calendar_status, recover_calendar
     from .euro_soccer_report import summarize
 
     root = Path(repo_root)
     with closing(connect_managed(root)) as conn:
         store = StudyStore(conn)
         if action == "status":
-            print(json.dumps(summarize(store.records(MODEL_VERSION + "/")), ensure_ascii=False, sort_keys=True))
+            report = summarize(store.records(MODEL_VERSION + "/"))
+            report["calendar_source"] = calendar_status(store)
+            print(json.dumps(report, ensure_ascii=False, sort_keys=True))
             return 0
         with store.scan_lock() as acquired:
             if not acquired:
                 print(json.dumps({"status": "scan_already_running"}))
+                return 1 if action == "resume-calendar" else 0
+            if action == "resume-calendar":
+                result = recover_calendar(store, pause_id, basis)
+                print(json.dumps(result, ensure_ascii=False, sort_keys=True))
                 return 0
             # Each lane has its own verified PostgreSQL session and independent public inputs.
             with ThreadPoolExecutor(max_workers=len(sources.LEAGUES)) as pool:
@@ -225,10 +232,10 @@ def _command(action, repo_root):
     return int(any("current_calendar_unavailable" in r["gaps"] for r in reports))
 
 
-def command(action, repo_root):
+def command(action, repo_root, **options):
     # Native driver exception text can contain the private connection location.
     try:
-        return _command(action, repo_root)
+        return _command(action, repo_root, **options)
     except Exception as exc:
         print("euro-soccer failed (" + type(exc).__name__ + ")", file=sys.stderr)
         return 1

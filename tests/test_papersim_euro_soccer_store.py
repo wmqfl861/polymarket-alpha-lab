@@ -338,3 +338,56 @@ def test_html_calendar_pauses_other_leagues_without_archiving_the_page(monkeypat
         assert failure.value.record["retry_after_utc"] is None
     assert len(attempts) == len(documents) == 1
     assert "sample interception" not in str(documents)
+
+
+@NATIVE
+def test_calendar_owner_recovery_repeats_without_changing_sealed_snapshots(repo, monkeypatch, capsys):
+    from polymarket_alpha_lab.papersim import cli
+
+    attempts = []
+    def refused(request):
+        attempts.append(request["url"])
+        raise store.PublicFetchError("refusal", "http_refused", 401)
+
+    def status():
+        assert cli.main(["euro-soccer", "status", "--repo-root", str(repo[0])]) == 0
+        return json.loads(capsys.readouterr().out)["calendar_source"]
+
+    def recover(digest):
+        return cli.main(["euro-soccer", "resume-calendar", "--repo-root", str(repo[0]),
+                         "--pause-sha256", digest, "--basis", "owner approved this collection attempt"])
+
+    with _managed_test_postgres(repo[0], monkeypatch) as (_, conn):
+        study = store.StudyStore(conn)
+        def sealed():
+            with conn.transaction():
+                rows = conn.execute("SELECT content_sha256,content FROM papersim.snapshots").fetchall()
+            return {key: sha256(raw).hexdigest() for key, raw in rows}
+
+        study.save("previous/original", {"score": [1, 0]})
+        monkeypatch.setattr(store, "_download", refused)
+        prior = sealed()
+        first = None
+        for cycle in (1, 2):
+            with pytest.raises(store.CalendarUnavailable):
+                study.fetch_calendar("nor", "2026", timedelta(minutes=10))
+            paused = status()
+            assert paused["status"] == "paused" and paused["category"] == "http_refused"
+            assert paused["http_status"] == 401 and datetime.fromisoformat(paused["since_utc"]).tzinfo
+            with pytest.raises(store.CalendarUnavailable):
+                study.fetch_calendar("nor", "2026", timedelta(minutes=10))
+            assert len(attempts) == cycle
+            if first:
+                assert first != paused["pause_sha256"] and recover(first) == 1
+                capsys.readouterr()
+                assert status() == paused
+            first = paused["pause_sha256"]
+            assert prior.items() <= sealed().items()
+            prior = sealed()
+            assert recover(first) == 0
+            receipt = json.loads(capsys.readouterr().out)
+            assert receipt["basis"] and receipt["recovered_utc"] and receipt["pause_sha256"] == first
+            assert status() == {"status": "active", "last_recovery": receipt}
+            assert prior.items() <= sealed().items()
+            prior = sealed()
+            assert all(key == digest for key, digest in prior.items())

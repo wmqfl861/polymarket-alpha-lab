@@ -158,6 +158,46 @@ def _document(key, raw):
     return envelope["document"]
 
 
+def calendar_state(store):
+    """Follow immutable pause/recovery pairs, starting with the original legacy key."""
+    pause_key = _CALENDAR_PAUSE
+    recovery = None
+    while (pause := store.latest(pause_key)) is not None:
+        pause_id = sha256(document_bytes(pause_key, pause)).hexdigest()
+        recovery_key = f"calendar-source/fotmob/recovered/{pause_id}"
+        next_recovery = store.latest(recovery_key)
+        if next_recovery is None:
+            return pause_key, pause, recovery_key, recovery
+        if next_recovery.get("pause_sha256") != pause_id:
+            raise ValueError("calendar_recovery_binding_invalid")
+        recovery = next_recovery
+        pause_key = f"calendar-source/fotmob/paused-after/{pause_id}"
+    return pause_key, None, None, recovery
+
+
+def calendar_status(store):
+    key, pause, _, recovery = calendar_state(store)
+    if pause is None:
+        return {"status": "active", "last_recovery": recovery}
+    return {"status": "paused", "since_utc": pause["failed_utc"], "category": pause["category"],
+            "http_status": pause["http_status"], "pause_sha256": sha256(document_bytes(key, pause)).hexdigest()}
+
+
+def recover_calendar(store, pause_id, basis):
+    """Called under the scan lock. A stale authorization cannot release a newer pause."""
+    key, pause, recovery_key, last = calendar_state(store)
+    if not basis or not basis.strip() or len(basis) > 500 or not basis.isprintable():
+        raise ValueError("calendar_recovery_basis_required")
+    if pause is None:
+        if last and last["pause_sha256"] == pause_id and last["basis"] == basis:
+            return last
+        raise ValueError("calendar_not_paused")
+    if sha256(document_bytes(key, pause)).hexdigest() != pause_id:
+        raise ValueError("calendar_pause_reference_mismatch")
+    return store.save(recovery_key, {"pause_sha256": pause_id, "basis": basis,
+                                    "recovered_utc": _utc_now().isoformat()})
+
+
 class StudyStore:
     """One verified application connection. Each database block finishes before network I/O."""
 
@@ -269,7 +309,7 @@ class StudyStore:
         """Both scans share the validated calendar and the durable source failure policy."""
         url = sources.calendar_url(league, season)
         prefix = f"calendar-source/{league}/{season}/"
-        pause = self.latest(_CALENDAR_PAUSE)
+        pause_key, pause, _, recovery = calendar_state(self)
         if pause:
             raise CalendarUnavailable(pause)
         last = self._last_calendar_attempt(prefix)
@@ -290,6 +330,10 @@ class StudyStore:
                 raise PublicFetchError("euro_study_calendar_invalid", "invalid_response") from None
 
         try:
+            # A pre-recovery cached response cannot establish that collection resumed.
+            if recovery is not None and max_age is not None:
+                since_recovery = now - datetime.fromisoformat(recovery["recovered_utc"])
+                max_age = max(timedelta(0), min(max_age, since_recovery))
             response = self.fetch(url, max_age=max_age, decode_calendar=decode)
         except PublicFetchError as error:
             at = _utc_now()
@@ -298,7 +342,7 @@ class StudyStore:
                       "http_status": error.http_status, "failed_utc": at.isoformat(),
                       "consecutive_failures": attempt + 1, "retry_after_utc": None}
             if error.category in {"http_refused", "html_instead_of_calendar"}:
-                record = self.save(_CALENDAR_PAUSE, record)
+                record = self.save(pause_key, record)
             else:
                 record["retry_after_utc"] = (at + timedelta(minutes=minutes)).isoformat()
                 self.save(prefix + at.isoformat(), record)
