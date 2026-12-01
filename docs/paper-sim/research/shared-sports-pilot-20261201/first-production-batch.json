@@ -1,0 +1,44 @@
+{
+  "scope": "first live shared archive publication and Alpha private research import",
+  "publication_id": "openfootball/epl/2022-23/1",
+  "publisher": "polymarket861",
+  "consumer": "polymarket-alpha-lab",
+  "upstream_source": "OpenFootball",
+  "upstream_path": "2022-23/en.1.json",
+  "upstream_commit": "e6744429ee395bc86f247348c6184bb08d4eb361",
+  "raw_bytes": 116149,
+  "raw_sha256": "8d09f0f9846981626cdfec48903e1f21e7c79aabe6f92535c9e092e8e79b808b",
+  "fixture_counts": {
+    "matches": 380,
+    "rounds": 38,
+    "teams": 20
+  },
+  "publisher_first_archived_observation_utc": "2026-11-25T11:30:50.942097+00:00",
+  "single_file_upstream_http_received_at": null,
+  "publisher_observation_id": "observations/v1/31a80197dfd1804302b7f801cef457a00437fbea51bcdb8019e4c238b49a5a32",
+  "center": {
+    "received_at": "2026-12-01T23:23:27.29204+00:00",
+    "read_at": "2026-12-01T23:23:27.3282+00:00",
+    "batch_id": 1,
+    "payloads_after_replay": 1,
+    "receipts_after_replay": 1,
+    "reader_roles_verified": [
+      "sports_share_alpha_reader",
+      "sports_share_peer_reader"
+    ],
+    "manifest_sha256": "ceee39a6d60f041a5dbd2f903d39cbbb74f6a651086cf351d3822e36ae822d46",
+    "envelope_sha256": "704e52a873edfd5742978135ec8c5d218062f098ca0a8b8c553e5bde904dd2e7"
+  },
+  "alpha": {
+    "available_at": "2026-12-01T23:24:08.537149+00:00",
+    "verified_at": "2026-12-01T23:25:58.534024+00:00",
+    "namespace_rows": 7,
+    "conflicts": 0,
+    "repeated_delivery_same_acknowledgement": true,
+    "one_microsecond_before_first_availability_missing": true,
+    "byte_for_byte_independent_readback": true
+  },
+  "upstream_requests_for_this_transfer": 0,
+  "replaced_upstream_requests": 0,
+  "runtime_collection_mode": "original independent project schedules"
+}
