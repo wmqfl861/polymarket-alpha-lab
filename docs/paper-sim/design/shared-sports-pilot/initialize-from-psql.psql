@@ -126,12 +126,11 @@ SET ROLE sports_share_alpha_reader;
 \echo 'Pilot receipt verified by both read roles. Current session is the Alpha reader in the pilot database.'
 -- Safe follow-on export from this read-only role, after creating a new empty folder
 -- and a new output path in Explorer. Never reuse an existing output path.
---   \set export_base64 1
---   \o D:/Projects/polymarket/shared-sports-pilot/exports/<new>/center-envelope.json
---   \ir export.sql
+--   \o 'D:/Projects/polymarket/shared-sports-pilot/exports/<new>/center-envelope.json'
+--   \i 'D:/Projects/polymarket/shared-sports-pilot/center-v2/export.sql'
 --   \o
--- The output is one JSON envelope containing the manifest and Base64 body. Close
--- this psql session before another process reads the newly created file.
+-- The final \o flushes/closes the newly created file, containing one JSON
+-- envelope with the actual center manifest and its Base64-encoded bytes.
 \else
 \warn 'Pilot not started. Use an idle postgres DBA session with AUTOCOMMIT on; the existing transaction was left alone.'
 \endif
