@@ -1,0 +1,79 @@
+{
+  "retention": {
+    "as_of_utc": "2026-12-01T03:28:42.259102+00:00",
+    "hours": 24,
+    "paper_books": {
+      "available_divided_by_daily_stored_payload_days": 4520.29,
+      "disk": {
+        "available_bytes": 69058891776,
+        "capacity_bytes": 83955572736
+      },
+      "logical_bytes": 668759135,
+      "new_logical_bytes_24h": 52248658,
+      "new_objects_24h": 627,
+      "new_stored_payload_bytes_24h": 15277532,
+      "objects": 7816,
+      "stored_payload_bytes": 200971025,
+      "table_including_toast_indexes_bytes": 214302720
+    },
+    "research_snapshots": {
+      "available_divided_by_daily_stored_payload_days": 1457.99,
+      "disk": {
+        "available_bytes": 66567761920,
+        "capacity_bytes": 207929917440
+      },
+      "logical_bytes": 3447769342,
+      "new_logical_bytes_24h": 177067173,
+      "new_objects_24h": 2373,
+      "new_stored_payload_bytes_24h": 45657307,
+      "objects": 69983,
+      "sealed_windows": 961,
+      "stored_payload_bytes": 965520868,
+      "table_including_toast_indexes_bytes": 1044291584,
+      "verified_window_objects": {
+        "available_divided_by_daily_stored_payload_days": 4363.78,
+        "logical_bytes": 456344596,
+        "new_logical_bytes_24h": 59585867,
+        "new_objects_24h": 722,
+        "new_stored_payload_bytes_24h": 15254611,
+        "objects": 6271,
+        "stored_payload_bytes": 141803814
+      }
+    },
+    "shared_filesystem": false
+  },
+  "cleanup": {
+    "started_from_utc": "2026-12-01T02:37:13.037635+00:00",
+    "verified_utc": "2026-12-01T03:01:01.510230+00:00",
+    "net_available_bytes_recovered": {
+      "research_volume": 40689348608,
+      "paper_books_volume": 19304210432
+    },
+    "research_volume_total_bytes_added": 0,
+    "snapshots_at_baseline": 69952,
+    "original_snapshots_verified_after_cleanup": 69952,
+    "snapshots_present_at_verification": 69968,
+    "original_content_and_metadata_sha256_before": "f6119ef66b0084b47d4dd5acf757126e2d19623108cd6c9d77318cf731654297",
+    "original_content_and_metadata_sha256_after": "f6119ef66b0084b47d4dd5acf757126e2d19623108cd6c9d77318cf731654297"
+  },
+  "scheduled_scan": {
+    "scans": {
+      "operating_market_windows": 0,
+      "european_research": 0
+    },
+    "leagues": {
+      "por": [],
+      "scop": [],
+      "bel1": [],
+      "nor": [],
+      "tur": []
+    },
+    "as_of_utc": "2026-12-01T03:28:10.038734+00:00"
+  },
+  "fx67": {
+    "as_of_utc": "2026-12-01T03:28:10.038734+00:00",
+    "eligible_at_cutoff": 5,
+    "decision": "collecting",
+    "registration_commit": "91835a54de838ea7bb69ebeadffb018dcea7cdcb"
+  }
+}
