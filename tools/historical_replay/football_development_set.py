@@ -147,13 +147,15 @@ def extract(root, *, updated_names=False, reader=None, leagues=None):
         raise ValueError("The registered Norway CSV also contains the held-out season and is absent from this "
                          "center publication. Select the permitted leagues with --league por --league scop "
                          "--league bel1 --league tur, or score the published development corpus with strategy_tables.")
-    needed = {"csv-" + new_five._CODES[league] for league in selected}
-    csv_entries = {key: manifest[key] for key in sorted(needed)}
-    central = epl_scores.central_season_bytes(reader, csv_entries) if reader is not None else {}
-    needed.update(new_five.calendar_name(league, season) for league in selected for season in sources.seasons(league))
-    with closing(connect_managed(root)) as conn, conn.transaction():
-        conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-        originals = {key: sources.read_original(conn, manifest[key], central_body=central.get(key)) for key in sorted(needed)}
+    csv_keys = ["csv-" + new_five._CODES[league] for league in selected]
+    calendars = [new_five.calendar_name(league, season) for league in selected for season in sources.seasons(league)]
+    if reader is not None:
+        originals = sources.center_originals(reader, {key: manifest[key] for key in csv_keys},
+                                             {key: manifest[key] for key in calendars})
+    else:
+        with closing(connect_managed(root)) as conn, conn.transaction():
+            conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+            originals = {key: sources.read_original(conn, manifest[key]) for key in csv_keys + calendars}
     parts, coverage = {}, {}
     for league in selected:
         parts[league], coverage[league] = extract_league(league, originals, updated_names=updated_names)
@@ -174,19 +176,24 @@ def packed(document):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("action", choices=["replay", "source-register"])
-    p.add_argument("research_checkout", type=Path)
+    p.add_argument("research_checkout", type=Path, nargs="?",
+                   help="Explicit original study checkout; omit for a center-only replay")
     p.add_argument("--corpus", type=Path, help="Write the reproducible portable development extract")
     p.add_argument("--updated-names", action="store_true", help="Use the four preregistered development-season aliases")
-    p.add_argument("--csv-source", choices=("center", "study"), help="Read replay odds files from the center (default) or origin")
+    p.add_argument("--source", "--csv-source", dest="csv_source", choices=("center", "study"),
+                   help="Read registered odds, calendars and their receipts from the center (default) or origin")
     p.add_argument("--league", action="append", choices=new_five.LEAGUES,
                    help="Rebuild only the named development league(s); partial corpora receive a separate schema")
     args = p.parse_args()
+    if (args.action == "source-register" or args.csv_source == "study") and not args.research_checkout:
+        p.error("Specify the original research checkout for this source")
     if args.action == "source-register":
         if args.corpus or args.updated_names or args.csv_source or args.league:
             p.error("--corpus, --updated-names, --csv-source and --league are only valid for replay")
         sys.stdout.buffer.write(encoded(sources.collect(args.research_checkout)))
     else:
-        reader = None if args.csv_source == "study" else epl_scores.HistoryReader()
+        source = args.csv_source or ("study" if args.research_checkout is not None else "center")
+        reader = epl_scores.HistoryReader() if source == "center" else None
         data, report = extract(args.research_checkout, updated_names=args.updated_names, reader=reader, leagues=args.league)
         compressed = packed(data)
         if args.corpus:

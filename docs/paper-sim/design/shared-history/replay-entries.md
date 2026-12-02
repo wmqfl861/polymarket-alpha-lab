@@ -24,7 +24,7 @@ python -m tools.historical_replay.basketball "$out/europe-basketball.json"
 ## 部分输入已接入的入口
 
 - `epl_production_scoring` 默认从中心读五份英超赔率，`--csv-source study` 指定原库。十变体所需的 2020/21 热身及五个评分季仍依赖 Alpha 研究库的六份已登记 Understat 逐场 xG 原件及回执。中心另有旧轮次的汇总 xG，其数据身份和收件证据不同。任一登记赛季缺失时，此入口报告缺季并停在评分前。
-- `football_development_set` 的中心模式可明确选择 `--league por --league scop --league bel1 --league tur`，只读取四份 2024/25 开发赔率。赛历和原收件依据仍取自研究库。挪超赔率文件混有留出赛季，中心清单没有这一项。四联赛子集使用独立的输出标识；完整的已发布 v2 直接从三份阶段一入口之一评分。
+- `football_development_set replay --updated-names --league por --league scop --league bel1 --league tur` 从中心取四份 2024/25 开发赔率、八份 2023/24 和 2024/25 赛历、十二份原收件回执，不需要本地研究实例。单独提供已有研究检出路径会使用原库，也可显式选择 `--source study`。挪超赔率文件混有留出赛季，中心清单没有这一项。四联赛子集使用独立的输出标识；完整已发布 v2 仍可从 `strategy_tables development` 评分。
 - `football domestic` 与 `football totals` 可从中心读取同一份七联赛比较输入。国内足球另从中心读取带独立清单摘要的参考输出。两者仍需冻结的运行脚本及对应时点的项目数据。旧大小球全套另需五份收盘 CSV，包含登记的 399 场切分留出，本轮仅验证其共用输入。另五项登记研究、赛前观察和缺口诊断仍使用原库。
 - `entry_closing_marks --runtime-books center` 可按原库的收件时刻选择 `alpha-runtime-orderbook-responses` 中整批 CLOB 响应。重叠持仓只取一次原件，各自按已登记代币、条件、交易所时刻及开赛时间单独验证。
 - `entry_closing_marks --study-books center` 和 `sealed_book_ceiling --study-books center` 可按 Alpha 封存的请求回执摘要从 `alpha-research-polymarket` 读取 Gamma 或 CLOB 的原始回执和响应。校验根请求、正文摘要、原收件时刻和具体响应路径。赛历、窗口索引、项目独有的模型观察、账本与旧原型归档仍用原库。两个订单簿开关可分别选择，当前默认均为 `origin`。采集和生产结算继续沿用原路径。
@@ -36,10 +36,13 @@ python -m tools.historical_replay.basketball "$out/europe-basketball.json"
 | `alpha-football-data-history` | `20261201T234000Z-r2` | `5ac3385f9bac11584eae72a71b1a2c9e23aa22cb8e69d19457282da1ea8e8a46` |
 | `alpha-repository-sports-history` | `20261201T234000Z-r3` | `bd70e500881e131def06e7541de64e84c8c6fe13f531e29919aeb3ed4c0106d0` |
 | `alpha-repository-official-basketball` | `20261201T234000Z-r3` | `e6c70b195e6bbf95ce50f6ea3609fc88d0ac8c28ad84a895d09c65c351494840` |
+| `alpha-research-football-data` | `20261201T234000Z-r2` | `29d29bade43b09e67d81efafdd13419a29e9f51cfe5ddfb4fd3f6d8d14b87bb7` |
+| `alpha-research-fotmob` | `20261201T234000Z-r2` | `f902f920e7296b117f3e1d8e8fc80d06ac25bfb79b7c346882f1404c0b66eb2f` |
 | `alpha-runtime-orderbook-responses` | `20261201T234000Z` | `b13aa75a0773097464fa472a943e25595dee13571c40245b8e83e63a54f67919` |
 | `alpha-research-polymarket` | `20261201T234000Z-r2` | `d5186f69224415b5dedeff79dad33e15c3eb9d6ce5fa43181b6faf95a1d652a9` |
 
 - 2026-12-01 23:58 UTC，用普通 Alpha 读口逐份核对九份 Football-Data 清单记录的 SHA-256、字节、原收件时刻，抽读英超 2021/22 与葡超 2024/25 的完整正文并校验。五季英超完整回放的另一次测真见 [中心读取说明](reading.md)。
+- 2026-12-02 01:43 UTC，普通读口一次取回以上九份 CSV 的完整正文，共 1,528,474 字节，每份均核对登记 SHA-256、字节数、原始收件 ID 与时刻。五份英超各 380 行，比甲 312 行、葡超 306 行、苏超 228 行、土超 342 行。
 - 2026-12-02 01:18–01:24 UTC，正常读口读回英超、七联赛、开发集三份压缩输入，分别为 146,164、304,281、38,535 字节。三个正常评分命令重建的 `epl-tables.json`、`seven-tables.json`、`development-tables.json`、`development-rows.json.gz` 全部与已发布文件逐字节一致。七联赛的独立冻结评分程序还重建胜平负 369 场、大小球 370 场，16,100 字节的汇总 SHA-256 为 `cbed42762971f55bcdbd4a44a4c022808b83540006632c59a726247423573388`。
 - 2026-12-02 01:20 UTC，正常篮球入口从正式批次 18 只读取 14 份原件，共 8,729,359 字节。EuroLeague 共 2,128 场完场、扣除热身后评分 1,868 场。EuroCup 共 1,314 场完场、评分 1,128 场。中心与原归档输出经 `cmp` 逐字节一致，SHA-256 为 `de9410bfee742833dffef78358a46c361fbb8ad7b3e7906b03897d8ab5b03e4e`。两条路径均未请求 2025 留出赛季及 VTB 混合年份。
 - 2026-12-02 01:28 UTC，OPT-19a 默认命令从中心重建 1,900 场。汇总 `f801d5b8e3f142aced64e331364c6622e00e476d1f316303bc4821c8f418722d` 和逐场压缩文件 `6b1f7518c3559db684020a104c52c226e061bf98aab6caf4bab540fd630e9cf2` 均与原发布逐字节一致。

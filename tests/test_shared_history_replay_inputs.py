@@ -123,3 +123,47 @@ def test_development_odds_from_center_still_require_the_original_acquisition(mon
         development.read_original(None, entry, central_body=body[:-1])
     with pytest.raises(ValueError, match="receipt does not match"):
         development.read_original(None, dict(entry, received_at="2026-11-30T09:28:29+00:00"), central_body=body)
+
+
+def test_development_center_reads_both_acquisitions_without_a_database(monkeypatch):
+    received = "2026-11-30T09:28:28+00:00"
+    bodies, publications = {}, {}
+
+    def add(publication, path, identity, raw):
+        digest = sha256(raw).hexdigest()
+        entry = {"path": path, "receipt_id": identity, "bytes": len(raw), "sha256": digest,
+                 "publisher_received_at": received}
+        publications.setdefault(publication, []).append(entry)
+        bodies[path] = raw
+        return entry
+
+    def register(url, raw):
+        sha = sha256(raw).hexdigest()
+        receipt = json.dumps({"url": url, "received_at": received, "body_sha256": sha, "byte_length": len(raw)}).encode()
+        return {"url": url, "received_at": received, "sha256": sha, "receipt_sha256": sha256(receipt).hexdigest(),
+                "bytes": len(raw)}, receipt
+
+    odds = b"one frozen CSV"
+    calendar = b"one official calendar"
+    csv_ref, csv_receipt = register("https://football-data.co.uk/mmz4281/2425/P1.csv", odds)
+    cal_ref, cal_receipt = register("https://www.fotmob.com/api/data/leagues", calendar)
+    csv_key, cal_key = csv_ref["receipt_sha256"], cal_ref["receipt_sha256"]
+    market = development.epl_scores
+    add((market.CENTER_DATASET, market.CENTER_VERSION, market.CENTER_MANIFEST), "P1.csv", "research/" + csv_key, odds)
+    add(development.ODDS_RECEIPTS, f"{development.RECEIPT}/{csv_key}.bin", "research/snapshot/" + csv_key, csv_receipt)
+    add(development.CALENDAR_PUBLICATION, f"http-receipt/{cal_key}.json", "research/receipt/" + cal_key, cal_receipt)
+    actual = add(development.CALENDAR_PUBLICATION, f"http-body/{cal_key}.bin", "research/response/" + cal_key, calendar)
+
+    class Center:
+        def manifest(self, *publication):
+            return {"files": publications[publication]}
+
+        def read(self, manifest, selected):
+            return {row["path"]: bodies[row["path"]] for row in selected}
+
+    monkeypatch.setattr(development.snapshots, "read_snapshot", lambda *_: pytest.fail("Unexpected origin database read"))
+    result = development.center_originals(Center(), {"csv-P1": csv_ref}, {"calendar": cal_ref})
+    assert result["csv-P1"][0] == odds and result["calendar"][0] == calendar
+    actual["publisher_received_at"] = "2026-12-01T00:00:00+00:00"
+    with pytest.raises(ValueError, match="registered development source"):
+        development.center_originals(Center(), {"csv-P1": csv_ref}, {"calendar": cal_ref})
