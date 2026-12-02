@@ -1,0 +1,97 @@
+{
+  "application_and_installed_commit": "2dbcc53a07739bf8b6ab5ae05ea152d918c46f2e",
+  "cases_verified_on_installed_entrypoint": {
+    "default-epl": 0,
+    "default-legacy": 0,
+    "explicit-legacy": 0,
+    "original-epl": 0,
+    "original-legacy": 0
+  },
+  "daily_center_example": "pm861 football backtest --league epl --from-season 2022-23 --to-season 2023-24 --horizons 60 --archive-lag-hours 24 --bootstrap 200 --seed 861",
+  "daily_explicit_original_example": "pm861 football backtest --league epl --original .local-deploy/shared-history-replay/pinned-originals/e6744429ee39-65dabb82a8e4-epl-2022-24 --from-season 2022-23 --to-season 2023-24 --horizons 60 --archive-lag-hours 24 --bootstrap 200 --seed 861",
+  "default_if_no_source_or_input_path": "registered public center, fixed release only",
+  "fall_back_to_original_if_center_fails": false,
+  "issued_at_utc": "2026-12-02T02:21:05.037485+00:00",
+  "match_excluded_by_registered_protocol": {
+    "kickoff": "2024-03-13T19:30:00Z",
+    "match": "AFC Bournemouth – Luton Town FC",
+    "reason": "registered_replayed",
+    "scope": "Registered original and registered center both apply the fixture quarantine. The earlier receipt used the original EPL protocol.",
+    "season": "2023-24"
+  },
+  "ordered_comparison_by_season": {
+    "2022-23": {
+      "original_epl_protocol": {
+        "explicit_center_sha256": "9f1ee3096ee371e7f0cde0fc2de68732b914b3f2036be820a56e0dcf3b9ee3b0",
+        "explicit_original_sha256": "9f1ee3096ee371e7f0cde0fc2de68732b914b3f2036be820a56e0dcf3b9ee3b0",
+        "ordered_differences_default_vs_original": 0,
+        "ordered_differences_default_vs_prior": 0,
+        "previous_center_sha256": "9f1ee3096ee371e7f0cde0fc2de68732b914b3f2036be820a56e0dcf3b9ee3b0",
+        "previous_git_original_sha256": "9f1ee3096ee371e7f0cde0fc2de68732b914b3f2036be820a56e0dcf3b9ee3b0",
+        "public_default_sha256": "9f1ee3096ee371e7f0cde0fc2de68732b914b3f2036be820a56e0dcf3b9ee3b0",
+        "rows_each": 373
+      },
+      "registered_epl_protocol": {
+        "explicit_original_sha256": "cfb68bdd33a9766d7e540f33950992625d6f7c58a619f79d7eea354f8e785955",
+        "ordered_differences": 0,
+        "public_default_sha256": "cfb68bdd33a9766d7e540f33950992625d6f7c58a619f79d7eea354f8e785955",
+        "rows_each": 373
+      }
+    },
+    "2023-24": {
+      "original_epl_protocol": {
+        "explicit_center_sha256": "d9c036b10df4d4091f3a5caec0efd88f66cf3a6440a71899a54c14a3bd13e697",
+        "explicit_original_sha256": "d9c036b10df4d4091f3a5caec0efd88f66cf3a6440a71899a54c14a3bd13e697",
+        "ordered_differences_default_vs_original": 0,
+        "ordered_differences_default_vs_prior": 0,
+        "previous_center_sha256": "d9c036b10df4d4091f3a5caec0efd88f66cf3a6440a71899a54c14a3bd13e697",
+        "previous_git_original_sha256": "d9c036b10df4d4091f3a5caec0efd88f66cf3a6440a71899a54c14a3bd13e697",
+        "public_default_sha256": "d9c036b10df4d4091f3a5caec0efd88f66cf3a6440a71899a54c14a3bd13e697",
+        "rows_each": 380
+      },
+      "registered_epl_protocol": {
+        "explicit_original_sha256": "56af949d67316fa0d114e19e99b24c6c29bbc61a441f2eed624d16a8f37f26ac",
+        "ordered_differences": 0,
+        "public_default_sha256": "56af949d67316fa0d114e19e99b24c6c29bbc61a441f2eed624d16a8f37f26ac",
+        "rows_each": 379
+      }
+    }
+  },
+  "original_input_argument": "--original PATH",
+  "previous_center_switch": "--shared-public",
+  "previous_receipts": {
+    "official-center-installed-gate.json": "492ffbdfc3850a836586bcd85db4b3f0b2faa5e1f86795f4081e91e721b2d2ab",
+    "official-center-nba-replay.json": "73b390f13707f16e7ffdc2f922599efced250c890ac865dc9982d0a694abd3a9",
+    "official-center-public-gate-failure.json": "a4f714628d9f4e106aa8cbaa8f84d6d9c7185e85114c801f250c21eac5191e5a",
+    "official-center-public-roundtrip.json": "16703df5ed9e5b33b1fd9f847247cba1e94e45ca618d32f1605d0add1fd8071d",
+    "official-center-replay.json": "e8bff7802ffa1e6190ad8c6bb695074d95a58823c847257dacdfa6dfabfce743",
+    "public-manifest-reconciliation.json": "b399bfaaee8be42d05787575efbb882ce6c2fa5f94473aa6f0ea695529f5ccfc"
+  },
+  "prior_protocol": "Omit --league epl from either command to select the earlier EPL replay protocol.",
+  "private_sources_queried": 0,
+  "producer_receipt_sha256": "5eb0c359fb6fe02200c04e7ad23ea426ee41a84b0f78b4c0b7ddd7fe0a7b2f70",
+  "registered_release": {
+    "dataset_id": "peer-openfootball-history",
+    "manifest_sha256": "8e9877b48ca004697f21c466478f446d79560a8f775ea011bdf3c829c471deed",
+    "version": "git-e6744429ee39-65dabb82a8e4"
+  },
+  "registered_season_files": 76,
+  "related_test_results": {
+    "domestic_football": 7,
+    "errors": 0,
+    "failed": 0,
+    "historical_inputs": 3,
+    "original_football": 13,
+    "passed": 40,
+    "shared_history_and_public_reader": 17,
+    "skipped": 0
+  },
+  "source_project": "polymarket861",
+  "source_timing": {
+    "assumed_result_visibility": "kickoff + 24h in this replay; not contemporaneous historical observation",
+    "bootstrap": 200,
+    "explicit_archive_lag_hours": 24,
+    "horizon_minutes": 60,
+    "seed": 861
+  }
+}
