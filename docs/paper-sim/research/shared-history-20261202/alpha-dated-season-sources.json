@@ -1,0 +1,146 @@
+{
+  "dated_international_publication": {
+    "audience": "alpha",
+    "batch_id": 45,
+    "byte_count": 57880,
+    "dataset_id": "alpha-legacy-football",
+    "file_count": 3,
+    "manifest_sha256": "59705d84df1e13c97e887720e65affbcf987f7b4e9c168b15c36b13c3e5fa229",
+    "published_at": "2026-12-02T12:58:21.698197+08:00",
+    "publisher": "polymarket-alpha-lab",
+    "source": "Alpha historical operating archive: football",
+    "version": "20261202-international-2024-r1"
+  },
+  "format": "alpha-dated-season-sources-v1",
+  "ordinary_readback_and_release": {
+    "isolated_restore": "bytes, mode and mtime",
+    "normal_validation_after_sha256": "9019414f90242fc7eff370fd497b71a2112e5e3f631c7c9d5a6cc659227bf58e",
+    "normal_validation_before_sha256": "9019414f90242fc7eff370fd497b71a2112e5e3f631c7c9d5a6cc659227bf58e",
+    "ordinary_reader_file_count": 15,
+    "released": {
+      "season_source": {
+        "allocated_bytes": 7024640,
+        "bytes": 6998129,
+        "paths": 15
+      },
+      "transport_copy": {
+        "allocated_bytes": 61440,
+        "bytes": 57880,
+        "paths": 3
+      }
+    },
+    "source_plan_sha256": "fdf5a7faca9b649d90f9d14bc5c525afea8c071c984fbdced45d0e3e4e118c41"
+  },
+  "source_basis": [
+    {
+      "bytes": 32669,
+      "period": "2024 year-end national-team ratings",
+      "sha256": "be7e60d05a618add7889b8ac55f9034b755055f8c793b44ced76286bdc8a0a86",
+      "source_evidence": {
+        "columns": 33,
+        "independent_description": "round47/nl_elo_feasibility.md",
+        "rows": 243
+      },
+      "source_path": "round47/probe/2024.tsv"
+    },
+    {
+      "bytes": 12094,
+      "period": "UEFA Nations League 2024/25",
+      "sha256": "ab2e65962f5d6fab03305553fa14da7e8b975577bf15322cc7c938b2c84f7b17",
+      "source_evidence": {
+        "date": "2024-11-15",
+        "event": "uefa-nations-league-denmark-vs-spain",
+        "matching_market_conditions": 3,
+        "reference": "nl_tag_closed.json",
+        "reference_sha256": "fc404b4b4a293a5a6e1845684a5108aacca6b8fbce1b71a71bc61c9fc0ae9bee"
+      },
+      "source_path": "round47/probe/nl2024_denesp.json"
+    },
+    {
+      "bytes": 13117,
+      "period": "UEFA Nations League 2024/25",
+      "sha256": "fae7ccc6ec90632c71186a78bb436158538d4f0635b44c0a701c965196bd1077",
+      "source_evidence": {
+        "date": "2024-10-12",
+        "event": "uefa-nations-league-poland-vs-portugal",
+        "matching_market_conditions": 3,
+        "reference": "nl_search.json",
+        "reference_sha256": "3061815d10afee52b3bb91b54bb0ac4e730486a436e1643f7582531f9b974eae"
+      },
+      "source_path": "round47/probe/nl2024_sample.json"
+    }
+  ],
+  "source_clocks": "No capture clock is proved by these files. Both source clocks are null.",
+  "source_report_sha256": "4602d336aafb534792413f3c80c152e3ee73fc9cddbbccb327ef8302eae6064b",
+  "understat": {
+    "collector_preflight": "Closed-season loop only; actual central read, disabled source HTTP. The two five-league collectors and the two-league collector reported 5, 5 and 2 archived reads.",
+    "dataset_id": "alpha-legacy-archived-xg-and-ratings",
+    "edition": "2025/26",
+    "isolated_reconstruction": "all nine installed files matched their frozen original plus this patch; original and reconstructed SHA checked for every file",
+    "manifest_sha256": "1fa3de28e16137b79fba7025758330e15b0220bc048bdace451540790d0d1e5b",
+    "original_bytes": 6940249,
+    "original_entry_git_commit": "d72fe35203857cb9a248519a0de469bb05c6b21b",
+    "original_entry_prefix": "docs/paper-sim/server-mirror",
+    "patch": "legacy-understat-reader.patch",
+    "patch_sha256": "e1bb829971da347890190576d4bb797543533dfb6d656056289f41e8237373eb",
+    "runtime_comparison": "Round 2 validation exited zero before deployment and after release. Its complete standard output matched byte for byte.",
+    "source_paths": 12,
+    "version": "20261201T234000Z-r2",
+    "working_entries": [
+      {
+        "input_directory": "round2/raw/xg",
+        "original_sha256": "1529e7aa53bf615332cfb431dad7fa9d15ebcf100f5e252a23d007e50a8f8cb3",
+        "path": "round2/tools/model_round2.py",
+        "working_sha256": "f8e30f2fa5bd1c4a306ba84b4dc84dbc3c4623cf6de6e97620ede7dab571a95d"
+      },
+      {
+        "input_directory": "round2/raw/xg",
+        "original_sha256": "112a67f65225793af03c9113ed648bb86020097fe2bf22df034d0b639329ea35",
+        "path": "round2/tools/validate.py",
+        "working_sha256": "9cd5d94a338a5296f04fbc9e10261795847610677b4c7a7169d80e359b0b9baf"
+      },
+      {
+        "input_directory": "round2/raw/xg",
+        "original_sha256": "fd38814ca33ac77145bd77cbf83829bf44531aea0a58cf91bb7ae7b029b9b8bd",
+        "path": "round2/tools/xg_fetch.py",
+        "working_sha256": "799fa13006b9e97c925cad72287241bd4ef0f8bd393717499dca5e8a08427970"
+      },
+      {
+        "input_directory": "round3/raw/xg",
+        "original_sha256": "1e65e33a56073c6afdb31ca2545de8172d96fa4e78267c97bc5e5b9e2ea9b9d4",
+        "path": "round3/tools/model_round3.py",
+        "working_sha256": "0a6aafac22e334bfb9b83efa81c7d43555d6470ad916b2ff28f03b789b8756b9"
+      },
+      {
+        "input_directory": "round3/raw/xg",
+        "original_sha256": "0dd7073fed20cd74eb7271253f9ee0f17de80f3e1a5e73f41ed25d5684479913",
+        "path": "round3/tools/xg_fetch.py",
+        "working_sha256": "c4ee4a24cd1f867e079ba0775a291d452dd842654c39170b36d88e6231355c79"
+      },
+      {
+        "input_directory": "soccer/raw/xg",
+        "original_sha256": "485ef704a13e62d34dcec69d4fd4959ab1898bbc3d4d7b4655eeb867682bba7a",
+        "path": "soccer/analysis.py",
+        "working_sha256": "1921913f8c535b571c68130483af643f061180980ce2504bef923e49029aa0fc"
+      },
+      {
+        "input_directory": "soccer/raw/xg",
+        "original_sha256": "c26d139c1fd8eb3e3eb964808152c2e5670adcee8b7932c55ce1912f875cf72e",
+        "path": "soccer/analysis2.py",
+        "working_sha256": "6a4b04204bea114eef934720937a833100771b7f049ea641299feb30534d1e50"
+      },
+      {
+        "input_directory": "soccer/raw/xg",
+        "original_sha256": "22880222c2d46834202afbd36f847ed39a9e8fabe1e259003e52b26fdd472de8",
+        "path": "soccer/futures_sens.py",
+        "working_sha256": "b70675651e99f6ea86c1deb75e3a79d4b1b5a365075b1068fa2ac1ce5a0528fa"
+      },
+      {
+        "input_directory": "soccer/raw/xg",
+        "original_sha256": "eca573001396be2b60c89f792c16c96f632dc20f0759b226f22f6d45e4704ddb",
+        "path": "soccer/xg_fetch.py",
+        "working_sha256": "44292b559c200038a37fee36f74a542e5b5c8861d69dd437d14c63ff828f2495"
+      }
+    ]
+  }
+}

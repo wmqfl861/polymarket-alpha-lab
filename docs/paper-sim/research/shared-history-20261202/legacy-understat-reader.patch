@@ -1,0 +1,141 @@
+diff --git a/round2/tools/model_round2.py b/round2/tools/model_round2.py
+index f0787d5..4b0525f 100644
+--- a/round2/tools/model_round2.py
++++ b/round2/tools/model_round2.py
+@@ -0,0 +1,7 @@
++from pathlib import Path
++import sys
++sys.path.insert(0, str(Path.home() / "polymarket-alpha-lab"))
++from tools.historical_replay.legacy_understat_inputs import LegacyUnderstatInputs
++
++_season_inputs = LegacyUnderstatInputs("round2/raw/xg")
++
+@@ -10 +17 @@
+-    return json.load(open(RAW + '%s_%s.json' % (lg, se)))
++    return _season_inputs.load(lg, se)
+diff --git a/round2/tools/validate.py b/round2/tools/validate.py
+index b9963ce..7342c43 100644
+--- a/round2/tools/validate.py
++++ b/round2/tools/validate.py
+@@ -0,0 +1,7 @@
++from pathlib import Path
++import sys
++sys.path.insert(0, str(Path.home() / "polymarket-alpha-lab"))
++from tools.historical_replay.legacy_understat_inputs import LegacyUnderstatInputs
++
++_season_inputs = LegacyUnderstatInputs("round2/raw/xg")
++
+@@ -8 +15 @@
+-    return json.load(open(RAW + '%s_%s.json' % (lg, se)))
++    return _season_inputs.load(lg, se)
+diff --git a/round2/tools/xg_fetch.py b/round2/tools/xg_fetch.py
+index 25f1ede..65ea51b 100644
+--- a/round2/tools/xg_fetch.py
++++ b/round2/tools/xg_fetch.py
+@@ -0,0 +1,7 @@
++from pathlib import Path
++import sys
++sys.path.insert(0, str(Path.home() / "polymarket-alpha-lab"))
++from tools.historical_replay.legacy_understat_inputs import LegacyUnderstatInputs
++
++_season_inputs = LegacyUnderstatInputs("round2/raw/xg")
++
+@@ -22,0 +30,4 @@
++        if _season_inputs.is_archived(lg, se):
++            _season_inputs.load(lg, se)
++            print("ARCHIVED", lg, se, "read from center")
++            continue
+diff --git a/round3/tools/model_round3.py b/round3/tools/model_round3.py
+index cf34cca..87e6a03 100644
+--- a/round3/tools/model_round3.py
++++ b/round3/tools/model_round3.py
+@@ -0,0 +1,7 @@
++from pathlib import Path
++import sys
++sys.path.insert(0, str(Path.home() / "polymarket-alpha-lab"))
++from tools.historical_replay.legacy_understat_inputs import LegacyUnderstatInputs
++
++_season_inputs = LegacyUnderstatInputs("round3/raw/xg")
++
+@@ -8 +15 @@
+-    return json.load(open(RAW + "%s_%s.json" % (lg, se)))
++    return _season_inputs.load(lg, se)
+diff --git a/round3/tools/xg_fetch.py b/round3/tools/xg_fetch.py
+index 1f1f25e..e009b86 100644
+--- a/round3/tools/xg_fetch.py
++++ b/round3/tools/xg_fetch.py
+@@ -0,0 +1,7 @@
++from pathlib import Path
++import sys
++sys.path.insert(0, str(Path.home() / "polymarket-alpha-lab"))
++from tools.historical_replay.legacy_understat_inputs import LegacyUnderstatInputs
++
++_season_inputs = LegacyUnderstatInputs("round3/raw/xg")
++
+@@ -22,0 +30,4 @@
++        if _season_inputs.is_archived(lg, se):
++            _season_inputs.load(lg, se)
++            print("ARCHIVED", lg, se, "read from center")
++            continue
+diff --git a/soccer/analysis.py b/soccer/analysis.py
+index 8e291f0..d73e08e 100644
+--- a/soccer/analysis.py
++++ b/soccer/analysis.py
+@@ -0,0 +1,7 @@
++from pathlib import Path
++import sys
++sys.path.insert(0, str(Path.home() / "polymarket-alpha-lab"))
++from tools.historical_replay.legacy_understat_inputs import LegacyUnderstatInputs
++
++_season_inputs = LegacyUnderstatInputs("soccer/raw/xg")
++
+@@ -9 +16 @@
+-    return json.load(open(RAW + "xg/%s_%s.json" % (lg, se)))
++    return _season_inputs.load(lg, se)
+diff --git a/soccer/analysis2.py b/soccer/analysis2.py
+index 32cf9f4..c720c5e 100644
+--- a/soccer/analysis2.py
++++ b/soccer/analysis2.py
+@@ -0,0 +1,7 @@
++from pathlib import Path
++import sys
++sys.path.insert(0, str(Path.home() / "polymarket-alpha-lab"))
++from tools.historical_replay.legacy_understat_inputs import LegacyUnderstatInputs
++
++_season_inputs = LegacyUnderstatInputs("soccer/raw/xg")
++
+@@ -8 +15 @@
+-    return json.load(open(RAW + "xg/%s_%s.json" % (lg, se)))
++    return _season_inputs.load(lg, se)
+diff --git a/soccer/futures_sens.py b/soccer/futures_sens.py
+index 4548884..fc870e2 100644
+--- a/soccer/futures_sens.py
++++ b/soccer/futures_sens.py
+@@ -0,0 +1,7 @@
++from pathlib import Path
++import sys
++sys.path.insert(0, str(Path.home() / "polymarket-alpha-lab"))
++from tools.historical_replay.legacy_understat_inputs import LegacyUnderstatInputs
++
++_season_inputs = LegacyUnderstatInputs("soccer/raw/xg")
++
+@@ -5 +12 @@
+-def load(lg, se): return json.load(open(RAW + "xg/%s_%s.json" % (lg, se)))
++def load(lg, se): return _season_inputs.load(lg, se)
+diff --git a/soccer/xg_fetch.py b/soccer/xg_fetch.py
+index 18835c9..c9ad66f 100644
+--- a/soccer/xg_fetch.py
++++ b/soccer/xg_fetch.py
+@@ -0,0 +1,7 @@
++from pathlib import Path
++import sys
++sys.path.insert(0, str(Path.home() / "polymarket-alpha-lab"))
++from tools.historical_replay.legacy_understat_inputs import LegacyUnderstatInputs
++
++_season_inputs = LegacyUnderstatInputs("soccer/raw/xg")
++
+@@ -21,0 +29,4 @@
++        if _season_inputs.is_archived(lg, se):
++            _season_inputs.load(lg, se)
++            print("ARCHIVED", lg, se, "read from center")
++            continue
