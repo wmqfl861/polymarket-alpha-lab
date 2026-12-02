@@ -422,7 +422,9 @@ def reconcile(connection, now):
                 INSERT INTO football_notify.source_cache AS previous (cache_key, payload)
                 SELECT %(prefix)s || 'current/' || suffix, document FROM valid
                 ON CONFLICT (cache_key) DO UPDATE SET payload=excluded.payload
-                WHERE (previous.payload->>'recorded_at')::timestamptz <= (excluded.payload->>'recorded_at')::timestamptz
+                WHERE (CASE WHEN pg_input_is_valid(previous.payload->>'recorded_at', 'timestamptz')
+                           THEN (previous.payload->>'recorded_at')::timestamptz ELSE '-infinity'::timestamptz END)
+                      <= (excluded.payload->>'recorded_at')::timestamptz
                   AND previous.payload->>'sha256' IS DISTINCT FROM excluded.payload->>'sha256'
                 """, {"prefix": PREFIX, "rows": jsonb(updates), "now": now},
             ).rowcount
