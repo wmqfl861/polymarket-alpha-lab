@@ -1,0 +1,418 @@
+{
+  "all_soccer_two_requested_days": {
+    "20261112": {
+      "archive_clock": "2026-11-12T06:01:34+00:00",
+      "completed": 0,
+      "event_dates": {
+        "2026-11-12": 85,
+        "2026-11-13": 13
+      },
+      "event_occurrences": 98,
+      "older_label": 1,
+      "older_label_status": {
+        "STATUS_SCHEDULED": 1
+      }
+    },
+    "20261113": {
+      "archive_clock": "2026-11-12T06:01:34+00:00",
+      "completed": 0,
+      "event_dates": {
+        "2026-11-13": 70,
+        "2026-11-14": 11
+      },
+      "event_occurrences": 81,
+      "older_label": 3,
+      "older_label_status": {
+        "STATUS_SCHEDULED": 3
+      }
+    }
+  },
+  "checked_producers_sha256": {
+    "round3/tools/pull_ucl_results.py": "043b5c826385b80f47090dd85ee12981adf0494ea6a6b82b1662afa4fe6b6383",
+    "round39/raw/americas_scan39.py": "ec7962d788b7d8becbf0ce5a58786867c3bbc496364e5b66f8ac60689dc1ba33",
+    "round44/raw/enum44c.py": "59f4941f04ad373b3a09f59d1a6ef7bc792b5605f7b6cfc5e2082d027db74e9b",
+    "round46/fetch46.py": "7481f5bebf857e3ec908e1dd6592d0906e157063a83913a5641aa2fd48a05602",
+    "round47/fetch47.py": "56fff9b7b61dd8c6a8e109ebe3a79f0b2c40d14a180639497dac85001dc5ff0b"
+  },
+  "coarse_family": 1415,
+  "disjoint_scope_groups": {
+    "international_round_probe_or_other_ownership_metadata_only": 25,
+    "market_news_or_mixed_research_metadata_only": 112,
+    "no_proved_new_season_result_from_frozen_metadata": 482,
+    "orderbook_or_price_container_metadata_only": 653,
+    "split_ESPN_UEFA_receipt_and_two_tables": 3,
+    "verified_football_sources_without_an_additional_ended_season_result": 6
+  },
+  "frozen_index_sha256": "971a0e9b86daf0b7a0a3c032c10c703390d3bf6f8cd85829c442857342ef7be6",
+  "limited_regional_results": {
+    "round39/raw/espn_fixtures_r39_americas.json": {
+      "by_league": {
+        "A-League": {
+          "events": 6
+        },
+        "Argentina Primera": {
+          "events": 13
+        },
+        "Brasileirao": {
+          "events": 1
+        },
+        "J-League": {
+          "events": 10
+        },
+        "Liga MX": {
+          "events": 9
+        },
+        "MLS": {
+          "events": 15
+        },
+        "Saudi Pro League": {
+          "failed_lookup": 3
+        }
+      },
+      "first_event": "2026-11-06",
+      "last_event": "2026-11-09",
+      "query_days": [
+        "20261106",
+        "20261107",
+        "20261108"
+      ],
+      "total_rows": 54
+    },
+    "round44/raw/espn_fixtures_44c.json": {
+      "by_league": {},
+      "first_event": null,
+      "last_event": null,
+      "query_days": [
+        "20261113",
+        "20261114",
+        "20261115"
+      ],
+      "total_rows": 0
+    },
+    "round44/raw/espn_priorweek_44c.json": {
+      "by_league": {
+        "Belgian Pro League": {
+          "events": 9
+        },
+        "Bundesliga": {
+          "events": 9
+        },
+        "Championship": {
+          "events": 12
+        },
+        "EPL": {
+          "events": 10
+        },
+        "Eredivisie": {
+          "events": 9
+        },
+        "La_liga": {
+          "events": 10
+        },
+        "Ligue_1": {
+          "events": 9
+        },
+        "Primeira Liga": {
+          "events": 9
+        },
+        "Scottish Premiership": {
+          "events": 6
+        },
+        "Serie_A": {
+          "events": 10
+        },
+        "Turkish Super Lig": {
+          "events": 9
+        }
+      },
+      "first_event": "2026-11-06",
+      "last_event": "2026-11-08",
+      "query_days": [
+        "20261105",
+        "20261106",
+        "20261107",
+        "20261108",
+        "20261109"
+      ],
+      "total_rows": 102
+    }
+  },
+  "named_league_scoreboard_evidence": {
+    "A-League": {
+      "completed": 0,
+      "empty": 3,
+      "event_occurrences": 0,
+      "files": 3,
+      "first_event": null,
+      "last_event": null,
+      "old_event_year": 0,
+      "reported_seasons": [
+        [
+          2026,
+          "2026-07-01",
+          "2027-07-01"
+        ]
+      ]
+    },
+    "AFC_Champions_League_Elite": {
+      "completed": 0,
+      "empty": 3,
+      "event_occurrences": 0,
+      "files": 3,
+      "first_event": null,
+      "last_event": null,
+      "old_event_year": 0,
+      "reported_seasons": [
+        [
+          2026,
+          "2026-07-01",
+          "2027-07-01"
+        ]
+      ]
+    },
+    "Argentina_Primera": {
+      "completed": 0,
+      "empty": 3,
+      "event_occurrences": 0,
+      "files": 3,
+      "first_event": null,
+      "last_event": null,
+      "old_event_year": 0,
+      "reported_seasons": [
+        [
+          2026,
+          "2026-01-01",
+          "2026-12-31"
+        ]
+      ]
+    },
+    "Brasileirao": {
+      "completed": 0,
+      "empty": 3,
+      "event_occurrences": 0,
+      "files": 3,
+      "first_event": null,
+      "last_event": null,
+      "old_event_year": 0,
+      "reported_seasons": [
+        [
+          2026,
+          "2026-01-01",
+          "2026-12-31"
+        ]
+      ]
+    },
+    "Championship": {
+      "completed": 0,
+      "empty": 3,
+      "event_occurrences": 0,
+      "files": 3,
+      "first_event": null,
+      "last_event": null,
+      "old_event_year": 0,
+      "reported_seasons": [
+        [
+          2026,
+          "2026-06-01",
+          "2027-06-01"
+        ]
+      ]
+    },
+    "Chinese_Super_League": {
+      "completed": 0,
+      "empty": 3,
+      "event_occurrences": 0,
+      "files": 3,
+      "first_event": null,
+      "last_event": null,
+      "old_event_year": 0,
+      "reported_seasons": [
+        [
+          2026,
+          "2026-01-01",
+          "2026-12-31"
+        ]
+      ]
+    },
+    "Copa_del_Rey": {
+      "completed": 0,
+      "empty": 2,
+      "event_occurrences": 10,
+      "files": 5,
+      "first_event": "2026-11-10",
+      "last_event": "2026-11-13",
+      "old_event_year": 0,
+      "reported_seasons": [
+        [
+          2026,
+          "2026-07-01",
+          "2027-07-01"
+        ]
+      ]
+    },
+    "Indian_Super_League": {
+      "completed": 0,
+      "empty": 3,
+      "event_occurrences": 0,
+      "files": 3,
+      "first_event": null,
+      "last_event": null,
+      "old_event_year": 0,
+      "reported_seasons": [
+        [
+          2026,
+          "2026-09-15",
+          "2027-07-01"
+        ]
+      ]
+    },
+    "J1_League": {
+      "completed": 0,
+      "empty": 3,
+      "event_occurrences": 0,
+      "files": 3,
+      "first_event": null,
+      "last_event": null,
+      "old_event_year": 0,
+      "reported_seasons": [
+        [
+          2026,
+          "2026-01-01",
+          "2027-07-01"
+        ]
+      ]
+    },
+    "La_Liga_2": {
+      "completed": 2,
+      "empty": 2,
+      "event_occurrences": 2,
+      "files": 3,
+      "first_event": "2026-11-09",
+      "last_event": "2026-11-09",
+      "old_event_year": 0,
+      "reported_seasons": [
+        [
+          2026,
+          "2026-07-01",
+          "2027-07-01"
+        ]
+      ]
+    },
+    "Liga_MX": {
+      "completed": 0,
+      "empty": 3,
+      "event_occurrences": 0,
+      "files": 3,
+      "first_event": null,
+      "last_event": null,
+      "old_event_year": 0,
+      "reported_seasons": [
+        [
+          2026,
+          "2026-06-01",
+          "2027-06-01"
+        ]
+      ]
+    },
+    "MLS": {
+      "completed": 0,
+      "empty": 3,
+      "event_occurrences": 0,
+      "files": 3,
+      "first_event": null,
+      "last_event": null,
+      "old_event_year": 0,
+      "reported_seasons": [
+        [
+          2026,
+          "2026-01-01",
+          "2026-12-31"
+        ]
+      ]
+    },
+    "Saudi_Pro_League": {
+      "completed": 0,
+      "empty": 3,
+      "event_occurrences": 0,
+      "files": 3,
+      "first_event": null,
+      "last_event": null,
+      "old_event_year": 0,
+      "reported_seasons": [
+        [
+          2026,
+          "2026-07-01",
+          "2027-07-01"
+        ]
+      ]
+    },
+    "Serie_B": {
+      "completed": 0,
+      "empty": 3,
+      "event_occurrences": 0,
+      "files": 3,
+      "first_event": null,
+      "last_event": null,
+      "old_event_year": 0,
+      "reported_seasons": [
+        [
+          2026,
+          "2026-07-01",
+          "2027-07-01"
+        ]
+      ]
+    },
+    "Thai_League_1": {
+      "completed": 0,
+      "empty": 3,
+      "event_occurrences": 0,
+      "files": 3,
+      "first_event": null,
+      "last_event": null,
+      "old_event_year": 0,
+      "reported_seasons": [
+        [
+          2025,
+          "2025-07-01",
+          "2026-07-01"
+        ]
+      ]
+    }
+  },
+  "previous_efl_disposition_document_sha256": "10b1b04bce7c26aee6667bbc008cc48008af2435b37d60af9d5860668609d257",
+  "previously_identified_international": 3,
+  "previously_published_espn": 131,
+  "registered_efl_orderbook_bytes": 47354,
+  "registered_efl_orderbook_paths_unopened": 30,
+  "remaining_before_this_release": 1281,
+  "remaining_path_metadata_inventory_sha256": "e024b687578ef9ac4669a911e121a5cecb81cf19635279e1dff7aa8f094a3405",
+  "round3_UCL": {
+    "ucl_today": {
+      "completed": 0,
+      "events": 9,
+      "seasons": {
+        "2026": 9
+      }
+    }
+  },
+  "round46_expected_routes_without_registered_or_present_bodies": {
+    "afc.champions.two": {
+      "frozen_files": 0,
+      "local_matching_filenames": 0
+    },
+    "kor.1": {
+      "frozen_files": 0,
+      "local_matching_filenames": 0
+    },
+    "qat.1": {
+      "frozen_files": 0,
+      "local_matching_filenames": 0
+    },
+    "uae.1": {
+      "frozen_files": 0,
+      "local_matching_filenames": 0
+    }
+  },
+  "rules": "No held-out data, quotes, operational logs, configuration, news or political original file was opened.",
+  "sports_receipt_paths_checked": 53
+}

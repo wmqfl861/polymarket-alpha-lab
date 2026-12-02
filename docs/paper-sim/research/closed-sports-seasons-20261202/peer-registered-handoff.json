@@ -1,0 +1,928 @@
+{
+  "coverage_and_known_gaps": {
+    "evidence_files": 3,
+    "fixed_openfootball_trees": {
+      "count": 3,
+      "external_rights_unresolved_scores_withheld": 3,
+      "matching_previously_issued_scores": 670,
+      "new_scores": 0
+    },
+    "korea_k1": "No registered fixed historical source was available in the ordinary replay.",
+    "member_classification": {
+      "current": 39,
+      "derivation_evidence": 1,
+      "earlier": 166,
+      "license_and_attribution_notice": 2,
+      "mixed_seasons": 1,
+      "previous": 23,
+      "unregistered_or_unresolved_competition": 475
+    },
+    "original_clocks_on_sports_files": {
+      "present": 48,
+      "unknown": 656
+    },
+    "prior_public_data_references": 707,
+    "registered_competitions_including_nba": 17,
+    "sports_files": 704,
+    "unavailable_originals": [
+      {
+        "disposition": "no_verified_original",
+        "league": "MLS",
+        "new_sports_files": 0,
+        "source_family": "American Soccer Analysis",
+        "sport": "football"
+      },
+      {
+        "disposition": "known_identity_no_verified_body_at_registered_locations",
+        "league": "NBA",
+        "new_sports_files": 0,
+        "source_family": "FiveThirtyEight native nbaallelo.csv",
+        "sport": "basketball"
+      },
+      {
+        "disposition": "known_identity_no_verified_body_at_registered_locations",
+        "league": "NBA",
+        "new_sports_files": 0,
+        "source_family": "FiveThirtyEight via IRW v7.2",
+        "sport": "basketball"
+      }
+    ],
+    "unknown_competition_calendars": {
+      "by_source_category": {
+        "cup_or_club_competition_source_code": 54,
+        "distinct_lower_division_source_code": 164,
+        "other_source_competition_no_registered_calendar": 257
+      },
+      "source_identifiers": 128,
+      "source_tagged_members": 475,
+      "with_proven_registered_current_and_previous_boundaries": 0
+    }
+  },
+  "default_football_replay": {
+    "additional_standalone_k1_command": {
+      "exit_code": 0,
+      "sha256": "7d58d7dcfd55756f0ab1a83b02737e9ce5b47c760ce00c1bfca9191b314603c9",
+      "source_requests": 0,
+      "state": "no_pinned_history"
+    },
+    "data_source": "pinned ordinary central editions",
+    "default_native_scoring_sha256": "a4ac6825dbeba612aa96c6cd8e854993a25a5a6ce829c9864a8682980d967452",
+    "direct_control_native_scoring_sha256": "a4ac6825dbeba612aa96c6cd8e854993a25a5a6ce829c9864a8682980d967452",
+    "eligible_to_score": "Only fixtures eligible under the registered score-only replay; season-level qualified and scored counts are included for every league.",
+    "entry": "football11 backtest",
+    "fixed_input_editions": [
+      {
+        "dataset_id": "peer-openfootball-eleven-world",
+        "manifest_sha256": "4147fd09d9dbb6f51aee926ab97893f0277a9b84409354617bd42d115a61d7b4",
+        "member_bytes": 850372,
+        "member_count": 35,
+        "null_publisher_received_at": 35,
+        "null_source_published_at": 35,
+        "version": "source-b9439d3030fbe5b18c15"
+      },
+      {
+        "dataset_id": "peer-openfootball-eleven-football-json",
+        "manifest_sha256": "3fb71640910f1a5e3b03e762f7ce8d4225af64e67eca8459ebafc7b07f3b3b18",
+        "member_bytes": 787603,
+        "member_count": 9,
+        "null_publisher_received_at": 9,
+        "null_source_published_at": 9,
+        "version": "source-8d66101a2f0c9aee7879"
+      },
+      {
+        "dataset_id": "peer-openfootball-eleven-europe",
+        "manifest_sha256": "d08c3f525156815f89c6e960a04285419cba51a2dd0e01014c52fa9753926055",
+        "member_bytes": 569319,
+        "member_count": 26,
+        "null_publisher_received_at": 26,
+        "null_source_published_at": 26,
+        "version": "source-a50a53548ac23adc675d"
+      }
+    ],
+    "frozen_or_holdout_bodies_read": 0,
+    "leagues": [
+      {
+        "calendar": "cross-year",
+        "command_exit_code": 0,
+        "command_receipt_sha256": "5ecd8dc4b37277a2168550e45fbbb2f0f3ff504bbcefc42b2be55d969d1c3208",
+        "condition": "fixed_historical_scores_only",
+        "covered_seasons": [
+          {
+            "eligible_source_games": 135,
+            "scored": 0,
+            "season": "2018-19"
+          },
+          {
+            "eligible_source_games": 143,
+            "scored": 143,
+            "season": "2019-20"
+          },
+          {
+            "eligible_source_games": 156,
+            "scored": 156,
+            "season": "2020-21"
+          },
+          {
+            "eligible_source_games": 156,
+            "scored": 156,
+            "season": "2021-22"
+          },
+          {
+            "eligible_source_games": 156,
+            "scored": 156,
+            "season": "2022-23"
+          },
+          {
+            "eligible_source_games": 162,
+            "scored": 162,
+            "season": "2023-24"
+          },
+          {
+            "eligible_source_games": 169,
+            "scored": 169,
+            "season": "2024-25"
+          }
+        ],
+        "differing_native_fields_against_original": 0,
+        "league": "aus",
+        "name_zh": "澳大利亚 A 联赛",
+        "native_result_sha256": "7a742aa65a58539f46f819f079dbc72a6b1efb4f1952edda7c46684116217bfc",
+        "registered_current": "2026-27",
+        "registered_previous_regular": "2025-26",
+        "scored_rows": 942,
+        "scored_seasons": 6,
+        "source_rows": 1077,
+        "stage_at_review": "active",
+        "state": "historical_score_only"
+      },
+      {
+        "calendar": "cross-year",
+        "command_exit_code": 0,
+        "command_receipt_sha256": "5584c118b1e6004cdab26aeb7c296b1b2265fc1199ac01b4c8e6054681087edf",
+        "condition": "fixed_historical_scores_only",
+        "covered_seasons": [
+          {
+            "eligible_source_games": 240,
+            "scored": 0,
+            "season": "2018-19"
+          },
+          {
+            "eligible_source_games": 232,
+            "scored": 232,
+            "season": "2019-20"
+          },
+          {
+            "eligible_source_games": 330,
+            "scored": 330,
+            "season": "2020-21"
+          },
+          {
+            "eligible_source_games": 312,
+            "scored": 311,
+            "season": "2024-25"
+          },
+          {
+            "eligible_source_games": 104,
+            "scored": 104,
+            "season": "2025-26"
+          }
+        ],
+        "differing_native_fields_against_original": 0,
+        "league": "bel1",
+        "name_zh": "比利时甲级联赛",
+        "native_result_sha256": "09cfbb932c7687400a161d1a02f7a8b95fd128a0ecaaac8ab1b8e0f1fcab91b4",
+        "registered_current": "2026-27",
+        "registered_previous_regular": "2025-26",
+        "scored_rows": 977,
+        "scored_seasons": 4,
+        "source_rows": 1218,
+        "stage_at_review": "active",
+        "state": "historical_score_only"
+      },
+      {
+        "calendar": "calendar-year",
+        "command_exit_code": 0,
+        "command_receipt_sha256": "caedb289b96b92da9cca4a79f2325910ffdd386453138be1022794016e7eaa69",
+        "condition": "fixed_historical_scores_only",
+        "covered_seasons": [
+          {
+            "eligible_source_games": 380,
+            "scored": 0,
+            "season": "2019"
+          },
+          {
+            "eligible_source_games": 380,
+            "scored": 380,
+            "season": "2020"
+          },
+          {
+            "eligible_source_games": 380,
+            "scored": 374,
+            "season": "2025"
+          },
+          {
+            "eligible_source_games": 277,
+            "scored": 277,
+            "season": "2026"
+          }
+        ],
+        "differing_native_fields_against_original": 0,
+        "league": "bra",
+        "name_zh": "巴西甲级联赛",
+        "native_result_sha256": "2b93ad3f18bf5b31b9baf698fe69b709665c913de5cb00d0d7dc16d578d5ff43",
+        "registered_current": "2026",
+        "registered_previous_regular": "2025",
+        "scored_rows": 1031,
+        "scored_seasons": 3,
+        "source_rows": 1417,
+        "stage_at_review": "scheduled date of final round",
+        "state": "historical_score_only"
+      },
+      {
+        "calendar": "cross-year",
+        "command_exit_code": 0,
+        "command_receipt_sha256": "f0fda2a1572fafa4a1cc3638cebfbd867d50beec3f8eb236d8df53e500a6f8e6",
+        "condition": "fixed_historical_scores_only",
+        "covered_seasons": [
+          {
+            "eligible_source_games": 192,
+            "scored": 0,
+            "season": "2023-24"
+          },
+          {
+            "eligible_source_games": 192,
+            "scored": 192,
+            "season": "2024-25"
+          }
+        ],
+        "differing_native_fields_against_original": 0,
+        "league": "den",
+        "name_zh": "丹麦超级联赛",
+        "native_result_sha256": "438ee55bb48848fc1d9f05fd102b514d9ff30c12cc5982c1b188ada69f2cd2e5",
+        "registered_current": "2026-27",
+        "registered_previous_regular": "2025-26",
+        "scored_rows": 192,
+        "scored_seasons": 1,
+        "source_rows": 384,
+        "stage_at_review": "active",
+        "state": "historical_score_only"
+      },
+      {
+        "calendar": "cross-year",
+        "command_exit_code": 0,
+        "command_receipt_sha256": "4bdfaba8b8273defc7d48909393ee1d0503c1ae936ed02f71f8e46d97c1044ef",
+        "condition": "fixed_historical_scores_only",
+        "covered_seasons": [
+          {
+            "eligible_source_games": 306,
+            "scored": 0,
+            "season": "2018-19"
+          },
+          {
+            "eligible_source_games": 232,
+            "scored": 232,
+            "season": "2019-20"
+          },
+          {
+            "eligible_source_games": 306,
+            "scored": 306,
+            "season": "2020-21"
+          },
+          {
+            "eligible_source_games": 306,
+            "scored": 306,
+            "season": "2021-22"
+          },
+          {
+            "eligible_source_games": 306,
+            "scored": 306,
+            "season": "2022-23"
+          },
+          {
+            "eligible_source_games": 306,
+            "scored": 306,
+            "season": "2023-24"
+          },
+          {
+            "eligible_source_games": 306,
+            "scored": 306,
+            "season": "2024-25"
+          },
+          {
+            "eligible_source_games": 305,
+            "scored": 305,
+            "season": "2025-26"
+          }
+        ],
+        "differing_native_fields_against_original": 0,
+        "league": "ere",
+        "name_zh": "荷兰甲级联赛",
+        "native_result_sha256": "6b1a1da82e752bfefe7deeeed195f816e51a1dc6af8d34bcd00ced3b7c09e72e",
+        "registered_current": "2026-27",
+        "registered_previous_regular": "2025-26",
+        "scored_rows": 2067,
+        "scored_seasons": 7,
+        "source_rows": 2373,
+        "stage_at_review": "active",
+        "state": "historical_score_only"
+      },
+      {
+        "calendar": "calendar-year through 2025; separate first-half 2026 transition; subsequent cross-year",
+        "command_exit_code": 0,
+        "command_receipt_sha256": "94f820e4856f32a0f0b5e47f2fd13abed1bdc885e18cd9626fa969a7d4949ed6",
+        "condition": "fixed_historical_scores_only",
+        "covered_seasons": [
+          {
+            "eligible_source_games": 306,
+            "scored": 0,
+            "season": "2019"
+          },
+          {
+            "eligible_source_games": 306,
+            "scored": 306,
+            "season": "2020"
+          },
+          {
+            "eligible_source_games": 380,
+            "scored": 380,
+            "season": "2021"
+          },
+          {
+            "eligible_source_games": 306,
+            "scored": 306,
+            "season": "2022"
+          },
+          {
+            "eligible_source_games": 306,
+            "scored": 306,
+            "season": "2023"
+          },
+          {
+            "eligible_source_games": 380,
+            "scored": 380,
+            "season": "2024"
+          },
+          {
+            "eligible_source_games": 136,
+            "scored": 136,
+            "season": "2025"
+          }
+        ],
+        "differing_native_fields_against_original": 0,
+        "league": "jap",
+        "name_zh": "日本 J1",
+        "native_result_sha256": "7114b579c9df2336817a07e95a9129c5e642727099dcb2b2e04d5d2f20236b3d",
+        "registered_current": "2026-27",
+        "registered_previous_regular": "2025",
+        "scored_rows": 1814,
+        "scored_seasons": 6,
+        "source_rows": 2120,
+        "stage_at_review": "active regular season",
+        "state": "historical_score_only"
+      },
+      {
+        "calendar": "calendar-year",
+        "command_exit_code": 0,
+        "command_receipt_sha256": "f0fda2a1572fafa4a1cc3638cebfbd867d50beec3f8eb236d8df53e500a6f8e6",
+        "condition": "no_registered_center_history",
+        "covered_seasons": [],
+        "differing_native_fields_against_original": 0,
+        "league": "kor",
+        "name_zh": "韩国 K1",
+        "native_result_sha256": "53c08c7f1e2611061193727152695bdcdcebbdd656c3aacfcbd0be273ffc1c2e",
+        "registered_current": "2026",
+        "registered_previous_regular": "2025",
+        "scored_rows": 0,
+        "scored_seasons": 0,
+        "source_rows": 0,
+        "stage_at_review": "season-end and promotion/relegation phases separately registered",
+        "state": "no_pinned_history"
+      },
+      {
+        "calendar": "calendar-year through 2026; 2027 transition",
+        "command_exit_code": 0,
+        "command_receipt_sha256": "08b0e463657d9f5258906eba5e371ad8760fcc32456b79fd6c2379697745be64",
+        "condition": "fixed_historical_scores_only",
+        "covered_seasons": [
+          {
+            "eligible_source_games": 192,
+            "scored": 0,
+            "season": "2005"
+          },
+          {
+            "eligible_source_games": 192,
+            "scored": 192,
+            "season": "2006"
+          },
+          {
+            "eligible_source_games": 195,
+            "scored": 195,
+            "season": "2007"
+          },
+          {
+            "eligible_source_games": 210,
+            "scored": 210,
+            "season": "2008"
+          },
+          {
+            "eligible_source_games": 225,
+            "scored": 225,
+            "season": "2009"
+          },
+          {
+            "eligible_source_games": 240,
+            "scored": 240,
+            "season": "2010"
+          },
+          {
+            "eligible_source_games": 306,
+            "scored": 306,
+            "season": "2011"
+          },
+          {
+            "eligible_source_games": 323,
+            "scored": 323,
+            "season": "2012"
+          },
+          {
+            "eligible_source_games": 323,
+            "scored": 323,
+            "season": "2013"
+          },
+          {
+            "eligible_source_games": 323,
+            "scored": 323,
+            "season": "2014"
+          },
+          {
+            "eligible_source_games": 340,
+            "scored": 340,
+            "season": "2015"
+          },
+          {
+            "eligible_source_games": 340,
+            "scored": 340,
+            "season": "2016"
+          },
+          {
+            "eligible_source_games": 374,
+            "scored": 374,
+            "season": "2017"
+          },
+          {
+            "eligible_source_games": 391,
+            "scored": 391,
+            "season": "2018"
+          },
+          {
+            "eligible_source_games": 408,
+            "scored": 408,
+            "season": "2019"
+          },
+          {
+            "eligible_source_games": 255,
+            "scored": 255,
+            "season": "2020"
+          },
+          {
+            "eligible_source_games": 459,
+            "scored": 459,
+            "season": "2021"
+          },
+          {
+            "eligible_source_games": 476,
+            "scored": 476,
+            "season": "2022"
+          },
+          {
+            "eligible_source_games": 493,
+            "scored": 493,
+            "season": "2023"
+          },
+          {
+            "eligible_source_games": 493,
+            "scored": 493,
+            "season": "2024"
+          },
+          {
+            "eligible_source_games": 164,
+            "scored": 164,
+            "season": "2025"
+          }
+        ],
+        "differing_native_fields_against_original": 0,
+        "league": "mls",
+        "name_zh": "美国职业大联盟",
+        "native_result_sha256": "7f0c8104e1be05b7fb9787ef562bf382dcc49e7251fbf2dcb956e1c23da6c847",
+        "registered_current": "2026",
+        "registered_previous_regular": "2025",
+        "scored_rows": 6530,
+        "scored_seasons": 20,
+        "source_rows": 6722,
+        "stage_at_review": "postseason",
+        "state": "historical_score_only"
+      },
+      {
+        "calendar": "calendar-year",
+        "command_exit_code": 0,
+        "command_receipt_sha256": "508f6115357433291b0e10f3f3107cf327278ac9478e158653ebb792ac702bef",
+        "condition": "fixed_historical_scores_only",
+        "covered_seasons": [
+          {
+            "eligible_source_games": 240,
+            "scored": 0,
+            "season": "2023"
+          },
+          {
+            "eligible_source_games": 240,
+            "scored": 240,
+            "season": "2024"
+          },
+          {
+            "eligible_source_games": 44,
+            "scored": 44,
+            "season": "2025"
+          }
+        ],
+        "differing_native_fields_against_original": 0,
+        "league": "nor",
+        "name_zh": "挪威超级联赛",
+        "native_result_sha256": "e72e9fe6af0fca050ac6f22ad31ed850f2c53aafafee04ad9ca6c89ffe1a377f",
+        "registered_current": "2026",
+        "registered_previous_regular": "2025",
+        "scored_rows": 284,
+        "scored_seasons": 2,
+        "source_rows": 524,
+        "stage_at_review": "season end approaching",
+        "state": "historical_score_only"
+      },
+      {
+        "calendar": "cross-year",
+        "command_exit_code": 0,
+        "command_receipt_sha256": "ab044bd6d4828dc8bf15c76148858c3f710811f86e12ac2a64b2b55f31ad80d6",
+        "condition": "fixed_historical_scores_only",
+        "covered_seasons": [
+          {
+            "eligible_source_games": 306,
+            "scored": 0,
+            "season": "2018-19"
+          },
+          {
+            "eligible_source_games": 306,
+            "scored": 306,
+            "season": "2019-20"
+          },
+          {
+            "eligible_source_games": 306,
+            "scored": 306,
+            "season": "2020-21"
+          },
+          {
+            "eligible_source_games": 306,
+            "scored": 306,
+            "season": "2021-22"
+          },
+          {
+            "eligible_source_games": 306,
+            "scored": 306,
+            "season": "2022-23"
+          },
+          {
+            "eligible_source_games": 306,
+            "scored": 306,
+            "season": "2023-24"
+          },
+          {
+            "eligible_source_games": 306,
+            "scored": 306,
+            "season": "2024-25"
+          },
+          {
+            "eligible_source_games": 306,
+            "scored": 306,
+            "season": "2025-26"
+          }
+        ],
+        "differing_native_fields_against_original": 0,
+        "league": "por",
+        "name_zh": "葡萄牙超级联赛",
+        "native_result_sha256": "81e17cc8d75cf3df67806553fa1f36bd0376775f771e9b0959d51065baeccce5",
+        "registered_current": "2026-27",
+        "registered_previous_regular": "2025-26",
+        "scored_rows": 2142,
+        "scored_seasons": 7,
+        "source_rows": 2448,
+        "stage_at_review": "active",
+        "state": "historical_score_only"
+      },
+      {
+        "calendar": "cross-year",
+        "command_exit_code": 0,
+        "command_receipt_sha256": "c730de3dc82e829dddefd71aaef7f34dce10437d1545d588b66b6174761a660b",
+        "condition": "fixed_historical_scores_only",
+        "covered_seasons": [
+          {
+            "eligible_source_games": 198,
+            "scored": 0,
+            "season": "2018-19"
+          },
+          {
+            "eligible_source_games": 179,
+            "scored": 179,
+            "season": "2019-20"
+          },
+          {
+            "eligible_source_games": 198,
+            "scored": 198,
+            "season": "2020-21"
+          },
+          {
+            "eligible_source_games": 228,
+            "scored": 228,
+            "season": "2023-24"
+          },
+          {
+            "eligible_source_games": 228,
+            "scored": 228,
+            "season": "2024-25"
+          }
+        ],
+        "differing_native_fields_against_original": 0,
+        "league": "scop",
+        "name_zh": "苏格兰超级联赛",
+        "native_result_sha256": "cf44fd90fab2ca5b3cf3a0eaf90ebecf5d818505536cd02463ac58946561f216",
+        "registered_current": "2026-27",
+        "registered_previous_regular": "2025-26",
+        "scored_rows": 833,
+        "scored_seasons": 4,
+        "source_rows": 1031,
+        "stage_at_review": "active",
+        "state": "historical_score_only"
+      }
+    ],
+    "routine_coverage_receipts": 10,
+    "scope": "Historical score reproduction. The original source publication and receipt clocks are unknown for all 70 inputs.",
+    "source_fallbacks_to_local": 0,
+    "tests": {
+      "dedicated_ran": 31,
+      "errors": 0,
+      "failures": 0,
+      "operator_ran": 1,
+      "passed": 32,
+      "skipped": 0
+    },
+    "totals": {
+      "competitions_without_registered_history": [
+        "kor"
+      ],
+      "differing_native_scoring_fields": 0,
+      "eligible_source_games": 19314,
+      "input_seasons": 70,
+      "member_sha_or_length_mismatches": 0,
+      "public_bytes": 2207294,
+      "public_members": 70,
+      "registered_competitions": 11,
+      "scored_games": 16812,
+      "scored_games_with_original_model_fallback": 154,
+      "scored_seasons": 60,
+      "with_eligible_scores": 10
+    }
+  },
+  "evidence_finalized_at": "2026-12-02T15:35:15.627832+00:00",
+  "evidence_sha256": {
+    "issuer_ordinary_football_replay": "6cce57b5aea36bf87d1e2653d6d19e9b74b52928b99c6a7c2de3e035802bdc30",
+    "issuer_ordinary_read": "643634149fc21e421a55e308d7996697aba2d4bd205547964ae34cd8019adf9d",
+    "issuer_semantic_read": "aada5dd6cb56985fa359b773c12a972ebdcb78347130f7cc56e3357a3cec5b3e",
+    "producer_incremental_index": "48098586f53be705995ad94bfaa96c13ba3b04441c148221c06f2eaaab8bc496",
+    "registered_matrix": "ea03b3f3c2e398230e2b1b7ee2da9cd8928bc48efa29b8a48515296c5df06653",
+    "single_intake_and_ownership": "fcdaf21d2b85ef73a7f362c79900d4cdae40856eea49668a1338317ccbd83b3d",
+    "source_bounds": "b1aeaaa42e40848d905aaf78d9f8898e4a2b52fd7704a106c97159a301075fee",
+    "unavailable_sources": "e33af9c05ad9076a54a29bd8eff785cefaa67c047c5ce47470336a0791b95f6c",
+    "working_data_rights": "05096e09e59298f8df9d1f626c2c533fcb73634d3801f12cda32697ddf364cce",
+    "working_disposition": "3d1b430e53dcc814e0960f3b76b2f1dfe19f2643951ef7db4951366e32f1c2a5"
+  },
+  "format": "shared-sports-history-handoff-v1",
+  "incremental_evidence": {
+    "distinct_bytes": 111826,
+    "distinct_language_revision_keys": 301,
+    "distinct_members": 5,
+    "events_with_identical_prior_content": 9,
+    "independent_observation_events": 9,
+    "issuer_center_uploads": 0,
+    "nba_revision_index_rows": [
+      180,
+      205
+    ],
+    "new_match_rows": 0,
+    "new_metadata_uploaded_by_single_intake": 5,
+    "new_odds_rows": 0,
+    "original_sports_bodies_recopied": 0,
+    "overlap_with_two_intake_batches": 0,
+    "registered_intake_source_ownership": [
+      {
+        "manifest_sha256": "ff8fb2824997fc61b4d05a53c1737d087a1a7c37bb861fb483a22cbc76790daf",
+        "members": 834,
+        "peer_source_overlaps": 0,
+        "producer": "intake_project",
+        "source": "FotMob matchDetails"
+      },
+      {
+        "manifest_sha256": "9464315e93340c2a84209efd833b13ed7e6b26e4823c0ff2ef510a91bd7cc687",
+        "members": 154,
+        "peer_source_overlaps": 0,
+        "producer": "intake_project",
+        "source": "international results by year"
+      }
+    ],
+    "rights": "OpenFootball CC0-1.0, OpenLigaDB ODbL-1.0 and NBA source attribution CC-BY-SA-4.0 with pinned notices.",
+    "source_event_identity_clock_predecessor_and_version_differences": 0,
+    "source_events": {
+      "domestic_pinned_events_existing_unchanged": 16,
+      "domestic_revision_events_existing_unchanged": 5,
+      "openfootball_epl_new_observations": 5,
+      "openligadb_epl_new_http_receipts": 4
+    },
+    "unknown_native_clocks_preserved_on_compiled_members": 5
+  },
+  "local_disposition": {
+    "additional_anchors_removed_in_previous_round": 3,
+    "authoritative_previous_and_earlier": {
+      "check": "regular file status and registered length",
+      "earlier": 166,
+      "present": 189,
+      "previous": 23,
+      "registered_length_matches": 189,
+      "removed": 0
+    },
+    "authoritative_public_release_members_in_place": {
+      "current": 39,
+      "derivation_evidence": 1,
+      "earlier": 166,
+      "license_and_attribution_notice": 2,
+      "mixed_seasons": 1,
+      "previous": 23,
+      "unregistered_or_unresolved_competition": 475
+    },
+    "frozen_working_name_retention": "Five historical baseline and holdout readers bind the registered names. Their status was checked through metadata.",
+    "new_bytes_freed_this_round": 0,
+    "new_working_paths_removed_this_round": 0,
+    "registered_ordinary_working_paths": {
+      "absent_at_start_and_postcheck": 95,
+      "retained_current_name": 25,
+      "retained_registered_frozen_name": 5
+    },
+    "source_scope_count_categories": {
+      "base": {
+        "metadata_only": 26,
+        "public_raw": 10,
+        "restricted": 58
+      },
+      "supplement": {
+        "restricted": 24
+      }
+    },
+    "working_path_counts_by_registered_role": {
+      "domestic_revision_objects": {
+        "current/retained_current_name": 5
+      },
+      "epl_manifest_source_views": {
+        "current/retained_current_name": 14,
+        "older/absent_at_start_and_postcheck": 42,
+        "previous/absent_at_start_and_postcheck": 14
+      },
+      "epl_pinned_revision_cache": {
+        "current/retained_current_name": 1,
+        "older/absent_at_start_and_postcheck": 3,
+        "previous/absent_at_start_and_postcheck": 1
+      },
+      "five_league_research_history": {
+        "current/retained_current_name": 5,
+        "older/absent_at_start_and_postcheck": 35,
+        "previous/retained_registered_frozen_name": 5
+      }
+    }
+  },
+  "new_center_editions": [
+    {
+      "batch_id": 57,
+      "byte_count": 17716,
+      "checked_metadata": [
+        {
+          "bytes": 9246,
+          "member": "observations/openfootball/delta-through-20261202T145000Z.json",
+          "record_count": 5,
+          "sha256": "21f350edf6047a4fe486af44e8d1fe55cb89bc03849164560db0996faab08d1a"
+        },
+        {
+          "bytes": 8470,
+          "member": "observations/openligadb/delta-through-20261202T145000Z.json",
+          "record_count": 4,
+          "sha256": "cb0ec29a402159f247d9af9b89dee0e1c564761b3df8bece26588e53cbc7c911"
+        }
+      ],
+      "dataset_id": "peer-football-source-receipts-s2",
+      "file_count": 2,
+      "manifest_sha256": "bc77ac2b9f08229691e2ad535a2f3558ef6be03a22564054ca527e34354cc1c6",
+      "newly_sent_members": 2,
+      "producer_manifest_sha256": "778449c9b1e1b7159e00d05ce1a5c5bdf858d5926e43710c7bba344c1db2ba42",
+      "published_at": "2026-12-02T23:31:23.206919+08:00",
+      "version": "source-778449c9b1e1b7159e00"
+    },
+    {
+      "batch_id": 58,
+      "byte_count": 94110,
+      "checked_metadata": [
+        {
+          "bytes": 645,
+          "member": "nba/2020-26/attribution/counts.json",
+          "record_count": 1,
+          "sha256": "3a0298cb6b07e9db2097c864ec359ed910dc22785fabb7265c0acb60f7726c37"
+        },
+        {
+          "bytes": 51690,
+          "member": "nba/2020-26/attribution/revision-pins-public-identifiers.json",
+          "record_count": 205,
+          "sha256": "36bfd7a9f4dd28eed6092e9b5f8275828fa520a8aa63e25da11509b89941075c"
+        },
+        {
+          "bytes": 41775,
+          "member": "nba/2020-26/attribution/wikipedia-revisions.json",
+          "record_count": 180,
+          "sha256": "0ee7469f2f0126b9b9a4585abfbf8dbbaec5255f5b75b68b1f79575fc8d65568"
+        }
+      ],
+      "dataset_id": "peer-nba-modern-attribution-s2",
+      "file_count": 3,
+      "manifest_sha256": "40eb3d7874cf46dbd7ae9cbca9d9a17b85cc411f063fcde9e723e4f05f0225dc",
+      "newly_sent_members": 3,
+      "producer_manifest_sha256": "adac20c8ef5fd2d5013b3081eb17465ef767daa21b68a99ee1e2d5e889e71e81",
+      "published_at": "2026-12-02T23:31:42.868495+08:00",
+      "version": "source-adac20c8ef5fd2d5013b"
+    }
+  ],
+  "ordinary_readers": {
+    "intake_project": {
+      "all_member_hashes_and_lengths_match": true,
+      "full_bytes": 111826,
+      "full_members": 5,
+      "identity": "ordinary project reader",
+      "verified_at": "2026-12-02T15:33:17.704070+00:00"
+    },
+    "issuer_project": {
+      "all_member_hashes_and_lengths_match": true,
+      "byte_mismatches": 0,
+      "clock_mismatches": 0,
+      "full_bytes": 111826,
+      "full_members": 5,
+      "identity": "ordinary shared reader in issuing project",
+      "receipt_sha256": "643634149fc21e421a55e308d7996697aba2d4bd205547964ae34cd8019adf9d",
+      "verified_at": "2026-12-02T15:34:50.337184+00:00"
+    },
+    "shared_access": {
+      "all_member_hashes_and_lengths_match": true,
+      "full_bytes": 111826,
+      "full_members": 5,
+      "identity": "ordinary shared reader",
+      "verified_at": "2026-12-02T15:33:17.704070+00:00"
+    }
+  },
+  "other_default_replays": {
+    "english_premier_league": {
+      "archive_result_lag_assumption_hours": 24,
+      "bound_to_previous_ordinary_center_manifest": true,
+      "exit_code": 0,
+      "finish_utc": "2026-12-02T15:15:52.132438+00:00",
+      "ordered_ndjson_sha256": "388a4c1c0240308427ccbd1725305296c55cefc9299646c86634f714ba52514b",
+      "per_season": {
+        "2022-23": {
+          "matches_original_ordered_output": true,
+          "ordered_ndjson_sha256": "cfb68bdd33a9766d7e540f33950992625d6f7c58a619f79d7eea354f8e785955",
+          "rows": 373
+        },
+        "2023-24": {
+          "matches_original_ordered_output": true,
+          "ordered_ndjson_sha256": "56af949d67316fa0d114e19e99b24c6c29bbc61a441f2eed624d16a8f37f26ac",
+          "rows": 379
+        }
+      },
+      "rows": 752,
+      "sha256": "974941cd0fa216211699b85778794e722241aee3c0f3d8e3efe4751e19d0c9a3",
+      "source_flag_provided": false,
+      "start_utc": "2026-12-02T15:13:29.211308+00:00"
+    },
+    "nba_regular_season": {
+      "bound_to_previous_ordinary_center_manifest": true,
+      "exit_code": 0,
+      "finished_at": "2026-12-02T15:25:16.816484+00:00",
+      "ordered_ndjson_sha256": "add110181ad81b7d1c17b33bd7af1eecc420fdf75e72712be0538cd9d9f4604d",
+      "previous_original_and_center_outputs_match": true,
+      "scored": 6150,
+      "sha256": "b11dd83375ba11b5437ef232e9ace92400ce8075269e6c5cccdd6d1f72ac82b0",
+      "source_flag_provided": false,
+      "started_at": "2026-12-02T15:16:36.015888+00:00",
+      "warmup_rows": 1080
+    }
+  },
+  "scope": "Issuer public historical provenance and ordinary-reader football replay",
+  "task": "HIST-S2-20261202"
+}

@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "protected-first record stops immediately after the third field",
+    "eligible quoted fields, doubled quotes and embedded line breaks preserve exact bytes",
+    "unknown league stops before the remaining record",
+    "joined prices stop immediately after the first foreign-key field",
+    "invalid UTF-8 bytes after each boundary were never requested or decoded"
+  ],
+  "passed": 5,
+  "matched_production_games_prefix_sha256": "60fa00ad270c168265a5d5a71997878e2850bf962ae359de3e15b1dfb7fc74be",
+  "source_code_sha256": "eb56181f886143efbfc2a808b0e35d9018d53e3e8b7ffa6f587fce031d3d6312"
+}

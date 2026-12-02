@@ -1,0 +1,26 @@
+{
+  "batch": 57,
+  "dataset": "peer-football-source-receipts-s2",
+  "version": "source-778449c9b1e1b7159e00",
+  "manifest_sha256": "bc77ac2b9f08229691e2ad535a2f3558ef6be03a22564054ca527e34354cc1c6",
+  "overlapping_read_commands": true,
+  "same_member_verified": true,
+  "reads": [
+    {
+      "role": "alpha",
+      "started_utc": "2026-12-02T15:41:58.792894+00:00",
+      "finished_utc": "2026-12-02T15:42:02.649177+00:00",
+      "member": "observations/openfootball/delta-through-20261202T145000Z.json",
+      "bytes": 9246,
+      "sha256": "21f350edf6047a4fe486af44e8d1fe55cb89bc03849164560db0996faab08d1a"
+    },
+    {
+      "role": "public",
+      "started_utc": "2026-12-02T15:41:58.793128+00:00",
+      "finished_utc": "2026-12-02T15:42:02.608948+00:00",
+      "member": "observations/openfootball/delta-through-20261202T145000Z.json",
+      "bytes": 9246,
+      "sha256": "21f350edf6047a4fe486af44e8d1fe55cb89bc03849164560db0996faab08d1a"
+    }
+  ]
+}

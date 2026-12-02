@@ -1,0 +1,15 @@
+{
+  "path": "E2018.json",
+  "sha256": "9378c39b471a64be59afa7fb8ef9b6f912bfb563cab0a2a490afb778e4f981fb",
+  "bytes": 651427,
+  "copy_class": "research-replay-extraction",
+  "source_attributes_verified": [
+    "sha256",
+    "bytes",
+    "mtime_ns",
+    "mode"
+  ],
+  "registration_batch": 56,
+  "source_batch": 18,
+  "verified_utc": "2026-12-02T15:42:11.330618+00:00"
+}

@@ -19,6 +19,11 @@ SEASON_FILES = ("retention/candidate-files.jsonl.gz", 8096498,
                 "ca26654b1c3b52bc99f8547b6fb078352c675c50c621aea7c65cfbbf25629c08")
 DATED_FILES = ("retention/dated-sources-restoration.json.gz", 9394,
                "fdf5a7faca9b649d90f9d14bc5c525afea8c071c984fbdced45d0e3e4e118c41")
+BASKETBALL_REGISTRATION = (
+    "alpha-basketball-working-copy-retention", "20261202-old-workcopies-r1",
+    "1c2d77e2da7dc34136a432057317632ba29e31f98f92f3dee2ebab1d9fe51bf4",
+)
+BASKETBALL_FILES = "recovery/ordinary-season-files.json"
 
 
 def member(manifest, path):
@@ -52,18 +57,39 @@ def recovery_record(reader, path):
             release["receipt_id"], row["sha256"], row["bytes"], mode, row["mtime_ns"])
 
 
-def restore(reader, path, output):
+def basketball_record(reader, copy_class, path):
+    manifest = reader.manifest(*BASKETBALL_REGISTRATION)
+    raw = reader.read(manifest, [member(manifest, BASKETBALL_FILES)])[BASKETBALL_FILES]
+    index = json.loads(raw)
+    if index["format"] != "alpha-old-basketball-working-copy-restore-v1":
+        raise ValueError("Unknown basketball recovery registration")
+    matches = [row for row in index["files"]
+               if (row["working_copy_class"], row["relative_path"]) == (copy_class, path)]
+    if len(matches) != 1:
+        raise ValueError("No unique basketball working copy for this class and path")
+    row = matches[0]
+    pin = row["dataset_id"], row["version"], row["manifest_sha256"]
+    metadata = (pin, row["receipt_id"], row["sha256"], row["bytes"], row["mode"], row["mtime_ns"])
+    return row["path"], metadata
+
+
+def restore(reader, path, output, *, copy_class=None):
     output = Path(output)
     if os.path.lexists(output):
         raise FileExistsError(output)
-    pin, receipt, checksum, length, mode, mtime = recovery_record(reader, path)
+    if copy_class is None:
+        source_path = path
+        metadata = recovery_record(reader, path)
+    else:
+        source_path, metadata = basketball_record(reader, copy_class, path)
+    pin, receipt, checksum, length, mode, mtime = metadata
     manifest = reader.manifest(*pin)
-    row = member(manifest, path)
+    row = member(manifest, source_path)
     if (row["receipt_id"], row["sha256"], row["bytes"]) != (receipt, checksum, length):
         raise ValueError("Source registration and published receipt disagree")
     # Finish verification and apply the original metadata before making the name visible.
     with tempfile.NamedTemporaryFile(dir=output.parent) as stage:
-        body = reader.read(manifest, [row])[path]
+        body = reader.read(manifest, [row])[source_path]
         stage.write(body)
         stage.flush()
         os.fchmod(stage.fileno(), mode & 0o777)
@@ -80,10 +106,13 @@ def restore(reader, path, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--path", required=True, help="Original path relative to the sports archive")
+    parser.add_argument("--path", required=True, help="Original path relative to the sports archive or copy class")
+    parser.add_argument("--copy-class", choices=(
+        "research-replay-extraction", "delivery-replay-extraction", "discovery-probe-alias",
+    ), help="Select a retired basketball working copy by its class and relative path")
     parser.add_argument("--output", type=Path, required=True, help="New file in an existing directory")
     args = parser.parse_args()
-    print(json.dumps(restore(HistoryReader(), args.path, args.output)))
+    print(json.dumps(restore(HistoryReader(), args.path, args.output, copy_class=args.copy_class)))
 
 
 if __name__ == "__main__":

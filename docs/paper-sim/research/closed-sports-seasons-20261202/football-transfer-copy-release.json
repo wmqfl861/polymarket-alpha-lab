@@ -1,0 +1,26 @@
+{
+  "scope": "Newly generated transport blobs for these two batches only",
+  "batches": [
+    {
+      "batch_id": 47,
+      "manifest_sha256": "ff8fb2824997fc61b4d05a53c1737d087a1a7c37bb861fb483a22cbc76790daf",
+      "cold_read_completed_utc": "2026-12-02T15:08:32.524226+00:00",
+      "source_dataset": "alpha-fotmob-historical-match-reports",
+      "logical_bytes": 107185609,
+      "unlinked_paths": 834,
+      "released_allocated_bytes": 109600768
+    },
+    {
+      "batch_id": 52,
+      "manifest_sha256": "9464315e93340c2a84209efd833b13ed7e6b26e4823c0ff2ef510a91bd7cc687",
+      "cold_read_completed_utc": "2026-12-02T15:14:06.382801+00:00",
+      "source_dataset": "alpha-international-football-results-by-year",
+      "logical_bytes": 3617626,
+      "unlinked_paths": 154,
+      "released_allocated_bytes": 3981312
+    }
+  ],
+  "confirmed_objects_before_release": 988,
+  "status": "completed",
+  "completed_utc": "2026-12-02T15:51:24.495029+00:00"
+}

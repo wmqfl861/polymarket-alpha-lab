@@ -1,0 +1,226 @@
+{
+  "competition_counts": {
+    "distinct_checked": 17,
+    "parallel_assignments": 6,
+    "with_scores": 16,
+    "without_fixed_history": [
+      "韩国 K1"
+    ]
+  },
+  "format": "shared-historical-coverage-supplement-v1",
+  "groups": {
+    "english_premier_league_default": {
+      "competitions": 1,
+      "covered_seasons": 2,
+      "ordered_rows": 752
+    },
+    "four_single_season_comparisons": {
+      "competition_overlap_with_registered_eleven": 0,
+      "competitions": 4,
+      "eligible_matches": 1372,
+      "scored_rows": 1349,
+      "season": "2023-24"
+    },
+    "nba_default": {
+      "competitions": 1,
+      "public_finals": 7230,
+      "scored_at_24h": 6150,
+      "warmup_rows": 1080
+    },
+    "registered_eleven": {
+      "competitions": 11,
+      "eligible_matches": 19314,
+      "input_seasons": 70,
+      "scored_rows": 16812,
+      "with_scores": 10
+    }
+  },
+  "issuer_acknowledgement": {
+    "accepted_declared_bytes": 31245,
+    "accepted_digest": "c1f6ea1ad9984c10f1a0b83c96fecf8e09b1044d5bb9b421a44e5b39c556a950",
+    "conflict_reported": false,
+    "observed_at_utc": "2026-12-02T15:44:30Z",
+    "subject": "最终摘要与既有文件 SHA-256",
+    "verification": "既有项目会话明确复述完整 SHA、字节数并签收。"
+  },
+  "issuer_final_sha256": "9c0ae3eab1a879a6b3337d89544713810373212a4da21ae42f83a582f01419f6",
+  "leagues": [
+    {
+      "covered_seasons": 7,
+      "eligible_matches": 1077,
+      "group": "registered_eleven",
+      "name_zh": "澳大利亚 A 联赛",
+      "receipt_sha256": "5ecd8dc4b37277a2168550e45fbbb2f0f3ff504bbcefc42b2be55d969d1c3208",
+      "registry_code": "aus",
+      "scope": "固定公共历史比分，覆盖登记赛季",
+      "scored_rows": 942
+    },
+    {
+      "covered_seasons": 5,
+      "eligible_matches": 1218,
+      "group": "registered_eleven",
+      "name_zh": "比利时甲级联赛",
+      "receipt_sha256": "5584c118b1e6004cdab26aeb7c296b1b2265fc1199ac01b4c8e6054681087edf",
+      "registry_code": "bel1",
+      "scope": "固定公共历史比分，覆盖登记赛季",
+      "scored_rows": 977
+    },
+    {
+      "covered_seasons": 4,
+      "eligible_matches": 1417,
+      "group": "registered_eleven",
+      "name_zh": "巴西甲级联赛",
+      "receipt_sha256": "caedb289b96b92da9cca4a79f2325910ffdd386453138be1022794016e7eaa69",
+      "registry_code": "bra",
+      "scope": "固定公共历史比分，覆盖登记赛季",
+      "scored_rows": 1031
+    },
+    {
+      "covered_seasons": 2,
+      "eligible_matches": 384,
+      "group": "registered_eleven",
+      "name_zh": "丹麦超级联赛",
+      "receipt_sha256": "f0fda2a1572fafa4a1cc3638cebfbd867d50beec3f8eb236d8df53e500a6f8e6",
+      "registry_code": "den",
+      "scope": "固定公共历史比分，覆盖登记赛季",
+      "scored_rows": 192
+    },
+    {
+      "covered_seasons": 8,
+      "eligible_matches": 2373,
+      "group": "registered_eleven",
+      "name_zh": "荷兰甲级联赛",
+      "receipt_sha256": "4bdfaba8b8273defc7d48909393ee1d0503c1ae936ed02f71f8e46d97c1044ef",
+      "registry_code": "ere",
+      "scope": "固定公共历史比分，覆盖登记赛季",
+      "scored_rows": 2067
+    },
+    {
+      "covered_seasons": 7,
+      "eligible_matches": 2120,
+      "group": "registered_eleven",
+      "name_zh": "日本 J1",
+      "receipt_sha256": "94f820e4856f32a0f0b5e47f2fd13abed1bdc885e18cd9626fa969a7d4949ed6",
+      "registry_code": "jap",
+      "scope": "固定公共历史比分，覆盖登记赛季",
+      "scored_rows": 1814
+    },
+    {
+      "covered_seasons": 0,
+      "eligible_matches": 0,
+      "group": "registered_eleven",
+      "name_zh": "韩国 K1",
+      "receipt_sha256": "f0fda2a1572fafa4a1cc3638cebfbd867d50beec3f8eb236d8df53e500a6f8e6",
+      "registry_code": "kor",
+      "scope": "正常命令退出，缺少已固定的历史赛季",
+      "scored_rows": 0
+    },
+    {
+      "covered_seasons": 21,
+      "eligible_matches": 6722,
+      "group": "registered_eleven",
+      "name_zh": "美国职业大联盟",
+      "receipt_sha256": "08b0e463657d9f5258906eba5e371ad8760fcc32456b79fd6c2379697745be64",
+      "registry_code": "mls",
+      "scope": "固定公共历史比分，覆盖登记赛季",
+      "scored_rows": 6530
+    },
+    {
+      "covered_seasons": 3,
+      "eligible_matches": 524,
+      "group": "registered_eleven",
+      "name_zh": "挪威超级联赛",
+      "receipt_sha256": "508f6115357433291b0e10f3f3107cf327278ac9478e158653ebb792ac702bef",
+      "registry_code": "nor",
+      "scope": "固定公共历史比分，覆盖登记赛季",
+      "scored_rows": 284
+    },
+    {
+      "covered_seasons": 8,
+      "eligible_matches": 2448,
+      "group": "registered_eleven",
+      "name_zh": "葡萄牙超级联赛",
+      "receipt_sha256": "ab044bd6d4828dc8bf15c76148858c3f710811f86e12ac2a64b2b55f31ad80d6",
+      "registry_code": "por",
+      "scope": "固定公共历史比分，覆盖登记赛季",
+      "scored_rows": 2142
+    },
+    {
+      "covered_seasons": 5,
+      "eligible_matches": 1031,
+      "group": "registered_eleven",
+      "name_zh": "苏格兰超级联赛",
+      "receipt_sha256": "c730de3dc82e829dddefd71aaef7f34dce10437d1545d588b66b6174761a660b",
+      "registry_code": "sco",
+      "scope": "固定公共历史比分，覆盖登记赛季",
+      "scored_rows": 833
+    },
+    {
+      "eligible_matches": 380,
+      "group": "four_single_season_comparisons",
+      "name_zh": "西班牙甲级联赛",
+      "ordered_output_differences": 0,
+      "receipt_sha256": "c09ea99e4811e4cf740588d587a090ebd292b60b501ff4d77e102ef0c2e8e21b",
+      "registry_code": "es",
+      "scope": "仅 2023-24 赛季，中心默认输入对照固定 Git 原件，有序评分逐行一致",
+      "scored_rows": 375,
+      "season": "2023-24"
+    },
+    {
+      "eligible_matches": 380,
+      "group": "four_single_season_comparisons",
+      "name_zh": "意大利甲级联赛",
+      "ordered_output_differences": 0,
+      "receipt_sha256": "567bee0de2f494d80dd82bb4f76f8f46fecc212e523e985311855d1f17f8b510",
+      "registry_code": "it",
+      "scope": "仅 2023-24 赛季，中心默认输入对照固定 Git 原件，有序评分逐行一致",
+      "scored_rows": 373,
+      "season": "2023-24"
+    },
+    {
+      "eligible_matches": 306,
+      "group": "four_single_season_comparisons",
+      "name_zh": "德国甲级联赛",
+      "ordered_output_differences": 0,
+      "receipt_sha256": "2fe78a09ad3bd6f29eaf8568e9894e4c5bd17de7af46b717d4dba89b554e7852",
+      "registry_code": "de",
+      "scope": "仅 2023-24 赛季，中心默认输入对照固定 Git 原件，有序评分逐行一致",
+      "scored_rows": 299,
+      "season": "2023-24"
+    },
+    {
+      "eligible_matches": 306,
+      "group": "four_single_season_comparisons",
+      "name_zh": "法国甲级联赛",
+      "ordered_output_differences": 0,
+      "receipt_sha256": "8cdc63fdb495e66468b01902e3956461a155d17a7f986363827e6ed57d128d4b",
+      "registry_code": "fr",
+      "scope": "仅 2023-24 赛季，中心默认输入对照固定 Git 原件，有序评分逐行一致",
+      "scored_rows": 302,
+      "season": "2023-24"
+    },
+    {
+      "covered_seasons": 2,
+      "group": "english_premier_league_default",
+      "name_zh": "英格兰超级联赛",
+      "receipt_sha256": "974941cd0fa216211699b85778794e722241aee3c0f3d8e3efe4751e19d0c9a3",
+      "registry_code": "en",
+      "scope": "2022-23 与 2023-24 两季的默认回放有序评分，分别 373 与 379 行，均与来源基准一致",
+      "scored_rows": 752
+    },
+    {
+      "group": "nba_default",
+      "name_zh": "美国职业篮球联赛常规赛",
+      "public_finals": 7230,
+      "receipt_sha256": "b11dd83375ba11b5437ef232e9ace92400ce8075269e6c5cccdd6d1f72ac82b0",
+      "registry_code": "nba",
+      "scope": "24 小时结果滞后设定下的公开终场结果；预热 1,080 行，默认评分 6,150 行",
+      "scored_rows": 6150,
+      "warmup_rows": 1080
+    }
+  ],
+  "parallel_evidence_sha256": "c5fbfa1747d52f3e72ad0da2b941b78e7d2700795fb59ce567316eef4e67e427",
+  "parent_receipt_sha256": "c1f6ea1ad9984c10f1a0b83c96fecf8e09b1044d5bb9b421a44e5b39c556a950",
+  "scope_explanation_zh": "11 个联赛使用专用登记入口及其对应的固定赛季。西甲、意甲、德甲、法甲分别只对照 2023-24 一个赛季，四者与前 11 个登记联赛的交集为零。英超另核两季有序输出，NBA 另核常规赛公开终场及预热后的评分。场数按各组既有条件分别登记。",
+  "task": "HIST-S2-20261202"
+}
