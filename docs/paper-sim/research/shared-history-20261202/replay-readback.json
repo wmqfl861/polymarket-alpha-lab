@@ -2,6 +2,20 @@
   "alpha": {
     "dataset": "alpha-football-data-history",
     "entrypoint": "python -m tools.historical_replay.epl_scores",
+    "european_basketball": {
+      "dataset_id": "alpha-repository-official-basketball",
+      "eurocup_including_warmup": 1314,
+      "eurocup_scored": 1128,
+      "euroleague_including_warmup": 2128,
+      "euroleague_scored": 1868,
+      "manifest_sha256": "e6c70b195e6bbf95ce50f6ea3609fc88d0ac8c28ad84a895d09c65c351494840",
+      "output_bytes_equal": true,
+      "output_sha256": "de9410bfee742833dffef78358a46c361fbb8ad7b3e7906b03897d8ab5b03e4e",
+      "source_bytes": 8729359,
+      "source_season_files": 14,
+      "through_season_key": 2024,
+      "version": "20261201T234000Z-r3"
+    },
     "manifest_sha256": "5ac3385f9bac11584eae72a71b1a2c9e23aa22cb8e69d19457282da1ea8e8a46",
     "predictions": 1140,
     "predictions_bytes_equal": true,
@@ -10,6 +24,15 @@
     "result_json_equal": true,
     "result_numeric_leaves": 228,
     "seasons_read": 5,
+    "seven_league_comparison": {
+      "dataset_id": "alpha-repository-sports-history",
+      "manifest_sha256": "bd70e500881e131def06e7541de64e84c8c6fe13f531e29919aeb3ed4c0106d0",
+      "summary_bytes_equal": true,
+      "summary_sha256": "cbed42762971f55bcdbd4a44a4c022808b83540006632c59a726247423573388",
+      "totals_fixtures": 370,
+      "version": "20261201T234000Z-r3",
+      "winner_fixtures": 369
+    },
     "version": "20261201T234000Z-r2"
   },
   "peer": {
@@ -19,22 +42,28 @@
     "manifest_sha256": "8e9877b48ca004697f21c466478f446d79560a8f775ea011bdf3c829c471deed",
     "results": [
       {
+        "b0_score": 73.75610460070185,
         "center_rows": 373,
         "center_rows_sha256": "9f1ee3096ee371e7f0cde0fc2de68732b914b3f2036be820a56e0dcf3b9ee3b0",
         "different_rows": 0,
         "exit_code": 0,
         "git_direct_exit_code": 0,
+        "model_score": 75.28748416967957,
         "rows_byte_identical": true,
-        "scoring_season": "2022-23"
+        "scoring_season": "2022-23",
+        "verified_cutoff_n": 0
       },
       {
+        "b0_score": 73.32686980609418,
         "center_rows": 380,
         "center_rows_sha256": "d9c036b10df4d4091f3a5caec0efd88f66cf3a6440a71899a54c14a3bd13e697",
         "different_rows": 0,
         "exit_code": 0,
         "git_direct_exit_code": 0,
+        "model_score": 75.75065183551227,
         "rows_byte_identical": true,
-        "scoring_season": "2023-24"
+        "scoring_season": "2023-24",
+        "verified_cutoff_n": 0
       }
     ],
     "scored_rows": 753,

@@ -57,3 +57,35 @@ def test_only_installed_scope_controls_view_and_center_cutoff_is_explicit():
         read_request({"op": "read", "dataset_id": "test-history", "version": "r1",
                       "paths": ["not-found'"]}, "shared", query)
     assert "not-found'" not in queries[-1]
+
+
+def test_large_object_is_read_in_order_and_withheld_on_bad_final_chunk(monkeypatch):
+    from io import BytesIO
+    from tools.historical_replay import shared_history_reader
+
+    monkeypatch.setattr(shared_history_reader, "CHUNK_SIZE", 4)
+    reader = HistoryReader()
+    raw, manifest = publication()
+    member = manifest["files"][0]
+    corrupt = False
+    offsets = []
+
+    def get(op, **fields):
+        assert op == "range"
+        assert fields["as_of"] == "2026-12-01T23:30:00Z"
+        offset, length = fields["offset"], fields["length"]
+        offsets.append(offset)
+        part = raw[offset:offset+length]
+        if corrupt and offset:
+            part = bytes(length)
+        return {"body_b64": base64.b64encode(part), "path": member["path"], "bytes": member["bytes"],
+                "sha256": member["sha256"], "byte_offset": offset}
+
+    monkeypatch.setattr(reader, "request", get)
+    assert reader.read(manifest, [member], as_of="2026-12-01T23:30:00Z")[member["path"]] == raw
+    assert offsets == list(range(0, len(raw), 4))
+    corrupt = True
+    target = BytesIO()
+    with pytest.raises(ValueError, match="differs"):
+        reader.copy_large(manifest, member, target, as_of="2026-12-01T23:30:00Z")
+    assert target.getvalue() == b""

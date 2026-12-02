@@ -22,7 +22,9 @@ def read_request(request, scope, run_sql):
     allowed = {"op", "as_of"} if op == "list" else {"op", "dataset_id", "version", "as_of"}
     if op == "read":
         allowed.add("paths")
-    if op not in {"list", "manifest", "read"} or set(request) - allowed:
+    if op == "range":
+        allowed.update(("path", "offset", "length"))
+    if op not in {"list", "manifest", "read", "range"} or set(request) - allowed:
         raise ValueError("unknown history operation or field")
     predicates = []
     if "as_of" in request:
@@ -37,6 +39,14 @@ def read_request(request, scope, run_sql):
         columns = "batch_id,dataset_id,version,source,publisher,audience,manifest_sha256,file_count,byte_count,published_at"
     elif op == "manifest":
         columns = "manifest_sha256,translate(encode(manifest_bytes,'base64'),chr(10),'') AS manifest_b64,published_at"
+    elif op == "range":
+        offset, length = request["offset"], request["length"]
+        if type(offset) is not int or type(length) is not int or not 0 <= offset < (1 << 30) or not 1 <= length <= (4 << 20):
+            raise ValueError("invalid byte range")
+        predicates += [f"path = {_text(request['path'])}", f"byte_length >= {offset + length}"]
+        table = view + "_raw"
+        columns = (f"path,sha256,byte_length AS bytes,{offset} AS byte_offset,"
+                   f"translate(encode(substring(body FROM {offset + 1} FOR {length}),'base64'),chr(10),'') AS body_b64")
     else:
         paths = request["paths"]
         if not isinstance(paths, list) or not 0 < len(paths) <= 128 or len(set(paths)) != len(paths):
@@ -46,6 +56,10 @@ def read_request(request, scope, run_sql):
         columns = ("path,sha256,byte_length AS bytes,receipt_id,source_published_at,publisher_received_at,"
                    "center_received_at,published_at,translate(encode(body,'base64'),chr(10),'') AS body_b64")
     where = " WHERE " + " AND ".join(predicates) if predicates else ""
+    if op == "read":
+        # A caller bypassing the Python batcher still cannot request unbounded raw bytes.
+        size_check = f"(SELECT coalesce(sum(byte_length),0) FROM {view}_files{where}) <= {32 << 20}"
+        where += " AND " + size_check
     order = " ORDER BY path" if op == "read" else " ORDER BY batch_id"
     query = (f"BEGIN TRANSACTION READ ONLY; SET LOCAL statement_timeout='150s'; "
              f"SELECT row_to_json(q) FROM (SELECT {columns} FROM {table}{where}{order}) q; COMMIT;")
@@ -55,5 +69,9 @@ def read_request(request, scope, run_sql):
             raise LookupError("publication unavailable at this scope and cutoff")
         return rows[0]
     if op == "read" and {r["path"] for r in rows} != set(paths):
-        raise LookupError("one or more requested objects are unavailable at this cutoff")
+        raise LookupError("requested objects are unavailable or exceed the batch byte limit; use a smaller group or range")
+    if op == "range":
+        if len(rows) != 1:
+            raise LookupError("requested archive range unavailable")
+        return rows[0]
     return {"entries": rows}

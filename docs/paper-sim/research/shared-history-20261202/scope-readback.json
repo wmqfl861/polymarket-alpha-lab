@@ -1,0 +1,131 @@
+{
+  "format": "shared-history-scoped-readback-v1",
+  "large_original": {
+    "bytes": 4367815,
+    "checks": [
+      "all_ranges_same_version",
+      "original_length",
+      "original_sha256"
+    ],
+    "dataset": "alpha-legacy-archived-xg-and-ratings",
+    "sha256": "27a418db142c3786a46143839cec10ff257dfe53a04a4c051d91c4292270c5bc",
+    "version": "20261201T234000Z-r2"
+  },
+  "peer_originated_public_read": {
+    "manifest_members": 76,
+    "manifest_sha256": "8e9877b48ca004697f21c466478f446d79560a8f775ea011bdf3c829c471deed",
+    "published_at": "2026-12-02T07:55:28.624857+08:00",
+    "returned": [
+      {
+        "bytes": 116149,
+        "matches": 380,
+        "path": "2022-23/en.1.json",
+        "sha256": "8d09f0f9846981626cdfec48903e1f21e7c79aabe6f92535c9e092e8e79b808b"
+      },
+      {
+        "bytes": 116669,
+        "matches": 380,
+        "path": "2023-24/en.1.json",
+        "sha256": "03e13eafbf78dfe00d7e89dd3bf6643986eb6e8fd86c7664aeb8c5bc0bed88d0"
+      }
+    ],
+    "verified_utc": "2026-12-02T01:18:47.382314+00:00"
+  },
+  "peer_private": {
+    "bytes": 79729,
+    "checked_at_utc": "2026-12-02T01:10:59.043165+00:00",
+    "dataset_id": "peer-owned-evaluation-history",
+    "files": 5,
+    "manifest_sha256": "c3fd91ff69eeb584ada91adfcd8aeac069aff636c3f7b97d82e5fe15cca86a22",
+    "results": [
+      {
+        "manifest_returned": false,
+        "readable_body_count": 0,
+        "requested_member_count": 5,
+        "scope": "shared",
+        "visible_in_list": false
+      },
+      {
+        "manifest_returned": false,
+        "readable_body_count": 0,
+        "requested_member_count": 5,
+        "scope": "alpha",
+        "visible_in_list": false
+      },
+      {
+        "manifest_returned": true,
+        "readable_body_count": 5,
+        "requested_member_count": 5,
+        "scope": "peer",
+        "visible_in_list": true
+      }
+    ],
+    "version": "release-acbfb0655687d7fd9a"
+  },
+  "public_manifests": [
+    {
+      "dataset_id": "peer-nba-modern-adjudicated",
+      "manifest_sha256": "41618f6c63e7b9192329f195c78712311117e8b3ab675ecfe5d89b22215a595e",
+      "members": 9,
+      "version": "source-eb703fac521c7d4e9efc"
+    },
+    {
+      "dataset_id": "peer-openfootball-eleven-europe",
+      "manifest_sha256": "d08c3f525156815f89c6e960a04285419cba51a2dd0e01014c52fa9753926055",
+      "members": 26,
+      "version": "source-a50a53548ac23adc675d"
+    },
+    {
+      "dataset_id": "peer-openfootball-eleven-football-json",
+      "manifest_sha256": "3fb71640910f1a5e3b03e762f7ce8d4225af64e67eca8459ebafc7b07f3b3b18",
+      "members": 9,
+      "version": "source-8d66101a2f0c9aee7879"
+    },
+    {
+      "dataset_id": "peer-openfootball-eleven-world",
+      "manifest_sha256": "4147fd09d9dbb6f51aee926ab97893f0277a9b84409354617bd42d115a61d7b4",
+      "members": 35,
+      "version": "source-b9439d3030fbe5b18c15"
+    },
+    {
+      "dataset_id": "peer-openfootball-native-europe",
+      "manifest_sha256": "76781a6f9774923271dc2efd7c2ecb98857916231bcfde9e4cd2a15cdf221aa1",
+      "members": 183,
+      "version": "source-fa545c71fb66f3bfab89"
+    },
+    {
+      "dataset_id": "peer-openfootball-native-football-json",
+      "manifest_sha256": "9b0e06aa69a649f6037376bfb0d8a67749761a7096a99340fe4225d96ef787c5",
+      "members": 206,
+      "version": "source-f3c8128ba5ff0253fa84"
+    },
+    {
+      "dataset_id": "peer-openfootball-native-world",
+      "manifest_sha256": "bb6f281d9d81fae5b26aa5a0342313cec10dd3e4452c668926a270eb29a1b2b4",
+      "members": 135,
+      "version": "source-f1c38ba8c3a58de77068"
+    },
+    {
+      "dataset_id": "peer-openligadb-epl",
+      "manifest_sha256": "77782a4113a8d07c864593a22f6653c918233a18554bdfdeb3e89005e155c55c",
+      "members": 28,
+      "version": "source-00576d64d99491634fdd"
+    },
+    {
+      "dataset_id": "peer-history-metadata-index",
+      "derived_index_bytes": 8238,
+      "manifest_sha256": "a1dee040e703f36bb9642b09e94722ff9e017073f9901728961f5cb565465b4e",
+      "members": 1,
+      "raw_sports_bodies": 0,
+      "verified_count_only_layers": 26,
+      "version": "snapshot-50704052aeee411b77ea"
+    },
+    {
+      "dataset_id": "peer-openfootball-history",
+      "manifest_sha256": "8e9877b48ca004697f21c466478f446d79560a8f775ea011bdf3c829c471deed",
+      "members": 76,
+      "version": "git-e6744429ee39-65dabb82a8e4"
+    }
+  ],
+  "public_manifests_all_verified": 10
+}
