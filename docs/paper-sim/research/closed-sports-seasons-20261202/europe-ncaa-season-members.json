@@ -1,0 +1,745 @@
+{
+  "version": "20261202-eligible-seasons-r1",
+  "catalogs": [
+    {
+      "dataset_id": "alpha-europe-basketball-archived-seasons",
+      "publisher": "polymarket-alpha-lab",
+      "source": "Alpha pre-2025/26 BCL and VTB season-specific retained source files",
+      "audience": "alpha",
+      "rights_basis": "Owner-directed center archive limited to Alpha. Original receipts and batch boundaries are preserved. Peer project has no readership of this dataset.",
+      "version": "20261202-eligible-seasons-r1",
+      "manifest": "manifests/alpha-europe-basketball-archived-seasons/20261202-eligible-seasons-r1.json",
+      "manifest_sha256": "ec2d53822f11a50283269c20343bb2eb7e2fa8f1ec11849723646150a531f33f",
+      "files": 21,
+      "distinct_blobs": 21,
+      "distinct_bytes": 4805366
+    },
+    {
+      "dataset_id": "alpha-ncaa-archived-schedules",
+      "publisher": "polymarket-alpha-lab",
+      "source": "Alpha 2024/25 season-addressed NCAA public schedule projections and local source registrations",
+      "audience": "alpha",
+      "rights_basis": "Owner-directed center archive limited to Alpha. Original receipts and batch boundaries are preserved. Peer project has no readership of this dataset.",
+      "version": "20261202-eligible-seasons-r1",
+      "manifest": "manifests/alpha-ncaa-archived-schedules/20261202-eligible-seasons-r1.json",
+      "manifest_sha256": "71854333cf29467cb90555bc24ff4246c2bfcd9a558ef7d1fe5fddd5a7db557d",
+      "files": 5,
+      "distinct_blobs": 5,
+      "distinct_bytes": 346710
+    }
+  ],
+  "existing": [
+    {
+      "league": "EuroLeague",
+      "season": "2018/19",
+      "path": "europe-basketball/E2018.json",
+      "sha256": "9378c39b471a64be59afa7fb8ef9b6f912bfb563cab0a2a490afb778e4f981fb",
+      "bytes": 651427,
+      "previous_publications": [
+        {
+          "batch_id": 18,
+          "dataset_id": "alpha-repository-official-basketball",
+          "version": "20261201T234000Z-r3",
+          "path": "europe-basketball/E2018.json",
+          "receipt_id": "git/basketball-input/27ee8d52dfed857acb4c6b75c936c7f1e625b21a88f6a0acadffeb90074d3224/9378c39b471a64be59afa7fb8ef9b6f912bfb563cab0a2a490afb778e4f981fb"
+        }
+      ]
+    },
+    {
+      "league": "EuroLeague",
+      "season": "2019/20",
+      "path": "europe-basketball/E2019.json",
+      "sha256": "a9f5ccc8ddfd2ab58c0ad29be8da4dc99a82dd8c49d2d861016daee60820e4ea",
+      "bytes": 672009,
+      "previous_publications": [
+        {
+          "batch_id": 18,
+          "dataset_id": "alpha-repository-official-basketball",
+          "version": "20261201T234000Z-r3",
+          "path": "europe-basketball/E2019.json",
+          "receipt_id": "git/basketball-input/73001299b6b53259393faedaffb6e03783600cfeeb37b3168df66e74a02eff20/a9f5ccc8ddfd2ab58c0ad29be8da4dc99a82dd8c49d2d861016daee60820e4ea"
+        }
+      ]
+    },
+    {
+      "league": "EuroLeague",
+      "season": "2020/21",
+      "path": "europe-basketball/E2020.json",
+      "sha256": "12d18a66d5e93f6a47354b90de9efdb74f2f0292f64cbc22c0fada8880e2b3da",
+      "bytes": 831405,
+      "previous_publications": [
+        {
+          "batch_id": 18,
+          "dataset_id": "alpha-repository-official-basketball",
+          "version": "20261201T234000Z-r3",
+          "path": "europe-basketball/E2020.json",
+          "receipt_id": "git/basketball-input/cb4aa380cc058bf8b15964ed3b1ecd519b461abbd4e1272dbd9b273d98daa4d2/12d18a66d5e93f6a47354b90de9efdb74f2f0292f64cbc22c0fada8880e2b3da"
+        }
+      ]
+    },
+    {
+      "league": "EuroLeague",
+      "season": "2021/22",
+      "path": "europe-basketball/E2021.json",
+      "sha256": "68f710cf5ff39c745411b1d2f9187e0d73988456a034ff40cf73e5c30944b146",
+      "bytes": 813156,
+      "previous_publications": [
+        {
+          "batch_id": 18,
+          "dataset_id": "alpha-repository-official-basketball",
+          "version": "20261201T234000Z-r3",
+          "path": "europe-basketball/E2021.json",
+          "receipt_id": "git/basketball-input/28dda172bf045368d280951ecde5958058bb2e5398a2a878630f293f152055b4/68f710cf5ff39c745411b1d2f9187e0d73988456a034ff40cf73e5c30944b146"
+        }
+      ]
+    },
+    {
+      "league": "EuroLeague",
+      "season": "2022/23",
+      "path": "europe-basketball/E2022.json",
+      "sha256": "19dd895f249c852c674882be1ce2c1079b1122a7d0bf7767994a8818544f485e",
+      "bytes": 821403,
+      "previous_publications": [
+        {
+          "batch_id": 18,
+          "dataset_id": "alpha-repository-official-basketball",
+          "version": "20261201T234000Z-r3",
+          "path": "europe-basketball/E2022.json",
+          "receipt_id": "git/basketball-input/f32b5fe105ebb85d7670ab4217938fa34f482296edfc6c411ea98ca04b2a188d/19dd895f249c852c674882be1ce2c1079b1122a7d0bf7767994a8818544f485e"
+        }
+      ]
+    },
+    {
+      "league": "EuroLeague",
+      "season": "2023/24",
+      "path": "europe-basketball/E2023.json",
+      "sha256": "0ec2583e32408e2ae4bc407caf76644d209d45634d5e621882d7bed69e0d8fff",
+      "bytes": 833212,
+      "previous_publications": [
+        {
+          "batch_id": 18,
+          "dataset_id": "alpha-repository-official-basketball",
+          "version": "20261201T234000Z-r3",
+          "path": "europe-basketball/E2023.json",
+          "receipt_id": "git/basketball-input/871e9ec1676e87e48f4800412609ad5b64f5eb3f91b38e986e4bbcea44560f8d/0ec2583e32408e2ae4bc407caf76644d209d45634d5e621882d7bed69e0d8fff"
+        }
+      ]
+    },
+    {
+      "league": "EuroLeague",
+      "season": "2024/25",
+      "path": "europe-basketball/E2024.json",
+      "sha256": "2ffb03caaee2a2505cf5f46c296a433b4ded645fb1ee284d6b6e6656a3d279fd",
+      "bytes": 828412,
+      "previous_publications": [
+        {
+          "batch_id": 18,
+          "dataset_id": "alpha-repository-official-basketball",
+          "version": "20261201T234000Z-r3",
+          "path": "europe-basketball/E2024.json",
+          "receipt_id": "git/basketball-input/ade105438f0923fa4b2030446662bd67395b70764033ce4dc530df700d52e44f/2ffb03caaee2a2505cf5f46c296a433b4ded645fb1ee284d6b6e6656a3d279fd"
+        }
+      ]
+    },
+    {
+      "league": "EuroCup",
+      "season": "2018/19",
+      "path": "europe-basketball/U2018.json",
+      "sha256": "d4305b3dc36747a13242df021721133c98d8a0cca575209bfecbafea06041d65",
+      "bytes": 471184,
+      "previous_publications": [
+        {
+          "batch_id": 18,
+          "dataset_id": "alpha-repository-official-basketball",
+          "version": "20261201T234000Z-r3",
+          "path": "europe-basketball/U2018.json",
+          "receipt_id": "git/basketball-input/03e71979807e3bf35d9b98e23a2f8234cf5f54e17808ddfc1a65876c7d7ba4f4/d4305b3dc36747a13242df021721133c98d8a0cca575209bfecbafea06041d65"
+        }
+      ]
+    },
+    {
+      "league": "EuroCup",
+      "season": "2019/20",
+      "path": "europe-basketball/U2019.json",
+      "sha256": "0db6ca1195fd8ae5ccef7a79762c42fc59af7b12252e5a7c0f15dd82142c4908",
+      "bytes": 405045,
+      "previous_publications": [
+        {
+          "batch_id": 18,
+          "dataset_id": "alpha-repository-official-basketball",
+          "version": "20261201T234000Z-r3",
+          "path": "europe-basketball/U2019.json",
+          "receipt_id": "git/basketball-input/f06c61c4e94beb4b35e58055e49a130ff79e9be9535cf988ec007d846003db7a/0db6ca1195fd8ae5ccef7a79762c42fc59af7b12252e5a7c0f15dd82142c4908"
+        }
+      ]
+    },
+    {
+      "league": "EuroCup",
+      "season": "2020/21",
+      "path": "europe-basketball/U2020.json",
+      "sha256": "94637f9bed914ad608c58c42c301e6f96f4d75609b3bb61cee076715f38f668c",
+      "bytes": 462435,
+      "previous_publications": [
+        {
+          "batch_id": 18,
+          "dataset_id": "alpha-repository-official-basketball",
+          "version": "20261201T234000Z-r3",
+          "path": "europe-basketball/U2020.json",
+          "receipt_id": "git/basketball-input/1e63ee5068ffb32792be0f9285bae6292571c73719146d35015dbf9c237c32f4/94637f9bed914ad608c58c42c301e6f96f4d75609b3bb61cee076715f38f668c"
+        }
+      ]
+    },
+    {
+      "league": "EuroCup",
+      "season": "2021/22",
+      "path": "europe-basketball/U2021.json",
+      "sha256": "b8dad19b9f66066db8be3577ac0f2e1df5226417595b9d42bdd3eb7fe5c7e490",
+      "bytes": 493452,
+      "previous_publications": [
+        {
+          "batch_id": 18,
+          "dataset_id": "alpha-repository-official-basketball",
+          "version": "20261201T234000Z-r3",
+          "path": "europe-basketball/U2021.json",
+          "receipt_id": "git/basketball-input/41eccd080717ff9e9b472cfc93a455e973b610c30536920aeaeaca7083a3b0ed/b8dad19b9f66066db8be3577ac0f2e1df5226417595b9d42bdd3eb7fe5c7e490"
+        }
+      ]
+    },
+    {
+      "league": "EuroCup",
+      "season": "2022/23",
+      "path": "europe-basketball/U2022.json",
+      "sha256": "59fb74555e997e0bb9c31c2f9424ec63c57eec0f6685ab127a56a90dc7c1c50a",
+      "bytes": 484385,
+      "previous_publications": [
+        {
+          "batch_id": 18,
+          "dataset_id": "alpha-repository-official-basketball",
+          "version": "20261201T234000Z-r3",
+          "path": "europe-basketball/U2022.json",
+          "receipt_id": "git/basketball-input/c40b62a1fb30a9837393978f303a44e96bfc738e17faaf4d86161c151841fcca/59fb74555e997e0bb9c31c2f9424ec63c57eec0f6685ab127a56a90dc7c1c50a"
+        }
+      ]
+    },
+    {
+      "league": "EuroCup",
+      "season": "2023/24",
+      "path": "europe-basketball/U2023.json",
+      "sha256": "2aaead95ae95915b60b58c916fdbef895f9b122fe56b9653c791a293f4fef94b",
+      "bytes": 479637,
+      "previous_publications": [
+        {
+          "batch_id": 18,
+          "dataset_id": "alpha-repository-official-basketball",
+          "version": "20261201T234000Z-r3",
+          "path": "europe-basketball/U2023.json",
+          "receipt_id": "git/basketball-input/ad96c4f1f42057289ef7c3c7032b3fa2e8f2206ae2073c4484d9ee1a8e685515/2aaead95ae95915b60b58c916fdbef895f9b122fe56b9653c791a293f4fef94b"
+        }
+      ]
+    },
+    {
+      "league": "EuroCup",
+      "season": "2024/25",
+      "path": "europe-basketball/U2024.json",
+      "sha256": "f868c319f8d41e2aebaea17cfac2d6c8d8aadad82d331a530c57d869706c7c25",
+      "bytes": 482197,
+      "previous_publications": [
+        {
+          "batch_id": 18,
+          "dataset_id": "alpha-repository-official-basketball",
+          "version": "20261201T234000Z-r3",
+          "path": "europe-basketball/U2024.json",
+          "receipt_id": "git/basketball-input/c018c073d0c7226b3576026aede34ddbb97a9658ae19c901f1237342db02842d/f868c319f8d41e2aebaea17cfac2d6c8d8aadad82d331a530c57d869706c7c25"
+        }
+      ]
+    }
+  ],
+  "proposed": [
+    {
+      "path": "bcl/fiba/FIBA-2019.md",
+      "sha256": "46159ebc49183fcc23f9ac891c3eec432c1f04b177adf129b16742c3502b6aff",
+      "bytes": 105438,
+      "league": "Basketball Champions League",
+      "season": "2018/19",
+      "source_class": "FIBA season archive, Jina text representation",
+      "source": "https://r.jina.ai/https://www.fiba.basketball/en/history/112-fiba-mens-european-club-competitions-tier-1/208046/games",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "regular_season_finals": 224,
+      "first_regular_final": "2018-10-09",
+      "last_regular_final": "2019-02-06",
+      "fiba_edition": 208046,
+      "frozen_source_manifest_sha256": "3bdaa4e5ae77da6281f09c83fdc12e3a95077a68a60453c117482191316c7dff",
+      "receipt_id": "archive/basketball/564f96d512b0b72a3f5aebefbc6df6be9d33dc7aae9731820292812ec2ddfcfd/46159ebc49183fcc23f9ac891c3eec432c1f04b177adf129b16742c3502b6aff",
+      "dataset_id": "alpha-europe-basketball-archived-seasons",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "path": "vtb/infobasket/VTB-info-2019.json",
+      "sha256": "ad2d3db114ba1a41ea27d3fb200e4819ba9132a97b1f4abf691fcaffd999f8af",
+      "bytes": 440818,
+      "league": "VTB United League",
+      "season": "2018/19",
+      "source_class": "VTB official historical calendar via InfoBasket",
+      "source": "https://org.infobasket.su/Comp/GetCalendar/?format=json&comps=30051",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "source_rows": 205,
+      "finals": 205,
+      "first_final": "2018-10-05",
+      "last_final": "2019-06-10",
+      "frozen_source_manifest_sha256": "3bdaa4e5ae77da6281f09c83fdc12e3a95077a68a60453c117482191316c7dff",
+      "receipt_id": "archive/basketball/9d94f5cc9aca3b311ae8ccdc161f13d6031ade527915770ed2126cb9ff874463/ad2d3db114ba1a41ea27d3fb200e4819ba9132a97b1f4abf691fcaffd999f8af",
+      "dataset_id": "alpha-europe-basketball-archived-seasons",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "path": "bcl/fiba/FIBA-2020.md",
+      "sha256": "35fd096f11e283201a76d52635e3bd43629db2d5b0b0d12f24a502bf0c6b88c1",
+      "bytes": 105396,
+      "league": "Basketball Champions League",
+      "season": "2019/20",
+      "source_class": "FIBA season archive, Jina text representation",
+      "source": "https://r.jina.ai/https://www.fiba.basketball/en/history/112-fiba-mens-european-club-competitions-tier-1/208136/games",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "regular_season_finals": 224,
+      "first_regular_final": "2019-10-15",
+      "last_regular_final": "2020-02-05",
+      "fiba_edition": 208136,
+      "frozen_source_manifest_sha256": "3bdaa4e5ae77da6281f09c83fdc12e3a95077a68a60453c117482191316c7dff",
+      "receipt_id": "archive/basketball/7cb63b7ec0267ee8a23528d359c5c9a84bf66a5a0684066e5b8b698dea288f9b/35fd096f11e283201a76d52635e3bd43629db2d5b0b0d12f24a502bf0c6b88c1",
+      "dataset_id": "alpha-europe-basketball-archived-seasons",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "path": "vtb/infobasket/VTB-info-2020.json",
+      "sha256": "c5d03aee93f009e74ce5742cd4d7fc0add2974a8dafac2ae1bc479a75b5437ad",
+      "bytes": 223395,
+      "league": "VTB United League",
+      "season": "2019/20",
+      "source_class": "VTB official historical calendar via InfoBasket",
+      "source": "https://org.infobasket.su/Comp/GetCalendar/?format=json&comps=32984",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "source_rows": 121,
+      "finals": 121,
+      "first_final": "2019-09-25",
+      "last_final": "2020-03-12",
+      "frozen_source_manifest_sha256": "3bdaa4e5ae77da6281f09c83fdc12e3a95077a68a60453c117482191316c7dff",
+      "receipt_id": "archive/basketball/9aec295375d88ab23e02fad8e849c6940ad056ab05bb8d8408ecc67d2e42501a/c5d03aee93f009e74ce5742cd4d7fc0add2974a8dafac2ae1bc479a75b5437ad",
+      "dataset_id": "alpha-europe-basketball-archived-seasons",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "path": "bcl/fiba/FIBA-2021.md",
+      "sha256": "d0ddb8afc0595b908bd23b44e055504d2e06f8aaa6337e87e8911b65b211fc57",
+      "bytes": 49269,
+      "league": "Basketball Champions League",
+      "season": "2020/21",
+      "source_class": "FIBA season archive, Jina text representation",
+      "source": "https://r.jina.ai/https://www.fiba.basketball/en/history/112-fiba-mens-european-club-competitions-tier-1/208247/games",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "regular_season_finals": 90,
+      "first_regular_final": "2020-10-20",
+      "last_regular_final": "2021-01-27",
+      "fiba_edition": 208247,
+      "frozen_source_manifest_sha256": "3bdaa4e5ae77da6281f09c83fdc12e3a95077a68a60453c117482191316c7dff",
+      "receipt_id": "archive/basketball/313ced1ec5334183664caedbb80bab1f86f6ef055ae5b9c2774bb5dfb61acde3/d0ddb8afc0595b908bd23b44e055504d2e06f8aaa6337e87e8911b65b211fc57",
+      "dataset_id": "alpha-europe-basketball-archived-seasons",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "path": "vtb/infobasket/VTB-info-2021.json",
+      "sha256": "b1d28f1921a45e96111173c56460e77745371d954afb94deb54ae689013b7a7b",
+      "bytes": 322550,
+      "league": "VTB United League",
+      "season": "2020/21",
+      "source_class": "VTB official historical calendar via InfoBasket",
+      "source": "https://org.infobasket.su/Comp/GetCalendar/?format=json&comps=34829",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "source_rows": 175,
+      "finals": 175,
+      "first_final": "2020-09-20",
+      "last_final": "2021-06-10",
+      "frozen_source_manifest_sha256": "3bdaa4e5ae77da6281f09c83fdc12e3a95077a68a60453c117482191316c7dff",
+      "receipt_id": "archive/basketball/107963cc7250e0cd4e5c00abb97cc5b613e416e214a6504d5462324ddb8f7c00/b1d28f1921a45e96111173c56460e77745371d954afb94deb54ae689013b7a7b",
+      "dataset_id": "alpha-europe-basketball-archived-seasons",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "path": "bcl/fiba/FIBA-2022.md",
+      "sha256": "2f5d3e29c3e89866885d91c7c1a583e01b442758db6879a8926e78b1f0735b17",
+      "bytes": 45476,
+      "league": "Basketball Champions League",
+      "season": "2021/22",
+      "source_class": "FIBA season archive, Jina text representation",
+      "source": "https://r.jina.ai/https://www.fiba.basketball/en/history/112-fiba-mens-european-club-competitions-tier-1/208407/games",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "regular_season_finals": 96,
+      "first_regular_final": "2021-10-04",
+      "last_regular_final": "2022-01-06",
+      "fiba_edition": 208407,
+      "frozen_source_manifest_sha256": "3bdaa4e5ae77da6281f09c83fdc12e3a95077a68a60453c117482191316c7dff",
+      "receipt_id": "archive/basketball/86546c5e063f2e6391bd96668cb7d246b25a5798088072b69fdf2ded590282b9/2f5d3e29c3e89866885d91c7c1a583e01b442758db6879a8926e78b1f0735b17",
+      "dataset_id": "alpha-europe-basketball-archived-seasons",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "path": "vtb/infobasket/VTB-info-2022.json",
+      "sha256": "5a9c4b7503b0c0bd3698bdeb1ea582317650022120bf4bc95ca1a1b123b01779",
+      "bytes": 263528,
+      "league": "VTB United League",
+      "season": "2021/22",
+      "source_class": "VTB official historical calendar via InfoBasket",
+      "source": "https://org.infobasket.su/Comp/GetCalendar/?format=json&comps=37492",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "source_rows": 121,
+      "finals": 121,
+      "first_final": "2021-09-23",
+      "last_final": "2022-06-05",
+      "frozen_source_manifest_sha256": "3bdaa4e5ae77da6281f09c83fdc12e3a95077a68a60453c117482191316c7dff",
+      "receipt_id": "archive/basketball/5b01566c17e1fdda5974bc0fbd97a4df139fee5eb2a90cc12a4741f5d4f0cb95/5a9c4b7503b0c0bd3698bdeb1ea582317650022120bf4bc95ca1a1b123b01779",
+      "dataset_id": "alpha-europe-basketball-archived-seasons",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "path": "bcl/fiba/FIBA-2023.md",
+      "sha256": "3a7822d17521958a56bbd66d02980ef30f08655a3a042510c9f59a9a4bf4d379",
+      "bytes": 48973,
+      "league": "Basketball Champions League",
+      "season": "2022/23",
+      "source_class": "FIBA season archive, Jina text representation",
+      "source": "https://r.jina.ai/https://www.fiba.basketball/en/history/112-fiba-mens-european-club-competitions-tier-1/208494/games",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "regular_season_finals": 96,
+      "first_regular_final": "2022-10-03",
+      "last_regular_final": "2022-12-21",
+      "fiba_edition": 208494,
+      "frozen_source_manifest_sha256": "3bdaa4e5ae77da6281f09c83fdc12e3a95077a68a60453c117482191316c7dff",
+      "receipt_id": "archive/basketball/321c15c78588ded16bd0ccd8955c6918507e06bbd7e335e509ca527f5cd3eb84/3a7822d17521958a56bbd66d02980ef30f08655a3a042510c9f59a9a4bf4d379",
+      "dataset_id": "alpha-europe-basketball-archived-seasons",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "path": "vtb/infobasket/VTB-info-2023.json",
+      "sha256": "6ab37c6e2e67f3821f3086f7cb463a736e56e87383d914e9c22c3205d0838830",
+      "bytes": 552042,
+      "league": "VTB United League",
+      "season": "2022/23",
+      "source_class": "VTB official historical calendar via InfoBasket",
+      "source": "https://org.infobasket.su/Comp/GetCalendar/?format=json&comps=39799",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "source_rows": 229,
+      "finals": 229,
+      "first_final": "2022-10-02",
+      "last_final": "2023-05-16",
+      "frozen_source_manifest_sha256": "3bdaa4e5ae77da6281f09c83fdc12e3a95077a68a60453c117482191316c7dff",
+      "receipt_id": "archive/basketball/79fcc8c31952ab2a1ffe052ef43e7e6dd2cab7dbb21886991f47884007750201/6ab37c6e2e67f3821f3086f7cb463a736e56e87383d914e9c22c3205d0838830",
+      "dataset_id": "alpha-europe-basketball-archived-seasons",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "path": "bcl/fiba/FIBA-2024.md",
+      "sha256": "62ddbdf6e848db08478868c513f034b98b0b4e5ec06307754d34260126dc5024",
+      "bytes": 45065,
+      "league": "Basketball Champions League",
+      "season": "2023/24",
+      "source_class": "FIBA season archive, Jina text representation",
+      "source": "https://r.jina.ai/https://www.fiba.basketball/en/history/112-fiba-mens-european-club-competitions-tier-1/208737/games",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "regular_season_finals": 96,
+      "first_regular_final": "2023-10-17",
+      "last_regular_final": "2023-12-20",
+      "fiba_edition": 208737,
+      "frozen_source_manifest_sha256": "3bdaa4e5ae77da6281f09c83fdc12e3a95077a68a60453c117482191316c7dff",
+      "receipt_id": "archive/basketball/8ea145b43348e8642597322a4423ba4256646226d3373b01fc8b21f696171287/62ddbdf6e848db08478868c513f034b98b0b4e5ec06307754d34260126dc5024",
+      "dataset_id": "alpha-europe-basketball-archived-seasons",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "path": "vtb/infobasket/VTB-info-2024.json",
+      "sha256": "16957fe0bcf612d7fd930e659cddd76958dc72f5f71d51297c4584c567afc031",
+      "bytes": 777982,
+      "league": "VTB United League",
+      "season": "2023/24",
+      "source_class": "VTB official historical calendar via InfoBasket",
+      "source": "https://org.infobasket.su/Comp/GetCalendar/?format=json&comps=42729",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "source_rows": 307,
+      "finals": 307,
+      "first_final": "2023-09-30",
+      "last_final": "2024-06-05",
+      "frozen_source_manifest_sha256": "3bdaa4e5ae77da6281f09c83fdc12e3a95077a68a60453c117482191316c7dff",
+      "receipt_id": "archive/basketball/c3f1795fbb62e79dee0e6b24ad715e6b4042d51991269fa3cd964f806c1b58ed/16957fe0bcf612d7fd930e659cddd76958dc72f5f71d51297c4584c567afc031",
+      "dataset_id": "alpha-europe-basketball-archived-seasons",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "path": "bcl/fiba/FIBA-2025.md",
+      "sha256": "35c87156501969611d2d405fbd3b40c80ff3ad3181bfa0667c0f373775d1c3a8",
+      "bytes": 49209,
+      "league": "Basketball Champions League",
+      "season": "2024/25",
+      "source_class": "FIBA season archive, Jina text representation",
+      "source": "https://r.jina.ai/https://www.fiba.basketball/en/history/112-fiba-mens-european-club-competitions-tier-1/208850/games",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "regular_season_finals": 96,
+      "first_regular_final": "2024-10-01",
+      "last_regular_final": "2024-12-18",
+      "fiba_edition": 208850,
+      "frozen_source_manifest_sha256": "3bdaa4e5ae77da6281f09c83fdc12e3a95077a68a60453c117482191316c7dff",
+      "receipt_id": "archive/basketball/66df3a9b18289f113b3ec879e86fd6fd52f6f5393d16a9849451b7f243b50bcc/35c87156501969611d2d405fbd3b40c80ff3ad3181bfa0667c0f373775d1c3a8",
+      "dataset_id": "alpha-europe-basketball-archived-seasons",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "path": "vtb/infobasket/VTB-info-2025.json",
+      "sha256": "67b942fac0840f0f5406100ac4996c5a0302569e2cf0f034bbd6dd289e14fd42",
+      "bytes": 761553,
+      "league": "VTB United League",
+      "season": "2024/25",
+      "source_class": "VTB official historical calendar via InfoBasket",
+      "source": "https://org.infobasket.su/Comp/GetCalendar/?format=json&comps=46399",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "source_rows": 301,
+      "finals": 301,
+      "first_final": "2024-09-21",
+      "last_final": "2025-06-09",
+      "frozen_source_manifest_sha256": "3bdaa4e5ae77da6281f09c83fdc12e3a95077a68a60453c117482191316c7dff",
+      "receipt_id": "archive/basketball/73b81556bdf80348a73d32d96bddcd1c44c02f0e641ef46d937e6a7eef617f69/67b942fac0840f0f5406100ac4996c5a0302569e2cf0f034bbd6dd289e14fd42",
+      "dataset_id": "alpha-europe-basketball-archived-seasons",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "path": "bcl/betexplorer/BCL-BE-2018.md",
+      "sha256": "20ffec247e519bfcce721611171e0fd8e82214e04426f71013722f3b73794332",
+      "bytes": 26539,
+      "league": "Basketball Champions League",
+      "season": "2018/19",
+      "source_class": "BetExplorer retained season results page, Jina text representation, partial page of results",
+      "source": "https://r.jina.ai/https://www.betexplorer.com/basketball/europe/champions-league-2018-2019/results/",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "linked_scored_matches": 4,
+      "receipt_id": "archive/basketball/503c463e65fa554309a2f87e131c24873f4d5a5bb4f8783aafd6ba786e86df0e/20ffec247e519bfcce721611171e0fd8e82214e04426f71013722f3b73794332",
+      "dataset_id": "alpha-europe-basketball-archived-seasons",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "path": "bcl/betexplorer/BCL-BE-2019.md",
+      "sha256": "0507d18b4a3c7bb6ccd85047170217251a26d3f6d9e6b62658ba30c0632bf56d",
+      "bytes": 33341,
+      "league": "Basketball Champions League",
+      "season": "2019/20",
+      "source_class": "BetExplorer retained season results page, Jina text representation, partial page of results",
+      "source": "https://r.jina.ai/https://www.betexplorer.com/basketball/europe/champions-league-2019-2020/results/",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "linked_scored_matches": 26,
+      "receipt_id": "archive/basketball/298f11e7b1977e960f6428d3d0fd3d237b55de17aa9aac344885bd07fe4a1575/0507d18b4a3c7bb6ccd85047170217251a26d3f6d9e6b62658ba30c0632bf56d",
+      "dataset_id": "alpha-europe-basketball-archived-seasons",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "path": "bcl/betexplorer/BCL-BE-2020.md",
+      "sha256": "f8e992dafed6e58911036e338fc67198bb8bae32daa5ac36bddc3485b19806cd",
+      "bytes": 27716,
+      "league": "Basketball Champions League",
+      "season": "2020/21",
+      "source_class": "BetExplorer retained season results page, Jina text representation, partial page of results",
+      "source": "https://r.jina.ai/https://www.betexplorer.com/basketball/europe/champions-league-2020-2021/results/",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "linked_scored_matches": 8,
+      "receipt_id": "archive/basketball/13186d59c2a06ab378b8b1db9cc32640e74babbade492ab098fb7a2032da4a0e/f8e992dafed6e58911036e338fc67198bb8bae32daa5ac36bddc3485b19806cd",
+      "dataset_id": "alpha-europe-basketball-archived-seasons",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "path": "bcl/betexplorer/BCL-BE-2022.md",
+      "sha256": "dafb7f39b86c5328ed6e8f9fa9164f60abdaad7903b96ed3a8308178fdfaaa04",
+      "bytes": 29517,
+      "league": "Basketball Champions League",
+      "season": "2022/23",
+      "source_class": "BetExplorer retained season results page, Jina text representation, partial page of results",
+      "source": "https://r.jina.ai/https://www.betexplorer.com/basketball/europe/champions-league-2022-2023/results/",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "linked_scored_matches": 15,
+      "receipt_id": "archive/basketball/1cc03b93911201c410f1b12b63de68ed0bdd74175dce21be5adbd568e538f653/dafb7f39b86c5328ed6e8f9fa9164f60abdaad7903b96ed3a8308178fdfaaa04",
+      "dataset_id": "alpha-europe-basketball-archived-seasons",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "path": "bcl/betexplorer/BCL-BE-2024.md",
+      "sha256": "1d4f2f0bfc177813e87c6e10ae59e048af336197745f7f2574b185c4a32f85d5",
+      "bytes": 29009,
+      "league": "Basketball Champions League",
+      "season": "2024/25",
+      "source_class": "BetExplorer retained season results page, Jina text representation, partial page of results",
+      "source": "https://r.jina.ai/https://www.betexplorer.com/basketball/europe/champions-league-2024-2025/results/",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "linked_scored_matches": 13,
+      "receipt_id": "archive/basketball/6b570cb1ecc0fbca6dfd85fdd3b53d151e47c64ee7151e9146448a34b6d6a227/1d4f2f0bfc177813e87c6e10ae59e048af336197745f7f2574b185c4a32f85d5",
+      "dataset_id": "alpha-europe-basketball-archived-seasons",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "path": "vtb/league-api/VTB-api-2025.json",
+      "sha256": "d78f14d3e4338f836dd5be4512b7bd3daf5934445e360d672d54e24eda2ae50f",
+      "bytes": 851386,
+      "league": "VTB United League",
+      "season": "2024/25",
+      "source_class": "VTB league API response, provider season-ending year 2025",
+      "source": "http://api.vtb-league.com/v2/leagues/vtb/seasons/2025/matches?limit=1000",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "source_rows": 319,
+      "league_entries": 318,
+      "league_finals": 301,
+      "all_star_entries": 1,
+      "source_response_generation_epoch": 1795053217,
+      "first_scheduled_utc": "2024-09-21T11:00:00+00:00",
+      "last_scheduled_utc": "2025-06-12T14:00:00+00:00",
+      "receipt_id": "archive/basketball/2bfa0bd59afbc8f4853724f658281b8b56fcdb10becd5611c49ecad1dae8f2c0/d78f14d3e4338f836dd5be4512b7bd3daf5934445e360d672d54e24eda2ae50f",
+      "dataset_id": "alpha-europe-basketball-archived-seasons",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "path": "mbb/2024-25/mbb-2025.csv.gz",
+      "sha256": "a78da11d178fe4a9643eda7ce446768ecafefc84ea8674d6e277f511267739b3",
+      "bytes": 181728,
+      "league": "NCAA men",
+      "season": "2024/25",
+      "source_class": "locally retained schedule/score column projection in original archive encoding",
+      "source": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2025.csv",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "upstream_sha256": "fd5e653f419033aafe7229bc6dbf5a5592e9b9ab99f62606555bb6436d6d3fff",
+      "upstream_original_bytes": 21970261,
+      "rows": 6299,
+      "column_count": 17,
+      "first_date": "2024-11-04",
+      "last_date": "2025-04-08",
+      "projected_csv_sha256": "547d7d4fe66a25900222efb247d9cb16ed6b811118e3f0ca3d9df88a79f90ab1",
+      "archive_format": "gzip containing 17 of the upstream CSV columns",
+      "receipt_id": "archive/basketball/5396e4a6034b260ecae847f8bcc2ae81750413f76546be021ebedd9d73d828f7/a78da11d178fe4a9643eda7ce446768ecafefc84ea8674d6e277f511267739b3",
+      "dataset_id": "alpha-ncaa-archived-schedules",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "path": "mbb/2024-25/mbb-2025.json",
+      "sha256": "c987397ddfeabac08cd64131c4db1e7009de0f1f8deac221281c6a257a1a0fce",
+      "bytes": 256,
+      "league": "NCAA men",
+      "season": "2024/25",
+      "source_class": "original archive metadata on complete upstream CSV; the retained local file is a column projection",
+      "source": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2025.csv",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "upstream_sha256": "fd5e653f419033aafe7229bc6dbf5a5592e9b9ab99f62606555bb6436d6d3fff",
+      "upstream_original_bytes": 21970261,
+      "registered_rows": 6299,
+      "receipt_id": "archive/basketball/0ea135276b8d5ed67a0d558ae63287ad48d84a9dd4fa3668e3a0dc933159657a/c987397ddfeabac08cd64131c4db1e7009de0f1f8deac221281c6a257a1a0fce",
+      "dataset_id": "alpha-ncaa-archived-schedules",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "path": "wbb/2024-25/wbb-2025.csv.gz",
+      "sha256": "b3afba36253ae578b838c4c1bc268fc567bfb677bd5726e8b5ee75093fdc8a2d",
+      "bytes": 160210,
+      "league": "NCAA women",
+      "season": "2024/25",
+      "source_class": "locally retained schedule/score column projection in original archive encoding",
+      "source": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_womens_college_basketball_schedules/wbb_schedule_2025.csv",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "upstream_sha256": "3f216a766bbd41fb473e0a3df7e090a3d5d030129d31c9faa43dd094993d9a3a",
+      "upstream_original_bytes": 15255348,
+      "rows": 5648,
+      "column_count": 17,
+      "first_date": "2024-11-04",
+      "last_date": "2025-04-06",
+      "projected_csv_sha256": "b397aa1265f00adbbba03e17d641b6025e47e39a335306b75d2ad9d83edad18d",
+      "archive_format": "gzip containing 17 of the upstream CSV columns",
+      "receipt_id": "archive/basketball/678f5b074a21bab0d6eddb23a2295c0941a461c3538ebbd9a27e596a9e432b51/b3afba36253ae578b838c4c1bc268fc567bfb677bd5726e8b5ee75093fdc8a2d",
+      "dataset_id": "alpha-ncaa-archived-schedules",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "path": "wbb/2024-25/wbb-2025.json",
+      "sha256": "f7a9d2fa266296aefc29a80ede48137c275e80c849be62de54864f06c876a9c3",
+      "bytes": 258,
+      "league": "NCAA women",
+      "season": "2024/25",
+      "source_class": "original archive metadata on complete upstream CSV; the retained local file is a column projection",
+      "source": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_womens_college_basketball_schedules/wbb_schedule_2025.csv",
+      "publisher_received_at": null,
+      "source_published_at": null,
+      "upstream_sha256": "3f216a766bbd41fb473e0a3df7e090a3d5d030129d31c9faa43dd094993d9a3a",
+      "upstream_original_bytes": 15255348,
+      "registered_rows": 5648,
+      "receipt_id": "archive/basketball/94b906888f39d40ddfa2c5d920a0e7c7361d496c95c734a0051f69a70332c9ac/f7a9d2fa266296aefc29a80ede48137c275e80c849be62de54864f06c876a9c3",
+      "dataset_id": "alpha-ncaa-archived-schedules",
+      "version": "20261202-eligible-seasons-r1"
+    }
+  ],
+  "aliases": [
+    {
+      "local_alias": "FIBA-edition-208046.md",
+      "same_content_as": "bcl/fiba/FIBA-2019.md",
+      "sha256": "46159ebc49183fcc23f9ac891c3eec432c1f04b177adf129b16742c3502b6aff",
+      "separate_http_receipt": false
+    },
+    {
+      "local_alias": "fiba-old-2020.raw",
+      "same_content_as": "bcl/fiba/FIBA-2020.md",
+      "sha256": "35fd096f11e283201a76d52635e3bd43629db2d5b0b0d12f24a502bf0c6b88c1",
+      "separate_http_receipt": false
+    },
+    {
+      "local_alias": "FIBA-edition-208247.md",
+      "same_content_as": "bcl/fiba/FIBA-2021.md",
+      "sha256": "d0ddb8afc0595b908bd23b44e055504d2e06f8aaa6337e87e8911b65b211fc57",
+      "separate_http_receipt": false
+    },
+    {
+      "local_alias": "FIBA-edition-208407.md",
+      "same_content_as": "bcl/fiba/FIBA-2022.md",
+      "sha256": "2f5d3e29c3e89866885d91c7c1a583e01b442758db6879a8926e78b1f0735b17",
+      "separate_http_receipt": false
+    }
+  ],
+  "input_exclusions": [
+    {
+      "local_name": "BCL-BE-2021.md",
+      "league": "Basketball Champions League",
+      "season": "2021/22",
+      "reason": "documented HTTP 429 response without match content",
+      "bytes": 243,
+      "sha256": "db8dcf026923901283e7ab1da2c96877db15b36800b220637f955a218ee89b67",
+      "source": "https://www.betexplorer.com/basketball/europe/champions-league-2021-2022/results/"
+    },
+    {
+      "local_name": "BCL-BE-2023.md",
+      "league": "Basketball Champions League",
+      "season": "2023/24",
+      "reason": "documented HTTP 429 response without match content",
+      "bytes": 389,
+      "sha256": "40963357f1ab978f45b4696ac52e60d0f68015317f7a62dae05b8d6ffd2f0310",
+      "source": "https://www.betexplorer.com/basketball/europe/champions-league-2023-2024/results/"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "alpha_candidate_manifest": "ff8fb2824997fc61b4d05a53c1737d087a1a7c37bb861fb483a22cbc76790daf",
+  "as_of_utc": "2026-12-02T14:56:06.776568+00:00",
+  "bytes": 107185609,
+  "member_bodies_read": 0,
+  "member_refs": 834,
+  "overlap_across_versions": 0,
+  "peer_scope_checked": [
+    {
+      "batch_id": 1,
+      "dataset_id": "peer-openfootball-history",
+      "overlap_count": 0,
+      "version": "git-e6744429ee39-65dabb82a8e4"
+    },
+    {
+      "batch_id": 4,
+      "dataset_id": "peer-nba-modern-adjudicated",
+      "overlap_count": 0,
+      "version": "source-eb703fac521c7d4e9efc"
+    },
+    {
+      "batch_id": 5,
+      "dataset_id": "peer-openfootball-eleven-europe",
+      "overlap_count": 0,
+      "version": "source-a50a53548ac23adc675d"
+    },
+    {
+      "batch_id": 6,
+      "dataset_id": "peer-openfootball-eleven-football-json",
+      "overlap_count": 0,
+      "version": "source-8d66101a2f0c9aee7879"
+    },
+    {
+      "batch_id": 7,
+      "dataset_id": "peer-openfootball-eleven-world",
+      "overlap_count": 0,
+      "version": "source-b9439d3030fbe5b18c15"
+    },
+    {
+      "batch_id": 8,
+      "dataset_id": "peer-openfootball-native-europe",
+      "overlap_count": 0,
+      "version": "source-fa545c71fb66f3bfab89"
+    },
+    {
+      "batch_id": 9,
+      "dataset_id": "peer-openfootball-native-football-json",
+      "overlap_count": 0,
+      "version": "source-f3c8128ba5ff0253fa84"
+    },
+    {
+      "batch_id": 10,
+      "dataset_id": "peer-openfootball-native-world",
+      "overlap_count": 0,
+      "version": "source-f1c38ba8c3a58de77068"
+    },
+    {
+      "batch_id": 11,
+      "dataset_id": "peer-openligadb-epl",
+      "overlap_count": 0,
+      "version": "source-00576d64d99491634fdd"
+    },
+    {
+      "batch_id": 14,
+      "dataset_id": "peer-history-metadata-index",
+      "overlap_count": 0,
+      "version": "snapshot-50704052aeee411b77ea"
+    }
+  ],
+  "private_visibility": "peer private versions verified by their publisher",
+  "source": "ordinary public manifests only"
+}

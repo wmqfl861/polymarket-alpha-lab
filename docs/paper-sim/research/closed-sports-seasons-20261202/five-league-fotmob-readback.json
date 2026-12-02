@@ -1,0 +1,11 @@
+{
+  "dataset": "alpha-fotmob-historical-match-reports",
+  "version": "20261202-development-seasons-r1",
+  "manifest_sha256": "ff8fb2824997fc61b4d05a53c1737d087a1a7c37bb861fb483a22cbc76790daf",
+  "members_verified": 834,
+  "bytes_verified": 107185609,
+  "ordered_path_receipt_hash_size_sha256": "1d12e5740f4cfad40ff18238872308357b8b389ee4b524648de36a33cdf33d77",
+  "checked_against_origin_bytes": true,
+  "started_utc": "2026-12-02T14:59:52.818882+00:00",
+  "finished_utc": "2026-12-02T15:08:32.524226+00:00"
+}

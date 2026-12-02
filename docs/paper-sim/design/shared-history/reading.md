@@ -79,3 +79,7 @@ Alpha 后续补录研究快照和运行订单簿时，`PREVIOUS_END` 取上次�
 ## 恢复旧季工作文件
 
 Alpha 的指定旧季 FotMob 和 Understat 工作入口可以直接读固定版本。在另一目录复核原始文件时，用 `tools.historical_replay.restore_legacy_source` 的 `--path` 指定原相对路径，用 `--output` 指定要创建的文件。普通 Alpha 读口会从批次 46 找到原收件，校验正文，并恢复权限和修改时间。传入的目标文件须尚未存在。[完整示例与实测](../../research/shared-history-20261202/season-retention.md)
+
+## 分联赛、赛季和比赛读取
+
+足球明细索引提供原始收件与逐场正文路径。2025/26 七联赛的受限原件可通过已发布的体育字段索引按比赛 ID 取回，国家队结果可按来源历年选取。各批次的固定版本、普通读口命令和逐季覆盖在[两项目旧赛季续迁记录](../../research/closed-sports-seasons-20261202/README.md)。

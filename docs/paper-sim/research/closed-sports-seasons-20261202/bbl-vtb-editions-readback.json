@@ -1,0 +1,103 @@
+{
+  "verified_utc": "2026-12-02T15:27:07.571120+00:00",
+  "dataset": {
+    "batch_id": 55,
+    "dataset_id": "alpha-basketball-archived-edition-directories",
+    "version": "20261202-eligible-seasons-r1",
+    "source": "Alpha German BBL season selector and VTB official competition registry, older seasons only",
+    "publisher": "polymarket-alpha-lab",
+    "audience": "alpha",
+    "manifest_sha256": "a7a73e490975c52136e1a93933f0eb2a8be485eac4d216f4d4463fbd07d6a887",
+    "file_count": 6,
+    "byte_count": 6461,
+    "published_at": "2026-12-02T23:23:48.079117+08:00"
+  },
+  "writer_receipt": {
+    "audience": "alpha",
+    "batch_id": 55,
+    "dataset_id": "alpha-basketball-archived-edition-directories",
+    "files": 6,
+    "manifest_sha256": "a7a73e490975c52136e1a93933f0eb2a8be485eac4d216f4d4463fbd07d6a887",
+    "newly_sent_members": 6,
+    "original_bytes_staged": 5255,
+    "original_wire_bytes_acknowledged": 1556,
+    "publisher": "polymarket-alpha-lab",
+    "source_bytes": 6461,
+    "verified_utc": "2026-12-02T15:23:48.021270+00:00",
+    "version": "20261202-eligible-seasons-r1"
+  },
+  "members": [
+    {
+      "path": "bbl/season-selector/97dfa13d51c1d18ef701d5f77d9954d6ae6f83a0ac414fff1f03860fe963668d.json",
+      "sha256": "2bc66e795056a6ffe15bd9db406b0fefa200d4b26f304b98b64e766730c7f271",
+      "bytes": 402,
+      "receipt_id": "research/bbl-season-index/97dfa13d51c1d18ef701d5f77d9954d6ae6f83a0ac414fff1f03860fe963668d",
+      "source_published_at": null,
+      "publisher_received_at": "2026-11-30T08:02:11.643492+08:00",
+      "center_received_at": "2026-12-02T23:23:43.411441+08:00",
+      "published_at": "2026-12-02T23:23:48.079117+08:00",
+      "byte_count_and_sha256_verified": true,
+      "receipt_and_clocks_verified": true
+    },
+    {
+      "path": "bbl/season-selector/aa949e4229d3c17e88410848aacd9523c1122e35e65d0972e09bad5ddddcbf34.json",
+      "sha256": "2bc66e795056a6ffe15bd9db406b0fefa200d4b26f304b98b64e766730c7f271",
+      "bytes": 402,
+      "receipt_id": "research/bbl-season-index/aa949e4229d3c17e88410848aacd9523c1122e35e65d0972e09bad5ddddcbf34",
+      "source_published_at": null,
+      "publisher_received_at": "2026-11-29T08:38:48.166611+08:00",
+      "center_received_at": "2026-12-02T23:23:43.414986+08:00",
+      "published_at": "2026-12-02T23:23:48.079117+08:00",
+      "byte_count_and_sha256_verified": true,
+      "receipt_and_clocks_verified": true
+    },
+    {
+      "path": "bbl/season-selector/c8d4ac9788845dfdff52a11c6fcae3b465aa6c49baf12822e3b331fe5197d1c2.json",
+      "sha256": "2bc66e795056a6ffe15bd9db406b0fefa200d4b26f304b98b64e766730c7f271",
+      "bytes": 402,
+      "receipt_id": "research/bbl-season-index/c8d4ac9788845dfdff52a11c6fcae3b465aa6c49baf12822e3b331fe5197d1c2",
+      "source_published_at": null,
+      "publisher_received_at": "2026-11-29T09:09:42.028995+08:00",
+      "center_received_at": "2026-12-02T23:23:43.415807+08:00",
+      "published_at": "2026-12-02T23:23:48.079117+08:00",
+      "byte_count_and_sha256_verified": true,
+      "receipt_and_clocks_verified": true
+    },
+    {
+      "path": "bbl/season-selector/cc6ac13ea8667f36e78d63106603bed022b4fe628e8b1592ed0bc60b5e7b5a6d.json",
+      "sha256": "2bc66e795056a6ffe15bd9db406b0fefa200d4b26f304b98b64e766730c7f271",
+      "bytes": 402,
+      "receipt_id": "research/bbl-season-index/cc6ac13ea8667f36e78d63106603bed022b4fe628e8b1592ed0bc60b5e7b5a6d",
+      "source_published_at": null,
+      "publisher_received_at": "2026-11-29T13:12:26.946166+08:00",
+      "center_received_at": "2026-12-02T23:23:43.418262+08:00",
+      "published_at": "2026-12-02T23:23:48.079117+08:00",
+      "byte_count_and_sha256_verified": true,
+      "receipt_and_clocks_verified": true
+    },
+    {
+      "path": "provenance/source-register.json",
+      "sha256": "e0687e448cd79154d485b9c4b80780ec524ab66c138f457670067caf3da219b5",
+      "bytes": 3600,
+      "receipt_id": "archive/basketball/provenance/e0687e448cd79154d485b9c4b80780ec524ab66c138f457670067caf3da219b5",
+      "source_published_at": null,
+      "publisher_received_at": null,
+      "center_received_at": "2026-12-02T23:23:43.421001+08:00",
+      "published_at": "2026-12-02T23:23:48.079117+08:00",
+      "byte_count_and_sha256_verified": true,
+      "receipt_and_clocks_verified": true
+    },
+    {
+      "path": "vtb/infobasket/2010-2025-season-index.json",
+      "sha256": "2b94af3ff9dcbb4cb9f771101baf2664f9c62a16c93a647cb513c4d414a4abe3",
+      "bytes": 1253,
+      "receipt_id": "archive/basketball/vtb-season-directory/2b94af3ff9dcbb4cb9f771101baf2664f9c62a16c93a647cb513c4d414a4abe3",
+      "source_published_at": null,
+      "publisher_received_at": null,
+      "center_received_at": "2026-12-02T23:23:43.422165+08:00",
+      "published_at": "2026-12-02T23:23:48.079117+08:00",
+      "byte_count_and_sha256_verified": true,
+      "receipt_and_clocks_verified": true
+    }
+  ]
+}

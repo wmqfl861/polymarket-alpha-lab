@@ -1,0 +1,91 @@
+{
+  "verified_utc": "2026-12-02T15:19:55.057631+00:00",
+  "dataset": {
+    "batch_id": 54,
+    "dataset_id": "alpha-acb-archived-season-index",
+    "version": "20261202-eligible-seasons-r1",
+    "source": "Alpha received ACB Liga Endesa official calendar season selector; only historical edition metadata",
+    "publisher": "polymarket-alpha-lab",
+    "audience": "alpha",
+    "manifest_sha256": "7e7459a8b141a85b0a7eb348b65a10291ae3b1623ea0173d6b781cda3f45c0e9",
+    "file_count": 5,
+    "byte_count": 11891,
+    "published_at": "2026-12-02T23:17:09.622255+08:00"
+  },
+  "writer_receipt": {
+    "audience": "alpha",
+    "batch_id": 54,
+    "dataset_id": "alpha-acb-archived-season-index",
+    "files": 5,
+    "manifest_sha256": "7e7459a8b141a85b0a7eb348b65a10291ae3b1623ea0173d6b781cda3f45c0e9",
+    "newly_sent_members": 5,
+    "original_bytes_staged": 5135,
+    "original_wire_bytes_acknowledged": 1264,
+    "publisher": "polymarket-alpha-lab",
+    "source_bytes": 11891,
+    "verified_utc": "2026-12-02T15:17:09.571607+00:00",
+    "version": "20261202-eligible-seasons-r1"
+  },
+  "members": [
+    {
+      "path": "provenance/source-register.json",
+      "sha256": "533a3eec4bcd37f095974408b26dc81a6cd47c32cb07b12c5c09ff50426d2d51",
+      "bytes": 2883,
+      "receipt_id": "archive/basketball/provenance/533a3eec4bcd37f095974408b26dc81a6cd47c32cb07b12c5c09ff50426d2d51",
+      "source_published_at": null,
+      "publisher_received_at": null,
+      "center_received_at": "2026-12-02T23:17:04.473725+08:00",
+      "published_at": "2026-12-02T23:17:09.622255+08:00",
+      "byte_count_and_sha256_verified": true,
+      "receipt_and_clocks_verified": true
+    },
+    {
+      "path": "season-index/6b26c7e8d3bf5506817f6db6d536cb2dd86b4d394a1c61a33ed52240946cb54e.json",
+      "sha256": "72caa9306bee19252568295d0f21129a0abf6ab8aeb399562ba8254878c19abb",
+      "bytes": 2252,
+      "receipt_id": "research/basketball-season-index/6b26c7e8d3bf5506817f6db6d536cb2dd86b4d394a1c61a33ed52240946cb54e",
+      "source_published_at": null,
+      "publisher_received_at": "2026-11-29T13:13:32.091936+08:00",
+      "center_received_at": "2026-12-02T23:17:04.477814+08:00",
+      "published_at": "2026-12-02T23:17:09.622255+08:00",
+      "byte_count_and_sha256_verified": true,
+      "receipt_and_clocks_verified": true
+    },
+    {
+      "path": "season-index/8b267ea59d5ecbbb787b4bf95d4f65f5cc415d55b252e743bde986f666e905b4.json",
+      "sha256": "72caa9306bee19252568295d0f21129a0abf6ab8aeb399562ba8254878c19abb",
+      "bytes": 2252,
+      "receipt_id": "research/basketball-season-index/8b267ea59d5ecbbb787b4bf95d4f65f5cc415d55b252e743bde986f666e905b4",
+      "source_published_at": null,
+      "publisher_received_at": "2026-11-30T08:07:12.68282+08:00",
+      "center_received_at": "2026-12-02T23:17:04.479641+08:00",
+      "published_at": "2026-12-02T23:17:09.622255+08:00",
+      "byte_count_and_sha256_verified": true,
+      "receipt_and_clocks_verified": true
+    },
+    {
+      "path": "season-index/92321e8a99377444faf44cc3727969f392ce4953afbc714ae6d6affbf39f0200.json",
+      "sha256": "72caa9306bee19252568295d0f21129a0abf6ab8aeb399562ba8254878c19abb",
+      "bytes": 2252,
+      "receipt_id": "research/basketball-season-index/92321e8a99377444faf44cc3727969f392ce4953afbc714ae6d6affbf39f0200",
+      "source_published_at": null,
+      "publisher_received_at": "2026-11-29T09:10:28.619443+08:00",
+      "center_received_at": "2026-12-02T23:17:04.481026+08:00",
+      "published_at": "2026-12-02T23:17:09.622255+08:00",
+      "byte_count_and_sha256_verified": true,
+      "receipt_and_clocks_verified": true
+    },
+    {
+      "path": "season-index/9ccaf2eb2763af101006a6a3e8e2bd61b351bd707cfc4babc9b78cc030c4cac9.json",
+      "sha256": "72caa9306bee19252568295d0f21129a0abf6ab8aeb399562ba8254878c19abb",
+      "bytes": 2252,
+      "receipt_id": "research/basketball-season-index/9ccaf2eb2763af101006a6a3e8e2bd61b351bd707cfc4babc9b78cc030c4cac9",
+      "source_published_at": null,
+      "publisher_received_at": "2026-11-28T23:06:26.52927+08:00",
+      "center_received_at": "2026-12-02T23:17:04.482678+08:00",
+      "published_at": "2026-12-02T23:17:09.622255+08:00",
+      "byte_count_and_sha256_verified": true,
+      "receipt_and_clocks_verified": true
+    }
+  ]
+}

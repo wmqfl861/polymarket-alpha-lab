@@ -1,0 +1,11 @@
+{
+  "dataset": "alpha-international-football-results-by-year",
+  "version": "20261202-preholdout-r1",
+  "manifest_sha256": "9464315e93340c2a84209efd833b13ed7e6b26e4823c0ff2ef510a91bd7cc687",
+  "members_verified": 154,
+  "bytes_verified": 3617626,
+  "ordered_path_receipt_hash_size_sha256": "1494e65a76dc03443294ea883f2c2734c805f5338cb4e4145ffcc1a26d04562a",
+  "checked_against_origin_bytes": true,
+  "started_utc": "2026-12-02T15:13:46.961091+00:00",
+  "finished_utc": "2026-12-02T15:14:06.382801+00:00"
+}

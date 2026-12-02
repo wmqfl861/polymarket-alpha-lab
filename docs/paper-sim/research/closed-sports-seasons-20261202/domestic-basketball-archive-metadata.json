@@ -1,0 +1,211 @@
+{
+  "source_version": 3,
+  "scope": "ZIP member directory, Parquet FileMetaData and only the Thrift headers of season/date/key pages. No CSV was opened and no data page or protected row was decoded.",
+  "tables": {
+    "closing_odds.parquet": {
+      "footer_bytes": 5456,
+      "rows": 180424,
+      "row_groups": [
+        {
+          "rows": 180424,
+          "partition_predicate_statistics": {
+            "game_id": {
+              "min": 13102,
+              "max": 34612,
+              "page_location_index": false,
+              "page_value_index": false,
+              "data_page_headers": [
+                {
+                  "physical_rows": 180424,
+                  "min": 13102,
+                  "max": 34612
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "games.parquet": {
+      "footer_bytes": 13891,
+      "rows": 34644,
+      "row_groups": [
+        {
+          "rows": 34644,
+          "partition_predicate_statistics": {
+            "game_id": {
+              "min": 1,
+              "max": 34644,
+              "page_location_index": false,
+              "page_value_index": false,
+              "data_page_headers": [
+                {
+                  "physical_rows": 34644,
+                  "min": 1,
+                  "max": 34644
+                }
+              ]
+            },
+            "competition": {
+              "min": "EuroCup",
+              "max": "Spain ACB",
+              "page_location_index": false,
+              "page_value_index": false
+            },
+            "season": {
+              "min": "2007-08",
+              "max": "2026-27",
+              "page_location_index": false,
+              "page_value_index": false,
+              "data_page_headers": [
+                {
+                  "physical_rows": 34644,
+                  "min": "2007-08",
+                  "max": "2026-27"
+                }
+              ]
+            },
+            "date": {
+              "min": "2008-01-02",
+              "max": "2026-10-18",
+              "page_location_index": false,
+              "page_value_index": false,
+              "data_page_headers": [
+                {
+                  "physical_rows": 34644,
+                  "min": "2008-01-02",
+                  "max": "2026-10-18"
+                }
+              ]
+            },
+            "start_time_utc": {
+              "min": 1452366000000000,
+              "max": 1792252800000000,
+              "page_location_index": false,
+              "page_value_index": false
+            }
+          }
+        }
+      ]
+    },
+    "odds_history.parquet": {
+      "footer_bytes": 6658,
+      "rows": 1197977,
+      "row_groups": [
+        {
+          "rows": 1048576,
+          "partition_predicate_statistics": {
+            "game_id": {
+              "min": 13102,
+              "max": 32382,
+              "page_location_index": false,
+              "page_value_index": false,
+              "data_page_headers": [
+                {
+                  "physical_rows": 686080,
+                  "min": 13102,
+                  "max": 26378
+                },
+                {
+                  "physical_rows": 362496,
+                  "min": 26378,
+                  "max": 32382
+                }
+              ]
+            }
+          }
+        },
+        {
+          "rows": 149401,
+          "partition_predicate_statistics": {
+            "game_id": {
+              "min": 32382,
+              "max": 34612,
+              "page_location_index": false,
+              "page_value_index": false,
+              "data_page_headers": [
+                {
+                  "physical_rows": 149401,
+                  "min": 32382,
+                  "max": 34612
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "odds_open_close.parquet": {
+      "footer_bytes": 6799,
+      "rows": 201931,
+      "row_groups": [
+        {
+          "rows": 201931,
+          "partition_predicate_statistics": {
+            "game_id": {
+              "min": 13102,
+              "max": 34612,
+              "page_location_index": false,
+              "page_value_index": false,
+              "data_page_headers": [
+                {
+                  "physical_rows": 201931,
+                  "min": 13102,
+                  "max": 34612
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "player_box_scores.parquet": {
+      "footer_bytes": 13806,
+      "rows": 8128,
+      "row_groups": [
+        {
+          "rows": 8128,
+          "partition_predicate_statistics": {
+            "game_id": {
+              "min": 32169,
+              "max": 34184,
+              "page_location_index": false,
+              "page_value_index": false,
+              "data_page_headers": [
+                {
+                  "physical_rows": 8128,
+                  "min": 32169,
+                  "max": 34184
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "team_box_scores.parquet": {
+      "footer_bytes": 11429,
+      "rows": 760,
+      "row_groups": [
+        {
+          "rows": 760,
+          "partition_predicate_statistics": {
+            "game_id": {
+              "min": 32169,
+              "max": 34184,
+              "page_location_index": false,
+              "page_value_index": false,
+              "data_page_headers": [
+                {
+                  "physical_rows": 760,
+                  "min": 32169,
+                  "max": 34184
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

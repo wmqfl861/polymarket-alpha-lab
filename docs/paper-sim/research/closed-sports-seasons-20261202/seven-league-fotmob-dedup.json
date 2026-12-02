@@ -1,0 +1,369 @@
+{
+  "existing_registered_season_index": false,
+  "manifest_count": 45,
+  "manifests": [
+    {
+      "already_an_index": false,
+      "batch_id": 1,
+      "dataset_id": "peer-openfootball-history",
+      "manifest_sha256": "8e9877b48ca004697f21c466478f446d79560a8f775ea011bdf3c829c471deed",
+      "members": 76,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 2,
+      "dataset_id": "alpha-openfootball-confirmed-mirror",
+      "manifest_sha256": "c17c3ca40bf75acc3a4217707f18f0f594ba0cf784cd2f1bb8086d1896dfdae0",
+      "members": 1,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 3,
+      "dataset_id": "alpha-football-data-history",
+      "manifest_sha256": "5ac3385f9bac11584eae72a71b1a2c9e23aa22cb8e69d19457282da1ea8e8a46",
+      "members": 9,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 4,
+      "dataset_id": "peer-nba-modern-adjudicated",
+      "manifest_sha256": "41618f6c63e7b9192329f195c78712311117e8b3ab675ecfe5d89b22215a595e",
+      "members": 9,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 5,
+      "dataset_id": "peer-openfootball-eleven-europe",
+      "manifest_sha256": "d08c3f525156815f89c6e960a04285419cba51a2dd0e01014c52fa9753926055",
+      "members": 26,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 6,
+      "dataset_id": "peer-openfootball-eleven-football-json",
+      "manifest_sha256": "3fb71640910f1a5e3b03e762f7ce8d4225af64e67eca8459ebafc7b07f3b3b18",
+      "members": 9,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 7,
+      "dataset_id": "peer-openfootball-eleven-world",
+      "manifest_sha256": "4147fd09d9dbb6f51aee926ab97893f0277a9b84409354617bd42d115a61d7b4",
+      "members": 35,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 8,
+      "dataset_id": "peer-openfootball-native-europe",
+      "manifest_sha256": "76781a6f9774923271dc2efd7c2ecb98857916231bcfde9e4cd2a15cdf221aa1",
+      "members": 183,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 9,
+      "dataset_id": "peer-openfootball-native-football-json",
+      "manifest_sha256": "9b0e06aa69a649f6037376bfb0d8a67749761a7096a99340fe4225d96ef787c5",
+      "members": 206,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 10,
+      "dataset_id": "peer-openfootball-native-world",
+      "manifest_sha256": "bb6f281d9d81fae5b26aa5a0342313cec10dd3e4452c668926a270eb29a1b2b4",
+      "members": 135,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 11,
+      "dataset_id": "peer-openligadb-epl",
+      "manifest_sha256": "77782a4113a8d07c864593a22f6653c918233a18554bdfdeb3e89005e155c55c",
+      "members": 28,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 12,
+      "dataset_id": "alpha-legacy-archived-xg-and-ratings",
+      "manifest_sha256": "1fa3de28e16137b79fba7025758330e15b0220bc048bdace451540790d0d1e5b",
+      "members": 96,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 14,
+      "dataset_id": "peer-history-metadata-index",
+      "manifest_sha256": "a1dee040e703f36bb9642b09e94722ff9e017073f9901728961f5cb565465b4e",
+      "members": 1,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 15,
+      "dataset_id": "alpha-shared-fixture-metadata",
+      "manifest_sha256": "a9cda97d63e6ed827a18dada4ff08be83c44c03c4a0b82040d396d7eaf53a72c",
+      "members": 1,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 16,
+      "dataset_id": "alpha-history-origin-coverage",
+      "manifest_sha256": "c5a6f649a226be38fdc753be25f2b33cf9149141f03b81dae5a23da6750bf749",
+      "members": 1,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 17,
+      "dataset_id": "alpha-repository-sports-history",
+      "manifest_sha256": "bd70e500881e131def06e7541de64e84c8c6fe13f531e29919aeb3ed4c0106d0",
+      "members": 249,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 18,
+      "dataset_id": "alpha-repository-official-basketball",
+      "manifest_sha256": "e6c70b195e6bbf95ce50f6ea3609fc88d0ac8c28ad84a895d09c65c351494840",
+      "members": 17,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 19,
+      "dataset_id": "alpha-runtime-orderbook-responses",
+      "manifest_sha256": "b13aa75a0773097464fa472a943e25595dee13571c40245b8e83e63a54f67919",
+      "members": 8018,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 20,
+      "dataset_id": "alpha-runtime-sports-records",
+      "manifest_sha256": "00b786493b8e644e8b1de2c48a67de48f790793db8a119879f57512529f720dc",
+      "members": 29515,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 21,
+      "dataset_id": "alpha-research-basketball-official",
+      "manifest_sha256": "8a60bb98e881ac092c40b0d5a4e019332634e759c982705da4f76146f157d158",
+      "members": 30,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 22,
+      "dataset_id": "alpha-research-derived",
+      "manifest_sha256": "0c6df98b241192bf0c53a261134e10a372787ae543be005ea676a79a2a0a5fd9",
+      "members": 1271,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 23,
+      "dataset_id": "alpha-research-espn",
+      "manifest_sha256": "229623e9f94242259d77868a949ce8f6bf3b395b6f6823441191f3d01422688a",
+      "members": 18914,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 24,
+      "dataset_id": "alpha-research-football-data",
+      "manifest_sha256": "29d29bade43b09e67d81efafdd13419a29e9f51cfe5ddfb4fd3f6d8d14b87bb7",
+      "members": 13,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 25,
+      "dataset_id": "alpha-research-fotmob",
+      "manifest_sha256": "f902f920e7296b117f3e1d8e8fc80d06ac25bfb79b7c346882f1404c0b66eb2f",
+      "members": 10068,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 26,
+      "dataset_id": "alpha-research-openfootball-receipt",
+      "manifest_sha256": "f35805e6bf563877fe0d42571d3c4f55cbf23b0b54d84a923543a607fb78b6cb",
+      "members": 7,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 27,
+      "dataset_id": "alpha-research-polymarket",
+      "manifest_sha256": "d5186f69224415b5dedeff79dad33e15c3eb9d6ce5fa43181b6faf95a1d652a9",
+      "members": 42449,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 28,
+      "dataset_id": "alpha-legacy-basketball",
+      "manifest_sha256": "12ee2a5c045d6d4d1dcfba025756680e7babd5919275d6d2dacc216623ed431a",
+      "members": 517,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 29,
+      "dataset_id": "alpha-legacy-football",
+      "manifest_sha256": "4535b03c6d29ec84ff99b40be33fd26f8c8b3854241fdb2e81ef75588fc0b02f",
+      "members": 178,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 30,
+      "dataset_id": "alpha-legacy-simulation",
+      "manifest_sha256": "273e9ce883a49cb96acf13ae805a69e0ce8ed9b3402b6e415133e0f27a2a5a3d",
+      "members": 1,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 31,
+      "dataset_id": "alpha-research-derived-increments",
+      "manifest_sha256": "bf958d8748e9179e72d456bff15ba6fb66c02a297af95d8d9c648de44f20739e",
+      "members": 95,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 32,
+      "dataset_id": "alpha-research-espn-increments",
+      "manifest_sha256": "87f521a5e006091130f65b1f3120db6727ae2a09fb8248ee7847b421ef87cdea",
+      "members": 60,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 33,
+      "dataset_id": "alpha-research-polymarket-increments",
+      "manifest_sha256": "f3d55146ddb328d7e0c34f70da0fbef773ce181a30188dc3310a08c99dd9f2bc",
+      "members": 380,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 34,
+      "dataset_id": "alpha-runtime-orderbook-responses-increments",
+      "manifest_sha256": "33ebe192a0316a95d23cf8f6e5541266bf8bfdfcd51582d268f36d7bbb47be38",
+      "members": 34,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 35,
+      "dataset_id": "alpha-history-increment-coverage",
+      "manifest_sha256": "055fd16bb801c11c6bdefe2a604e24544bdc44d258d6fdd4c9a5b35cd6823d91",
+      "members": 4,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 36,
+      "dataset_id": "alpha-legacy-fotmob-fixtures",
+      "manifest_sha256": "30ef284ac6db7671e7a17c38225d968aed2261714434c4cb4af1314ca59289f2",
+      "members": 5620,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 37,
+      "dataset_id": "alpha-legacy-fotmob-clock-discrepancy",
+      "manifest_sha256": "c22c6e90850d5e416178a1a9966538d503cdded368e574b381dce1a6dc3405f7",
+      "members": 2,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 38,
+      "dataset_id": "alpha-legacy-espn-football",
+      "manifest_sha256": "314f52707679fe3daeb472c2b371de4175aa937fe0644b33b3e0fae7d3842726",
+      "members": 128,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 39,
+      "dataset_id": "alpha-legacy-espn-source-diagnostics",
+      "manifest_sha256": "e85c42e8909f1c79c6a2abf4837827917eef788fb60842482796df11fae948c6",
+      "members": 3,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 40,
+      "dataset_id": "alpha-research-derived-increments",
+      "manifest_sha256": "0933319daa71dd69d2b719b5446117c2d3ea1b3f88f85bc19bd7f3dde77b3017",
+      "members": 22,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 41,
+      "dataset_id": "alpha-research-espn-increments",
+      "manifest_sha256": "6dd1f317cb7a4143bfba60031a89ef3a78207bb7e8a36641e01f795a534b37b7",
+      "members": 20,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 42,
+      "dataset_id": "alpha-research-polymarket-increments",
+      "manifest_sha256": "9332ba66853e5744bf219ab6289db178041ccd3cf72837edb46b2c126d4860bf",
+      "members": 88,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 43,
+      "dataset_id": "alpha-runtime-orderbook-responses-increments",
+      "manifest_sha256": "5edf3cfd5f295e9d5b605ee4c540e7e323b53495ffa9628bbce162bfea76db67",
+      "members": 10,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 44,
+      "dataset_id": "alpha-history-increment-coverage",
+      "manifest_sha256": "fa7956a706b2b8472dc732dc28a3b0c215cd04127c798ef4f4e4a06ba2bf45a3",
+      "members": 4,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 45,
+      "dataset_id": "alpha-legacy-football",
+      "manifest_sha256": "59705d84df1e13c97e887720e65affbcf987f7b4e9c168b15c36b13c3e5fa229",
+      "members": 3,
+      "original_byte_digest_hits": 0
+    },
+    {
+      "already_an_index": false,
+      "batch_id": 46,
+      "dataset_id": "alpha-legacy-retention-metadata",
+      "manifest_sha256": "ecf5d93afe5bf47efe3a9d15e8741b3d63d93bc2158694c3a82f10f3e7f731cb",
+      "members": 3,
+      "original_byte_digest_hits": 0
+    }
+  ],
+  "matches": 863,
+  "member_count": 118539,
+  "source_restricted_original_sha256_hits": 0
+}
