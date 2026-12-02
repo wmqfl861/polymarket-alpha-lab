@@ -1,0 +1,141 @@
+{
+  "catalog_sha256": "3be624585a8dd122145711afd73d96aab9a4665b8e3ed790c12043c78b66c0c1",
+  "center_source_clock_or_byte_differences": 0,
+  "datasets": [
+    {
+      "batch_id": 31,
+      "complete_http_pairs": 0,
+      "dataset_id": "alpha-research-derived-increments",
+      "first_publish_body_wire_bytes_acknowledged": 508494,
+      "first_publish_staged_body_bytes": 2230832,
+      "manifest_sha256": "bf958d8748e9179e72d456bff15ba6fb66c02a297af95d8d9c648de44f20739e",
+      "published_at": "2026-12-02T10:23:22.098376+08:00",
+      "verified_member_bytes": 2230832,
+      "verified_members": 95
+    },
+    {
+      "batch_id": 32,
+      "complete_http_pairs": 30,
+      "dataset_id": "alpha-research-espn-increments",
+      "first_publish_body_wire_bytes_acknowledged": 265201,
+      "first_publish_staged_body_bytes": 11866524,
+      "manifest_sha256": "87f521a5e006091130f65b1f3120db6727ae2a09fb8248ee7847b421ef87cdea",
+      "published_at": "2026-12-02T10:23:43.345169+08:00",
+      "verified_member_bytes": 15651620,
+      "verified_members": 60
+    },
+    {
+      "batch_id": 33,
+      "complete_http_pairs": 190,
+      "dataset_id": "alpha-research-polymarket-increments",
+      "first_publish_body_wire_bytes_acknowledged": 3706474,
+      "first_publish_staged_body_bytes": 37578108,
+      "manifest_sha256": "f3d55146ddb328d7e0c34f70da0fbef773ce181a30188dc3310a08c99dd9f2bc",
+      "published_at": "2026-12-02T10:24:27.056534+08:00",
+      "verified_member_bytes": 37581011,
+      "verified_members": 380
+    },
+    {
+      "batch_id": 34,
+      "complete_http_pairs": 0,
+      "dataset_id": "alpha-runtime-orderbook-responses-increments",
+      "first_publish_body_wire_bytes_acknowledged": 49858,
+      "first_publish_staged_body_bytes": 683706,
+      "manifest_sha256": "33ebe192a0316a95d23cf8f6e5541266bf8bfdfcd51582d268f36d7bbb47be38",
+      "published_at": "2026-12-02T10:24:46.188697+08:00",
+      "verified_member_bytes": 684404,
+      "verified_members": 34
+    },
+    {
+      "batch_id": 35,
+      "complete_http_pairs": 0,
+      "dataset_id": "alpha-history-increment-coverage",
+      "first_publish_body_wire_bytes_acknowledged": 27770,
+      "first_publish_staged_body_bytes": 195597,
+      "manifest_sha256": "055fd16bb801c11c6bdefe2a604e24544bdc44d258d6fdd4c9a5b35cd6823d91",
+      "published_at": "2026-12-02T10:25:06.002321+08:00",
+      "verified_member_bytes": 195597,
+      "verified_members": 4
+    }
+  ],
+  "distinct_bytes": 53677168,
+  "distinct_sha256": 565,
+  "historical_precision": {
+    "distinct_earlier_bodies": 7,
+    "distinct_earlier_body_bytes": 1122401,
+    "new_receipts_that_reference_existing_bodies": 14,
+    "original_unit": "one complete unmodified HTTP response per original receipt; one complete unmodified runtime body per original response hash",
+    "repeat_observations_of_earlier_bodies_in_member_bytes": 3787999
+  },
+  "member_bytes": 56343464,
+  "members": 573,
+  "producer_center_readback_sha256": "e65bf7e6c3f510a768d15589bbe58460b88a3b90bf6a9b7dc7f65c7f7c529015",
+  "public_exact_manifest_reads_denied": 5,
+  "public_listed": 0,
+  "publication_transfer": {
+    "already_reusable_digests_before_publication": 7,
+    "already_reusable_distinct_bytes": 1122401,
+    "already_visible_versions_before_publication": 0,
+    "compressed_wire_bytes_for_this_successful_run": 4587847,
+    "distinct_payload_bytes_not_previously_visible": 52554767,
+    "first_publish_body_wire_bytes_acknowledged": 4557797,
+    "first_publish_staged_body_bytes": 52554767,
+    "repeat_already_visible_versions": 5,
+    "repeat_body_bytes_sent": 0
+  },
+  "source_window": {
+    "after_exclusive_utc": "2026-12-01T23:40:00+00:00",
+    "complete_http_pairs": 220,
+    "earlier_receipts_with_new_body": 0,
+    "new_receipts_with_earlier_body": 14,
+    "runtime_cumulative": {
+      "lower": {
+        "bytes": 677653063,
+        "rows": 8018
+      },
+      "upper": {
+        "bytes": 678337467,
+        "rows": 8052
+      }
+    },
+    "runtime_index_only": 0,
+    "runtime_originals": {
+      "bytes": 684404,
+      "rows": 34
+    },
+    "study_cumulative": {
+      "lower": {
+        "bytes": 3706954811,
+        "rows": 70970
+      },
+      "upper": {
+        "bytes": 3758770505,
+        "rows": 71507
+      }
+    },
+    "study_index_only": {
+      "news_text_or_inference_retained_at_origin": 13,
+      "origin_only_or_restricted_request": 3
+    },
+    "study_physical": {
+      "bytes": 51815694,
+      "rows": 537
+    },
+    "through_inclusive_utc": "2026-12-02T01:40:00+00:00"
+  },
+  "study_physical_dispositions": {
+    "exported": {
+      "bytes": 51675464,
+      "rows": 521
+    },
+    "news_text_or_inference_retained_at_origin": {
+      "bytes": 19370,
+      "rows": 13
+    },
+    "origin_only_or_restricted_request": {
+      "bytes": 120860,
+      "rows": 3
+    }
+  },
+  "verified_at_utc": "2026-12-02T02:28:29.509900+00:00"
+}
