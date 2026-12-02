@@ -1,0 +1,192 @@
+{
+  "adopted_project_migration_receipt_match": true,
+  "configuration_values_requested": 0,
+  "current_table_count": 34,
+  "historical_input_related_tables_added": [],
+  "learning_reports_dated_before_holdout": 0,
+  "local_socket": true,
+  "old_season_key_checks": [
+    {
+      "cache_key_present": false,
+      "eligible_registered_entry_result_count": null,
+      "league": "bra",
+      "season": "2022"
+    },
+    {
+      "cache_key_present": false,
+      "eligible_registered_entry_result_count": null,
+      "league": "bra",
+      "season": "2023"
+    },
+    {
+      "cache_key_present": false,
+      "eligible_registered_entry_result_count": null,
+      "league": "bra",
+      "season": "2024"
+    },
+    {
+      "cache_key_present": false,
+      "eligible_registered_entry_result_count": null,
+      "league": "bra",
+      "season": "2025"
+    },
+    {
+      "cache_key_present": false,
+      "eligible_registered_entry_result_count": null,
+      "league": "uru1",
+      "season": "2023"
+    },
+    {
+      "cache_key_present": false,
+      "eligible_registered_entry_result_count": null,
+      "league": "uru1",
+      "season": "2024"
+    },
+    {
+      "cache_key_present": false,
+      "eligible_registered_entry_result_count": null,
+      "league": "uru1",
+      "season": "2025"
+    },
+    {
+      "cache_key_present": false,
+      "eligible_registered_entry_result_count": null,
+      "league": "uzb1",
+      "season": "2023"
+    },
+    {
+      "cache_key_present": false,
+      "eligible_registered_entry_result_count": null,
+      "league": "uzb1",
+      "season": "2024"
+    },
+    {
+      "cache_key_present": false,
+      "eligible_registered_entry_result_count": null,
+      "league": "uzb1",
+      "season": "2025"
+    },
+    {
+      "cache_key_present": false,
+      "eligible_registered_entry_result_count": null,
+      "league": "col2",
+      "season": "2023"
+    },
+    {
+      "cache_key_present": false,
+      "eligible_registered_entry_result_count": null,
+      "league": "col2",
+      "season": "2024"
+    },
+    {
+      "cache_key_present": false,
+      "eligible_registered_entry_result_count": null,
+      "league": "col2",
+      "season": "2025"
+    },
+    {
+      "cache_key_present": false,
+      "eligible_registered_entry_result_count": null,
+      "league": "aseanc",
+      "season": "2024/2025"
+    }
+  ],
+  "original_inventory_date": "2026-12-01T23:52:47.110162+00:00",
+  "previous_table_count": 34,
+  "prior_registered_relation_coverage": {
+    "fixture": {
+      "exported": 2729,
+      "index_only": 0,
+      "rows": 2729
+    },
+    "football_admission_history": {
+      "exported": 2023,
+      "index_only": 0,
+      "rows": 2023
+    },
+    "football_admission_state": {
+      "exported": 244,
+      "index_only": 0,
+      "rows": 244
+    },
+    "football_admission_study": {
+      "exported": 3,
+      "index_only": 0,
+      "rows": 3
+    },
+    "football_domestic_study": {
+      "exported": 11,
+      "index_only": 0,
+      "rows": 11
+    },
+    "football_forward_chat_watch": {
+      "disposition": "operational_or_delivery_count_only",
+      "rows": 8
+    },
+    "football_forward_close": {
+      "exported": 3505,
+      "index_only": 0,
+      "rows": 3505
+    },
+    "football_forward_contract": {
+      "exported": 4969,
+      "index_only": 0,
+      "rows": 4969
+    },
+    "football_forward_observation": {
+      "exported": 5840,
+      "index_only": 0,
+      "rows": 5840
+    },
+    "football_forward_recommendation": {
+      "exported": 11,
+      "index_only": 0,
+      "rows": 11
+    },
+    "football_forward_result": {
+      "exported": 5844,
+      "index_only": 0,
+      "rows": 5844
+    },
+    "football_forward_work": {
+      "disposition": "operational_or_delivery_count_only",
+      "rows": 403
+    },
+    "football_learning_study": {
+      "exported": 11,
+      "index_only": 0,
+      "rows": 11
+    },
+    "football_prediction_feedback": {
+      "disposition": "derived_view_count_only",
+      "rows": 5859
+    },
+    "source_cache": {
+      "exported": 13,
+      "index_only": 1,
+      "rows": 14
+    }
+  },
+  "read_only_transaction": true,
+  "registered_relations_found": [
+    "fixture",
+    "football_admission_history",
+    "football_admission_state",
+    "football_admission_study",
+    "football_domestic_study",
+    "football_forward_chat_watch",
+    "football_forward_close",
+    "football_forward_contract",
+    "football_forward_observation",
+    "football_forward_recommendation",
+    "football_forward_result",
+    "football_forward_work",
+    "football_learning_study",
+    "football_prediction_feedback",
+    "source_cache"
+  ],
+  "research_cache_key_present": true,
+  "result_payload_rows_returned": 0,
+  "tables_not_listed_previously_count": 0,
+  "verified_at": "2026-12-02T16:09:22.079649+00:00"
+}

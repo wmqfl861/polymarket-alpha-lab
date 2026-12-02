@@ -1,0 +1,191 @@
+{
+  "available_native_seasons": [],
+  "center": {
+    "failed_html_response_digest_hits": 0,
+    "manifest_set_sha256": "e37d7fa96a3c9c4b77655e5cd440402d011eacc4648cbf4f851028bf4113816d",
+    "manifests": 60,
+    "members": 119758,
+    "registered_kind_or_named_source_key_hits": 0,
+    "registration_document_members": [
+      [
+        17,
+        "docs/paper-sim/research/full-review-20261201/epl-production-sources.json"
+      ]
+    ],
+    "snapshot_utc": "2026-12-02T16:09:03.303299+00:00",
+    "verified_legacy_parsed": [
+      {
+        "all_legacy_file_receipts": true,
+        "batch": 12,
+        "bytes": 596904,
+        "dates": 380,
+        "manifest_sha256": "1fa3de28e16137b79fba7025758330e15b0220bc048bdace451540790d0d1e5b",
+        "paths": [
+          "round2/raw/xg/EPL_2025.json",
+          "round3/raw/xg/EPL_2025.json",
+          "soccer/raw/xg/EPL_2025.json"
+        ],
+        "sha256": "5601db3f37a46039119d8fcd74ca18da20950fe4dd8c6281a8daaefe1c6e2a8e",
+        "source_received_at_known": false,
+        "source_season": 2025,
+        "with_pair_xg": 380
+      }
+    ]
+  },
+  "legacy_index": {
+    "EPL_year_json_filename_counts": {
+      "2020": 0,
+      "2021": 0,
+      "2022": 0,
+      "2023": 0,
+      "2024": 0,
+      "2025": 3
+    },
+    "formal_source_or_kind_names": 0,
+    "index_sha256": "971a0e9b86daf0b7a0a3c032c10c703390d3bf6f8cd85829c442857342ef7be6",
+    "registered_paths": 8873
+  },
+  "loader_sha256": "de70cfc246bd18abc053851a37e44b77b6fd605ec850e3e6cabee1c2a147df1a",
+  "missing_native_seasons": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "origin": {
+    "failed_2020_html_hash_hits": 0,
+    "origin_snapshot_bodies_read": 0,
+    "production_loader_read_only_probe": {
+      "available": [],
+      "missing": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    "registered_kinds_any_source": {},
+    "registered_season_keys": {
+      "2020": {
+        "opt18_epl_xg_raw": [],
+        "opt18_epl_xg_receipt": []
+      },
+      "2021": {
+        "opt18_epl_xg_raw": [],
+        "opt18_epl_xg_receipt": []
+      },
+      "2022": {
+        "opt18_epl_xg_raw": [],
+        "opt18_epl_xg_receipt": []
+      },
+      "2023": {
+        "opt18_epl_xg_raw": [],
+        "opt18_epl_xg_receipt": []
+      },
+      "2024": {
+        "opt18_epl_xg_raw": [],
+        "opt18_epl_xg_receipt": []
+      },
+      "2025": {
+        "opt18_epl_xg_raw": [],
+        "opt18_epl_xg_receipt": []
+      }
+    },
+    "same_study_controls": {
+      "2122": [
+        "epl_score_replay_csv",
+        "epl_score_replay_csv_receipt"
+      ],
+      "2223": [
+        "epl_score_replay_csv",
+        "epl_score_replay_csv_receipt"
+      ],
+      "2324": [
+        "epl_score_replay_csv",
+        "epl_score_replay_csv_receipt"
+      ],
+      "2425": [
+        "epl_score_replay_csv",
+        "epl_score_replay_csv_receipt"
+      ],
+      "2526": [
+        "epl_score_replay_csv",
+        "epl_score_replay_csv_receipt"
+      ]
+    },
+    "understat_url_alias_metadata_hits": 0
+  },
+  "registered_git": "afb28e2c0a09836a8b812bd7feb34bbe6b20d018",
+  "registration_file_sha256": "9155dbeb67fb8f91b362308aa5f1802973c0e16e98d2175e1b4fac2a72b23f43",
+  "scoring_run": false,
+  "seasons": {
+    "2020": {
+      "disposition": "HTTP 200 HTML, payload_parse_failed",
+      "registered_originals": 0,
+      "registered_source": "understat.com/getLeagueData/EPL/2020",
+      "role": "warmup",
+      "verified_receipts": 0
+    },
+    "2021": {
+      "disposition": "not requested after the failed 2020 check",
+      "registered_originals": 0,
+      "registered_source": "understat.com/getLeagueData/EPL/2021",
+      "role": "scoring",
+      "verified_receipts": 0
+    },
+    "2022": {
+      "disposition": "not requested after the failed 2020 check",
+      "registered_originals": 0,
+      "registered_source": "understat.com/getLeagueData/EPL/2022",
+      "role": "scoring",
+      "verified_receipts": 0
+    },
+    "2023": {
+      "disposition": "not requested after the failed 2020 check",
+      "registered_originals": 0,
+      "registered_source": "understat.com/getLeagueData/EPL/2023",
+      "role": "scoring",
+      "verified_receipts": 0
+    },
+    "2024": {
+      "disposition": "not requested after the failed 2020 check",
+      "registered_originals": 0,
+      "registered_source": "understat.com/getLeagueData/EPL/2024",
+      "role": "scoring",
+      "verified_receipts": 0
+    },
+    "2025": {
+      "disposition": "not requested after the failed 2020 check",
+      "registered_originals": 0,
+      "registered_source": "understat.com/getLeagueData/EPL/2025",
+      "role": "scoring",
+      "verified_receipts": 0
+    }
+  },
+  "upstream_record": {
+    "adapter_reason": "payload_parse_failed",
+    "bytes": 26719,
+    "content_type_family": "html",
+    "http_status": 200,
+    "league": "EPL",
+    "missing_warmup_and_scoring_season_start_years": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "received_utc": "2026-12-01T12:07:41.157327+00:00",
+    "requested_source": "understat.com/getLeagueData/EPL/2020",
+    "sha256": "5b30fb40930f2528f80af2978f919b833751e5ae74a6cfbd3289502df5fe1ea3",
+    "subsequent_seasons_requested": false,
+    "verification": "same registered client and endpoint",
+    "verified_seasons": []
+  },
+  "upstream_requests_during_audit": 0
+}

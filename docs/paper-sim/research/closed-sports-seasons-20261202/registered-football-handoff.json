@@ -1,0 +1,258 @@
+{
+  "bounded_prefix_bytes": 18847,
+  "catalog": {
+    "audience": "alpha",
+    "dataset_id": "alpha-betexplorer-registered-football-seasons",
+    "distinct_bytes": 1195188,
+    "files": 16,
+    "manifest_sha256": "e91c79e41cce43d9188751d5b7cf6d82048cc6193b3976372dbc1aa47cabeab6",
+    "version": "20261202-preholdout-r1"
+  },
+  "center_batch_id": 62,
+  "center_manifest_sha256": "e91c79e41cce43d9188751d5b7cf6d82048cc6193b3976372dbc1aa47cabeab6",
+  "digest_length_intersections": [],
+  "eligible_season_proof": {
+    "complete_season_rows": 3949,
+    "complete_seasons": 14,
+    "format": "registered-betexplorer-training-index-v1",
+    "frozen_training_ledger_sha256": "b50a4985e509016a4a966df40e52003872992aec09f6d180ab19904a1ccc2326",
+    "full_competition_training_checks": {
+      "aseanc": {
+        "holdout_exclusive": "2026-01-01",
+        "registered_training_sha256": "305c28578e2000e28ff0c333be4227c4d6ace66c151b722e8590062f6b9baf67",
+        "rows": 48,
+        "tuning": 18,
+        "warmup": 30
+      },
+      "bra": {
+        "holdout_exclusive": "2026-01-01",
+        "registered_training_sha256": "2dc1c3c8c8f7ff4ea4419a0d65c2325b3d85673344f67e20d1fbc7f7ac853c49",
+        "rows": 1520,
+        "tuning": 760,
+        "warmup": 760
+      },
+      "col2": {
+        "holdout_exclusive": "2026-01-01",
+        "registered_training_sha256": "5ec93a7b518bcbdfddaef4413638cd3dbba23f99affc36668031c65f4e7a173f",
+        "rows": 908,
+        "tuning": 303,
+        "warmup": 605
+      },
+      "uru1": {
+        "holdout_exclusive": "2026-01-01",
+        "registered_training_sha256": "11fe5ca643adef459ca424fdca83bdd333e4e00af7b246c0b2410ed860f1a1f2",
+        "rows": 887,
+        "tuning": 296,
+        "warmup": 591
+      },
+      "uzb1": {
+        "holdout_exclusive": "2026-01-01",
+        "registered_training_sha256": "db1ca3f817f27177d19a369785ad56b73a72f24a4262b0078d2a6177a9a3f007",
+        "rows": 604,
+        "tuning": 240,
+        "warmup": 364
+      }
+    },
+    "holdout_start": "2026-01-01",
+    "matches": 3967,
+    "partial_season_rows": 18,
+    "registered_source_index_sha256": "766732863c83225c7a344727c5856a163e2b38b778277fc9c178ded42a195f08",
+    "seasons": [
+      {
+        "coverage": "complete_registered_season",
+        "file": "seasons/aseanc/2024-2025.json",
+        "first_date": "2024-08-21",
+        "last_date": "2025-02-06",
+        "league": "aseanc",
+        "matches": 30,
+        "season": "2024-2025",
+        "sha256": "caf766f7ece864f76d268429d62530c4204102ad7c85311c24bfb57e53e72477",
+        "source_requests": 2
+      },
+      {
+        "coverage": "preholdout_prefix",
+        "file": "seasons/aseanc/2025-2026-preholdout.json",
+        "first_date": "2025-08-20",
+        "last_date": "2025-12-17",
+        "league": "aseanc",
+        "matches": 18,
+        "season": "2025-2026",
+        "sha256": "71351392c45efc023927616ead6d2ff975737fd2c8dc02ea3ac0be50168fc95b",
+        "source_requests": 0
+      },
+      {
+        "coverage": "complete_registered_season",
+        "file": "seasons/bra/2022.json",
+        "first_date": "2022-04-09",
+        "last_date": "2022-11-13",
+        "league": "bra",
+        "matches": 380,
+        "season": "2022",
+        "sha256": "1a4e3878d8b0e730eed9f592d0eadd8a6218e6e95e34e19d5d29ae925f2199b2",
+        "source_requests": 1
+      },
+      {
+        "coverage": "complete_registered_season",
+        "file": "seasons/bra/2023.json",
+        "first_date": "2023-04-15",
+        "last_date": "2023-12-07",
+        "league": "bra",
+        "matches": 380,
+        "season": "2023",
+        "sha256": "df8fd30acb9f8a6ee730b4c182eff748bfcb8236dfdbe1ea27467cb0852be64b",
+        "source_requests": 1
+      },
+      {
+        "coverage": "complete_registered_season",
+        "file": "seasons/bra/2024.json",
+        "first_date": "2024-04-13",
+        "last_date": "2024-12-08",
+        "league": "bra",
+        "matches": 380,
+        "season": "2024",
+        "sha256": "1947ab720d8f187e4a551a402fe0ec394b18730bc6edea8165aa789e26f47d5c",
+        "source_requests": 1
+      },
+      {
+        "coverage": "complete_registered_season",
+        "file": "seasons/bra/2025.json",
+        "first_date": "2025-03-29",
+        "last_date": "2025-12-07",
+        "league": "bra",
+        "matches": 380,
+        "season": "2025",
+        "sha256": "e299be2776f12c52eca44cc7b424e9265f726db48c5c523b150b76b343cfa38c",
+        "source_requests": 1
+      },
+      {
+        "coverage": "complete_registered_season",
+        "file": "seasons/col2/2023.json",
+        "first_date": "2023-02-03",
+        "last_date": "2023-11-12",
+        "league": "col2",
+        "matches": 304,
+        "season": "2023",
+        "sha256": "58e0528d0647bb2847fa70b25ca24e51737014716af5c6a7bc137a4afa85a86b",
+        "source_requests": 5
+      },
+      {
+        "coverage": "complete_registered_season",
+        "file": "seasons/col2/2024.json",
+        "first_date": "2024-02-02",
+        "last_date": "2024-11-23",
+        "league": "col2",
+        "matches": 301,
+        "season": "2024",
+        "sha256": "a96215c4fc2eb88b6c38766fac85df51728b1ee9e1c87da4aee370163d6e2ea4",
+        "source_requests": 5
+      },
+      {
+        "coverage": "complete_registered_season",
+        "file": "seasons/col2/2025.json",
+        "first_date": "2025-01-31",
+        "last_date": "2025-11-24",
+        "league": "col2",
+        "matches": 303,
+        "season": "2025",
+        "sha256": "da00695cfe271f15358debcba5b9e1aa55f564bc53ac42a9cbcd9f200c5ce69f",
+        "source_requests": 5
+      },
+      {
+        "coverage": "complete_registered_season",
+        "file": "seasons/uru1/2023.json",
+        "first_date": "2023-02-04",
+        "last_date": "2023-12-08",
+        "league": "uru1",
+        "matches": 295,
+        "season": "2023",
+        "sha256": "7bbe4b1263b5c957cc357861fe09b5ac01d917c71b5ed2f51862b8cd263c47ee",
+        "source_requests": 4
+      },
+      {
+        "coverage": "complete_registered_season",
+        "file": "seasons/uru1/2024.json",
+        "first_date": "2024-02-17",
+        "last_date": "2024-12-02",
+        "league": "uru1",
+        "matches": 296,
+        "season": "2024",
+        "sha256": "2e2763c597d1daa22130fda16c8f3c41915948934ad7544333ba644979b98c7f",
+        "source_requests": 4
+      },
+      {
+        "coverage": "complete_registered_season",
+        "file": "seasons/uru1/2025.json",
+        "first_date": "2025-01-31",
+        "last_date": "2025-11-09",
+        "league": "uru1",
+        "matches": 296,
+        "season": "2025",
+        "sha256": "64c0cf8d71c09e0d9eb8d653ff52f9ab8d553f4f6aad59e0ccec72c317f25969",
+        "source_requests": 4
+      },
+      {
+        "coverage": "complete_registered_season",
+        "file": "seasons/uzb1/2023.json",
+        "first_date": "2023-03-03",
+        "last_date": "2023-12-01",
+        "league": "uzb1",
+        "matches": 182,
+        "season": "2023",
+        "sha256": "d154841ee85dbcc156294d60d75916915dac1301d4b88b0f7bfe8d1d8d99f009",
+        "source_requests": 2
+      },
+      {
+        "coverage": "complete_registered_season",
+        "file": "seasons/uzb1/2024.json",
+        "first_date": "2024-03-01",
+        "last_date": "2024-11-30",
+        "league": "uzb1",
+        "matches": 182,
+        "season": "2024",
+        "sha256": "c101dbac3f95eead5de0bf464c2f6caa927758eae691e9514782e17d4e952ed7",
+        "source_requests": 2
+      },
+      {
+        "coverage": "complete_registered_season",
+        "file": "seasons/uzb1/2025.json",
+        "first_date": "2025-03-07",
+        "last_date": "2025-11-30",
+        "league": "uzb1",
+        "matches": 240,
+        "season": "2025",
+        "sha256": "a8b1655860bc1f6ca7a4bf55e9012dd0064f48dc4201bc4ef167a0b049423623",
+        "source_requests": 2
+      }
+    ],
+    "source": "BetExplorer",
+    "source_receipt_scope": "Source identities and original byte digests are known for 39 complete-season HTTP cache objects. The archived source provides no historical transport receipt clock."
+  },
+  "ordinary_preexisting_references_checked": 119045,
+  "ordinary_preexisting_versions_checked": 48,
+  "ordinary_readback": "ordinary-readback.json",
+  "origin_gzip_bytes": 1412282,
+  "origin_response_bytes": 7566806,
+  "previous_mixed_archive_manifest_matches": [],
+  "previous_runtime_cache_members": [
+    {
+      "dataset_id": "alpha-runtime-sports-records",
+      "manifest_sha256": "00b786493b8e644e8b1de2c48a67de48f790793db8a119879f57512529f720dc",
+      "version": "20261201T234000Z"
+    }
+  ],
+  "runtime_check": "runtime-check.json",
+  "software_changes": [
+    "tools/historical_replay/football.py",
+    "tools/historical_replay/football_registered.py",
+    "tools/historical_replay/football_registered_inputs.py"
+  ],
+  "source_code_tests": [
+    "tests/test_registered_football_training.py"
+  ],
+  "source_code_tests_run": {
+    "tests/test_registered_football_training.py": "4 passed"
+  },
+  "source_html_with_generic_web_markers": 39,
+  "source_response_count": 39,
+  "withheld_body_rows_opened": 0
+}
