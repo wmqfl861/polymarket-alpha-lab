@@ -58,16 +58,42 @@ class StudyPolymarketOriginals(archive.Originals):
         self.paths = {row["path"]: row for row in self.manifest["files"]}
         self.by_digest = {row["sha256"]: row for row in self.paths.values()
                           if row["path"].startswith(("http-receipt/", "http-body/"))}
+        self.prefetched = {}
+        self.body_receipts = {}
         self.center_wire = lru_cache(maxsize=24)(self._wire)
+
+    def prefetch_windows(self, windows):
+        requested = set()
+        for doc in windows:
+            book_sha = doc.get("book_sha256")
+            if book_sha is None:
+                continue
+            for ref in doc.get("references", ()):
+                key = ref["receipt_sha256"]
+                requested.update((f"http-receipt/{key}.json", f"http-body/{key}.bin"))
+                if ref["sha256"] == book_sha:
+                    break
+            for digest in doc.get("gamma_and_book_sha256s", ()):
+                member = self.by_digest.get(digest)
+                if member is not None:
+                    requested.add(member["path"])
+            if "references" not in doc:
+                for key, receipt in self.body_at(archive.stamp(doc["received_at"])):
+                    if receipt["body_sha256"] == book_sha and receipt["request"]["method"] == "POST":
+                        requested.update((f"http-receipt/{key}.json", f"http-body/{key}.bin"))
+        selected = [self.paths[path] for path in sorted(requested) if path in self.paths]
+        self.prefetched = self.reader.read(self.manifest, selected)
 
     def _wire(self, path):
         member = self.paths[path]
-        body = self.reader.read(self.manifest, [member])[member["path"]]
+        body = self.prefetched[path] if path in self.prefetched else self.reader.read(self.manifest, [member])[path]
         if sha256(body).hexdigest() != member["sha256"]:
             raise ValueError("Study original body digest mismatch")
         return body
 
     def _raw(self, digest):
+        if digest in self.body_receipts:
+            return self.center_wire(self.body_receipts[digest])
         member = self.by_digest.get(digest)
         return self.center_wire(member["path"]) if member is not None else super()._raw(digest)
 
@@ -89,6 +115,7 @@ class StudyPolymarketOriginals(archive.Originals):
                 if (not row or row["receipt_id"] != identity or row["sha256"] != sha
                         or archive.stamp(row["publisher_received_at"]) != received):
                     raise ValueError("Center lacks this exact Polymarket acquisition and response")
+            self.body_receipts[ref["sha256"]] = f"http-body/{key}.bin"
         return receipt
 
     def response(self, ref):

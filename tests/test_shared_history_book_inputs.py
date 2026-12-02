@@ -56,7 +56,8 @@ def test_runtime_books_share_fetches_but_preserve_holding_windows_and_response_s
     assert [r["_marks"][0]["received_at"] for r in entries] == [t.isoformat() for t in times[1:3]]
 
 
-def test_study_books_keep_original_request_receipt_time_and_batch():
+@pytest.mark.parametrize("prefetch", (False, True))
+def test_study_books_keep_original_request_receipt_time_and_batch(prefetch):
     publication = Published(inputs.STUDY)
     when = datetime(2026, 11, 30, 12, tzinfo=UTC)
     body = json.dumps([{"asset_id": "first"}, {"asset_id": "second"}]).encode()
@@ -79,8 +80,10 @@ def test_study_books_keep_original_request_receipt_time_and_batch():
     ref = {"receipt_sha256": sha, "sha256": body_sha, "received_at": when.isoformat()}
     document = {"received_at": when.isoformat(), "book_sha256": body_sha, "references": [ref]}
     archive = inputs.StudyPolymarketOriginals(None, publication)
+    if prefetch:
+        archive.prefetch_windows([document])
     assert archive.book(document) == (ref, json.loads(body))
-    assert publication.reads == [rpath, bpath]
+    assert sorted(publication.reads) == sorted((rpath, bpath))
     publication.members[1]["publisher_received_at"] = (when + timedelta(seconds=1)).isoformat()
     with pytest.raises(ValueError, match="exact Polymarket acquisition"):
         archive.book(document)

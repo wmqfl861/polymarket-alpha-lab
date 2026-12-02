@@ -194,6 +194,8 @@ def report(study, output, *, study_originals=sources.archive.Originals):
         conn.read_only = True
         originals = study_originals(conn)
         docs, excluded = sources.window_documents(conn)
+        if hasattr(originals, "prefetch_windows"):
+            originals.prefetch_windows(doc for group in docs.values() for doc in group)
         results = sources.study_results(conn, originals, docs)
         with closing(store_psycopg.connect_sports_paper_peer(read_only=True)) as peer:
             models = sources.operating_observations(peer, docs, results)
