@@ -3,9 +3,9 @@ from __future__ import annotations
 
 from ..football_admission.calendar import COMPETITIONS, MODEL_AGE, _calendar_url, details_url
 from ..football_evidence.clubs import _prematch_identity, _score, _season
+from .calendar_access import CalendarAccess, calendar_failure
 from .public_data import clean_label, document_digest, number, numeric_id, public_budget, record, same_team, stamp, team_key, utc_iso
 from collections import defaultdict, deque
-from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from pathlib import Path
 from polymarket_alpha_lab.papersim import fotmob, soccer_model, xg
@@ -159,6 +159,8 @@ def _historical_result(competition, match_id, match, deadline):
         goals = fotmob._extract_score(raw)
         if expected is not None and goals is not None and list(goals) == match["score"]:
             return _result(*expected, *goals)
+    except fotmob.FotMobSourceRefusal:
+        raise
     except Exception:
         return None
     return None
@@ -237,8 +239,9 @@ def _fixture_model(fixture, match, setup, current, prior, as_of):
             "fixture_id": fixture["fixture_id"], "team_ids": [home_id, away_id], "kickoff": fixture["kickoff"]}
 
 
-def refresh_models(fixtures, clock, source_cache):
+def refresh_models(fixtures, clock, source_cache, *, calendar_access=None):
     """Attach freshly matched xG inputs and return a portable rolling source cache."""
+    access = calendar_access if calendar_access is not None else CalendarAccess()
     as_of = clock()
     touched = defaultdict(list)
     for fixture in fixtures:
@@ -260,20 +263,32 @@ def refresh_models(fixtures, clock, source_cache):
         previous = record(cached.get(f"{code}:{year}"))
         prior_at = stamp(previous.get("calendar_at"))
         max_age = CALENDAR_AGE if key in current_keys else CALENDAR_RECHECK
-        if prior_at is not None and timedelta(0) <= as_of - prior_at <= max_age and previous.get("calendar"):
-            return key, previous.copy(), None
+        if access.pause is not None:
+            return key, previous.copy(), {"error": "calendar_paused"}
+        if (prior_at is not None and previous.get("calendar")
+                and (key not in current_keys or access.recovered_at is None or prior_at > access.recovered_at)
+                and timedelta(0) <= as_of - prior_at <= max_age):
+            return key, previous.copy(), {}
+        if access.preview:
+            return key, previous.copy(), {"error": "calendar_cache_only"}
         try:
             fetched = _calendar(COMPETITIONS[code], year, deadline, clock)
-        except Exception:
-            return key, previous.copy(), "calendar_unavailable"
+        except fotmob.FotMobSourceRefusal as error:
+            access.record_refusal(code, year, clock(), error)
+            return key, previous.copy(), {"error": "calendar_paused", "category": error.category,
+                                          "http_status": error.http_status}
+        except Exception as error:
+            return key, previous.copy(), calendar_failure(error)
         fetched.update(results=record(previous.get("results")), retry=record(previous.get("retry")),
                        seed_sha256=previous.get("seed_sha256"))
-        return key, fetched, None
+        return key, fetched, {}
 
-    with ThreadPoolExecutor(max_workers=5) as pool:
-        for key, block, error in pool.map(prepare, sorted(targets)):
-            model_inputs[key] = block
-            sources[f"{key[0]}:{key[1]}"] = {"error": error, "scheduled": len(record(block.get("calendar")))}
+    # One calendar request at a time under the scan lock. A rejection is durable
+    # before another league can request the same source. Live fixtures go first.
+    for target in sorted(targets, key=lambda key: (key not in touched, key not in current_keys, key)):
+        key, block, failure = prepare(target)
+        model_inputs[key] = block
+        sources[f"{key[0]}:{key[1]}"] = {"error": None, **failure, "scheduled": len(record(block.get("calendar")))}
 
     desired = {f"{COMPETITIONS[code].model_league}_{year}" for code, year in targets}
     seed = _seed_rows(PUBLIC_SEEDS, desired)
@@ -310,7 +325,7 @@ def refresh_models(fixtures, clock, source_cache):
     # A cold league gets the same slice as its neighbors on each scan. Missing
     # or malformed rows back off so they do not starve the remaining calendar.
     pending = []
-    while missing_by_league and len(pending) < HISTORY_REQUEST_LIMIT:
+    while not access.preview and access.pause is None and missing_by_league and len(pending) < HISTORY_REQUEST_LIMIT:
         for key in list(missing_by_league):
             pending.append(missing_by_league[key].popleft())
             if not missing_by_league[key]:
@@ -318,20 +333,22 @@ def refresh_models(fixtures, clock, source_cache):
             if len(pending) == HISTORY_REQUEST_LIMIT:
                 break
 
-    def refresh(item):
-        key, mid, match = item
+    # One FotMob request in flight lets the first refusal stop all remaining details.
+    for key, mid, match in pending:
         if time.monotonic() >= deadline:
-            return key, mid, None, False
-        return key, mid, _historical_result(COMPETITIONS[key[0]], mid, match, deadline), True
-
-    with ThreadPoolExecutor(max_workers=7) as pool:
-        for key, mid, score, tried in pool.map(refresh, pending):
-            block = model_inputs[key]
-            if score is not None:
-                block["results"][mid] = score
-                block["retry"].pop(mid, None)
-            elif tried:
-                block["retry"][mid] = utc_iso(clock() + HISTORY_RETRY)
+            break
+        code, year = key
+        try:
+            score = _historical_result(COMPETITIONS[code], mid, match, deadline)
+        except fotmob.FotMobSourceRefusal as error:
+            access.record_refusal(code, year, clock(), error)
+            break
+        block = model_inputs[key]
+        if score is not None:
+            block["results"][mid] = score
+            block["retry"].pop(mid, None)
+        else:
+            block["retry"][mid] = utc_iso(clock() + HISTORY_RETRY)
 
     observed = clock()
     if touched:
@@ -343,7 +360,10 @@ def refresh_models(fixtures, clock, source_cache):
         prior = model_inputs[(code, season - 1)]
         calendar = record(current.get("calendar"))
         current_at = stamp(current.get("calendar_at"))
-        if current_at is None or not timedelta(0) <= observed - current_at <= MODEL_AGE:
+        if access.pause is not None:
+            continue
+        if (current_at is None or not timedelta(0) <= observed - current_at <= MODEL_AGE
+                or (access.recovered_at is not None and current_at <= access.recovered_at)):
             for fixture in group:
                 fixture["reason"] = "赛程源暂不可用，仅观察"
             continue
@@ -387,8 +407,21 @@ def refresh_models(fixtures, clock, source_cache):
                  and int(name.rsplit(":", 1)[1]) >= oldest and isinstance(value, dict)}
     preserved.update({f"{code}:{year}": block for (code, year), block in model_inputs.items() if block.get("calendar")})
     refreshed_cache = {"version": 1, "seasons": preserved}
-    if touched:
+    if touched and not access.preview and access.pause is None:
         from .lineups import refresh as refresh_starting_xis
 
-        refresh_starting_xis(fixtures, refreshed_cache, cache.get("lineup_history"), clock, deadline)
+        refresh_starting_xis(fixtures, refreshed_cache, cache.get("lineup_history"), clock, deadline, access)
+    if (access.preview or access.pause is not None) and "lineup_history" in cache:
+        refreshed_cache["lineup_history"] = cache["lineup_history"]
+    if access.pause is not None:
+        pause = access.pause
+        source = sources.get(f"{pause['league']}:{pause['season']}")
+        if source is not None:
+            source.update(error="calendar_paused", category=pause["category"], http_status=pause["http_status"])
+        for group in touched.values():
+            for fixture in group:
+                if fixture["state"] == "scheduled":
+                    fixture.pop("model", None)
+                    fixture.pop("lineup_history", None)
+                    fixture["reason"] = "独立赛历来源已暂停，仅观察"
     return sources, refreshed_cache

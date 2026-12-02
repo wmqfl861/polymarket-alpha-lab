@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from . import database as store
+from .calendar_access import CalendarAccess
 from ..sports_paper_portfolio_store import jsonb as Jsonb
 from .public_data import CONFIRMED_BASELINE, CONFIRMED_OPENED_AT, INITIAL_CONFIRMED_LINEUP
 from datetime import UTC, datetime, timedelta
@@ -127,6 +128,8 @@ def limited_stats(value, depth=0):
 def scan_summary(stats, fixtures, rejected):
     return {
         "partial": stats.get("partial") is not False or rejected != 0,
+        "model_partial": stats.get("model_partial"),
+        "calendar_source": limited_stats(stats.get("calendar_source")),
         "fixtures": len(fixtures),
         "leagues": len({item.get("league") for item, _ in fixtures}),
         "modeled": sum(isinstance(item.get("model"), dict) for item, _ in fixtures),
@@ -272,7 +275,9 @@ def scan(connection, *, preview=False):
     started = store.db_now(connection)
     end = started + timedelta(hours=SCAN_HOURS)
     try:
-        items, stats = discover(started, hours=SCAN_HOURS, source_cache=store.source_cache(connection))
+        access = CalendarAccess(store.CalendarEvents(connection), preview=preview)
+        items, stats = discover(started, hours=SCAN_HOURS, source_cache=store.source_cache(connection),
+                                calendar_access=access)
         observations, rejected = validated_observations(items, started, end)
         summary = scan_summary(stats, observations, rejected)
     except Exception:

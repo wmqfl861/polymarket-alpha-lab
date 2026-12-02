@@ -2,9 +2,9 @@
 from __future__ import annotations
 
 from ..football_evidence.lineups import COMPLETION_LAG, HISTORY_GAMES, POLICY, _DIGEST, _SIDES, _ids, _target, _valid_match
+from .calendar_access import CalendarAccess
 from .clubs import details_url
 from .public_data import CONFIRMED_LINEUPS, clean_label, document_digest, numeric_id, public_budget, record, stamp, utc_iso
-from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from polymarket_alpha_lab.papersim import fotmob
 import hashlib
@@ -74,6 +74,8 @@ def _fetch(spec, clock, deadline):
             return None
         return _signed(spec | {"lineups": records, "source": details_url(spec["fixture_id"]), "provider": provider,
                                "observed_at": utc_iso(at), "raw_sha256": raw_hash})
+    except fotmob.FotMobSourceRefusal:
+        raise
     except Exception:
         # An unavailable or changing public feed leaves the normal model and its direct lineup path usable.
         return None
@@ -109,10 +111,13 @@ def _size(doc):
     return len(json.dumps(doc, ensure_ascii=False, allow_nan=False).encode("utf-8"))
 
 
-def refresh(fixtures, source_cache, old, clock, model_deadline):
+def refresh(fixtures, source_cache, old, clock, model_deadline, calendar_access=None):
     """Prepare nearby fixtures after the ordinary xG model, within the same scan deadline."""
     from .clubs import COMPETITIONS, MODEL_AGE, _season
 
+    access = calendar_access if calendar_access is not None else CalendarAccess()
+    if access.preview or access.pause is not None:
+        return
     now = clock()
     groups, needed = [], {}
     cache = record(old)
@@ -125,7 +130,8 @@ def refresh(fixtures, source_cache, old, clock, model_deadline):
         if code not in COMPETITIONS or fixture.get("state") != "scheduled" or not kickoff or not fixture.get("model"):
             continue
         comp = COMPETITIONS[code]
-        block = record(seasons.get(f"{code}:{_season(kickoff)}"))
+        season = _season(kickoff)
+        block = record(seasons.get(f"{code}:{season}"))
         cal_at, cal_hash = stamp(block.get("calendar_at")), block.get("calendar_sha256")
         if (cal_at is None or not timedelta(0) <= now - cal_at <= MODEL_AGE
                 or not _DIGEST.fullmatch(str(cal_hash or "")) or fixture.get("fotmob_league_id") != str(comp.fotmob_id)):
@@ -135,30 +141,30 @@ def refresh(fixtures, source_cache, old, clock, model_deadline):
             groups.append((fixture, reference, block["calendar_at"], cal_hash))
             for side in reference:
                 for match in side:
-                    needed.setdefault(match["fixture_id"], match)
+                    needed.setdefault(match["fixture_id"], (code, season, match))
 
     valid, delays, pending = {}, {}, []
-    for mid, spec in needed.items():
+    for mid, (code, season, spec) in needed.items():
         if _valid_match(prior.get(mid), spec, now):
             valid[mid] = prior[mid]
         elif (retry_at := stamp(retry.get(mid))) and now < retry_at <= now + RETRY_DELAY:
             delays[mid] = retry[mid]
         elif len(pending) < REQUESTS_PER_SCAN:
-            pending.append(spec)
+            pending.append((code, season, spec))
     deadline = min(model_deadline, time.monotonic() + COLLECTION_SECONDS)
-    if pending and time.monotonic() < deadline:
-        def collect(spec):
-            if time.monotonic() >= deadline:
-                return spec, None, False
-            return spec, _fetch(spec, clock, deadline), True
-
-        with ThreadPoolExecutor(max_workers=5) as pool:
-            for spec, response, attempted in pool.map(collect, pending):
-                mid = spec["fixture_id"]
-                if response:
-                    valid[mid] = response
-                elif attempted:
-                    delays[mid] = utc_iso(clock() + RETRY_DELAY)
+    for code, season, spec in pending:
+        if time.monotonic() >= deadline:
+            break
+        mid = spec["fixture_id"]
+        try:
+            response = _fetch(spec, clock, deadline)
+        except fotmob.FotMobSourceRefusal as error:
+            access.record_refusal(code, season, clock(), error)
+            return
+        if response:
+            valid[mid] = response
+        else:
+            delays[mid] = utc_iso(clock() + RETRY_DELAY)
     at = clock()
     for fixture, histories, calendar_at, calendar_hash in groups:
         ids = [[item["fixture_id"] for item in side] for side in histories]

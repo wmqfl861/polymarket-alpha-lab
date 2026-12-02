@@ -8,6 +8,7 @@ import json
 
 QUEUE_LOCK = 1
 SCAN_LOCK = 2
+CALENDAR_SCOPE = "football-scan/seven-leagues"
 PREGAME_STAGES = ("advance", "t90", "t30", "safety")
 
 
@@ -32,6 +33,39 @@ def binding(connection):
     ).fetchone()["ready"]
     if not ready:
         raise StoreError("notification_owner_binding_uninitialized")
+
+
+class CalendarEvents:
+    """Immutable calendar pause and recovery documents in the football scan database."""
+
+    def __init__(self, connection):
+        self.connection = connection
+
+    def latest(self, key: str) -> dict | None:
+        row = self.connection.execute(
+            "SELECT payload FROM football_notify.source_cache WHERE cache_key = %s",
+            (f"{CALENDAR_SCOPE}/{key}",),
+        ).fetchone()
+        return row["payload"] if row else None
+
+    def save(self, key: str, document: dict) -> dict:
+        if not isinstance(document, dict):
+            raise ValueError("football_calendar_event_invalid")
+        # A refusal must survive a later failure in the fixture/queue transaction.
+        if self.connection.info.transaction_status.name != "IDLE":
+            raise StoreError("football_calendar_event_requires_idle_connection")
+        with self.connection.transaction():
+            self.connection.execute("SET TRANSACTION ISOLATION LEVEL READ COMMITTED")
+            self.connection.execute(
+                """INSERT INTO football_notify.source_cache (cache_key, payload) VALUES (%s, %s)
+                   ON CONFLICT (cache_key) DO NOTHING""",
+                (f"{CALENDAR_SCOPE}/{key}", Jsonb(document)),
+            )
+            # A concurrent first writer can win the insert. Read its committed document.
+            stored = self.latest(key)
+            if stored is None:
+                raise StoreError("football_calendar_event_missing")
+            return stored
 
 
 def source_cache(connection):

@@ -36,9 +36,9 @@ is supplied), the request URL and the final (post-redirect) URL must
 sit inside the frozen ``https://www.fotmob.com/`` origin allowlist,
 and the explicit ``allow_public_fetch`` permission (paper-only
 default ``False``) is required before any connection is built. The
-retry/backoff and polite-spacing rules keep their frozen Phase 1
-semantics; with a shared budget each actual attempt charges the same
-round budget and every wait is clamped to the remaining round time,
+retry/backoff and polite-spacing rules apply to transient failures.
+An explicit source refusal ends the call. Each actual attempt charges
+the shared round budget and every wait is clamped to the remaining time,
 so budget exhaustion stops the loop instead of retrying past the
 round. Transform, dedup, cancelled-match, skip-rate, team-count,
 season and value checks below are frozen and untouched.
@@ -73,6 +73,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -96,6 +97,7 @@ __all__ = [
     "FotMobError",
     "FotMobLeague",
     "FotMobSchemaError",
+    "FotMobSourceRefusal",
     "HOST",
     "MAX_SKIP_RATE",
     "SLEEP_S",
@@ -139,6 +141,15 @@ class FotMobError(RuntimeError):
 
 class FotMobSchemaError(FotMobError):
     """Fail-closed upstream schema change; no snapshot block is emitted."""
+
+
+class FotMobSourceRefusal(FotMobError):
+    """An explicit provider refusal, with only its category and HTTP status."""
+
+    def __init__(self, category: str, http_status: int | None) -> None:
+        super().__init__(category, http_status)
+        self.category = category
+        self.http_status = http_status
 
 
 class FotMobLeague(Enum):
@@ -203,8 +214,14 @@ _RESPONSE_READ_LIMIT_DEFAULT = DEFAULT_MAX_RESPONSE_BYTES
 
 #: Frozen origin allowlist for every FotMob request (scheme + host).
 _ALLOWED_ORIGINS = (f"https://{HOST}/",)
+_REFUSAL_STATUSES = (401, 403, 429)
+_HTML_DOCUMENT = re.compile(
+    rb"(?:\xef\xbb\xbf)?\s*(?:(?:<!--.*?-->|<\?xml\b[^>]*>)\s*)*+"
+    rb"<(?:!doctype\s+html|html|head|body|title|meta|script|h1|div|center)(?=[\s>/])",
+    re.IGNORECASE | re.DOTALL,
+)
 
-#: Receives ``(url, raw_bytes)`` for every successful bounded read; the
+#: Receives ``(url, raw_bytes)`` for accepted bounded reads; the
 #: M2 adapters use it to build per-response evidence without changing
 #: the fetch functions' return values.
 ResponseSink = Callable[[str, bytes], None]
@@ -290,8 +307,20 @@ def _http_get_json(
         effective_timeout = min(
             effective_timeout, budget.effective_timeout_seconds()
         )
-    with urllib.request.urlopen(request, timeout=effective_timeout) as response:
+    try:
+        opened = urllib.request.urlopen(request, timeout=effective_timeout)
+    except urllib.error.HTTPError as exc:
+        if exc.code not in _REFUSAL_STATUSES:
+            raise
+        # HTTPError is also the open response. Check its origin and close it below.
+        opened = exc
+    with opened as response:
         _verify_origin(response.geturl())
+        status = getattr(response, "status", None)
+        if status in _REFUSAL_STATUSES:
+            raise FotMobSourceRefusal("http_refused", status)
+        if response.headers.get_content_type() in {"text/html", "application/xhtml+xml"}:
+            raise FotMobSourceRefusal("html_instead_of_calendar", status)
         read_limit = (
             budget.next_response_read_limit()
             if budget is not None
@@ -300,14 +329,29 @@ def _http_get_json(
         body = public_http.read_public_body(response, read_limit)
     if budget is not None:
         budget.charge_response_bytes(len(body))
+    if _HTML_DOCUMENT.match(body):
+        raise FotMobSourceRefusal("html_instead_of_calendar", status)
     if response_sink is not None:
         response_sink(url, body)
     try:
         return json.loads(body)
     except json.JSONDecodeError as exc:
-        raise FotMobError(
-            f"non-JSON response from {url} ({len(body)} bytes): {exc}"
-        ) from exc
+        raise FotMobError("non-JSON response") from exc
+
+
+def _retry_cause(error: Exception) -> Exception:
+    """Keep the last failure's type or HTTP status without retaining upstream data."""
+    if isinstance(error, urllib.error.HTTPError):
+        error.close()
+        return urllib.error.HTTPError("", error.code, "http_error", None, None)
+    if isinstance(error, FotMobError):
+        if isinstance(error.__cause__, json.JSONDecodeError):
+            return FotMobError("non-JSON response")
+        return FotMobError("response_error")
+    reason = error.reason if isinstance(error, urllib.error.URLError) else error
+    if isinstance(reason, TimeoutError):
+        return TimeoutError("timeout")
+    return ConnectionError("connection_error")
 
 
 def _fetch_json(
@@ -320,7 +364,7 @@ def _fetch_json(
 ) -> object:
     """Fetch with retry/backoff and polite spacing; fail via FotMobError.
 
-    The retry/backoff rules keep their frozen Phase 1 semantics
+    Explicit refusals end the call. Transient failures keep their Phase 1 timing
     (:data:`FETCH_ATTEMPTS` transport-error attempts, ``5 s x attempt``
     backoff, :data:`SLEEP_S` polite spacing). With a shared budget every
     actual attempt charges ``budget.charge_request()`` and every wait is
@@ -329,23 +373,32 @@ def _fetch_json(
     """
     require_public_fetch(allow_public_fetch)
     last_exc: Exception | None = None
-    for attempt in range(FETCH_ATTEMPTS):
-        if budget is not None:
-            budget.charge_request()
-        _polite_pause(budget)
-        try:
-            return _http_get_json(
-                url,
-                timeout=timeout,
-                allow_public_fetch=allow_public_fetch,
-                budget=budget,
-                response_sink=response_sink,
-            )
-        except (urllib.error.URLError, OSError, FotMobError) as exc:
-            last_exc = exc
-            if attempt < FETCH_ATTEMPTS - 1:
+    try:
+        for attempt in range(FETCH_ATTEMPTS):
+            if budget is not None:
+                budget.charge_request()
+            _polite_pause(budget)
+            try:
+                return _http_get_json(
+                    url,
+                    timeout=timeout,
+                    allow_public_fetch=allow_public_fetch,
+                    budget=budget,
+                    response_sink=response_sink,
+                )
+            except FotMobSourceRefusal:
+                raise
+            except (urllib.error.URLError, OSError, FotMobError) as exc:
+                last_exc = _retry_cause(exc)
+            if attempt < FETCH_ATTEMPTS - 1 and (
+                budget is None or (budget.remaining_requests() > 0 and budget.remaining_response_bytes() > 0)
+            ):
                 _sleep_bounded(5.0 * (attempt + 1), budget)
-    raise FotMobError(f"giving up after {FETCH_ATTEMPTS} attempts: {url} ({last_exc})")
+    except BudgetExhaustedError as exhausted:
+        if last_exc is None:
+            raise
+        raise exhausted from last_exc
+    raise FotMobError(f"giving up after {FETCH_ATTEMPTS} attempts ({last_exc})") from last_exc
 
 
 def fetch_fotmob_league(

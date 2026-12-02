@@ -105,18 +105,25 @@ def run(connect, name, ordinary, store, feed, consumer, *, original):
     partial = False
     failure = False
 
-    def discover(now, *, hours, source_cache):
+    def discover(now, *, hours, source_cache, calendar_access=None):
         assert now == moment and hours == 72
+        assert (calendar_access is None) == original
+        if calendar_access is not None:
+            assert calendar_access.preview is (step == "preview")
         if failure:
             raise ValueError("synthetic unavailable")
-        return deepcopy(inputs), {
+        stats = {
             "partial": partial,
+            "model_partial": True,
             "rejected": 0,
             "sources": {"fixture": {"pages": 1}},
             "window_start": now.isoformat(),
             "window_end": (now + timedelta(hours=hours)).isoformat(),
             "source_cache": {"version": 1, "retained": 2},
         }
+        if calendar_access is not None:
+            stats["calendar_source"] = calendar_access.status()
+        return deepcopy(inputs), stats
 
     states = []
     binder = store if original else ordinary
@@ -161,11 +168,19 @@ def test_scan_and_original_pregame_consumer(native, tmp_path, monkeypatch):
 
     connect, _ = native
     seed(connect)
-    old = run(
+    expected = run(
         connect, "scan_original", football_daily, football_store, football_feed, football_store, original=True
     )
     new = run(connect, "scan_candidate", cli, database, public_data, football_store, original=False)
-    assert new == old
+    # These scheduled fixtures have no model inputs and the source has no recorded pause.
+    diagnostics = {"model_partial": True, "calendar_source": {"status": "active"}}
+    for step, _, output, rows, _ in expected:
+        if step != "failed":
+            output.update(diagnostics)
+            if step != "preview":
+                (scan_state,) = rows["scan_state"]
+                scan_state["summary"].update(diagnostics)
+    assert new == expected
     snapshots = {step: (rc, output, rows, jobs) for step, rc, output, rows, jobs in new}
     assert not snapshots["preview"][2]["job"]
     first = snapshots["complete"]
@@ -195,6 +210,7 @@ def test_scan_and_original_pregame_consumer(native, tmp_path, monkeypatch):
             "ordinary_runs_per_database": len(new),
             "compared_complete_business_tables": list(TABLES),
             "ordinary_cli_and_original_consumer_equivalent": True,
+            "candidate_calendar_diagnostics": diagnostics,
             "private_databases": 2,
             "full_scan_queue_rows": len(first[2]["job"]),
             "due_original_consumer_stages": sorted(row[1] for row in first[3]),
