@@ -69,6 +69,26 @@
     },
     "manifest_sha256": "8e9877b48ca004697f21c466478f446d79560a8f775ea011bdf3c829c471deed",
     "nba": {
+      "installed_default_entrypoint": {
+        "archive_games": 7230,
+        "code_commit": "27cffa8877e28c88a572fcdf94078f33a81ac111",
+        "command": "pm861 nba model backtest",
+        "ordered_row_comparison": {
+          "lag_1_day": {
+            "differing_rows": 0,
+            "row_file_sha256": "add110181ad81b7d1c17b33bd7af1eecc420fdf75e72712be0538cd9d9f4604d",
+            "scored": 6150
+          },
+          "lag_2_days": {
+            "differing_rows": 0,
+            "row_file_sha256": "75c9561228366b168596e646c45cab1e9ddae84c36ecc428548b41802d2a766e",
+            "scored": 6150
+          }
+        },
+        "producer_receipt_sha256": "3c9008b7b2afdb46f658ff9049989b0e0b89babe3a64ddcb2bbc1a5cef74da35",
+        "publisher_reported_tests_passed": 53,
+        "receipt": "peer-nba-default-center.json"
+      },
       "native_results_agree": true,
       "ordered_data_mismatches": 0,
       "receipt_sha256": "73b390f13707f16e7ffdc2f922599efced250c890ac865dc9982d0a694abd3a9",

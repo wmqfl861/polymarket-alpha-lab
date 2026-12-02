@@ -23,6 +23,14 @@ pm861 football backtest --league epl --from-season 2022-23 --to-season 2023-24 \
   --horizons 60 --archive-lag-hours 24 --bootstrap 200 --seed 861
 ```
 
+另一项目用 NBA 数据卷的日常运行账户执行以下安装版命令，读取六季 NBA 赛果。把 `--lag-days` 设为 1 或 2 可以重跑已核对的两种成绩延迟。显式复核原件时追加 `--original-finals "$NBA/history-replay/originals/verified-finals.csv"`。[NBA 安装版对账](../../research/shared-history-20261202/peer-nba-default-center.json)
+
+```bash
+NBA="$HOME/.local/share/polymarket861-nba"
+"$NBA/venv/bin/pm861" --data-dir "$NBA/history-replay/state" nba model backtest \
+  --first-season 2021 --last-season 2025 --lag-days 1
+```
+
 浏览当前账户能读的版本可以使用以下命令。查看某日中心已经发布的清单时，可加带时区的 `--as-of`。
 
 ```bash
@@ -33,6 +41,8 @@ pm861 football backtest --league epl --from-season 2022-23 --to-season 2023-24 \
 ```
 
 `read` 采用相同的三个参数，另加 `--path` 指定清单中的精确相对路径，原始字节写入标准输出。Python 批量调用使用 `HistoryReader.manifest(dataset, version, manifest_sha256)` 和 `HistoryReader.read(manifest, selected_members)`。客户端先验证原清单 SHA-256，再核对所选文件的字节数与 SHA-256。网络中断、数据缺失和摘要不匹配时，回测会报错。
+
+来源和版本的迁移清单、当前时间覆盖和各项目可见的范围见[两项目历史库交付记录](../../research/shared-history-20261202/README.md)。
 
 中心版本截止时间只能回答该时刻已提交了哪些资料。重建比赛前的策略输入时，还需要来源发布时刻、原项目当时实际收到的时间，以及各项目登记的延迟。保留未知时钟的历史文件可以重建比分与统计，它不能提供当时可见性的证据。
 
