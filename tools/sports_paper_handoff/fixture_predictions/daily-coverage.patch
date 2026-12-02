@@ -1,0 +1,138 @@
+--- a/scripts/football_daily.py
++++ b/scripts/football_daily.py
+@@ -490,7 +490,47 @@
+     return summary
+
+
++def refresh_predictions(connection, *, budget_seconds=None):
++    """Only the existing minute tick shares its deadline with the notification workers."""
++    try:
++        from polymarket_alpha_lab.papersim import fixture_predictions
++
++        if budget_seconds is not None and budget_seconds < 0.5:
++            return {"state": "deferred", "reason": "prediction_tick_budget_exhausted"}
++        with connection.transaction():
++            if budget_seconds is not None:
++                # PG18 limits the whole transaction even when it has many small statements.
++                milliseconds = int(budget_seconds * 1000)
++                connection.execute(
++                    "SELECT set_config('lock_timeout', '250ms', true), "
++                    "set_config('statement_timeout', %s, true), set_config('transaction_timeout', %s, true)",
++                    (f"{milliseconds - 200}ms", f"{milliseconds}ms"),
++                )
++            return fixture_predictions.reconcile(connection, store.db_now(connection))
++    except Exception as error:
++        return {"state": "error", "reason": "prediction_refresh_failed", "error_type": type(error).__name__}
++
++
++def refresh_market_predictions(connection):
++    try:
++        from polymarket_alpha_lab.papersim import prediction_market_reference
++
++        return prediction_market_reference.collect(connection, store.db_now(connection))
++    except Exception as error:
++        return {"state": "error", "reason": "market_reference_collection_failed", "error_type": type(error).__name__}
++
++
++def read_predictions(connection, *, hours=24, past_hours=0):
++    try:
++        from polymarket_alpha_lab.papersim import fixture_predictions
++
++        return fixture_predictions.report(connection, store.db_now(connection), hours=hours, past_hours=past_hours)
++    except Exception as error:
++        return {"state": "error", "reason": "prediction_report_failed", "error_type": type(error).__name__}
++
++
+ def plan_tick(connection):
++    started = monotonic()
+     with connection.transaction():
+         store.lock_queue(connection)
+         now = store.db_now(connection)
+@@ -506,8 +546,16 @@
+     if lineups.get("reviews_activated"):
+         # The tick may have dispatched the earlier round before the starting XI was published.
+         workers = list(dict.fromkeys([*workers, *start_workers({"routine": 1})]))
+-    return {"state": "planned", "schedule_notifications": "disabled", "due": classes, "workers": workers,
+-            "confirmed_lineups": lineups}
++    # Dispatch the original jobs first and leave room for the 50-second service deadline.
++    coverage = refresh_predictions(connection, budget_seconds=min(5.0, 45.0 - (monotonic() - started)))
++    market = {"state": "deferred", "reason": "coverage_or_tick_budget_pending"}
++    if coverage.get("state") == "complete" and monotonic() - started < 35:
++        market = refresh_market_predictions(connection)
++    incomplete = (coverage.get("state") != "complete"
++                  or market.get("state") in {"error", "deferred", "paused", "unavailable"})
++    return {"state": "partial" if incomplete else "planned", "schedule_notifications": "disabled",
++            "due": classes, "workers": workers, "confirmed_lineups": lineups,
++            "prediction_coverage": coverage, "market_reference": market}
+
+
+ def review_context(info, update):
+@@ -1164,7 +1212,10 @@
+         (now - timedelta(days=3),),
+     ).fetchall()
+     next_job = connection.execute("SELECT min(next_try) AS at FROM job WHERE state = 'pending' AND deadline > %s", (now,)).fetchone()
+-    return {"state": "ready", "owner_binding_confirmed": True, "activated_at": owner["activated_at"],
++    predictions = read_predictions(connection)
++    state = "partial" if predictions.get("state") == "error" else "ready"
++    return {"state": state, "prediction_coverage": predictions.get("stats", predictions),
++            "owner_binding_confirmed": True, "activated_at": owner["activated_at"],
+             "as_of": now, "lingering": login_lingering(), "scan": scanned,
+             "fixtures": fixtures, "schedule_notifications": "disabled", "last_schedule_digest": overview, "recent_jobs": jobs,
+             "due": store.due_classes(connection, now), "next_pending_at": next_job["at"],
+@@ -1364,16 +1415,25 @@
+                                  help="Verified fixture ID or source alias, repeat for each fixture")
+         if name == "send-focus":
+             command.add_argument("--body-file", required=True, help="UTF-8 body for one focused observation")
++    coverage = commands.add_parser("predictions", help="Read per-fixture research predictions and coverage")
++    coverage.add_argument("--hours", type=int, default=24, help="Upcoming fixture horizon in hours")
++    coverage.add_argument("--past-hours", type=int, default=0, help="Include earlier kickoffs in the last 0 to 72 hours")
++    coverage.add_argument("--refresh", action="store_true", help="Refresh the research ledger before reading")
++    coverage.add_argument("--refresh-market", action="store_true", help="Refresh one eligible public market batch")
+     runner = commands.add_parser("worker")
+     runner.add_argument("worker_id", choices=[worker for items in WORKERS.values() for worker in items])
+     args = parser.parse_args()
+     command = args.command
++    if command == "predictions" and not (0 <= args.hours <= 72 and 0 <= args.past_hours <= 72):
++        parser.error("--hours and --past-hours must each be between 0 and 72")
+     preview = getattr(args, "preview", False)
+     if command in {"digest", "send-note"}:
+         print(json.dumps({"state": "disabled", "reason": "schedule_notifications_disabled"}))
+         return 0
+     try:
+-        with store.connect(read_only=preview or command in {"status", "route-check"}) as connection:
++        read_only = (preview or command in {"status", "route-check"}
++                     or command == "predictions" and not (args.refresh or args.refresh_market))
++        with store.connect(read_only=read_only) as connection:
+             if command == "init":
+                 result = {"state": "initialized", "activated_at": store.initialize(connection), "native_session_bound": True}
+             elif command == "scan":
+@@ -1382,6 +1442,17 @@
+                 result = status(connection)
+             elif command == "tick":
+                 result = plan_tick(connection)
++            elif command == "predictions":
++                refreshed = refresh_predictions(connection) if args.refresh else None
++                if refreshed is not None and refreshed.get("state") == "error":
++                    result = refreshed
++                else:
++                    market = refresh_market_predictions(connection) if args.refresh_market else None
++                    result = read_predictions(connection, hours=args.hours, past_hours=args.past_hours)
++                    if refreshed is not None:
++                        result = {**result, "refresh": refreshed}
++                    if market is not None:
++                        result = {**result, "market_reference": market}
+             elif command == "worker":
+                 result = worker(connection, args.worker_id)
+             elif command == "route-check":
+@@ -1394,6 +1465,11 @@
+                 result = enqueue_focus(connection, args.key, args.until, args.fixture,
+                                        read_focus_body(args.body_file), preview=preview)
+         print(json.dumps(result, ensure_ascii=False, default=lambda value: value.isoformat()))
++        if (command == "predictions" and (result.get("state") == "error"
++                or result.get("refresh", {}).get("state", "complete") != "complete")
++                or command in {"status", "tick"} and result.get("prediction_coverage", {}).get("state") == "error"
++                or command in {"predictions", "tick"} and result.get("market_reference", {}).get("state") in {"error", "paused", "unavailable"}):
++            return 1
+         return 0
+     except store.StoreError as error:
+         code = str(error)

@@ -1,0 +1,63 @@
+{
+  "as_of": "2026-12-02T23:34:55.590151+00:00",
+  "registry": {
+    "all_current_revisions": 3159,
+    "explicit_stored_results": 3159,
+    "missed_past": 0,
+    "missing_in_horizon": 0
+  },
+  "next_24_hours": {
+    "fixtures": 189,
+    "with_decision": 189,
+    "reference": 151,
+    "reference_with_probabilities": 126,
+    "reference_market_only": 4,
+    "reference_with_partial_probabilities": 0,
+    "reference_without_probabilities": 25,
+    "with_zero_stake_watch": 4,
+    "discovery_only": 38,
+    "decisions": {
+      "not_recommended": 189
+    },
+    "forecast_basis": {
+      "team_model": 108,
+      "unavailable": 63,
+      "archived_registered_research_forecast": 10,
+      "market_reference": 4,
+      "reconstructed_registered_research_forecast": 3,
+      "archived_team_model": 1
+    },
+    "pending_persistence": 0
+  },
+  "by_sport_in_reference": {
+    "basketball": {
+      "team": 108,
+      "market": 0,
+      "no_probability": 24
+    },
+    "football": {
+      "team": 14,
+      "market": 4,
+      "no_probability": 1
+    }
+  },
+  "sealed_football_matches": 10,
+  "previous_focus_platform_receipts": {
+    "accepted": 3,
+    "unconfirmed": 1
+  },
+  "time_zone_in_csv": "Asia/Shanghai",
+  "scope": "Current fixture revisions in the local football and basketball notification register. The next-24h section includes every scheduled or previously discovered fixture in that time range.",
+  "model_count_definition": "The team column includes archived or reconstructed model projections at their original evidence cutoff. Market-only rows use complete, verified single-batch Gamma full-game midpoints.",
+  "football_last_10": {
+    "prematch_research_outputs": 10,
+    "contracts": 40,
+    "directions": 80,
+    "directions_passing_numeric_screen": 1,
+    "formal_recommendations": 0,
+    "official_t90_t30_reviews": 200,
+    "reviews_without_independent_fixture": 200,
+    "confirmed_lineup_polls": 0,
+    "research_batch_sha256": "e4630c746204d16f835bd4b0a521fc44bf40b2d8bc297bab5a843b6f36a541b7"
+  }
+}

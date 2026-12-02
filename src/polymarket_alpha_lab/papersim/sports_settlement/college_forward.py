@@ -10,13 +10,20 @@ from datetime import date, timedelta
 
 
 def board(league, day, clock, deadline):
-    gender, _, periods = model.LEAGUES[league]
+    gender, _, _ = model.LEAGUES[league]
     slug = gender + "-college-basketball"
     url = f"{basketball.ESPN}/{slug}/scoreboard?dates={day:%Y%m%d}&groups=50&limit=200"
     payload, at = basketball._get_safe(url, deadline, clock)
+    return parse_scoreboard(league, day, url, payload, at, limit=200)
+
+
+def parse_scoreboard(league, day, url, payload, at, *, limit):
+    """Verify one registered ESPN scoreboard, including a previously sealed response."""
+    gender, _, periods = model.LEAGUES[league]
+    slug = gender + "-college-basketball"
     data = feed.record(payload)
     events = data.get("events")
-    if (at is None or not isinstance(events, list) or len(events) >= 200
+    if (at is None or not isinstance(events, list) or len(events) >= limit
             or [item.get("slug") for item in feed.rows(data.get("leagues"))] != [slug]):
         return None
     games, invalid_days, conflicts = {}, set(), set()
@@ -48,7 +55,7 @@ def board(league, day, clock, deadline):
             mascot = feed.clean_label(details.get("name"))
             alternate = mascot.removeprefix("Lady ")
             names = set(game[side + "_names"])
-            for school in (details.get("location"), details.get("shortDisplayName")):
+            for school in (details.get("location"), details.get("shortDisplayName"), details.get("abbreviation")):
                 if school and mascot:
                     names.update((f"{school} {mascot}", f"{school} {alternate}"))
             game[side + "_names"] = sorted(names)
@@ -372,6 +379,15 @@ def collect(connection, *, now=None, window_only=False):
             model.update_day(ratings[league], date_scores[league, day])
         through[league] = day
     reasons, placed, newly, price_due = Counter(), Counter(), 0, []
+    forecast_gaps = []
+
+    def record_gap(row, reason):
+        reasons[reason] += 1
+        if not row["predicted"]:
+            forecast_gaps.append({"fixture_key": row["id"], "revision": row["revision"],
+                                  "league": row["info"]["league"], "kickoff": feed.utc_iso(row["kickoff"]),
+                                  "reason": reason})
+
     for row in fixtures:
         info, tip = row["info"], row["kickoff"]
         lg = info["league"]
@@ -380,21 +396,23 @@ def collect(connection, *, now=None, window_only=False):
             continue
         games, _ = event_days.get((lg, model.season_day(tip)), ({}, False))
         if not games and not boards.get((lg, model.season_day(tip))):
-            reasons["board_unavailable"] += 1
+            record_gap(row, "board_unavailable")
             continue
         match = _matching_fixture(info, games, tip)
         if not match:
-            reasons["scheduled_team_time_identity_unverified"] += 1
+            record_gap(row, "scheduled_team_time_identity_unverified")
             continue
         source = games[match["id"]][1]
         if not model.eligible(ratings[lg], match["home_id"], match["away_id"]):
-            reasons["team_history_sparse"] += 1
+            record_gap(row, "team_history_sparse")
             continue
         if through[lg] != eligible_day:
-            reasons["history_gap"] += 1
+            record_gap(row, "history_gap")
             continue
         captured = clock()
         if not source["observed_at"] <= captured < tip:
+            if not row["predicted"]:
+                record_gap(row, "source_outside_pregame_window")
             continue
         if not row["predicted"]:
             p = model.probability(ratings[lg], match["home_id"], match["away_id"], match["neutral"])
@@ -430,6 +448,7 @@ def collect(connection, *, now=None, window_only=False):
                 price_gaps[reason] += 1
     return {"state": "complete" if all(boards.values()) else "partial", "observed_at": feed.utc_iso(clock()),
             "registered_at": registry["registered_at"], "model_version": model.VERSION, "fixtures": len(fixtures),
+            **({"forecast_gaps": forecast_gaps} if forecast_gaps else {}),
             "forecast_by_league": dict(placed), "new_forecasts": newly, "gaps": dict(reasons), "verified_finals": resolved,
             "corrected_finals": corrections, "verified_market_payouts": market_states["verified"], "void_markets": market_states["void"],
             "terminal_market_gaps": dict(terminal_gaps),

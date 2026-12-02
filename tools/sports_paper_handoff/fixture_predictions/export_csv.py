@@ -1,0 +1,77 @@
+"""Export the predictions command's JSON as a per-fixture CSV in Beijing time."""
+import csv
+from datetime import datetime
+import json
+import sys
+from zoneinfo import ZoneInfo
+
+
+BASIS = {
+    "team_model": "球队模型", "attached_team_model": "现役球队模型",
+    "registered_research_forecast": "已登记研究模型", "archived_team_model": "封存球队模型输入",
+    "archived_registered_research_forecast": "封存研究预测",
+    "reconstructed_registered_research_forecast": "按封存原件重建的研究预测",
+    "retained_pregame_model": "留存赛前球队预测", "retained_forward_model": "留存前向模型",
+    "sealed_pregame_research": "赛后整理的赛前零元研究预测",
+    "market_reference": "市场隐含概率", "unavailable": "暂无可核概率",
+}
+REASONS = {
+    "independent_fixture_missing": "缺可核对的独立比赛或球队标识",
+    "fotmob_unavailable": "赛历或首发来源不可用", "before_formal_review_window": "正式复核尚未开窗",
+    "no_completed_formal_review": "尚无已完成的正式判断", "research_only": "当前只供研究",
+    "thresholds_unmet": "未达到现行入场门槛", "outside_registered_models": "仅发现赛程，尚无登记模型",
+    "market_reference_only": "只有市场参考", "scheduled_team_time_identity_unverified": "两队身份与开赛时间未核齐",
+    "team_history_sparse": "一方或双方历史样本不足", "college_forecast_missing": "暂无已核实的大学篮球预测",
+    "no_recorded_pregame_decision": "未查到当时的正式评估", "no_retained_pregame_forecast": "未查到留存的赛前预测",
+    "registered_model_current_ratings": "按最新已封存赛果重算", "gamma_full_game_bid_ask_midpoints": "同批全场买卖中点",
+    "formal_paper_record": "有正式模拟记录", "fixture_not_pregame": "比赛已不在赛前状态",
+    "team_model_missing": "缺当场球队模型输入", "research_forecast_missing": "缺当场登记研究模型输入",
+}
+
+
+def beijing(value):
+    return datetime.fromisoformat(value).astimezone(ZoneInfo("Asia/Shanghai")).strftime("%Y-%m-%d %H:%M:%S") if value else ""
+
+
+def label(value):
+    return REASONS.get(value, value or "")
+
+
+def export(report, stream):
+    writer = csv.writer(stream)
+    writer.writerow(["核对时间（北京）", "开赛时间（北京）", "运动", "联赛", "主队", "客队", "范围", "预测依据",
+                     "主胜%", "平局%", "客胜%", "大2.5球%", "小2.5球%", "模型版本", "输入或行情时间（北京）",
+                     "市场参考有效至（北京）", "正式结论", "正式原因", "预测缺项或来源说明", "最近一次市场核查",
+                     "最近已过期概率",
+                     "零元重点方向", "平台回执", "比赛编号", "修订"])
+    for row in report["fixtures"]:
+        forecast, decision = row["forecast"], row["decision"]
+        probabilities = forecast["probabilities"]
+        models = forecast.get("models", [])
+        primary = next((m for m in models if m.get("probabilities") == probabilities), {})
+        at = forecast.get("quoted_at") or forecast.get("observed_at") or primary.get("observed_at")
+        outcome = {"not_recommended": "不推荐", "recommended": "正式模拟推荐",
+                   "previously_recommended": "此前有正式模拟推荐"}[decision["status"]]
+        watch = row.get("zero_stake_watch", {})
+        previous = row.get("last_available_forecast") or {}
+        previous_values = previous.get("probabilities")
+        watch_state = {"accepted": "平台已受理", "unconfirmed": "平台受理未确认",
+                       "no_submission_at_cutoff": "截至本次核对尚无交寄"}.get(watch.get("platform_state"), "")
+        causes = dict.fromkeys(label(c) for c in [forecast.get("team_model_reason"), forecast.get("reason"),
+                               forecast.get("research_archive_reason"), forecast.get("archive_reason")] if c)
+        writer.writerow([beijing(report["as_of"]), beijing(row["kickoff"]), {"football": "足球", "basketball": "篮球"}[row["sport"]],
+                         row["league"], row["home"], row["away"], "参考或建模" if row["scope"] == "reference" else "仅发现赛程",
+                         BASIS.get(forecast["basis"], forecast["basis"]) + ("（仅部分方向）" if forecast.get("partial") else ""),
+                         *(f"{100 * probabilities[k]:.2f}" if k in probabilities else ""
+                           for k in ("home", "draw", "away", "over_2_5", "under_2_5")),
+                         " / ".join(m["model_version"] for m in models if m.get("model_version")), beijing(at),
+                         beijing(forecast.get("valid_until")), outcome, label(decision["reason"]), "；".join(causes),
+                         row.get("market_check", {}).get("reason", ""),
+                         json.dumps({"observed_at": previous.get("quoted_at") or previous.get("observed_at"),
+                                     "probabilities": previous_values}, ensure_ascii=False) if previous_values else "",
+                         watch.get("direction", ""),
+                         watch_state, row["fixture_id"], row["revision"]])
+
+
+if __name__ == "__main__":
+    export(json.load(sys.stdin), sys.stdout)
