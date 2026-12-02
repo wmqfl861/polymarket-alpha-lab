@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 
 import psycopg
@@ -264,6 +265,89 @@ def run(connect, psql, pilot_body):
         current.close()
 
 
+def test_new_version_reuses_proved_originals_without_transfer(connect, psql):
+    """Cold publishers share only bodies that the production writer can prove for its audience."""
+    sys.path.insert(0, str(HERE.parents[3]))
+    from tools.shared_history import bulk_publish
+
+    # Use the exact installer names in a second database inside this disposable socket-only cluster.
+    demo = "pm_shared_sports_pilot"
+    writer = "pm_history_center_writer"
+    with connect("postgres") as admin:
+        for login in (writer, "pm_history_public_read"):
+            admin.execute(f"CREATE ROLE {login} LOGIN")
+            admin.execute(f"COMMENT ON ROLE {login} IS 'Two-project history archive role v1'")
+        admin.execute(f"GRANT {ALPHA_WRITER}, {PEER_WRITER} TO {writer}")
+        admin.execute(f"CREATE DATABASE {demo} OWNER {OWNER}")
+        admin.execute(f"COMMENT ON DATABASE {demo} IS 'Shared sports OpenFootball pilot, managed objects v1'")
+    psql(PILOT / "schema.sql", "-d", demo, "-c", f"SET ROLE {OWNER}", "-v", f"target_db={demo}")
+    psql(HERE / "schema.psql", "-d", demo)
+    psql(HERE / "access.psql", "-d", demo)
+
+    with TemporaryDirectory(prefix="history-bulk-reuse-") as tmp:
+        root = Path(tmp)
+        for name in ("catalogs", "manifests", "blobs"):
+            (root / name).mkdir()
+
+        class LocalGateway:
+            def __init__(self):
+                self.uploaded = 0
+                self.originals = []
+
+            @contextmanager
+            def stage(self, files):
+                payload = bytearray()
+                for file, digest, size in files:
+                    data = file.read_bytes()
+                    assert sha256(data).hexdigest() == digest and len(data) == size
+                    if file.parent == root / "blobs":
+                        self.originals.append(digest)
+                    payload.extend(data)
+                self.uploaded += len(payload)
+                tag = sha256(payload).hexdigest()
+                dest = root / "pm-shared-history-bulk-v1" / tag
+                dest.mkdir(parents=True, exist_ok=True)
+                (dest / "body.bin").write_bytes(payload)
+                yield tag
+
+            def sql(self, statement):
+                script = root / "request.psql"
+                script.write_text(f"\\setenv LOCALAPPDATA {root}\nSET ROLE {writer};\n" + statement)
+                return psql(script, "-d", demo, "-At").splitlines()
+
+        def fresh(dataset, version, scope, source_bodies):
+            publisher = PEER if dataset.startswith("peer-") else ALPHA
+            rows = []
+            for i, body in enumerate(source_bodies):
+                row = member(f"original-{i}", f"{dataset}/{version}/{i}", body)
+                (root / "blobs" / row["sha256"]).write_bytes(body)
+                rows.append(row)
+            raw = canonical(dict(format="shared-history-v1", dataset_id=dataset, version=version, files=rows))
+            digest = sha256(raw).hexdigest()
+            path = Path("manifests") / (digest + ".json")
+            (root / path).write_bytes(raw)
+            entry = dict(dataset_id=dataset, version=version, manifest=str(path), manifest_sha256=digest,
+                         publisher=publisher, source="fixture-source", audience=scope, rights_basis="isolated fixture")
+            gateway = LocalGateway()
+            bulk_publish.publish(gateway, root / "catalogs/approved", entry, {}, root / "receipts")
+            receipt = json.loads((root / "receipts" / (digest+".json")).read_bytes())
+            return gateway, receipt
+
+        own, shared, peer, unseen = b"private alpha", b"shared source", b"private peer", b"new original"
+        for dataset, scope, body in (("alpha-history","alpha",own), ("peer-public","shared",shared),
+                                     ("peer-private","peer",peer)):
+            gateway, _ = fresh(dataset, "first", scope, [body])
+            assert len(gateway.originals) == 1
+        gateway, receipt = fresh("alpha-history", "next", "alpha", [own,shared,own])
+        assert gateway.uploaded > 0 and gateway.originals == []  # New manifest, no original-body frame.
+        assert receipt["original_bytes_staged"] == receipt["original_wire_bytes_acknowledged"] == 0
+        gateway, receipt = fresh("alpha-history", "later", "alpha", [peer,unseen])
+        assert gateway.originals == [sha256(body).hexdigest() for body in (peer, unseen)]
+        assert receipt["original_bytes_staged"] == len(peer) + len(unseen)
+        gateway, _ = fresh("alpha-public", "first", "shared", [own])
+        assert gateway.originals == [sha256(own).hexdigest()]
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pg-bin", type=Path, required=True)
@@ -272,4 +356,5 @@ if __name__ == "__main__":
     print("start", datetime.now(timezone.utc).isoformat(timespec="seconds"), flush=True)
     with cluster(args.pg_bin) as setup:
         run(*setup, args.pilot_original.read_bytes())
+        test_new_version_reuses_proved_originals_without_transfer(*setup)
     print("shared history native regression passed", datetime.now(timezone.utc).isoformat(timespec="seconds"))

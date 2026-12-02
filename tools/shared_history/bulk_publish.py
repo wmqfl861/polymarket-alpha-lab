@@ -263,6 +263,33 @@ COMMIT;
 """)
 
 
+def reuse_proved_members(sql_args):
+    """Ask the existing rights-scoped writer to accept each member without a body."""
+    # No global payload lookup. The writer returns the same "full file required"
+    # for previously unseen content and for a matching digest in another private scope.
+    # Quote the entire anonymous block as well as its dataset/version literals.
+    block = f"""
+DECLARE
+    member record;
+    accepted text;
+BEGIN
+    FOR member IN SELECT path, sha256 FROM sports_history.missing_files({sql_args}) LOOP
+        BEGIN
+            accepted := sports_history.put_file({sql_args}, member.path, NULL::bytea);
+            IF accepted IS DISTINCT FROM member.sha256 THEN
+                RAISE EXCEPTION 'Reusable member SHA-256 differs from manifest' USING ERRCODE='23514';
+            END IF;
+        EXCEPTION WHEN invalid_parameter_value THEN
+            IF SQLERRM <> 'Full file required for this publisher and rights scope' THEN
+                RAISE;
+            END IF;
+        END;
+    END LOOP;
+END
+"""
+    return "DO " + quote(block) + ";\n"
+
+
 def stage_manifest(gateway,catalog,row,files):
     path=catalog.parent.parent/row['manifest']
     args=','.join(quote(row[k]) for k in ('dataset_id','version'))
@@ -271,7 +298,8 @@ def stage_manifest(gateway,catalog,row,files):
         output=gateway.sql(with_large_object(group,
             f'SELECT sports_history_access.register_dataset({reg}) AS registered \\gset\n'
             f'SELECT sports_history.begin_batch({args},lo_get(:stage_oid::oid),{quote(row["manifest_sha256"])}) AS version_id \\gset\n'
-            f"SELECT coalesce(json_agg(path),'[]') FROM sports_history.missing_files({args});"))
+            + reuse_proved_members(args)
+            + f"SELECT coalesce(json_agg(path),'[]') FROM sports_history.missing_files({args});"))
     missing=set(json.loads(output[-1]))
     checked(missing<={f['path'] for f in files},'center returned unregistered paths')
     return args,missing
@@ -314,13 +342,16 @@ def publish(gateway,catalog,row,known,receipts):
     start=time.monotonic()
     args,missing=stage_manifest(gateway,catalog,row,files)
     audience=row['audience']
-    proved=known.setdefault(audience,{PILOT})
+    proved=known.setdefault(audience,set())
     proved.update(known.get('shared',()))
     proved.update(f['sha256'] for f in files if f['path'] not in missing)
     progress(dataset=row['dataset_id'],pending=len(missing),files=len(files))
     done=0
+    original_bytes = 0
+    wire_before_originals = gateway.uploaded
     for group in groups((f for f in files if f['path'] in missing),proved):
         size=put_group(gateway,root,args,group,proved)
+        original_bytes += size
         proved.update(f['sha256'] for f in group)
         done+=len(group)
         progress(dataset=row['dataset_id'],committed=done,pending=len(missing)-done,body_bytes_in_group=size,
@@ -328,6 +359,8 @@ def publish(gateway,catalog,row,known,receipts):
     batch=int(gateway.sql(f'SELECT sports_history.publish_batch({args});')[-1])
     rec={'dataset_id':row['dataset_id'],'version':row['version'],'audience':audience,'publisher':row['publisher'],
          'manifest_sha256':row['manifest_sha256'],'files':len(files),'source_bytes':sum(f['bytes'] for f in files),
+         'original_bytes_staged':original_bytes,
+         'original_wire_bytes_acknowledged':gateway.uploaded-wire_before_originals,
          'batch_id':batch,'newly_sent_members':len(missing),'verified_utc':datetime.now(UTC).isoformat()}
     receipts.mkdir(parents=True,exist_ok=True)
     path=receipts/(row['manifest_sha256']+'.json')
