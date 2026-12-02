@@ -1,0 +1,133 @@
+{
+  "environment_trial_notes": [
+    "The evidence plugin rejected two invocation forms before execution. The verified invocation used long tracebacks, fd capture, all captured output and assertion verbosity 2.",
+    "A partition trial exceeded the Unix socket pathname limit in its long temporary directory. The complete run used short independent temporary paths."
+  ],
+  "final_complete_offline": {
+    "commit": "b402e55586132e5981253cfed7e1319ec593cdfb",
+    "counts": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 44958,
+      "skipped": 590,
+      "tests": 45548
+    },
+    "duplicate_test_items": 0,
+    "end": "2026-12-02T02:50:49.250792+00:00",
+    "exit": 0,
+    "failures": [],
+    "missing_test_items": 0,
+    "profile": "offline, six disjoint partitions; union compared to independent full default collection on the same commit",
+    "pytest": "9.1.1",
+    "python": "3.12.3",
+    "shards": [
+      {
+        "end": "2026-12-02T02:46:17.186732+00:00",
+        "errors": 0,
+        "exit": 0,
+        "failures": 0,
+        "shard": "shard-1",
+        "skipped": 0,
+        "start": "2026-12-02T02:29:21.010655+00:00",
+        "tests": 1
+      },
+      {
+        "end": "2026-12-02T02:50:29.002650+00:00",
+        "errors": 0,
+        "exit": 0,
+        "failures": 0,
+        "shard": "shard-2",
+        "skipped": 195,
+        "start": "2026-12-02T02:42:32.482729+00:00",
+        "tests": 8521
+      },
+      {
+        "end": "2026-12-02T02:50:24.007956+00:00",
+        "errors": 0,
+        "exit": 0,
+        "failures": 0,
+        "shard": "shard-3",
+        "skipped": 92,
+        "start": "2026-12-02T02:42:32.499151+00:00",
+        "tests": 8777
+      },
+      {
+        "end": "2026-12-02T02:50:47.603853+00:00",
+        "errors": 0,
+        "exit": 0,
+        "failures": 0,
+        "shard": "shard-4",
+        "skipped": 197,
+        "start": "2026-12-02T02:42:32.504652+00:00",
+        "tests": 9334
+      },
+      {
+        "end": "2026-12-02T02:50:49.250792+00:00",
+        "errors": 0,
+        "exit": 0,
+        "failures": 0,
+        "shard": "shard-5",
+        "skipped": 59,
+        "start": "2026-12-02T02:42:32.623650+00:00",
+        "tests": 9929
+      },
+      {
+        "end": "2026-12-02T02:50:42.848195+00:00",
+        "errors": 0,
+        "exit": 0,
+        "failures": 0,
+        "shard": "shard-6",
+        "skipped": 47,
+        "start": "2026-12-02T02:42:32.567928+00:00",
+        "tests": 8986
+      }
+    ],
+    "sorted_items_sha256": "84e965d7114812b15aa5df4d9468fb73d764b9b1b72cd80e835d03c422b8531c",
+    "start": "2026-12-02T02:29:21.010655+00:00",
+    "unexpected_test_items": 0
+  },
+  "first_complete_offline": {
+    "commit": "a29da920",
+    "end": "2026-12-02T02:14:19Z",
+    "errors": 0,
+    "exit": 1,
+    "failures": 3,
+    "passed": 44934,
+    "pytest": "9.1.1",
+    "python": "3.12.3",
+    "regressions": [
+      {
+        "repair": "169e8f23",
+        "test": "test_repo_wide_pins_constrain_env_reads_configs_connectors_and_shims"
+      },
+      {
+        "repair": "9682f16e",
+        "test": "test_empty_pending_pnl_metadata_keeps_existing_report_content"
+      },
+      {
+        "repair": "51974d19",
+        "test": "test_archived_coventry_total_with_uppercase_epl_tag"
+      }
+    ],
+    "skipped": 590,
+    "start": "2026-12-02T01:20:19Z"
+  },
+  "native_publisher_and_reader_focused": {
+    "ended": "2026-12-02T01:32:11.415699+00:00",
+    "exit_code": 0,
+    "files": [
+      "tests/test_shared_history_bulk_publish.py",
+      "tests/test_shared_history_reader_command.py",
+      "tests/test_shared_history_replay_inputs.py",
+      "tests/test_shared_openfootball_consumer.py"
+    ],
+    "head": "baec79ceddf50063b1b81661da4f3a32ff891084",
+    "native_postgres": "postgres (PostgreSQL) 18.6 (Ubuntu 18.6-1.pgdg24.04+2)",
+    "pytest": "pytest 9.1.1",
+    "python": "Python 3.12.3",
+    "started": "2026-12-02T01:31:42.861822+00:00",
+    "summary": "17 passed in 27.83s"
+  },
+  "schema": "shared-history-suite-evidence-v1",
+  "test_inventory": "The six partitions cover the independently collected suite without exclusions or repeats; optional tests retain their existing skips."
+}
