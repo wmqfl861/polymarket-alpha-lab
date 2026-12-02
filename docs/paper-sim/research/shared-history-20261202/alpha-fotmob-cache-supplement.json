@@ -1,0 +1,299 @@
+{
+  "clock_discrepancy_private_release": {
+    "all_verified_cache_bytes": 305519,
+    "all_verified_cache_originals": 1,
+    "batch_id": 37,
+    "catalog_sha256": "1a29374e41d1fa0205ea443588903f45afa40c2a9fa74e077273cb79fa5283f7",
+    "client_full_member_readback": {
+      "byte_mismatches": 0,
+      "bytes": 306517,
+      "members": 2,
+      "members_checked": [
+        {
+          "bytes": 998,
+          "path": "evidence/clock-discrepancy.json",
+          "sha256": "21034171398d8893b720a6b2a06d3d8f814960f1efc0d0be3f4b716b0502a1c3"
+        },
+        {
+          "bytes": 305519,
+          "league_id": "47",
+          "path": "fotmob_backfill/cache/md/4506360.json",
+          "sha256": "fa0cc8e72e00d89c36d634057d48c213307f04e950552a773f19e6a53c98867a"
+        }
+      ]
+    },
+    "dataset_id": "alpha-legacy-fotmob-clock-discrepancy",
+    "default_replay_eligible": false,
+    "initial_readback_verified_at_utc": "2026-12-02T02:58:32.427026Z",
+    "manifest_bytes": 860,
+    "manifest_sha256": "c22c6e90850d5e416178a1a9966538d503cdded368e574b381dce1a6dc3405f7",
+    "original_readback_receipt_sha256": "748432413ec4f2cb5dba3902c3d594f6253b913e5c3143dc040fb58d97888abc",
+    "publication_receipt": {
+      "compressed_wire_bytes_acknowledged": 22718,
+      "files": 2,
+      "receipt_verified_at_utc": "2026-12-02T02:58:14.627504Z",
+      "sha256": "5494369f0694fdb4ae92b7c931a204f85adf54d4049e133c8a95555ee376e2a0",
+      "source_bytes": 306517
+    },
+    "published_at_utc": "2026-12-02T02:58:14.703152Z",
+    "scope": "alpha",
+    "source_clock_evidence": {
+      "delta_seconds_calendar_minus_match": 1,
+      "league_id": 47,
+      "league_name": "Premier League",
+      "ordinary_replay_eligible": false,
+      "original_bytes": 305519,
+      "original_calendar_kickoff": "2025-03-15T15:00:01Z",
+      "original_http_received_at": null,
+      "original_match_kickoff": "2025-03-15T15:00:00.000Z",
+      "original_member": "fotmob_backfill/cache/md/4506360.json",
+      "original_sha256": "fa0cc8e72e00d89c36d634057d48c213307f04e950552a773f19e6a53c98867a",
+      "provider_match_id": "4506360",
+      "season": "2024/2025",
+      "source_calendar_members": {
+        "fotmob_backfill/cache/fixtures/leagues_47_2024.json": {
+          "league_id": "47",
+          "manifest_sha256": "1fa3de28e16137b79fba7025758330e15b0220bc048bdace451540790d0d1e5b",
+          "selected_season": "2024/2025",
+          "sha256": "fb6823ec922dfb17a4db0136b8a5cf7589808afabb8c1372f02cac2e99ce6d13"
+        }
+      },
+      "source_published_at": null
+    },
+    "storage_byte_verification": {
+      "bytes": 306517,
+      "differing_stored_size_or_hash": 0,
+      "member_sequence_sha256": "6bf9e5826bcc1d35f2c047664887b0547314e6a01c52dddb900028788ed61ec0",
+      "members": 2,
+      "members_with_historical_http_clocks": 0
+    },
+    "version": "20261201T234000Z-clock-disagreement-1"
+  },
+  "cutoff_utc": "2026-12-01T23:40:00Z",
+  "final_dispositions": {
+    "additional_clock_evidence_bytes": 998,
+    "all_archived_cache_original_bytes": 1644679389,
+    "all_archived_cache_originals": 5621,
+    "clock_discrepancy_archive_only_originals": {
+      "bytes": 305519,
+      "count": 1
+    },
+    "ordinary_archive_originals": {
+      "bytes": 1644373870,
+      "count": 5620
+    },
+    "origin_only_privacy_filter": {
+      "bytes": 262513961,
+      "count": 863,
+      "digest_matches_in_supplement_manifests": 0,
+      "digest_matches_in_supplement_staging": 0,
+      "path_matches_in_supplement_manifests": 0,
+      "reason": "email_address",
+      "verified_present_at_source": 863
+    }
+  },
+  "format": "alpha-fotmob-cache-supplement-v1",
+  "implementation_commits": [
+    "d6c4d507d1a4f2566149030d53ebf3a49b724478",
+    "a5ce625717bd6e3a0b0d70c18a91a6354bfd9534"
+  ],
+  "initial_index": {
+    "index_only_original_paths": 6484,
+    "indexed_original_bytes": 1907193350,
+    "original_index_disposition": "cached_match_id_without_eligible_season_binding",
+    "sha256": "971a0e9b86daf0b7a0a3c032c10c703390d3bf6f8cd85829c442857342ef7be6"
+  },
+  "ordinary_private_release": {
+    "all_verified_cache_bytes": 1644373870,
+    "all_verified_cache_originals": 5620,
+    "batch_id": 36,
+    "catalog_sha256": "696e731754705bf3374e1a46f3f173b33af3041b0a36b8930ce8f5087c416f1d",
+    "client_full_member_readback": {
+      "byte_mismatches": 0,
+      "bytes": 2685964,
+      "members": 7,
+      "members_checked": [
+        {
+          "bytes": 380448,
+          "league_id": "54",
+          "path": "fotmob_backfill/cache/md/4829576.json",
+          "sha256": "485e6f76392471dbad0cfb74ab332106ebc658ebcf61508c0a2047eadfc8b5da"
+        },
+        {
+          "bytes": 387979,
+          "league_id": "53",
+          "path": "fotmob_backfill/cache/md/4830759.json",
+          "sha256": "4b0cec1b62dc358783ec853cddae7dcfb1aa46595c013f76c02bc7830164ea49"
+        },
+        {
+          "bytes": 376379,
+          "league_id": "87",
+          "path": "fotmob_backfill/cache/md/4837206.json",
+          "sha256": "97ba832969b2b2cce505e45a6ff112b9e8545be7ccbf49b96c68af926305f0c7"
+        },
+        {
+          "bytes": 378839,
+          "league_id": "48",
+          "path": "tools/fotmob_cache/md/4825070.json",
+          "sha256": "aac6555500e675262fd115c76e62ce6a1d7c439463d83bab772e8a25ee0fea06"
+        },
+        {
+          "bytes": 380470,
+          "league_id": "55",
+          "path": "tools/fotmob_cache/md/5749742.json",
+          "sha256": "01ccba27ac55311aa7f99a892d6738b2deca05e0d18ec97404f1e08f9680e987"
+        },
+        {
+          "bytes": 361476,
+          "league_id": "57",
+          "path": "tools/fotmob_cache/md/5781718.json",
+          "sha256": "3309e8969a4991d40858cbbc654df30b90db8ddc97f3ba1db73c23774875fd4a"
+        },
+        {
+          "bytes": 420373,
+          "league_id": "47",
+          "path": "tools/fotmob_cache/md/5795512.json",
+          "sha256": "f5d6db1ed6c2bd1c2da6eeffe001098a512cfbe8f021bde60283b8a2748acfa7"
+        }
+      ]
+    },
+    "dataset_id": "alpha-legacy-fotmob-fixtures",
+    "distinct_originals_content_set_sha256": "be8a750807261f1d6c9e829efe6ad8d4288a6889b65e58e50f9c22cecba89d57",
+    "initial_readback_verified_at_utc": "2026-12-02T02:58:33.353569Z",
+    "manifest_bytes": 2143957,
+    "manifest_sha256": "30ef284ac6db7671e7a17c38225d968aed2261714434c4cb4af1314ca59289f2",
+    "original_readback_receipt_sha256": "9436e89a920e00ea4763a15a6121bcdfe054f5c7160a7731a388a97cd9b71164",
+    "publication_receipt": {
+      "compressed_wire_bytes_acknowledged": 61518543,
+      "files": 5620,
+      "receipt_verified_at_utc": "2026-12-02T02:57:48.678664Z",
+      "sha256": "57bd98a40ec4fe23c0dad475fbdad68f84c95392355a1e759fba1efbceb3de55",
+      "source_bytes": 1644373870
+    },
+    "published_at_utc": "2026-12-02T02:57:48.755718Z",
+    "scope": "alpha",
+    "storage_byte_verification": {
+      "bytes": 1644373870,
+      "differing_stored_size_or_hash": 0,
+      "member_sequence_sha256": "d3be0196b66251bd0da829b2cacaf7e65b590e88557167d1b19e70aa11dbd3e7",
+      "members": 5620,
+      "members_with_historical_http_clocks": 0
+    },
+    "version": "20261201T234000Z-fotmob-calendar-1"
+  },
+  "source": "Frozen FotMob matchDetails cache serializations. The original HTTP response bytes, source publication times and original HTTP receipt times are unavailable.",
+  "source_binding": {
+    "calendar_catalog_sha256": "4e14f7078613653ad0960d635af8e7da1935c5380253b7577f73092daa8ad3b5",
+    "calendar_fixture_row_occurrences": 10489,
+    "calendar_members": 29,
+    "calendar_releases": [
+      {
+        "dataset_id": "alpha-legacy-archived-xg-and-ratings",
+        "manifest_sha256": "1fa3de28e16137b79fba7025758330e15b0220bc048bdace451540790d0d1e5b"
+      },
+      {
+        "dataset_id": "alpha-legacy-football",
+        "manifest_sha256": "4535b03c6d29ec84ff99b40be33fd26f8c8b3854241fdb2e81ef75588fc0b02f"
+      }
+    ],
+    "calendar_rows_path": "fixtures.allMatches",
+    "football_league_ids": [
+      "47",
+      "48",
+      "53",
+      "54",
+      "55",
+      "57",
+      "87"
+    ],
+    "initial_index_extractor_rows_path": "matches.allMatches",
+    "matched_path_counts": {
+      "fotmob_backfill/cache/md": 5256,
+      "tools/fotmob_cache/md": 1228
+    },
+    "original_body_screening_tallies_by_league": {
+      "47": {
+        "body_calendar_kickoff_conflict": 1,
+        "email_address": 192,
+        "included": 961
+      },
+      "48": {
+        "email_address": 223,
+        "included": 512
+      },
+      "53": {
+        "email_address": 51,
+        "included": 883
+      },
+      "54": {
+        "email_address": 126,
+        "included": 805
+      },
+      "55": {
+        "email_address": 145,
+        "included": 1014
+      },
+      "57": {
+        "included": 414
+      },
+      "87": {
+        "email_address": 126,
+        "included": 1031
+      }
+    },
+    "original_decision_mapping_gzip_sha256": "e16e9b7f315a65124623661eae3feb77e0b6c90256be760982daa7aed40dfa2f",
+    "producer_code_sha256": {
+      "fotmob_backfill/fotmob_big5_season_backfill.py": "06f8ff7c2a989034435097ff33e3fa476c5843c10bee0ebf69db06e812ec3795",
+      "tools/fotmob_adapter.py": "182494612533b2a4eec492a9b5fc7d139b53a683b8a35142f4c49cc27459cf50",
+      "tools/fotmob_big5_backfill.py": "79615cb737af7a88b0012cc92478d7ae0940656a99eaeea9b92a9470889f1f64"
+    },
+    "same_directory_unique_ids": 6484,
+    "source_match_ids": 6484,
+    "unresolved_ids": 0
+  },
+  "verification": {
+    "all_member_byte_digest_comparison": "For each batch the Alpha read role computed SHA-256 and length over every stored body. The source independently hashed each frozen cache file and the staged discrepancy note. Both sides produced the same ordered member digest.",
+    "client_read_comparison": "The Alpha reader returned both complete manifests. For each league its largest ordinary member by byte length was returned and compared byte for byte with the frozen source. Both discrepancy members were returned in full and compared with the original cache file or the staged evidence note.",
+    "completed_at_utc": "2026-12-02T03:22:23.844636Z",
+    "member_sequence_sha256_format": "SHA-256 of UTF-8 records sorted by path (C collation). Each record joins path, actual SHA-256, decimal byte length and manifest receipt ID with one space, followed by LF.",
+    "role_visibility": {
+      "peer": [
+        {
+          "batch_id": 36,
+          "exact_manifest_unavailable": true,
+          "exact_member_reads_unavailable": 1,
+          "visible_file_rows": 0,
+          "visible_raw_rows": 0,
+          "visible_versions": 0
+        },
+        {
+          "batch_id": 37,
+          "exact_manifest_unavailable": true,
+          "exact_member_reads_unavailable": 2,
+          "visible_file_rows": 0,
+          "visible_raw_rows": 0,
+          "visible_versions": 0
+        }
+      ],
+      "shared": [
+        {
+          "batch_id": 36,
+          "exact_manifest_unavailable": true,
+          "exact_member_reads_unavailable": 1,
+          "visible_file_rows": 0,
+          "visible_raw_rows": 0,
+          "visible_versions": 0
+        },
+        {
+          "batch_id": 37,
+          "exact_manifest_unavailable": true,
+          "exact_member_reads_unavailable": 2,
+          "visible_file_rows": 0,
+          "visible_raw_rows": 0,
+          "visible_versions": 0
+        }
+      ]
+    },
+    "started_at_utc": "2026-12-02T03:20:48.092741Z"
+  }
+}
