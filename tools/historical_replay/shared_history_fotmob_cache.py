@@ -9,6 +9,9 @@ import os
 from pathlib import Path
 import re
 import stat
+import subprocess
+
+from tools.historical_replay.retained_fotmob import PRODUCER_MIRROR_COMMIT, RetainedMatches
 
 from polymarket_alpha_lab.papersim.fotmob import HOST, _parse_league_payload
 from tools.historical_replay import shared_history_alpha_inventory as inventory
@@ -26,6 +29,11 @@ PRODUCERS = {
     "tools/fotmob_adapter.py": "182494612533b2a4eec492a9b5fc7d139b53a683b8a35142f4c49cc27459cf50",
     "tools/fotmob_big5_backfill.py": "79615cb737af7a88b0012cc92478d7ae0940656a99eaeea9b92a9470889f1f64",
     "fotmob_backfill/fotmob_big5_season_backfill.py": "06f8ff7c2a989034435097ff33e3fa476c5843c10bee0ebf69db06e812ec3795",
+}
+RETAINED_PRODUCERS = {
+    "tools/fotmob_adapter.py": "a2b1b37db5ea99d6d7896d1d15e7061c61155cc8ee0dd7897bfc278b4d24197a",
+    "tools/fotmob_big5_backfill.py": "857e0628f3e21b72e7b334a68acf775ca660aef7a851b67b3ab4584ce310664e",
+    "fotmob_backfill/fotmob_big5_season_backfill.py": "b45500ab1736b9b0b6d92c9541ae9cc45130b127eb079644bc0dcb9de387feda",
 }
 PREFIX = r"(fotmob_backfill/cache|tools/fotmob_cache)"
 CALENDAR_PATH = re.compile(PREFIX + r"/fixtures/leagues_(47|48|53|54|55|57|87)_(20[0-9]{2})(?:_probe)?\.json")
@@ -179,17 +187,37 @@ def cache_file(root, row):
     return raw, None
 
 
+def verify_producers(originals):
+    for file, digest in PRODUCERS.items():
+        source = sha256((originals / file).read_bytes()).hexdigest()
+        if source == digest:
+            continue
+        if originals.resolve() != Path.home() / "paper-sim" or source != RETAINED_PRODUCERS[file]:
+            raise ValueError("frozen producer or installed retention reader differs")
+        # The installed reader is operational code. Validate the *original* producer independently.
+        reference = f"{PRODUCER_MIRROR_COMMIT}:docs/paper-sim/server-mirror/{file}"
+        original = subprocess.check_output(["git", "--no-replace-objects", "cat-file", "blob", reference],
+                                           cwd=Path(__file__).resolve().parents[2])
+        if sha256(original).hexdigest() != digest:
+            raise ValueError("immutable original FotMob producer differs")
+
+
 def supplement(originals, approved, index, out):
     (out / "blobs").mkdir(parents=True, exist_ok=True)
-    for file, digest in PRODUCERS.items():
-        pinned(originals / file, digest)
+    verify_producers(originals)
     bindings, calendars = fixture_bindings(approved)
     package = inventory.Package(out, DATASET, VERSION, "Alpha legacy FotMob matchDetails cache",
                                 "alpha", inventory.PRIVATE)
     details = []
     counts = Counter()
     amounts = Counter()
-    for item, match_id, rows, unique in selected_rows(index, bindings):
+    candidates = list(selected_rows(index, bindings))
+    ids_by_directory = defaultdict(list)
+    for item, match_id, _, _ in candidates:
+        directory = (originals / item["path"]).parent
+        ids_by_directory[directory].append({"id": match_id})
+    retained = {d: RetainedMatches(d, ids) for d, ids in ids_by_directory.items()}
+    for item, match_id, rows, unique in candidates:
         path = item["path"]
         result = {"path": path, "path_sha256": item["path_sha256"], "bytes": item["bytes"],
                   "provider": HOST, "match_id": match_id}
@@ -200,6 +228,13 @@ def supplement(originals, approved, index, out):
             result.update(league_id=origin[0], selected_season=origin[1],
                           calendar_paths=sorted({r[-1] for r in rows}))
             raw, reason = cache_file(originals, item)
+            location = originals / path
+            if reason == "unavailable_regular_source" and not os.path.lexists(location):
+                archived = retained[location.parent].read(location)
+                if archived is not None:
+                    if len(archived) != item["bytes"]:
+                        raise ValueError("retired cache differs from frozen inventory")
+                    raw, reason = archived, None
             if reason is None:
                 result["sha256"] = sha256(raw).hexdigest()
                 try:
