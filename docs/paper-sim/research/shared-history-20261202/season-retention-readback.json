@@ -25,7 +25,7 @@
       {
         "ActiveState": "active",
         "Id": "pal-football-notify-scan.timer",
-        "SubState": "waiting"
+        "SubState": "running"
       },
       {
         "ActiveState": "active",
@@ -40,7 +40,7 @@
       {
         "ActiveState": "active",
         "Id": "pal-sports-paper-settle.timer",
-        "SubState": "running"
+        "SubState": "waiting"
       },
       {
         "ActiveState": "active",
@@ -49,8 +49,8 @@
       }
     ],
     "local_volume": {
-      "available_bytes": 57669521408,
-      "measured_utc": "2026-12-02T07:13:43.600061+00:00",
+      "available_bytes": 57654988800,
+      "measured_utc": "2026-12-02T08:00:16.551007+00:00",
       "total_bytes": 207929917440
     },
     "net_allocated_bytes_released": 3133341696,
@@ -374,7 +374,7 @@
       "unique_inodes_removed": 5312
     }
   },
-  "assembled_utc": "2026-12-02T07:13:43.599954+00:00",
+  "assembled_utc": "2026-12-02T08:00:16.550880+00:00",
   "center": {
     "alpha_readable": 45,
     "checked_utc": "2026-12-02T05:14:17.778384+00:00",
@@ -439,16 +439,22 @@
   },
   "format": "two-project-season-retention-v1",
   "latest_storage_measurement": {
-    "checked_utc": "2026-12-02T06:00:38.012445+00:00",
+    "checked_utc": "2026-12-02T07:54:13.779434+00:00",
     "database_bytes": 1817098783,
     "volume": {
-      "available_bytes": 412170043392,
-      "checked_utc": "2026-12-02T06:00:34.7686601Z",
+      "available_bytes": 411275640832,
+      "checked_utc": "2026-12-02T07:54:10.6344926Z",
       "total_bytes": 536870780928
     }
   },
   "owner_selection": "只保留本赛季（例如英超 2026/27）",
   "peer": {
+    "allocation_release_totals": {
+      "business_volume": 10706944,
+      "separate_system_temporary_volume": 356352,
+      "temporary_center_read_directories_remaining": 0,
+      "two_distinct_volumes_combined": 11063296
+    },
     "before_ordinary_volume": {
       "current": {
         "allocated_bytes": 1343488,
@@ -475,22 +481,18 @@
         "logical_bytes": 2123824
       }
     },
-    "evidence_sha256": {
-      "current-season-candidate-recheck-v1.json": "fcc3ccccef004ef1b4c4cab35c5470f99f0211be24287db589454cc2e095b5e3",
-      "current-season-migration-stage-v1.json": "e17b4be896c231a0e94b147b1090bf6d2ff4f9ceaa100b6d69c898a4ccdd5dae",
-      "data-centralization-cold-start-and-rollback-v2.json": "5cb612c3f19ecba0e7b3ea01055d6a625a8958136f58ea37e2f5487211ffa9a6",
-      "data-centralization-preflight-v2.json": "44610f63d0ca4b02d77d452b34a01d5dabae692774f62fe31f72dc859e932106",
-      "data-revision-release-before-v1.json": "284bd42918986d712bb4a29039426128a9fb789e6321b03bf60e205e5fd8d419",
-      "data-revision-release-three-v1.json": "2b55ce375ba93cb69933f9095ab902773548c59037c17020367425632ff87e9e",
-      "data-view-release-2022-23-v1.json": "fd5c1207bbc6178c29ee2a7078f1a35f625345cb14bd4adb718aabeee0e726e5",
-      "data-view-release-2023-24-v1.json": "1fdf1c645ae4b60baea51fdfeddce063b5a5885babda93a33de7808523ff3182",
-      "data-view-release-2024-25-v1.json": "3da820347ee7477448d07380511186142084a46ca9272036d1ef04b11d4d70ee",
-      "release-preflight-3-completed.json": "8d8cd77f91a2189b1fcd1c990ce020049d0c0bb41f0f6e13b1e3ac41dffeea4e",
-      "release-preflight-3-pre-manifest.json": "8fa4c5c09409397890b1a53ca4b08380787cc061e0ffe76bdf7f9ceee80ab5ec",
-      "release-preflight-3-unlink.json": "2e48e17be04ad2277e0f8423fef78842c10537e58500c2c59c10304f88513594"
+    "cross_group_content_overlap": {
+      "digests_also_in_frozen": 1,
+      "distinct_all_100": 40,
+      "distinct_removed_content_digests": 36,
+      "removed_previous_season_names_with_same_content_as_one_frozen_member": 15
     },
-    "existing_queue_error": "A database is locked status was reported. The earlier lease row was subsequently found by its ticket in the read-only native source. The failed lookup used a fixture key incorrectly; the row exists.",
-    "measured_utc": "2026-12-02T07:07:33.262669+00:00",
+    "current_after": {
+      "final_stat_and_hash_completed_utc": "2026-12-02T07:51:43.039725+00:00",
+      "ordered_content_fingerprint_sha256": "5b7c13a83bdf2e0a1beeeaa6e5307e907b3609023f7845613029d20766582651",
+      "ordinary_paths": 25,
+      "verified_inodes_unchanged": true
+    },
     "nba_existing_default": {
       "consumer_evidence_relative_to_alpha_project": "docs/paper-sim/research/shared-history-20261202/peer-nba-default-center.json",
       "consumer_evidence_sha256": "e69abb8cb4081620142fa4ee8d47fcddba5c3e58ac4d3cc4c3039fb5aa4cdbcb",
@@ -544,129 +546,363 @@
       "unique_scored_games_across_both_lags": 6150,
       "visibility_rule": "End of the recorded game date plus the selected one-day or two-day lag."
     },
-    "ordinary_volume_at_last_real_unlinks": {
-      "anchor_allocated_bytes": 348160,
-      "cold_start": {
-        "all_45_old_names_and_3_anchor_names_hidden_during_training": true,
-        "five_league_calibration": {
-          "bins": 494,
-          "canonical_sha256_excluding_generated_at": "cb2d7b1f776f6fc135d30e6c9e4ae95947041a2aea1489c5c3ccbda47abb569f",
-          "earlier_missing": 25,
-          "matches": 1751
-        },
-        "five_league_historical_study_numeric_comparison": {
-          "differing_non_numeric_fields": 0,
-          "differing_scalar_fields": 777,
-          "largest_absolute_difference": 7.197822338156357e-10,
-          "previously_documented_score_tolerance": 1e-08
-        },
-        "installed_prediction_all_fields_identical": true,
-        "old_body_removal_status_at_this_receipt": {
-          "dedup_net_allocated_bytes_only": 4874240,
-          "last_anchor_links_removed": 0,
-          "old_paths_released_after_previous_dedup": 0
-        },
-        "registered_backtest": {
-          "by_season": {
-            "2022-23": 373,
-            "2023-24": 379
-          },
-          "dedicated_TMPDIR_entries_after": 0,
-          "ordered_difference_to_actual_old_registered_output": 0,
-          "ordered_ndjson_sha256": "388a4c1c0240308427ccbd1725305296c55cefc9299646c86634f714ba52514b",
-          "rows": 752
-        },
-        "rollback": {
-          "normal_replay_rows": 752,
-          "revision_original_mode_and_mtime": true,
-          "view_original_mode_and_mtime": true
-        },
-        "training": {
-          "logical_sidecar_unchanged": true,
-          "logical_source_unchanged": true,
-          "ordered_fixtures_sha256": "b9c2aa1b1194a447f5e5587e539bc02b9eb81b44966dd7c11ef36b2fe0914b48",
-          "rows": 1140,
-          "training_input_sha256": "bc3b5f8b3e47a9503dbee33934ed49d8c1b982f4ace1ec47d4973314c7611433",
-          "training_matches": 1130
-        }
+    "per_competition_seasons": [
+      {
+        "current": "2026-27",
+        "league_ids": [
+          "en",
+          "es",
+          "de",
+          "it",
+          "fr"
+        ],
+        "previous_regular": "2025-26"
       },
-      "current_paths": 25,
-      "current_season_baseline": {
-        "ordered_content_fingerprint_sha256": "5b7c13a83bdf2e0a1beeeaa6e5307e907b3609023f7845613029d20766582651",
-        "ordinary_paths": 25
+      {
+        "current": "2026-27",
+        "league_ids": [
+          "por"
+        ],
+        "previous_regular": "2025-26"
       },
-      "late_producer_readback": {
-        "current_season_paths_retained": 25,
-        "fresh_database_readback": "Direct lookup by the original queue ticket and query-only lease counts.",
-        "latest_readonly_news_check": {
-          "binding_statement": "Code may call stored manifest for this task. Queue does not record which manifest a killed pre-publication invocation had opened. No per-task body binding can be inferred from its lease. A newly admitted task checks the fixed per-operation marker.",
-          "lease_until_utc": "2026-12-02T06:34:14.534913Z",
-          "lease_valid_now": false,
-          "matching_original_ticket_rows": 1,
-          "new_producer_receipts": [],
-          "observed_utc": "2026-12-02T07:07:32.884475Z",
-          "old_ticket_still_present": true,
-          "retry_value_set": false,
-          "review_advanced_since_original": false,
-          "review_at_utc": "2026-12-02T01:16:53.330985Z",
-          "row_error_value_set": false,
-          "source_completion_observed": false,
-          "source_metadata_receipt_sha256": "76a262d675ee9e89d5894597943d64fa07f7866814e0fc969e062aa76f49f868",
-          "valid_news_row_leases": 0
-        },
-        "next_action": "Wait for normal scheduler reconciliation or keep the minimal old-name set. Do not unlink the three resident anchors until the binding is reconciled.",
-        "old_paths_pending": 45,
-        "other_old_paths_held": 55,
-        "release_after_cold_gate": 0,
-        "released_allocated_bytes_total": 4874240,
-        "single_blocking_condition": "The original news ticket is still present, its lease has expired, and neither a replacement ticket nor a successful review has been observed. The producer has not yet certified that the final 45 old names and their three content anchors can be removed.",
-        "status": "execution_in_progress"
+      {
+        "current": "2026-27",
+        "league_ids": [
+          "ere"
+        ],
+        "previous_regular": "2025-26"
       },
-      "net_released_allocated_bytes": 4874240,
-      "old_paths_center_only": 0,
-      "old_paths_deduplicated": 45,
-      "older_body_anchors": 3,
-      "other_groups_before_cutover": [
-        {
-          "frozen": false,
-          "paths": 42,
-          "relative_age": "older",
-          "source_role": "epl_manifest_source_views"
+      {
+        "current": "2026-27",
+        "league_ids": [
+          "sco"
+        ],
+        "previous_regular": "2025-26"
+      },
+      {
+        "current": "2026-27",
+        "league_ids": [
+          "bel1"
+        ],
+        "previous_regular": "2025-26"
+      },
+      {
+        "current": "2026-27",
+        "league_ids": [
+          "den"
+        ],
+        "previous_regular": "2025-26"
+      },
+      {
+        "current": "2026-27",
+        "league_ids": [
+          "aus"
+        ],
+        "previous_regular": "2025-26"
+      },
+      {
+        "current": "2026",
+        "league_ids": [
+          "nor"
+        ],
+        "previous_regular": "2025"
+      },
+      {
+        "current": "2026",
+        "league_ids": [
+          "bra"
+        ],
+        "previous_regular": "2025"
+      },
+      {
+        "current": "2026",
+        "league_ids": [
+          "mls"
+        ],
+        "previous_regular": "2025"
+      },
+      {
+        "current": "2026-27",
+        "league_ids": [
+          "jap"
+        ],
+        "previous_regular": "2025"
+      },
+      {
+        "current": "2026",
+        "league_ids": [
+          "kor"
+        ],
+        "previous_regular": "2025"
+      },
+      {
+        "current": "2026-27",
+        "league_ids": [
+          "nba"
+        ],
+        "previous_regular": "2025-26"
+      }
+    ],
+    "precutover_cold_verification": {
+      "all_45_old_names_and_3_anchor_names_hidden_during_training": true,
+      "five_league_calibration": {
+        "bins": 494,
+        "canonical_sha256_excluding_generated_at": "cb2d7b1f776f6fc135d30e6c9e4ae95947041a2aea1489c5c3ccbda47abb569f",
+        "earlier_missing": 25,
+        "matches": 1751
+      },
+      "five_league_historical_study_numeric_comparison": {
+        "differing_non_numeric_fields": 0,
+        "differing_scalar_fields": 777,
+        "largest_absolute_difference": 7.197822338156357e-10,
+        "previously_documented_score_tolerance": 1e-08
+      },
+      "installed_prediction_all_fields_identical": true,
+      "old_body_removal_status_at_this_receipt": {
+        "dedup_net_allocated_bytes_only": 4874240,
+        "last_anchor_links_removed": 0,
+        "old_paths_released_after_previous_dedup": 0
+      },
+      "registered_backtest": {
+        "by_season": {
+          "2022-23": 373,
+          "2023-24": 379
         },
-        {
-          "frozen": false,
-          "paths": 3,
-          "relative_age": "older",
-          "source_role": "epl_pinned_revision_cache"
-        },
-        {
-          "frozen": false,
-          "paths": 35,
-          "relative_age": "older",
-          "source_role": "five_league_research_history"
-        },
-        {
-          "frozen": false,
-          "paths": 14,
-          "relative_age": "previous",
-          "source_role": "epl_manifest_source_views"
-        },
-        {
-          "frozen": false,
-          "paths": 1,
-          "relative_age": "previous",
-          "source_role": "epl_pinned_revision_cache"
-        },
-        {
-          "frozen": true,
-          "paths": 5,
-          "relative_age": "previous",
-          "source_role": "five_league_research_history"
-        }
-      ],
-      "remaining_old_paths": 55
+        "dedicated_TMPDIR_entries_after": 0,
+        "ordered_difference_to_actual_old_registered_output": 0,
+        "ordered_ndjson_sha256": "388a4c1c0240308427ccbd1725305296c55cefc9299646c86634f714ba52514b",
+        "rows": 752
+      },
+      "rollback": {
+        "normal_replay_rows": 752,
+        "revision_original_mode_and_mtime": true,
+        "view_original_mode_and_mtime": true
+      },
+      "training": {
+        "logical_sidecar_unchanged": true,
+        "logical_source_unchanged": true,
+        "ordered_fixtures_sha256": "b9c2aa1b1194a447f5e5587e539bc02b9eb81b44966dd7c11ef36b2fe0914b48",
+        "rows": 1140,
+        "training_input_sha256": "bc3b5f8b3e47a9503dbee33934ed49d8c1b982f4ace1ec47d4973314c7611433",
+        "training_matches": 1130
+      }
     },
-    "producer_summary_sha256": "ab2d79f9060e75acb0c61e2d661844fdce0c19542b59619803cd5046d08aabed",
+    "producer_receipt_sha256": {
+      "current-season-candidate-recheck-v1.json": "fcc3ccccef004ef1b4c4cab35c5470f99f0211be24287db589454cc2e095b5e3",
+      "current-season-migration-stage-v1.json": "e17b4be896c231a0e94b147b1090bf6d2ff4f9ceaa100b6d69c898a4ccdd5dae",
+      "data-centralization-cold-start-and-rollback-v2.json": "5cb612c3f19ecba0e7b3ea01055d6a625a8958136f58ea37e2f5487211ffa9a6",
+      "data-centralization-preflight-v2.json": "44610f63d0ca4b02d77d452b34a01d5dabae692774f62fe31f72dc859e932106",
+      "data-revision-release-before-v1.json": "284bd42918986d712bb4a29039426128a9fb789e6321b03bf60e205e5fd8d419",
+      "data-revision-release-three-v1.json": "2b55ce375ba93cb69933f9095ab902773548c59037c17020367425632ff87e9e",
+      "data-view-release-2022-23-v1.json": "fd5c1207bbc6178c29ee2a7078f1a35f625345cb14bd4adb718aabeee0e726e5",
+      "data-view-release-2023-24-v1.json": "1fdf1c645ae4b60baea51fdfeddce063b5a5885babda93a33de7808523ff3182",
+      "data-view-release-2024-25-v1.json": "3da820347ee7477448d07380511186142084a46ca9272036d1ef04b11d4d70ee",
+      "data-volume-current-season-migration-final-v3.json": "f368abf66f194ad1658c9fa273e29012c9503b8de258850f82060844869617e8",
+      "data-volume-earlier-35-unlink-v3.json": "5277d80c1d5839de0b3e4231cae3efe67464eb42ec41b783ed8c49c8418b0131",
+      "data-volume-final-epl-center-readback-v3.json": "50bff4c6af88b33f69af4f0707559546081adf94db5703febe7a4b8244ccd427",
+      "data-volume-first50-center-readback-v3.json": "c4d0e13a27a2356a961c40367efa98c31849cf1ca77032e5c277dcea9a288b1c",
+      "data-volume-older-45-and-3-unlink-v3.json": "1d8aff25b011bce20c9222761136a6dec440069c010b746911d5416327e73892",
+      "data-volume-previous-15-unlink-v3.json": "f2f33387d243a7275c6caf3f0f0db8a7a156ff7c000d046a4e816a8e603225e1",
+      "epl-news-ticket698-readonly-fetch-v3.json": "be52a7fabf0bb4af51e2adfe37a1636de9598f319179db9774c00883cdc3ac19",
+      "release-preflight-3-completed.json": "8d8cd77f91a2189b1fcd1c990ce020049d0c0bb41f0f6e13b1e3ac41dffeea4e",
+      "release-preflight-3-pre-manifest.json": "8fa4c5c09409397890b1a53ca4b08380787cc061e0ffe76bdf7f9ceee80ab5ec",
+      "release-preflight-3-unlink.json": "2e48e17be04ad2277e0f8423fef78842c10537e58500c2c59c10304f88513594"
+    },
+    "producer_summary_sha256": "365c2e67e82d6d2a7ab99c4ada6f803664c64bca6ec87b370988e57d4d242d2c",
+    "production_completion": {
+      "center": {
+        "all_unique_old_names_cross_checked_by_receiving_machine": 95,
+        "distinct_recovered_old_body_digests": 36,
+        "epl_default": {
+          "aliases": 60,
+          "all_alias_mounts_readonly": true,
+          "bytes": 451452,
+          "calls": {
+            "list": 1,
+            "manifest": 1,
+            "read": 4
+          },
+          "members": 4,
+          "rows": 1520
+        },
+        "epl_previous": {
+          "2025-26": 15,
+          "calls": {
+            "list": 1,
+            "manifest": 1,
+            "read": 1
+          }
+        },
+        "final_epl_sha256": "50bff4c6af88b33f69af4f0707559546081adf94db5703febe7a4b8244ccd427",
+        "final_readback_at_utc": "2026-12-02T07:47:13.260208+00:00",
+        "first50_sha256": "c4d0e13a27a2356a961c40367efa98c31849cf1ca77032e5c277dcea9a288b1c",
+        "five_leagues": {
+          "bytes": 3761274,
+          "calls": {
+            "list": 1,
+            "manifest": 1,
+            "read": 7
+          },
+          "files": 35,
+          "preserved_publisher_clock": 11,
+          "rows": 12634
+        },
+        "frozen_control_digest_overlap": {
+          "compared_against": "Prior attested SHA-256 values of the five registered frozen public controls. Their bodies were not opened.",
+          "description": "The 15 retired previous-season training/revision aliases use the same published bytes as the frozen English control. All 95 retired names are absent and their ordinary readers recovered the required members from the center.",
+          "distinct_hashes_across_original_100_old_names": 40,
+          "distinct_hashes_among_5_frozen_controls": 5,
+          "distinct_hashes_among_95_removed_names": 36,
+          "removed_aliases_sharing_a_frozen_control_body": 15,
+          "shared_hashes": 1,
+          "shared_public_member": "2025-26/en.1.json",
+          "shared_public_member_length": 108493
+        },
+        "original_path_to_recovered_member_path_length_sha256_matches": 95,
+        "post_final_absent_names": {
+          "anchors": 3,
+          "epl": 60,
+          "five_country": 35
+        },
+        "post_final_normal_entry_epl_temporary_dirs_cleared": true,
+        "sha_bytes_git_receipt_original_clock_checked": true,
+        "temporary_directories_remaining": 0
+      },
+      "counts": {
+        "earlier_old_paths": 80,
+        "earlier_removed": 80,
+        "extra_anchors_absent": 3,
+        "old_migrated_groups_still_resident_at_original_names": 0,
+        "old_original_paths_absent": 95,
+        "previous_frozen_retained": 5,
+        "previous_old_paths": 20,
+        "previous_removed": 15,
+        "retained_current_paths": 25,
+        "total_old_paths": 100
+      },
+      "disk": {
+        "allocation_method": "Attribution uses the last hard link on each distinct inode, after closing operator descriptors. Concurrent whole-volume df includes other writers; the delta is separate.",
+        "current_resident_allocated_bytes": 1343488,
+        "distinct_inodes_finally_released": 53,
+        "earlier_previous_by_age": {
+          "earlier": 4173824,
+          "previous": 1658880
+        },
+        "frozen_resident_allocated_bytes": 503808,
+        "net_allocated_bytes_released_by_old_final_path_or_anchor": 5832704,
+        "previous_hardlink_deduplication_bytes": 4874240,
+        "prior_separate_temp_volume_released_bytes": 356352,
+        "total_business_volume_allocated_bytes_released": 10706944
+      },
+      "groups": {
+        "active_current_25": {
+          "released_blocks_512": 0,
+          "released_bytes": 0,
+          "removed": 0,
+          "resident_allocated_bytes": 1343488,
+          "retained": 25,
+          "season": "2026-27"
+        },
+        "additional_last_links_3": {
+          "name_logical_bytes": 342959,
+          "released_blocks_512": 680,
+          "released_bytes": 348160,
+          "removed": 3,
+          "retained": 0,
+          "season": "2022-23..2024-25"
+        },
+        "earlier_epl_names_45": {
+          "name_logical_bytes": 5144385,
+          "released_blocks_512": 0,
+          "released_bytes": 0,
+          "removed": 45,
+          "retained": 0,
+          "season": "2022-23..2024-25"
+        },
+        "earlier_five_league_research_35": {
+          "name_logical_bytes": 3761274,
+          "released_blocks_512": 7472,
+          "released_bytes": 3825664,
+          "removed": 35,
+          "retained": 0,
+          "season": "2018-19..2024-25"
+        },
+        "previous_registered_holdout_5": {
+          "released_blocks_512": 0,
+          "released_bytes": 0,
+          "removed": 0,
+          "resident_allocated_bytes": 503808,
+          "retained": 5,
+          "season": "2025-26"
+        },
+        "previous_revision_1": {
+          "name_logical_bytes": 108493,
+          "released_blocks_512": 216,
+          "released_bytes": 110592,
+          "removed": 1,
+          "retained": 0,
+          "season": "2025-26"
+        },
+        "previous_training_views_14": {
+          "name_logical_bytes": 1518902,
+          "released_blocks_512": 3024,
+          "released_bytes": 1548288,
+          "removed": 14,
+          "retained": 0,
+          "season": "2025-26"
+        }
+      },
+      "observed_utc": {
+        "final_stat_and_hash_end": "2026-12-02T07:51:43.039725+00:00",
+        "final_stat_and_hash_start": "2026-12-02T07:51:42.656957+00:00",
+        "first_unlink_start": "2026-12-02T07:28:40.388200+00:00",
+        "last_unlink_end": "2026-12-02T07:45:50.780911+00:00",
+        "post_read_end": "2026-12-02T07:47:13.260208+00:00"
+      },
+      "prior_model_checks": {
+        "archived_five_different_rows": 0,
+        "archived_five_rows": 8877,
+        "archived_five_sha256": "7ded3a4d60efeb431b99de2c490ae35726d741863105449ab5ca231056c699cf",
+        "frozen_fit_training_matches": 2593,
+        "historical_native_report_float_fields_different": 777,
+        "historical_native_report_preexisting_abs_tolerance": 1e-08,
+        "independent_calibration_matches": 1751,
+        "maximum_historical_native_report_float_abs_diff": 7.197822338156357e-10,
+        "new_model_runs_in_this_cutover": 0,
+        "ordered_epl_sha256": "388a4c1c0240308427ccbd1725305296c55cefc9299646c86634f714ba52514b",
+        "registered_epl_different_rows": 0,
+        "registered_epl_rows": 752,
+        "registered_paired_matches": 5228,
+        "same_machine_center_and_direct_equal": true
+      },
+      "producer_final_receipt_sha256": "f368abf66f194ad1658c9fa273e29012c9503b8de258850f82060844869617e8",
+      "retained": {
+        "current_fingerprint_method": "SHA-256 over UTF-8 sorted-key indented JSON of ordered [existing public alias, file SHA-256] pairs (plus newline), same method as preflight.",
+        "current_names": 25,
+        "current_same_inodes": true,
+        "current_sha256_after_final_unlink": "5b7c13a83bdf2e0a1beeeaa6e5307e907b3609023f7845613029d20766582651",
+        "current_sha256_before_final_release": "5b7c13a83bdf2e0a1beeeaa6e5307e907b3609023f7845613029d20766582651",
+        "frozen_bodies_opened": 0,
+        "frozen_names": 5,
+        "frozen_noncontent_stat_unchanged": true,
+        "frozen_prior_hash_ledger_sha256": "3f72323319de197705aeeb20f6fc66504576f0a2d7adc6d96e2d737cc76128d2",
+        "frozen_required_reader": "Registered five-league baseline, archived replay and holdout calibration retain 2025-26 under the five SEASON/<country>.1.json names. Earlier public training inputs use read-through.",
+        "remaining_working_dependencies": "Fixed release, private alias/revision maps, installed reader, existing current inputs and five registered holdouts."
+      },
+      "scope": "100 identified older business-volume paths; 3 extra hard-link anchors; 25 current controls",
+      "service": {
+        "extra_service_restarts_by_operation": 0,
+        "inaccessible_processes": 0,
+        "manufactured_tasks": 0,
+        "old_body_file_descriptors": 0,
+        "old_body_mappings": 0,
+        "operator_database_writes": 0,
+        "operator_upstream_requests": 0,
+        "sampled_processes": 2,
+        "services_observed": 3,
+        "successful_natural_league_cycles": 4
+      }
+    },
     "protected_storage": {
       "allocated_bytes_in_mixed_packs": 2859008,
       "git_pack_sets": 3,
@@ -709,17 +945,74 @@
       "sports_bytes": 40010422,
       "sports_files": 704
     },
-    "reloaded_by": "Existing operations workflow. Original process reached its existing five-minute stop timeout.",
-    "reloaded_existing_service_utc": "2026-12-02T06:31:19Z",
-    "season_restore": {
-      "bytes": 232818,
-      "distinct_epl_season_files": 2,
-      "restoration_receipt_sha256": "84c392bc666051611b0388515fea656a096706231e25bdbebb5be8cf1eef3e13",
-      "restored_and_center_ordered_rows": 752,
-      "restored_vs_center_and_prior_ordered_differences": 0
+    "same_registered_news_inputs_read_only": {
+      "center_operation_counts": {
+        "list": 1,
+        "manifest": 1,
+        "read": 4
+      },
+      "checked_at_utc": "2026-12-02T07:26:37.985906Z",
+      "database_access": "A read-only consistent transaction ran SELECT statements with query_only enabled.",
+      "default_registration_equal_to_last_publication_and_latest_by_expiry": true,
+      "evidence_limitation": "The expired ticket itself has no input-manifest column. An earlier publication has a separately verifiable input registration. A fresh SELECT derived the current default under a read-only snapshot. Only storage retrieval was exercised; neither a historical run of _history for this ticket nor a successful publication by this ticket is established.",
+      "fourth_working_copy_transport_only": true,
+      "installed_call_path": [
+        "news_events._run",
+        "history_operation.call",
+        "transient_history_views.run",
+        "history_recovery.recover (working copies)",
+        "native worker for news",
+        "news_events._report",
+        "news_events._history only if semantic evaluation needs it",
+        "input_manifest.verify_observed_inputs(root,None)"
+      ],
+      "isolated_names_absent_after": {
+        "anchor_names_absent": 3,
+        "ordinary_working_names_absent": 60,
+        "other_old_research_names_absent": 35
+      },
+      "isolated_names_absent_before": {
+        "anchor_names_absent": 3,
+        "ordinary_working_names_absent": 60,
+        "other_old_research_names_absent": 35
+      },
+      "news_or_model_evaluations": 0,
+      "original_ticket_present_and_expired": true,
+      "private_news_bodies_or_sidecars_read": false,
+      "producer_receipt_sha256": "be52a7fabf0bb4af51e2adfe37a1636de9598f319179db9774c00883cdc3ac19",
+      "registered_research_holdouts_read": false,
+      "registered_seasons": [
+        "2022-23",
+        "2023-24",
+        "2024-25",
+        "2025-26",
+        "2026-27"
+      ],
+      "selected_registration_hash_recomputed": true,
+      "three_verified_seasons": [
+        {
+          "bytes": 116149,
+          "season": "2022-23",
+          "sha256": "8d09f0f9846981626cdfec48903e1f21e7c79aabe6f92535c9e092e8e79b808b"
+        },
+        {
+          "bytes": 116669,
+          "season": "2023-24",
+          "sha256": "03e13eafbf78dfe00d7e89dd3bf6643986eb6e8fd86c7664aeb8c5bc0bed88d0"
+        },
+        {
+          "bytes": 110141,
+          "season": "2024-25",
+          "sha256": "c3d18f552d83382cd4b6b21127adbbfe38e7f8618ddc979fb5404f2df07d0a75"
+        }
+      ],
+      "ticket_records_a_manifest_reference": false,
+      "transient_cache_removed": true,
+      "verified_old_bodies": 3,
+      "working_copies_recovered": 4
     },
-    "source_status": "execution_in_progress",
-    "status": "partial_verified_as_of_readback",
+    "service_observation": "The existing operations reload at 06:31 UTC followed the existing five-minute stop timeout. A database lock health error was reported. The old queue ticket was verified by its ticket number in a corrected read-only lookup. The ticket does not identify an old invocation’s input manifest. The controlled storage-only replay and natural successful cycles appear separately.",
+    "status": "execution_complete",
     "temp_work_area": {
       "attribution": "512-byte allocated blocks at the last name. Filesystem-wide free space also varies with other writes.",
       "files": 3,
@@ -736,7 +1029,15 @@
       "three_independent_snapshots_identical": true,
       "three_paths_absent_after_replay": true,
       "two_formal_source_controls_unchanged": true
-    }
+    },
+    "two_source_restore": {
+      "bytes": 232818,
+      "distinct_epl_season_files": 2,
+      "restoration_receipt_sha256": "84c392bc666051611b0388515fea656a096706231e25bdbebb5be8cf1eef3e13",
+      "restored_and_center_ordered_rows": 752,
+      "restored_vs_center_and_prior_ordered_differences": 0
+    },
+    "verified_utc": "2026-12-02T07:59:10.658791+00:00"
   },
   "peer_publisher_exchange": {
     "checked_utc": {
@@ -904,7 +1205,7 @@
       "references": 118539,
       "versions": 45
     },
-    "checked_utc": "2026-12-02T05:29:39.421116+00:00",
+    "checked_utc": "2026-12-02T07:54:15.190619+00:00",
     "public": {
       "last_batch": 15,
       "referenced_bytes": 40155506,
