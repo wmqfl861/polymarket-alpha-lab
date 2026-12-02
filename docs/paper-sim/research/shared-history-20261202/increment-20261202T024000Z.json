@@ -1,0 +1,159 @@
+{
+  "access": {
+    "peer": {
+      "exact_manifest_reads_succeeded": 0,
+      "exact_manifests_denied": 5,
+      "listed_new_versions": 0,
+      "member_bodies_returned": 0,
+      "member_paths_requested": 144,
+      "member_read_requests": 5
+    },
+    "shared": {
+      "exact_manifest_reads_succeeded": 0,
+      "exact_manifests_denied": 5,
+      "listed_new_versions": 0,
+      "member_bodies_returned": 0,
+      "member_paths_requested": 144,
+      "member_read_requests": 5
+    }
+  },
+  "catalog_sha256": "20a6528f2c6c2038eb722a8ff24779e39cb88904e7fd2f8dd398b0d12839e6db",
+  "center_source_clock_or_byte_differences": 0,
+  "datasets": [
+    {
+      "batch_id": 40,
+      "complete_http_pairs": 0,
+      "dataset_id": "alpha-research-derived-increments",
+      "first_publish_body_wire_bytes_acknowledged": 173198,
+      "first_publish_staged_body_bytes": 697687,
+      "manifest_sha256": "0933319daa71dd69d2b719b5446117c2d3ea1b3f88f85bc19bd7f3dde77b3017",
+      "published_at": "2026-12-02T10:59:48.837193+08:00",
+      "verified_member_bytes": 697687,
+      "verified_members": 22
+    },
+    {
+      "batch_id": 41,
+      "complete_http_pairs": 10,
+      "dataset_id": "alpha-research-espn-increments",
+      "first_publish_body_wire_bytes_acknowledged": 122998,
+      "first_publish_staged_body_bytes": 4650368,
+      "manifest_sha256": "6dd1f317cb7a4143bfba60031a89ef3a78207bb7e8a36641e01f795a534b37b7",
+      "published_at": "2026-12-02T11:00:19.697094+08:00",
+      "verified_member_bytes": 5875852,
+      "verified_members": 20
+    },
+    {
+      "batch_id": 42,
+      "complete_http_pairs": 44,
+      "dataset_id": "alpha-research-polymarket-increments",
+      "first_publish_body_wire_bytes_acknowledged": 899334,
+      "first_publish_staged_body_bytes": 10118347,
+      "manifest_sha256": "9332ba66853e5744bf219ab6289db178041ccd3cf72837edb46b2c126d4860bf",
+      "published_at": "2026-12-02T11:00:47.302439+08:00",
+      "verified_member_bytes": 10118347,
+      "verified_members": 88
+    },
+    {
+      "batch_id": 43,
+      "complete_http_pairs": 0,
+      "dataset_id": "alpha-runtime-orderbook-responses-increments",
+      "first_publish_body_wire_bytes_acknowledged": 25493,
+      "first_publish_staged_body_bytes": 367325,
+      "manifest_sha256": "5edf3cfd5f295e9d5b605ee4c540e7e323b53495ffa9628bbce162bfea76db67",
+      "published_at": "2026-12-02T11:01:12.575369+08:00",
+      "verified_member_bytes": 367325,
+      "verified_members": 10
+    },
+    {
+      "batch_id": 44,
+      "complete_http_pairs": 0,
+      "dataset_id": "alpha-history-increment-coverage",
+      "first_publish_body_wire_bytes_acknowledged": 7442,
+      "first_publish_staged_body_bytes": 47689,
+      "manifest_sha256": "fa7956a706b2b8472dc732dc28a3b0c215cd04127c798ef4f4e4a06ba2bf45a3",
+      "published_at": "2026-12-02T11:01:37.98308+08:00",
+      "verified_member_bytes": 47689,
+      "verified_members": 4
+    }
+  ],
+  "distinct_bytes": 16840606,
+  "distinct_sha256": 143,
+  "historical_precision": {
+    "distinct_earlier_bodies": 3,
+    "distinct_earlier_body_bytes": 959190,
+    "new_receipts_that_reference_existing_bodies": 4,
+    "original_unit": "one complete unmodified HTTP response per original receipt; one complete unmodified runtime body per original response hash",
+    "repeat_observations_of_earlier_bodies_in_member_bytes": 1225484
+  },
+  "member_bytes": 17106900,
+  "members": 144,
+  "preceding_interval": {
+    "adjacent_source_clocks_and_cumulative_counts_equal": true,
+    "catalog_sha256": "3be624585a8dd122145711afd73d96aab9a4665b8e3ed790c12043c78b66c0c1",
+    "center_readback_sha256": "e65bf7e6c3f510a768d15589bbe58460b88a3b90bf6a9b7dc7f65c7f7c529015"
+  },
+  "producer_center_readback_sha256": "fcbd710cd517aceb0053f2e91b6c50661c7f86d8ae128917432ab94b00a81f3c",
+  "public_exact_manifest_reads_denied": 5,
+  "public_listed": 0,
+  "publication_transfer": {
+    "already_reusable_digests_before_publication": 3,
+    "already_reusable_distinct_bytes": 959190,
+    "already_visible_versions_before_publication": 0,
+    "compressed_wire_bytes_for_this_successful_run": 1237975,
+    "distinct_payload_bytes_not_previously_visible": 15881416,
+    "first_publish_body_wire_bytes_acknowledged": 1228465,
+    "first_publish_staged_body_bytes": 15881416,
+    "repeat_already_visible_versions": 5,
+    "repeat_body_bytes_sent": 0
+  },
+  "source_window": {
+    "after_exclusive_utc": "2026-12-02T01:40:00+00:00",
+    "complete_http_pairs": 54,
+    "earlier_receipts_with_new_body": 0,
+    "new_receipts_with_earlier_body": 4,
+    "runtime_cumulative": {
+      "lower": {
+        "bytes": 678337467,
+        "rows": 8052
+      },
+      "upper": {
+        "bytes": 678704792,
+        "rows": 8062
+      }
+    },
+    "runtime_index_only": 0,
+    "runtime_originals": {
+      "bytes": 367325,
+      "rows": 10
+    },
+    "study_cumulative": {
+      "lower": {
+        "bytes": 3758770505,
+        "rows": 71507
+      },
+      "upper": {
+        "bytes": 3774240086,
+        "rows": 71634
+      }
+    },
+    "study_index_only": {
+      "news_text_or_inference_retained_at_origin": 1
+    },
+    "study_physical": {
+      "bytes": 15469581,
+      "rows": 127
+    },
+    "through_inclusive_utc": "2026-12-02T02:40:00+00:00"
+  },
+  "study_physical_dispositions": {
+    "exported": {
+      "bytes": 15466402,
+      "rows": 126
+    },
+    "news_text_or_inference_retained_at_origin": {
+      "bytes": 3179,
+      "rows": 1
+    }
+  },
+  "verified_at_utc": "2026-12-02T03:15:57.407403+00:00"
+}
