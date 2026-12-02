@@ -1,0 +1,10 @@
+--- a/fotmob_backfill/fotmob_big5_season_backfill.py
++++ b/fotmob_backfill/fotmob_big5_season_backfill.py
+@@ -30,0 +31 @@
++from tools.historical_replay.retained_fotmob_calendars import calendar_bytes
+@@ -112,2 +113,3 @@
+-            if fx_cache.exists():
+-                fixtures = json.loads(fx_cache.read_text())
++            cached_calendar = calendar_bytes(fx_cache)
++            if cached_calendar is not None:
++                fixtures = json.loads(cached_calendar)

@@ -12,6 +12,7 @@ import stat
 import subprocess
 
 from tools.historical_replay.retained_fotmob import PRODUCER_MIRROR_COMMIT, RetainedMatches
+from tools.historical_replay.retained_fotmob_calendars import BACKFILL, BACKFILL_AFTER, BACKFILL_BEFORE
 
 from polymarket_alpha_lab.papersim.fotmob import HOST, _parse_league_payload
 from tools.historical_replay import shared_history_alpha_inventory as inventory
@@ -31,9 +32,9 @@ PRODUCERS = {
     "fotmob_backfill/fotmob_big5_season_backfill.py": "06f8ff7c2a989034435097ff33e3fa476c5843c10bee0ebf69db06e812ec3795",
 }
 RETAINED_PRODUCERS = {
-    "tools/fotmob_adapter.py": "a2b1b37db5ea99d6d7896d1d15e7061c61155cc8ee0dd7897bfc278b4d24197a",
-    "tools/fotmob_big5_backfill.py": "857e0628f3e21b72e7b334a68acf775ca660aef7a851b67b3ab4584ce310664e",
-    "fotmob_backfill/fotmob_big5_season_backfill.py": "b45500ab1736b9b0b6d92c9541ae9cc45130b127eb079644bc0dcb9de387feda",
+    "tools/fotmob_adapter.py": ("a2b1b37db5ea99d6d7896d1d15e7061c61155cc8ee0dd7897bfc278b4d24197a",),
+    "tools/fotmob_big5_backfill.py": ("857e0628f3e21b72e7b334a68acf775ca660aef7a851b67b3ab4584ce310664e",),
+    BACKFILL: (BACKFILL_BEFORE, BACKFILL_AFTER),
 }
 PREFIX = r"(fotmob_backfill/cache|tools/fotmob_cache)"
 CALENDAR_PATH = re.compile(PREFIX + r"/fixtures/leagues_(47|48|53|54|55|57|87)_(20[0-9]{2})(?:_probe)?\.json")
@@ -192,7 +193,7 @@ def verify_producers(originals):
         source = sha256((originals / file).read_bytes()).hexdigest()
         if source == digest:
             continue
-        if originals.resolve() != Path.home() / "paper-sim" or source != RETAINED_PRODUCERS[file]:
+        if originals.resolve() != Path.home() / "paper-sim" or source not in RETAINED_PRODUCERS[file]:
             raise ValueError("frozen producer or installed retention reader differs")
         # The installed reader is operational code. Validate the *original* producer independently.
         reference = f"{PRODUCER_MIRROR_COMMIT}:docs/paper-sim/server-mirror/{file}"
