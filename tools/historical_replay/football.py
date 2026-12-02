@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[2]
 if not __package__:
     sys.path.insert(0, str(ROOT))
-from tools.historical_replay import registered_strategy_inputs
+from tools.historical_replay import football_registered_inputs, registered_strategy_inputs
 
 PUBLISHED = ROOT / "docs/paper-sim/research/sports-historical-20261128"
 EXPORTS = {
@@ -33,8 +33,25 @@ def main():
     parser.add_argument(
         "--book-dir", type=Path, help="Five sealed closing-price CSVs for totals"
     )
-    registered_strategy_inputs.add_source(parser)
+    parser.add_argument("--training-only", action="store_true",
+                        help="Verify the five registered pre-holdout training inputs through the ordinary center reader")
+    default_source = object()
+    registered_strategy_inputs.add_source(parser, default=default_source)
     args = parser.parse_args()
+    if args.center_publication is default_source:
+        args.center_publication = (football_registered_inputs.PUBLICATION if args.group == "registered"
+                                   else registered_strategy_inputs.PUBLICATION)
+    if args.training_only:
+        if args.group != "registered" or args.center_publication is None:
+            parser.error("--training-only uses the separate registered center training publication")
+        training = football_registered_inputs.load(args.center_publication)
+        args.output.mkdir(parents=True, exist_ok=True)
+        target = args.output / "football-five-registered-training.json"
+        with target.open("x", encoding="utf-8") as stream:
+            json.dump(training.receipt, stream, ensure_ascii=False, sort_keys=True, indent=2)
+            stream.write("\n")
+        print(f"{training.receipt['matches']} registered training matches verified")
+        return
     if args.group == "totals" and args.book_dir is None:
         parser.error("totals needs --book-dir")
     if args.group in ("domestic", "totals"):
@@ -42,14 +59,15 @@ def main():
             comparison = Path(temporary) / "comparison-inputs.json.gz"
             comparison.write_bytes(registered_strategy_inputs.load("seven", args.center_publication))
             return replay(args, comparison)
-    if args.center_publication not in (None, registered_strategy_inputs.PUBLICATION):
+    if args.group != "registered" and args.center_publication not in (None, registered_strategy_inputs.PUBLICATION):
         parser.error("--center-publication applies to the domestic and totals comparison input")
     return replay(args)
 
 
 def replay(args, comparison=None):
     sys.path.insert(0, str(args.runtime.resolve()))
-    module = importlib.import_module("football_" + args.group)
+    module = importlib.import_module("tools.historical_replay.football_registered" if args.group == "registered"
+                                     else "football_" + args.group)
     # The portable runtime release carries only its own files. Its registered
     # project code and historical model inputs live in this checkout.
     archive = ROOT / "docs/paper-sim/research/league-admission-20261119"
@@ -78,7 +96,9 @@ def replay(args, comparison=None):
         history_digests = {
             code: row["history_sha256"] for code, row in previous["leagues"].items()
         }
-        result = module.replay(cutoff, history_digests)
+        training = (football_registered_inputs.load(args.center_publication)
+                    if args.center_publication is not None else None)
+        result = module.replay(cutoff, history_digests, training=training)
     else:
         result = module.replay(cutoff)
     encoded = (

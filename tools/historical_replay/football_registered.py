@@ -5,8 +5,10 @@ from datetime import date
 import football_research as study
 import football_store as store
 
+from tools.historical_replay.football_registered_inputs import history_for_clock
 
-def replay(now, history_digests):
+
+def replay(now, history_digests, *, training=None):
     with store.connect(read_only=True) as connection, connection.transaction():
         connection.execute("set transaction isolation level repeatable read, read only")
 
@@ -31,8 +33,9 @@ def replay(now, history_digests):
         "leagues": {},
     }
     for league in sorted(study.COMPETITIONS):
+        registered_games = training.model_matches(study, league) if training is not None else None
         for clock in (now, readback):
-            candidates, _ = study._history(league, data, clock)
+            candidates = history_for_clock(study, archive, league, data, clock, registered_games)
             day_limit = now.astimezone(study.ARCHIVE_ZONE).date() - study.DAY
             games = tuple(row for row in candidates if row.day < day_limit)
             actual_digest = study.document_digest(study._training_records(games))
