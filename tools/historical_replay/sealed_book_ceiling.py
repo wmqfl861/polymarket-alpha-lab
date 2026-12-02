@@ -254,7 +254,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--study", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--study-books", choices=("origin", "center"), default="origin")
+    parser.add_argument("--study-books", choices=("origin", "center"), default="center")
     args = parser.parse_args()
     if args.study_books == "center":
         from tools.historical_replay.book_history_inputs import StudyPolymarketOriginals

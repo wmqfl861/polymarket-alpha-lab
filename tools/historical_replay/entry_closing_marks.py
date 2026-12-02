@@ -569,8 +569,8 @@ def main():
     parser.add_argument("--prototype-archive", required=True, type=Path)
     parser.add_argument("--study", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--runtime-books", choices=("origin", "center"), default="origin")
-    parser.add_argument("--study-books", choices=("origin", "center"), default="origin")
+    parser.add_argument("--runtime-books", choices=("origin", "center"), default="center")
+    parser.add_argument("--study-books", choices=("origin", "center"), default="center")
     args = parser.parse_args()
     from tools.historical_replay.book_history_inputs import RuntimeBooks, StudyPolymarketOriginals
 
