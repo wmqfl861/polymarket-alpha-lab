@@ -16,7 +16,6 @@ import re
 import subprocess
 import tarfile
 import zipfile
-from psycopg import sql
 import socket
 import stat
 from urllib.parse import parse_qs, unquote
@@ -419,6 +418,8 @@ ARCHIVE_SOURCE='docs/paper-sim/research/league-admission-20261119/europe-basketb
 
 
 def runtime_records(db,root,version):
+    from psycopg import sql
+
     pkg=Package(root,'alpha-runtime-sports-records',version,'Alpha operating fixtures, studies and paper ledger','alpha',PRIVATE)
     asof=db.execute('SELECT transaction_timestamp() AS utc').fetchone()['utc'].astimezone(UTC).isoformat()
     tables=db.execute("""SELECT c.relname,c.relkind FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
