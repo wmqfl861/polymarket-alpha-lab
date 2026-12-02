@@ -1,0 +1,233 @@
+{
+  "audit_basis": "Four retained results from the installed data-volume NBA entrypoint, two source CSVs and four ordered game files were read on the producer.",
+  "center_as_of_before_publication": {
+    "as_of": "2026-12-01T00:00:00Z",
+    "emitted_output_bytes": 0,
+    "exit_code": 2
+  },
+  "dedicated_installed_entrypoint": true,
+  "independent_audit_utc": "2026-12-02T03:25:55.025878+00:00",
+  "installed_source_file_sha256": {
+    "nba/model_replay.py": "ef515bd951bcfd3ff9340c1e86daad0b54fc9b5e0169207048e0b41c7ad06484",
+    "nba/public_finals.py": "44bfdcfb75230e2f023f20844dc24fb8743a566307e3ebdea7b4f863e9c08df3",
+    "nba/public_nba_transport.py": "94adf255d75aa601778775e0e00140c1cd4cc8b06cd5d9de1bd6902637286ece",
+    "shared_history.py": "03764cc84452052d33a3b55c9535f7c13b2a7a447b7d6669418d3dd0c9ebb65f",
+    "shared_history_public.py": "3e09d62099be3d433dedb4951ac4676cedc935b8806ecae5913905f45efbe613"
+  },
+  "lag_1_day": {
+    "center_as_of": "2026-12-02T02:52:11.421004+00:00",
+    "center_ndjson_sha256": "add110181ad81b7d1c17b33bd7af1eecc420fdf75e72712be0538cd9d9f4604d",
+    "center_version_published_at": "2026-12-02T00:02:05.953911+00:00",
+    "native_result_fields_compared": 18,
+    "native_result_fields_different": 0,
+    "native_result_fields_different_from_previous_research_report": 0,
+    "ordered_scored_row_differences": 0,
+    "original_ndjson_sha256": "add110181ad81b7d1c17b33bd7af1eecc420fdf75e72712be0538cd9d9f4604d",
+    "pooled_metrics": {
+      "N0": {
+        "brier_win": 0.2473043,
+        "crps_away": 7.1194799,
+        "crps_home": 7.1335633,
+        "crps_total": 11.2568366
+      },
+      "N1": {
+        "brier_win": 0.2147997,
+        "crps_away": 6.5318219,
+        "crps_home": 6.5784034,
+        "crps_total": 10.4558076
+      },
+      "N2": {
+        "brier_win": 0.2137202,
+        "crps_away": 6.524426,
+        "crps_home": 6.5661265,
+        "crps_total": 10.4552555
+      }
+    },
+    "previous_native_result_sha256": "d98c30081be0c6df483c472e041e0cc0ae26c5269f24bca7e9c3b8f1fe117d56",
+    "previous_reference_report_sha256": "89f6d5d3d9ffeffcdecb981b0439b67b4f37421a530f312554dfe9c86c4a7269",
+    "prior_reference_comparison_method": "compared all fields with the retained reference report matching its previously recorded SHA-256",
+    "runs": {
+      "center": {
+        "exit_code": 0,
+        "exit_receipt_sha256": "860633d288d21574567fa411608291c88d8eb6a8e9c6994862f47ae3187a8556",
+        "finished_at_utc": "2026-12-02T02:57:27.612658+00:00",
+        "report_sha256": "49ba38ee900699ebc803f81f738a0e46802024d56c05749ddc161c0be39f8b23",
+        "source": "public_center",
+        "started_at_utc": "2026-12-02T02:51:07.231290+00:00"
+      },
+      "original": {
+        "exit_code": 0,
+        "exit_receipt_sha256": "49b1a451cb6a48a94d981044332c21241cac3cff0ce88922d971dd42dbf300f0",
+        "finished_at_utc": "2026-12-02T02:57:11.911653+00:00",
+        "report_sha256": "a64e138fd597777723577efb66f42ea5873d1d116a9684d8fef8c0b11b657da8",
+        "source": "original",
+        "started_at_utc": "2026-12-02T02:51:07.734275+00:00"
+      }
+    },
+    "scored_rows_by_season": {
+      "2021": 1230,
+      "2022": 1230,
+      "2023": 1230,
+      "2024": 1230,
+      "2025": 1230
+    },
+    "scored_rows_each": 6150,
+    "scored_rows_with_matching_original_final_labels": 6150
+  },
+  "lag_2_days": {
+    "center_as_of": "2026-12-02T02:52:14.018368+00:00",
+    "center_ndjson_sha256": "75c9561228366b168596e646c45cab1e9ddae84c36ecc428548b41802d2a766e",
+    "center_version_published_at": "2026-12-02T00:02:05.953911+00:00",
+    "native_result_fields_compared": 18,
+    "native_result_fields_different": 0,
+    "native_result_fields_different_from_previous_research_report": 0,
+    "ordered_scored_row_differences": 0,
+    "original_ndjson_sha256": "75c9561228366b168596e646c45cab1e9ddae84c36ecc428548b41802d2a766e",
+    "pooled_metrics": {
+      "N0": {
+        "brier_win": 0.2473237,
+        "crps_away": 7.1211648,
+        "crps_home": 7.1349695,
+        "crps_total": 11.2604598
+      },
+      "N1": {
+        "brier_win": 0.2151047,
+        "crps_away": 6.5476204,
+        "crps_home": 6.5885541,
+        "crps_total": 10.4820842
+      },
+      "N2": {
+        "brier_win": 0.2140122,
+        "crps_away": 6.5396935,
+        "crps_home": 6.5764089,
+        "crps_total": 10.4808133
+      }
+    },
+    "previous_native_result_sha256": "b14ad7a8861463f3f8ba02e054c8c83934791f5efbe4f76d4e8a274f7bf6e428",
+    "previous_reference_report_sha256": "cab32223c8386ae1fcfdaf1be0bd90a6a86118c9da5239c2432c123356454a9d",
+    "prior_reference_comparison_method": "compared all fields with the retained reference report matching its previously recorded SHA-256",
+    "runs": {
+      "center": {
+        "exit_code": 0,
+        "exit_receipt_sha256": "46f32cc3c72b47effb712d9b331f3fc55bd3b4d5588666d44a736e2d9d0632f4",
+        "finished_at_utc": "2026-12-02T02:57:21.121761+00:00",
+        "report_sha256": "3effd14bc6478157601609c340d6e45dfa11c26d3c99bdff1469d44a2ad51808",
+        "source": "public_center",
+        "started_at_utc": "2026-12-02T02:51:06.932155+00:00"
+      },
+      "original": {
+        "exit_code": 0,
+        "exit_receipt_sha256": "f46d23fc2bb1c0ec729743e0fd9628857b985c5097240878454e3b2d6b483d80",
+        "finished_at_utc": "2026-12-02T02:57:11.735372+00:00",
+        "report_sha256": "0f1f386a33f564ecef406cf472bb5ac30675c9292d3183ddf206e104c87fe98a",
+        "source": "original",
+        "started_at_utc": "2026-12-02T02:51:07.432207+00:00"
+      }
+    },
+    "scored_rows_by_season": {
+      "2021": 1230,
+      "2022": 1230,
+      "2023": 1230,
+      "2024": 1230,
+      "2025": 1230
+    },
+    "scored_rows_each": 6150,
+    "scored_rows_with_matching_original_final_labels": 6150
+  },
+  "operator_commands": {
+    "center_lag_1_day": "\"$NBA/venv/bin/pm861\" --data-dir \"$NBA/history-replay/state\" nba model backtest --first-season 2021 --last-season 2025 --lag-days 1",
+    "center_lag_2_days": "\"$NBA/venv/bin/pm861\" --data-dir \"$NBA/history-replay/state\" nba model backtest --first-season 2021 --last-season 2025 --lag-days 2",
+    "installation_context": "NBA data-volume account. The installed entrypoint and persistent historical input are under its home directory.",
+    "optional_ordered_game_file": "--details PATH",
+    "original_lag_1_day": "\"$NBA/venv/bin/pm861\" --data-dir \"$NBA/history-replay/state\" nba model backtest --first-season 2021 --last-season 2025 --lag-days 1 --original-finals \"$NBA/history-replay/originals/verified-finals.csv\"",
+    "original_lag_2_days": "\"$NBA/venv/bin/pm861\" --data-dir \"$NBA/history-replay/state\" nba model backtest --first-season 2021 --last-season 2025 --lag-days 2 --original-finals \"$NBA/history-replay/originals/verified-finals.csv\"",
+    "set_shell_variable": "NBA=\"$HOME/.local/share/polymarket861-nba\""
+  },
+  "prior_producer_nba_reference_receipt_sha256": "73b390f13707f16e7ffdc2f922599efced250c890ac865dc9982d0a694abd3a9",
+  "producer_receipt": {
+    "bytes": 16844,
+    "file": "official-center-nba-default-source-replay.json",
+    "format": "pm861-official-nba-default-source-replay-v1",
+    "issued_at_utc": "2026-12-02T03:24:42.331284+00:00",
+    "sha256": "3c9008b7b2afdb46f658ff9049989b0e0b89babe3a64ddcb2bbc1a5cef74da35",
+    "status": "verified"
+  },
+  "producer_validation": {
+    "fixed_public_contract": {
+      "additional_argument_rejected": true,
+      "invalid_selector_rejected": true,
+      "legitimate_direct_nba_help": true
+    },
+    "prior_exchange_files_rechecked": 13,
+    "selected_unit_tests": {
+      "errors": 0,
+      "failures": 0,
+      "football_public_reader_regressions": 17,
+      "native_nba_model_and_warmup": 23,
+      "nba_input_cli_and_restricted_public_reader": 13,
+      "passed": 53,
+      "skips": 0
+    }
+  },
+  "public_setup_check": {
+    "additional_argument_rejected": true,
+    "invalid_selector_rejected": true,
+    "legitimate_direct_nba_help": true
+  },
+  "registered_public_input": {
+    "canonical_input_rows_sha256": "403506b8029c1126a9096b34a70de46a2e0af2947fef9f648fce142cf8cb0b89",
+    "center_csv_sha256": "d3cd58ff335084beb4badd4fdcc1fe7f25e2c41eeb564e99a8eac5fb126e0aeb",
+    "center_received_at": "2026-12-02T00:02:02.533586+00:00",
+    "center_version_published_at": "2026-12-02T00:02:05.953911+00:00",
+    "data_rows_by_season": {
+      "2020": 1080,
+      "2021": 1230,
+      "2022": 1230,
+      "2023": 1230,
+      "2024": 1230,
+      "2025": 1230
+    },
+    "data_rows_excluding_header": 7230,
+    "dataset_id": "peer-nba-modern-adjudicated",
+    "manifest_sha256": "41618f6c63e7b9192329f195c78712311117e8b3ab675ecfe5d89b22215a595e",
+    "normalized_records_sha256": "ebccaf8eca3a4cf4213f654682b6508a006f077323115ae766f6758d28254666",
+    "ordered_csv_data_rows_different": 0,
+    "ordered_rows_matched_against_independent_archived_reconstruction": 7230,
+    "original_csv_sha256": "d3cd58ff335084beb4badd4fdcc1fe7f25e2c41eeb564e99a8eac5fb126e0aeb",
+    "publisher_received_at": null,
+    "source_csv_bytes_each": 229452,
+    "source_published_at": null,
+    "version": "source-eb703fac521c7d4e9efc"
+  },
+  "registered_scoring": {
+    "bootstrap_replicates_default": 10000,
+    "excludes_all_same_date_scores": true,
+    "first_scored_season": 2021,
+    "last_scored_season": 2025,
+    "result_visibility_rule": "End of the recorded game date plus the selected one-day or two-day lag.",
+    "seed": 861,
+    "warmup_games": 1080,
+    "warmup_season": 2020
+  },
+  "retained_receipts_sha256": {
+    "asof-rejection.json": "c24df551362a9124aa78520a77fd5ef6c7943aaece258513ccfeeb21b0265f40",
+    "capture.json": "f2c6ce539ca801759a2627bab0937921f77f644aff3b74a40d599dd8dd192d1e",
+    "deployment.json": "777f5a9f60fe7e74559d55ad96ba3e65514af45744c42e39738f1d232cd8910e",
+    "installed-contract.json": "4c46954da9de8209c84172d7867865ed6fdb1402879d34dc30c96afd52cbc7e3"
+  },
+  "routing": {
+    "explicit_center": "--shared-public",
+    "fixed_public_reads": [
+      "list",
+      "manifest",
+      "read only the combined CSV path"
+    ],
+    "fixed_version_only": true,
+    "legacy_inputs": "Explicit --archive remains the pinned FiveThirtyEight NBA Elo CSV. Explicit --source 538 or balldontlie, other or unspecified season ranges retain original behavior.",
+    "model_entrypoint": "polymarket861.nba.model_replay.backtest",
+    "source_fallback_on_error": false
+  },
+  "source_project": "polymarket861",
+  "unique_scored_games_across_both_lags": 6150,
+  "verified_installation_commit": "27cffa8877e28c88a572fcdf94078f33a81ac111"
+}
