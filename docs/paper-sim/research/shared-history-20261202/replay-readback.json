@@ -1,0 +1,46 @@
+{
+  "alpha": {
+    "dataset": "alpha-football-data-history",
+    "entrypoint": "python -m tools.historical_replay.epl_scores",
+    "manifest_sha256": "5ac3385f9bac11584eae72a71b1a2c9e23aa22cb8e69d19457282da1ea8e8a46",
+    "predictions": 1140,
+    "predictions_bytes_equal": true,
+    "predictions_uncompressed_sha256": "d9ce1561a4134c7b97f97603097381c01ba6fba87ba128724139966e12947ed7",
+    "replayed_seasons": 3,
+    "result_json_equal": true,
+    "result_numeric_leaves": 228,
+    "seasons_read": 5,
+    "version": "20261201T234000Z-r2"
+  },
+  "peer": {
+    "dataset": "peer-openfootball-history",
+    "differing_rows": 0,
+    "entrypoint": "pm861 football backtest",
+    "manifest_sha256": "8e9877b48ca004697f21c466478f446d79560a8f775ea011bdf3c829c471deed",
+    "results": [
+      {
+        "center_rows": 373,
+        "center_rows_sha256": "9f1ee3096ee371e7f0cde0fc2de68732b914b3f2036be820a56e0dcf3b9ee3b0",
+        "different_rows": 0,
+        "exit_code": 0,
+        "git_direct_exit_code": 0,
+        "rows_byte_identical": true,
+        "scoring_season": "2022-23"
+      },
+      {
+        "center_rows": 380,
+        "center_rows_sha256": "d9c036b10df4d4091f3a5caec0efd88f66cf3a6440a71899a54c14a3bd13e697",
+        "different_rows": 0,
+        "exit_code": 0,
+        "git_direct_exit_code": 0,
+        "rows_byte_identical": true,
+        "scoring_season": "2023-24"
+      }
+    ],
+    "scored_rows": 753,
+    "source_receipt_sha256": "e8bff7802ffa1e6190ad8c6bb695074d95a58823c847257dacdfa6dfabfce743",
+    "strictly_verified_pre_match_rows": 0,
+    "version": "git-e6744429ee39-65dabb82a8e4"
+  },
+  "schema": "shared-history-replay-evidence-v1"
+}

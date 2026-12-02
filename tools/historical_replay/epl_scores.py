@@ -18,6 +18,7 @@ from polymarket_alpha_lab.papersim import snapshots, soccer_model, store_psycopg
 from tools.analysis.sports_history_resampling import mean_summary
 from tools.analysis.sports_market_benchmarks import closing_odds
 from tools.historical_replay.football_opponent_ratings import league_ratings
+from tools.historical_replay.shared_history_reader import HistoryReader
 
 
 RESEARCH = Path(__file__).resolve().parents[2] / "docs/paper-sim/research/epl-history-20261201"
@@ -64,15 +65,42 @@ def season_games(code, body):
     return sorted(games, key=lambda g: (g["kickoff"], g["home"], g["away"]))
 
 
-def load_seasons(manifest, *, csv_dir=None, conn=None):
+CENTER_DATASET = "alpha-football-data-history"
+CENTER_VERSION = "20261201T234000Z-r2"
+CENTER_MANIFEST = "5ac3385f9bac11584eae72a71b1a2c9e23aa22cb8e69d19457282da1ea8e8a46"
+
+
+def central_season_bytes(reader, sources):
+    publication = reader.manifest(CENTER_DATASET, CENTER_VERSION, CENTER_MANIFEST)
+    selected = {}
+    for code, source in sources.items():
+        observation = "research/" + source["receipt_sha256"]
+        matches = [entry for entry in publication["files"] if entry["receipt_id"] == observation]
+        if (len(matches) != 1 or matches[0]["sha256"] != source["sha256"]
+                or matches[0]["bytes"] != source["bytes"] or matches[0]["publisher_received_at"] != source["received_at"]):
+            raise ValueError(f"Center observation differs from the registered source for {code}")
+        selected[code] = matches[0]
+    bodies = reader.read(publication, selected.values())
+    return {code: bodies[entry["path"]] for code, entry in selected.items()}
+
+
+def load_seasons(manifest, *, csv_dir=None, conn=None, reader=None):
     if set(manifest) != set(SEASONS):
         raise ValueError("Expected the five registered seasons")
+    central = central_season_bytes(reader, manifest) if reader is not None else None
     seasons = {}
     for code in SEASONS:
         source = manifest[code]
         if source["url"] != f"https://football-data.co.uk/mmz4281/{code}/E0.csv":
             raise ValueError(f"Unexpected source for {code}")
-        if csv_dir is None:
+        if central is not None:
+            # These five acquisition receipts use the publisher's canonical compact JSON.
+            registered = {key: value for key, value in source.items() if key != "receipt_sha256"}
+            receipt_bytes = json.dumps(registered, sort_keys=True, separators=(",", ":")).encode()
+            if sha256(receipt_bytes).hexdigest() != source["receipt_sha256"]:
+                raise ValueError(f"Source receipt mismatch for {code}")
+            body = central[code]
+        elif csv_dir is None:
             receipt = snapshots.read_snapshot(conn, source["receipt_sha256"])
             expected = {k: v for k, v in source.items() if k != "receipt_sha256"}
             if (not receipt or receipt["kind"] != "epl_score_replay_csv_receipt" or receipt["source"] != source["url"]
@@ -160,18 +188,21 @@ def summarize(cases, market):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    origin = parser.add_mutually_exclusive_group(required=True)
+    origin = parser.add_mutually_exclusive_group()
+    origin.add_argument("--center", action="store_true", help="use the pinned center archive (default)")
     origin.add_argument("--study-root", type=Path, help="managed research instance with registered sources")
     origin.add_argument("--csv-dir", type=Path, help="verified publisher originals named SEASON-E0.csv (e.g. 2122-E0.csv)")
     parser.add_argument("--predictions", type=Path, help="export gzip-compressed per-game predictions")
     args = parser.parse_args()
     manifest_file = (RESEARCH / "sources.json").read_bytes()
     manifest = json.loads(manifest_file)
-    if args.csv_dir is None:
+    if args.study_root is not None:
         with closing(pg.connect_managed(args.study_root.resolve())) as conn, pg.d1_read_view(conn):
             seasons = load_seasons(manifest, conn=conn)
-    else:
+    elif args.csv_dir is not None:
         seasons = load_seasons(manifest, csv_dir=args.csv_dir)
+    else:
+        seasons = load_seasons(manifest, reader=HistoryReader())
     groups = {}
     for i in range(2, len(SEASONS)):
         groups[SEASONS[i]] = forecast_season(seasons[SEASONS[i - 2]] + seasons[SEASONS[i - 1]], seasons[SEASONS[i]])

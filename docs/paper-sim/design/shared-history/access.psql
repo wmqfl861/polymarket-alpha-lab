@@ -1,0 +1,35 @@
+\set ON_ERROR_STOP on
+BEGIN;
+SET LOCAL search_path=pg_catalog;
+DO $$
+BEGIN
+    IF current_database()<>'pm_shared_sports_pilot'
+       OR obj_description(to_regnamespace('sports_history'),'pg_namespace') IS DISTINCT FROM 'Shared sports history immutable datasets v1'
+       OR (SELECT count(*) FROM pg_roles WHERE rolname IN ('pm_history_public_read','pm_history_center_writer')
+           AND shobj_description(oid,'pg_authid')='Two-project history archive role v1'
+           AND rolcanlogin AND NOT (rolsuper OR rolcreaterole OR rolcreatedb OR rolreplication OR rolbypassrls))<>2
+       OR (to_regnamespace('sports_history_access') IS NOT NULL AND
+           obj_description(to_regnamespace('sports_history_access'),'pg_namespace') IS DISTINCT FROM 'Shared sports history scoped access v1') THEN
+        RAISE EXCEPTION 'Expected the registered history store, scoped logins and access namespace';
+    END IF;
+END $$;
+SET LOCAL ROLE sports_share_pilot_owner;
+CREATE SCHEMA IF NOT EXISTS sports_history_access;
+COMMENT ON SCHEMA sports_history_access IS 'Shared sports history scoped access v1';
+REVOKE ALL ON SCHEMA sports_history_access FROM PUBLIC;
+CREATE OR REPLACE FUNCTION sports_history_access.register_dataset(text,text,text,text,text) RETURNS text
+LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog,pg_temp
+AS 'SELECT sports_history.register_dataset($1,$2,$3,$4,$5)';
+REVOKE ALL ON FUNCTION sports_history_access.register_dataset(text,text,text,text,text) FROM PUBLIC;
+GRANT USAGE ON SCHEMA sports_history_access TO pm_history_center_writer,pm_history_public_read;
+GRANT EXECUTE ON FUNCTION sports_history_access.register_dataset(text,text,text,text,text) TO pm_history_center_writer;
+CREATE OR REPLACE VIEW sports_history_access.shared_versions WITH (security_barrier=true)
+AS SELECT * FROM sports_history.alpha_versions WHERE audience='shared';
+CREATE OR REPLACE VIEW sports_history_access.shared_files WITH (security_barrier=true)
+AS SELECT * FROM sports_history.alpha_files WHERE audience='shared';
+CREATE OR REPLACE VIEW sports_history_access.shared_raw WITH (security_barrier=true)
+AS SELECT * FROM sports_history.alpha_raw WHERE audience='shared';
+GRANT SELECT ON sports_history_access.shared_versions,sports_history_access.shared_files,sports_history_access.shared_raw
+TO pm_history_public_read;
+GRANT CONNECT ON DATABASE pm_shared_sports_pilot TO pm_history_public_read;
+COMMIT;

@@ -1,0 +1,362 @@
+\set ON_ERROR_STOP on
+BEGIN;
+SET LOCAL search_path = pg_catalog;
+SELECT (d.datname='pm_shared_sports_pilot' AND shobj_description(d.oid,'pg_database') =
+            'Shared sports OpenFootball pilot, managed objects v1'
+        OR d.datname='pm_shared_sports_pilot_regression' AND shobj_description(d.oid,'pg_database') =
+            'Shared sports history disposable regression only')
+       AND pg_get_userbyid(d.datdba)='sports_share_pilot_owner' AND
+       obj_description(to_regnamespace('sports_share'),'pg_namespace')='OpenFootball 2022/23 shared pilot schema v1'
+       AS correct_db FROM pg_database d WHERE datname=current_database() \gset
+\if :correct_db
+\else
+DO $$ BEGIN RAISE EXCEPTION 'Expected the marked pilot database, owner and installed OpenFootball store'; END $$;
+\endif
+SET LOCAL ROLE sports_share_pilot_owner;
+SELECT pg_advisory_xact_lock(721013,20221301);
+SELECT to_regnamespace('sports_history') IS NULL AS first_install \gset
+\if :first_install
+CREATE SCHEMA sports_history;
+COMMENT ON SCHEMA sports_history IS 'Shared sports history immutable datasets v1';
+REVOKE ALL ON SCHEMA sports_history FROM PUBLIC;
+
+CREATE TABLE sports_history.dataset (
+    dataset_id text PRIMARY KEY CHECK (dataset_id <> '' AND octet_length(dataset_id)<=512),
+    publisher text NOT NULL CHECK (publisher IN ('polymarket-alpha-lab','polymarket861')),
+    source text NOT NULL CHECK (btrim(source)<>''),
+    audience text NOT NULL CHECK (audience IN ('shared','alpha','peer')),
+    rights_basis text NOT NULL CHECK (btrim(rights_basis)<>''),
+    CHECK (audience='shared' OR audience='alpha' AND publisher='polymarket-alpha-lab'
+           OR audience='peer' AND publisher='polymarket861')
+);
+CREATE TABLE sports_history.version (
+    version_key bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    dataset_id text NOT NULL REFERENCES sports_history.dataset,
+    version text NOT NULL CHECK (version<>'' AND octet_length(version)<=512),
+    manifest_bytes bytea NOT NULL,
+    manifest_sha256 text GENERATED ALWAYS AS (encode(sha256(manifest_bytes),'hex')) STORED,
+    UNIQUE(dataset_id,version)
+);
+CREATE TABLE sports_history.member (
+    version_key bigint NOT NULL REFERENCES sports_history.version,
+    ordinal bigint NOT NULL,
+    path text NOT NULL CHECK (octet_length(path) BETWEEN 1 AND 1800
+        AND path !~ '(^/|/$|//|(^|/)[.]{1,2}(/|$)|^[A-Za-z]:|[[:cntrl:]])' AND strpos(path,chr(92))=0),
+    receipt_id text NOT NULL CHECK (btrim(receipt_id)<>'' AND octet_length(receipt_id)<=1024),
+    sha256 text NOT NULL CHECK (sha256 ~ '^[0-9a-f]{64}$'),
+    byte_length bigint NOT NULL CHECK (byte_length>=0),
+    source_published_at timestamptz CHECK (isfinite(source_published_at)),
+    publisher_received_at timestamptz CHECK (isfinite(publisher_received_at)),
+    supersedes_receipt_id text CHECK (supersedes_receipt_id<>receipt_id AND btrim(supersedes_receipt_id)<>''),
+    PRIMARY KEY (version_key,path)
+);
+CREATE INDEX member_receipt ON sports_history.member (receipt_id,version_key,ordinal);
+CREATE TABLE sports_history.payload (
+    audience text NOT NULL CHECK (audience IN ('shared','alpha','peer')),
+    sha256 text NOT NULL CHECK (sha256 ~ '^[0-9a-f]{64}$'),
+    byte_length bigint NOT NULL CHECK (byte_length>=0),
+    body bytea,
+    backing_scope text CHECK (backing_scope IS NULL OR (backing_scope='shared' AND audience<>'shared')),
+    PRIMARY KEY (audience,sha256),
+    FOREIGN KEY (backing_scope,sha256) REFERENCES sports_history.payload(audience,sha256),
+    CHECK ((body IS NOT NULL AND backing_scope IS NULL AND octet_length(body)=byte_length AND encode(pg_catalog.sha256(body),'hex')=sha256)
+       OR (body IS NULL AND (backing_scope IS NOT NULL OR
+            (sha256='8d09f0f9846981626cdfec48903e1f21e7c79aabe6f92535c9e092e8e79b808b' AND byte_length=116149))))
+);
+CREATE TABLE sports_history.reusable (
+    audience text NOT NULL,
+    sha256 text NOT NULL,
+    publisher text NOT NULL CHECK (publisher IN ('polymarket-alpha-lab','polymarket861')),
+    PRIMARY KEY (audience,sha256,publisher),
+    FOREIGN KEY (audience,sha256) REFERENCES sports_history.payload
+);
+CREATE TABLE sports_history.observation (
+    publisher text NOT NULL, receipt_id text NOT NULL, source text NOT NULL, sha256 text NOT NULL, byte_length bigint NOT NULL,
+    source_published_at timestamptz, publisher_received_at timestamptz, supersedes_receipt_id text,
+    center_received_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+    PRIMARY KEY(publisher,receipt_id)
+);
+CREATE TABLE sports_history.ready (
+    version_key bigint NOT NULL, path text NOT NULL,
+    PRIMARY KEY(version_key,path),
+    FOREIGN KEY(version_key,path) REFERENCES sports_history.member
+);
+CREATE TABLE sports_history.publication (
+    batch_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    version_key bigint NOT NULL UNIQUE REFERENCES sports_history.version,
+    file_count bigint NOT NULL, byte_count numeric NOT NULL,
+    published_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE FUNCTION sports_history.reject_mutation() RETURNS trigger LANGUAGE plpgsql SET search_path=pg_catalog,pg_temp AS $$
+BEGIN RAISE EXCEPTION 'Shared history is append-only' USING ERRCODE='55000'; END $$;
+DO $$
+DECLARE tab text;
+BEGIN
+    FOREACH tab IN ARRAY ARRAY['dataset','version','member','payload','reusable','observation','ready','publication'] LOOP
+        EXECUTE format('CREATE TRIGGER immutable BEFORE UPDATE OR DELETE OR TRUNCATE ON sports_history.%I
+            FOR EACH STATEMENT EXECUTE FUNCTION sports_history.reject_mutation()',tab);
+    END LOOP;
+END $$;
+
+CREATE FUNCTION sports_history.register_dataset(p_id text,p_publisher text,p_source text,p_audience text,p_basis text)
+RETURNS text LANGUAGE plpgsql SET search_path=pg_catalog,pg_temp AS $$
+BEGIN
+    INSERT INTO sports_history.dataset VALUES (p_id,p_publisher,p_source,p_audience,p_basis) ON CONFLICT DO NOTHING;
+    IF NOT EXISTS (SELECT FROM sports_history.dataset WHERE dataset_id=p_id
+        AND (publisher,source,audience,rights_basis)=(p_publisher,p_source,p_audience,p_basis)) THEN
+        RAISE EXCEPTION 'Dataset registration conflicts with existing source or rights' USING ERRCODE='23505';
+    END IF;
+    RETURN p_id;
+END $$;
+
+CREATE FUNCTION sports_history.writer_dataset(p_id text) RETURNS sports_history.dataset
+LANGUAGE plpgsql STABLE SET search_path=pg_catalog,pg_temp AS $$
+DECLARE d sports_history.dataset; actor name:=COALESCE(NULLIF(current_setting('role'),'none'),session_user);
+BEGIN
+    SELECT * INTO d FROM sports_history.dataset WHERE dataset_id=p_id;
+    IF d.dataset_id IS NULL OR NOT COALESCE(pg_has_role(actor,'sports_share_pilot_owner','USAGE') OR
+        pg_has_role(actor, CASE d.publisher WHEN 'polymarket861' THEN to_regrole('sports_share_publisher')
+                         ELSE to_regrole('sports_history_alpha_publisher') END,'USAGE'),false) THEN
+        RAISE EXCEPTION 'Dataset unavailable to this publisher' USING ERRCODE='42501';
+    END IF;
+    RETURN d;
+END $$;
+CREATE FUNCTION sports_history.manifest_time(t jsonb) RETURNS timestamptz
+LANGUAGE plpgsql STABLE SET search_path=pg_catalog,pg_temp AS $$
+BEGIN
+    IF t IS NULL OR t='null'::jsonb THEN RETURN NULL; END IF;
+    IF jsonb_typeof(t)<>'string' OR (t#>>'{}') !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}[Tt ][0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$' THEN
+        RAISE EXCEPTION 'Observation time requires an explicit ISO timezone or null' USING ERRCODE='22023';
+    END IF;
+    RETURN (t#>>'{}')::timestamptz;
+END $$;
+CREATE FUNCTION sports_history.begin_batch(p_id text,p_version text,p_manifest bytea,p_expected_sha256 text)
+RETURNS bigint LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE body_text text; doc jsonb; key_id bigint;
+BEGIN
+    PERFORM sports_history.writer_dataset(p_id);
+    IF p_manifest IS NULL OR encode(sha256(p_manifest),'hex') IS DISTINCT FROM p_expected_sha256 THEN
+        RAISE EXCEPTION 'Manifest SHA-256 mismatch' USING ERRCODE='22023';
+    END IF;
+    INSERT INTO sports_history.version(dataset_id,version,manifest_bytes) VALUES(p_id,p_version,p_manifest)
+        ON CONFLICT(dataset_id,version) DO NOTHING RETURNING version_key INTO key_id;
+    IF key_id IS NULL THEN
+        SELECT version_key INTO key_id FROM sports_history.version WHERE dataset_id=p_id AND version=p_version
+          AND manifest_sha256=p_expected_sha256 AND manifest_bytes=p_manifest;
+        IF key_id IS NULL THEN RAISE EXCEPTION 'Version already has a different manifest' USING ERRCODE='23505'; END IF;
+        RETURN key_id;
+    END IF;
+    body_text:=convert_from(p_manifest,'UTF8');
+    IF NOT (body_text IS JSON OBJECT WITH UNIQUE KEYS) THEN
+        RAISE EXCEPTION 'Invalid JSON object or duplicate manifest keys' USING ERRCODE='22023';
+    END IF;
+    doc:=body_text::jsonb;
+    IF (doc->>'format',doc->>'dataset_id',doc->>'version',jsonb_typeof(doc->'files')) IS DISTINCT FROM
+       ('shared-history-v1',p_id,p_version,'array') THEN
+        RAISE EXCEPTION 'Invalid manifest format or version identity' USING ERRCODE='22023';
+    END IF;
+    IF EXISTS (SELECT FROM jsonb_array_elements(doc->'files') j WHERE
+           jsonb_typeof(j)<>'object' OR jsonb_typeof(j->'path') IS DISTINCT FROM 'string'
+           OR jsonb_typeof(j->'receipt_id') IS DISTINCT FROM 'string' OR jsonb_typeof(j->'sha256') IS DISTINCT FROM 'string'
+           OR jsonb_typeof(j->'bytes') IS DISTINCT FROM 'number' OR (j->>'bytes') !~ '^(0|[1-9][0-9]*)$'
+           OR (jsonb_typeof(j->'supersedes_receipt_id') NOT IN ('null','string'))) THEN
+        RAISE EXCEPTION 'Invalid file manifest fields' USING ERRCODE='22023';
+    END IF;
+    INSERT INTO sports_history.member
+    SELECT key_id,ord,j->>'path',j->>'receipt_id',j->>'sha256',(j->>'bytes')::bigint,
+        sports_history.manifest_time(j->'source_published_at'),sports_history.manifest_time(j->'publisher_received_at'),
+        j->>'supersedes_receipt_id' FROM jsonb_array_elements(doc->'files') WITH ORDINALITY AS f(j,ord);
+    RETURN key_id;
+END $$;
+
+CREATE FUNCTION sports_history.put_file(p_id text,p_version text,p_path text,p_body bytea)
+RETURNS text LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE d sports_history.dataset; m sports_history.member; existing_blob sports_history.payload;
+        old_pilot boolean:=false; shared_ref boolean:=false; proven boolean; old_observation record;
+        original_import timestamptz;
+BEGIN
+    d:=sports_history.writer_dataset(p_id);
+    SELECT f.* INTO STRICT m FROM sports_history.version v JOIN sports_history.member f USING(version_key)
+        WHERE v.dataset_id=p_id AND v.version=p_version AND f.path=p_path;
+    IF p_body IS NOT NULL AND (octet_length(p_body)<>m.byte_length OR encode(sha256(p_body),'hex')<>m.sha256) THEN
+        RAISE EXCEPTION 'File SHA-256 or byte length disagrees with manifest' USING ERRCODE='22023';
+    END IF;
+    IF m.sha256='8d09f0f9846981626cdfec48903e1f21e7c79aabe6f92535c9e092e8e79b808b' AND m.byte_length=116149 THEN
+        SELECT EXISTS(SELECT FROM sports_share.openfootball_batches x WHERE x.sha256_hex=m.sha256
+          AND x.byte_length=m.byte_length AND (p_body IS NULL OR p_body=x.body)) INTO old_pilot;
+    END IF;
+    IF NOT old_pilot AND d.audience<>'shared' THEN
+        SELECT EXISTS (SELECT FROM sports_history.reusable u JOIN sports_history.payload x USING(audience,sha256)
+            WHERE u.audience='shared' AND u.publisher=d.publisher AND u.sha256=m.sha256 AND x.byte_length=m.byte_length)
+            INTO shared_ref;
+    END IF;
+    IF p_body IS NULL AND NOT old_pilot AND NOT shared_ref THEN
+        SELECT EXISTS(SELECT FROM sports_history.reusable WHERE audience=d.audience AND sha256=m.sha256
+            AND publisher=d.publisher) INTO proven;
+        IF NOT proven THEN RAISE EXCEPTION 'Full file required for this publisher and rights scope' USING ERRCODE='22023'; END IF;
+    END IF;
+    IF old_pilot OR shared_ref OR p_body IS NOT NULL THEN
+        INSERT INTO sports_history.payload VALUES(d.audience,m.sha256,m.byte_length,CASE WHEN NOT (old_pilot OR shared_ref) THEN p_body END,
+            CASE WHEN shared_ref THEN 'shared' END)
+            ON CONFLICT DO NOTHING;
+    END IF;
+    SELECT * INTO existing_blob FROM sports_history.payload WHERE audience=d.audience AND sha256=m.sha256;
+    IF existing_blob.sha256 IS NULL OR existing_blob.byte_length<>m.byte_length
+       OR (p_body IS NOT NULL AND existing_blob.body IS NOT NULL AND existing_blob.body<>p_body)
+       OR (existing_blob.body IS NULL AND NOT old_pilot AND existing_blob.backing_scope IS NULL)
+       OR (existing_blob.backing_scope IS NOT NULL AND p_body IS NOT NULL AND NOT EXISTS (
+          SELECT FROM sports_history.payload x WHERE x.audience=existing_blob.backing_scope AND x.sha256=m.sha256 AND x.body=p_body)) THEN
+        RAISE EXCEPTION 'Content-addressed payload conflict' USING ERRCODE='23505';
+    END IF;
+    INSERT INTO sports_history.reusable VALUES(d.audience,m.sha256,d.publisher) ON CONFLICT DO NOTHING;
+    IF d.publisher='polymarket861' THEN
+        SELECT sha256_hex,byte_length,upstream_published_at,producer_observed_at,supersedes_receipt_id,imported_at
+        INTO old_observation FROM sports_share.openfootball_batches WHERE original_receipt_id=m.receipt_id;
+        IF FOUND THEN
+            IF (old_observation.sha256_hex,old_observation.byte_length,old_observation.upstream_published_at,
+                old_observation.producer_observed_at,old_observation.supersedes_receipt_id)
+                IS DISTINCT FROM (m.sha256,m.byte_length,m.source_published_at,m.publisher_received_at,m.supersedes_receipt_id) THEN
+                RAISE EXCEPTION 'Receipt contradicts the existing pilot observation' USING ERRCODE='23505';
+            END IF;
+            original_import:=old_observation.imported_at;
+        END IF;
+    END IF;
+    INSERT INTO sports_history.observation(publisher,receipt_id,source,sha256,byte_length,source_published_at,
+        publisher_received_at,supersedes_receipt_id,center_received_at)
+    VALUES(d.publisher,m.receipt_id,d.source,m.sha256,m.byte_length,m.source_published_at,m.publisher_received_at,
+        m.supersedes_receipt_id,coalesce(original_import,clock_timestamp())) ON CONFLICT DO NOTHING;
+    IF NOT EXISTS(SELECT FROM sports_history.observation o WHERE o.publisher=d.publisher AND o.receipt_id=m.receipt_id
+        AND (o.source,o.sha256,o.byte_length,o.source_published_at,o.publisher_received_at,o.supersedes_receipt_id)
+        IS NOT DISTINCT FROM (d.source,m.sha256,m.byte_length,m.source_published_at,m.publisher_received_at,m.supersedes_receipt_id)) THEN
+        RAISE EXCEPTION 'Original publisher receipt conflicts with existing observation' USING ERRCODE='23505';
+    END IF;
+    INSERT INTO sports_history.ready VALUES(m.version_key,m.path) ON CONFLICT DO NOTHING;
+    RETURN m.sha256;
+END $$;
+
+CREATE FUNCTION sports_history.publish_batch(p_id text,p_version text)
+RETURNS bigint LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE d sports_history.dataset; k bigint; b bigint; n bigint; size_bytes numeric;
+BEGIN
+    d:=sports_history.writer_dataset(p_id);
+    SELECT version_key INTO STRICT k FROM sports_history.version WHERE dataset_id=p_id AND version=p_version;
+    LOCK TABLE sports_history.publication IN SHARE ROW EXCLUSIVE MODE;
+    SELECT batch_id INTO b FROM sports_history.publication WHERE version_key=k;
+    IF FOUND THEN RETURN b; END IF;
+    IF EXISTS(SELECT FROM sports_history.member f WHERE f.version_key=k AND NOT EXISTS
+       (SELECT FROM sports_history.ready r WHERE (r.version_key,r.path)=(f.version_key,f.path))) THEN
+        RAISE EXCEPTION 'Batch still has missing files' USING ERRCODE='55000';
+    END IF;
+    IF EXISTS(SELECT FROM sports_history.member child WHERE child.version_key=k AND child.supersedes_receipt_id IS NOT NULL
+        AND NOT EXISTS(SELECT FROM sports_history.member prev JOIN sports_history.version v USING(version_key)
+            JOIN sports_history.dataset prev_d USING(dataset_id)
+            LEFT JOIN sports_history.publication q ON q.version_key=v.version_key
+            WHERE prev.receipt_id=child.supersedes_receipt_id AND prev_d.publisher=d.publisher AND prev_d.source=d.source
+              AND prev_d.audience IN (d.audience,'shared')
+              AND (q.batch_id IS NOT NULL OR (prev.version_key=k AND prev.ordinal<child.ordinal)))) THEN
+        RAISE EXCEPTION 'Missing visible prior receipt for a revision' USING ERRCODE='23503';
+    END IF;
+    SELECT count(*),coalesce(sum(byte_length),0) INTO n,size_bytes FROM sports_history.member WHERE version_key=k;
+    IF d.audience='shared' THEN
+        INSERT INTO sports_history.reusable
+        SELECT DISTINCT 'shared',f.sha256,CASE d.publisher WHEN 'polymarket861' THEN 'polymarket-alpha-lab' ELSE 'polymarket861' END
+        FROM sports_history.member f WHERE f.version_key=k ON CONFLICT DO NOTHING;
+    END IF;
+    INSERT INTO sports_history.publication(version_key,file_count,byte_count) VALUES(k,n,size_bytes) RETURNING batch_id INTO b;
+    RETURN b;
+END $$;
+
+CREATE FUNCTION sports_history.missing_files(p_id text,p_version text)
+RETURNS TABLE(path text,sha256 text,byte_length bigint) LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE k bigint;
+BEGIN
+    PERFORM sports_history.writer_dataset(p_id);
+    SELECT version_key INTO STRICT k FROM sports_history.version WHERE dataset_id=p_id AND version=p_version;
+    RETURN QUERY SELECT f.path,f.sha256,f.byte_length FROM sports_history.member f WHERE f.version_key=k
+       AND NOT EXISTS(SELECT FROM sports_history.ready r WHERE (r.version_key,r.path)=(k,f.path)) ORDER BY f.ordinal;
+END $$;
+
+-- Dedicated projections avoid role guessing in read queries, even when a DBA explicitly SET ROLEs.
+DO $$
+DECLARE p text; reader name;
+BEGIN
+    FOREACH p IN ARRAY ARRAY['alpha','peer'] LOOP
+        reader:=CASE p WHEN 'alpha' THEN 'sports_share_alpha_reader' ELSE 'sports_share_peer_reader' END;
+        EXECUTE format('CREATE VIEW sports_history.%I WITH (security_barrier=true) AS
+          SELECT q.batch_id,d.dataset_id,v.version,d.publisher,d.source,d.audience,d.rights_basis,v.manifest_sha256,
+            v.manifest_bytes,q.file_count,q.byte_count,q.published_at FROM sports_history.publication q
+            JOIN sports_history.version v USING(version_key) JOIN sports_history.dataset d USING(dataset_id)
+            WHERE d.audience IN (%L,''shared'')',p||'_versions',p);
+        EXECUTE format('CREATE VIEW sports_history.%I WITH (security_barrier=true) AS
+          SELECT q.batch_id,d.dataset_id,v.version,f.path,d.publisher,d.source,d.audience,f.receipt_id,f.sha256,
+            f.byte_length,o.source_published_at,o.publisher_received_at,o.center_received_at,o.supersedes_receipt_id,q.published_at
+            FROM sports_history.publication q JOIN sports_history.version v USING(version_key)
+            JOIN sports_history.dataset d USING(dataset_id) JOIN sports_history.member f USING(version_key)
+            JOIN sports_history.observation o ON (o.publisher,o.receipt_id)=(d.publisher,f.receipt_id)
+            WHERE d.audience IN (%L,''shared'')',p||'_files',p);
+        EXECUTE format('CREATE VIEW sports_history.%I WITH (security_barrier=true) AS
+          SELECT f.*,coalesce(x.body,shared.body,old.body) AS body FROM sports_history.%I f
+            JOIN sports_history.payload x ON (x.audience,x.sha256)=(f.audience,f.sha256)
+            LEFT JOIN sports_history.payload shared ON (shared.audience,shared.sha256)=(x.backing_scope,x.sha256)
+            LEFT JOIN sports_share.payload old ON x.body IS NULL AND x.backing_scope IS NULL AND old.sha256_hex=x.sha256',p||'_raw',p||'_files');
+    END LOOP;
+END $$;
+REVOKE ALL ON ALL TABLES IN SCHEMA sports_history FROM PUBLIC;
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA sports_history FROM PUBLIC;
+REVOKE ALL ON ALL FUNCTIONS IN SCHEMA sports_history FROM PUBLIC;
+GRANT USAGE ON SCHEMA sports_history TO sports_share_alpha_reader,sports_share_peer_reader,sports_share_publisher;
+GRANT SELECT ON sports_history.alpha_versions,sports_history.alpha_files,sports_history.alpha_raw TO sports_share_alpha_reader;
+GRANT SELECT ON sports_history.peer_versions,sports_history.peer_files,sports_history.peer_raw TO sports_share_peer_reader;
+GRANT EXECUTE ON FUNCTION sports_history.begin_batch(text,text,bytea,text), sports_history.put_file(text,text,text,bytea),
+    sports_history.publish_batch(text,text),sports_history.missing_files(text,text) TO sports_share_publisher;
+\endif
+DO $$
+DECLARE n oid:=to_regnamespace('sports_history'); own oid:='sports_share_pilot_owner'::regrole;
+BEGIN
+    IF obj_description(n,'pg_namespace') IS DISTINCT FROM 'Shared sports history immutable datasets v1'
+       OR (SELECT nspowner FROM pg_namespace WHERE oid=n)<>own
+       OR (SELECT count(*) FROM pg_class WHERE relnamespace=n AND relkind='r')<>8
+       OR (SELECT count(*) FROM pg_class WHERE relnamespace=n AND relkind='v')<>6
+       OR (SELECT count(*) FROM pg_proc WHERE pronamespace=n)<>8
+       OR (SELECT count(*) FROM pg_trigger t JOIN pg_class c ON c.oid=t.tgrelid WHERE c.relnamespace=n
+           AND t.tgname='immutable' AND t.tgtype=58 AND t.tgenabled='O')<>8 THEN
+        RAISE EXCEPTION 'Occupied or incompatible shared history namespace';
+    END IF;
+    IF to_regrole('sports_history_alpha_publisher') IS NOT NULL THEN
+        IF EXISTS(SELECT FROM pg_roles WHERE rolname='sports_history_alpha_publisher' AND
+           (rolcanlogin OR rolsuper OR rolcreaterole OR rolcreatedb OR rolreplication OR rolbypassrls))
+           OR EXISTS(SELECT FROM pg_auth_members WHERE member=to_regrole('sports_history_alpha_publisher')) THEN
+           RAISE EXCEPTION 'Expected a dedicated unprivileged NOLOGIN Alpha publisher group';
+        END IF;
+        GRANT USAGE ON SCHEMA sports_history TO sports_history_alpha_publisher;
+        GRANT EXECUTE ON FUNCTION sports_history.begin_batch(text,text,bytea,text), sports_history.put_file(text,text,text,bytea),
+            sports_history.publish_batch(text,text),sports_history.missing_files(text,text) TO sports_history_alpha_publisher;
+    END IF;
+    IF EXISTS (SELECT FROM pg_roles WHERE rolname IN ('sports_share_alpha_reader','sports_share_peer_reader','sports_share_publisher')
+            AND (rolcanlogin OR rolsuper OR rolcreaterole OR rolcreatedb OR rolreplication OR rolbypassrls))
+       OR EXISTS (SELECT FROM pg_auth_members WHERE member IN ('sports_share_alpha_reader'::regrole,
+            'sports_share_peer_reader'::regrole,'sports_share_publisher'::regrole)) THEN
+        RAISE EXCEPTION 'Existing pilot access groups are not dedicated least-privilege groups';
+    END IF;
+    -- Abort on unexpected default or inherited object grants, including rights accidentally granted to PUBLIC.
+    IF EXISTS (
+      WITH obj(kind,objname,owner,acl) AS (
+        SELECT 'n'::"char",nspname,nspowner,nspacl FROM pg_namespace WHERE oid=n
+        UNION ALL SELECT CASE WHEN relkind='S' THEN 'S' ELSE 'r' END::"char",relname,relowner,relacl FROM pg_class
+          WHERE relnamespace=n AND relkind IN ('r','v','S')
+        UNION ALL SELECT 'f'::"char",proname,proowner,proacl FROM pg_proc WHERE pronamespace=n
+      ), exploded AS (
+        SELECT obj.*,g.grantee,g.privilege_type,g.is_grantable,r.rolname FROM obj
+          CROSS JOIN LATERAL aclexplode(coalesce(acl,acldefault(kind,owner))) g LEFT JOIN pg_roles r ON r.oid=g.grantee
+      )
+      SELECT FROM exploded WHERE owner<>own OR (grantee<>own AND (is_grantable OR NOT COALESCE(
+        (kind='n' AND privilege_type='USAGE' AND rolname IN
+           ('sports_share_alpha_reader','sports_share_peer_reader','sports_share_publisher','sports_history_alpha_publisher'))
+        OR (kind='r' AND privilege_type='SELECT' AND
+            ((rolname='sports_share_alpha_reader' AND objname IN ('alpha_files','alpha_versions','alpha_raw'))
+             OR (rolname='sports_share_peer_reader' AND objname IN ('peer_files','peer_versions','peer_raw'))))
+        OR (kind='f' AND privilege_type='EXECUTE' AND rolname IN ('sports_share_publisher','sports_history_alpha_publisher')
+            AND objname IN ('begin_batch','put_file','publish_batch','missing_files')),false)))
+    ) THEN RAISE EXCEPTION 'Unexpected existing owner or database object grant for shared history'; END IF;
+END $$;
+COMMIT;
