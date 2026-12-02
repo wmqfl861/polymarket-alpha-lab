@@ -3,7 +3,6 @@
 import argparse
 from collections import defaultdict
 from contextlib import contextmanager
-import csv
 from datetime import date
 from hashlib import sha256
 import json
@@ -69,11 +68,9 @@ def _open_member(path, member):
         yield _DeflatedBytes(source, info)
 
 
-def _leading_field(stream, *, allow_eof=False):
-    """Return one classification field and its original bytes through the comma."""
+def _field(stream):
+    """Read one CSV field, retaining its original quoting and terminator."""
     char = stream.one()
-    if not char and allow_eof:
-        return None
     raw, value = bytearray(), bytearray()
     if char == b'"':
         raw.extend(char)
@@ -91,35 +88,37 @@ def _leading_field(stream, *, allow_eof=False):
     else:
         while char not in (b",", b"\r", b"\n", b""):
             if char == b'"':
-                raise ValueError("unexpected quote in a classification field")
+                raise ValueError("unexpected quote in an unquoted CSV field")
             raw.extend(char)
-            value.extend(char)
             char = stream.one()
-    if char != b",":
-        raise ValueError("expected a comma after a CSV classification field")
+        value = raw.copy()
+    if char not in (b",", b"\r", b"\n", b""):
+        raise ValueError("unexpected data after closing CSV quote")
     raw.extend(char)
-    return value.decode("utf-8"), bytes(raw)
+    if char == b"\r":
+        if stream.one() != b"\n":
+            raise ValueError("unsupported bare CR record terminator")
+        raw.extend(b"\n")
+    return value.decode("utf-8"), bytes(raw), char
 
 
-def _record(stream, prefix=b""):
-    """Read one logical CSV record, retaining its quoting and physical line endings."""
-    raw = bytearray()
+def _leading_field(stream, *, allow_eof=False):
+    value, raw, delimiter = _field(stream)
+    if not raw and allow_eof:
+        return None
+    if delimiter != b",":
+        raise ValueError("expected a comma after a CSV classification field")
+    return value, raw
 
-    def lines():
-        line = bytearray(prefix)
-        while True:
-            char = stream.one()
-            line.extend(char)
-            if char in (b"\n", b""):
-                if line:
-                    raw.extend(line)
-                    yield line.decode("utf-8")
-                    line.clear()
-                if not char:
-                    return
 
-    row = next(csv.reader(lines(), strict=True), [])
-    return row, bytes(raw)
+def _record(stream):
+    fields, raw = [], bytearray()
+    while True:
+        value, original, delimiter = _field(stream)
+        fields.append(value)
+        raw.extend(original)
+        if delimiter != b",":
+            return fields, bytes(raw)
 
 
 def _game_id(value):
@@ -172,9 +171,10 @@ def run(path):
                 break
             if game_id <= previous_id:
                 raise ValueError("games must have unique, increasing numeric IDs for reconstruction")
-            values, raw = _record(stream, prefix)
-            if len(values) != len(columns) or not all(re.fullmatch(r"[0-9]+", v) for v in values[8:10]):
+            tail, body = _record(stream)
+            if len(tail) + 5 != len(columns) or not all(re.fullmatch(r"[0-9]+", v) for v in tail[3:5]):
                 raise ValueError("invalid approved games CSV record")
+            raw = prefix + body
             previous_id = game_id
             count += 1
             groups[league, season].append(raw)
@@ -215,9 +215,10 @@ def read_related_prefix(path, table, approved_ids, keep_rows=False):
                 break
             if game_id < previous_id:
                 raise ValueError("secondary rows must have nondecreasing game IDs for reconstruction")
-            values, raw = _record(stream, prefix)
-            if len(values) != len(columns):
+            tail, body = _record(stream)
+            if len(tail) + 1 != len(columns):
                 raise ValueError("invalid approved secondary CSV record")
+            raw = prefix + body
             if keep_rows:
                 groups[approved_ids[game_id]].append(raw)
             previous_id = game_id

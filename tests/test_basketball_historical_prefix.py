@@ -98,6 +98,27 @@ def test_end_of_file_preserves_missing_final_newline(tmp_path):
     assert result["source_prefix_sha256"] == sha256(body).hexdigest()
 
 
+def test_bare_cr_inside_quotes_is_preserved(tmp_path, monkeypatch):
+    old = OLD.replace(b"B\nClub", b"B\rClub")
+    eligible = HEADER + old
+    path = archive(tmp_path, eligible + HELD + POISON)
+    emitted = watch_plaintext(monkeypatch, eligible + HELD)
+    result = prefix.run(path)
+    assert emitted == eligible + HELD
+    assert result["groups"]["France Pro B", "2024-25"] == [old]
+
+
+@pytest.mark.parametrize("eligible", [HEADER, HEADER + OLD])
+def test_bare_cr_terminator_stops_at_its_line_ending(tmp_path, monkeypatch, eligible):
+    malformed = eligible.removesuffix(b"\n")
+    path = archive(tmp_path, malformed + HELD + POISON)
+    # Inspect only one byte to distinguish CRLF from a bare CR.
+    emitted = watch_plaintext(monkeypatch, malformed + HELD[:1])
+    with pytest.raises(ValueError, match="bare CR"):
+        prefix.run(path)
+    assert emitted == malformed + HELD[:1]
+
+
 def test_optimized_cli_keeps_zip_csv_and_id_checks(tmp_path):
     path = archive(tmp_path, HEADER + OLD + HELD + POISON)
     command = [sys.executable, "-O", "-m", prefix.__name__, str(path)]
