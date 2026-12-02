@@ -1,0 +1,942 @@
+{
+  "allocation_method": "512-byte filesystem blocks on the last released inode link, minus newly retained allocation. Path, manifest and disk-free figures measure different things.",
+  "alpha": {
+    "existing_collection_timers": [
+      {
+        "ActiveState": "active",
+        "Id": "pal-euro-soccer-study.timer",
+        "SubState": "waiting"
+      },
+      {
+        "ActiveState": "active",
+        "Id": "pal-football-learning-admission.timer",
+        "SubState": "waiting"
+      },
+      {
+        "ActiveState": "active",
+        "Id": "pal-football-learning-evidence.timer",
+        "SubState": "waiting"
+      },
+      {
+        "ActiveState": "active",
+        "Id": "pal-football-learning-study.timer",
+        "SubState": "waiting"
+      },
+      {
+        "ActiveState": "active",
+        "Id": "pal-football-notify-scan.timer",
+        "SubState": "waiting"
+      },
+      {
+        "ActiveState": "active",
+        "Id": "pal-football-notify-tick.timer",
+        "SubState": "waiting"
+      },
+      {
+        "ActiveState": "active",
+        "Id": "pal-sports-paper-scan.timer",
+        "SubState": "waiting"
+      },
+      {
+        "ActiveState": "active",
+        "Id": "pal-sports-paper-settle.timer",
+        "SubState": "running"
+      },
+      {
+        "ActiveState": "active",
+        "Id": "pal-sports-paper-study.timer",
+        "SubState": "waiting"
+      }
+    ],
+    "local_volume": {
+      "available_bytes": 57669521408,
+      "measured_utc": "2026-12-02T07:13:43.600061+00:00",
+      "total_bytes": 207929917440
+    },
+    "net_allocated_bytes_released": 3133341696,
+    "origin": {
+      "calendar_operations": {
+        "center_checks_receipt_sha256": "5eb505b4b63182056de8c1a2b3f46a5a88c727ccc1b8b15a28d94e954d198ad4",
+        "completed_utc": "2026-12-02T05:38:51.576726+00:00",
+        "new_resident_compatibility_copy_allocated_bytes": 0,
+        "one_link_before_removal": true,
+        "original_source_paths_removed": 5,
+        "post_release_entry_sha256": "4bfc9e5ed1a51a081b927d7ab0594b99a81ce68c80d70170802741cdce6f9d79",
+        "protected_loose_calendars": {
+          "tools/fotmob_cache/fixtures/leagues_48_2025.json": {
+            "allocated_bytes": 1314816,
+            "bytes": 1311190,
+            "sha256": "481948db71c9e9a7d89cda4200d51ac6919d3223e237366403809fe65bbc3661"
+          },
+          "tools/fotmob_cache/fixtures/leagues_57_2025.json": {
+            "allocated_bytes": 831488,
+            "bytes": 827875,
+            "sha256": "fb1033b16409299559c6629b61a1d27a32edfe5fe49988e05fbf73a0454e785e"
+          }
+        },
+        "quarantine_paths_absent": 5,
+        "removal_receipt_sha256": "7f6950f5e82c3eb4d3db69162ec5f49ad9e23d8917e0368ef1d44b6c3e1f5f0c",
+        "removed_source_paths": [
+          "fotmob_backfill/cache/fixtures/leagues_47_2023.json",
+          "fotmob_backfill/cache/fixtures/leagues_53_2023.json",
+          "fotmob_backfill/cache/fixtures/leagues_54_2023.json",
+          "fotmob_backfill/cache/fixtures/leagues_55_2023.json",
+          "fotmob_backfill/cache/fixtures/leagues_87_2023.json"
+        ],
+        "source_allocated_bytes_unlinked": 4456448,
+        "source_logical_bytes_unlinked": 4444670,
+        "unchanged_other_fixture_calendars": 22
+      },
+      "dated_understat_and_international": {
+        "allocated_bytes": 7024640,
+        "bytes": 6998129,
+        "paths": 15
+      },
+      "fotmob_match_allocated_bytes": 1543184384,
+      "fotmob_match_files": 5254,
+      "fotmob_match_source_bytes": 1532335284,
+      "net_released_allocated_bytes": 1554665472,
+      "removed_source_allocated_bytes": 1554665472,
+      "removed_source_logical_bytes": 1543778083,
+      "removed_source_paths": 5274
+    },
+    "recovery": {
+      "clean_code_export": {
+        "checked_at_utc": "2026-12-02T05:22:32.254887+00:00",
+        "clean_export_git_revision": "307c68a733c9cb8bfc272b9066693de66a1da8b0",
+        "data_files_supplied": 0,
+        "exported_files": [
+          "tools/historical_replay/restore_legacy_source.py",
+          "tools/historical_replay/shared_history_reader.py"
+        ],
+        "file": {
+          "bytes": 596904,
+          "path": "round2/raw/xg/EPL_2025.json",
+          "sha256": "5601db3f37a46039119d8fcd74ca18da20950fe4dd8c6281a8daaefe1c6e2a8e"
+        },
+        "local_registration_supplied": false,
+        "mode_and_mtime_ns_match": true,
+        "production_source_absent": true
+      },
+      "fotmob_registration_in_memory": {
+        "center_reads": [
+          {
+            "dataset": "alpha-legacy-retention-metadata",
+            "operation": "manifest",
+            "sha256": "ecf5d93afe5bf47efe3a9d15e8741b3d63d93bc2158694c3a82f10f3e7f731cb",
+            "version": "20261202-season-release-r1"
+          },
+          {
+            "bytes": 565897,
+            "dataset": "alpha-legacy-retention-metadata",
+            "operation": "member",
+            "path": "retention/fotmob-match-originals.jsonl.gz",
+            "sha256": "ff8f8371fe7fbb677b4767c974b55f9a8bea69615476cfe4a96493158ecf4fc7"
+          },
+          {
+            "dataset": "alpha-legacy-fotmob-fixtures",
+            "operation": "manifest",
+            "sha256": "30ef284ac6db7671e7a17c38225d968aed2261714434c4cb4af1314ca59289f2",
+            "version": "20261201T234000Z-fotmob-calendar-1"
+          },
+          {
+            "bytes": 274303,
+            "dataset": "alpha-legacy-fotmob-fixtures",
+            "operation": "member",
+            "path": "fotmob_backfill/cache/md/4193450.json",
+            "sha256": "24c876fbe08dd0b3a6575a62c50999f6f2ebc63eec3fbed0cac2b2b5b9f394cd"
+          }
+        ],
+        "dataset_batch_id": 46,
+        "no_local_cold_cache_or_match_written": true,
+        "production_inventory_unchanged": true,
+        "registered_members": 5254,
+        "same_scoped_reader_for_registration_and_match": true,
+        "uncompressed_bytes": 3758070,
+        "uncompressed_sha256": "f811e18c744fee4111d8f42819a66cf5f2a759551242e3df3f863d7cbce7ffb9",
+        "verified_utc": "2026-12-02T05:10:46.195804+00:00"
+      },
+      "ordinary_center_only_restores": {
+        "checked_utc": "2026-12-02T05:14:39.212162+00:00",
+        "files": [
+          {
+            "bytes": 596904,
+            "path": "round2/raw/xg/EPL_2025.json",
+            "same_mode_and_mtime_ns": true,
+            "sha256": "5601db3f37a46039119d8fcd74ca18da20950fe4dd8c6281a8daaefe1c6e2a8e"
+          },
+          {
+            "bytes": 32669,
+            "path": "round47/probe/2024.tsv",
+            "same_mode_and_mtime_ns": true,
+            "sha256": "be7e60d05a618add7889b8ac55f9034b755055f8c793b44ced76286bdc8a0a86"
+          },
+          {
+            "bytes": 274303,
+            "path": "fotmob_backfill/cache/md/4193450.json",
+            "same_mode_and_mtime_ns": true,
+            "sha256": "24c876fbe08dd0b3a6575a62c50999f6f2ebc63eec3fbed0cac2b2b5b9f394cd"
+          }
+        ]
+      },
+      "second_fotmob_version": {
+        "batch_37_original_bytes": 305519,
+        "batch_37_original_sha256": "fa0cc8e72e00d89c36d634057d48c213307f04e950552a773f19e6a53c98867a",
+        "corrupt_local_refused_while_cached_registration_available": true,
+        "default_reader": true,
+        "ordinary_reader_cold_registration_fetches": 1,
+        "production_registration_untouched": true,
+        "registered_paths": 5254,
+        "registration_batch": 46,
+        "temporary_raw_source_files_created": 0,
+        "verified_utc": "2026-12-02T05:12:31.684592+00:00"
+      }
+    },
+    "replays": {
+      "epl_after_match_retirement": {
+        "checked_at_utc": "2026-12-02T05:01:35.170694+00:00",
+        "entrypoint": "python -m tools.historical_replay.epl_scores",
+        "predictions": 1140,
+        "predictions_equal": true,
+        "predictions_gzip_sha256": "b867d68092be9cbde660437511357be8d89d8b7f10547ed889d085299e35224b",
+        "predictions_uncompressed_sha256": "d9ce1561a4134c7b97f97603097381c01ba6fba87ba128724139966e12947ed7",
+        "result_equal": true,
+        "result_sha256": "5984d26812a2d14cdd4c1d17729d9f363ec2ec1504ec8ff8b062a5a7723abfb2"
+      },
+      "epl_after_remaining_calendars": {
+        "byte_identical_result_and_predictions": true,
+        "entrypoint": "python -m tools.historical_replay.epl_scores",
+        "predictions": 1140,
+        "predictions_gzip_sha256": "b867d68092be9cbde660437511357be8d89d8b7f10547ed889d085299e35224b",
+        "predictions_uncompressed_sha256": "d9ce1561a4134c7b97f97603097381c01ba6fba87ba128724139966e12947ed7",
+        "result_sha256": "5984d26812a2d14cdd4c1d17729d9f363ec2ec1504ec8ff8b062a5a7723abfb2",
+        "verified_utc": "2026-12-02T05:43:14.331368+00:00"
+      },
+      "europe_basketball": {
+        "at_utc": "2026-12-02T05:06:02.076126+00:00",
+        "entry": "tools.historical_replay.basketball",
+        "exit_code": 0,
+        "file_sha256": "de9410bfee742833dffef78358a46c361fbb8ad7b3e7906b03897d8ab5b03e4e",
+        "matches_previous": true,
+        "scored_games": 2996
+      },
+      "round2_validation_sha256_before_and_after": "9019414f90242fc7eff370fd497b71a2112e5e3f631c7c9d5a6cc659227bf58e"
+    },
+    "source_inventory": {
+      "new_international_source_files": 3,
+      "original_bytes": 1561205666,
+      "registered_old_season_paths": 5293,
+      "registration_sha256": "ca26654b1c3b52bc99f8547b6fb078352c675c50c621aea7c65cfbbf25629c08",
+      "verified_before_cleanup_at": "2026-12-02T04:45:38.530619+00:00"
+    },
+    "source_retention": {
+      "current_espn_nba": {
+        "bytes": 245174804,
+        "cache_files": 265,
+        "method": "metadata only at final readback",
+        "season": "2026/27"
+      },
+      "current_fotmob": 367,
+      "excluded_fotmob_stat_sha256": "00ebd3ca08ded606d1552fd35be12b6c1e594824102ff1eddc5662575add7b96",
+      "fotmob_2025_26_restricted_source_only": 863,
+      "old_registered_groups": {
+        "additional_offline_league_calendars": {
+          "allocated_bytes": 2146304,
+          "original_bytes": 2139065,
+          "paths": 2
+        },
+        "backfill_validation_snapshot_and_sidecars": {
+          "allocated_bytes": 1441792,
+          "original_bytes": 1427422,
+          "paths": 4
+        },
+        "frozen_WP_P5_scaled_snapshots_and_sidecars": {
+          "allocated_bytes": 2187264,
+          "original_bytes": 2178968,
+          "paths": 4
+        },
+        "frozen_independent_totals_calendars": {
+          "allocated_bytes": 8937472,
+          "original_bytes": 8913266,
+          "paths": 10
+        },
+        "frozen_independent_totals_xg": {
+          "allocated_bytes": 2830336,
+          "original_bytes": 2826742,
+          "paths": 2
+        }
+      },
+      "old_registered_paths_still_in_place": 22,
+      "previous_inventory_unclassified_or_mixed_less_three_identified": 1281,
+      "protected_and_current_fotmob_final_metadata_check": {
+        "counts": {
+          "current_season": 367,
+          "restricted_source_only": 863
+        },
+        "stat_metadata_sha256": "00ebd3ca08ded606d1552fd35be12b6c1e594824102ff1eddc5662575add7b96"
+      },
+      "unproven_efl_books_within_unclassified": 30
+    },
+    "transfer_staging": {
+      "hash_or_size_mismatches": 0,
+      "known_publication_count_in_waves": 8,
+      "new_batch_transfer_duplicates": {
+        "allocated_bytes": 61440,
+        "bytes": 57880,
+        "paths": 3
+      },
+      "paths_removed": 5367,
+      "pilot_evidence_retained": true,
+      "pre_existing_waves": {
+        "legacy-football": {
+          "accounting": {
+            "distinct_inode_allocated_bytes": 1568038912,
+            "distinct_inode_logical_bytes": 1557117553,
+            "distinct_inodes": 5284,
+            "distinct_originals": 5284,
+            "pathname_logical_bytes": 1581899822,
+            "paths": 5314
+          },
+          "center_check_sha256": "ac4ee8bcefb2d17b115fa1d795faa13a560ba773bc8591b6d9e8e77e85f08b23",
+          "filesystem_free_observed_delta": 1567981568,
+          "free_bytes_after": 57757224960,
+          "free_bytes_before": 56189243392,
+          "plan_sha256": "c50d5f1be4572ec29399cb04afb812afb6f21a320bbc51e887c3d4336e0c1350",
+          "post_release_drill_sha256": "1148a186b54b4a15befb7ea87a86c4ab26e97871db20ca9999cb492c29b3e94a",
+          "receipt_sha256": "423b8a5a6e4659d02ce48f62dcbcfe91cc718eb693aaef81645c9c3ad841a502"
+        },
+        "season-inputs": {
+          "accounting": {
+            "distinct_inode_allocated_bytes": 10575872,
+            "distinct_inode_logical_bytes": 10520146,
+            "distinct_inodes": 25,
+            "distinct_originals": 25,
+            "pathname_logical_bytes": 21040292,
+            "paths": 50
+          },
+          "center_check_sha256": "28c88062bc255c17bd609938edb9223625c43260d166d40dcec8633809b5419b",
+          "filesystem_free_observed_delta": 10571776,
+          "free_bytes_after": 57730797568,
+          "free_bytes_before": 57720225792,
+          "plan_sha256": "b776c19c2b66742315c9332005c10671879e0d44fe2579061349b11f984d807c",
+          "post_release_drill_sha256": "6b1d8595dcba87a4c03cdd1f02ce6f9d0f722ba8cb7416ac9333d5e03179a9c7",
+          "receipt_sha256": "16d0d38011cf17b2f0a094e1872f2803fda35c917ba9ee6cd1878a7c49f3a791"
+        }
+      },
+      "released_allocated_bytes": 1578676224,
+      "restore_samples_by_release": [
+        {
+          "bytes": 4568,
+          "dataset_id": "alpha-legacy-archived-xg-and-ratings",
+          "sha256": "45a2de0cda01b5aa66057621da7bd03cbb881841cf2abfa122924fad0fb01da2"
+        },
+        {
+          "bytes": 827875,
+          "dataset_id": "alpha-legacy-football",
+          "sha256": "fb1033b16409299559c6629b61a1d27a32edfe5fe49988e05fbf73a0454e785e"
+        },
+        {
+          "bytes": 305519,
+          "dataset_id": "alpha-legacy-fotmob-clock-discrepancy",
+          "sha256": "fa0cc8e72e00d89c36d634057d48c213307f04e950552a773f19e6a53c98867a"
+        },
+        {
+          "bytes": 130661,
+          "dataset_id": "alpha-legacy-fotmob-fixtures",
+          "sha256": "3b2b7b54b02615853096cf82d3398137eb1845fbb5c82c76d4f56961332897dd"
+        },
+        {
+          "bytes": 118635,
+          "dataset_id": "alpha-football-data-history",
+          "sha256": "a7e7c7512a04784c8c8d9a82a3bb24a3c67c9a6afa533a661d8fbbbbec293118"
+        },
+        {
+          "bytes": 116149,
+          "dataset_id": "alpha-openfootball-confirmed-mirror",
+          "sha256": "8d09f0f9846981626cdfec48903e1f21e7c79aabe6f92535c9e092e8e79b808b"
+        },
+        {
+          "bytes": 405045,
+          "dataset_id": "alpha-repository-official-basketball",
+          "sha256": "0db6ca1195fd8ae5ccef7a79762c42fc59af7b12252e5a7c0f15dd82142c4908"
+        },
+        {
+          "bytes": 146164,
+          "dataset_id": "alpha-repository-sports-history",
+          "sha256": "b867d68092be9cbde660437511357be8d89d8b7f10547ed889d085299e35224b"
+        }
+      ],
+      "retained_unattributed_transfer_frames": {
+        "allocated_bytes": 74817536,
+        "path_bytes": 74794478,
+        "paths": 16
+      },
+      "unique_inodes_removed": 5312
+    }
+  },
+  "assembled_utc": "2026-12-02T07:13:43.599954+00:00",
+  "center": {
+    "alpha_readable": 45,
+    "checked_utc": "2026-12-02T05:14:17.778384+00:00",
+    "data_supplement": {
+      "audience": "alpha",
+      "batch_id": 45,
+      "byte_count": 57880,
+      "dataset_id": "alpha-legacy-football",
+      "file_count": 3,
+      "manifest_sha256": "59705d84df1e13c97e887720e65affbcf987f7b4e9c168b15c36b13c3e5fa229",
+      "published_at": "2026-12-02T12:58:21.698197+08:00",
+      "publisher": "polymarket-alpha-lab",
+      "source": "Alpha historical operating archive: football",
+      "version": "20261202-international-2024-r1"
+    },
+    "database_bytes": 1817098783,
+    "known_complete_publications": 46,
+    "known_member_references": 118544,
+    "known_referenced_bytes": 9690711184,
+    "last_batch": 46,
+    "previously_verified_peer_only": 1,
+    "public_read_attempt": "Both private manifests refused the public reader",
+    "public_readable": 12,
+    "recovery_registration": {
+      "audience": "alpha",
+      "batch_id": 46,
+      "byte_count": 1236653,
+      "dataset_id": "alpha-legacy-retention-metadata",
+      "file_count": 3,
+      "manifest_sha256": "ecf5d93afe5bf47efe3a9d15e8741b3d63d93bc2158694c3a82f10f3e7f731cb",
+      "published_at": "2026-12-02T13:08:48.595214+08:00",
+      "publisher": "polymarket-alpha-lab",
+      "source": "Alpha file registration for center-only sports history",
+      "version": "20261202-season-release-r1"
+    },
+    "registration_originals": [
+      {
+        "compressed_bytes": 669016,
+        "original_bytes": 8096498,
+        "path": "retention/candidate-files.jsonl.gz",
+        "sha256": "ca26654b1c3b52bc99f8547b6fb078352c675c50c621aea7c65cfbbf25629c08"
+      },
+      {
+        "compressed_bytes": 1740,
+        "original_bytes": 9394,
+        "path": "retention/dated-sources-restoration.json.gz",
+        "sha256": "fdf5a7faca9b649d90f9d14bc5c525afea8c071c984fbdced45d0e3e4e118c41"
+      },
+      {
+        "compressed_bytes": 565897,
+        "original_bytes": 3758070,
+        "path": "retention/fotmob-match-originals.jsonl.gz",
+        "sha256": "f811e18c744fee4111d8f42819a66cf5f2a759551242e3df3f863d7cbce7ffb9"
+      }
+    ],
+    "supplement_body_readback": 3,
+    "volume": {
+      "available_bytes": 412172779520,
+      "checked_utc": "2026-12-02T05:14:17.7975345Z",
+      "total_bytes": 536870780928
+    }
+  },
+  "format": "two-project-season-retention-v1",
+  "latest_storage_measurement": {
+    "checked_utc": "2026-12-02T06:00:38.012445+00:00",
+    "database_bytes": 1817098783,
+    "volume": {
+      "available_bytes": 412170043392,
+      "checked_utc": "2026-12-02T06:00:34.7686601Z",
+      "total_bytes": 536870780928
+    }
+  },
+  "owner_selection": "只保留本赛季（例如英超 2026/27）",
+  "peer": {
+    "before_ordinary_volume": {
+      "current": {
+        "allocated_bytes": 1343488,
+        "distinct_inodes": 25,
+        "external_hardlinks": 0,
+        "files": 25,
+        "fixture_array_rows_including_repeated_files": 9204,
+        "logical_bytes": 1298565
+      },
+      "older": {
+        "allocated_bytes": 9048064,
+        "distinct_inodes": 80,
+        "external_hardlinks": 0,
+        "files": 80,
+        "fixture_array_rows_including_repeated_files": 29734,
+        "logical_bytes": 8905659
+      },
+      "previous": {
+        "allocated_bytes": 2162688,
+        "distinct_inodes": 20,
+        "external_hardlinks": 0,
+        "files": 20,
+        "fixture_array_rows_including_repeated_files": 7452,
+        "logical_bytes": 2123824
+      }
+    },
+    "evidence_sha256": {
+      "current-season-candidate-recheck-v1.json": "fcc3ccccef004ef1b4c4cab35c5470f99f0211be24287db589454cc2e095b5e3",
+      "current-season-migration-stage-v1.json": "e17b4be896c231a0e94b147b1090bf6d2ff4f9ceaa100b6d69c898a4ccdd5dae",
+      "data-centralization-cold-start-and-rollback-v2.json": "5cb612c3f19ecba0e7b3ea01055d6a625a8958136f58ea37e2f5487211ffa9a6",
+      "data-centralization-preflight-v2.json": "44610f63d0ca4b02d77d452b34a01d5dabae692774f62fe31f72dc859e932106",
+      "data-revision-release-before-v1.json": "284bd42918986d712bb4a29039426128a9fb789e6321b03bf60e205e5fd8d419",
+      "data-revision-release-three-v1.json": "2b55ce375ba93cb69933f9095ab902773548c59037c17020367425632ff87e9e",
+      "data-view-release-2022-23-v1.json": "fd5c1207bbc6178c29ee2a7078f1a35f625345cb14bd4adb718aabeee0e726e5",
+      "data-view-release-2023-24-v1.json": "1fdf1c645ae4b60baea51fdfeddce063b5a5885babda93a33de7808523ff3182",
+      "data-view-release-2024-25-v1.json": "3da820347ee7477448d07380511186142084a46ca9272036d1ef04b11d4d70ee",
+      "release-preflight-3-completed.json": "8d8cd77f91a2189b1fcd1c990ce020049d0c0bb41f0f6e13b1e3ac41dffeea4e",
+      "release-preflight-3-pre-manifest.json": "8fa4c5c09409397890b1a53ca4b08380787cc061e0ffe76bdf7f9ceee80ab5ec",
+      "release-preflight-3-unlink.json": "2e48e17be04ad2277e0f8423fef78842c10537e58500c2c59c10304f88513594"
+    },
+    "existing_queue_error": "A database is locked status was reported. The earlier lease row was subsequently found by its ticket in the read-only native source. The failed lookup used a fixture key incorrectly; the row exists.",
+    "measured_utc": "2026-12-02T07:07:33.262669+00:00",
+    "nba_existing_default": {
+      "consumer_evidence_relative_to_alpha_project": "docs/paper-sim/research/shared-history-20261202/peer-nba-default-center.json",
+      "consumer_evidence_sha256": "e69abb8cb4081620142fa4ee8d47fcddba5c3e58ac4d3cc4c3039fb5aa4cdbcb",
+      "installed_commit": "27cffa8877e28c88a572fcdf94078f33a81ac111",
+      "lags": {
+        "one_day": {
+          "center_and_original_ordered_sha256": "add110181ad81b7d1c17b33bd7af1eecc420fdf75e72712be0538cd9d9f4604d",
+          "center_exit": 0,
+          "different_native_fields_from_frozen_reference_report": 0,
+          "different_ordered_rows": 0,
+          "native_fields_compared": 18,
+          "original_exit": 0,
+          "scored_games_each_source": 6150
+        },
+        "two_days": {
+          "center_and_original_ordered_sha256": "75c9561228366b168596e646c45cab1e9ddae84c36ecc428548b41802d2a766e",
+          "center_exit": 0,
+          "different_native_fields_from_frozen_reference_report": 0,
+          "different_ordered_rows": 0,
+          "native_fields_compared": 18,
+          "original_exit": 0,
+          "scored_games_each_source": 6150
+        }
+      },
+      "origin": "previous independently inspected producer receipts and retained registered run results",
+      "prepublication_as_of": {
+        "as_of": "2026-12-01T00:00:00Z",
+        "emitted_output_bytes": 0,
+        "exit_code": 2
+      },
+      "producer_receipt": {
+        "bytes": 16844,
+        "file": "official-center-nba-default-source-replay.json",
+        "format": "pm861-official-nba-default-source-replay-v1",
+        "issued_at_utc": "2026-12-02T03:24:42.331284+00:00",
+        "sha256": "3c9008b7b2afdb46f658ff9049989b0e0b89babe3a64ddcb2bbc1a5cef74da35",
+        "status": "verified"
+      },
+      "rows_in_warmup": 1080,
+      "source_csv_sha256": "d3cd58ff335084beb4badd4fdcc1fe7f25e2c41eeb564e99a8eac5fb126e0aeb",
+      "source_rows": 7230,
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "football_public_reader_regressions": 17,
+        "native_nba_model_and_warmup": 23,
+        "nba_input_cli_and_restricted_public_reader": 13,
+        "passed": 53,
+        "skips": 0
+      },
+      "unique_scored_games_across_both_lags": 6150,
+      "visibility_rule": "End of the recorded game date plus the selected one-day or two-day lag."
+    },
+    "ordinary_volume_at_last_real_unlinks": {
+      "anchor_allocated_bytes": 348160,
+      "cold_start": {
+        "all_45_old_names_and_3_anchor_names_hidden_during_training": true,
+        "five_league_calibration": {
+          "bins": 494,
+          "canonical_sha256_excluding_generated_at": "cb2d7b1f776f6fc135d30e6c9e4ae95947041a2aea1489c5c3ccbda47abb569f",
+          "earlier_missing": 25,
+          "matches": 1751
+        },
+        "five_league_historical_study_numeric_comparison": {
+          "differing_non_numeric_fields": 0,
+          "differing_scalar_fields": 777,
+          "largest_absolute_difference": 7.197822338156357e-10,
+          "previously_documented_score_tolerance": 1e-08
+        },
+        "installed_prediction_all_fields_identical": true,
+        "old_body_removal_status_at_this_receipt": {
+          "dedup_net_allocated_bytes_only": 4874240,
+          "last_anchor_links_removed": 0,
+          "old_paths_released_after_previous_dedup": 0
+        },
+        "registered_backtest": {
+          "by_season": {
+            "2022-23": 373,
+            "2023-24": 379
+          },
+          "dedicated_TMPDIR_entries_after": 0,
+          "ordered_difference_to_actual_old_registered_output": 0,
+          "ordered_ndjson_sha256": "388a4c1c0240308427ccbd1725305296c55cefc9299646c86634f714ba52514b",
+          "rows": 752
+        },
+        "rollback": {
+          "normal_replay_rows": 752,
+          "revision_original_mode_and_mtime": true,
+          "view_original_mode_and_mtime": true
+        },
+        "training": {
+          "logical_sidecar_unchanged": true,
+          "logical_source_unchanged": true,
+          "ordered_fixtures_sha256": "b9c2aa1b1194a447f5e5587e539bc02b9eb81b44966dd7c11ef36b2fe0914b48",
+          "rows": 1140,
+          "training_input_sha256": "bc3b5f8b3e47a9503dbee33934ed49d8c1b982f4ace1ec47d4973314c7611433",
+          "training_matches": 1130
+        }
+      },
+      "current_paths": 25,
+      "current_season_baseline": {
+        "ordered_content_fingerprint_sha256": "5b7c13a83bdf2e0a1beeeaa6e5307e907b3609023f7845613029d20766582651",
+        "ordinary_paths": 25
+      },
+      "late_producer_readback": {
+        "current_season_paths_retained": 25,
+        "fresh_database_readback": "Direct lookup by the original queue ticket and query-only lease counts.",
+        "latest_readonly_news_check": {
+          "binding_statement": "Code may call stored manifest for this task. Queue does not record which manifest a killed pre-publication invocation had opened. No per-task body binding can be inferred from its lease. A newly admitted task checks the fixed per-operation marker.",
+          "lease_until_utc": "2026-12-02T06:34:14.534913Z",
+          "lease_valid_now": false,
+          "matching_original_ticket_rows": 1,
+          "new_producer_receipts": [],
+          "observed_utc": "2026-12-02T07:07:32.884475Z",
+          "old_ticket_still_present": true,
+          "retry_value_set": false,
+          "review_advanced_since_original": false,
+          "review_at_utc": "2026-12-02T01:16:53.330985Z",
+          "row_error_value_set": false,
+          "source_completion_observed": false,
+          "source_metadata_receipt_sha256": "76a262d675ee9e89d5894597943d64fa07f7866814e0fc969e062aa76f49f868",
+          "valid_news_row_leases": 0
+        },
+        "next_action": "Wait for normal scheduler reconciliation or keep the minimal old-name set. Do not unlink the three resident anchors until the binding is reconciled.",
+        "old_paths_pending": 45,
+        "other_old_paths_held": 55,
+        "release_after_cold_gate": 0,
+        "released_allocated_bytes_total": 4874240,
+        "single_blocking_condition": "The original news ticket is still present, its lease has expired, and neither a replacement ticket nor a successful review has been observed. The producer has not yet certified that the final 45 old names and their three content anchors can be removed.",
+        "status": "execution_in_progress"
+      },
+      "net_released_allocated_bytes": 4874240,
+      "old_paths_center_only": 0,
+      "old_paths_deduplicated": 45,
+      "older_body_anchors": 3,
+      "other_groups_before_cutover": [
+        {
+          "frozen": false,
+          "paths": 42,
+          "relative_age": "older",
+          "source_role": "epl_manifest_source_views"
+        },
+        {
+          "frozen": false,
+          "paths": 3,
+          "relative_age": "older",
+          "source_role": "epl_pinned_revision_cache"
+        },
+        {
+          "frozen": false,
+          "paths": 35,
+          "relative_age": "older",
+          "source_role": "five_league_research_history"
+        },
+        {
+          "frozen": false,
+          "paths": 14,
+          "relative_age": "previous",
+          "source_role": "epl_manifest_source_views"
+        },
+        {
+          "frozen": false,
+          "paths": 1,
+          "relative_age": "previous",
+          "source_role": "epl_pinned_revision_cache"
+        },
+        {
+          "frozen": true,
+          "paths": 5,
+          "relative_age": "previous",
+          "source_role": "five_league_research_history"
+        }
+      ],
+      "remaining_old_paths": 55
+    },
+    "producer_summary_sha256": "ab2d79f9060e75acb0c61e2d661844fdce0c19542b59619803cd5046d08aabed",
+    "protected_storage": {
+      "allocated_bytes_in_mixed_packs": 2859008,
+      "git_pack_sets": 3,
+      "git_separable_season_bytes": 0,
+      "sqlite": {
+        "base": {
+          "allocated_bytes": 21315006464,
+          "files": 21,
+          "logical_bytes": 21314465792
+        },
+        "previous_regular_and_older_sqlite_bytes_releasable": 0,
+        "shm": {
+          "allocated_bytes": 425984,
+          "files": 9,
+          "logical_bytes": 425984
+        },
+        "sqlite_snapshot_at_utc": "2026-12-02T04:20:20Z",
+        "stores": 21,
+        "unique_inodes_across_sqlite_and_sidecars": 39,
+        "wal": {
+          "allocated_bytes": 82829312,
+          "files": 9,
+          "logical_bytes": 82803920
+        }
+      }
+    },
+    "public_archive": {
+      "bytes": 40015424,
+      "existing_versions": 9,
+      "files": 707,
+      "full_verification_evidence_sha256": "27765e3350d9cdeefc342326b177bf01b2bfa99d03376c52a8ae51879c284a10",
+      "license_or_derivation_bytes": 5002,
+      "license_or_derivation_files": 3,
+      "origin_clock_coverage_sports": {
+        "publisher_received_at_known": 48,
+        "publisher_received_at_null": 656,
+        "source_published_at_null": 704
+      },
+      "publisher_to_center_body_mismatches": 0,
+      "sports_bytes": 40010422,
+      "sports_files": 704
+    },
+    "reloaded_by": "Existing operations workflow. Original process reached its existing five-minute stop timeout.",
+    "reloaded_existing_service_utc": "2026-12-02T06:31:19Z",
+    "season_restore": {
+      "bytes": 232818,
+      "distinct_epl_season_files": 2,
+      "restoration_receipt_sha256": "84c392bc666051611b0388515fea656a096706231e25bdbebb5be8cf1eef3e13",
+      "restored_and_center_ordered_rows": 752,
+      "restored_vs_center_and_prior_ordered_differences": 0
+    },
+    "source_status": "execution_in_progress",
+    "status": "partial_verified_as_of_readback",
+    "temp_work_area": {
+      "attribution": "512-byte allocated blocks at the last name. Filesystem-wide free space also varies with other writes.",
+      "files": 3,
+      "installed_epl_scored_rows": 752,
+      "last_link_allocated_bytes": 356352,
+      "logical_bytes": 348967,
+      "ordered_differences": 0,
+      "ordered_sha256": "388a4c1c0240308427ccbd1725305296c55cefc9299646c86634f714ba52514b",
+      "per_season_scored_rows": {
+        "2022-23": 373,
+        "2023-24": 379
+      },
+      "status": "post-unlink restoration and installed EPL replay verified",
+      "three_independent_snapshots_identical": true,
+      "three_paths_absent_after_replay": true,
+      "two_formal_source_controls_unchanged": true
+    }
+  },
+  "peer_publisher_exchange": {
+    "checked_utc": {
+      "end": "2026-12-02T06:09:25.712734+00:00",
+      "start": "2026-12-02T06:08:52.331300+00:00"
+    },
+    "decision": "Keep the 189 season-classified older public release members at the registered publishing paths.",
+    "format": "publisher-exchange-retention-contract-v1",
+    "independent_git_verification": {
+      "comparison": "For every selected public football source, verify the pinned publisher manifest, resolve its full revision and upstream path in the producer's local sealed archive, compare its Git blob ID to the manifest, then compare the Git bytes, length and SHA-256 to the publisher member at its registered path. All 183 original files had the same device, inode, size, allocated blocks, link count, mode, mtime and ctime across the read. Network protocols, lazy fetch and Git replacement objects were disabled.",
+      "derived_basketball_check": "Six older season partitions were counted from the signed public index and their ordinary file metadata. Their bodies were not opened in this check. Their prior publisher-to-center verification is in the signed full-read receipt.",
+      "failures": 0,
+      "matched_public_members": 183,
+      "sources": {
+        "europe": {
+          "allocated_bytes": 1314816,
+          "bytes": 1230207,
+          "commit": "63df627f3c87ce71708f016522ea236cf74332c3",
+          "earlier": 34,
+          "files": 40,
+          "previous": 6
+        },
+        "football.json": {
+          "allocated_bytes": 12599296,
+          "bytes": 12395277,
+          "commit": "e6744429ee395bc86f247348c6184bb08d4eb361",
+          "earlier": 94,
+          "files": 108,
+          "previous": 14
+        },
+        "world": {
+          "allocated_bytes": 913408,
+          "bytes": 850372,
+          "commit": "779121b5fadcdafa20430444c88dac6ce20afe81",
+          "earlier": 33,
+          "files": 35,
+          "previous": 2
+        }
+      },
+      "witness_encoding": "UTF-8 compact JSON of sorted rows [dataset_id, publication member path, upstream path, fixed Git revision, Git blob ID, byte length, SHA-256].",
+      "witness_sha256": "8d7cd7076773d2b31abe84c0e7f434f8fe0ba6f14f1c9c615a9092b984c401cc"
+    },
+    "public_distribution": {
+      "attribution_and_derivation_members": 3,
+      "bytes": 40015424,
+      "members": 707,
+      "prior_ordinary_center_full_read_failures": 0,
+      "season_categories": {
+        "competition_unregistered_or_unresolved": 475,
+        "mixed": 1,
+        "provenance": 3,
+        "registered_current": 39,
+        "registered_earlier": 166,
+        "registered_previous": 23
+      },
+      "sports_members": 704,
+      "versions": 9
+    },
+    "publisher_contract": {
+      "build_openfootball": {
+        "method": "The producer builds Git-backed files in a staging tree, then publishes a full immutable release with renameat2(RENAME_NOREPLACE). It has no per-file lookup hook on the existing tree.",
+        "publication_lines": [
+          44,
+          46,
+          79,
+          104,
+          106
+        ],
+        "sha256": "cc9c4e9da00dcee7a554fd7b80912d9d66eb5497553a268532ee3e3597cf2412"
+      },
+      "independent_control_tags": {
+        "publisher_path_and_eleven_league_git": 69,
+        "publisher_path_and_separate_epl_control": 2,
+        "publisher_path_only": 118
+      },
+      "ordinary_center": "Published receipts support temporary byte restoration through the public reader. The historical comparison has separate publisher and center inputs.",
+      "producer_role": "The Git packs retain authoritative OpenFootball bytes and the publication directory supplies the independently checkable publisher side at its registered names. The previous audit and transfer call sites do not materialize missing objects. Deleting a member would make those unchanged callers fail or report absence.",
+      "receive_peer": {
+        "method": "The exchange transfer checks directory components and member names with O_NOFOLLOW, handles absence explicitly and requires S_ISREG on the open file descriptor.",
+        "path_walk_and_file_lines": [
+          24,
+          26,
+          27,
+          29,
+          31
+        ],
+        "sha256": "6b8f4fbcb81cdf70ffc959f134f9d1d4f958a9de973a35fbdd92b12b900db327"
+      },
+      "storage_filesystem": "ext4",
+      "verify_current_public_list": {
+        "fixed_root_lines": [
+          11,
+          12
+        ],
+        "method": "The established publisher audit opens each manifest-relative body directly by its regular publication name. The previous dependency receipt binds this version of the verifier.",
+        "provenance_read_line": 116,
+        "publication_manifest_line": 39,
+        "sha256": "1eef5458ef06b0c83fd57c6df395afd7841d5df42497678a2bee7d872e0697d9",
+        "sports_body_lines": [
+          124,
+          125
+        ]
+      }
+    },
+    "receipt_sha256": {
+      "independent_control_roles": "d077e4e34e8aca927b52db2e039e800cefbd81f0845a574eab9a8e03d92e27f4",
+      "nine_manifest_reconciliation": "b399bfaaee8be42d05787575efbb882ce6c2fa5f94473aa6f0ea695529f5ccfc",
+      "prior_center_full_body_verification": "27765e3350d9cdeefc342326b177bf01b2bfa99d03376c52a8ae51879c284a10",
+      "producer_candidate_index": "816b9bc5b07b88a02228eaf7d627f7d65d0c908bf8c4ef6699052a0ae15ab1c4",
+      "producer_candidate_recheck": "fcc3ccccef004ef1b4c4cab35c5470f99f0211be24287db589454cc2e095b5e3",
+      "publisher_member_dependencies": "51a71d457e7b8e154604609861426256795bbd8b5aa11444441a22cd4bbc4bf6"
+    },
+    "relationship_to_business_volume": {
+      "accounting": "The two roles are on separate volumes. Contents shared between them are counted once for information about unique data. Physical release is counted only by the group that removed its last link. This publisher-group receipt contributes zero freed bytes.",
+      "distinct_old_content_keys_in_other_group": 40,
+      "distinct_publisher_members_outside_overlap": 149,
+      "publisher_members_with_shared_content": 40,
+      "separate_physical_paths_in_other_group": 100,
+      "shared_content_keys": 40,
+      "shared_content_unique_bytes": 4257703,
+      "shared_inodes": 0,
+      "unique_bytes_outside_overlap": 10447825
+    },
+    "selected_publisher_files": {
+      "allocated_bytes": 15069184,
+      "allocated_bytes_released": 0,
+      "by_type": {
+        "derived_basketball": {
+          "allocated_bytes": 241664,
+          "bytes": 229672,
+          "earlier": 5,
+          "files": 6,
+          "previous": 1
+        },
+        "openfootball": {
+          "allocated_bytes": 14827520,
+          "bytes": 14475856,
+          "earlier": 161,
+          "files": 183,
+          "previous": 22
+        }
+      },
+      "distinct_content_sha256": 189,
+      "distinct_inodes": 189,
+      "earlier": {
+        "allocated_bytes": 11571200,
+        "bytes": 11250420,
+        "files": 166
+      },
+      "hard_links_per_source": 1,
+      "logical_bytes": 14705528,
+      "physical_files": 189,
+      "previous": {
+        "allocated_bytes": 3497984,
+        "bytes": 3455108,
+        "files": 23
+      },
+      "removed": 0
+    }
+  },
+  "subsequent_ordinary_version_list_checks": {
+    "alpha": {
+      "last_batch": 46,
+      "referenced_bytes": 9690631455,
+      "references": 118539,
+      "versions": 45
+    },
+    "checked_utc": "2026-12-02T05:29:39.421116+00:00",
+    "public": {
+      "last_batch": 15,
+      "referenced_bytes": 40155506,
+      "references": 710,
+      "versions": 12
+    }
+  },
+  "verification": {
+    "code_commit": "339ee8dbe291af8d78b157b87ac4c659a603f2ca",
+    "end": "2026-12-02T05:45:08.944591+00:00",
+    "errors": 0,
+    "exit": 0,
+    "failed": 0,
+    "passed": 66,
+    "pytest": "pytest 9.1.1",
+    "python": "3.12.3",
+    "skipped": 0,
+    "start": "2026-12-02T05:44:48.506957+00:00",
+    "suite": "Focused historical archive and recovery selection",
+    "test_files": [
+      "tests/test_legacy_understat_inputs.py",
+      "tests/test_phase1_docs_no_secret_tokens.py",
+      "tests/test_restore_legacy_source.py",
+      "tests/test_retained_fotmob.py",
+      "tests/test_retained_fotmob_calendars.py",
+      "tests/test_shared_history_book_inputs.py",
+      "tests/test_shared_history_bulk_publish.py",
+      "tests/test_shared_history_fotmob_cache.py",
+      "tests/test_shared_history_increment.py",
+      "tests/test_shared_history_legacy_espn.py",
+      "tests/test_shared_history_reader_command.py",
+      "tests/test_shared_history_replay_inputs.py"
+    ]
+  }
+}

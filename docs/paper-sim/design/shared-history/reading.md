@@ -75,3 +75,7 @@ Alpha 后续补录研究快照和运行订单簿时，`PREVIOUS_END` 取上次�
 ```
 
 窗口按左开右闭取数。发布成功后，用读者身份查新版本，核对回执和正文摘要，再将这次截止作为下一窗口起点。研究快照和订单簿之外的新增文件由各来源的发布者另行登记。回测复现已有结果时仍使用原来的固定版本。
+
+## 恢复旧季工作文件
+
+Alpha 的指定旧季 FotMob 和 Understat 工作入口可以直接读固定版本。在另一目录复核原始文件时，用 `tools.historical_replay.restore_legacy_source` 的 `--path` 指定原相对路径，用 `--output` 指定要创建的文件。普通 Alpha 读口会从批次 46 找到原收件，校验正文，并恢复权限和修改时间。传入的目标文件须尚未存在。[完整示例与实测](../../research/shared-history-20261202/season-retention.md)

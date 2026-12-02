@@ -27,3 +27,5 @@ Alpha 负责 Football-Data 赔率、FotMob 与 ESPN 原始研究资料、封存�
 旧目录补录中的 ESPN 日常资料共 128 份，覆盖 18 项赛事。含比赛的 55 份提供 171 条观测，去掉不同抓取中重复出现的赛事后为 116 个联赛内赛事 ID。另有三份泰超空响应保留在来源诊断版本，正文显示的是上一赛季。30 份 EFL 盘口文件名能辨认运动，原有脚本却无法证明它们的来源，继续由源端保存。[ESPN 源端与中心对账](legacy-espn-archive-readback.json) · [读角色核验](legacy-espn-release-access.json)
 
 登记的留出季、缺乏来源或权限证明的文件、含个人信息的正文和项目自己的业务查询仍有只在源库保留的部分。OPT-18 所需六季 Understat 原始响应与对应回执也有缺口。历史归档在入库日得到的新时钟只能证明中心的收件日期。某场比赛开球前是否可见，需要当时的项目回执。[各项输入边界](../../design/shared-history/replay-entries.md) · [离线与原生测试](migration-validation.json)
+
+本赛季本地保留、已释放的文件分配空间和旧季原件恢复实测另有记录。[赛季保留回执](season-retention.md)
