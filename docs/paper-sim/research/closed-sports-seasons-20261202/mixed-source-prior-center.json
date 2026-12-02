@@ -1,0 +1,72 @@
+{
+  "batch_38_manifest_sha256": "314f52707679fe3daeb472c2b371de4175aa937fe0644b33b3e0fae7d3842726",
+  "research_espn": {
+    "23": {
+      "endpoint_count": {
+        "basketball/mens-college-basketball": 4431,
+        "basketball/nba": 631,
+        "basketball/womens-college-basketball": 4395
+      },
+      "local_receipts_verified_against_ordinary_manifest": 9457,
+      "manifest_sha256": "229623e9f94242259d77868a949ce8f6bf3b395b6f6823441191f3d01422688a",
+      "ordinary_reader_receipt_files": 0
+    },
+    "32": {
+      "endpoint_count": {
+        "basketball/mens-college-basketball": 16,
+        "basketball/womens-college-basketball": 14
+      },
+      "local_receipts_verified_against_ordinary_manifest": 0,
+      "manifest_sha256": "87f521a5e006091130f65b1f3120db6727ae2a09fb8248ee7847b421ef87cdea",
+      "ordinary_reader_receipt_files": 30
+    },
+    "41": {
+      "endpoint_count": {
+        "basketball/mens-college-basketball": 8,
+        "basketball/womens-college-basketball": 2
+      },
+      "local_receipts_verified_against_ordinary_manifest": 0,
+      "manifest_sha256": "6dd1f317cb7a4143bfba60031a89ef3a78207bb7e8a36641e01f795a534b37b7",
+      "ordinary_reader_receipt_files": 10
+    }
+  },
+  "round13_english_scoreboards": {
+    "eng.2": {
+      "completed": 0,
+      "empty": 4,
+      "event_season_years": {
+        "2026": 12
+      },
+      "event_utc_days": {
+        "2026-10-23": 1,
+        "2026-10-24": 11
+      },
+      "files": 6,
+      "observations": 12,
+      "source_reported_seasons": [
+        [
+          2026,
+          "2026-06-01",
+          "2027-06-01"
+        ]
+      ],
+      "unique_event_ids": 12
+    },
+    "eng.fa": {
+      "completed": 0,
+      "empty": 6,
+      "event_season_years": {},
+      "event_utc_days": {},
+      "files": 6,
+      "observations": 0,
+      "source_reported_seasons": [
+        [
+          2026,
+          "2026-08-01",
+          "2027-05-22"
+        ]
+      ],
+      "unique_event_ids": 0
+    }
+  }
+}

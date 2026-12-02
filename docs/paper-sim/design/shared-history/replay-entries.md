@@ -9,6 +9,7 @@
 | 英超 `epl_scores`、让球天花板 `handicap_ceiling` | `alpha-football-data-history` 的五季登记 CSV。英超回放重新计算来源回执摘要。 | 英超可传 `--study-root` 或 `--csv-dir`，让球测量可传 `--study`。 |
 | 阶段一 `strategy_tables` | `alpha-repository-sports-history` 的英超逐场、七联赛比较或已发布开发集 v2，逐一核对登记路径及 SHA-256。 | `--origin` 读仓内发布原件。三个队列都只需要项目代码和登记，不需要运行库。 |
 | 七联赛 `football_archives` | 同一批次的七联赛逐场文件。冻结评分程序重建 `summary.json` 后逐字节比较。 | `--origin --seven-only` 只用原归档复算七联赛。`--origin` 单独使用会选择原有的多联赛全套。 |
+| 欧冠、欧联 `european_cups OUTPUT` | 批次 59 的 ESPN 赛果、批次 12 的固定俱乐部输入和逐日拟合缓存、批次 17 的已发布基准。空目录重算 396 场并核对整份输出。 | `--origin ARCHIVE OUTPUT` 或旧参数 `ARCHIVE OUTPUT` 使用原本地档案。 [普通读口回执](../../research/closed-sports-seasons-20261202/uefa-center-replay.json) |
 | 欧洲篮球 `basketball OUTPUT` | `alpha-repository-official-basketball` 中 EuroLeague、EuroCup 的 2018 至 2024 各七个赛季。先选路径，再读正文，逐个核对联盟、赛季、官方来源、比赛总数、字节及原归档摘要。 | `--origin OUTPUT` 在原归档中只选择同样的 14 份文件。使用冻结程序、2018/19 热身、比赛日 UTC 零点截断、成绩延迟六小时，复算其胜负和总分基线。此入口不需要恢复旧运行脚本、NBA 或 NCAA 文件。 |
 
 以下命令从项目根目录运行，`out` 指向已创建的输出目录。

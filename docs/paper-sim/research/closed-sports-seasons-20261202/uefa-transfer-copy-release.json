@@ -1,0 +1,78 @@
+{
+  "allocated_basis": "st_blocks times 512 on ten ordinary files with a single hard link immediately before unlink",
+  "allocated_bytes_removed": 1789952,
+  "batches": [
+    {
+      "batch_id": 53,
+      "manifest_sha256": "bb478c4a1315317a419c1ada6c12774ba7c117e12e4c76444f8d2cd876b65bb1",
+      "members": [
+        {
+          "allocated_bytes": 86016,
+          "bytes": 83351,
+          "sha256": "69692e308585226d0321a64ce2a0bf2395cd9591987ba045a15c3535c0ee75d3"
+        },
+        {
+          "allocated_bytes": 65536,
+          "bytes": 65089,
+          "sha256": "fd98252dcc47017e1797c9158de0f36420ea0c84ce915fe6608e7031d849207d"
+        },
+        {
+          "allocated_bytes": 65536,
+          "bytes": 65201,
+          "sha256": "7db186a052de371efe8ae84cfd0256be871871d510db43e6fe6c8faa8fd98e3b"
+        },
+        {
+          "allocated_bytes": 90112,
+          "bytes": 87089,
+          "sha256": "06857d19d4ee779d8ad621372258850b8f245caf6a8dbb1561e2f225c8c48571"
+        },
+        {
+          "allocated_bytes": 65536,
+          "bytes": 64561,
+          "sha256": "695223d456920b38df2bd2c73a8b526361eaea5620036a95ca4619b8e29dff2c"
+        },
+        {
+          "allocated_bytes": 65536,
+          "bytes": 64353,
+          "sha256": "416a3e8de94f339f2b02ed1d912253ceeaaee3e727e6eccc5afaa0e2934a29cf"
+        }
+      ],
+      "unlinked_allocated_bytes": 438272,
+      "unlinked_logical_bytes": 429644
+    },
+    {
+      "batch_id": 59,
+      "manifest_sha256": "93d5301f64fff50c69588a972c413aebe14bdb0768ae8d280a470ba1ffbf2c15",
+      "members": [
+        {
+          "allocated_bytes": 421888,
+          "bytes": 420944,
+          "sha256": "87de2699a5bb2146f94b55f8e21762562a9ca5fe42e6fb36264c568e399d721c"
+        },
+        {
+          "allocated_bytes": 618496,
+          "bytes": 617352,
+          "sha256": "3eaa05b53d2887752584b2be9d4f6df18b0a1cd44ac1aedc48b3488d7a21f394"
+        },
+        {
+          "allocated_bytes": 307200,
+          "bytes": 303162,
+          "sha256": "336a2563f5ad622a1d8dfa3a0b8ee0ddfd84adb517327c3e9c51a7be6bf05af2"
+        },
+        {
+          "allocated_bytes": 4096,
+          "bytes": 1943,
+          "sha256": "e4b8f0091bdcee845f718d21864d8fe3937bf2c8698bd31bde0b1c3ae7255033"
+        }
+      ],
+      "unlinked_allocated_bytes": 1351680,
+      "unlinked_logical_bytes": 1343401
+    }
+  ],
+  "completed_utc": "2026-12-02T15:54:36.727331+00:00",
+  "exact_remote_reads_before_unlink": 10,
+  "logical_bytes": 1773045,
+  "prior_staging_chunks_touched": 0,
+  "retained_authoritative_sources": 3,
+  "retained_catalogs_and_manifests": 4
+}

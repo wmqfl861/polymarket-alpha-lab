@@ -1,0 +1,121 @@
+{
+  "dataset_id": "alpha-betexplorer-registered-football-seasons",
+  "holdout_start": "2026-01-01",
+  "leagues": {
+    "aseanc": {
+      "matches": 48,
+      "original_training_sha256": "305c28578e2000e28ff0c333be4227c4d6ace66c151b722e8590062f6b9baf67"
+    },
+    "bra": {
+      "matches": 1520,
+      "original_training_sha256": "2dc1c3c8c8f7ff4ea4419a0d65c2325b3d85673344f67e20d1fbc7f7ac853c49"
+    },
+    "col2": {
+      "matches": 908,
+      "original_training_sha256": "5ec93a7b518bcbdfddaef4413638cd3dbba23f99affc36668031c65f4e7a173f"
+    },
+    "uru1": {
+      "matches": 887,
+      "original_training_sha256": "11fe5ca643adef459ca424fdca83bdd333e4e00af7b246c0b2410ed860f1a1f2"
+    },
+    "uzb1": {
+      "matches": 604,
+      "original_training_sha256": "db1ca3f817f27177d19a369785ad56b73a72f24a4262b0078d2a6177a9a3f007"
+    }
+  },
+  "manifest_sha256": "e91c79e41cce43d9188751d5b7cf6d82048cc6193b3976372dbc1aa47cabeab6",
+  "matches": 3967,
+  "seasons": [
+    {
+      "coverage": "complete_registered_season",
+      "league": "aseanc",
+      "matches": 30,
+      "season": "2024-2025"
+    },
+    {
+      "coverage": "preholdout_prefix",
+      "league": "aseanc",
+      "matches": 18,
+      "season": "2025-2026"
+    },
+    {
+      "coverage": "complete_registered_season",
+      "league": "bra",
+      "matches": 380,
+      "season": "2022"
+    },
+    {
+      "coverage": "complete_registered_season",
+      "league": "bra",
+      "matches": 380,
+      "season": "2023"
+    },
+    {
+      "coverage": "complete_registered_season",
+      "league": "bra",
+      "matches": 380,
+      "season": "2024"
+    },
+    {
+      "coverage": "complete_registered_season",
+      "league": "bra",
+      "matches": 380,
+      "season": "2025"
+    },
+    {
+      "coverage": "complete_registered_season",
+      "league": "col2",
+      "matches": 304,
+      "season": "2023"
+    },
+    {
+      "coverage": "complete_registered_season",
+      "league": "col2",
+      "matches": 301,
+      "season": "2024"
+    },
+    {
+      "coverage": "complete_registered_season",
+      "league": "col2",
+      "matches": 303,
+      "season": "2025"
+    },
+    {
+      "coverage": "complete_registered_season",
+      "league": "uru1",
+      "matches": 295,
+      "season": "2023"
+    },
+    {
+      "coverage": "complete_registered_season",
+      "league": "uru1",
+      "matches": 296,
+      "season": "2024"
+    },
+    {
+      "coverage": "complete_registered_season",
+      "league": "uru1",
+      "matches": 296,
+      "season": "2025"
+    },
+    {
+      "coverage": "complete_registered_season",
+      "league": "uzb1",
+      "matches": 182,
+      "season": "2023"
+    },
+    {
+      "coverage": "complete_registered_season",
+      "league": "uzb1",
+      "matches": 182,
+      "season": "2024"
+    },
+    {
+      "coverage": "complete_registered_season",
+      "league": "uzb1",
+      "matches": 240,
+      "season": "2025"
+    }
+  ],
+  "version": "20261202-preholdout-r1"
+}

@@ -1,0 +1,96 @@
+{
+  "verified_utc": "2026-12-02T16:28:42.691085+00:00",
+  "reader_version": "18.1.0",
+  "method": "Only Parquet footers and named key column chunks were exposed to the column decoder. No scores, participants, prices or technical-statistic columns were supplied.",
+  "games": {
+    "columns": [
+      "game_id",
+      "competition",
+      "season"
+    ],
+    "key_chunks_sha256": {
+      "0/game_id": "a273ccb4239ef48d574570bbbb492195b0274f2668b61eb13a0c46ec425b27a7",
+      "0/competition": "bdcf858ce312fc62f6f4161eaf9a7a6ed84774ee28fe857daaaabb80ba745513",
+      "0/season": "8ddaf6082a7bf03ae592f033ade877360f4dd3ef44286ccc78886ddfc0e4dceb"
+    },
+    "all_game_keys": 34644,
+    "eligible_keys": 32168,
+    "min_eligible_id": 1,
+    "max_eligible_id": 32168,
+    "new_classifiable_beyond_published_csv": 0,
+    "eligible_key_sequence_sha256": "e56991ac8f3bb7a5478a72821b6e656b60e384ac28ce43d4ffd9e6b98128afe6",
+    "registered_result_prefix_sha256": "60fa00ad270c168265a5d5a71997878e2850bf962ae359de3e15b1dfb7fc74be",
+    "other_keys_by_season_label": {
+      "2025-26": 2184,
+      "2026-27": 292
+    }
+  },
+  "secondary_tables": {
+    "closing_odds": {
+      "columns": [
+        "game_id"
+      ],
+      "key_chunks_sha256": {
+        "0/game_id": "9c3063d0db653c35195769d4793f05b674b52dd468eaaa11e75e6ef030e07992"
+      },
+      "total_key_rows": 180424,
+      "eligible_key_rows": 143949,
+      "distinct_eligible_keys": 3001,
+      "last_eligible_row_1_based": 143949,
+      "registered_csv_rows": 143949
+    },
+    "odds_history": {
+      "columns": [
+        "game_id"
+      ],
+      "key_chunks_sha256": {
+        "0/game_id": "17a23519c127b134df89794bf4c434ccb3a77de297567c9a43a5950d18fa4859",
+        "1/game_id": "18f67f34f431f3e9f148eb377f58a49a5acf363004f6ac707e87bb88885618d4"
+      },
+      "total_key_rows": 1197977,
+      "eligible_key_rows": 1038723,
+      "distinct_eligible_keys": 2995,
+      "last_eligible_row_1_based": 1038723,
+      "registered_csv_rows": 1038723
+    },
+    "odds_open_close": {
+      "columns": [
+        "game_id"
+      ],
+      "key_chunks_sha256": {
+        "0/game_id": "92276a45e29a20955846d846509e68e69325367b2cff90a18bc258b2d15a3dcf"
+      },
+      "total_key_rows": 201931,
+      "eligible_key_rows": 177369,
+      "distinct_eligible_keys": 2947,
+      "last_eligible_row_1_based": 177369,
+      "registered_csv_rows": 177369
+    },
+    "player_box_scores": {
+      "columns": [
+        "game_id"
+      ],
+      "key_chunks_sha256": {
+        "0/game_id": "fd48958aa81f90d484a15f2e1d43e11dfd57e718f0458fa317e900fe4dc7840d"
+      },
+      "total_key_rows": 8128,
+      "eligible_key_rows": 0,
+      "distinct_eligible_keys": 0,
+      "last_eligible_row_1_based": null,
+      "registered_csv_rows": 0
+    },
+    "team_box_scores": {
+      "columns": [
+        "game_id"
+      ],
+      "key_chunks_sha256": {
+        "0/game_id": "c4efbe6891dadf31d3e07107d610e2269d68db2d356c6fe574f3cad4ae384d31"
+      },
+      "total_key_rows": 760,
+      "eligible_key_rows": 0,
+      "distinct_eligible_keys": 0,
+      "last_eligible_row_1_based": null,
+      "registered_csv_rows": 0
+    }
+  }
+}

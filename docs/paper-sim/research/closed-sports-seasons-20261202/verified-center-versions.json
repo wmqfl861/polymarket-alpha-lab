@@ -1,0 +1,191 @@
+{
+  "through_utc": "2026-12-02T16:19:43.418758+00:00",
+  "verified_utc": "2026-12-02T16:20:08.767508+00:00",
+  "alpha_visible_versions": 61,
+  "public_visible_versions": 14,
+  "this_delivery_versions": 16,
+  "this_delivery_member_references": 1235,
+  "this_delivery_referenced_bytes": 211840303,
+  "ordinary_roles": [
+    "alpha",
+    "public"
+  ],
+  "verified_releases": [
+    {
+      "batch_id": 47,
+      "dataset_id": "alpha-fotmob-historical-match-reports",
+      "version": "20261202-development-seasons-r1",
+      "manifest_sha256": "ff8fb2824997fc61b4d05a53c1737d087a1a7c37bb861fb483a22cbc76790daf",
+      "file_count": 834,
+      "byte_count": 107185609,
+      "audience": "alpha",
+      "published_at": "2026-12-02T22:58:20.820939+08:00",
+      "contents": "match detail bodies, original receipts and season indices"
+    },
+    {
+      "batch_id": 48,
+      "dataset_id": "alpha-fotmob-season-facts-index",
+      "version": "2025-2026-origin-calendar-r1",
+      "manifest_sha256": "acdb927e112f224bbba5850a31a7354e8ca988c45ae089c1de5d68cea1fa18f2",
+      "file_count": 7,
+      "byte_count": 236245,
+      "audience": "alpha",
+      "published_at": "2026-12-02T23:00:48.5366+08:00",
+      "contents": "seven original-source match lookup indices"
+    },
+    {
+      "batch_id": 49,
+      "dataset_id": "alpha-europe-basketball-archived-seasons",
+      "version": "20261202-eligible-seasons-r1",
+      "manifest_sha256": "ec2d53822f11a50283269c20343bb2eb7e2fa8f1ec11849723646150a531f33f",
+      "file_count": 21,
+      "byte_count": 4805366,
+      "audience": "alpha",
+      "published_at": "2026-12-02T23:06:12.14651+08:00",
+      "contents": "BCL and VTB season files and source provenance"
+    },
+    {
+      "batch_id": 50,
+      "dataset_id": "alpha-ncaa-archived-schedules",
+      "version": "20261202-eligible-seasons-r1",
+      "manifest_sha256": "71854333cf29467cb90555bc24ff4246c2bfcd9a558ef7d1fe5fddd5a7db557d",
+      "file_count": 5,
+      "byte_count": 346710,
+      "audience": "alpha",
+      "published_at": "2026-12-02T23:06:44.398515+08:00",
+      "contents": "NCAA schedule projections and source provenance"
+    },
+    {
+      "batch_id": 51,
+      "dataset_id": "alpha-lba-archived-edition-index",
+      "version": "20261202-eligible-seasons-r1",
+      "manifest_sha256": "10a3fbf0a726c682f9ba2bb7d457b0bcaa50a1428d6ff247a6170d6d3d210cfa",
+      "file_count": 5,
+      "byte_count": 44312,
+      "audience": "alpha",
+      "published_at": "2026-12-02T23:10:36.247864+08:00",
+      "contents": "historical LBA editions directory"
+    },
+    {
+      "batch_id": 52,
+      "dataset_id": "alpha-international-football-results-by-year",
+      "version": "20261202-preholdout-r1",
+      "manifest_sha256": "9464315e93340c2a84209efd833b13ed7e6b26e4823c0ff2ef510a91bd7cc687",
+      "file_count": 154,
+      "byte_count": 3617626,
+      "audience": "alpha",
+      "published_at": "2026-12-02T23:13:46.907187+08:00",
+      "contents": "historical international results and source metadata"
+    },
+    {
+      "batch_id": 53,
+      "dataset_id": "alpha-espn-uefa-club-results",
+      "version": "2023-2026-completed-sweeps-r1",
+      "manifest_sha256": "bb478c4a1315317a419c1ada6c12774ba7c117e12e4c76444f8d2cd876b65bb1",
+      "file_count": 6,
+      "byte_count": 429644,
+      "audience": "alpha",
+      "published_at": "2026-12-02T23:15:05.205126+08:00",
+      "contents": "league-season projections with day receipt indices"
+    },
+    {
+      "batch_id": 54,
+      "dataset_id": "alpha-acb-archived-season-index",
+      "version": "20261202-eligible-seasons-r1",
+      "manifest_sha256": "7e7459a8b141a85b0a7eb348b65a10291ae3b1623ea0173d6b781cda3f45c0e9",
+      "file_count": 5,
+      "byte_count": 11891,
+      "audience": "alpha",
+      "published_at": "2026-12-02T23:17:09.622255+08:00",
+      "contents": "historical ACB season selection directory"
+    },
+    {
+      "batch_id": 55,
+      "dataset_id": "alpha-basketball-archived-edition-directories",
+      "version": "20261202-eligible-seasons-r1",
+      "manifest_sha256": "a7a73e490975c52136e1a93933f0eb2a8be485eac4d216f4d4463fbd07d6a887",
+      "file_count": 6,
+      "byte_count": 6461,
+      "audience": "alpha",
+      "published_at": "2026-12-02T23:23:48.079117+08:00",
+      "contents": "historical German BBL and VTB season directories"
+    },
+    {
+      "batch_id": 56,
+      "dataset_id": "alpha-basketball-working-copy-retention",
+      "version": "20261202-old-workcopies-r1",
+      "manifest_sha256": "1c2d77e2da7dc34136a432057317632ba29e31f98f92f3dee2ebab1d9fe51bf4",
+      "file_count": 1,
+      "byte_count": 40645,
+      "audience": "alpha",
+      "published_at": "2026-12-02T23:30:03.020665+08:00",
+      "contents": "recovery registration for removed working copies"
+    },
+    {
+      "batch_id": 57,
+      "dataset_id": "peer-football-source-receipts-s2",
+      "version": "source-778449c9b1e1b7159e00",
+      "manifest_sha256": "bc77ac2b9f08229691e2ad535a2f3558ef6be03a22564054ca527e34354cc1c6",
+      "file_count": 2,
+      "byte_count": 17716,
+      "audience": "shared",
+      "published_at": "2026-12-02T23:31:23.206919+08:00",
+      "contents": "producer source observations and provenance"
+    },
+    {
+      "batch_id": 58,
+      "dataset_id": "peer-nba-modern-attribution-s2",
+      "version": "source-adac20c8ef5fd2d5013b",
+      "manifest_sha256": "40eb3d7874cf46dbd7ae9cbca9d9a17b85cc411f063fcde9e723e4f05f0225dc",
+      "file_count": 3,
+      "byte_count": 94110,
+      "audience": "shared",
+      "published_at": "2026-12-02T23:31:42.868495+08:00",
+      "contents": "producer source observations and provenance"
+    },
+    {
+      "batch_id": 59,
+      "dataset_id": "alpha-espn-uefa-club-source-originals",
+      "version": "2023-2026-sweep-originals-r1",
+      "manifest_sha256": "93d5301f64fff50c69588a972c413aebe14bdb0768ae8d280a470ba1ffbf2c15",
+      "file_count": 4,
+      "byte_count": 1343401,
+      "audience": "alpha",
+      "published_at": "2026-12-02T23:33:11.217386+08:00",
+      "contents": "three frozen historical processing originals and clock provenance"
+    },
+    {
+      "batch_id": 60,
+      "dataset_id": "alpha-kaggle-europe-club-basketball-results",
+      "version": "20261202-preholdout-prefix-r1",
+      "manifest_sha256": "2baeaaf5aeed990ade28bb6385609de184711da050fc265a663db6503c08454f",
+      "file_count": 118,
+      "byte_count": 3996481,
+      "audience": "alpha",
+      "published_at": "2026-12-02T23:41:45.595142+08:00",
+      "contents": "seven European basketball competitions, historical game CSVs"
+    },
+    {
+      "batch_id": 61,
+      "dataset_id": "alpha-kaggle-europe-club-basketball-price-history",
+      "version": "20261202-preholdout-prefix-r1",
+      "manifest_sha256": "6a2a2ff83df1ba67adf230df541a4f9160fafcb9f339ccf056239a94ece37b56",
+      "file_count": 48,
+      "byte_count": 88468898,
+      "audience": "alpha",
+      "published_at": "2026-12-02T23:48:27.495873+08:00",
+      "contents": "French Pro B price observations from three separate tables"
+    },
+    {
+      "batch_id": 62,
+      "dataset_id": "alpha-betexplorer-registered-football-seasons",
+      "version": "20261202-preholdout-r1",
+      "manifest_sha256": "e91c79e41cce43d9188751d5b7cf6d82048cc6193b3976372dbc1aa47cabeab6",
+      "file_count": 16,
+      "byte_count": 1195188,
+      "audience": "alpha",
+      "published_at": "2026-12-03T00:11:06.536946+08:00",
+      "contents": "five registered football competitions before the frozen cutoff"
+    }
+  ]
+}
