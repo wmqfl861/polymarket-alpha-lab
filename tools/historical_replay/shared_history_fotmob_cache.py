@@ -82,20 +82,42 @@ def cache_identity(doc, match_id, rows):
     facts = content.get("matchFacts") or {}
     if not isinstance(facts, dict):
         return "invalid_match_facts"
+    info = facts.get("infoBox") or {}
+    if not isinstance(info, dict):
+        return "invalid_match_facts"
+    tournament = info.get("Tournament") or {}
+    if not isinstance(tournament, dict):
+        return "invalid_match_facts"
     if str(g.get("matchId")) != match_id:
         return "body_match_id_conflict"
     if not any(g.get(field) is not None for field in ("leagueId", "parentLeagueId")):
         return "missing_body_league_identity"
-    for block in (doc, g, header, facts):
+    # FotMob sometimes assigns a separate tournament ID to a season or playoff.
+    # Its current-match tournament must explicitly relate that child to the calendar league.
+    link = tournament.get("link")
+    if link is not None and (not isinstance(link, str) or not link.startswith(f"/leagues/{league}/")):
+        return "body_league_link_conflict"
+    child = str(tournament.get("id", ""))
+    related = (str(tournament.get("parentLeagueId")) == league and bool(link)
+               and bool(re.fullmatch(r"[1-9][0-9]*", child)))
+    if child and child != league and not related:
+        return "body_league_id_conflict"
+    for block in (doc, g, header, facts, tournament):
         for field in ("matchId", "match_id"):
             if block.get(field) is not None and str(block[field]) != match_id:
                 return "body_match_id_conflict"
-        for field in ("leagueId", "parentLeagueId", "competitionId", "league_id"):
-            if block.get(field) is not None and str(block[field]) != league:
+        if block.get("parentLeagueId") is not None and str(block["parentLeagueId"]) != league:
+            return "body_league_id_conflict"
+        for field in ("leagueId", "competitionId", "league_id"):
+            value = str(block.get(field, ""))
+            if value and value != league and not (related and value == child):
                 return "body_league_id_conflict"
         for field in ("leagueName", "competitionName"):
-            if block.get(field) is not None and str(block[field]).casefold() != league_name.casefold():
-                return "body_league_name_conflict"
+            name = block.get(field)
+            if name is not None and str(name).casefold() != league_name.casefold():
+                # Both official displays must identify that name through the same linked competition.
+                if not related or not isinstance(name, str) or name != tournament.get("leagueName"):
+                    return "body_league_name_conflict"
         for field in ("season", "seasonName", "selectedSeason", "seasonId", "season_id"):
             if block.get(field) is None:
                 continue

@@ -62,6 +62,16 @@ def test_calendar_section_parent_competition_and_season_gate_all_detail_access(t
         assert cache.cache_identity(local[mid], mid, roster["tools/fotmob_cache", mid]) == reason
     local["100"]["general"]["leagueName"] = "Serie A"
     assert cache.cache_identity(local["100"], "100", roster["tools/fotmob_cache", "100"]) == "body_league_name_conflict"
+    child = identity("100")
+    child["general"].update(leagueId=900012, leagueName="English Premier League")
+    relation = {"id": 900012, "parentLeagueId": 47, "link": "/leagues/47/overview/premier-league",
+                "leagueName": "English Premier League"}
+    child["content"]["matchFacts"]["infoBox"] = {"Tournament": relation}
+    assert cache.cache_identity(child, "100", roster["tools/fotmob_cache", "100"]) is None
+    relation["id"] = 900013
+    assert cache.cache_identity(child, "100", roster["tools/fotmob_cache", "100"]) == "body_league_id_conflict"
+    relation["link"] = "/leagues/48/overview/championship"
+    assert cache.cache_identity(child, "100", roster["tools/fotmob_cache", "100"]) == "body_league_link_conflict"
 
     # The unknown filename has no corresponding file in the test tree.
     paths = ["tools/fotmob_cache/md/100.json", "fotmob_backfill/cache/md/200.json"]
