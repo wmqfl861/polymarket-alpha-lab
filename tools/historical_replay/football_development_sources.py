@@ -81,6 +81,7 @@ def _center_members(reader, publication, required):
     for key, (path, identity, digest, received) in required.items():
         member = index.get(path)
         if (not member or member["receipt_id"] != identity or member["sha256"] != digest
+                or not member["publisher_received_at"]
                 or datetime.fromisoformat(member["publisher_received_at"]) != datetime.fromisoformat(received)):
             raise ValueError(f"Center lacks the registered development source {path}")
         selected[key] = member
