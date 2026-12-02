@@ -658,6 +658,10 @@ def _fetch_rows(conn, sql: str) -> list[dict]:
 def _snapshot_rows(cursor, sql: str) -> list[dict]:
     """Execute one SELECT on an open snapshot cursor and dictify its rows."""
     cursor.execute(sql)
+    return _result_dicts(cursor)
+
+
+def _result_dicts(cursor) -> list[dict]:
     columns = [description.name for description in cursor.description]
     return [dict(zip(columns, row, strict=True)) for row in cursor.fetchall()]
 

@@ -132,10 +132,9 @@ def small_cny(conn, start, until):
 
 
 def repository_scan(conn, start, until):
-    from psycopg.rows import dict_row
-    from .cli import _decision_mid
+    from .cli import _decision_mid, _result_dicts
 
-    with conn.cursor(row_factory=dict_row) as cur:
+    with conn.cursor() as cur:
         cur.execute("""
             SELECT c.candidate_id,c.condition_id,c.market_id,c.market_slug,c.event_key,c.event_start_at,c.side,
                    c.model_name,c.model_version,c.market_type,c.market_kind,c.median_probability,c.input_payload,
@@ -149,12 +148,12 @@ def repository_scan(conn, start, until):
             WHERE coalesce(c.event_start_at,c.evaluated_at) >= %s AND coalesce(c.event_start_at,c.evaluated_at)<%s
             AND c.evaluated_at<%s AND (c.event_start_at IS NULL OR c.evaluated_at<c.event_start_at)
             ORDER BY c.evaluated_at,c.candidate_id""", (until, start, until, until))
-        candidates = cur.fetchall()
+        candidates = _result_dicts(cur)
         cur.execute("""
             SELECT condition_id,market_id,market_slug,outcome,outcome_id,source_kind,observed_at,confirmed_at
             FROM papersim.market_outcomes WHERE observed_at<=%s AND (confirmed_at IS NULL OR confirmed_at<=%s)
         """, (until, until))
-        outcomes = settle.index_captured_outcomes(cur)
+        outcomes = settle.index_captured_outcomes(_result_dicts(cur))
     for c in candidates:
         identity = settle.MarketIdentity.from_row(c)
         selected = settle.select_entry_outcome(c["candidate_id"], c["evaluated_at"], identity,
