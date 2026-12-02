@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+import zlib
 
 from tools.historical_replay.shared_history_reader import CHUNK_SIZE, HistoryReader
 
@@ -18,6 +19,12 @@ PRODUCER_MIRROR_COMMIT = "e45c3142eddaf83d59bdda36ffee536e9a25c489"
 ENTRY_PATCH_SHA256 = "52d6c4d9bd7b41fe992cccaa3a70f05f8877d9b9fbda7f2a28257f956852174d"
 INVENTORY = Path.home() / ".local/share/pm-history-retention/alpha-legacy-source/fotmob-match-originals.jsonl"
 INVENTORY_SHA256 = "f811e18c744fee4111d8f42819a66cf5f2a759551242e3df3f863d7cbce7ffb9"
+INVENTORY_BYTES = 3_758_070
+INVENTORY_RELEASE = ("alpha-legacy-retention-metadata", "20261202-season-release-r1",
+                     "ecf5d93afe5bf47efe3a9d15e8741b3d63d93bc2158694c3a82f10f3e7f731cb")
+INVENTORY_MEMBER = "retention/fotmob-match-originals.jsonl.gz"
+INVENTORY_GZIP_SHA256 = "ff8f8371fe7fbb677b4767c974b55f9a8bea69615476cfe4a96493158ecf4fc7"
+INVENTORY_GZIP_BYTES = 565_897
 DIRECTORIES = {"fotmob_backfill/cache/md", "tools/fotmob_cache/md"}
 RELEASES = {
     36: ("alpha-legacy-fotmob-fixtures", "20261201T234000Z-fotmob-calendar-1",
@@ -27,10 +34,48 @@ RELEASES = {
 }
 
 
+def _registration_from_center(reader):
+    manifest = reader.manifest(*INVENTORY_RELEASE)
+    members = [m for m in manifest["files"] if m["path"] == INVENTORY_MEMBER]
+    if len(members) != 1 or (members[0]["bytes"], members[0]["sha256"]) != (
+            INVENTORY_GZIP_BYTES, INVENTORY_GZIP_SHA256):
+        raise ValueError("pinned FotMob registration member differs")
+    packed = reader.read(manifest, members)[INVENTORY_MEMBER]
+    if len(packed) != INVENTORY_GZIP_BYTES or sha256(packed).hexdigest() != INVENTORY_GZIP_SHA256:
+        raise ValueError("compressed FotMob registration differs")
+    decoder = zlib.decompressobj(wbits=31)
+    content = decoder.decompress(packed, INVENTORY_BYTES + 1)
+    if not decoder.eof or decoder.unused_data or len(content) != INVENTORY_BYTES:
+        raise ValueError("invalid FotMob registration gzip length or framing")
+    return content
+
+
 @lru_cache(maxsize=1)
-def registration():
-    content = INVENTORY.read_bytes()
-    if sha256(content).hexdigest() != INVENTORY_SHA256:
+def _installed_reader(command):
+    return HistoryReader(command)
+
+
+_cached_center_registration = lru_cache(maxsize=1)(_registration_from_center)
+
+
+def registration(reader=None):
+    try:
+        with INVENTORY.open("rb") as stream:
+            content = stream.read(INVENTORY_BYTES + 1)
+    except FileNotFoundError:
+        if os.path.lexists(INVENTORY):
+            raise
+        installed = _installed_reader(os.environ.get("PM_HISTORY_READER"))
+        if reader is None or reader is installed:
+            content = _cached_center_registration(installed)
+        else:
+            content = _registration_from_center(reader)
+    return _parse_registration(content)
+
+
+@lru_cache(maxsize=1)
+def _parse_registration(content):
+    if len(content) != INVENTORY_BYTES or sha256(content).hexdigest() != INVENTORY_SHA256:
         raise ValueError("retained FotMob inventory differs from its registered SHA-256")
     paths = {}
     for line in content.splitlines():
@@ -50,7 +95,7 @@ class RetainedMatches:
 
     def __init__(self, directory, matches, *, reader=None, source_root=SOURCE_ROOT, registered=None):
         self.directory = Path(directory).resolve()
-        self.reader = reader if reader is not None else HistoryReader()
+        self.reader = reader if reader is not None else _installed_reader(os.environ.get("PM_HISTORY_READER"))
         self.manifests = {}
         self.groups = {}
         self.bodies = {}
@@ -60,7 +105,7 @@ class RetainedMatches:
         prefix = self.directory.relative_to(source_root).as_posix()
         if prefix not in DIRECTORIES:
             return
-        self.registered = registration() if registered is None else registered
+        self.registered = registration(self.reader) if registered is None else registered
         releases = defaultdict(list)
         for fixture_id in dict.fromkeys(str(m["id"]) for m in matches):
             path = prefix + "/" + fixture_id + ".json"
