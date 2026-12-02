@@ -171,7 +171,7 @@ def _targets(config, manifest, entries):
         named = None
         if domestic_totals and market["binding_status"] == "unresolved_outcomes":
             named = named_soccer_total.bind(event, body)
-            if named and sorted((named.over, named.under)) != market["book_tokens"]:
+            if named and sorted((named.over, named.under)) != market.get("book_tokens"):
                 named = None
         if market["binding_status"] != "explicit_yes_no" and named is None:
             observation = {**sighting, "condition_id": identity, "reason_code": market["binding_status"]}

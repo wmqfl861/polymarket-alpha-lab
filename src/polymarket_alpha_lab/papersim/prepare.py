@@ -294,7 +294,7 @@ def _gamma_market(capture: _Capture, target: MarketTarget, citations: list[dict]
         if named_pair:
             event = capture.event(response.row["sequence"], path)
             named = named_soccer_total.bind(event, payload)
-            if (named is None or sorted((named.over, named.under)) != found["book_tokens"]
+            if (named is None or sorted((named.over, named.under)) != found.get("book_tokens")
                     or (first_named is not None and named != first_named)):
                 raise _Excluded("papersim_prepare_soccer_contract_terms_unproved")
             first_named = named
