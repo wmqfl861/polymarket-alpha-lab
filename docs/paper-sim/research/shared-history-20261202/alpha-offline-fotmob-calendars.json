@@ -1,0 +1,129 @@
+{
+  "format": "alpha-frozen-wp-p4-league-calendar-retention-v1",
+  "checked_utc": {
+    "start": "2026-12-02T05:32:18.688804+00:00",
+    "end": "2026-12-02T05:32:55.090407+00:00"
+  },
+  "scope": "The two individually registered 2025/26 calendars at the explicit WP-P4 archive root.",
+  "decision": "Keep both originals at their registered paths for offline reproduction from the published implementation commit.",
+  "frozen_contract": {
+    "evidence_manifest": "docs/paper-sim/wp-p4-evidence-manifest.json",
+    "implementation_commit": "664beb131415dd8dcfda1d0ff1214201a6d782ae",
+    "verified_source_sha256": {
+      "tools/wp_p4_history.py": "053f979cb751c6d32ec9dd453558333f7ccba4880e9dd63a142709599dcc6967",
+      "tools/wp_p4_walkforward.py": "df70542fef6bfddce2e8b57f25222c1a88824f160e429fa6fc14aeeb9530da0d",
+      "tools/wp_p4_shrinkage.py": "59a772790cb6ebc39158c3154d146d8f842d89bcd19be063c003cdad2e882c36"
+    },
+    "published_command_reference": "docs/paper-sim/wp-p4-optimization-2026-11-07.md:153",
+    "archive_root": "~/paper-sim",
+    "commands": [
+      ".venv/bin/python -m tools.wp_p4_walkforward --input-root ~/paper-sim --json-out /tmp/wp-p4-coordinator/walkforward.json --md-out /tmp/wp-p4-coordinator/walkforward.md --include-market",
+      ".venv/bin/python -m tools.wp_p4_shrinkage --paper-sim-root ~/paper-sim --output-json /tmp/wp-p4-coordinator/shrinkage.json --output-markdown /tmp/wp-p4-coordinator/shrinkage.md"
+    ],
+    "reader": "The published walk-forward and shrinkage commands call load_history at lines 323 and 101 in the respective tools. The pinned history loader reads original JSON bytes below the declared archive root at lines 241–249. Lines 278–281 test the original fixture name and record an absent official round map when the name is missing.",
+    "operating_validators": [
+      "tools/fotmob_validate.py:87",
+      "round39/eredivisie_validate.py:114"
+    ],
+    "current_repo_readers": [
+      "tools/wp_p4_history.py:69",
+      "tools/mo5a_repro_wp_p4.py:149",
+      "src/polymarket_alpha_lab/papersim/optimize/runner.py:2034"
+    ]
+  },
+  "ordinary_center_read": {
+    "role": "Alpha private reader",
+    "recovery_implementation": "tools/historical_replay/restore_legacy_source.py",
+    "recovery_registration": {
+      "batch": 46,
+      "dataset_id": "alpha-legacy-retention-metadata",
+      "version": "20261202-season-release-r1",
+      "manifest_sha256": "ecf5d93afe5bf47efe3a9d15e8741b3d63d93bc2158694c3a82f10f3e7f731cb",
+      "member": "retention/candidate-files.jsonl.gz",
+      "uncompressed_bytes": 8096498,
+      "uncompressed_sha256": "ca26654b1c3b52bc99f8547b6fb078352c675c50c621aea7c65cfbbf25629c08"
+    },
+    "source_release": {
+      "batch": 29,
+      "dataset_id": "alpha-legacy-football",
+      "version": "20261201T234000Z-r2",
+      "manifest_sha256": "4535b03c6d29ec84ff99b40be33fd26f8c8b3854241fdb2e81ef75588fc0b02f"
+    },
+    "request_counts": [
+      {
+        "dataset_id": "alpha-legacy-football",
+        "operation": "manifest",
+        "requests": 2
+      },
+      {
+        "dataset_id": "alpha-legacy-retention-metadata",
+        "operation": "manifest",
+        "requests": 2
+      },
+      {
+        "dataset_id": "alpha-legacy-football",
+        "operation": "read",
+        "requests": 2
+      },
+      {
+        "dataset_id": "alpha-legacy-retention-metadata",
+        "operation": "read",
+        "requests": 2
+      }
+    ]
+  },
+  "files": [
+    {
+      "source_path": "tools/fotmob_cache/fixtures/leagues_48_2025.json",
+      "league": "Championship",
+      "season": "2025/2026",
+      "bytes": 1311190,
+      "allocated_bytes": 1314816,
+      "source_hard_links": 1,
+      "sha256": "481948db71c9e9a7d89cda4200d51ac6919d3223e237366403809fe65bbc3661",
+      "mode": "0o664",
+      "mtime_ns": 1794105310315027600,
+      "receipt_id": "legacy-file/3e7aba06c016400af77bbfa507a8daee7f4d2e83efec51e7f1b64b7738510e12/481948db71c9e9a7d89cda4200d51ac6919d3223e237366403809fe65bbc3661",
+      "alpha_git_blob_present": false,
+      "ordinary_temporary_restore_equal": {
+        "original_bytes": true,
+        "mode": true,
+        "mtime_ns": true
+      }
+    },
+    {
+      "source_path": "tools/fotmob_cache/fixtures/leagues_57_2025.json",
+      "league": "Eredivisie",
+      "season": "2025/2026",
+      "bytes": 827875,
+      "allocated_bytes": 831488,
+      "source_hard_links": 1,
+      "sha256": "fb1033b16409299559c6629b61a1d27a32edfe5fe49988e05fbf73a0454e785e",
+      "mode": "0o664",
+      "mtime_ns": 1794306761791635480,
+      "receipt_id": "legacy-file/4f7e4b1a5eb4619e7c8b1db4201d94209fd7b5e497057c9ecfc5c7e36bfcc96c/fb1033b16409299559c6629b61a1d27a32edfe5fe49988e05fbf73a0454e785e",
+      "alpha_git_blob_present": false,
+      "ordinary_temporary_restore_equal": {
+        "original_bytes": true,
+        "mode": true,
+        "mtime_ns": true
+      }
+    }
+  ],
+  "current_season_metadata_only": {
+    "paths": [
+      "tools/fotmob_cache/fixtures/leagues_48_2026.json",
+      "tools/fotmob_cache/fixtures/leagues_57_2026.json"
+    ],
+    "observed_same_identity_mode_links_size_blocks_mtime_ctime": true
+  },
+  "verification_scope": "Read the two old originals and compare their complete temporary restores, mode and nanosecond mtime. Check the declared frozen code against the Git implementation commit. Check the two current-season files with stat only. No fixture values were used for scoring.",
+  "totals": {
+    "retained_sources": 2,
+    "retained_original_bytes": 2139065,
+    "retained_allocated_bytes": 2146304,
+    "sources_removed": 0,
+    "source_allocated_bytes_released": 0,
+    "temporary_restores_removed": 2
+  }
+}
