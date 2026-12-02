@@ -17,6 +17,7 @@ import time
 CHUNK = 8 * 1024 * 1024
 GROUP = 64 * 1024 * 1024
 ITEMS = 3000
+# Identifier used by earlier catalog runners. Reuse itself is proved by the bound writer.
 PILOT = '8d09f0f9846981626cdfec48903e1f21e7c79aabe6f92535c9e092e8e79b808b'
 HEX = re.compile('[0-9a-f]{64}')
 SERVER = Path(__file__).with_name('stage-bulk.cjs')
@@ -343,7 +344,9 @@ def publish(gateway,catalog,row,known,receipts):
     args,missing=stage_manifest(gateway,catalog,row,files)
     audience=row['audience']
     proved=known.setdefault(audience,set())
-    proved.update(known.get('shared',()))
+    # The writer's scoped answer also supersedes stale caller hints (for example
+    # a shared version staged by a different publisher but never published).
+    proved.difference_update(f['sha256'] for f in files if f['path'] in missing)
     proved.update(f['sha256'] for f in files if f['path'] not in missing)
     progress(dataset=row['dataset_id'],pending=len(missing),files=len(files))
     done=0

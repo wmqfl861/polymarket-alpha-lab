@@ -315,7 +315,7 @@ def test_new_version_reuses_proved_originals_without_transfer(connect, psql):
                 script.write_text(f"\\setenv LOCALAPPDATA {root}\nSET ROLE {writer};\n" + statement)
                 return psql(script, "-d", demo, "-At").splitlines()
 
-        def fresh(dataset, version, scope, source_bodies):
+        def fresh(dataset, version, scope, source_bodies, *, cached=None):
             publisher = PEER if dataset.startswith("peer-") else ALPHA
             rows = []
             for i, body in enumerate(source_bodies):
@@ -329,7 +329,8 @@ def test_new_version_reuses_proved_originals_without_transfer(connect, psql):
             entry = dict(dataset_id=dataset, version=version, manifest=str(path), manifest_sha256=digest,
                          publisher=publisher, source="fixture-source", audience=scope, rights_basis="isolated fixture")
             gateway = LocalGateway()
-            bulk_publish.publish(gateway, root / "catalogs/approved", entry, {}, root / "receipts")
+            bulk_publish.publish(gateway, root / "catalogs/approved", entry,
+                                 cached if cached is not None else {}, root / "receipts")
             receipt = json.loads((root / "receipts" / (digest+".json")).read_bytes())
             return gateway, receipt
 
@@ -338,14 +339,18 @@ def test_new_version_reuses_proved_originals_without_transfer(connect, psql):
                                      ("peer-private","peer",peer)):
             gateway, _ = fresh(dataset, "first", scope, [body])
             assert len(gateway.originals) == 1
-        gateway, receipt = fresh("alpha-history", "next", "alpha", [own,shared,own])
+        gateway, receipt = fresh("alpha-history", "owner's next full list", "alpha", [own,shared,own])
         assert gateway.uploaded > 0 and gateway.originals == []  # New manifest, no original-body frame.
         assert receipt["original_bytes_staged"] == receipt["original_wire_bytes_acknowledged"] == 0
-        gateway, receipt = fresh("alpha-history", "later", "alpha", [peer,unseen])
+        unverified = {sha256(peer).hexdigest()}
+        gateway, receipt = fresh("alpha-history", "later", "alpha", [peer,unseen],
+                                 cached={"alpha": unverified.copy(), "shared": unverified.copy()})
         assert gateway.originals == [sha256(body).hexdigest() for body in (peer, unseen)]
         assert receipt["original_bytes_staged"] == len(peer) + len(unseen)
         gateway, _ = fresh("alpha-public", "first", "shared", [own])
         assert gateway.originals == [sha256(own).hexdigest()]
+        with connect(demo) as verify:
+            assert verify.execute("SELECT count(*) FROM pg_largeobject_metadata").fetchone() == (0,)
 
 
 if __name__ == "__main__":
