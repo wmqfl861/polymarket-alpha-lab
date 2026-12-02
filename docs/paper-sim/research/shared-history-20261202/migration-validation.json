@@ -129,5 +129,25 @@
     "summary": "17 passed in 27.83s"
   },
   "schema": "shared-history-suite-evidence-v1",
+  "supplemental_importer_tests": {
+    "commit": "3cbf00c2b0f78fc0b418a858b7b0237df2468b9e",
+    "errors": 0,
+    "exit": 0,
+    "failures": 0,
+    "modules": [
+      "tests/test_shared_history_fotmob_cache.py",
+      "tests/test_shared_history_legacy_espn.py",
+      "tests/test_shared_history_increment.py",
+      "tests/test_shared_history_reader_command.py",
+      "tests/test_shared_history_replay_inputs.py",
+      "tests/test_shared_history_book_inputs.py",
+      "tests/test_database_persistence_iron_rule.py::test_repo_wide_pins_constrain_env_reads_configs_connectors_and_shims"
+    ],
+    "pytest": "9.1.1",
+    "python": "3.12.3",
+    "raw_junit_sha256": "252784633728525ee41c955254ee06d09884fdf1707fcd8a797bf14390891bd3",
+    "skipped": 0,
+    "tests": 40
+  },
   "test_inventory": "The six partitions cover the independently collected suite without exclusions or repeats; optional tests retain their existing skips."
 }

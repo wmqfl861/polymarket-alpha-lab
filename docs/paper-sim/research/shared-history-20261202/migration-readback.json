@@ -1,0 +1,748 @@
+{
+  "alpha_baseline": {
+    "approved_versions": 18,
+    "independent_center_member_rollup": {
+      "logical_bytes": 7928626747,
+      "references": 111354,
+      "sorted_sha256_size_pairs_sha256": "4e4bcbd533e0fff1067da6a2c6e7d951a95b99bacbbb3c06509f87e85283795f",
+      "unique_bytes": 6200384591,
+      "unique_digests": 105401
+    },
+    "logical_bytes": 7928626747,
+    "published_versions": 18,
+    "reference_count": 111354,
+    "unique_bytes": 6200384591,
+    "unique_digests": 105401
+  },
+  "alpha_first_increment": {
+    "catalog_sha256": "3be624585a8dd122145711afd73d96aab9a4665b8e3ed790c12043c78b66c0c1",
+    "distinct_content_bytes": 53677168,
+    "distinct_contents": 565,
+    "from_exclusive": "2026-12-01T23:40:00Z",
+    "logical_bytes": 56343464,
+    "physical_source_window": {
+      "after_exclusive_utc": "2026-12-01T23:40:00+00:00",
+      "complete_http_pairs": 220,
+      "earlier_receipts_with_new_body": 0,
+      "new_receipts_with_earlier_body": 14,
+      "runtime_cumulative": {
+        "lower": {
+          "bytes": 677653063,
+          "rows": 8018
+        },
+        "upper": {
+          "bytes": 678337467,
+          "rows": 8052
+        }
+      },
+      "runtime_index_only": 0,
+      "runtime_originals": {
+        "bytes": 684404,
+        "rows": 34
+      },
+      "study_cumulative": {
+        "lower": {
+          "bytes": 3706954811,
+          "rows": 70970
+        },
+        "upper": {
+          "bytes": 3758770505,
+          "rows": 71507
+        }
+      },
+      "study_index_only": {
+        "news_text_or_inference_retained_at_origin": 13,
+        "origin_only_or_restricted_request": 3
+      },
+      "study_physical": {
+        "bytes": 51815694,
+        "rows": 537
+      },
+      "through_inclusive_utc": "2026-12-02T01:40:00+00:00"
+    },
+    "references": 573,
+    "through_inclusive": "2026-12-02T01:40:00Z",
+    "versions": 5
+  },
+  "alpha_legacy_supplemental_versions": [
+    36,
+    37,
+    38,
+    39
+  ],
+  "alpha_origin_coverage": {
+    "count_semantics": "Source snapshot rows, publication members, retained paths and unique byte strings are separate counting units. A hash or backfill timestamp is insufficient to prove project knowledge at kickoff.",
+    "files_archive": {
+      "excluded_by_reason": {
+        "archive_file_modified_after_cutoff": {
+          "paths": 2,
+          "source_bytes": 1722445
+        },
+        "basketball_unbound_season": {
+          "paths": 5,
+          "source_bytes": 249893
+        },
+        "cached_match_id_without_eligible_season_binding": {
+          "paths": 6484,
+          "source_bytes": 1907193350
+        },
+        "email_address": {
+          "paths": 1,
+          "source_bytes": 81174
+        },
+        "operational_configuration_source_only_or_news": {
+          "paths": 55,
+          "source_bytes": 324068
+        },
+        "other_sport_non_sports_or_mixed": {
+          "paths": 113,
+          "source_bytes": 433825816
+        },
+        "private_infrastructure_or_auth_field": {
+          "paths": 54,
+          "source_bytes": 32356747
+        },
+        "unclassified_or_mixed_discovery_and_operational_data": {
+          "paths": 1415,
+          "source_bytes": 5024394283
+        }
+      },
+      "source_bytes": 9815558771,
+      "source_paths": 8921
+    },
+    "format": "alpha-history-origin-coverage-v1",
+    "repository_archive": {
+      "excluded_by_reason": {
+        "engineering_or_operational_evidence": 414,
+        "mixed_or_opaque_archive_index_only": 2,
+        "origin_only_provider_or_news": 1,
+        "private_infrastructure_or_auth_field": 4,
+        "registered_or_explicit_holdout_file": 31,
+        "source_project_news_or_inference": 16
+      },
+      "git_tree_items_reviewed": 718
+    },
+    "runtime_records": {
+      "snapshot_read_utc": "2026-12-01T23:52:47.110162+00:00",
+      "withheld_by_reason": {
+        "private_infrastructure_or_auth_field": 1
+      }
+    },
+    "snapshot_cutoff_utc": "2026-12-01T23:40:00Z",
+    "study": {
+      "index_only_reasons": {
+        "email_address": 24,
+        "news_text_or_inference_retained_at_origin": 107,
+        "origin_only_or_restricted_request": 80,
+        "origin_only_or_restricted_response": 79,
+        "private_infrastructure_or_auth_field": 24,
+        "registered_five_league_holdout_or_undifferentiated_fixture": 3280,
+        "source_code_or_operational_freeze_not_sports_history": 5,
+        "unclassified_or_operational_snapshot": 2
+      },
+      "logical_bytes": 3706954811,
+      "physical_rows_exported": 67369,
+      "physical_rows_index_only": 3601,
+      "snapshot_rows": 70970
+    },
+    "study_r3_basketball_exclusions": {
+      "manifest_members": 352,
+      "member_reference_bytes": 4375804,
+      "unit": "publication members; distinct from source physical snapshot rows"
+    }
+  },
+  "alpha_second_increment": {
+    "batch_ids": [
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "from_exclusive": "2026-12-02T01:40:00Z",
+    "logical_bytes": 17106900,
+    "references": 144,
+    "through_inclusive": "2026-12-02T02:40:00Z",
+    "versions": 5
+  },
+  "distinct_body_sha256": 112514,
+  "distinct_original_bytes": 7955907904,
+  "distinct_publications": 44,
+  "format": "shared-history-migration-v1",
+  "logical_bytes": 9689416651,
+  "ordered_sha256_and_size_set_sha256": "521c1dbccd6cfd16678e4c6f4128bc77198f257124289d3010ee8cef97a309e3",
+  "physical_database_bytes_at_check": 1822677535,
+  "post_batch_35_all_source_manifests_matched": [
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44
+  ],
+  "publications": [
+    {
+      "audience": "shared",
+      "batch_id": 1,
+      "byte_count": 7829044,
+      "checked_members": 76,
+      "dataset_id": "peer-openfootball-history",
+      "distinct_bodies": 76,
+      "file_count": 76,
+      "manifest_sha256": "8e9877b48ca004697f21c466478f446d79560a8f775ea011bdf3c829c471deed",
+      "published_at": "2026-12-02T07:55:28.624857+08:00",
+      "version": "git-e6744429ee39-65dabb82a8e4"
+    },
+    {
+      "audience": "shared",
+      "batch_id": 2,
+      "byte_count": 116149,
+      "checked_members": 1,
+      "dataset_id": "alpha-openfootball-confirmed-mirror",
+      "distinct_bodies": 1,
+      "file_count": 1,
+      "manifest_sha256": "c17c3ca40bf75acc3a4217707f18f0f594ba0cf784cd2f1bb8086d1896dfdae0",
+      "published_at": "2026-12-02T07:55:57.088481+08:00",
+      "version": "20261201T234000Z"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 3,
+      "byte_count": 1528474,
+      "checked_members": 9,
+      "dataset_id": "alpha-football-data-history",
+      "distinct_bodies": 9,
+      "file_count": 9,
+      "manifest_sha256": "5ac3385f9bac11584eae72a71b1a2c9e23aa22cb8e69d19457282da1ea8e8a46",
+      "published_at": "2026-12-02T07:57:02.451585+08:00",
+      "version": "20261201T234000Z-r2"
+    },
+    {
+      "audience": "shared",
+      "batch_id": 4,
+      "byte_count": 463464,
+      "checked_members": 9,
+      "dataset_id": "peer-nba-modern-adjudicated",
+      "distinct_bodies": 9,
+      "file_count": 9,
+      "manifest_sha256": "41618f6c63e7b9192329f195c78712311117e8b3ab675ecfe5d89b22215a595e",
+      "published_at": "2026-12-02T08:02:05.953911+08:00",
+      "version": "source-eb703fac521c7d4e9efc"
+    },
+    {
+      "audience": "shared",
+      "batch_id": 5,
+      "byte_count": 569319,
+      "checked_members": 26,
+      "dataset_id": "peer-openfootball-eleven-europe",
+      "distinct_bodies": 26,
+      "file_count": 26,
+      "manifest_sha256": "d08c3f525156815f89c6e960a04285419cba51a2dd0e01014c52fa9753926055",
+      "published_at": "2026-12-02T08:02:21.172102+08:00",
+      "version": "source-a50a53548ac23adc675d"
+    },
+    {
+      "audience": "shared",
+      "batch_id": 6,
+      "byte_count": 787603,
+      "checked_members": 9,
+      "dataset_id": "peer-openfootball-eleven-football-json",
+      "distinct_bodies": 9,
+      "file_count": 9,
+      "manifest_sha256": "3fb71640910f1a5e3b03e762f7ce8d4225af64e67eca8459ebafc7b07f3b3b18",
+      "published_at": "2026-12-02T08:02:32.922047+08:00",
+      "version": "source-8d66101a2f0c9aee7879"
+    },
+    {
+      "audience": "shared",
+      "batch_id": 7,
+      "byte_count": 850372,
+      "checked_members": 35,
+      "dataset_id": "peer-openfootball-eleven-world",
+      "distinct_bodies": 35,
+      "file_count": 35,
+      "manifest_sha256": "4147fd09d9dbb6f51aee926ab97893f0277a9b84409354617bd42d115a61d7b4",
+      "published_at": "2026-12-02T08:02:49.659633+08:00",
+      "version": "source-b9439d3030fbe5b18c15"
+    },
+    {
+      "audience": "shared",
+      "batch_id": 8,
+      "byte_count": 3623620,
+      "checked_members": 183,
+      "dataset_id": "peer-openfootball-native-europe",
+      "distinct_bodies": 183,
+      "file_count": 183,
+      "manifest_sha256": "76781a6f9774923271dc2efd7c2ecb98857916231bcfde9e4cd2a15cdf221aa1",
+      "published_at": "2026-12-02T08:04:00.022143+08:00",
+      "version": "source-fa545c71fb66f3bfab89"
+    },
+    {
+      "audience": "shared",
+      "batch_id": 9,
+      "byte_count": 21420215,
+      "checked_members": 206,
+      "dataset_id": "peer-openfootball-native-football-json",
+      "distinct_bodies": 206,
+      "file_count": 206,
+      "manifest_sha256": "9b0e06aa69a649f6037376bfb0d8a67749761a7096a99340fe4225d96ef787c5",
+      "published_at": "2026-12-02T08:06:39.270187+08:00",
+      "version": "source-f3c8128ba5ff0253fa84"
+    },
+    {
+      "audience": "shared",
+      "batch_id": 10,
+      "byte_count": 2708792,
+      "checked_members": 135,
+      "dataset_id": "peer-openfootball-native-world",
+      "distinct_bodies": 135,
+      "file_count": 135,
+      "manifest_sha256": "bb6f281d9d81fae5b26aa5a0342313cec10dd3e4452c668926a270eb29a1b2b4",
+      "published_at": "2026-12-02T08:07:12.128471+08:00",
+      "version": "source-f1c38ba8c3a58de77068"
+    },
+    {
+      "audience": "shared",
+      "batch_id": 11,
+      "byte_count": 1762995,
+      "checked_members": 28,
+      "dataset_id": "peer-openligadb-epl",
+      "distinct_bodies": 28,
+      "file_count": 28,
+      "manifest_sha256": "77782a4113a8d07c864593a22f6653c918233a18554bdfdeb3e89005e155c55c",
+      "published_at": "2026-12-02T08:08:18.688464+08:00",
+      "version": "source-00576d64d99491634fdd"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 12,
+      "byte_count": 107681774,
+      "checked_members": 96,
+      "dataset_id": "alpha-legacy-archived-xg-and-ratings",
+      "distinct_bodies": 82,
+      "file_count": 96,
+      "manifest_sha256": "1fa3de28e16137b79fba7025758330e15b0220bc048bdace451540790d0d1e5b",
+      "published_at": "2026-12-02T08:31:35.501527+08:00",
+      "version": "20261201T234000Z-r2"
+    },
+    {
+      "audience": "peer",
+      "batch_id": 13,
+      "byte_count": 79729,
+      "checked_members": 5,
+      "dataset_id": "peer-owned-evaluation-history",
+      "distinct_bodies": 5,
+      "file_count": 5,
+      "manifest_sha256": "c3fd91ff69eeb584ada91adfcd8aeac069aff636c3f7b97d82e5fe15cca86a22",
+      "published_at": "2026-12-02T09:10:13.028091+08:00",
+      "version": "release-acbfb0655687d7fd9a"
+    },
+    {
+      "audience": "shared",
+      "batch_id": 14,
+      "byte_count": 8238,
+      "checked_members": 1,
+      "dataset_id": "peer-history-metadata-index",
+      "distinct_bodies": 1,
+      "file_count": 1,
+      "manifest_sha256": "a1dee040e703f36bb9642b09e94722ff9e017073f9901728961f5cb565465b4e",
+      "published_at": "2026-12-02T09:12:03.541698+08:00",
+      "version": "snapshot-50704052aeee411b77ea"
+    },
+    {
+      "audience": "shared",
+      "batch_id": 15,
+      "byte_count": 15695,
+      "checked_members": 1,
+      "dataset_id": "alpha-shared-fixture-metadata",
+      "distinct_bodies": 1,
+      "file_count": 1,
+      "manifest_sha256": "a9cda97d63e6ed827a18dada4ff08be83c44c03c4a0b82040d396d7eaf53a72c",
+      "published_at": "2026-12-02T09:13:52.151006+08:00",
+      "version": "20261201T234000Z-r3"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 16,
+      "byte_count": 2106,
+      "checked_members": 1,
+      "dataset_id": "alpha-history-origin-coverage",
+      "distinct_bodies": 1,
+      "file_count": 1,
+      "manifest_sha256": "c5a6f649a226be38fdc753be25f2b33cf9149141f03b81dae5a23da6750bf749",
+      "published_at": "2026-12-02T09:17:24.564807+08:00",
+      "version": "cutoff-20261201T234000Z-r3"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 17,
+      "byte_count": 10802710,
+      "checked_members": 249,
+      "dataset_id": "alpha-repository-sports-history",
+      "distinct_bodies": 238,
+      "file_count": 249,
+      "manifest_sha256": "bd70e500881e131def06e7541de64e84c8c6fe13f531e29919aeb3ed4c0106d0",
+      "published_at": "2026-12-02T09:17:53.89512+08:00",
+      "version": "20261201T234000Z-r3"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 18,
+      "byte_count": 10282087,
+      "checked_members": 17,
+      "dataset_id": "alpha-repository-official-basketball",
+      "distinct_bodies": 17,
+      "file_count": 17,
+      "manifest_sha256": "e6c70b195e6bbf95ce50f6ea3609fc88d0ac8c28ad84a895d09c65c351494840",
+      "published_at": "2026-12-02T09:18:22.87917+08:00",
+      "version": "20261201T234000Z-r3"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 19,
+      "byte_count": 677653063,
+      "checked_members": 8018,
+      "dataset_id": "alpha-runtime-orderbook-responses",
+      "distinct_bodies": 8018,
+      "file_count": 8018,
+      "manifest_sha256": "b13aa75a0773097464fa472a943e25595dee13571c40245b8e83e63a54f67919",
+      "published_at": "2026-12-02T09:31:29.267728+08:00",
+      "version": "20261201T234000Z"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 20,
+      "byte_count": 203437081,
+      "checked_members": 29515,
+      "dataset_id": "alpha-runtime-sports-records",
+      "distinct_bodies": 29515,
+      "file_count": 29515,
+      "manifest_sha256": "00b786493b8e644e8b1de2c48a67de48f790793db8a119879f57512529f720dc",
+      "published_at": "2026-12-02T09:35:17.697692+08:00",
+      "version": "20261201T234000Z"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 21,
+      "byte_count": 7810840,
+      "checked_members": 30,
+      "dataset_id": "alpha-research-basketball-official",
+      "distinct_bodies": 22,
+      "file_count": 30,
+      "manifest_sha256": "8a60bb98e881ac092c40b0d5a4e019332634e759c982705da4f76146f157d158",
+      "published_at": "2026-12-02T09:35:36.343985+08:00",
+      "version": "20261201T234000Z-r3"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 22,
+      "byte_count": 18125849,
+      "checked_members": 1271,
+      "dataset_id": "alpha-research-derived",
+      "distinct_bodies": 1271,
+      "file_count": 1271,
+      "manifest_sha256": "0c6df98b241192bf0c53a261134e10a372787ae543be005ea676a79a2a0a5fd9",
+      "published_at": "2026-12-02T09:36:10.008641+08:00",
+      "version": "20261201T234000Z-r2"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 23,
+      "byte_count": 1850497104,
+      "checked_members": 18914,
+      "dataset_id": "alpha-research-espn",
+      "distinct_bodies": 18317,
+      "file_count": 18914,
+      "manifest_sha256": "229623e9f94242259d77868a949ce8f6bf3b395b6f6823441191f3d01422688a",
+      "published_at": "2026-12-02T09:50:37.246493+08:00",
+      "version": "20261201T234000Z-r2"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 24,
+      "byte_count": 59842,
+      "checked_members": 13,
+      "dataset_id": "alpha-research-football-data",
+      "distinct_bodies": 13,
+      "file_count": 13,
+      "manifest_sha256": "29d29bade43b09e67d81efafdd13419a29e9f51cfe5ddfb4fd3f6d8d14b87bb7",
+      "published_at": "2026-12-02T09:50:54.868856+08:00",
+      "version": "20261201T234000Z-r2"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 25,
+      "byte_count": 1689169307,
+      "checked_members": 10068,
+      "dataset_id": "alpha-research-fotmob",
+      "distinct_bodies": 6171,
+      "file_count": 10068,
+      "manifest_sha256": "f902f920e7296b117f3e1d8e8fc80d06ac25bfb79b7c346882f1404c0b66eb2f",
+      "published_at": "2026-12-02T09:55:08.788444+08:00",
+      "version": "20261201T234000Z-r2"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 26,
+      "byte_count": 119719,
+      "checked_members": 7,
+      "dataset_id": "alpha-research-openfootball-receipt",
+      "distinct_bodies": 7,
+      "file_count": 7,
+      "manifest_sha256": "f35805e6bf563877fe0d42571d3c4f55cbf23b0b54d84a923543a607fb78b6cb",
+      "published_at": "2026-12-02T09:55:28.157316+08:00",
+      "version": "20261201T234000Z-r2"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 27,
+      "byte_count": 1043597832,
+      "checked_members": 42449,
+      "dataset_id": "alpha-research-polymarket",
+      "distinct_bodies": 41243,
+      "file_count": 42449,
+      "manifest_sha256": "d5186f69224415b5dedeff79dad33e15c3eb9d6ce5fa43181b6faf95a1d652a9",
+      "published_at": "2026-12-02T10:05:31.393685+08:00",
+      "version": "20261201T234000Z-r2"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 28,
+      "byte_count": 663927600,
+      "checked_members": 517,
+      "dataset_id": "alpha-legacy-basketball",
+      "distinct_bodies": 338,
+      "file_count": 517,
+      "manifest_sha256": "12ee2a5c045d6d4d1dcfba025756680e7babd5919275d6d2dacc216623ed431a",
+      "published_at": "2026-12-02T10:09:34.83725+08:00",
+      "version": "20261201T234000Z-r3"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 29,
+      "byte_count": 1643779268,
+      "checked_members": 178,
+      "dataset_id": "alpha-legacy-football",
+      "distinct_bodies": 152,
+      "file_count": 178,
+      "manifest_sha256": "4535b03c6d29ec84ff99b40be33fd26f8c8b3854241fdb2e81ef75588fc0b02f",
+      "published_at": "2026-12-02T10:22:34.523887+08:00",
+      "version": "20261201T234000Z-r2"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 30,
+      "byte_count": 22353,
+      "checked_members": 1,
+      "dataset_id": "alpha-legacy-simulation",
+      "distinct_bodies": 1,
+      "file_count": 1,
+      "manifest_sha256": "273e9ce883a49cb96acf13ae805a69e0ce8ed9b3402b6e415133e0f27a2a5a3d",
+      "published_at": "2026-12-02T10:22:52.843425+08:00",
+      "version": "20261201T234000Z-r2"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 31,
+      "byte_count": 2230832,
+      "checked_members": 95,
+      "dataset_id": "alpha-research-derived-increments",
+      "distinct_bodies": 95,
+      "file_count": 95,
+      "manifest_sha256": "bf958d8748e9179e72d456bff15ba6fb66c02a297af95d8d9c648de44f20739e",
+      "published_at": "2026-12-02T10:23:22.098376+08:00",
+      "version": "20261201T234000Z_20261202T014000Z"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 32,
+      "byte_count": 15651620,
+      "checked_members": 60,
+      "dataset_id": "alpha-research-espn-increments",
+      "distinct_bodies": 53,
+      "file_count": 60,
+      "manifest_sha256": "87f521a5e006091130f65b1f3120db6727ae2a09fb8248ee7847b421ef87cdea",
+      "published_at": "2026-12-02T10:23:43.345169+08:00",
+      "version": "20261201T234000Z_20261202T014000Z"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 33,
+      "byte_count": 37581011,
+      "checked_members": 380,
+      "dataset_id": "alpha-research-polymarket-increments",
+      "distinct_bodies": 380,
+      "file_count": 380,
+      "manifest_sha256": "f3d55146ddb328d7e0c34f70da0fbef773ce181a30188dc3310a08c99dd9f2bc",
+      "published_at": "2026-12-02T10:24:27.056534+08:00",
+      "version": "20261201T234000Z_20261202T014000Z"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 34,
+      "byte_count": 684404,
+      "checked_members": 34,
+      "dataset_id": "alpha-runtime-orderbook-responses-increments",
+      "distinct_bodies": 34,
+      "file_count": 34,
+      "manifest_sha256": "33ebe192a0316a95d23cf8f6e5541266bf8bfdfcd51582d268f36d7bbb47be38",
+      "published_at": "2026-12-02T10:24:46.188697+08:00",
+      "version": "20261201T234000Z_20261202T014000Z"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 35,
+      "byte_count": 195597,
+      "checked_members": 4,
+      "dataset_id": "alpha-history-increment-coverage",
+      "distinct_bodies": 4,
+      "file_count": 4,
+      "manifest_sha256": "055fd16bb801c11c6bdefe2a604e24544bdc44d258d6fdd4c9a5b35cd6823d91",
+      "published_at": "2026-12-02T10:25:06.002321+08:00",
+      "version": "20261201T234000Z_20261202T014000Z"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 36,
+      "byte_count": 1644373870,
+      "checked_members": 5620,
+      "dataset_id": "alpha-legacy-fotmob-fixtures",
+      "distinct_bodies": 5620,
+      "file_count": 5620,
+      "manifest_sha256": "30ef284ac6db7671e7a17c38225d968aed2261714434c4cb4af1314ca59289f2",
+      "published_at": "2026-12-02T10:57:48.755718+08:00",
+      "version": "20261201T234000Z-fotmob-calendar-1"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 37,
+      "byte_count": 306517,
+      "checked_members": 2,
+      "dataset_id": "alpha-legacy-fotmob-clock-discrepancy",
+      "distinct_bodies": 2,
+      "file_count": 2,
+      "manifest_sha256": "c22c6e90850d5e416178a1a9966538d503cdded368e574b381dce1a6dc3405f7",
+      "published_at": "2026-12-02T10:58:14.703152+08:00",
+      "version": "20261201T234000Z-clock-disagreement-1"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 38,
+      "byte_count": 2544791,
+      "checked_members": 128,
+      "dataset_id": "alpha-legacy-espn-football",
+      "distinct_bodies": 79,
+      "file_count": 128,
+      "manifest_sha256": "314f52707679fe3daeb472c2b371de4175aa937fe0644b33b3e0fae7d3842726",
+      "published_at": "2026-12-02T10:58:42.384697+08:00",
+      "version": "20261201T234000Z-espn-r1"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 39,
+      "byte_count": 8865,
+      "checked_members": 3,
+      "dataset_id": "alpha-legacy-espn-source-diagnostics",
+      "distinct_bodies": 1,
+      "file_count": 3,
+      "manifest_sha256": "e85c42e8909f1c79c6a2abf4837827917eef788fb60842482796df11fae948c6",
+      "published_at": "2026-12-02T10:59:12.97159+08:00",
+      "version": "20261201T234000Z-espn-r1"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 40,
+      "byte_count": 697687,
+      "checked_members": 22,
+      "dataset_id": "alpha-research-derived-increments",
+      "distinct_bodies": 22,
+      "file_count": 22,
+      "manifest_sha256": "0933319daa71dd69d2b719b5446117c2d3ea1b3f88f85bc19bd7f3dde77b3017",
+      "published_at": "2026-12-02T10:59:48.837193+08:00",
+      "version": "20261202T014000Z_20261202T024000Z"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 41,
+      "byte_count": 5875852,
+      "checked_members": 20,
+      "dataset_id": "alpha-research-espn-increments",
+      "distinct_bodies": 19,
+      "file_count": 20,
+      "manifest_sha256": "6dd1f317cb7a4143bfba60031a89ef3a78207bb7e8a36641e01f795a534b37b7",
+      "published_at": "2026-12-02T11:00:19.697094+08:00",
+      "version": "20261202T014000Z_20261202T024000Z"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 42,
+      "byte_count": 10118347,
+      "checked_members": 88,
+      "dataset_id": "alpha-research-polymarket-increments",
+      "distinct_bodies": 88,
+      "file_count": 88,
+      "manifest_sha256": "9332ba66853e5744bf219ab6289db178041ccd3cf72837edb46b2c126d4860bf",
+      "published_at": "2026-12-02T11:00:47.302439+08:00",
+      "version": "20261202T014000Z_20261202T024000Z"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 43,
+      "byte_count": 367325,
+      "checked_members": 10,
+      "dataset_id": "alpha-runtime-orderbook-responses-increments",
+      "distinct_bodies": 10,
+      "file_count": 10,
+      "manifest_sha256": "5edf3cfd5f295e9d5b605ee4c540e7e323b53495ffa9628bbce162bfea76db67",
+      "published_at": "2026-12-02T11:01:12.575369+08:00",
+      "version": "20261202T014000Z_20261202T024000Z"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 44,
+      "byte_count": 47689,
+      "checked_members": 4,
+      "dataset_id": "alpha-history-increment-coverage",
+      "distinct_bodies": 4,
+      "file_count": 4,
+      "manifest_sha256": "fa7956a706b2b8472dc732dc28a3b0c215cd04127c798ef4f4e4a06ba2bf45a3",
+      "published_at": "2026-12-02T11:01:37.98308+08:00",
+      "version": "20261202T014000Z_20261202T024000Z"
+    }
+  ],
+  "read_roles": {
+    "alpha": {
+      "verified_members_including_shared": 118533,
+      "visible_publications": 43
+    },
+    "peer": {
+      "verified_members_including_shared": 715,
+      "visible_publications": 13
+    },
+    "shared": {
+      "verified_members_including_shared": 710,
+      "visible_publications": 12
+    }
+  },
+  "references": 118538,
+  "scope_counts_with_shared_included_once": {
+    "alpha_and_shared": {
+      "distinct_content_bytes": 7955828175,
+      "distinct_sha256": 112509
+    },
+    "peer_private": {
+      "distinct_content_bytes": 79729,
+      "distinct_sha256": 5
+    }
+  },
+  "verification": "Three scoped read roles independently checked manifest SHA-256 and the SHA-256 and length of every published member body. The union counts each published batch and each SHA-256 once.",
+  "verified_utc": "2026-12-02T03:14:09.932627+00:00",
+  "volume": {
+    "checked_at": "2026-12-02T03:14:09.9605984Z",
+    "disk_free_bytes": 412159238144,
+    "disk_total_bytes": 536870780928
+  }
+}
