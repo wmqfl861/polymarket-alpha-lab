@@ -1,0 +1,72 @@
+{
+  "profile": "native",
+  "source_commit": "c046a80985f8a7ef0888aa018dad3dce0e83b76a",
+  "harness_started_utc": "2026-12-02T15:13:08+00:00",
+  "runner_sha256": "b2c3016e8aa65fd336c1a29e00f2fa90a98af4fe04bd8b3583c01530a06bea66",
+  "harness_exit": 0,
+  "python_version": "3.12.3",
+  "pytest_version": "9.1.1",
+  "psycopg_version": "3.3.4",
+  "powershell_version": "PowerShell 7.4.22",
+  "postgres_version": "postgres (PostgreSQL) 18.6 (Ubuntu 18.6-1.pgdg24.04+2)",
+  "private_network_scope": "loopback only; separate network, PID, IPC, UTS and mount namespaces",
+  "readback_database_production_access": false,
+  "test_command": "python -m pytest -q -o cache_dir=/gate/cache/pytest -p tools.pytest_failure_evidence --tb=long --show-capture=all --capture=fd -o verbosity_assertions=2 --failure-evidence /gate/failures.jsonl --junitxml=<temporary-file>",
+  "scope": "full default collection; no file filter, deselection or xfail override",
+  "pytest_started_utc": "2026-12-02T15:13:35+00:00",
+  "pytest_finished_utc": "2026-12-02T18:17:54+00:00",
+  "exit_code": 0,
+  "test_environment_preflight": {
+    "pinned_source_imported_in_isolated_python": true,
+    "frozen_history_objects_present": true,
+    "openssl_public_config_present": true
+  },
+  "postgres_software_directory_provided": true,
+  "native_preflight": {
+    "new_empty_cluster": true,
+    "socket_only": false,
+    "unix_socket_verified": true,
+    "private_loopback_tcp_verified": true,
+    "only_loopback_interface": true,
+    "disposable_managed_owner_and_app_driver_verified": true,
+    "private_legacy_archive_loaded": true,
+    "bootstrap_catalog_created": true,
+    "native_project_opt_in": true,
+    "backup_opt_in": true,
+    "distribution_opt_in": true,
+    "psycopg_implementation": "binary"
+  },
+  "fx59_case": "passed",
+  "failed_test_names_redacted": {},
+  "counts": {
+    "passed": 45522,
+    "skipped": 94,
+    "failed": 0,
+    "errors": 0
+  },
+  "collected": 45616,
+  "native_named_module_counts": {
+    "passed": 492,
+    "skipped": 17,
+    "failed": 0,
+    "errors": 0
+  },
+  "native_project_database_module_pass_counts": {
+    "test_papersim_report_store_native": 42,
+    "test_papersim_store_native": 38,
+    "test_project_postgres_backup_native": 2,
+    "test_project_postgres_distribution_native": 1,
+    "test_project_postgres_native": 1
+  },
+  "failed_or_errored_modules": {},
+  "error_categories": {},
+  "native_proof_status": "verified executed test cases",
+  "failure_evidence": {
+    "file": "full-r10-native-c046a80985f8-failures.jsonl",
+    "sha256": "e679794517d1253e3bcb46e0b1461c92ece24c043f137132754faaa8045ef82c",
+    "failure_reports": 0,
+    "session_completed": true,
+    "pytest_plugin_sha256": "a5b0f06d31674a2b5f5cfd9884e039f2d8a66fb6f211fd47dfd084e376f442c8"
+  },
+  "harness_finished_utc": "2026-12-02T18:18:27+00:00"
+}

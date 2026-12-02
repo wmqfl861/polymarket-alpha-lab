@@ -1,0 +1,22 @@
+{
+  "release_commit": "c046a80985f8a7ef0888aa018dad3dce0e83b76a",
+  "unit_exit_status": 0,
+  "unit_state": "inactive_after_completion",
+  "scan_started_utc": "2026-12-02T18:30:02.346511+00:00",
+  "scan_finished_utc": "2026-12-02T18:31:04.471601+00:00",
+  "result": "complete",
+  "fixtures": 356,
+  "matched": 0,
+  "modeled": 0,
+  "rejected": 0,
+  "partial": false,
+  "calendar_source": {
+    "scope": "football-scan/seven-leagues",
+    "status": "paused",
+    "since_utc": "2026-12-02T18:31:03.876430+00:00",
+    "category": "http_refused",
+    "http_status": 401,
+    "pause_sha256": "486b956f52a2538c34da355de9ab97815ae2db66488d9d5a7963f8476e34359c"
+  },
+  "automatic_recovery": false
+}

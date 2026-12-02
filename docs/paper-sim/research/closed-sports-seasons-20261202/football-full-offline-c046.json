@@ -1,0 +1,61 @@
+{
+  "profile": "offline",
+  "source_commit": "c046a80985f8a7ef0888aa018dad3dce0e83b76a",
+  "harness_started_utc": "2026-12-02T14:57:14+00:00",
+  "runner_sha256": "b2c3016e8aa65fd336c1a29e00f2fa90a98af4fe04bd8b3583c01530a06bea66",
+  "harness_exit": 0,
+  "python_version": "3.12.3",
+  "pytest_version": "9.1.1",
+  "psycopg_version": null,
+  "powershell_version": null,
+  "postgres_version": null,
+  "private_network_scope": "loopback only; separate network, PID, IPC, UTS and mount namespaces",
+  "readback_database_production_access": false,
+  "test_command": "python -m pytest -q -ra -p no:cacheprovider -p tools.pytest_failure_evidence --tb=long --show-capture=all --capture=fd -o verbosity_assertions=2 --failure-evidence /gate/failures.jsonl --junitxml=<temporary-file>",
+  "scope": "full default collection; no file filter, deselection or xfail override",
+  "pytest_started_utc": "2026-12-02T14:57:31+00:00",
+  "pytest_finished_utc": "2026-12-02T16:00:40+00:00",
+  "exit_code": 0,
+  "test_environment_preflight": {
+    "pinned_source_imported_in_isolated_python": true,
+    "frozen_history_objects_present": true,
+    "openssl_public_config_present": true
+  },
+  "offline_fixture_software": {
+    "postgres_software_directory_provided": false,
+    "native_suite_opt_in": false,
+    "shared_database": false,
+    "psycopg_provided": false,
+    "tzdata_standin_from_iana": "2026f",
+    "third_party_plugin_autoload": false
+  },
+  "postgres_software_directory_provided": false,
+  "fx59_case": "skipped",
+  "failed_test_names_redacted": {},
+  "counts": {
+    "passed": 45022,
+    "skipped": 594,
+    "failed": 0,
+    "errors": 0
+  },
+  "collected": 45616,
+  "native_named_module_counts": {
+    "passed": 121,
+    "skipped": 388,
+    "failed": 0,
+    "errors": 0
+  },
+  "native_project_database_module_pass_counts": {
+    "test_papersim_store_native": 9
+  },
+  "failed_or_errored_modules": {},
+  "error_categories": {},
+  "failure_evidence": {
+    "file": "full-r10-offline-c046a80985f8-failures.jsonl",
+    "sha256": "e679794517d1253e3bcb46e0b1461c92ece24c043f137132754faaa8045ef82c",
+    "failure_reports": 0,
+    "session_completed": true,
+    "pytest_plugin_sha256": "a5b0f06d31674a2b5f5cfd9884e039f2d8a66fb6f211fd47dfd084e376f442c8"
+  },
+  "harness_finished_utc": "2026-12-02T16:00:44+00:00"
+}
