@@ -1,0 +1,180 @@
+{
+  "activity": "Both batches had published receipts before this audit. This audit used read operations only.",
+  "all_member_bytes": 2553656,
+  "all_member_receipts": 131,
+  "as_of_use": "An event date or a requested day does not establish when Alpha could see the result. Use an actual publisher receipt timestamp when demonstrated. The upstream publication time is unknown for every member. A central publication clock supports a central as-of query only.",
+  "distinct_original_bytes": 2417395,
+  "distinct_originals": 80,
+  "existing_source_dispositions": {
+    "aggregate_evidence": "legacy-summary-20261201T234000Z-r2.json",
+    "aggregate_evidence_sha256": "2eabcee2aee2ff141d10f72669525994052fbf9b7b9a71f77e1c3119ccc5d210",
+    "efl_candidate_originals_opened": 0,
+    "efl_collector_sha256_rechecked": "4a9d355255dd684d01861543a7c840615825598fe1ca59d9a257f09fa7ce8c95",
+    "efl_order_book_candidate_bytes": 47354,
+    "efl_order_book_candidates_in_remaining": 30,
+    "matched_classes": {
+      "other_sport_non_sports_or_mixed": {
+        "original_index_bytes": 433825816,
+        "original_index_records": 113
+      },
+      "unclassified_or_mixed_discovery_and_operational_data": {
+        "original_index_bytes": 5024394283,
+        "original_index_records": 1415
+      }
+    },
+    "unclassified_source_only_bytes_after_recovery": 5021840627,
+    "unclassified_source_only_records_after_recovery": 1284
+  },
+  "focused_validation": {
+    "base_commit": "3cbf00c2b0f78fc0b418a858b7b0237df2468b9e",
+    "errors": 0,
+    "failures": 0,
+    "passed": 27,
+    "skipped": 0,
+    "test_id_table_format": "Sorted [pytest classname, test name] pairs encoded as compact UTF-8 JSON plus LF.",
+    "test_id_table_sha256": "b61a83d1b0d6bef26797a8a3f1ec8ac53c609079800c01b6b306b90d9f34a7cd",
+    "test_modules_passed": {
+      "tests/test_shared_history_bulk_publish.py": 4,
+      "tests/test_shared_history_increment.py": 2,
+      "tests/test_shared_history_legacy_espn.py": 18,
+      "tests/test_shared_history_reader_command.py": 3
+    }
+  },
+  "format": "alpha-private-legacy-espn-release-access-v1",
+  "ordinary_reader_guide": "../../design/shared-history/reading.md",
+  "public_and_peer_checks": {
+    "began_utc": "2026-12-02T03:18:50.642796+00:00",
+    "ended_utc": "2026-12-02T03:19:25.558243+00:00",
+    "method": "The installed ordinary readers listed available releases and exercised exact manifest, whole-path-set and one-byte range requests. Each denied lookup exited with LookupError and empty standard output. A read-only transaction on the same role's scoped versions, files and raw views counted only these two version keys. Each role then read and verified the same shared public control original.",
+    "results": [
+      {
+        "private_releases": [
+          {
+            "dataset_id": "alpha-legacy-espn-football",
+            "listed": false,
+            "manifest": "LookupError",
+            "one_byte_range_on_known_member": "LookupError",
+            "paths_in_read_request": 128,
+            "read_all_manifest_paths": "LookupError",
+            "version": "20261201T234000Z-espn-r1",
+            "visible_rows": {
+              "files": 0,
+              "raw": 0,
+              "versions": 0
+            }
+          },
+          {
+            "dataset_id": "alpha-legacy-espn-source-diagnostics",
+            "listed": false,
+            "manifest": "LookupError",
+            "one_byte_range_on_known_member": "LookupError",
+            "paths_in_read_request": 3,
+            "read_all_manifest_paths": "LookupError",
+            "version": "20261201T234000Z-espn-r1",
+            "visible_rows": {
+              "files": 0,
+              "raw": 0,
+              "versions": 0
+            }
+          }
+        ],
+        "scope": "shared",
+        "shared_positive_control": {
+          "dataset_id": "alpha-openfootball-confirmed-mirror",
+          "manifest_sha256": "c17c3ca40bf75acc3a4217707f18f0f594ba0cf784cd2f1bb8086d1896dfdae0",
+          "member_bytes": 116149,
+          "member_sha256": "8d09f0f9846981626cdfec48903e1f21e7c79aabe6f92535c9e092e8e79b808b",
+          "version": "20261201T234000Z"
+        }
+      },
+      {
+        "private_releases": [
+          {
+            "dataset_id": "alpha-legacy-espn-football",
+            "listed": false,
+            "manifest": "LookupError",
+            "one_byte_range_on_known_member": "LookupError",
+            "paths_in_read_request": 128,
+            "read_all_manifest_paths": "LookupError",
+            "version": "20261201T234000Z-espn-r1",
+            "visible_rows": {
+              "files": 0,
+              "raw": 0,
+              "versions": 0
+            }
+          },
+          {
+            "dataset_id": "alpha-legacy-espn-source-diagnostics",
+            "listed": false,
+            "manifest": "LookupError",
+            "one_byte_range_on_known_member": "LookupError",
+            "paths_in_read_request": 3,
+            "read_all_manifest_paths": "LookupError",
+            "version": "20261201T234000Z-espn-r1",
+            "visible_rows": {
+              "files": 0,
+              "raw": 0,
+              "versions": 0
+            }
+          }
+        ],
+        "scope": "peer",
+        "shared_positive_control": {
+          "dataset_id": "alpha-openfootball-confirmed-mirror",
+          "manifest_sha256": "c17c3ca40bf75acc3a4217707f18f0f594ba0cf784cd2f1bb8086d1896dfdae0",
+          "member_bytes": 116149,
+          "member_sha256": "8d09f0f9846981626cdfec48903e1f21e7c79aabe6f92535c9e092e8e79b808b",
+          "version": "20261201T234000Z"
+        }
+      }
+    ]
+  },
+  "publication_receipts": [
+    {
+      "batch_id": 38,
+      "dataset_id": "alpha-legacy-espn-football",
+      "manifest_sha256": "314f52707679fe3daeb472c2b371de4175aa937fe0644b33b3e0fae7d3842726",
+      "original_bytes_staged": 2414440,
+      "original_wire_bytes_acknowledged": 75886,
+      "publication_receipt_bytes": 440,
+      "publication_receipt_sha256": "754fb0febc884cb060c6933bb8a5c9efcc76332d9fcc9d22be49134a108ecdea",
+      "source_bytes": 2544791,
+      "verified_utc": "2026-12-02T02:58:42.353289+00:00",
+      "version": "20261201T234000Z-espn-r1"
+    },
+    {
+      "batch_id": 39,
+      "dataset_id": "alpha-legacy-espn-source-diagnostics",
+      "manifest_sha256": "e85c42e8909f1c79c6a2abf4837827917eef788fb60842482796df11fae948c6",
+      "original_bytes_staged": 2955,
+      "original_wire_bytes_acknowledged": 895,
+      "publication_receipt_bytes": 438,
+      "publication_receipt_sha256": "bf2b39be0e7263bc2a8cfb06164feb00c8bcc2bd6436d0df00b68261a49f6f62",
+      "source_bytes": 8865,
+      "verified_utc": "2026-12-02T02:59:12.887181+00:00",
+      "version": "20261201T234000Z-espn-r1"
+    }
+  ],
+  "purpose_by_dataset": {
+    "alpha-legacy-espn-football": "Alpha paper research may use the archived ESPN responses to reconstruct observed scoreboards and cross-check event identity or results. Repeated observations must be counted separately from distinct league and event IDs. An empty response says only that ESPN returned zero events in that response.",
+    "alpha-legacy-espn-source-diagnostics": "Source-quality analysis only. The three Thai League 1 responses for 9–11 November 2026 returned the same empty 2025/26-season body. Coverage for each of those queried dates is unavailable."
+  },
+  "readback_bytes": 8804,
+  "readback_file": "legacy-espn-archive-readback.json",
+  "readback_sha256": "d01d0c909efd5283f506051c36fb731785166044cd16ba28e07b1dd67bffb5a6",
+  "source_code_commit": "3cbf00c2b0f78fc0b418a858b7b0237df2468b9e",
+  "time_basis_by_dataset": {
+    "alpha-legacy-espn-football": {
+      "originals": 128,
+      "unknown_publisher_receipt_clock": 95,
+      "unknown_upstream_publication_clock": 128,
+      "with_publisher_receipt_clock": 33
+    },
+    "alpha-legacy-espn-source-diagnostics": {
+      "originals": 3,
+      "unknown_publisher_receipt_clock": 0,
+      "unknown_upstream_publication_clock": 3,
+      "with_publisher_receipt_clock": 3
+    }
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "approved_source_manifests": {
+    "manifests/alpha-legacy-football/20261201T234000Z-r2.json": "4535b03c6d29ec84ff99b40be33fd26f8c8b3854241fdb2e81ef75588fc0b02f",
+    "manifests/alpha-research-espn/20261201T234000Z-r2.json": "229623e9f94242259d77868a949ce8f6bf3b395b6f6823441191f3d01422688a"
+  },
+  "catalog_sha256": "01134cff97439d77f788e582beae2c92af773978ced1b689732dd05a3386193b",
+  "datasets": [
+    {
+      "audience": "alpha",
+      "batch_id": 38,
+      "dataset_id": "alpha-legacy-espn-football",
+      "distinct_blobs": 79,
+      "distinct_bytes": 2414440,
+      "earliest_center_received_at": "2026-12-02T10:58:36.180913+08:00",
+      "files": 128,
+      "latest_center_received_at": "2026-12-02T10:58:36.371088+08:00",
+      "manifest_sha256": "314f52707679fe3daeb472c2b371de4175aa937fe0644b33b3e0fae7d3842726",
+      "matched_source_member_table_sha256": "9b362e805641e94afea869a033c61d347950ed043d03292b48750e405b724810",
+      "member_bytes": 2544791,
+      "published_at": "2026-12-02T10:58:42.384697+08:00",
+      "version": "20261201T234000Z-espn-r1"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 39,
+      "dataset_id": "alpha-legacy-espn-source-diagnostics",
+      "distinct_blobs": 1,
+      "distinct_bytes": 2955,
+      "earliest_center_received_at": "2026-12-02T10:59:05.298299+08:00",
+      "files": 3,
+      "latest_center_received_at": "2026-12-02T10:59:05.302585+08:00",
+      "manifest_sha256": "e85c42e8909f1c79c6a2abf4837827917eef788fb60842482796df11fae948c6",
+      "matched_source_member_table_sha256": "3c57053320b03fa7d51653a197845265c4270a76b32b0a59fbacaaa5f35877c8",
+      "member_bytes": 8865,
+      "published_at": "2026-12-02T10:59:12.97159+08:00",
+      "version": "20261201T234000Z-espn-r1"
+    }
+  ],
+  "display_windows_past_season_end": [
+    {
+      "end": "2027-06-01",
+      "path": "round13/raw/espn/eng.fa_20261022.json",
+      "round": "Final",
+      "season_end": "2027-05-22",
+      "start": "2027-05-16"
+    },
+    {
+      "end": "2027-06-01",
+      "path": "round13/raw/espn/eng.fa_20261023.json",
+      "round": "Final",
+      "season_end": "2027-05-22",
+      "start": "2027-05-16"
+    },
+    {
+      "end": "2027-06-01",
+      "path": "round13/raw/espn/eng.fa_20261024.json",
+      "round": "Final",
+      "season_end": "2027-05-22",
+      "start": "2027-05-16"
+    },
+    {
+      "end": "2027-06-01",
+      "path": "round13/raw/espn/eng.fa_20261025.json",
+      "round": "Final",
+      "season_end": "2027-05-22",
+      "start": "2027-05-16"
+    },
+    {
+      "end": "2027-06-01",
+      "path": "round13/raw/espn/eng.fa_20261026.json",
+      "round": "Final",
+      "season_end": "2027-05-22",
+      "start": "2027-05-16"
+    },
+    {
+      "end": "2027-06-01",
+      "path": "round13/raw/espn/eng.fa_20261027.json",
+      "round": "Final",
+      "season_end": "2027-05-22",
+      "start": "2027-05-16"
+    }
+  ],
+  "distinct_league_event_ids": 116,
+  "distinct_scoreboard_league_query_days": 102,
+  "format": "alpha-private-legacy-espn-readback-v1",
+  "legacy_index_sha256": "971a0e9b86daf0b7a0a3c032c10c703390d3bf6f8cd85829c442857342ef7be6",
+  "legacy_review": {
+    "other_sport_or_mixed": {
+      "indexed": 113,
+      "indexed_bytes": 433825816,
+      "reason": "No eligible soccer or basketball source or season was established from the existing paths.",
+      "released": 0
+    },
+    "unclassified_or_mixed": {
+      "archived_only_as_stale_source_responses": 3,
+      "efl_books_within_remaining": {
+        "bodies_opened": 0,
+        "bytes": 47354,
+        "collector_checked": "docs/paper-sim/server-mirror/round20/books20.py",
+        "collector_sha256": "4a9d355255dd684d01861543a7c840615825598fe1ca59d9a257f09fa7ce8c95",
+        "files": 30,
+        "output_line": 86,
+        "public_orderbook_request_line": 55,
+        "reason": "The retained collector consumes the Serie A selection and writes a single seriea_books20.json. No same-round source script establishes how the 30 individually named EFL files were written or binds them to same-response token/market observations.",
+        "source_input_line": 48
+      },
+      "eligible_scoreboards": 128,
+      "indexed": 1415,
+      "indexed_bytes": 5024394283,
+      "reason": "Other paths did not establish an individually dated ESPN soccer source under the approved rules. Numeric and multi-sport containers and operational records remain at source.",
+      "remaining_bytes": 5021840627,
+      "remaining_source_index_only": 1284
+    },
+    "undifferentiated_european_basketball": {
+      "existing_disposition_sha256": "e6d24f298dcd7a94a23836eb063ac0c7878527aa36eb2ce116240e71f5a64aa5",
+      "indexed": 5,
+      "indexed_bytes": 249893,
+      "previously_approved_same_bytes": {
+        "distinct_existing_digests": 2,
+        "records": 3
+      },
+      "reason": "The paths do not identify seasons. Matching bytes in approved tag files do not identify a new collection clock or season; the other two digests had no match in the approved non-FotMob manifests examined.",
+      "released": 0
+    }
+  },
+  "limits": [
+    "A scoreboard with an empty events array describes this response only.",
+    "The six FA Cup responses contain zero events. Their 2026/27 final display interval extends past the source's forecast season end.",
+    "The three Thai League 1 responses report an already ended 2025/26 season, and all have zero events. The diagnostics release has no coverage of its November query days.",
+    "The previous exclusions recorded sizes and path hashes for the 1,415 and 113 classes. They had no contemporaneous body hashes. The matched body hashes begin with this recovery."
+  ],
+  "method": "The Alpha reader listed the release, pinned the exact manifest and returned every member. Each original was reopened from its individually approved legacy path, compared byte-for-byte to staging and the center, and its receipt, source clocks, league, competition and event dates rechecked. Each member-table hash is SHA-256 of compact, sorted-key UTF-8 JSON, in manifest order, followed by LF.",
+  "readback_end_utc": "2026-12-02T03:13:48.964552+00:00",
+  "readback_start_utc": "2026-12-02T03:13:07.202634+00:00",
+  "scope_controls": {
+    "alpha_exact_manifests": 2,
+    "private_versions_listed_publicly": 0,
+    "public_exact_private_body_requests_denied": 2,
+    "public_original_positive_control": {
+      "bytes": 116149,
+      "dataset_id": "alpha-openfootball-confirmed-mirror",
+      "sha256": "8d09f0f9846981626cdfec48903e1f21e7c79aabe6f92535c9e092e8e79b808b",
+      "version": "20261201T234000Z"
+    },
+    "public_private_manifest_requests_denied": 2,
+    "public_shared_positive_control": true
+  },
+  "scoreboard_counts": {
+    "embedded_received_at": 33,
+    "empty_scoreboards": 73,
+    "event_observations": 171,
+    "files_with_events": 55,
+    "member_bytes": 2544791,
+    "unknown_received_at": 95
+  },
+  "scoreboard_members_by_league": {
+    "arg.1": 3,
+    "aus.1": 3,
+    "bra.1": 3,
+    "chn.1": 3,
+    "eng.1": 18,
+    "eng.2": 6,
+    "eng.fa": 6,
+    "esp.1": 17,
+    "fra.1": 16,
+    "ger.1": 16,
+    "ind.1": 3,
+    "ita.1": 16,
+    "ita.2": 3,
+    "jpn.1": 3,
+    "ksa.1": 3,
+    "mex.1": 3,
+    "por.1": 3,
+    "usa.1": 3
+  },
+  "selection_sha256": "8ca848401ec58225b6cf04001a090d0b6277b5efac809a6ff0a3d9050a616753",
+  "source_clock_basis": {
+    "unwrapped": "Original collector time is unknown. The request day and file modification time do not establish receipt time.",
+    "upstream_published_at": "Unknown in all members.",
+    "wrapped": "The original envelope's timezone-qualified fetched_at is the publisher receipt clock."
+  },
+  "source_cutoff_utc": "2026-12-01T23:40:00+00:00",
+  "stale_source_responses": [
+    {
+      "event_observations": 0,
+      "fetched_at": "2026-11-10T06:27:27+00:00",
+      "league": "tha.1",
+      "path": "round46/raw/espn_soc_Thai_League_1_20261109.json",
+      "query_day": "2026-11-09",
+      "query_day_coverage": "unavailable",
+      "reported_season_year": 2025,
+      "season_end": "2026-07-01",
+      "season_start": "2025-07-01"
+    },
+    {
+      "event_observations": 0,
+      "fetched_at": "2026-11-10T06:27:27+00:00",
+      "league": "tha.1",
+      "path": "round46/raw/espn_soc_Thai_League_1_20261110.json",
+      "query_day": "2026-11-10",
+      "query_day_coverage": "unavailable",
+      "reported_season_year": 2025,
+      "season_end": "2026-07-01",
+      "season_start": "2025-07-01"
+    },
+    {
+      "event_observations": 0,
+      "fetched_at": "2026-11-10T06:27:27+00:00",
+      "league": "tha.1",
+      "path": "round46/raw/espn_soc_Thai_League_1_20261111.json",
+      "query_day": "2026-11-11",
+      "query_day_coverage": "unavailable",
+      "reported_season_year": 2025,
+      "season_end": "2026-07-01",
+      "season_start": "2025-07-01"
+    }
+  ]
+}
