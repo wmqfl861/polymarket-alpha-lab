@@ -1565,8 +1565,12 @@ def report_json_value(value: Any) -> Any:
     if isinstance(value, Mapping):
         return {str(key): report_json_value(item) for key, item in value.items()}
     if dataclasses.is_dataclass(value) and not isinstance(value, type):
-        return {field.name: report_json_value(getattr(value, field.name))
-                for field in dataclasses.fields(value)}
+        result = {field.name: report_json_value(getattr(value, field.name))
+                  for field in dataclasses.fields(value)}
+        # The SPLIT extension enters the frozen output only when a queue has one.
+        if isinstance(value, evaluation.QueueCounts) and value.split == 0:
+            del result["split"]
+        return result
     raise ReportError("papersim_report_value_unserializable",
                       type(value).__qualname__)
 

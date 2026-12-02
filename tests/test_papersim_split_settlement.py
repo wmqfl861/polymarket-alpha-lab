@@ -8,7 +8,7 @@ import json
 
 import pytest
 
-from polymarket_alpha_lab.papersim import evaluation, settle, split_settlement, store
+from polymarket_alpha_lab.papersim import cli, evaluation, report, settle, split_settlement, store
 from polymarket_alpha_lab.papersim.adapters import polymarket
 
 AT = datetime(2026, 12, 1, 12, tzinfo=UTC)
@@ -65,6 +65,9 @@ def test_fx74_registered_split_pays_half_the_held_shares(side, stake, price, sha
     for basis in (evaluation.PNL_BASIS_RECORDED, evaluation.PNL_BASIS_RECOMPUTED):
         queue, = evaluation.evaluate_queues([financial], pnl_basis=basis).queues
         assert (queue.counts.split, queue.counts.settled, queue.fills.hit_rate) == (1, 1, None)
+        counts = report.report_json_value(queue)["counts"]
+        assert counts["split"] == 1
+        assert cli._jsonify(queue)["counts"] == counts
         assert queue.roi.net_pnl == pytest.approx(float(net))
 
 

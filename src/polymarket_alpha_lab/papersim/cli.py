@@ -85,8 +85,7 @@ import dataclasses
 import datetime
 import json
 import sys
-from collections.abc import Callable, Mapping, Sequence
-from decimal import Decimal
+from collections.abc import Callable, Sequence
 from pathlib import Path
 
 from polymarket_alpha_lab.papersim import (
@@ -596,24 +595,13 @@ _EVAL_OUTCOMES_SQL = (
 
 
 def _jsonify(value):
-    """Recursive JSON-ready conversion of the frozen report dataclasses."""
-    if value is None or isinstance(value, (bool, str, int)):
-        return value
-    if isinstance(value, float):
-        return value
-    if isinstance(value, Decimal):
-        return float(value)
-    if isinstance(value, datetime.datetime):
-        return value.isoformat()
-    if isinstance(value, (list, tuple)):
-        return [_jsonify(item) for item in value]
-    if isinstance(value, Mapping):
-        return {str(key): _jsonify(item) for key, item in value.items()}
-    if dataclasses.is_dataclass(value) and not isinstance(value, type):
-        return {field.name: _jsonify(getattr(value, field.name))
-                for field in dataclasses.fields(value)}
-    raise ValueError(
-        f"papersim_cli_output_unserializable: {type(value).__qualname__}")
+    """Use the same wire representation for evaluate and its embedded report block."""
+    from .report import ReportError, report_json_value
+
+    try:
+        return report_json_value(value)
+    except ReportError as error:
+        raise ValueError(f"papersim_cli_output_unserializable: {error.detail}") from error
 
 
 def _open_readonly_connection(args, *, label: str, clock=None):
