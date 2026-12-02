@@ -1,0 +1,34 @@
+{
+  "batch_ids": [
+    12,
+    17,
+    59
+  ],
+  "bytes": 6793,
+  "cache_config_hash": "f7395bf7dd250748531b74459a571b3479694a3a6520f67cd419591cb6ef8712",
+  "competition_counts": {
+    "UCL": 250,
+    "UEL": 146
+  },
+  "guarded_repeat": {
+    "commit": "2c154eddf9bb8be438b421ee12badaafc6d812e3",
+    "local_origin_reads": "hard denied by process audit hook",
+    "local_scorecard_and_sporting_data_basename_reads": "hard denied",
+    "sha256": "5a6fccdef3dd7454969e51381533443e645781b1dfb9b3f7fb74f7dfd6d89b7e",
+    "utc": "2026-12-02T16:00:33.591530+00:00",
+    "verified_bytes": 6793
+  },
+  "persistent_raw_input_files_created": 0,
+  "report_sha256": "5a6fccdef3dd7454969e51381533443e645781b1dfb9b3f7fb74f7dfd6d89b7e",
+  "season_counts": {
+    "2024-25": 196,
+    "2025-26": 200
+  },
+  "shared_reader_large_member_buffer": "The 4,517,974-byte Understat member uses the shared reader\u2019s automatically closed anonymous verification file.",
+  "starting_local_files": 0,
+  "unique_evaluated_fixture_observations": 396,
+  "utc": "2026-12-02T15:50:53.819153+00:00",
+  "written_files": [
+    "recomputed report only"
+  ]
+}

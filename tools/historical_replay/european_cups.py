@@ -4,20 +4,17 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from collections import Counter
 from hashlib import sha256
 from pathlib import Path
 from statistics import mean
 
-import european_cup_scores as replay
-
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from polymarket_alpha_lab.papersim.league_strength import AWAY_HAIRCUT, KAPPA
-
-ORIGINAL_HARNESS = "e94a782dbdb9d2b765180b41145486b4d26c956cd0954fd6d99274476979011c"
-
-
-def digest(path):
-    return sha256(Path(path).read_bytes()).hexdigest()
+from tools.historical_replay import european_cup_inputs as inputs
+from tools.historical_replay import european_cup_scores as replay
 
 
 def score(rows, column):
@@ -33,54 +30,19 @@ def score(rows, column):
     return result
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("archive", type=Path)
-    parser.add_argument("output", type=Path)
-    args = parser.parse_args()
-    archived = json.loads((args.archive / "two_season_report.json").read_bytes())
-    inputs = {}
-    for original, receipt in archived["inputs"].items():
-        name = Path(original).name
-        # The registered absolute paths are advisory. A copied archive may
-        # store the same input by its basename in the provided directory.
-        paths = (args.archive / name, replay.MIRROR / name, Path(original))
-        file = next(
-            (p for p in paths if p.is_file() and digest(p) == receipt["sha256"]), None
-        )
-        if file is None:
-            raise ValueError("WP-P5 archived input missing or changed: " + name)
-        inputs[name] = file
-    sources = archived["protocol"]["season_source_map"]
-    # The original cache key identifies its archived harness, source map and
-    # input bytes. It is independent of the location of the replay program.
-    identity = {"sources": sources, "extra": "full", "harness": ORIGINAL_HARNESS}
-    hasher = sha256(json.dumps(identity, sort_keys=True).encode())
-    names = ["ucl_uel_results_3seasons.json", "xg_understat_25.json"]
-    names.extend(
-        "big5_" + year + ".json"
-        for year in ("2023", "2024", "2025")
-        if sources.get(year) == "fotmob"
-    )
-    for name in names:
-        hasher.update(digest(inputs[name]).encode())
-    config_hash = hasher.hexdigest()
-    cache = json.loads(
-        (args.archive / f"day_cache_{config_hash[:16]}.json").read_bytes()
-    )
-    if cache["config_hash"] != config_hash:
-        raise ValueError("WP-P5 fit cache identity mismatch")
+def rescore(archive):
+    sources, cache = archive.sources, archive.cache
     histories = {
-        season: replay.load_histories(inputs["big5_" + season + ".json"], season)
+        season: replay.load_histories(archive.files["big5_" + season + ".json"], season)
         for season, provider in sources.items()
         if provider == "fotmob"
     }
     matches, leagues, multipliers, observations, _, unresolved, _ = (
         replay.build_everything(
-            inputs["ucl_uel_results_3seasons.json"],
+            archive.files["ucl_uel_results_3seasons.json"],
             sources,
             histories,
-            replay.load_histories(inputs["xg_understat_25.json"], "2025"),
+            replay.load_histories(archive.files["xg_understat_25.json"], "2025"),
         )
     )
     if unresolved:
@@ -88,11 +50,11 @@ def main():
 
     all_rows, by_season = [], {}
     model_check = None
-    label = f"frozen+haircut_{round(AWAY_HAIRCUT * 100):03d}"
     for season in replay.EVAL_SEASONS:
         eligible = replay.eval_matches_for(matches, season)
         prepared = replay.prepare_eval_rows(eligible, leagues, multipliers)
-        if len(prepared) != archived["counts"][season]["n_eval"]:
+        expected = archive.expected_seasons[season]
+        if len(prepared) != expected["n_eval"]:
             raise ValueError("Changed evaluation fixture count")
         daily = {}
         for day in sorted({row["day"] for row in prepared}):
@@ -114,7 +76,6 @@ def main():
         rows = replay.eval_variant(
             prepared, daily, "frozen", frozen["kappa"], haircut=AWAY_HAIRCUT
         )
-        expected = archived["seasons"][season]["variants"]["corrector_grid"][label]
         actual = replay.t_stats(rows, expected["label"])
         if actual != expected:
             raise ValueError("Archived per-season metrics did not reproduce")
@@ -140,18 +101,16 @@ def main():
                 "by_competition": score(cross, "bridged_clamped25"),
                 "same_fixture_unbridged": score(cross, "unbridged"),
             }
-    expected = archived["pooled"][label]
+    expected = archive.expected_pooled
     actual = replay.t_stats(all_rows, expected["label"])
     if actual != expected:
         raise ValueError("Archived pooled metrics did not reproduce")
-    output = {
+    return {
         "research_only": True,
-        "source_digests": {
-            Path(p).name: row["sha256"] for p, row in archived["inputs"].items()
-        },
-        "harness_sha256": ORIGINAL_HARNESS,
-        "archived_report_sha256": digest(args.archive / "two_season_report.json"),
-        "cache_config_hash": config_hash,
+        "source_digests": archive.digests,
+        "harness_sha256": inputs.ORIGINAL_HARNESS,
+        "archived_report_sha256": archive.archived_report_sha256,
+        "cache_config_hash": cache["config_hash"],
         "fit_day_rule": "strictly earlier UTC day",
         "away_haircut": AWAY_HAIRCUT,
         "source_map": sources,
@@ -170,8 +129,30 @@ def main():
             "Independent executable quotes, fees and contemporary team news are not supplied by this archive.",
         ],
     }
-    with args.output.open("x", encoding="utf-8") as stream:
-        stream.write(json.dumps(output, indent=2, sort_keys=True) + "\n")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path, nargs="?", help="legacy positional frozen archive directory")
+    parser.add_argument("output", type=Path, help="new JSON report (center inputs by default)")
+    parser.add_argument("--origin", type=Path, metavar="ARCHIVE", help="use the specified frozen local archive")
+    args = parser.parse_args(argv)
+    if args.archive is not None and args.origin is not None:
+        parser.error("supply the archive once, using --origin or the legacy positional argument")
+    origin = args.origin or args.archive
+    if origin is None:
+        try:
+            archive = inputs.center_inputs()
+        except OSError as exc:
+            raise RuntimeError("Cannot run the shared-history reader for the WP-P5 replay") from exc
+    else:
+        label = f"frozen+haircut_{round(AWAY_HAIRCUT * 100):03d}"
+        archive = inputs.origin_inputs(origin, replay.MIRROR, label, replay.EVAL_SEASONS)
+    body = (json.dumps(rescore(archive), indent=2, sort_keys=True) + "\n").encode()
+    if origin is None and sha256(body).hexdigest() != inputs.REFERENCE_SHA256:
+        raise ValueError("Recomputed WP-P5 report differs from the pinned center benchmark")
+    with args.output.open("xb") as stream:
+        stream.write(body)
 
 
 if __name__ == "__main__":

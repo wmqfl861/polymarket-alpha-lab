@@ -1,0 +1,683 @@
+{
+  "format": "alpha-basketball-history-completion-v1",
+  "verified_utc": "2026-12-02T15:56:14.225435+00:00",
+  "publication_scope": "Alpha-only historical archiving. No upstream collection, production collectors or operational records were modified. Protected and current-season bodies were not decoded. Receipt and address details stay in their existing controlled interfaces.",
+  "previous_baseline": {
+    "batch": 18,
+    "dataset": "alpha-repository-official-basketball",
+    "version": "20261201T234000Z-r3",
+    "manifest_sha256": "e6c70b195e6bbf95ce50f6ea3609fc88d0ac8c28ad84a895d09c65c351494840",
+    "individually_read_members": 14,
+    "bytes": 8729359,
+    "seasons": {
+      "EuroLeague": "2018/19–2024/25",
+      "EuroCup": "2018/19–2024/25"
+    },
+    "scored_after_warmup": {
+      "EuroLeague": 1868,
+      "EuroCup": 1128
+    },
+    "normal_replay_sha256": "de9410bfee742833dffef78358a46c361fbb8ad7b3e7906b03897d8ab5b03e4e"
+  },
+  "new_publications": [
+    {
+      "audience": "alpha",
+      "batch_id": 49,
+      "dataset_id": "alpha-europe-basketball-archived-seasons",
+      "files": 21,
+      "manifest_sha256": "ec2d53822f11a50283269c20343bb2eb7e2fa8f1ec11849723646150a531f33f",
+      "newly_sent_members": 21,
+      "original_bytes_staged": 4805366,
+      "original_wire_bytes_acknowledged": 228228,
+      "publisher": "polymarket-alpha-lab",
+      "source_bytes": 4805366,
+      "verified_utc": "2026-12-02T15:06:12.103998+00:00",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 50,
+      "dataset_id": "alpha-ncaa-archived-schedules",
+      "files": 5,
+      "manifest_sha256": "71854333cf29467cb90555bc24ff4246c2bfcd9a558ef7d1fe5fddd5a7db557d",
+      "newly_sent_members": 5,
+      "original_bytes_staged": 346710,
+      "original_wire_bytes_acknowledged": 344349,
+      "publisher": "polymarket-alpha-lab",
+      "source_bytes": 346710,
+      "verified_utc": "2026-12-02T15:06:44.341904+00:00",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 51,
+      "dataset_id": "alpha-lba-archived-edition-index",
+      "files": 5,
+      "manifest_sha256": "10a3fbf0a726c682f9ba2bb7d457b0bcaa50a1428d6ff247a6170d6d3d210cfa",
+      "newly_sent_members": 5,
+      "original_bytes_staged": 13499,
+      "original_wire_bytes_acknowledged": 1434,
+      "publisher": "polymarket-alpha-lab",
+      "source_bytes": 44312,
+      "verified_utc": "2026-12-02T15:10:36.186124+00:00",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 54,
+      "dataset_id": "alpha-acb-archived-season-index",
+      "files": 5,
+      "manifest_sha256": "7e7459a8b141a85b0a7eb348b65a10291ae3b1623ea0173d6b781cda3f45c0e9",
+      "newly_sent_members": 5,
+      "original_bytes_staged": 5135,
+      "original_wire_bytes_acknowledged": 1264,
+      "publisher": "polymarket-alpha-lab",
+      "source_bytes": 11891,
+      "verified_utc": "2026-12-02T15:17:09.571607+00:00",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 55,
+      "dataset_id": "alpha-basketball-archived-edition-directories",
+      "files": 6,
+      "manifest_sha256": "a7a73e490975c52136e1a93933f0eb2a8be485eac4d216f4d4463fbd07d6a887",
+      "newly_sent_members": 6,
+      "original_bytes_staged": 5255,
+      "original_wire_bytes_acknowledged": 1556,
+      "publisher": "polymarket-alpha-lab",
+      "source_bytes": 6461,
+      "verified_utc": "2026-12-02T15:23:48.021270+00:00",
+      "version": "20261202-eligible-seasons-r1"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 56,
+      "dataset_id": "alpha-basketball-working-copy-retention",
+      "files": 1,
+      "manifest_sha256": "1c2d77e2da7dc34136a432057317632ba29e31f98f92f3dee2ebab1d9fe51bf4",
+      "newly_sent_members": 1,
+      "original_bytes_staged": 40645,
+      "original_wire_bytes_acknowledged": 3551,
+      "publisher": "polymarket-alpha-lab",
+      "source_bytes": 40645,
+      "verified_utc": "2026-12-02T15:30:02.975072+00:00",
+      "version": "20261202-old-workcopies-r1"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 60,
+      "dataset_id": "alpha-kaggle-europe-club-basketball-results",
+      "files": 118,
+      "manifest_sha256": "2baeaaf5aeed990ade28bb6385609de184711da050fc265a663db6503c08454f",
+      "newly_sent_members": 118,
+      "original_bytes_staged": 3996481,
+      "original_wire_bytes_acknowledged": 510297,
+      "publisher": "polymarket-alpha-lab",
+      "source_bytes": 3996481,
+      "verified_utc": "2026-12-02T15:41:45.536491+00:00",
+      "version": "20261202-preholdout-prefix-r1"
+    },
+    {
+      "audience": "alpha",
+      "batch_id": 61,
+      "dataset_id": "alpha-kaggle-europe-club-basketball-price-history",
+      "files": 48,
+      "manifest_sha256": "6a2a2ff83df1ba67adf230df541a4f9160fafcb9f339ccf056239a94ece37b56",
+      "newly_sent_members": 48,
+      "original_bytes_staged": 88468898,
+      "original_wire_bytes_acknowledged": 10495504,
+      "publisher": "polymarket-alpha-lab",
+      "source_bytes": 88468898,
+      "verified_utc": "2026-12-02T15:48:27.434545+00:00",
+      "version": "20261202-preholdout-prefix-r1"
+    }
+  ],
+  "new_member_references": 209,
+  "new_reference_bytes": 97720764,
+  "new_source_body_bytes_actually_staged": 97681989,
+  "dedup_crosscheck": {
+    "checked_utc": "2026-12-02T15:52:14.122753+00:00",
+    "initial_visible_batches": 45,
+    "initial_manifest_references": 118539,
+    "final_visible_batches": 60,
+    "basketball_batches": [
+      49,
+      50,
+      51,
+      54,
+      55,
+      56,
+      60,
+      61
+    ],
+    "basketball_different_sha256_including_provenance": 200,
+    "extra_observed_other_batches": [
+      {
+        "batch_id": 47,
+        "dataset_id": "alpha-fotmob-historical-match-reports",
+        "version": "20261202-development-seasons-r1",
+        "manifest_sha256": "ff8fb2824997fc61b4d05a53c1737d087a1a7c37bb861fb483a22cbc76790daf",
+        "file_count": 834
+      },
+      {
+        "batch_id": 48,
+        "dataset_id": "alpha-fotmob-season-facts-index",
+        "version": "2025-2026-origin-calendar-r1",
+        "manifest_sha256": "acdb927e112f224bbba5850a31a7354e8ca988c45ae089c1de5d68cea1fa18f2",
+        "file_count": 7
+      },
+      {
+        "batch_id": 52,
+        "dataset_id": "alpha-international-football-results-by-year",
+        "version": "20261202-preholdout-r1",
+        "manifest_sha256": "9464315e93340c2a84209efd833b13ed7e6b26e4823c0ff2ef510a91bd7cc687",
+        "file_count": 154
+      },
+      {
+        "batch_id": 53,
+        "dataset_id": "alpha-espn-uefa-club-results",
+        "version": "2023-2026-completed-sweeps-r1",
+        "manifest_sha256": "bb478c4a1315317a419c1ada6c12774ba7c117e12e4c76444f8d2cd876b65bb1",
+        "file_count": 6
+      },
+      {
+        "batch_id": 57,
+        "dataset_id": "peer-football-source-receipts-s2",
+        "version": "source-778449c9b1e1b7159e00",
+        "manifest_sha256": "bc77ac2b9f08229691e2ad535a2f3558ef6be03a22564054ca527e34354cc1c6",
+        "file_count": 2
+      },
+      {
+        "batch_id": 58,
+        "dataset_id": "peer-nba-modern-attribution-s2",
+        "version": "source-adac20c8ef5fd2d5013b",
+        "manifest_sha256": "40eb3d7874cf46dbd7ae9cbca9d9a17b85cc411f063fcde9e723e4f05f0225dc",
+        "file_count": 3
+      },
+      {
+        "batch_id": 59,
+        "dataset_id": "alpha-espn-uefa-club-source-originals",
+        "version": "2023-2026-sweep-originals-r1",
+        "manifest_sha256": "93d5301f64fff50c69588a972c413aebe14bdb0768ae8d280a470ba1ffbf2c15",
+        "file_count": 4
+      }
+    ],
+    "exact_body_matches_in_other_visible_publications": []
+  },
+  "different_historic_source_files": {
+    "FIBA season archive, Jina text representation": {
+      "members": 7,
+      "rows_by_source_metric": {
+        "regular_season_finals": 922
+      }
+    },
+    "VTB official historical calendar via InfoBasket": {
+      "members": 7,
+      "rows_by_source_metric": {
+        "finals": 1459
+      }
+    },
+    "BetExplorer retained season results page, Jina text representation, partial page of results": {
+      "members": 5,
+      "rows_by_source_metric": {
+        "linked_scored_matches": 66
+      }
+    },
+    "VTB league API response, provider season-ending year 2025": {
+      "members": 1,
+      "rows_by_source_metric": {
+        "league_finals": 301
+      }
+    },
+    "locally retained schedule/score column projection in original archive encoding": {
+      "members": 2,
+      "rows_by_source_metric": {
+        "rows": 11947
+      }
+    },
+    "original archive metadata on complete upstream CSV; the retained local file is a column projection": {
+      "members": 2,
+      "rows_by_source_metric": {}
+    }
+  },
+  "existing_research_input_aliases_not_retransmitted": [
+    {
+      "local_alias": "FIBA-edition-208046.md",
+      "same_content_as": "bcl/fiba/FIBA-2019.md",
+      "sha256": "46159ebc49183fcc23f9ac891c3eec432c1f04b177adf129b16742c3502b6aff",
+      "separate_http_receipt": false
+    },
+    {
+      "local_alias": "fiba-old-2020.raw",
+      "same_content_as": "bcl/fiba/FIBA-2020.md",
+      "sha256": "35fd096f11e283201a76d52635e3bd43629db2d5b0b0d12f24a502bf0c6b88c1",
+      "separate_http_receipt": false
+    },
+    {
+      "local_alias": "FIBA-edition-208247.md",
+      "same_content_as": "bcl/fiba/FIBA-2021.md",
+      "sha256": "d0ddb8afc0595b908bd23b44e055504d2e06f8aaa6337e87e8911b65b211fc57",
+      "separate_http_receipt": false
+    },
+    {
+      "local_alias": "FIBA-edition-208407.md",
+      "same_content_as": "bcl/fiba/FIBA-2022.md",
+      "sha256": "2f5d3e29c3e89866885d91c7c1a583e01b442758db6879a8926e78b1f0735b17",
+      "separate_http_receipt": false
+    }
+  ],
+  "missing_betexplorer_pages": [
+    {
+      "local_name": "BCL-BE-2021.md",
+      "league": "Basketball Champions League",
+      "season": "2021/22",
+      "reason": "documented HTTP 429 response without match content",
+      "bytes": 243,
+      "sha256": "db8dcf026923901283e7ab1da2c96877db15b36800b220637f955a218ee89b67",
+      "source": "https://www.betexplorer.com/basketball/europe/champions-league-2021-2022/results/"
+    },
+    {
+      "local_name": "BCL-BE-2023.md",
+      "league": "Basketball Champions League",
+      "season": "2023/24",
+      "reason": "documented HTTP 429 response without match content",
+      "bytes": 389,
+      "sha256": "40963357f1ab978f45b4696ac52e60d0f68015317f7a62dae05b8d6ffd2f0310",
+      "source": "https://www.betexplorer.com/basketball/europe/champions-league-2023-2024/results/"
+    }
+  ],
+  "season_directories_only": {
+    "Italy LBA": {
+      "years": "1974/75–2024/25",
+      "seasons": 51,
+      "regular_season_edition_ids": 51,
+      "playoff_edition_ids": 31,
+      "real_receipts": 4
+    },
+    "Spain ACB": {
+      "years": "1983/84–2024/25",
+      "seasons": 42,
+      "real_receipts": 4
+    },
+    "Germany BBL": {
+      "years": "1966/67–2024/25",
+      "seasons": 59,
+      "real_receipts": 4
+    },
+    "VTB": {
+      "years": "2009/10–2024/25",
+      "seasons": 16,
+      "season_edition_metadata": true,
+      "raw_historical_result_seasons_covered": 7
+    }
+  },
+  "ncaa_2024_25_projections": {
+    "men": {
+      "distinct_events": 6299,
+      "status_final": 6292,
+      "upstream_bytes": 21970261
+    },
+    "women": {
+      "distinct_events": 5648,
+      "status_final": 5631,
+      "status_forfeit": 3,
+      "upstream_bytes": 15255348
+    },
+    "retained_columns": 17,
+    "original_upstream_full_http_csv_present_in_evidence": false,
+    "note": "Fully read retained local schedule projections, not full upstream CSVs or games of every season."
+  },
+  "kaggle_scores_season_and_dates": {
+    "EuroCup": {
+      "first_date": "2008-11-24",
+      "last_date": "2025-04-11",
+      "seasons": 17,
+      "rows": 3398
+    },
+    "EuroLeague": {
+      "first_date": "2008-01-02",
+      "last_date": "2025-05-25",
+      "seasons": 18,
+      "rows": 4530
+    },
+    "France Pro A": {
+      "first_date": "2008-01-04",
+      "last_date": "2025-06-24",
+      "seasons": 18,
+      "rows": 5131
+    },
+    "France Pro B": {
+      "first_date": "2016-01-09",
+      "last_date": "2025-06-14",
+      "seasons": 10,
+      "rows": 3094
+    },
+    "Germany BBL": {
+      "first_date": "2008-01-05",
+      "last_date": "2025-06-26",
+      "seasons": 18,
+      "rows": 5708
+    },
+    "Italy Serie A": {
+      "first_date": "2008-01-05",
+      "last_date": "2025-06-17",
+      "seasons": 18,
+      "rows": 4686
+    },
+    "Spain ACB": {
+      "first_date": "2008-01-05",
+      "last_date": "2025-06-25",
+      "seasons": 18,
+      "rows": 5621
+    }
+  },
+  "kaggle_results_center_reconstruction": {
+    "games.csv": {
+      "verified_source_prefix_sha256": "60fa00ad270c168265a5d5a71997878e2850bf962ae359de3e15b1dfb7fc74be",
+      "verified_source_prefix_bytes": 3896825,
+      "eligible_rows": 32168,
+      "stored_body_files": 117
+    }
+  },
+  "kaggle_price_center_reconstruction": {
+    "closing_odds.csv": {
+      "verified_source_prefix_sha256": "4987abeccf224168a97dbfb4433add989b6bf4b629c085a62871f905fcddc144",
+      "verified_source_prefix_bytes": 8877969,
+      "eligible_rows": 143949,
+      "stored_body_files": 10
+    },
+    "odds_history.csv": {
+      "verified_source_prefix_sha256": "9c66c67f30f01c9870057e479bfe27682758af20087f58d326763d93dc3ca4da",
+      "verified_source_prefix_bytes": 63491142,
+      "eligible_rows": 1038723,
+      "stored_body_files": 27
+    },
+    "odds_open_close.csv": {
+      "verified_source_prefix_sha256": "4cb3b2492e2df056f2c8ffa181799ddcee842d8fc14d66d53e12e9dd8afbe094",
+      "verified_source_prefix_bytes": 16063303,
+      "eligible_rows": 177369,
+      "stored_body_files": 10
+    },
+    "player_box_scores.csv": {
+      "eligible_rows": 0,
+      "first_unproved_id": 32169,
+      "stored_body_files": 0
+    },
+    "team_box_scores.csv": {
+      "eligible_rows": 0,
+      "first_unproved_id": 32169,
+      "stored_body_files": 0
+    }
+  },
+  "kaggle_prices_by_table": {
+    "closing_odds.csv": {
+      "rows": 143949,
+      "distinct_eligible_game_ids": 3001,
+      "identical_input_rows": 0,
+      "boundary": {
+        "source_csv_data_row_1_based": 143950,
+        "game_id": 32169,
+        "fields_decoded": [
+          "game_id"
+        ],
+        "bytes_emitted_from_boundary_record": 6
+      }
+    },
+    "odds_history.csv": {
+      "rows": 1038723,
+      "distinct_eligible_game_ids": 2995,
+      "identical_input_rows": 0,
+      "boundary": {
+        "source_csv_data_row_1_based": 1038724,
+        "game_id": 32169,
+        "fields_decoded": [
+          "game_id"
+        ],
+        "bytes_emitted_from_boundary_record": 6
+      }
+    },
+    "odds_open_close.csv": {
+      "rows": 177369,
+      "distinct_eligible_game_ids": 2947,
+      "identical_input_rows": 0,
+      "boundary": {
+        "source_csv_data_row_1_based": 177370,
+        "game_id": 32169,
+        "fields_decoded": [
+          "game_id"
+        ],
+        "bytes_emitted_from_boundary_record": 6
+      }
+    },
+    "player_box_scores.csv": {
+      "rows": 0,
+      "distinct_eligible_game_ids": 0,
+      "identical_input_rows": 0,
+      "boundary": {
+        "source_csv_data_row_1_based": 1,
+        "game_id": 32169,
+        "fields_decoded": [
+          "game_id"
+        ],
+        "bytes_emitted_from_boundary_record": 6
+      }
+    },
+    "team_box_scores.csv": {
+      "rows": 0,
+      "distinct_eligible_game_ids": 0,
+      "identical_input_rows": 0,
+      "boundary": {
+        "source_csv_data_row_1_based": 1,
+        "game_id": 32169,
+        "fields_decoded": [
+          "game_id"
+        ],
+        "bytes_emitted_from_boundary_record": 6
+      }
+    }
+  },
+  "kaggle_source_limits": {
+    "release_version": 3,
+    "license_label": "MIT",
+    "historical_source_actual_clock": null,
+    "first_protected_result_metadata": {
+      "source_csv_data_row_1_based": 32169,
+      "game_id": "32169",
+      "competition": "France Pro B",
+      "season": "2025-26",
+      "fields_decoded": [
+        "game_id",
+        "competition",
+        "season"
+      ],
+      "bytes_emitted_from_boundary_record": 27
+    },
+    "no_complete_league_season_claim_for_prefix": true,
+    "provider_dataset_full_record_count_including_other_seasons": 34644,
+    "tech_stats_first_id": 32169,
+    "future_suffix_has_not_been_examined": true,
+    "notes": "The frozen closing-odds and games prefixes agree between two ZIP encodings. The historical-price and open/close files have one retained authority. Quarter scores and market averages appear according to source coverage. Quote timestamps do not prove Alpha received or could execute those prices at that time."
+  },
+  "source_database_audit": {
+    "cutoff": "2026-12-02T15:00:06.126507+00:00",
+    "research_public_basketball_receipts": 9734,
+    "official_europe_receipts": 231,
+    "dated_espn_receipt_analysis": {
+      "mens-college-basketball": {
+        "scoreboard_distinct_bodies": 281,
+        "scoreboard_distinct_dated_event_ids": 810,
+        "summary_receipts": 4160,
+        "summary_distinct_event_ids": 93,
+        "summary_event_ids_matched_to_dated_scoreboard": 93,
+        "scoreboard_ids_with_multiple_observed_dates": 2,
+        "scoreboard_date_range_including_revisions": [
+          "2026-11-22",
+          "2026-12-07"
+        ],
+        "unlinked_distinct_summary_bodies": 0,
+        "known_summary_dates": {
+          "2026-11": 4160
+        },
+        "undated_summary_receipts": 0,
+        "old_summary_receipts": 0,
+        "first_derived_summary_game_date": "2026-11-28",
+        "last_derived_summary_game_date": "2026-11-30"
+      },
+      "womens-college-basketball": {
+        "scoreboard_distinct_bodies": 201,
+        "scoreboard_distinct_dated_event_ids": 800,
+        "summary_receipts": 4121,
+        "summary_distinct_event_ids": 92,
+        "summary_event_ids_matched_to_dated_scoreboard": 92,
+        "scoreboard_ids_with_multiple_observed_dates": 1,
+        "scoreboard_date_range_including_revisions": [
+          "2026-11-22",
+          "2026-12-07"
+        ],
+        "unlinked_distinct_summary_bodies": 0,
+        "known_summary_dates": {
+          "2026-11": 4121
+        },
+        "undated_summary_receipts": 0,
+        "old_summary_receipts": 0,
+        "first_derived_summary_game_date": "2026-11-28",
+        "last_derived_summary_game_date": "2026-11-29"
+      },
+      "nba": {
+        "scoreboard_distinct_bodies": 38,
+        "scoreboard_distinct_dated_event_ids": 95,
+        "summary_receipts": 591,
+        "summary_distinct_event_ids": 14,
+        "summary_event_ids_matched_to_dated_scoreboard": 14,
+        "scoreboard_ids_with_multiple_observed_dates": 0,
+        "scoreboard_date_range_including_revisions": [
+          "2026-11-22",
+          "2026-12-07"
+        ],
+        "unlinked_distinct_summary_bodies": 0,
+        "known_summary_dates": {
+          "2026-11": 591
+        },
+        "undated_summary_receipts": 0,
+        "old_summary_receipts": 0,
+        "first_derived_summary_game_date": "2026-11-28",
+        "last_derived_summary_game_date": "2026-11-30"
+      }
+    },
+    "runtime_tables": {
+      "basketball_daily_study": [
+        {
+          "league": "all",
+          "n": 11,
+          "earliest": "2026-11-22",
+          "latest": "2026-12-02"
+        }
+      ],
+      "basketball_forward_result": [
+        {
+          "league": "nba",
+          "n": 90,
+          "earliest": "2026-11-22",
+          "latest": "2026-11-29"
+        }
+      ],
+      "basketball_forward_snapshot": [
+        {
+          "league": "nba",
+          "n": 580,
+          "earliest": "2026-11-22",
+          "latest": "2026-11-29"
+        }
+      ],
+      "college_basketball_day": [
+        {
+          "league": "cbb",
+          "n": 10,
+          "earliest": "2026-11-21",
+          "latest": "2026-11-30"
+        },
+        {
+          "league": "cwbb",
+          "n": 10,
+          "earliest": "2026-11-21",
+          "latest": "2026-11-30"
+        }
+      ],
+      "college_basketball_forecast": [
+        {
+          "league": "cbb",
+          "n": 467,
+          "earliest": "2026-11-23",
+          "latest": "2026-12-05"
+        },
+        {
+          "league": "cwbb",
+          "n": 425,
+          "earliest": "2026-11-23",
+          "latest": "2026-12-05"
+        }
+      ]
+    },
+    "runtime_europe_final_cache": [
+      {
+        "league": "bkbbl",
+        "season_year": "2026",
+        "n": 16,
+        "first_game": "2026-11-14",
+        "last_game": "2026-11-22"
+      },
+      {
+        "league": "bkeurocup",
+        "season_year": "2026",
+        "n": 128,
+        "first_game": "2026-09-29",
+        "last_game": "2026-11-18"
+      },
+      {
+        "league": "bkvtb",
+        "season_year": "2026",
+        "n": 69,
+        "first_game": "2026-09-17",
+        "last_game": "2026-11-22"
+      },
+      {
+        "league": "euroleague",
+        "season_year": "2026",
+        "n": 140,
+        "first_game": "2026-09-24",
+        "last_game": "2026-11-25"
+      }
+    ],
+    "bbl_training": {
+      "season_start": 2026,
+      "rows": 29,
+      "first_game": "2026-10-23",
+      "last_game": "2026-11-14"
+    }
+  },
+  "remaining_gaps": {
+    "FIBA BCL": "The 7 registered 2018/19–2024/25 FIBA files were all verified. They establish regular-season results; the archive does not establish a complete historical playoff or qualifying inventory. Five partial BetExplorer season pages contain 66 linked results. Two other season pages were rate-limit responses.",
+    "VTB": "The 7 dated legacy InfoBasket calendars are all verified. The additional 2024/25 VTB API has 301 completed league games and one separate All-Star entry among its 319 raw records. The 16-entry old edition directory extends further than the retained result calendars; overlapping sources cannot be added as independent games.",
+    "Domestic leagues": "Kaggle carries the 7-league observed historical prefix. Italian, Spanish and German official selector catalogs are separate. French official archived responses are current landing pages or calendar probes; the prior registered operating study recorded HTTP 403 for complete current fixture data. No separate historical official French fixture-by-fixture old-season file was located.",
+    "EuroLeague/EuroCup": "All 14 pre-holdout official season files in the frozen set were verified separately. Kaggle is an independent results/odds provider; overlapping games should not be counted twice.",
+    "Other leagues": "Alpha NBA frozen mixtures and original peer NBA sources were outside this reread. WNBA and NBA Summer League had schedule discovery in the existing study, with no independently season-bound older result source observed in the specified repositories and source indexes."
+  },
+  "working_copy_recovery": {
+    "dataset": "alpha-basketball-working-copy-retention",
+    "batch": 56,
+    "manifest_sha256": "1c2d77e2da7dc34136a432057317632ba29e31f98f92f3dee2ebab1d9fe51bf4",
+    "old_working_copies_removed": 60,
+    "old_working_copies_logical_bytes": 25345685,
+    "old_working_copies_allocated_bytes": 25473024,
+    "transfer_stage_removed": 190,
+    "transfer_stage_logical_bytes": 97511801,
+    "transfer_stage_allocated_bytes": 97894400,
+    "temporary_price_readback_spool": {
+      "regular_files": 48,
+      "logical_bytes": 88468898,
+      "measured_allocated_bytes": 88571904
+    },
+    "note": "Short-lived OS temporary copies used for earlier readback were disposed automatically. Their actual disk blocks were not independently recorded and are excluded from the allocation totals."
+  }
+}

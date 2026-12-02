@@ -1,0 +1,69 @@
+{
+  "checked_utc": "2026-12-02T15:52:14.122753+00:00",
+  "initial_visible_batches": 45,
+  "initial_manifest_references": 118539,
+  "final_visible_batches": 60,
+  "basketball_batches": [
+    49,
+    50,
+    51,
+    54,
+    55,
+    56,
+    60,
+    61
+  ],
+  "basketball_different_sha256_including_provenance": 200,
+  "extra_observed_other_batches": [
+    {
+      "batch_id": 47,
+      "dataset_id": "alpha-fotmob-historical-match-reports",
+      "version": "20261202-development-seasons-r1",
+      "manifest_sha256": "ff8fb2824997fc61b4d05a53c1737d087a1a7c37bb861fb483a22cbc76790daf",
+      "file_count": 834
+    },
+    {
+      "batch_id": 48,
+      "dataset_id": "alpha-fotmob-season-facts-index",
+      "version": "2025-2026-origin-calendar-r1",
+      "manifest_sha256": "acdb927e112f224bbba5850a31a7354e8ca988c45ae089c1de5d68cea1fa18f2",
+      "file_count": 7
+    },
+    {
+      "batch_id": 52,
+      "dataset_id": "alpha-international-football-results-by-year",
+      "version": "20261202-preholdout-r1",
+      "manifest_sha256": "9464315e93340c2a84209efd833b13ed7e6b26e4823c0ff2ef510a91bd7cc687",
+      "file_count": 154
+    },
+    {
+      "batch_id": 53,
+      "dataset_id": "alpha-espn-uefa-club-results",
+      "version": "2023-2026-completed-sweeps-r1",
+      "manifest_sha256": "bb478c4a1315317a419c1ada6c12774ba7c117e12e4c76444f8d2cd876b65bb1",
+      "file_count": 6
+    },
+    {
+      "batch_id": 57,
+      "dataset_id": "peer-football-source-receipts-s2",
+      "version": "source-778449c9b1e1b7159e00",
+      "manifest_sha256": "bc77ac2b9f08229691e2ad535a2f3558ef6be03a22564054ca527e34354cc1c6",
+      "file_count": 2
+    },
+    {
+      "batch_id": 58,
+      "dataset_id": "peer-nba-modern-attribution-s2",
+      "version": "source-adac20c8ef5fd2d5013b",
+      "manifest_sha256": "40eb3d7874cf46dbd7ae9cbca9d9a17b85cc411f063fcde9e723e4f05f0225dc",
+      "file_count": 3
+    },
+    {
+      "batch_id": 59,
+      "dataset_id": "alpha-espn-uefa-club-source-originals",
+      "version": "2023-2026-sweep-originals-r1",
+      "manifest_sha256": "93d5301f64fff50c69588a972c413aebe14bdb0768ae8d280a470ba1ffbf2c15",
+      "file_count": 4
+    }
+  ],
+  "exact_body_matches_in_other_visible_publications": []
+}
