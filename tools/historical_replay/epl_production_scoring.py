@@ -234,6 +234,8 @@ def main(argv=None):
     mode.add_argument('--study', type=Path, help='Managed research checkout containing the original receipts')
     mode.add_argument('--summarize-rows', type=Path, help='Rebuild the tables from the published compressed rows')
     parser.add_argument('--output', type=Path, help='New directory for both replay artifacts')
+    parser.add_argument('--csv-source', choices=('center', 'study'), default='center',
+                        help='Origin of the five registered odds files when scoring (default: center)')
     args = parser.parse_args(argv)
     if args.summarize_rows:
         if args.output:
@@ -257,7 +259,7 @@ def main(argv=None):
                                   'available': sorted(payloads), 'scored': False}))
                 return 2
             sources = source_references(conn)
-            csv_seasons = csv_prices(conn)
+            csv_seasons = csv_prices(conn, reader=epl_scores.HistoryReader() if args.csv_source == 'center' else None)
     audit, targets = bind_seasons(payloads, csv_seasons)
     rows = replay_rows(audit, targets)
     publish(args.output, rows, sources, frozen)

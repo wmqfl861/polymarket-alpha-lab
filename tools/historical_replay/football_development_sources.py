@@ -47,7 +47,7 @@ def receipt_metadata(conn, digest):
     }
 
 
-def read_original(conn, entry):
+def read_original(conn, entry, *, central_body=None):
     meta = receipt_metadata(conn, entry["receipt_sha256"])
     # Old successful calendar receipts omit the length; the bound raw row includes it.
     if (meta["status"] != 200 or not meta["sha256"]
@@ -55,12 +55,17 @@ def read_original(conn, entry):
             or datetime.fromisoformat(meta["received_at"]) != datetime.fromisoformat(entry["received_at"])
             or meta["bytes"] not in (None, entry["bytes"])):
         raise ValueError("Research receipt does not match source manifest")
-    row = snapshots.read_snapshot(conn, entry["sha256"])
-    if row is None or row["byte_length"] != entry["bytes"] or len(row["content"]) != entry["bytes"]:
+    body = central_body
+    if body is None:
+        row = snapshots.read_snapshot(conn, entry["sha256"])
+        if row is None or row["byte_length"] != entry["bytes"]:
+            raise ValueError("Research source length mismatch")
+        body = row["content"]
+    if len(body) != entry["bytes"]:
         raise ValueError("Research source length mismatch")
-    if sha256(row["content"]).hexdigest() != entry["sha256"]:
+    if sha256(body).hexdigest() != entry["sha256"]:
         raise ValueError("Research source digest mismatch")
-    return row["content"], datetime.fromisoformat(meta["received_at"])
+    return body, datetime.fromisoformat(meta["received_at"])
 
 
 def _prior_receipt(conn, url):

@@ -25,26 +25,31 @@ CSV_NAMES = {
 }
 
 
-def csv_prices(conn):
+def csv_prices(conn, *, reader=None):
     manifest = json.loads((epl_scores.RESEARCH / "sources.json").read_bytes())
     if set(manifest) != set(epl_scores.SEASONS):
         raise ValueError("Five registered CSV seasons required")
+    central = epl_scores.central_season_bytes(reader, manifest) if reader is not None else None
     seasons = {}
     for code in epl_scores.SEASONS:
         source = manifest[code]
         if source['url'] != f'https://football-data.co.uk/mmz4281/{code}/E0.csv':
             raise ValueError(f"Unregistered EPL CSV URL for {code}")
         receipt = snapshots.read_snapshot(conn, source['receipt_sha256'])
-        raw = snapshots.read_snapshot(conn, source['sha256'])
+        if central is None:
+            raw = snapshots.read_snapshot(conn, source['sha256'])
+            body = raw['content'] if raw is not None else None
+        else:
+            body = central[code]
         expected = {k: v for k, v in source.items() if k != 'receipt_sha256'}
         if (not receipt or receipt['kind'] != 'epl_score_replay_csv_receipt' or receipt['source'] != source['url']
                 or sha256(receipt['content']).hexdigest() != source['receipt_sha256']
-                or json.loads(receipt['content']) != expected or not raw
-                or len(raw['content']) != source['bytes'] or sha256(raw['content']).hexdigest() != source['sha256']):
+                or json.loads(receipt['content']) != expected or body is None
+                or len(body) != source['bytes'] or sha256(body).hexdigest() != source['sha256']):
             raise ValueError(f"Original EPL CSV or receipt mismatch for {code}")
-        games = epl_scores.season_games(code, raw['content'])
+        games = epl_scores.season_games(code, body)
         originals = {(r['HomeTeam'].strip(), r['AwayTeam'].strip()): r for r in csv.DictReader(
-            StringIO(raw['content'].decode('utf-8-sig')))}
+            StringIO(body.decode('utf-8-sig')))}
         for game in games:
             row = originals[game['home'], game['away']]
             game['preclose'] = {kind: normalized(row, fields) for kind, fields in PRE_FIELDS.items()}

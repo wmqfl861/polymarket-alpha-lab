@@ -1,4 +1,4 @@
-"""Score existing fixed basketball models. Reads only local sports data and never calls an optimizer."""
+"""Replay official European basketball seasons, or reproduce the frozen local multi-league export."""
 
 from __future__ import annotations
 
@@ -16,16 +16,10 @@ from datetime import date, timedelta
 from pathlib import Path
 from statistics import fmean
 
-sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("runtime", type=Path, help="Restored runtime scripts directory")
-parser.add_argument("college_scores", type=Path)
-parser.add_argument("nov23_sources", type=Path)
-parser.add_argument("output", type=Path)
-args = parser.parse_args()
-RUNTIME = args.runtime.resolve()
+if not __package__:
+    sys.path.insert(0, str(ROOT))
 PUBLISHED = ROOT / "docs/paper-sim/research/sports-historical-20261128"
 SRC = ROOT / "docs/paper-sim/research/league-admission-20261119"
 EU = SRC / "europe-basketball"
@@ -35,7 +29,6 @@ TERMINAL = (
 )
 SNAP = PUBLISHED / "basketball-observations.json.gz"
 SCOPES = PUBLISHED / "basketball-contract-scopes.json"
-NOV23 = args.nov23_sources
 
 
 def digest(path):
@@ -48,13 +41,6 @@ PINS = {
     "basketball_nba_ratings_replay.py": "bd6ccb6973d95773bc23685ae81973ebabc262b3450285fad38379de3bbf6f87",
     "basketball_college.py": "15ac365fe02a9765f1ffa977d9c1f8a193ba167c99b82c40d254422ebe34eaa5",
 }
-for module, expected in PINS.items():
-    if digest(RUNTIME / module) != expected:
-        raise ValueError("Restored runtime research module mismatch: " + module)
-sys.path[0:0] = [str(RUNTIME), str(EU)]
-college = importlib.import_module("basketball_college")
-models = importlib.import_module("basketball_models")
-nbaproof = importlib.import_module("basketball_nba_ratings_replay")
 
 
 def csv_rows(path):
@@ -133,7 +119,7 @@ def market_scores(rows):
     }
 
 
-def european(snapshot):
+def european(snapshot, models):
     if importlib.util.find_spec("requests") is None:
         sys.path.append("/usr/lib/python3/dist-packages")
     spec = importlib.util.spec_from_file_location(
@@ -263,7 +249,7 @@ def european(snapshot):
     }
 
 
-def ncaa(snapshot):
+def ncaa(snapshot, models, college):
     assert digest(college.FROZEN_SCORES) == college.FROZEN_SHA256
     assets = college._frozen_scores()
     for league, seasons in college.SOURCES.items():
@@ -357,7 +343,7 @@ def ncaa(snapshot):
     return result
 
 
-def nba(snapshot):
+def nba(snapshot, models, nbaproof, nov23_sources):
     archived = csv_rows(NBA / "predictions.csv")
     report = {}
     report["historical_fixed_models"] = [
@@ -445,8 +431,8 @@ def nba(snapshot):
             for (kind, scope), count in sorted(counts.items())
         )
     report["rolling_price_archive_scopes"] = rolling_evidence
-    if NOV23.is_file():
-        raw = json.loads(gzip.decompress(NOV23.read_bytes()))
+    if nov23_sources.is_file():
+        raw = json.loads(gzip.decompress(nov23_sources.read_bytes()))
         records = [
             x["raw"]
             for x in raw["raw_contracts"].values()
@@ -523,13 +509,21 @@ def nba(snapshot):
     return report
 
 
-def main():
+def full_replay(runtime, college_scores, nov23_sources, dest):
+    runtime = runtime.resolve()
+    for module, expected in PINS.items():
+        if digest(runtime / module) != expected:
+            raise ValueError("Restored runtime research module mismatch: " + module)
+    sys.path[0:0] = [str(runtime), str(EU)]
+    college = importlib.import_module("basketball_college")
+    models = importlib.import_module("basketball_models")
+    nbaproof = importlib.import_module("basketball_nba_ratings_replay")
     if (
-        digest(NOV23)
+        digest(nov23_sources)
         != "663f0995c88297ef7046b7958520dc735425e5fcd4d2b93e0e27164514607116"
     ):
         raise ValueError("November 23 source digest mismatch")
-    college.FROZEN_SCORES = args.college_scores
+    college.FROZEN_SCORES = college_scores
     snap = json.loads(gzip.decompress(SNAP.read_bytes()))
     scope_proof = json.loads(SCOPES.read_bytes())
     assert all(
@@ -542,12 +536,11 @@ def main():
         "snapshot_read_at": snap["read_at"],
         "basketball_cache_as_of": snap["nba_cache"]["research_report"]["observed_at"],
         "basketball_forward": snap["forward_status"],
-        "nba": nba(snap),
-        "ncaa": ncaa(snap),
-        "europe": european(snap),
+        "nba": nba(snap, models, nbaproof, nov23_sources),
+        "ncaa": ncaa(snap, models, college),
+        "europe": european(snap, models),
     }
     doc["nba"]["pregame_scope_audit"] = scope_proof
-    dest = args.output
     with dest.open("x", encoding="utf-8") as stream:
         stream.write(
             json.dumps(
@@ -560,5 +553,30 @@ def main():
     print(f"{digest(dest)}  basketball.json")
 
 
+def main(argv=None):
+    from tools.historical_replay import basketball_official, registered_strategy_inputs
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("paths", type=Path, nargs="+",
+                        help="Output file, or four legacy paths: runtime, college scores, November source and output")
+    automatic = object()
+    registered_strategy_inputs.add_source(parser, automatic)
+    args = parser.parse_args(argv)
+    if len(args.paths) == 4:
+        if args.center_publication is automatic or args.center_publication is None:
+            return full_replay(*args.paths)
+        parser.error("The four-path export requires the original archives")
+    if len(args.paths) != 1:
+        parser.error("Specify one output for the European baseline or four paths for the full original export")
+    publication = basketball_official.PUBLICATION if args.center_publication is automatic else args.center_publication
+    document = basketball_official.replay(publication)
+    dest, = args.paths
+    with dest.open("x", encoding="utf-8") as stream:
+        json.dump(document, stream, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False)
+        stream.write("\n")
+    print(f"{digest(dest)}  {dest.name}")
+
+
 if __name__ == "__main__":
+    sys.dont_write_bytecode = True
     main()

@@ -16,6 +16,10 @@ dev = [
 postgres = [
   "psycopg[binary]>=3.2",
 ]
+historical-replay = [
+  "numpy>=1.26",
+  "requests>=2.31",
+]
 
 [project.scripts]
 polymarket-alpha-lab = "polymarket_alpha_lab.cli:main"

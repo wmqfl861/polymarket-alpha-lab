@@ -8,8 +8,13 @@ import sys
 from datetime import datetime
 from hashlib import sha256
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[2]
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+from tools.historical_replay import registered_strategy_inputs
+
 PUBLISHED = ROOT / "docs/paper-sim/research/sports-historical-20261128"
 EXPORTS = {
     "domestic": ("football-seven-domestic-replay.json.gz", "read_at_utc"),
@@ -28,9 +33,21 @@ def main():
     parser.add_argument(
         "--book-dir", type=Path, help="Five sealed closing-price CSVs for totals"
     )
+    registered_strategy_inputs.add_source(parser)
     args = parser.parse_args()
     if args.group == "totals" and args.book_dir is None:
         parser.error("totals needs --book-dir")
+    if args.group in ("domestic", "totals"):
+        with TemporaryDirectory() as temporary:
+            comparison = Path(temporary) / "comparison-inputs.json.gz"
+            comparison.write_bytes(registered_strategy_inputs.load("seven", args.center_publication))
+            return replay(args, comparison)
+    if args.center_publication not in (None, registered_strategy_inputs.PUBLICATION):
+        parser.error("--center-publication applies to the domestic and totals comparison input")
+    return replay(args)
+
+
+def replay(args, comparison=None):
     sys.path.insert(0, str(args.runtime.resolve()))
     module = importlib.import_module("football_" + args.group)
     # The portable runtime release carries only its own files. Its registered
@@ -38,14 +55,17 @@ def main():
     archive = ROOT / "docs/paper-sim/research/league-admission-20261119"
     if args.group in ("domestic", "totals"):
         module.study.PROJECT = ROOT
-        module.study.totals.ARCHIVE = (
-            archive / "europe-football/comparison-inputs.json.gz"
-        )
+        module.study.totals.ARCHIVE = comparison or (archive / "europe-football/comparison-inputs.json.gz")
     elif args.group == "registered":
         module.study.ARCHIVE = archive / "new-soccer"
 
     file, time_field = EXPORTS[args.group]
-    reference = (PUBLISHED / file).read_bytes()
+    if comparison is not None and args.group == "domestic":
+        checksums = {name: digest for digest, name in
+                     (line.split(maxsplit=1) for line in (PUBLISHED / "MANIFEST.sha256").read_text().splitlines())}
+        reference = registered_strategy_inputs.registered_file(PUBLISHED / file, checksums[file], args.center_publication)
+    else:
+        reference = (PUBLISHED / file).read_bytes()
     previous = json.loads(
         gzip.decompress(reference) if file.endswith(".gz") else reference
     )

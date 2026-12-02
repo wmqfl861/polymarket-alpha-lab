@@ -77,30 +77,34 @@ def fair_handicap(home, away, line):
     return win / (win+lose)
 
 
-def measure(study, directory):
+def measure(study, directory, *, reader=None):
     manifest = json.loads((epl_scores.RESEARCH/"sources.json").read_bytes())
+    if reader is not None:
+        originals = epl_scores.central_season_bytes(reader, manifest)
+    else:
+        with closing(connect_managed(study)) as conn, conn.transaction():
+            conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+            originals = {season: snapshots.read_snapshot(conn, source["sha256"])["content"]
+                         for season, source in manifest.items()}
     rows, excluded = [], {}
-    with closing(connect_managed(study)) as conn:
-        conn.read_only = True
-        for season, src in sorted(manifest.items()):
-            with conn.transaction():
-                raw = snapshots.read_snapshot(conn,src["sha256"])["content"]
-            if len(raw) != src["bytes"] or sha256(raw).hexdigest() != src["sha256"]:
-                raise ValueError("Sealed CSV mismatch")
-            for g in csv.DictReader(StringIO(raw.decode("utf-8-sig"))):
-                winner = normalized(g, epl_scores.FIELDS["winner"])
-                total = normalized(g, epl_scores.FIELDS["over_2_5"])
-                ah = normalized(g, ("AvgCAHH","AvgCAHA"))
-                if not (winner and total and ah and g.get("AHCh")):
-                    excluded[season] = excluded.get(season,0)+1
-                    continue
-                home, away = intensities(winner,total[0])
-                line = float(g["AHCh"])
-                probability = fair_handicap(home,away,line)
-                rows.append({"season":season,"date":g["Date"],"home":g["HomeTeam"],"away":g["AwayTeam"],
-                             "line_home":line,"winner":winner,"over_2_5":total[0],"home_xg":home,"away_xg":away,
-                             "fair_home":probability,"market_home":ah[0],"difference":probability-ah[0],
-                             "raw_sha256":src["sha256"]})
+    for season, src in sorted(manifest.items()):
+        raw = originals[season]
+        if len(raw) != src["bytes"] or sha256(raw).hexdigest() != src["sha256"]:
+            raise ValueError("Sealed CSV mismatch")
+        for g in csv.DictReader(StringIO(raw.decode("utf-8-sig"))):
+            winner = normalized(g, epl_scores.FIELDS["winner"])
+            total = normalized(g, epl_scores.FIELDS["over_2_5"])
+            ah = normalized(g, ("AvgCAHH","AvgCAHA"))
+            if not (winner and total and ah and g.get("AHCh")):
+                excluded[season] = excluded.get(season,0)+1
+                continue
+            home, away = intensities(winner,total[0])
+            line = float(g["AHCh"])
+            probability = fair_handicap(home,away,line)
+            rows.append({"season":season,"date":g["Date"],"home":g["HomeTeam"],"away":g["AwayTeam"],
+                         "line_home":line,"winner":winner,"over_2_5":total[0],"home_xg":home,"away_xg":away,
+                         "fair_home":probability,"market_home":ah[0],"difference":probability-ah[0],
+                         "raw_sha256":src["sha256"]})
     differences = sorted(r["difference"] for r in rows)
     compressed = gzip.compress(json.dumps(rows,sort_keys=True,separators=(",",":")).encode(),mtime=0)
     (directory/"handicap-rows.json.gz").write_bytes(compressed)
@@ -113,7 +117,9 @@ def measure(study, directory):
 
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--study",type=Path,required=True)
+    origin=parser.add_mutually_exclusive_group()
+    origin.add_argument("--study",type=Path,help="read registered originals in the project research database")
+    origin.add_argument("--center",action="store_true",help="read the pinned center CSVs (default)")
     parser.add_argument("--output",type=Path,required=True)
     options=parser.parse_args()
-    measure(options.study,options.output)
+    measure(options.study,options.output,reader=None if options.study else epl_scores.HistoryReader())

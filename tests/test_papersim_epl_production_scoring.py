@@ -181,7 +181,7 @@ def test_bound_csv_bytes_keep_preclose_close_separate_and_are_checked(tmp_path, 
                          4, 4, 2, 4, 2, 2, 4, 4, 2, 4])
     body = buf.getvalue().encode()
     source = {'url': 'https://football-data.co.uk/mmz4281/2122/E0.csv',
-              'bytes': len(body), 'sha256': sha256(body).hexdigest()}
+              'bytes': len(body), 'sha256': sha256(body).hexdigest(), 'received_at': '2026-12-01T09:21:41+00:00'}
     receipt = json.dumps(source).encode()
     receipt_hash = sha256(receipt).hexdigest()
     (tmp_path / 'sources.json').write_text(json.dumps({'2122': {**source, 'receipt_sha256': receipt_hash}}))
@@ -195,6 +195,22 @@ def test_bound_csv_bytes_keep_preclose_close_separate_and_are_checked(tmp_path, 
     assert first['kickoff'] == '2021-08-14T11:30:00+00:00'
     assert first['preclose'] == {'winner': [.25, .25, .5], 'over_2_5': [1/3, 2/3]}
     assert first['close'] == {'winner': [.5, .25, .25], 'over_2_5': [2/3, 1/3]}
+    class Center:
+        def manifest(self, *pin):
+            return {'files': [{'path': '2122/E0.csv', 'receipt_id': 'research/' + receipt_hash,
+                               'bytes': len(body), 'sha256': source['sha256'], 'publisher_received_at': source['received_at']}]}
+
+        def read(self, _manifest, selected):
+            assert [r['path'] for r in selected] == ['2122/E0.csv']
+            return {'2122/E0.csv': body}
+
+    del snapshots[source['sha256']]
+    assert inputs.csv_prices(None, reader=Center())[2021] == [first, *others]
+    snapshots[receipt_hash]['kind'] = 'wrong_acquisition_kind'
+    with pytest.raises(ValueError, match='receipt mismatch'):
+        inputs.csv_prices(None, reader=Center())
+    snapshots[receipt_hash]['kind'] = 'epl_score_replay_csv_receipt'
+    snapshots[source['sha256']] = {}
     snapshots[source['sha256']]['content'] = body[:-2]
     with pytest.raises(ValueError, match='receipt mismatch'):
         inputs.csv_prices(None)

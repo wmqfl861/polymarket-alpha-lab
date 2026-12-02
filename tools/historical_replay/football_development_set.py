@@ -15,6 +15,7 @@ import sys
 from polymarket_alpha_lab.papersim.store_psycopg import connect_managed
 from tools.analysis import sports_market_benchmarks as benchmarks
 from tools.historical_replay import football_development_sources as sources
+from tools.historical_replay import epl_scores
 from tools.historical_replay import new_five
 from tools.historical_replay.football_opponent_backtest import encoded
 from tools.historical_replay.football_opponent_inputs import export_league_games
@@ -128,7 +129,7 @@ def extract_league(league, originals, *, updated_names=False):
     return {"warmup": prior, "development": current}, coverage
 
 
-def extract(root, *, updated_names=False):
+def extract(root, *, updated_names=False, reader=None, leagues=None):
     source_bytes = (sources.REGISTER / "sources.json").read_bytes()
     manifest = json.loads(source_bytes)
     existing = sources.previous_sources()
@@ -138,15 +139,28 @@ def extract(root, *, updated_names=False):
         raise ValueError("Development manifest differs from registered identities")
     if any(manifest["csv-" + code]["url"] != url for code, url in sources.URLS.items()):
         raise ValueError("Development odds point to an unregistered file")
+    requested = set(new_five.LEAGUES if leagues is None else leagues)
+    if not requested or not requested.issubset(new_five.LEAGUES):
+        raise ValueError("Unknown or empty development league selection")
+    selected = [league for league in new_five.LEAGUES if league in requested]
+    if reader is not None and "nor" in selected:
+        raise ValueError("The registered Norway CSV also contains the held-out season and is absent from this "
+                         "center publication. Select the permitted leagues with --league por --league scop "
+                         "--league bel1 --league tur, or score the published development corpus with strategy_tables.")
+    needed = {"csv-" + new_five._CODES[league] for league in selected}
+    csv_entries = {key: manifest[key] for key in sorted(needed)}
+    central = epl_scores.central_season_bytes(reader, csv_entries) if reader is not None else {}
+    needed.update(new_five.calendar_name(league, season) for league in selected for season in sources.seasons(league))
     with closing(connect_managed(root)) as conn, conn.transaction():
         conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-        originals = {key: sources.read_original(conn, entry) for key, entry in manifest.items()}
-    leagues, coverage = {}, {}
-    for league in new_five.LEAGUES:
-        leagues[league], coverage[league] = extract_league(league, originals, updated_names=updated_names)
-    document = {"schema": "opt15-development-v2" if updated_names else "opt15-development-v1",
-                "source_manifest_sha256": sha256(source_bytes).hexdigest(),
-                "leagues": leagues}
+        originals = {key: sources.read_original(conn, manifest[key], central_body=central.get(key)) for key in sorted(needed)}
+    parts, coverage = {}, {}
+    for league in selected:
+        parts[league], coverage[league] = extract_league(league, originals, updated_names=updated_names)
+    schema = "opt15-development-v2" if updated_names else "opt15-development-v1"
+    if requested != set(new_five.LEAGUES):
+        schema += "-subset"
+    document = {"schema": schema, "source_manifest_sha256": sha256(source_bytes).hexdigest(), "leagues": parts}
     return document, coverage
 
 
@@ -163,13 +177,17 @@ if __name__ == "__main__":
     p.add_argument("research_checkout", type=Path)
     p.add_argument("--corpus", type=Path, help="Write the reproducible portable development extract")
     p.add_argument("--updated-names", action="store_true", help="Use the four preregistered development-season aliases")
+    p.add_argument("--csv-source", choices=("center", "study"), help="Read replay odds files from the center (default) or origin")
+    p.add_argument("--league", action="append", choices=new_five.LEAGUES,
+                   help="Rebuild only the named development league(s); partial corpora receive a separate schema")
     args = p.parse_args()
     if args.action == "source-register":
-        if args.corpus or args.updated_names:
-            p.error("--corpus and --updated-names are only valid for replay")
+        if args.corpus or args.updated_names or args.csv_source or args.league:
+            p.error("--corpus, --updated-names, --csv-source and --league are only valid for replay")
         sys.stdout.buffer.write(encoded(sources.collect(args.research_checkout)))
     else:
-        data, report = extract(args.research_checkout, updated_names=args.updated_names)
+        reader = None if args.csv_source == "study" else epl_scores.HistoryReader()
+        data, report = extract(args.research_checkout, updated_names=args.updated_names, reader=reader, leagues=args.league)
         compressed = packed(data)
         if args.corpus:
             args.corpus.write_bytes(compressed)

@@ -10,12 +10,10 @@ from pathlib import Path
 from polymarket_alpha_lab.papersim import strategy_diagnostics as stats
 from tools.analysis.sports_market_benchmarks import power_probabilities
 from tools.historical_replay import football_opponent_ratings as opponent
+from tools.historical_replay import registered_strategy_inputs
 
 
-RESEARCH = Path(__file__).resolve().parents[2] / "docs/paper-sim/research"
-INPUTS = {"epl": "epl-history-20261201/predictions.json.gz",
-          "seven": "league-admission-20261119/europe-football/comparison-inputs.json.gz",
-          "development": "recheck-20261201/opt15-development-v2.json.gz"}
+INPUTS = registered_strategy_inputs.INPUTS
 
 
 def observation(game, family, market, model, prices, raw, key):
@@ -73,8 +71,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cohort", choices=INPUTS)
     parser.add_argument("--output", type=Path, required=True)
+    registered_strategy_inputs.add_source(parser)
     args = parser.parse_args()
-    packed = (RESEARCH / INPUTS[args.cohort]).read_bytes()
+    packed = registered_strategy_inputs.load(args.cohort, args.center_publication)
     source = json.loads(gzip.decompress(packed))
     rows = list({"epl": epl, "seven": seven, "development": development}[args.cohort](source))
     report = {"source": INPUTS[args.cohort], "source_sha256": sha256(packed).hexdigest(), "families": {}}

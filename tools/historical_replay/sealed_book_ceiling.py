@@ -184,7 +184,7 @@ def save_json(path, value):
     path.write_text(json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n")
 
 
-def report(study, output):
+def report(study, output, *, study_originals=sources.archive.Originals):
     benchmark_bytes = (RESEARCH/"full-review-20261201"/"handicap-ceiling.json").read_bytes()
     benchmark = json.loads(benchmark_bytes)
     if benchmark["registration"] != REGISTRATION or not 0 <= benchmark["absolute_error_90"] < 1:
@@ -192,7 +192,7 @@ def report(study, output):
     margin = benchmark["absolute_error_90"]
     with closing(store_psycopg.connect_managed(study)) as conn:
         conn.read_only = True
-        originals = sources.archive.Originals(conn)
+        originals = study_originals(conn)
         docs, excluded = sources.window_documents(conn)
         results = sources.study_results(conn, originals, docs)
         with closing(store_psycopg.connect_sports_paper_peer(read_only=True)) as peer:
@@ -254,5 +254,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--study", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--study-books", choices=("origin", "center"), default="origin")
     args = parser.parse_args()
-    report(args.study, args.output)
+    if args.study_books == "center":
+        from tools.historical_replay.book_history_inputs import StudyPolymarketOriginals
+        report(args.study, args.output, study_originals=StudyPolymarketOriginals)
+    else:
+        report(args.study, args.output)

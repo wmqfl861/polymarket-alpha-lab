@@ -399,7 +399,7 @@ def read_prototype(root):
                      "resolutions_sha256":digest(LEDGER/"resolutions.csv")}
 
 
-def operating_marks(conn, position, entry):
+def operating_marks(conn, position, entry, *, load_runtime_books=True):
     key_fields = ("fixture_key", "fixture_revision", "market_id", "outcome", "kickoff")
     params = tuple(position[k] for k in key_fields)
     contract = conn.execute("""
@@ -444,6 +444,8 @@ def operating_marks(conn, position, entry):
                    received=raw["received"], source=table, key=raw["model_version"]+"/"+utc(raw["observed_at"]),
                    sha=sha256(canonical(original)).hexdigest(), extra={"digest_type":"canonical_joined_row"})
 
+    if not load_runtime_books:
+        return
     count = 0
     for row in conn.execute("""
         SELECT response_sha256, raw_body, first_received_at FROM football_notify.paper_book_response
@@ -454,11 +456,13 @@ def operating_marks(conn, position, entry):
         if sha256(raw).hexdigest() != row["response_sha256"]:
             raise ValueError("Operating original body digest mismatch")
         count += 1
-        if entry["token"].encode() not in raw:
-            continue
-        obj = json.loads(raw)
-        raw_batch(entry, obj, row["first_received_at"], "paper_book_response", row["response_sha256"])
+        runtime_mark(entry, raw, row["first_received_at"], row["response_sha256"])
     entry["operating_raw_batches_checked"] = count
+
+
+def runtime_mark(entry, raw, received_at, digest):
+    if entry["token"].encode() in raw:
+        raw_batch(entry, json.loads(raw), received_at, "paper_book_response", digest)
 
 
 def raw_batch(entry, obj, received, source, body_sha, receipt_sha=None):
@@ -475,8 +479,8 @@ def raw_batch(entry, obj, received, source, body_sha, receipt_sha=None):
            source=source, key=entry["token"], sha=body_sha, extra=extra)
 
 
-def study_marks(conn, entries):
-    originals = Originals(conn)
+def study_marks(conn, entries, originals=None):
+    originals = originals or Originals(conn)
     for entry in entries:
         refs = originals.references(
             "fetched_at > %s AND fetched_at < %s AND fetched_at <= %s AND "
@@ -492,12 +496,13 @@ def study_marks(conn, entries):
             ids = [item["token_id"] for item in request["body"]]
             if len(set(ids)) != len(ids) or entry["token"] not in ids:
                 raise ValueError("Ambiguous research book request")
-            raw_batch(entry, originals.body(ref["sha256"]), ref["received_at"], "study_book_response",
+            _, body = originals.response(ref)
+            raw_batch(entry, body, ref["received_at"], "study_book_response",
                       ref["sha256"], ref["receipt_sha256"])
         entry["study_bound_batches_checked"] = checked
 
 
-def read_operating(study):
+def read_operating(study, *, runtime_books=None, study_originals=Originals):
     entries = []
     with connect_sports_paper_peer(read_only=True) as conn, conn.transaction():
         conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
@@ -513,15 +518,17 @@ def read_operating(study):
                  "opened_at":utc(p["opened_at"]), "kickoff":utc(p["kickoff"]), "entry_price":str(p["price"]),
                  "fixture_revision":p["fixture_revision"], "entry_source_sha256":sha256(canonical(dict(p))).hexdigest(),
                  "delayed_pre_entry_captures":0, "_marks":[]}
-            operating_marks(conn, p, e)
+            operating_marks(conn, p, e, load_runtime_books=runtime_books is None)
             entries.append(e)
+    if runtime_books is not None:
+        runtime_books.fill(entries, END, runtime_mark)
     if len({e["entry_key_sha256"] for e in entries}) != len(entries):
         raise ValueError("Duplicate operating entry primary key")
     with closing(connect_managed(study)) as conn:
         conn.read_only = True
         with conn.transaction():
             conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-            study_marks(conn, entries)
+            study_marks(conn, entries, study_originals(conn))
     return entries
 
 
@@ -562,9 +569,14 @@ def main():
     parser.add_argument("--prototype-archive", required=True, type=Path)
     parser.add_argument("--study", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--runtime-books", choices=("origin", "center"), default="origin")
+    parser.add_argument("--study-books", choices=("origin", "center"), default="origin")
     args = parser.parse_args()
+    from tools.historical_replay.book_history_inputs import RuntimeBooks, StudyPolymarketOriginals
+
     frozen, inventory = read_prototype(args.prototype_archive)
-    operating = read_operating(args.study)
+    operating = read_operating(args.study, runtime_books=RuntimeBooks() if args.runtime_books == "center" else None,
+                               study_originals=StudyPolymarketOriginals if args.study_books == "center" else Originals)
     summary = {"as_of_utc":utc(END), "registration":"afb28e2c0a09836a8b812bd7feb34bbe6b20d018",
                "frozen_prototype":summarize(frozen), "cny_small_stake":summarize(operating),
                "prototype_source_inventory":inventory, "unit":"closing midpoint minus booked purchase price per share"}
