@@ -1,0 +1,153 @@
+{
+  "batch_id": 62,
+  "dataset_id": "alpha-betexplorer-registered-football-seasons",
+  "evidence_files": {
+    "catalog.json": {
+      "bytes": 634,
+      "sha256": "f91622abdeff3ca687f1e0920ba98d40de309bb074b32bc11e56df6264bc3a96"
+    },
+    "center-write-receipt.json": {
+      "bytes": 318,
+      "sha256": "beefe9b9c57bf777e275ac8a14e727b8901fc2e2a58e2c1f811ef8b0ed4284b6"
+    },
+    "handoff.json": {
+      "bytes": 9030,
+      "sha256": "2fe79bcc1ba372292be40861a14b015e318c1ef22fa2c9482416dab4d3173717"
+    },
+    "ordinary-readback.json": {
+      "bytes": 235,
+      "sha256": "82c185e72a4efa1bc1d86c824701c8f78d5fd6b1ba8680d0ad06edd3e5b7ba6e"
+    },
+    "runtime-check.json": {
+      "bytes": 4780,
+      "sha256": "f907ab842596b654a098ae24f11a603c15ea89d4c05f68f0789463674bf70a1a"
+    },
+    "staged.json": {
+      "bytes": 6360,
+      "sha256": "373e37ebc49bbdef04968cc2ca0aa33b071a264dda400b5b43bd62eca90cb6d1"
+    },
+    "training-cli-receipt.json": {
+      "bytes": 2956,
+      "sha256": "945e2d95f173bd0f4969d1974ca23839767b1a916ca89c1aa54fd21a705dd032"
+    },
+    "verified-center-pins.json": {
+      "bytes": 11369,
+      "sha256": "046b578f05f481c2f225920f7235af00c2d0cafc00bfedb16c51be0a8ebbefa9"
+    }
+  },
+  "format": "alpha-registered-football-training-audit-v1",
+  "manifest_sha256": "e91c79e41cce43d9188751d5b7cf6d82048cc6193b3976372dbc1aa47cabeab6",
+  "new_publication": {
+    "all_five_training_identities_matched": true,
+    "audience": "alpha",
+    "bytes": 1195188,
+    "files": 16,
+    "newly_sent_members": 16,
+    "ordinary_member_or_byte_mismatches": 0,
+    "ordinary_public_visible": false,
+    "web_page_content_in_center": false
+  },
+  "previous_center": {
+    "equal_digest_and_length_references": 0,
+    "manifest_members_checked": 119045,
+    "ordinary_project_versions_checked": 48,
+    "prior_registered_runtime_cache_row_reference": [
+      {
+        "dataset_id": "alpha-runtime-sports-records",
+        "manifest_sha256": "00b786493b8e644e8b1de2c48a67de48f790793db8a119879f57512529f720dc",
+        "version": "20261201T234000Z"
+      }
+    ]
+  },
+  "replay": {
+    "commit": "64f04bac421753b3bbd389de11a486b56ec897c8",
+    "explicit_original_flag": "--origin",
+    "full_registered_dependencies": [
+      "research/1 cache",
+      "football_learning_study model report",
+      "registered forward market inputs",
+      "existing frozen report and post-split archive"
+    ],
+    "full_registered_replay_requires_source_database": true,
+    "full_registered_report_run_this_round": false,
+    "full_report_scores_verified_this_round": false,
+    "historical_clocks_distinguishable_from_original_request_receipt": true,
+    "local_regression_checks_passed": 15,
+    "maintained_entry": "python -m tools.historical_replay.football registered",
+    "training_only_flag": "--training-only",
+    "training_only_requires_source_database": false,
+    "training_only_verified_matches": 3967
+  },
+  "runtime_check": {
+    "bound_complete_old_season_keys_examined": 14,
+    "bound_complete_old_season_keys_present": 0,
+    "current_relation_count": 34,
+    "new_related_tables": [],
+    "new_relation_count": 0,
+    "prior_relation_count": 34,
+    "project_adoption_ledger_verified": true,
+    "read_only": true,
+    "study_reports_dated_before_holdout": 0,
+    "untargeted_result_bodies_opened": 0
+  },
+  "source": "BetExplorer original registered study",
+  "source_scope": {
+    "competitions": {
+      "aseanc": {
+        "holdout_exclusive": "2026-01-01",
+        "registered_training_sha256": "305c28578e2000e28ff0c333be4227c4d6ace66c151b722e8590062f6b9baf67",
+        "rows": 48,
+        "tuning": 18,
+        "warmup": 30
+      },
+      "bra": {
+        "holdout_exclusive": "2026-01-01",
+        "registered_training_sha256": "2dc1c3c8c8f7ff4ea4419a0d65c2325b3d85673344f67e20d1fbc7f7ac853c49",
+        "rows": 1520,
+        "tuning": 760,
+        "warmup": 760
+      },
+      "col2": {
+        "holdout_exclusive": "2026-01-01",
+        "registered_training_sha256": "5ec93a7b518bcbdfddaef4413638cd3dbba23f99affc36668031c65f4e7a173f",
+        "rows": 908,
+        "tuning": 303,
+        "warmup": 605
+      },
+      "uru1": {
+        "holdout_exclusive": "2026-01-01",
+        "registered_training_sha256": "11fe5ca643adef459ca424fdca83bdd333e4e00af7b246c0b2410ed860f1a1f2",
+        "rows": 887,
+        "tuning": 296,
+        "warmup": 591
+      },
+      "uzb1": {
+        "holdout_exclusive": "2026-01-01",
+        "registered_training_sha256": "db1ca3f817f27177d19a369785ad56b73a72f24a4262b0078d2a6177a9a3f007",
+        "rows": 604,
+        "tuning": 240,
+        "warmup": 364
+      }
+    },
+    "complete_season_matches": 3949,
+    "complete_training_seasons": 14,
+    "full_season_source_response_bytes": 7566806,
+    "holdout_start": "2026-01-01",
+    "origin_files_removed": 0,
+    "origin_full_season_cache_bytes": 1412282,
+    "origin_full_season_cache_objects_retained": 39,
+    "original_reception_clock": null,
+    "partially_covered_season": {
+      "competition": "aseanc",
+      "coverage": "registered pre-holdout prefix",
+      "matches": 18,
+      "season": "2025-2026"
+    },
+    "registered_prefix_first_record": 1,
+    "registered_prefix_last_byte_exclusive": 18847,
+    "registered_prefix_last_record": 48,
+    "total_matches": 3967
+  },
+  "verified_at_utc": "2026-12-02T16:24:57.040323+00:00",
+  "version": "20261202-preholdout-r1"
+}
