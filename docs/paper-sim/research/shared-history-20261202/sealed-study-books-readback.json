@@ -1,0 +1,820 @@
+{
+  "detailed_receipt_end_utc": "2026-12-02T02:10:38.865457+00:00",
+  "detailed_receipt_start_utc": "2026-12-02T02:09:19.619707+00:00",
+  "first_success_end_utc": "2026-12-02T02:06:46.551120+00:00",
+  "first_success_start_utc": "2026-12-02T02:05:34.558870+00:00",
+  "format": "shared-history-sealed-study-books-readback-v1",
+  "full_command_comparisons": {
+    "entry_closing_replay": {
+      "cny_entries": 11,
+      "compared_with_published": {
+        "entry-closing-rows.json.gz": {
+          "identical": true,
+          "sha256": "ed27776c33b14a5d0000b6aac2dbb6a2d39d63ae7407b23fa085ab856514e0eb",
+          "size": 18632
+        },
+        "entry-closing-summary.json": {
+          "identical": true,
+          "sha256": "8abb640742899fe4b2a5635458f6086c90c5da621fb6568d9ad41334e65b31ad",
+          "size": 1477
+        }
+      },
+      "default_book_sources": {
+        "research_polymarket_batch": 27,
+        "runtime_orderbooks_batch": 19
+      },
+      "ended_utc": "2026-12-02T02:17:29.708448+00:00",
+      "entrypoint": "tools.historical_replay.entry_closing_marks",
+      "exit": 0,
+      "origin_reads": "Original prototype files, operating paper ledger, independent observations, calendar and receipt indexes in read-only transactions.",
+      "prototype_entries": 71,
+      "started_utc": "2026-12-02T02:14:05.857003+00:00"
+    },
+    "reference_directory": "docs/paper-sim/research/full-review-20261201",
+    "study_window_replay": {
+      "completed_attempt": {
+        "compared_with_published": {
+          "book-ceiling.json": {
+            "identical": true,
+            "sha256": "9fb7e9c24542740eaacfd9da5938e6aed72b65b9cbac6d84a3d4b3d18d3b5f28",
+            "size": 9109
+          },
+          "book-production-tables.json": {
+            "identical": true,
+            "sha256": "9df239a2f5fb6cb7a845de3d1a213e075dc5bbb86c3613b9a2266da39e9e0cb8",
+            "size": 10514
+          },
+          "book-windows.json.gz": {
+            "identical": true,
+            "sha256": "9e12b06fff511b2522a9f7c571666cfb2d05e90422f26a4e208077d4fd6813ca",
+            "size": 60421
+          }
+        },
+        "ended_utc": "2026-12-02T02:22:59.624838+00:00",
+        "exit": 0,
+        "read_change": "Batch-prefetch the original window references and original body digests from the same fixed publication, then perform the existing request, digest and time checks.",
+        "started_utc": "2026-12-02T02:21:37.423091+00:00"
+      },
+      "default_book_sources": {
+        "research_polymarket_batch": 27
+      },
+      "entrypoint": "tools.historical_replay.sealed_book_ceiling",
+      "first_attempt": {
+        "detail": "The project-bound center read command exited nonzero during a Gamma receipt read. The redacted first trace retained the operation and exception class. The numeric child exit and a more specific transport cause were not retained.",
+        "error_class": "RuntimeError from HistoryReader.request(read)",
+        "exit": 1,
+        "failed_in": "sports_focus_archive.operating_contracts -> StudyPolymarketOriginals.receipt -> HistoryReader.read",
+        "result_files_produced": 0,
+        "started_utc": "2026-12-02T02:14:05.866892+00:00"
+      },
+      "origin_reads": "Original study schedule and receipt indexes, calendars, results and operating forecasts in read-only transactions."
+    }
+  },
+  "gamma": [
+    {
+      "body_bytes": 146428,
+      "receipt_bytes": 676,
+      "receipt_sha256": "206e9596fadbaa121e067441ec57bcc834d20472482aab765d88df751c4d73b9",
+      "received_at": "2026-11-30T15:14:14.096101+00:00",
+      "sha256": "3c2c934eba9df4114de7ee944df0c633e10a8d7ceff620d6af0491400634b665"
+    },
+    {
+      "body_bytes": 22995,
+      "receipt_bytes": 492,
+      "receipt_sha256": "21e9b1136d879da10aaa33482e01a6eb8414ac6b400802f429d413537703b7fa",
+      "received_at": "2026-11-30T18:42:10.580561+00:00",
+      "sha256": "89bf7659eacdb3a64cc0e4ad6638741102ebc27df2ed8aeee24afa44f9e5defc"
+    },
+    {
+      "body_bytes": 148358,
+      "receipt_bytes": 676,
+      "receipt_sha256": "25a2b10e2076c6bd9166c232b68bb1c1c36b18f108d59af88b8b9971781a316c",
+      "received_at": "2026-11-30T17:30:11.733398+00:00",
+      "sha256": "0f59486013585a34b9af783a521d08734867b0a02d82b9a2d82734d4a1f8ec0a"
+    },
+    {
+      "body_bytes": 330520,
+      "receipt_bytes": 492,
+      "receipt_sha256": "264e728c509b5c139560abaab5b43b6418bd4186ff5109109a6049a2d03de554",
+      "received_at": "2026-11-30T16:39:13.466651+00:00",
+      "sha256": "440b075d2ea02a64afd0f89cf8ca5b599d0eb32c118305c0d9864e6b85079a47"
+    },
+    {
+      "body_bytes": 23259,
+      "receipt_bytes": 492,
+      "receipt_sha256": "32bd15fe7ef15ddc623b8e72281e059000c88ee43ff7987746bdd9a132712d3e",
+      "received_at": "2026-11-30T19:30:10.311766+00:00",
+      "sha256": "138a5cd162a691d93c12a5763f3645d3f3fbd05dd7399c5bffc4701fc112f9c7"
+    },
+    {
+      "body_bytes": 146586,
+      "receipt_bytes": 676,
+      "receipt_sha256": "46a5830ccb3be8a74ae735c6cfdb4102a9e249ea416e8a6387a0880c5b089548",
+      "received_at": "2026-11-30T15:57:12.977429+00:00",
+      "sha256": "34a51934796369d03fb6dd5b247dd4d9b0bdad096c857b6b4b6d42d995d9bc3b"
+    },
+    {
+      "body_bytes": 331233,
+      "receipt_bytes": 492,
+      "receipt_sha256": "4af8f16babdb98e06018408e71cb1df7d3bbd479c979b5cba201459f8b6addbe",
+      "received_at": "2026-11-30T17:00:11.209328+00:00",
+      "sha256": "c8a6f644560aae655910b40d63cb1dbdd8c822f3df0848b795f4bf4923f6cade"
+    },
+    {
+      "body_bytes": 22960,
+      "receipt_bytes": 492,
+      "receipt_sha256": "564216a9713e3e41196c2337b80405a056176f5a2141e39f5103527a6a0bab38",
+      "received_at": "2026-11-30T16:39:12.247605+00:00",
+      "sha256": "acf2a1121e1d0a29437a7abfd8584440b1b551d1dc16086494afe0ddd1ced759"
+    },
+    {
+      "body_bytes": 51026,
+      "receipt_bytes": 679,
+      "receipt_sha256": "5935b5bca6ed84c65e3d940d0ed92ab0a2e6e2da673f1b48f4c4d0f421e34830",
+      "received_at": "2026-11-30T15:57:11.957256+00:00",
+      "sha256": "26e73f0fd61045e716b299a2ea19b040aacdd3091178b3e0efb9dae4dd771065"
+    },
+    {
+      "body_bytes": 149514,
+      "receipt_bytes": 676,
+      "receipt_sha256": "5b4baa97b3af931b487a4ebf86313890fc0594682f701ba531236f108f4759a1",
+      "received_at": "2026-11-30T19:33:11.937938+00:00",
+      "sha256": "d9e03033943bed65ed3899ff69b0316a017236413d76a41111c0d630e4c80675"
+    },
+    {
+      "body_bytes": 52161,
+      "receipt_bytes": 679,
+      "receipt_sha256": "5c08b74d1ac766579d8b9c2bd8a306e3f596159edb49503192581176e773cc4d",
+      "received_at": "2026-11-30T19:45:11.319152+00:00",
+      "sha256": "9a34564a280820bb261334feb1348067781e6a3e290745f12ac62659a06acd33"
+    },
+    {
+      "body_bytes": 331601,
+      "receipt_bytes": 492,
+      "receipt_sha256": "5d0de000a0d0c47262d1bb1840c63e915027f95791b8af483cafc87d5f7fbbf5",
+      "received_at": "2026-11-30T19:42:11.733011+00:00",
+      "sha256": "c55c905f0825988f4d6500dc3b92caf82b3ef2d4d0d947ed3b045e1de0eec4fc"
+    },
+    {
+      "body_bytes": 23071,
+      "receipt_bytes": 492,
+      "receipt_sha256": "6d12c2be7baec9c17d0f855132650b4d0ca0d8f816875d0f77c16fe1487e98ae",
+      "received_at": "2026-11-30T17:27:10.748448+00:00",
+      "sha256": "5c484898054ce5305e6c0b256847cd53dab8e593b67f100600284687bafedb43"
+    },
+    {
+      "body_bytes": 146704,
+      "receipt_bytes": 676,
+      "receipt_sha256": "7754b28ef0b73b7ac8618bf02392ed6a7ea857d9e1cdb5718a77f6f2c569daac",
+      "received_at": "2026-11-30T15:30:12.029473+00:00",
+      "sha256": "764b27a11c36169f9455d073c85fd74986c8140f95305437ed54c4094724eed6"
+    },
+    {
+      "body_bytes": 148193,
+      "receipt_bytes": 676,
+      "receipt_sha256": "7b219d520c9572e3591d3c9b84d882a25b6928cb8416638a03d4d699b7e71ebe",
+      "received_at": "2026-11-30T17:14:12.182220+00:00",
+      "sha256": "086ccac902e93c244722319062681edf4b75bca41cbb30c52c3b8320aef4d6ce"
+    },
+    {
+      "body_bytes": 148282,
+      "receipt_bytes": 676,
+      "receipt_sha256": "81938ccd5a10cb5b12a538e193ec0c1fadcad86b3747cc571551a48df1470659",
+      "received_at": "2026-11-30T17:57:12.209916+00:00",
+      "sha256": "59b57dbd0a326a9e2cf0c4416412646688f000184c141223635f8fce00bcdf81"
+    },
+    {
+      "body_bytes": 23189,
+      "receipt_bytes": 492,
+      "receipt_sha256": "85c02d1637a11be44a3a8fbfe0387b2311f1f75249782c64ac0d6cb13ba4193f",
+      "received_at": "2026-11-30T19:57:10.332319+00:00",
+      "sha256": "b903465ff2d6d02b752a004621497c8af05a8e196a8b436017c5097e00a74f49"
+    },
+    {
+      "body_bytes": 332368,
+      "receipt_bytes": 492,
+      "receipt_sha256": "866d5ddea149178b74e9052faddfcf512f2bb12172008e7d43c14e75700f7253",
+      "received_at": "2026-11-30T17:27:11.823875+00:00",
+      "sha256": "62de9804ced036d14b5d449b82d60ec017ff940139d06116f6c65f7185ebffea"
+    },
+    {
+      "body_bytes": 51898,
+      "receipt_bytes": 679,
+      "receipt_sha256": "882d13e02d6fdf16f0b93bd5b2a967f5cb4642168508cd72435c0da6deff1d59",
+      "received_at": "2026-11-30T19:23:10.914609+00:00",
+      "sha256": "ab7af37f806efcffdb1c41967db4ea6a9465ab38436800851d511b45a50f6683"
+    },
+    {
+      "body_bytes": 75670,
+      "receipt_bytes": 676,
+      "receipt_sha256": "8abbab4b490a7ea180c318d6b4897d89e78d87e146b8b93decfea433c5e863ed",
+      "received_at": "2026-11-30T17:57:11.850468+00:00",
+      "sha256": "a55d20485f0e8d5e13b6884f2f36313080230ce98b8f815557d6972fe266e2b1"
+    },
+    {
+      "body_bytes": 51345,
+      "receipt_bytes": 679,
+      "receipt_sha256": "8e72c6f896d746ed9fcad71b88dc463a650e63461d1eeb9a52631479929500b1",
+      "received_at": "2026-11-30T17:57:11.226185+00:00",
+      "sha256": "d61b09c42082e7514a9254a969c5f5ad20bbf1e449426f818dc0f3e2998e3b65"
+    },
+    {
+      "body_bytes": 75667,
+      "receipt_bytes": 676,
+      "receipt_sha256": "92509bae6dbe9ec1acf8ac4e9082c40fd4e95b43962c7da5c39f7140a3acf525",
+      "received_at": "2026-11-30T17:30:11.885609+00:00",
+      "sha256": "8bc1ba7fc2748001a4fd8785c00c2a9b19ce300ea331ca8c3f15d2f9d042bffe"
+    },
+    {
+      "body_bytes": 51280,
+      "receipt_bytes": 679,
+      "receipt_sha256": "92608734cd8f3f5955c02faca5646f2543590b8126fa453fd5ac2482f46f63e1",
+      "received_at": "2026-11-30T17:14:11.128492+00:00",
+      "sha256": "ecc54604c33ca846b317db3653776f11907b344a6cc0cac9b33bdecc43a13d2e"
+    },
+    {
+      "body_bytes": 332841,
+      "receipt_bytes": 492,
+      "receipt_sha256": "aeb54ebe80fed6640bf9e885721f6289a07b34a066dcc20eb082f3628642e123",
+      "received_at": "2026-11-30T19:30:11.394038+00:00",
+      "sha256": "ba80cefc044e4e0dbc75b570d19bba9457cfa322fdd9a99764cebb01665dba4f"
+    },
+    {
+      "body_bytes": 50940,
+      "receipt_bytes": 679,
+      "receipt_sha256": "b3401a41a19f292a8109db139ff26b5df5e679311d25f310204999ad47a2e397",
+      "received_at": "2026-11-30T15:14:11.963388+00:00",
+      "sha256": "1197840b8ffa91ff177ebdc12c9c6698285856521a91f10f3eea52434a14e7d4"
+    },
+    {
+      "body_bytes": 330482,
+      "receipt_bytes": 492,
+      "receipt_sha256": "b82c0eef1d5b747500d513ccb5b32ba5a09f2f6d90c97973c28ef9f34cbfb0d2",
+      "received_at": "2026-11-30T18:42:11.642650+00:00",
+      "sha256": "a2760fc7459078a5eeabe49e29f1990fc611964a32c1e576f95e4fb8eb53d2bb"
+    },
+    {
+      "body_bytes": 51935,
+      "receipt_bytes": 679,
+      "receipt_sha256": "b8e6574ae938e7f682ab3f870cc1dda4a29c05a9e5f219fc5f3e7afb040893c5",
+      "received_at": "2026-11-30T19:33:10.926238+00:00",
+      "sha256": "72bb6992b32884beff49dd5e83555c842072f2a5cb0808681626d7fae9b154f2"
+    },
+    {
+      "body_bytes": 332668,
+      "receipt_bytes": 492,
+      "receipt_sha256": "bac1d2f00b637f62d9e98aa7a28e5f2c47652f8b68596f4cbdf5438f81f56c77",
+      "received_at": "2026-11-30T19:06:12.780418+00:00",
+      "sha256": "2f626aa721c78bde29f75046edbd1b6a6f2ef57a2c7f58029c45d2b7713761fc"
+    },
+    {
+      "body_bytes": 51344,
+      "receipt_bytes": 679,
+      "receipt_sha256": "bc749f195ecf0fae724332e5ba63789f93f8b0c2f77c264f7ff8b4dd43cebcb6",
+      "received_at": "2026-11-30T17:30:10.723225+00:00",
+      "sha256": "ed716d9d5f776344725c431f13afdb6848f56a244b812e04aaaadf97a693fe09"
+    },
+    {
+      "body_bytes": 26181,
+      "receipt_bytes": 679,
+      "receipt_sha256": "bcb60dfb8803d8b7227c3cecf0e5e9bb3e732132951e4225c9f94d13ecb30bbd",
+      "received_at": "2026-11-30T17:57:11.023628+00:00",
+      "sha256": "063f2cb7335a84cce2c033bfdaa1dcfb627f0a15a5f1ac1d6119d08f1e1db1c7"
+    },
+    {
+      "body_bytes": 330623,
+      "receipt_bytes": 492,
+      "receipt_sha256": "be4916ca0dc326a10bef9d3b8fdc06a67153ab3405435ccc78a23822e61a279f",
+      "received_at": "2026-11-30T19:15:11.422480+00:00",
+      "sha256": "47bf17427a6950dfdeef6421b0cb2a5f46f3f6913d804815b5841ecc012c6ec2"
+    },
+    {
+      "body_bytes": 23045,
+      "receipt_bytes": 492,
+      "receipt_sha256": "bfb8694077df579879fdf47a49931f0931264adb5d54af0dfa184deaa599fe60",
+      "received_at": "2026-11-30T19:15:10.345178+00:00",
+      "sha256": "f2739d335ead5cd20cd9e006ac9942b66c812dd2ef772f4de24773ccc6c48905"
+    },
+    {
+      "body_bytes": 150623,
+      "receipt_bytes": 676,
+      "receipt_sha256": "c8d2fc3a03f0451c4a456ddb964b365650506621a4eec4c02c2ab91af1f7bc8c",
+      "received_at": "2026-11-30T20:12:12.266347+00:00",
+      "sha256": "8225ffa1fd5fed16b51a9395c22eb90a22ec08d92fa834aa82ee475a4dbe0617"
+    },
+    {
+      "body_bytes": 150003,
+      "receipt_bytes": 676,
+      "receipt_sha256": "ca74acb77d0f0f19a696afe2c00d3e550cd9f0608b8474a0de85e330f208dcd4",
+      "received_at": "2026-11-30T19:45:12.383820+00:00",
+      "sha256": "5e9daff2a31f8145a54986ab214d353c3ad851b05eb1cc8d438f84c4a1aafb92"
+    },
+    {
+      "body_bytes": 50993,
+      "receipt_bytes": 679,
+      "receipt_sha256": "cca977dc7c52d37ac0e5fb11c67360d661050f7868a3efbb2e0a9b14751274a0",
+      "received_at": "2026-11-30T15:30:10.360845+00:00",
+      "sha256": "527a8d8679aa8758e84d5ad76a3f4e1c29e703f5cc8b2a85fec3d0748b501dc0"
+    },
+    {
+      "body_bytes": 22982,
+      "receipt_bytes": 492,
+      "receipt_sha256": "d0c227ecb220799720e1dae45ce842148b5ff1cacc80693f5266d3315b0998a8",
+      "received_at": "2026-11-30T19:42:10.658364+00:00",
+      "sha256": "69230e66f0b8ab9d6dbca84d1650b21537e9275e69be175158a6f00fd1178d22"
+    },
+    {
+      "body_bytes": 23246,
+      "receipt_bytes": 492,
+      "receipt_sha256": "d74b3eb5dd2384cfe1571b9c89e7553f4ed06cbc4b5b5ffc09d3efa215cc9606",
+      "received_at": "2026-11-30T19:06:11.438950+00:00",
+      "sha256": "3f6d8b2585d17c608f4a1cd49b6515ba36546aef46d523d49aad60ab889dad1e"
+    },
+    {
+      "body_bytes": 149501,
+      "receipt_bytes": 676,
+      "receipt_sha256": "d9e2dada530245b5f37e1509da49186c439914ae43f9106ef8b3a36ea5cc68a2",
+      "received_at": "2026-11-30T19:23:11.968698+00:00",
+      "sha256": "d56a7ef8ae72a9ad5b86418ab43a3f80bd6fc8f497a2b1754f6c4c3f22217e7e"
+    },
+    {
+      "body_bytes": 75728,
+      "receipt_bytes": 676,
+      "receipt_sha256": "de22836887aec9c3aa99c9c54efcf2b336419ee5aa813dadcb72120511b20a8d",
+      "received_at": "2026-11-30T17:09:11.723562+00:00",
+      "sha256": "fad2ed40a4e59ece8bae8f21dce960bd7ac83513354126c1e5383f18560315c4"
+    },
+    {
+      "body_bytes": 333860,
+      "receipt_bytes": 492,
+      "receipt_sha256": "e2f8a03921334ec90e67ad2b9273422c9d9e3022e8f708ccf3501933f73543bd",
+      "received_at": "2026-11-30T19:57:11.485128+00:00",
+      "sha256": "7dfeea2cddbb95cb1aad1649d1aa7a9a18ce34b6d7cfa0c6e2c151af416a03ab"
+    },
+    {
+      "body_bytes": 26213,
+      "receipt_bytes": 679,
+      "receipt_sha256": "f2fe345843ea32ccc9c1fec7a7438b496ebab126675ee7306c670039e6880f37",
+      "received_at": "2026-11-30T17:30:11.092405+00:00",
+      "sha256": "e2353578af57ab2ab4debe096040fa574d1a7cdc99d016b0ea952be308e29ac3"
+    },
+    {
+      "body_bytes": 23019,
+      "receipt_bytes": 492,
+      "receipt_sha256": "f52b791c4046e9757b2234299b3ab8c3185ddf123576e78bb405cad6ffdfcead",
+      "received_at": "2026-11-30T17:00:10.151631+00:00",
+      "sha256": "0cb90f8f094665e5bff24c4d6124263364485c53acec0e9bd65c370f27ca6088"
+    },
+    {
+      "body_bytes": 26280,
+      "receipt_bytes": 679,
+      "receipt_sha256": "f86beeabcd1fa0f66bc54566a7e167d90fe73561a00c8df664a79095e47ce07d",
+      "received_at": "2026-11-30T17:09:10.846941+00:00",
+      "sha256": "fa248f90269f7ec9e1316db3c9d9c9f66a9636aeebe830d60bc8cd5a7ada6d05"
+    },
+    {
+      "body_bytes": 52213,
+      "receipt_bytes": 679,
+      "receipt_sha256": "f94773d747433e2adf2dfe55856dd71bbae1f61485e81e74a0e169162fdda8db",
+      "received_at": "2026-11-30T20:12:11.274159+00:00",
+      "sha256": "d9b64fef64d6b84e84ef692b501572c64fdf0eb714309aaaff625955d24be3eb"
+    }
+  ],
+  "project": "polymarket-alpha-lab",
+  "publication": {
+    "batch_id": 27,
+    "dataset_id": "alpha-research-polymarket",
+    "file_count": 42449,
+    "manifest_sha256": "d5186f69224415b5dedeff79dad33e15c3eb9d6ce5fa43181b6faf95a1d652a9",
+    "published_at": "2026-12-02T10:05:31.393685+08:00",
+    "version": "20261201T234000Z-r2"
+  },
+  "purpose": "Read-only comparison of the source acquisitions for the registered OPT-17c and OPT-19b windows.",
+  "reader_commit": "59e97064",
+  "reference": {
+    "file": "docs/paper-sim/research/full-review-20261201/book-windows.json.gz",
+    "sha256": "9e12b06fff511b2522a9f7c571666cfb2d05e90422f26a4e208077d4fd6813ca"
+  },
+  "selection_table_sha256_format": "UTF-8 compact JSON array sorted by member path. Each row contains path, original byte SHA-256, and publisher_received_at in that order.",
+  "source_comparison": "Each selected receipt and body was compared byte-for-byte with its source archive. Source receipt and body SHA-256, their acquisition time and the specific request-to-response mapping were checked.",
+  "totals": {
+    "bytes": 6851539,
+    "distinct_receipt_and_body_members": 136,
+    "fixtures": 8,
+    "returned_requested_contract_books": 570,
+    "sealed_windows": 24,
+    "selected_member_table_sha256": "50a0c3e2b7be53e2419c7c8833946d6fd7d4e5be7bc2c6464575d36b54936e97",
+    "unique_gamma_receipts": 44
+  },
+  "transport": "Alpha project read-only command, pinned manifest and member reads",
+  "windows": [
+    {
+      "body_bytes": 111730,
+      "body_sha256": "74a9c07a99bda0c0c59a89df201b13f25220813965ad3127731d858987bd29d4",
+      "fixture_id": "5868145",
+      "gamma_receipt_sha256": [
+        "bac1d2f00b637f62d9e98aa7a28e5f2c47652f8b68596f4cbdf5438f81f56c77",
+        "d74b3eb5dd2384cfe1571b9c89e7553f4ed06cbc4b5b5ffc09d3efa215cc9606"
+      ],
+      "kickoff_utc": "2026-11-30T20:00:00+00:00",
+      "league": "lal",
+      "receipt_bytes": 5130,
+      "receipt_sha256": "209f0d065890c69bf33ca82eb7388e45b07488d88eedf116fa4a9132c405ba7c",
+      "received_at": "2026-11-30T19:06:13.335627+00:00",
+      "returned_requested_contract_books": 50,
+      "slot": "lineup",
+      "source_window_sha256": "f10a06e02860dbd284f32f0a319b85dc7ed5fffd977cd4300766a6ba7a62a3a3"
+    },
+    {
+      "body_bytes": 117698,
+      "body_sha256": "cc53168e109fad4deb0da96f1a2410ac5e68f736e1cb5a5497736daec82776cf",
+      "fixture_id": "5868145",
+      "gamma_receipt_sha256": [
+        "32bd15fe7ef15ddc623b8e72281e059000c88ee43ff7987746bdd9a132712d3e",
+        "aeb54ebe80fed6640bf9e885721f6289a07b34a066dcc20eb082f3628642e123"
+      ],
+      "kickoff_utc": "2026-11-30T20:00:00+00:00",
+      "league": "lal",
+      "receipt_bytes": 5130,
+      "receipt_sha256": "f0ffb79669bf6124b241cda9cdeccae9d215b81802b474014fb81d187f840055",
+      "received_at": "2026-11-30T19:30:11.873041+00:00",
+      "returned_requested_contract_books": 50,
+      "slot": "forward",
+      "source_window_sha256": "97197325d7309354cabe7e6566d4865e1172c0d2e973e7c1ac8aa1100a69e042"
+    },
+    {
+      "body_bytes": 108578,
+      "body_sha256": "c7574dc2008f1c205d1fc2041ac79fbe0e6e7b300d95fb4f21387005c7d24e78",
+      "fixture_id": "5868145",
+      "gamma_receipt_sha256": [
+        "85c02d1637a11be44a3a8fbfe0387b2311f1f75249782c64ac0d6cb13ba4193f",
+        "e2f8a03921334ec90e67ad2b9273422c9d9e3022e8f708ccf3501933f73543bd"
+      ],
+      "kickoff_utc": "2026-11-30T20:00:00+00:00",
+      "league": "lal",
+      "receipt_bytes": 5130,
+      "receipt_sha256": "1fae43399801027241bbb5fca3f083afb6691d77e3c8d48f9c19a61c6554364c",
+      "received_at": "2026-11-30T19:57:11.983469+00:00",
+      "returned_requested_contract_books": 50,
+      "slot": "closing",
+      "source_window_sha256": "f10872b26b3bd18fe241cf9db277388f61bc7c0f2ddbe75645ed1d45a1cae8a3"
+    },
+    {
+      "body_bytes": 18501,
+      "body_sha256": "64961c22f87ad7ff568de49a6a2467625987bf552bf1b22f65f2b146a003bb82",
+      "fixture_id": "5105064",
+      "gamma_receipt_sha256": [
+        "de22836887aec9c3aa99c9c54efcf2b336419ee5aa813dadcb72120511b20a8d",
+        "f86beeabcd1fa0f66bc54566a7e167d90fe73561a00c8df664a79095e47ce07d"
+      ],
+      "kickoff_utc": "2026-11-30T18:00:00+00:00",
+      "league": "nor",
+      "receipt_bytes": 1221,
+      "receipt_sha256": "48952995b3a8da5ac72e520b90bf73dc608aaf5c0e8cf720c6a3b2d17f978fef",
+      "received_at": "2026-11-30T17:09:12.150697+00:00",
+      "returned_requested_contract_books": 8,
+      "slot": "lineup",
+      "source_window_sha256": "508a9baaa02a50d8357d29553546be97a6968a3b9b84b6fd84e4085cc3a6c5c1"
+    },
+    {
+      "body_bytes": 18689,
+      "body_sha256": "dcfb4e2f8e726d97accf34b3200cf7b39beb99fa26c018492d472f075c57a23c",
+      "fixture_id": "5105064",
+      "gamma_receipt_sha256": [
+        "92509bae6dbe9ec1acf8ac4e9082c40fd4e95b43962c7da5c39f7140a3acf525",
+        "f2fe345843ea32ccc9c1fec7a7438b496ebab126675ee7306c670039e6880f37"
+      ],
+      "kickoff_utc": "2026-11-30T18:00:00+00:00",
+      "league": "nor",
+      "receipt_bytes": 1221,
+      "receipt_sha256": "64c3dc5d2af8c103ed4a84482c78fc120abf59d381457573ada93bfafc94dda9",
+      "received_at": "2026-11-30T17:30:12.168168+00:00",
+      "returned_requested_contract_books": 8,
+      "slot": "forward",
+      "source_window_sha256": "8d30bcfbf875c86d8387803a800cfd4b063c3c98ef3b28b7930444d6f45d0df3"
+    },
+    {
+      "body_bytes": 16947,
+      "body_sha256": "d01f1ac58f838d7751df6d0fa4c8df7d29f2f721d444baadc3172ae9252c5e4d",
+      "fixture_id": "5105064",
+      "gamma_receipt_sha256": [
+        "8abbab4b490a7ea180c318d6b4897d89e78d87e146b8b93decfea433c5e863ed",
+        "bcb60dfb8803d8b7227c3cecf0e5e9bb3e732132951e4225c9f94d13ecb30bbd"
+      ],
+      "kickoff_utc": "2026-11-30T18:00:00+00:00",
+      "league": "nor",
+      "receipt_bytes": 1221,
+      "receipt_sha256": "a7c5884c3cde7674d9117ac0ae929691982122642a16b99c5907ba0378e002ac",
+      "received_at": "2026-11-30T17:57:12.141643+00:00",
+      "returned_requested_contract_books": 8,
+      "slot": "closing",
+      "source_window_sha256": "896332162ce1b08c05321fe039a833768c3e4120307655e01df3b59ced5df4f7"
+    },
+    {
+      "body_bytes": 16880,
+      "body_sha256": "fb5ace282af8314467fc95994fb781c6db1cea4a0152396a4beff882b71e5984",
+      "fixture_id": "5887683",
+      "gamma_receipt_sha256": [
+        "5b4baa97b3af931b487a4ebf86313890fc0594682f701ba531236f108f4759a1",
+        "b8e6574ae938e7f682ab3f870cc1dda4a29c05a9e5f219fc5f3e7afb040893c5"
+      ],
+      "kickoff_utc": "2026-11-30T20:15:00+00:00",
+      "league": "por",
+      "receipt_bytes": 1220,
+      "receipt_sha256": "4fde150ac08a781b6b01043abe6008fbc3f6da95fc8c6d99784827496568004f",
+      "received_at": "2026-11-30T19:33:12.356276+00:00",
+      "returned_requested_contract_books": 8,
+      "slot": "lineup",
+      "source_window_sha256": "ad80164a63c6aea4e16b7e9d71928686298e9d078866dd43e56b6924e1bcdb96"
+    },
+    {
+      "body_bytes": 17018,
+      "body_sha256": "c13cf12ed4f2febcd5f509e78d56b6c1cb1f7747a6b2f1c7a898d30dcae54cc1",
+      "fixture_id": "5887683",
+      "gamma_receipt_sha256": [
+        "5c08b74d1ac766579d8b9c2bd8a306e3f596159edb49503192581176e773cc4d",
+        "ca74acb77d0f0f19a696afe2c00d3e550cd9f0608b8474a0de85e330f208dcd4"
+      ],
+      "kickoff_utc": "2026-11-30T20:15:00+00:00",
+      "league": "por",
+      "receipt_bytes": 1220,
+      "receipt_sha256": "2508f49be296ca4326df7afda5453835388c01540284a61f670c346117ee47b4",
+      "received_at": "2026-11-30T19:45:12.639757+00:00",
+      "returned_requested_contract_books": 8,
+      "slot": "forward",
+      "source_window_sha256": "27f080e1851ff5a166b33116c14c784745aa1d9306eaaa0ea99e8ab9073b4c7c"
+    },
+    {
+      "body_bytes": 14830,
+      "body_sha256": "608dea46ffc3510edc4bf513e8a55e705ea9cf17e47fe0ecb71b9b752ab42014",
+      "fixture_id": "5887683",
+      "gamma_receipt_sha256": [
+        "c8d2fc3a03f0451c4a456ddb964b365650506621a4eec4c02c2ab91af1f7bc8c",
+        "f94773d747433e2adf2dfe55856dd71bbae1f61485e81e74a0e169162fdda8db"
+      ],
+      "kickoff_utc": "2026-11-30T20:15:00+00:00",
+      "league": "por",
+      "receipt_bytes": 1220,
+      "receipt_sha256": "5425ee11253cdfc47ed705b5476c5dc8e5c9860dda58754ad8e6e368a1fffa14",
+      "received_at": "2026-11-30T20:12:12.587573+00:00",
+      "returned_requested_contract_books": 8,
+      "slot": "closing",
+      "source_window_sha256": "cf9939fec27334b077d624a9105593c5b9be5b38603dafbcf1bed6cf6aab848e"
+    },
+    {
+      "body_bytes": 17399,
+      "body_sha256": "a233bdc994d2128b5eab3ede4e2040e322f9d643963380ef8eec2caf79a37871",
+      "fixture_id": "5887688",
+      "gamma_receipt_sha256": [
+        "882d13e02d6fdf16f0b93bd5b2a967f5cb4642168508cd72435c0da6deff1d59",
+        "d9e2dada530245b5f37e1509da49186c439914ae43f9106ef8b3a36ea5cc68a2"
+      ],
+      "kickoff_utc": "2026-11-30T20:15:00+00:00",
+      "league": "por",
+      "receipt_bytes": 1221,
+      "receipt_sha256": "a27f067466ff7638119165fa9c92793053a7988349e523d48d64319f11e2b799",
+      "received_at": "2026-11-30T19:23:12.497342+00:00",
+      "returned_requested_contract_books": 8,
+      "slot": "lineup",
+      "source_window_sha256": "463b7fb0c34c2e4538be0bd92960eba4e01827b44e41ab94c60d87658eefe8e6"
+    },
+    {
+      "body_bytes": 17309,
+      "body_sha256": "b973037742203be1ada1f4b99186b44462fdbd5738e15f472128602cd5ca4360",
+      "fixture_id": "5887688",
+      "gamma_receipt_sha256": [
+        "5c08b74d1ac766579d8b9c2bd8a306e3f596159edb49503192581176e773cc4d",
+        "ca74acb77d0f0f19a696afe2c00d3e550cd9f0608b8474a0de85e330f208dcd4"
+      ],
+      "kickoff_utc": "2026-11-30T20:15:00+00:00",
+      "league": "por",
+      "receipt_bytes": 1221,
+      "receipt_sha256": "dd75a6e37cb9f97a13fb4dce2d43fb5f47aaea48e1715be40a1b2e6a4afbd8ed",
+      "received_at": "2026-11-30T19:45:12.941159+00:00",
+      "returned_requested_contract_books": 8,
+      "slot": "forward",
+      "source_window_sha256": "6e6167205e00cbe1a71cc7227bd7dd788f68fba38f389aa5017d626a11b87fd2"
+    },
+    {
+      "body_bytes": 15865,
+      "body_sha256": "381aa2206511a2bc5e1aa4e1936d60e6951dab9b3805f38f8f74b3da2c1b6cc2",
+      "fixture_id": "5887688",
+      "gamma_receipt_sha256": [
+        "c8d2fc3a03f0451c4a456ddb964b365650506621a4eec4c02c2ab91af1f7bc8c",
+        "f94773d747433e2adf2dfe55856dd71bbae1f61485e81e74a0e169162fdda8db"
+      ],
+      "kickoff_utc": "2026-11-30T20:15:00+00:00",
+      "league": "por",
+      "receipt_bytes": 1221,
+      "receipt_sha256": "92b195d0044cab9f95b311b68810a227dd00a196851f139af7538c4c1944bdde",
+      "received_at": "2026-11-30T20:12:12.914571+00:00",
+      "returned_requested_contract_books": 8,
+      "slot": "closing",
+      "source_window_sha256": "e06411f396e15c6afc5f78119e7326b58c24c0a191a51e6637cc123074fb5788"
+    },
+    {
+      "body_bytes": 108202,
+      "body_sha256": "4cd5dff715fb69f8f65c82710d48c3843d46da45bed0a505473f0bf876e440c1",
+      "fixture_id": "5749761",
+      "gamma_receipt_sha256": [
+        "21e9b1136d879da10aaa33482e01a6eb8414ac6b400802f429d413537703b7fa",
+        "b82c0eef1d5b747500d513ccb5b32ba5a09f2f6d90c97973c28ef9f34cbfb0d2"
+      ],
+      "kickoff_utc": "2026-11-30T19:45:00+00:00",
+      "league": "sea",
+      "receipt_bytes": 5128,
+      "receipt_sha256": "0450e10247a1b9cf4de6dc0ca1a3e769e6f385f1108012984c4d6af1e807dbee",
+      "received_at": "2026-11-30T18:42:11.956214+00:00",
+      "returned_requested_contract_books": 50,
+      "slot": "lineup",
+      "source_window_sha256": "be97a9b90acdb4cef50910ba94d1b9b2583a999cb4abcfc2bab63434c7e63ea8"
+    },
+    {
+      "body_bytes": 107514,
+      "body_sha256": "8d5653651ac9f3eca5e811ae4ea2999b9af2f2e87ca3b71317337773c0f2d1e2",
+      "fixture_id": "5749761",
+      "gamma_receipt_sha256": [
+        "be4916ca0dc326a10bef9d3b8fdc06a67153ab3405435ccc78a23822e61a279f",
+        "bfb8694077df579879fdf47a49931f0931264adb5d54af0dfa184deaa599fe60"
+      ],
+      "kickoff_utc": "2026-11-30T19:45:00+00:00",
+      "league": "sea",
+      "receipt_bytes": 5128,
+      "receipt_sha256": "a69855df91dfd1306202da1244a1542a0f5bdc45d096a6347213d4a102355d00",
+      "received_at": "2026-11-30T19:15:11.878457+00:00",
+      "returned_requested_contract_books": 50,
+      "slot": "forward",
+      "source_window_sha256": "2b3b8c423ecb602c54e774a1e1af34a558d87d46398104d9313b5c66ae6eb869"
+    },
+    {
+      "body_bytes": 93420,
+      "body_sha256": "d6f17ce1a7494a6510c788c96b1d1b8e58bea86564c60e5270dd582d11db18e0",
+      "fixture_id": "5749761",
+      "gamma_receipt_sha256": [
+        "5d0de000a0d0c47262d1bb1840c63e915027f95791b8af483cafc87d5f7fbbf5",
+        "d0c227ecb220799720e1dae45ce842148b5ff1cacc80693f5266d3315b0998a8"
+      ],
+      "kickoff_utc": "2026-11-30T19:45:00+00:00",
+      "league": "sea",
+      "receipt_bytes": 5128,
+      "receipt_sha256": "48ccd90e70830f1c62be50ee45efde215b0e2032efbf43aa480101de69577f2a",
+      "received_at": "2026-11-30T19:42:12.184539+00:00",
+      "returned_requested_contract_books": 50,
+      "slot": "closing",
+      "source_window_sha256": "75d75a6a429b2803f15b4dfdd3cbf7851c7c93751d0142ed2cf2680c774ca449"
+    },
+    {
+      "body_bytes": 115716,
+      "body_sha256": "95bbab9e5a5f11e63f8dba507d02981d82faf3ec39771fb425fddd8bf2cff9b5",
+      "fixture_id": "5749765",
+      "gamma_receipt_sha256": [
+        "264e728c509b5c139560abaab5b43b6418bd4186ff5109109a6049a2d03de554",
+        "564216a9713e3e41196c2337b80405a056176f5a2141e39f5103527a6a0bab38"
+      ],
+      "kickoff_utc": "2026-11-30T17:30:00+00:00",
+      "league": "sea",
+      "receipt_bytes": 5128,
+      "receipt_sha256": "d4c527651a2439de60c7c6d828b44d41d52e320e7025c638b6261e703c937b96",
+      "received_at": "2026-11-30T16:39:13.980279+00:00",
+      "returned_requested_contract_books": 50,
+      "slot": "lineup",
+      "source_window_sha256": "e78a50fba649611020e493d1f409c4884390c97e9ec81ade095c0221c25c0f6d"
+    },
+    {
+      "body_bytes": 116110,
+      "body_sha256": "8972b59e86f80c33dedfa374a503f0e87687febddc4f03aa8156d54c7b646ce9",
+      "fixture_id": "5749765",
+      "gamma_receipt_sha256": [
+        "4af8f16babdb98e06018408e71cb1df7d3bbd479c979b5cba201459f8b6addbe",
+        "f52b791c4046e9757b2234299b3ab8c3185ddf123576e78bb405cad6ffdfcead"
+      ],
+      "kickoff_utc": "2026-11-30T17:30:00+00:00",
+      "league": "sea",
+      "receipt_bytes": 5128,
+      "receipt_sha256": "709e1494591860f282d48efd0ff5a1984c74b7f7150f79b789162c2fc5869e7c",
+      "received_at": "2026-11-30T17:00:11.683161+00:00",
+      "returned_requested_contract_books": 50,
+      "slot": "forward",
+      "source_window_sha256": "b1a2e18ecc12c495732647c3b70c617a2eff4967949b56095c1eb07ddc82e037"
+    },
+    {
+      "body_bytes": 110776,
+      "body_sha256": "9fbe89cec1b592b1b3dff9c71dcaf8d3e465d3f45b9d723bfd5238e38026b045",
+      "fixture_id": "5749765",
+      "gamma_receipt_sha256": [
+        "6d12c2be7baec9c17d0f855132650b4d0ca0d8f816875d0f77c16fe1487e98ae",
+        "866d5ddea149178b74e9052faddfcf512f2bb12172008e7d43c14e75700f7253"
+      ],
+      "kickoff_utc": "2026-11-30T17:30:00+00:00",
+      "league": "sea",
+      "receipt_bytes": 5128,
+      "receipt_sha256": "099eb080ebcda4a74882f69cd0415ce915d962582df01e9fb900a288cb624f3e",
+      "received_at": "2026-11-30T17:27:12.175968+00:00",
+      "returned_requested_contract_books": 50,
+      "slot": "closing",
+      "source_window_sha256": "bc7496eabe1260647c27e2d2dec3d67b7351fa23df503f45665489bafced0d08"
+    },
+    {
+      "body_bytes": 20519,
+      "body_sha256": "212cd9550675405a0e56165460398135b6e510233d674051fc3fd1541d3e1a6d",
+      "fixture_id": "5904816",
+      "gamma_receipt_sha256": [
+        "206e9596fadbaa121e067441ec57bcc834d20472482aab765d88df751c4d73b9",
+        "b3401a41a19f292a8109db139ff26b5df5e679311d25f310204999ad47a2e397"
+      ],
+      "kickoff_utc": "2026-11-30T16:00:00+00:00",
+      "league": "tur",
+      "receipt_bytes": 1219,
+      "receipt_sha256": "c781210d0c961791f0b8e04e71667cbade212fa037551f53e871781995f3a358",
+      "received_at": "2026-11-30T15:14:14.551424+00:00",
+      "returned_requested_contract_books": 8,
+      "slot": "lineup",
+      "source_window_sha256": "d6142e4f72070832cb5cec2b63d0273aa966227032fd83261c4097deeff8f083"
+    },
+    {
+      "body_bytes": 19253,
+      "body_sha256": "532e197c0e046c13b0a2aeb5ea6b794b3836fe9807d90d30b4b7a195690504b2",
+      "fixture_id": "5904816",
+      "gamma_receipt_sha256": [
+        "7754b28ef0b73b7ac8618bf02392ed6a7ea857d9e1cdb5718a77f6f2c569daac",
+        "cca977dc7c52d37ac0e5fb11c67360d661050f7868a3efbb2e0a9b14751274a0"
+      ],
+      "kickoff_utc": "2026-11-30T16:00:00+00:00",
+      "league": "tur",
+      "receipt_bytes": 1219,
+      "receipt_sha256": "8a3dcff65726f9771b15556400392f22666580567284de959e3bd5b170beec97",
+      "received_at": "2026-11-30T15:30:12.300777+00:00",
+      "returned_requested_contract_books": 8,
+      "slot": "forward",
+      "source_window_sha256": "ed716810d79976e9d52820663fa19ee81cfa7ff7943586034c7d26894565c1a7"
+    },
+    {
+      "body_bytes": 18433,
+      "body_sha256": "ef2eaddbc3860b7668ce71b1f1fe4d48703c77303b668d8b0a9935ad068c182a",
+      "fixture_id": "5904816",
+      "gamma_receipt_sha256": [
+        "46a5830ccb3be8a74ae735c6cfdb4102a9e249ea416e8a6387a0880c5b089548",
+        "5935b5bca6ed84c65e3d940d0ed92ab0a2e6e2da673f1b48f4c4d0f421e34830"
+      ],
+      "kickoff_utc": "2026-11-30T16:00:00+00:00",
+      "league": "tur",
+      "receipt_bytes": 1219,
+      "receipt_sha256": "622b12423c594bbc2ad822c4e2dc209ba581851d73d2314edb5f322c5c28f16c",
+      "received_at": "2026-11-30T15:57:13.277780+00:00",
+      "returned_requested_contract_books": 8,
+      "slot": "closing",
+      "source_window_sha256": "e38e8508f1d77749c1a25c4abc1ca0d003b98abb10cb4e64e2e38b60e1be40d9"
+    },
+    {
+      "body_bytes": 20934,
+      "body_sha256": "197c14755819a3f54f2426f97bb73dc5cf661df20bb25a60777d9d53cfe362f6",
+      "fixture_id": "5904819",
+      "gamma_receipt_sha256": [
+        "7b219d520c9572e3591d3c9b84d882a25b6928cb8416638a03d4d699b7e71ebe",
+        "92608734cd8f3f5955c02faca5646f2543590b8126fa453fd5ac2482f46f63e1"
+      ],
+      "kickoff_utc": "2026-11-30T18:00:00+00:00",
+      "league": "tur",
+      "receipt_bytes": 1218,
+      "receipt_sha256": "2ab7816f94152d1ffce8c889d646cf9fcc745be6edae2349cef04d9fa0db6fec",
+      "received_at": "2026-11-30T17:14:12.651268+00:00",
+      "returned_requested_contract_books": 8,
+      "slot": "lineup",
+      "source_window_sha256": "6553e7d304d92804167e765ae63c1fa119e6f85102633a4d047e9bd1aba941cb"
+    },
+    {
+      "body_bytes": 20644,
+      "body_sha256": "8dd0a6ab421f48fb399f18ad6234827ae00f6131c59c590fad3731ebd0963622",
+      "fixture_id": "5904819",
+      "gamma_receipt_sha256": [
+        "25a2b10e2076c6bd9166c232b68bb1c1c36b18f108d59af88b8b9971781a316c",
+        "bc749f195ecf0fae724332e5ba63789f93f8b0c2f77c264f7ff8b4dd43cebcb6"
+      ],
+      "kickoff_utc": "2026-11-30T18:00:00+00:00",
+      "league": "tur",
+      "receipt_bytes": 1218,
+      "receipt_sha256": "b1d3858764dfe4f70196eb89dfc0a5ef355736fada67aa1054c7168187af58bd",
+      "received_at": "2026-11-30T17:30:12.007529+00:00",
+      "returned_requested_contract_books": 8,
+      "slot": "forward",
+      "source_window_sha256": "f2c4b6bf00337fe2a0ac06235a250eb63e4c56640dfcb23b2163b66b93153be5"
+    },
+    {
+      "body_bytes": 18620,
+      "body_sha256": "0d56e259bada8bb3b2c31decac1867ad3588e66224847ffd4db2d53c1aab4be7",
+      "fixture_id": "5904819",
+      "gamma_receipt_sha256": [
+        "81938ccd5a10cb5b12a538e193ec0c1fadcad86b3747cc571551a48df1470659",
+        "8e72c6f896d746ed9fcad71b88dc463a650e63461d1eeb9a52631479929500b1"
+      ],
+      "kickoff_utc": "2026-11-30T18:00:00+00:00",
+      "league": "tur",
+      "receipt_bytes": 1218,
+      "receipt_sha256": "37f0837d499c636501fbf778bd74592dfa333df110f82749edd7d72bde8e10df",
+      "received_at": "2026-11-30T17:57:12.538867+00:00",
+      "returned_requested_contract_books": 8,
+      "slot": "closing",
+      "source_window_sha256": "2b968ab7f523be83513f746557a2abda1ed69b7b4831d699506fa84441592d94"
+    }
+  ]
+}

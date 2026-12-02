@@ -20,6 +20,15 @@
     "predictions": 1140,
     "predictions_bytes_equal": true,
     "predictions_uncompressed_sha256": "d9ce1561a4134c7b97f97603097381c01ba6fba87ba128724139966e12947ed7",
+    "production_book_replays": {
+      "cny_entries": 11,
+      "fixtures": 8,
+      "gamma_receipts": 44,
+      "marked_prototype_entries": 71,
+      "outputs_byte_identical": 5,
+      "receipt": "sealed-study-books-readback.json",
+      "verified_clob_windows": 24
+    },
     "replayed_seasons": 3,
     "result_json_equal": true,
     "result_numeric_leaves": 228,
@@ -37,9 +46,35 @@
   },
   "peer": {
     "dataset": "peer-openfootball-history",
+    "default_cli": {
+      "code_commit": "2dbcc53a07739bf8b6ab5ae05ea152d918c46f2e",
+      "default_source": "registered public center, fixed release only",
+      "prior_protocol_rows": 753,
+      "receipt": "peer-epl-default-center.json",
+      "registered_epl_rows": 752,
+      "row_differences": 0
+    },
     "differing_rows": 0,
     "entrypoint": "pm861 football backtest",
+    "installed_cli": {
+      "code_commit": "b1e17f2f7d245acd9132b4a202296b4af5645806",
+      "command": "pm861 football backtest --shared-public",
+      "differing_rows": 0,
+      "exit": 0,
+      "receipt_sha256": "492ffbdfc3850a836586bcd85db4b3f0b2faa5e1f86795f4081e91e721b2d2ab",
+      "retries_this_run": 0,
+      "rows": 753,
+      "tests_passed": 38,
+      "verified_row_stream_sha256": "420205af5b8d8b9e0cd69bea28d63014350c4508c2e082dfe8505ff20c7a2cf9"
+    },
     "manifest_sha256": "8e9877b48ca004697f21c466478f446d79560a8f775ea011bdf3c829c471deed",
+    "nba": {
+      "native_results_agree": true,
+      "ordered_data_mismatches": 0,
+      "receipt_sha256": "73b390f13707f16e7ffdc2f922599efced250c890ac865dc9982d0a694abd3a9",
+      "scored_each_lag": 6150,
+      "source_rows": 7230
+    },
     "results": [
       {
         "b0_score": 73.75610460070185,
