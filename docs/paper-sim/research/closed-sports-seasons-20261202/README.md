@@ -2,6 +2,8 @@
 
 2026 年 12 月 2 日，在已经登记的 46 个中心版本上补齐来源和赛季能单独核实的历史数据。足球与篮球按各赛事的官方赛季划界。本季采集、生产账本、封存原件和原有项目权限继续由原项目维护。研究使用普通 PostgreSQL 读口，对每次读取核对固定清单、收件、字节数和 SHA-256。[上一轮基数与保留范围](../shared-history-20261202/season-retention.md) · [两项目历史读口](../../design/shared-history/reading.md)
 
+截至 16:19 UTC，两方分工涉及本轮新发的 16 个版本（批次 47 至 62），共 1,235 个清单成员，引用正文合计 211,840,303 字节。相同内容可以服务多个收件或多个路径。两个普通角色在同一截止时间核对了各自可见的固定清单。[每批发布者范围、版本、清单摘要及大小](verified-center-versions.json)
+
 ## 足球比赛本身和原收件
 
 - **批次 47** 为葡超 90、苏超 61、比甲 82、土超 96、挪超 83 场加入了 FotMob 原始比赛明细及其原始收件，合计 412 场。跨年联赛为 2024/25，挪超为 2024。只按两季正式开发赛历中的 ID 选取源库收件，再核主客、开球和终场比分。十份原始赛历共有 2,897 个不同 ID，其中 2,821 个通过原有赛程解析。其余 76 个在源库没有对应的比赛明细收件。更早的五个先行季保留空明细索引，对应赛季赛历原件仍可读。412 份正文、412 份原收件和 10 份索引均由普通读口逐字节验回，合计 107,185,609 字节。[各季覆盖](five-league-fotmob-coverage.json) · [普通读回](five-league-fotmob-readback.json) · [与另一项目对账](peer-fotmob-overlap.json)
@@ -77,6 +79,8 @@ WP-P5 的日常回测默认从批次 12、17、59 取原始赛果、俱乐部输
 
 批次 61 收录法国 Pro B 与旧季比赛 ID 可以绑定的三种价格历史。收盘赔率 143,949 行，涉及 3,001 场。逐次报价 1,038,723 行，涉及 2,995 场。开盘及收盘记录 177,369 行，涉及 2,947 场。三种记录共 1,360,041 行，各表内完全相同的源行均为零。普通读口重建的三个原始前缀均与源文件逐字节相同。这些是来源中的历史赔率。球员和球队技术统计表在第一条记录就遇到未获准比赛 ID，仅核其 ID，入库行数为零。[三表逐件验回](basketball-prices-readback.json) · [篮球空缺、日期与八批清单](basketball-history-summary.json) · [跨批摘要对账](basketball-publication-overlap.json)
 
+另外对同版 Parquet 的 34,644 个比赛 ID、赛事与赛季列做了全量核对。符合历史范围的 ID 恰为 1 至 32,168。其余 2,184 个标为 2025/26，292 个标为 2026/27。三种价格表按比赛 ID 得到的合格行数分别与中心逐行文件一致，两份技术统计表的合格 ID 数均为零。此次列读取向解码器只提供键列和必要的文件元数据。[Parquet 全部键列核验](basketball-season-key-census.json)
+
 ## 两项目分工、并读和回测
 
 Alpha 负责已有的 FotMob、国际足球赛果和本项目取得的官方赛事资料。另一项目负责 OpenFootball、OpenLigaDB、其 NBA 派生资料和注册回测。两边按内容摘要对重，各自的收件与来源时钟独立保存。批次 57 和 58 由对方组包并指定唯一代收者发布，两批共五件、111,826 字节，记录九个独立来源事件，新增比赛和盘口行各零。双方普通角色均已按固定清单逐字节读回。另一次实测让 Alpha 和公共读者同时取同批同一成员，两者都读到相同的 9,246 字节、相同的摘要。[双方签收及固定版本](peer-registered-handoff.json) · [并读实测](concurrent-shared-read.json)
@@ -91,13 +95,7 @@ Alpha 另清掉 60 个篮球旧工作路径，含两次回测各自解包的 28 
 
 批次 47 和 52 本轮新建的 988 个临时传输文件在验回后移除，共释放 113,582,080 字节文件分配空间。研究库中的原收件和混季国家队原件继续保管。[传输文件逐批核销](football-transfer-copy-release.json)
 
-杯赛另有十个本轮生成的暂存文件，验回后释放 1,789,952 字节。篮球六个发布目录同样移除了核准的 190 个临时正文，释放 97,894,400 字节。临时读回缓冲独立核销。这些是迁移过程产生的文件。[杯赛传输清理](uefa-transfer-copy-release.json) · [篮球传输清理](basketball-transfer-copy-release.json)
-
-## 五项已注册的其他足球训练历史
-
-批次 62 发布了五项已登记赛事的 Alpha 私有训练前缀。按固定截止日 2026-01-01 核验了 14 个完整旧赛季，共 3,949 场。东盟俱乐部赛事另有 2025/26 的 18 条注册训练前缀，合计 3,967 条。发布包含 16 个已验证的体育字段和来源摘要成员，共 1,195,188 字节。Alpha 普通读口 16/16 逐字节一致，公共普通读口不可见。真实 `football registered --training-only` 入口重建五份训练 SHA。完整历史评分仍须原项目既有后续赛段和登记模型，不能把训练前缀当作完整回测。五项的正式旧季数据没有和现有 48 个 Alpha 发行正文重复。
-
-[交接及截止证明](registered-football-handoff.json) · [普通读回](registered-football-readback.json) · [运行回执](registered-football-runtime.json) · [训练清单](registered-football-training.json)
+杯赛另有十个本轮生成的暂存文件，验回后释放 1,789,952 字节。篮球六个发布目录同样移除了核准的 190 个临时正文，释放 97,894,400 字节。临时读回缓冲独立核销。本轮用于比对的临时索引在清单核对后另释放 76,034,048 字节。这些是迁移过程产生的文件。[杯赛传输清理](uefa-transfer-copy-release.json) · [篮球传输清理](basketball-transfer-copy-release.json) · [临时索引回执](center-index-retirement.json)
 
 下面的命令从中心恢复一个欧篮工作副本。目标应在已存在的目录内，并使用新文件名。对该例的现场复验检查了 651,427 字节正文、权限和纳秒修改时间。[独立恢复回执](basketball-file-recovery.json)
 
@@ -105,3 +103,9 @@ Alpha 另清掉 60 个篮球旧工作路径，含两次回测各自解包的 28 
 .venv/bin/python -m tools.historical_replay.restore_legacy_source \
     --copy-class research-replay-extraction --path E2018.json --output /tmp/E2018-recovered.json
 ```
+
+## 五项已注册的其他足球训练历史
+
+批次 62 发布了五项已登记赛事的 Alpha 私有训练前缀。按固定截止日 2026-01-01 核验了 14 个完整旧赛季，共 3,949 场。东盟俱乐部赛事另有 2025/26 的 18 条注册训练前缀，合计 3,967 条。中心保存 16 份成员，包含核准的比赛字段和来源摘要，共 1,195,188 字节。Alpha 普通读口 16/16 逐字节一致，公共普通读口不可见。真实 `football registered --training-only` 入口重建五份训练 SHA。完整历史评分仍须原项目既有后续赛段和登记模型，不能把训练前缀当作完整回测。五项的正式旧季数据没有和现有 48 个 Alpha 发行正文重复。
+
+[逐项训练审核](alpha-five-training-audit.json) · [中心写入回执](registered-football-center-write.json) · [真实训练入口](registered-football-cli.json) · [普通读回](registered-football-readback.json) · [训练清单](registered-football-training.json)
