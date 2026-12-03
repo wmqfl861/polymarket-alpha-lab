@@ -1,0 +1,102 @@
+--- a/scripts/football_daily.py
++++ b/scripts/football_daily.py
+@@ -1169,9 +1169,11 @@
+
+     with connection.transaction():
+         store.lock_queue(connection)
+-        body, _ = current_focus()
++        body, detail = current_focus()
+         if body is None:
+             return suppress()
++        expiries = focus_quote_expiries(detail)
++        deadline = min([row["deadline"], *expiries.values()])
+     expected_body = store.digest(body)
+     withdrawn = None
+
+@@ -1185,29 +1187,33 @@
+                 connection.execute("SELECT 1 FROM football_notify.sports_portfolio_account WHERE restart_key = %s FOR UPDATE",
+                                    (portfolio.RESTART_KEY,)).fetchone()
+             checked_body, detail = current_focus()
+-            if checked_body != body:
++            if checked_body != body or focus_quote_expiries(detail) != expiries:
+                 withdrawn = suppress()
+                 return False
+-            expiries = focus_quote_expiries(detail)
+             with connection.transaction() as claim:
+-                if not store.submit(connection, rows, token, target, stage_key, row["deadline"], attempt_key=attempt_key,
++                if not store.submit(connection, rows, token, target, stage_key, deadline, attempt_key=attempt_key,
+                                     body_variant=body_variant, body_digest=body_digest, delivery_route=store.PERSONAL_ROUTE):
+                     return False
+                 # A slow locked registration can cross a price boundary after current_focus().
+                 # Undo the uncommitted attempt before the sender can observe a successful claim.
+-                if expiries is None or (expiries and min(expiries.values()) <= store.db_now(connection)):
++                if expiries and deadline < store.db_now(connection) + store.MIN_HANDOFF:
+                     raise Rollback(claim)
+                 return True
+             withdrawn = suppress()
+             return False
+
+     try:
+-        result = deliver(body, stage_key=stage_key, starts_at=row["starts_at"], deadline=row["deadline"], target_digest=target,
+-                         on_submit=on_submit)
++        options = {"minimum_handoff": store.MIN_HANDOFF} if expiries else {}
++        result = deliver(body, stage_key=stage_key, starts_at=row["starts_at"], deadline=deadline, target_digest=target,
++                         on_submit=on_submit, **options)
+     except Exception:
+         result = {"state": "unconfirmed", "reason": "handoff_interrupted"}
+     if withdrawn:
+         return withdrawn
++    if result.get("state") == "expired" and expiries:
++        with connection.transaction():
++            store.lock_queue(connection)
++            return suppress()
+     state = store.finish_delivery(connection, rows, token, result)
+     return {"state": state, "stage": "focus", "fixtures": len(row["detail"]["fixture_keys"]), "stage_key": stage_key}
+
+@@ -1342,7 +1348,7 @@
+     detail = original["detail"]
+     expiries = focus_quote_expiries(detail)
+     if (not expiries or detail.get("correction_key") or original["deadline"] <= now + store.MIN_HANDOFF
+-            or not min(expiries.values()) <= now < max(expiries.values())):
++            or not min(expiries.values()) < now + store.MIN_HANDOFF <= max(expiries.values())):
+         return False
+     try:
+         if any(item.get("sport") not in ("football", "basketball") for item in detail["evidence"]):
+@@ -1369,7 +1375,7 @@
+     for item in detail["evidence"]:
+         key = item["fixture_key"]
+         if (key in matches and key not in notified and (item["sport"], key) not in booked
+-                and expiries[key] > now and focus_evidence_matches([item], [matches[key]])):
++                and expiries[key] >= now + store.MIN_HANDOFF and focus_evidence_matches([item], [matches[key]])):
+             selected.append(item)
+     ids = [item["fixture_key"] for item in selected]
+     if not ids:
+@@ -1391,7 +1397,7 @@
+             or not valid_focus_body(body, len(ids)) or store.digest(body) != detail.get("body_digest")):
+         return None
+     expiries = focus_quote_expiries(detail)
+-    if expiries is None or any(until <= now for until in expiries.values()):
++    if expiries is None or any(until < now + store.MIN_HANDOFF for until in expiries.values()):
+         return None
+     matches = verified_focus_fixtures(connection, ids, now)
+     if focus_occurrences(matches) != detail.get("fixtures") or booked_fixtures(connection, ids):
+--- a/scripts/local_weixin_delivery.py
++++ b/scripts/local_weixin_delivery.py
+@@ -107,7 +107,7 @@
+
+
+ def deliver(body, *, stage_key, starts_at, deadline, target_digest, on_submit,
+-            valid_until=None, fallback_body=None):
++            valid_until=None, fallback_body=None, minimum_handoff=timedelta(0)):
+     now = utcnow()
+     try:
+         starts = as_utc(starts_at)
+@@ -147,7 +147,7 @@
+                "body_variant": variant, "reason": "hc_receipt_unconfirmed"}
+     after_claim = utcnow()
+     budget = native_budget(cutoff, after_claim)
+-    if after_claim < starts or not budget:
++    if after_claim < starts or not budget or cutoff - after_claim < minimum_handoff:
+         return {**unknown, "reason": "window_changed_after_claim"}
+     expires = math.floor(cutoff.timestamp())
+     record = _call(

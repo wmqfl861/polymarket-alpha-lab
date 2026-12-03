@@ -50,3 +50,17 @@ python -B scripts/football_daily.py predictions --hours 24 --refresh-market
 定时任务提交零元观察时，在持有队列锁的同一事务内核对每场报价的截止时刻。若预检或登记期间有一场到期，系统保留原包，按原顺序重新核验有余量的场次。新包沿用原通知截止时刻。已经提交过、包括平台状态未知的同场通知，按已有队列去重。手工正文使用调用者给出的显式发送截止时间。[逐场时效补丁](../focus_quote_expiry/quote-expiry.patch) · [隔离队列回归](../focus_quote_expiry/tests/test_focus_quote_expiry.py)
 
 定时发送结果为 `UNKNOWN` 时，按原尝试编号读取已经保存的回执。后续投递可区分远端进程启动、启动后读写、回执解析、受理字段、身份核验和确认过期等原因。旧记录的 `hc_remote_unconfirmed` 只表示远端未确认。平台确认和手机实收分别取证。[远端回执分类](../delivery_diagnostics/receipt-remote.patch) · [发送器](../delivery_diagnostics/sender-remote.patch) · [通知端](../delivery_diagnostics/caller-remote.patch)
+
+### 传输余量与发布核对
+
+在上述逐场时效版本上应用传输余量补丁。初筛、锁内认领、登记完成、重新组包和调用发送器时，每场报价均须至少剩余 25 秒。正好 25 秒仍可交付。发送器与尝试记录共同使用原通知截止和入选报价截止中的最早时刻。认领后一旦余量不足，尝试沿用原编号去重。[事前登记](../focus_quote_expiry/transport-registration.md) · [部署补丁](../focus_quote_expiry/transport-margin.patch) · [临界时刻回归](../focus_quote_expiry/tests/test_transport_margin.py)
+
+在仓库根目录，把 `SKILLS_ROOT` 和 `PG_PREFIX` 分别设为现有两套技能的父目录和隔离测试用 PostgreSQL 的安装目录。部署前先运行下列命令，检查补丁、两个技能的逐文件摘要、历史测试、基线和候选测试，以及现行定时器、分钟任务和派工实际执行的脚本。核对程序在临时目录还原两代脚本，测试使用一次性队列和合成发送器。
+
+```sh
+patch_file="$PWD/tools/sports_paper_handoff/focus_quote_expiry/transport-margin.patch"
+git -C "$SKILLS_ROOT/paper-football-weixin" apply --check "$patch_file"
+python -m tools.sports_paper_handoff.verify_release --skills-root "$SKILLS_ROOT" --pg-prefix "$PG_PREFIX" --inspect-schedule
+```
+
+换版后再以 `--field` 取代 `--inspect-schedule` 运行，并将 JSON 保存在本次发布回执里。现场通过条件包括实际安装两个候选摘要、调度正确、三组测试全部通过，且工具目录里每个测试文件均有归属。随后从自然触发的任务记录引用原尝试的时刻和平台状态。手机实收需要收件方另行确认。[发布核对程序](../verify_release.py)
