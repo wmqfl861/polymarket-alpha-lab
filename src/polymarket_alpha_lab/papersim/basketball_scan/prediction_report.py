@@ -196,7 +196,7 @@ def _current_college_ratings(connection, leagues, as_of, target):
     return result
 
 
-def college_forecasts(connection, fixtures, as_of):
+def college_forecasts(connection, fixtures, as_of, *, pending_only=False):
     """Read frozen, version-matched college forecasts and refresh expired ratings in memory."""
     as_of = _instant(as_of)
     wanted = {row.get("id") or row.get("fixture_key"): row for row in fixtures
@@ -207,16 +207,20 @@ def college_forecasts(connection, fixtures, as_of):
     if not ready["relation"]:
         return {}
     forecasts = {}
-    for row in connection.execute("""
+    focus_fields = ", source_url, result IS NOT NULL AS has_result" if pending_only else ""
+    for row in connection.execute(f"""
             SELECT fixture_key, revision, kickoff, league, model_version, observed_at, official_id,
-                   home_id, away_id, neutral, ratings_through, home_probability
+                   home_id, away_id, neutral, ratings_through, home_probability{focus_fields}
             FROM football_notify.college_basketball_forecast
             WHERE fixture_key = ANY(%s) AND model_version = %s AND observed_at <= %s AND kickoff > %s
             """, (list(wanted), college.VERSION, as_of, as_of)):
-        fixture = wanted[row["fixture_key"]]
-        if (row["revision"] == fixture["revision"] and row["league"] == fixture["info"].get("league")
+        fixture = wanted.get(row["fixture_key"])
+        if (fixture and row["revision"] == fixture["revision"] and row["league"] == fixture["info"].get("league")
                 and _instant(row["kickoff"]) == _instant(fixture["kickoff"])):
-            forecasts[row["fixture_key"]] = dict(row)
+            if pending_only and row["has_result"]:
+                del wanted[row["fixture_key"]]
+            else:
+                forecasts[row["fixture_key"]] = dict(row)
     target = college.season_day(as_of) - timedelta(days=2)
     outdated = [row for row in forecasts.values() if row["ratings_through"] < target]
     if outdated:
@@ -271,3 +275,55 @@ def college_forecasts(connection, fixtures, as_of):
                   or forecasts[key].get("source") != "latest_college_scan"):
                 forecasts[key] = diagnostic
     return forecasts
+
+
+def college_focus_inputs(connection, fixtures, as_of):
+    """Return registered pregame probabilities for the shortlist's independent live ESPN identity check."""
+    as_of = _instant(as_of)
+    if not as_of:
+        return {}
+    eligible = []
+    for row in fixtures:
+        info = record(row.get("info"))
+        tip = _instant(row.get("kickoff"))
+        if (info.get("sport") == "basketball" and info.get("league") in college.LEAGUES
+                and row.get("id") and info.get("id") == row["id"] and info.get("state") == "scheduled"
+                and type(row.get("revision")) is int and row["revision"] > 0
+                and tip and tip > as_of and _instant(info.get("kickoff")) == tip):
+            eligible.append(row)
+    forecasts = college_forecasts(connection, eligible, as_of, pending_only=True)
+    result = {}
+    for row in eligible:
+        saved = forecasts.get(row["id"])
+        if not saved or saved.get("revision") != row["revision"]:
+            continue
+        projected = _college_projection(row["info"], saved, as_of, _instant(row["kickoff"]))
+        home = projected["probabilities"].get("home")
+        if home is None or not 0 < home < 1:
+            continue
+        source_url = saved.get("source_url")
+        if saved.get("source") == "registered_model_sealed_scoreboard":
+            evidence = record(saved.get("evidence"))
+            checked = _instant(saved.get("checked_at"))
+            if not checked or any(evidence.get(proof) != saved[field] for proof, field in (
+                    ("official_id", "official_id"), ("official_home_id", "home_id"), ("official_away_id", "away_id"))):
+                continue
+            boards = [receipt for receipt in rows(evidence.get("scoreboards")) if receipt.get("source")
+                      and database.is_hex(receipt.get("sha256")) and database.is_hex(receipt.get("receipt_sha256"))
+                      and (received := _instant(receipt.get("received_at"))) and received <= checked]
+            if not boards or (source_url and source_url not in {ref["source"] for ref in boards}):
+                continue
+            # Older receipts may retain two slates without naming the one that contained this game.
+            # In that case the caller takes the source from its verified live match.
+            if not source_url:
+                matched = boards if len(boards) == 1 else [ref for ref in boards if _instant(ref["received_at"]) == _instant(saved["observed_at"])]
+                if len(matched) == 1:
+                    source_url = matched[0]["source"]
+        elif not source_url or saved.get("source") not in (None, "registered_model_current_ratings"):
+            continue
+        result[row["id"]] = {
+            **{key: saved[key] for key in ("official_id", "home_id", "away_id", "neutral", "model_version")},
+            "home_probability": home, "ratings_through": date.fromisoformat(projected["models"][0]["ratings_through"]),
+            "model_observed_at": _instant(saved["observed_at"]), "source_url": source_url,
+        }
+    return result

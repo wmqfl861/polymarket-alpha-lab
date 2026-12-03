@@ -70,9 +70,10 @@ def _diagnose(fixture, as_of, event_days, references, ratings, through):
     evidence["minimum_rated_games"] = college.MIN_GAMES
     if not college.eligible(states, home, away):
         return row | {"reason": "team_history_sparse"}
-    observed = max(observed, games[match["id"]][1]["observed_at"])
+    board = games[match["id"]][1]
+    observed = max(observed, board["observed_at"])
     return row | {"official_id": match["id"], "home_id": home, "away_id": away, "neutral": match["neutral"],
-                  "source": "registered_model_sealed_scoreboard", "observed_at": observed.isoformat(),
+                  "source": "registered_model_sealed_scoreboard", "source_url": board["url"], "observed_at": observed.isoformat(),
                   "ratings_through": through.isoformat(),
                   "home_probability": college.probability(states, home, away, match["neutral"])}
 

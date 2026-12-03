@@ -134,6 +134,7 @@ def test_college_readback_reprices_no_games_and_keeps_forecasts_and_fixture_gaps
         frozen = report.college_forecasts(connection, rows, NOW)
         assert frozen["modeled"]["home_probability"] == .5
         assert report.basketball_predictions(rows[0]["info"], as_of=NOW, college_forecast=frozen["modeled"])["probabilities"] == {}
+        assert report.college_focus_inputs(connection, rows, NOW) == {}
         later = NOW + timedelta(minutes=2)
         current = report.college_forecasts(connection, rows, later)
         assert current["modeled"]["source"] == "registered_model_current_ratings"
@@ -144,6 +145,38 @@ def test_college_readback_reprices_no_games_and_keeps_forecasts_and_fixture_gaps
         assert "other-revision" not in current
         assert report.basketball_predictions(rows[1]["info"], as_of=later, college_forecast=current["waiting"])["reason"] == "team_history_sparse"
         assert connection.execute("SELECT home_probability FROM football_notify.college_basketball_forecast").fetchone()["home_probability"] == .5
+        assert report.college_focus_inputs(connection, rows, later) == {"modeled": {
+            "official_id": "10", "home_id": "1", "away_id": "2", "neutral": True, "model_version": college.VERSION,
+            "home_probability": current["modeled"]["home_probability"], "ratings_through": date(2026, 11, 23),
+            "model_observed_at": NOW + timedelta(minutes=1), "source_url": "public-test",
+        }}
+        connection.execute("UPDATE football_notify.college_basketball_forecast SET result=%s", (jsonb({"state": "final"}),))
+        assert report.college_focus_inputs(connection, rows, later) == {}
+
+
+def test_college_focus_requires_the_same_scheduled_fixture_teams_and_pregame_scoreboard(monkeypatch):
+    info = fixture("cbb")
+    row = {"id": info["id"], "revision": 2, "kickoff": TIP, "info": info}
+    board = {"source": "retained-public-board", "sha256": "a" * 64, "receipt_sha256": "b" * 64, "received_at": utc_iso(NOW)}
+    evidence = {"official_id": "11", "official_home_id": "3", "official_away_id": "5", "scoreboards": [board]}
+    saved = {"fixture_key": row["id"], "revision": 2, "kickoff": TIP, "league": "cbb", "model_version": college.VERSION,
+             "ratings_through": "2026-11-23", "observed_at": NOW, "checked_at": NOW, "valid_until": TIP,
+             "official_id": "11", "home_id": "3", "away_id": "5", "neutral": False, "home_probability": .66,
+             "source": "registered_model_sealed_scoreboard", "evidence": evidence}
+    db_rows = {row["id"]: saved}
+    monkeypatch.setattr(report, "college_forecasts", lambda _db, fixtures, _as_of, *, pending_only:
+                        db_rows if pending_only and fixtures else {})
+    assert report.college_focus_inputs(None, [row], NOW)[row["id"]]["source_url"] == board["source"]
+    for change in ({"revision": 1}, {"fixture_key": "other"}, {"home_id": "7"}, {"neutral": None},
+                   {"observed_at": NOW + timedelta(seconds=1)}, {"valid_until": NOW}, {"home_probability": 1},
+                   {"source": "market_reference"}, {"source_url": "different-board"}, {"evidence": {}},
+                   {"evidence": evidence | {"scoreboards": [board | {"received_at": utc_iso(TIP)}]}}):
+        db_rows[row["id"]] = saved | change
+        assert report.college_focus_inputs(None, [row], NOW) == {}
+    db_rows[row["id"]] = saved | {"evidence": evidence | {"scoreboards": [board, board | {"source": "other-public-board"}]}}
+    assert report.college_focus_inputs(None, [row], NOW)[row["id"]]["source_url"] is None
+    assert report.college_focus_inputs(None, [row | {"info": info | {"state": "cancelled"}}], NOW) == {}
+    assert report.college_focus_inputs(None, [row], TIP) == {}
 
 
 def test_natural_scan_exposes_per_fixture_gap_then_sealed_recheck_expires_at_original_revision(db, monkeypatch):
