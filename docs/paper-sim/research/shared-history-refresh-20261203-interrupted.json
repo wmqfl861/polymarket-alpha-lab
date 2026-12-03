@@ -1,0 +1,232 @@
+{
+  "format": "shared-history-refresh-readback-v1",
+  "date_utc": "2026-12-03",
+  "publisher_project": "polymarket861",
+  "audience": "shared",
+  "comparison": "The Alpha project and shared ordinary readers listed each pinned release and returned all member bodies. Paths, bytes, checksums, source rights and clocks agree with the independent publisher project readbacks.",
+  "clock_method": {
+    "derived_members": "Each manifest records null for the derived member’s own source publication and publisher receipt. The source revisions, response receipts and row observations retain their own clocks inside the original bytes.",
+    "embedded_fields": [
+      "http_requested_at",
+      "known_at",
+      "publisher_received_at",
+      "received_at",
+      "requested_at",
+      "revision_at",
+      "source_published_at"
+    ],
+    "embedded_digest": "Collect matching field values as [slash-delimited root path, original value] pairs, with zero-based row or array indices. For CSV, parse each row as a dictionary keyed by its header. Sort the pairs lexicographically by path and hash compact UTF-8 JSON with SHA-256, retaining nulls and original timestamp strings.",
+    "ranges": "The UTC bounds summarize source_published_at or revision_at for upstream publication and received_at or publisher_received_at for responses. A null range means the member supplies no value for those fields.",
+    "ordinary_reads": "Alpha and shared member UTCs mark completion of a full-package response from each reader. Publisher member UTCs identify the corresponding response from the issuer. Where a row carries a publisher receipt, its member’s source records preserve the contributing receipt times."
+  },
+  "preceding_receipt": {
+    "document": "shared-history-refresh-20261203-followup.json",
+    "sha256": "27c876960292b9c6433bc3199938b07cd7ab59937ee51af7c94bc97c766ed8ed",
+    "batches": [
+      67,
+      68,
+      69,
+      70
+    ]
+  },
+  "packages": [
+    {
+      "batch_id": 71,
+      "dataset_id": "peer-results-refresh-previous-interrupted-results",
+      "version": "delta-20261203-f5b505f2fe3a",
+      "manifest_sha256": "76ab3bbc5717c689f217c6188e98891252ca031479d5d01c940dfbfcffb69d1c",
+      "producer_manifest_sha256": "a32c17c78ca1c197ce223d8ae9b9a82d937517daf1e1e105579859bc342fb156",
+      "member_count": 2,
+      "total_bytes": 6594,
+      "producer_manifest_prepared_at_utc": "2026-12-03T15:14:58.664609Z",
+      "center_published_at_utc": "2026-12-03T15:20:14.105043Z",
+      "ordinary_readbacks": {
+        "polymarket-alpha-lab": {
+          "list_read_at_utc": "2026-12-03T15:21:57.724543Z",
+          "manifest_read_at_utc": "2026-12-03T15:22:04.008380Z",
+          "members_read_at_utc": "2026-12-03T15:22:07.754065Z"
+        },
+        "shared": {
+          "list_read_at_utc": "2026-12-03T15:21:57.596553Z",
+          "manifest_read_at_utc": "2026-12-03T15:22:01.478184Z",
+          "members_read_at_utc": "2026-12-03T15:22:09.743269Z"
+        },
+        "polymarket861": {
+          "list_reads_at_utc": [
+            "2026-12-03T15:22:09.662017Z",
+            "2026-12-03T15:22:13.868319Z"
+          ],
+          "manifest_read_at_utc": "2026-12-03T15:22:18.659739Z",
+          "verified_at_utc": "2026-12-03T15:22:23.865316Z"
+        }
+      },
+      "coverage": {
+        "season": "2025-26",
+        "new_completed_regulation_results": 1,
+        "administrative_awards": 1,
+        "administrative_awards_used_as_regulation_scores": 0,
+        "prior_fixture_verification_sha256": "6466f2a939201ca4736ee307cc2b9ff9824289e8a2deb6d0dd01ce334fcd1763"
+      },
+      "members": [
+        {
+          "path": "football/ere/2025-26/ere-2025-26-resumed-result.json",
+          "bytes": 3270,
+          "sha256": "b9668f4590e6310822d104e926154e581547496bb0a685cde1f8313e935027e9",
+          "source_family": "Football-Charts-Wikimedia-interrupted-results",
+          "source_credit": [
+            "Damir Devetak / Football Charts",
+            "English Wikipedia contributors"
+          ],
+          "source_licenses": [
+            {
+              "attribution": "Damir Devetak / Football Charts",
+              "license": "CC-BY-4.0"
+            },
+            {
+              "attribution": "English Wikipedia contributors",
+              "license": "CC-BY-SA-4.0"
+            }
+          ],
+          "license": "CC-BY-SA-4.0",
+          "coverage": {
+            "records": 1,
+            "record_type": "resumed match regulation result",
+            "result": {
+              "date": "2026-05-10",
+              "completed_date_local": "2026-05-11",
+              "completion_time_utc": null,
+              "home": "NAC Breda",
+              "away": "SC Heerenveen",
+              "h90": 2,
+              "a90": 0,
+              "regulation_complete": true
+            },
+            "previous_center_member": {
+              "batch_id": 9,
+              "dataset": "peer-openfootball-native-football-json",
+              "manifest_sha256": "9b0e06aa69a649f6037376bfb0d8a67749761a7096a99340fe4225d96ef787c5",
+              "member_sha256": "67b38b62062641055946f99f0f393e44ac22a7df3021d4fc7ba1bb6adf94df30",
+              "path": "2025-26/nl.1.json",
+              "status": "canceled",
+              "version": "source-f3c8128ba5ff0253fa84"
+            },
+            "latest_credited_source_receipt_utc": "2026-12-03T15:03:22.069553Z",
+            "publisher_observation_at_utc": "2026-12-03T15:07:30.966257Z",
+            "publisher_clock_basis": "The fixture date and kickoff are for the first leg of the interrupted match. The remaining minutes were played on the following local date. Exact end clock is unavailable. The observation uses the latest actual fact verification."
+          },
+          "source_published_at": null,
+          "publisher_received_at": null,
+          "embedded_clocks": {
+            "entries": 5,
+            "sha256": "10deac6b09e5cfaa8d87e6b79cc9ea986685d23a9343e7b5e4a042c869a2cc0f",
+            "null_entries": 0,
+            "upstream_revision_or_publication_range_utc": [
+              "2026-10-13T18:36:19Z",
+              "2026-11-17T13:45:33Z"
+            ],
+            "source_response_receipt_range_utc": [
+              "2026-12-03T14:43:49.879757Z",
+              "2026-12-03T15:07:30.966257Z"
+            ]
+          },
+          "center_received_at_utc": "2026-12-03T15:20:08.783889Z",
+          "publisher_ordinary_member_read_at_utc": "2026-12-03T15:22:23.862552Z"
+        },
+        {
+          "path": "football/fr/2025-26/fr-2025-26-administrative-result.json",
+          "bytes": 3324,
+          "sha256": "617c78c5c1e9fb6046f1494c44ca4dc0ae4a63ab8eacc0ead5facc30ba44c9fd",
+          "source_family": "Football-Charts-Wikimedia-interrupted-results",
+          "source_credit": [
+            "Damir Devetak / Football Charts",
+            "English Wikipedia contributors"
+          ],
+          "source_licenses": [
+            {
+              "attribution": "Damir Devetak / Football Charts",
+              "license": "CC-BY-4.0"
+            },
+            {
+              "attribution": "English Wikipedia contributors",
+              "license": "CC-BY-SA-4.0"
+            }
+          ],
+          "license": "CC-BY-SA-4.0",
+          "coverage": {
+            "records": 1,
+            "record_type": "administrative award",
+            "eligible_for_regulation_score_fitting": false,
+            "result": {
+              "date": "2026-05-17",
+              "administrative_decision_date": "2026-05-28",
+              "home": "FC Nantes",
+              "away": "Toulouse FC",
+              "h90": null,
+              "a90": null,
+              "regulation_complete": false,
+              "final_score_admin": [
+                0,
+                0
+              ],
+              "abandoned_during_minute": 22
+            },
+            "previous_center_member": {
+              "batch_id": 1,
+              "dataset": "peer-openfootball-history",
+              "manifest_sha256": "8e9877b48ca004697f21c466478f446d79560a8f775ea011bdf3c829c471deed",
+              "member_sha256": "3e9403445dd96f4bb7f740de22d4ea7e3ea7d640777a12eab621ae4d4dbf3bc7",
+              "path": "2025-26/fr.1.json",
+              "status": "canceled",
+              "version": "git-e6744429ee39-65dabb82a8e4"
+            },
+            "latest_credited_source_receipt_utc": "2026-12-03T15:03:21.762772Z",
+            "publisher_observation_at_utc": "2026-12-03T15:03:21.762772Z",
+            "publisher_clock_basis": "The reported match date is the abandoned fixture. The score is the subsequent league disposition. The observation clock is the later receipt of the credited public data."
+          },
+          "source_published_at": null,
+          "publisher_received_at": null,
+          "embedded_clocks": {
+            "entries": 5,
+            "sha256": "ef9ebaf36f38de6295916629e5d1180d805689214b60b4fb6ee45ac0a0b30b8b",
+            "null_entries": 0,
+            "upstream_revision_or_publication_range_utc": [
+              "2026-10-13T18:36:19Z",
+              "2026-11-23T17:25:57Z"
+            ],
+            "source_response_receipt_range_utc": [
+              "2026-12-03T14:43:49.879757Z",
+              "2026-12-03T15:03:21.762772Z"
+            ]
+          },
+          "center_received_at_utc": "2026-12-03T15:20:08.788123Z",
+          "publisher_ordinary_member_read_at_utc": "2026-12-03T15:22:23.862552Z"
+        }
+      ]
+    }
+  ],
+  "difference_count": 0,
+  "readback_receipt_sha256": {
+    "alpha_and_shared_first_verification": [
+      {
+        "batches": [
+          71
+        ],
+        "sha256": "1be07f24024772b04a0225bd6e50d0748f4bde940bf0bd466713671d6df5b19e",
+        "verified_at_utc": "2026-12-03T15:20:26.241073Z"
+      }
+    ],
+    "publisher_project": [
+      {
+        "batches": [
+          71
+        ],
+        "sha256": "85029d51455d5afd3d7f81d521068da86d68390a9d1fcb85c2e9c6b976570c0a",
+        "verified_at_utc": "2026-12-03T15:22:23.867550Z"
+      }
+    ]
+  },
+  "package_count": 1,
+  "member_count": 2,
+  "total_bytes": 6594,
+  "checked_embedded_clock_entries": 10
+}
