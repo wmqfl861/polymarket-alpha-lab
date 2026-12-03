@@ -73,7 +73,7 @@ SELECT coalesce(encode(sha256(convert_to(string_agg(record,E'\n' ORDER BY record
 \gset
 
 -- Reference from the registered clean PostgreSQL 18 installation. Any difference is kept for inspection.
-SELECT :'access_sha256'='af234c23050905889dba72f8cb4247d9616891d98e5231228ea91fecbe6ea242' AS access_definitions_match
+SELECT :'access_sha256'='602d599f933847d056f8d3b8a73de9a832c063c9b5376bb50fc35dbf03cef8c2' AS access_definitions_match
 \gset
 \if :access_definitions_match
 \else

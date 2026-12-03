@@ -421,10 +421,18 @@ def check_increment_and_restore(connect, psql, demo, writer):
         assert publish(db, coverage, second, siblings) == published
         fail_as("55000", lambda: publish(db, coverage, second))
         empty = "20261202T020000Z_20261202T030000Z"
-        begin(coverage, empty, {"predecessor": {"batch_id": published, "version": second, "manifest_sha256": summary_hash},
-                                "data_manifests": {}})
-        assert db.execute("SELECT sports_history_access.publish_increment(%s,%s,%s,%s,'{}')",
-                          (coverage, empty, published, summary_hash)).fetchone()[0] > published
+        empty_hash = begin(coverage, empty, {"predecessor": {"batch_id": published, "version": second,
+                                                             "manifest_sha256": summary_hash}, "data_manifests": {}})
+        newest = db.execute("SELECT sports_history_access.publish_increment(%s,%s,%s,%s,'{}')",
+                            (coverage, empty, published, summary_hash)).fetchone()[0]
+        assert newest > published
+        extra = "alpha-research-late-increments"
+        begin(extra, second)
+        fail_as("23505", lambda: db.execute("SELECT sports_history_access.publish_increment(%s,%s,%s,%s,'{}')",
+                                            (extra, second, newest, empty_hash)))
+        with connect(demo) as verify:
+            assert verify.execute("SELECT count(*) FROM sports_history.alpha_versions WHERE dataset_id=%s",
+                                  (extra,)).fetchone() == (0,)
         assert publish(db, coverage, second, siblings) == published
     before = json.loads(psql(HERE / "restore-inventory.psql", "-d", demo, "-At"))
     assert before["tables"]["increment_successor"]["rows"] == 2

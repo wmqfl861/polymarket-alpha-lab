@@ -103,7 +103,9 @@ BEGIN
     IF last_id IS NULL OR (last_id,last_manifest) IS DISTINCT FROM (p_predecessor,p_manifest) THEN
         RAISE EXCEPTION 'Published increment predecessor has changed' USING ERRCODE='55000';
     END IF;
-    INSERT INTO sports_history_access.increment_successor VALUES(p_predecessor,p_version) ON CONFLICT DO NOTHING;
+    IF chosen IS NULL THEN
+        INSERT INTO sports_history_access.increment_successor(predecessor,version) VALUES(p_predecessor,p_version);
+    END IF;
     RETURN sports_history.publish_batch(p_id,p_version);
 END $$;
 REVOKE ALL ON FUNCTION sports_history_access.publish_increment(text,text,bigint,text,jsonb) FROM PUBLIC;
