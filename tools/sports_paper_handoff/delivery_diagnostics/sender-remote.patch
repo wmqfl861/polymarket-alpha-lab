@@ -1,0 +1,24 @@
+--- a/scripts/send_weixin.py
++++ b/scripts/send_weixin.py
+@@ -123,5 +123,11 @@
+
+
+-DIAGNOSTIC_CODES = {
++REMOTE_UNKNOWN_CODES = {
++    "remote_start_unconfirmed", "remote_after_start_io", "remote_receipt_unreadable",
++    "remote_receipt_fields_invalid", "remote_receipt_identity_invalid", "remote_native_exit_nonzero",
++    "remote_confirmation_unavailable", "remote_receipt_late",
++}
++
++DIAGNOSTIC_CODES = REMOTE_UNKNOWN_CODES | {
+     "claimed_processing", "transport_timeout", "transport_error", "transport_process_failed",
+     "transport_output_truncated", "transport_interrupted", "invalid_transport_envelope",
+@@ -286,4 +292,8 @@
+             code = {"UNKNOWN": "remote_unconfirmed", "REPORTED_FAILURE": "remote_reported_failure",
+                     "OWNER_REPLY_REQUIRED": "remote_owner_reply_required"}.get(status, "remote_preflight_refused")
++            if status == "UNKNOWN":
++                remote_code = report.get("diagnostic_code")
++                if isinstance(remote_code, str) and remote_code in REMOTE_UNKNOWN_CODES:
++                    code = remote_code
+             return finish(status, code)
+         stage = "receipt_validation_failed"

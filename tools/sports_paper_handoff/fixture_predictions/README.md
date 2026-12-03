@@ -44,3 +44,9 @@ python -B scripts/football_daily.py predictions --hours 24 --refresh-market
 自然扫描的 `ncaa_focus` 日志逐步记录男女篮有可用模型、通过独立赛程核对、合约合格、数值通过和可参加排名的场数。读进程临时不可用时，原先仍在有效期的冻结预测可继续使用，此时日志显示 `current_reader_unavailable_frozen_inputs`。[篮球重点部署补丁](ncaa-focus.patch)
 
 补丁应用于通知技能的 `scripts/basketball_focus.py`。应用前 SHA-256 为 `1dd4174d02557d8f97182780e212520122fe55a58b0e0732ccfc81ef39b4200d`，应用后为 `cac67d9a32291ac6eadef41058fb4d4820fe66bb5f603cdc4b461cbdbe80a3b0`。从技能根目录执行 `git apply --check` 可核对当前版本。
+
+## 重点通知的报价与平台回执
+
+定时任务提交零元观察时，在持有队列锁的同一事务内核对每场报价的截止时刻。若预检或登记期间有一场到期，系统保留原包，按原顺序重新核验有余量的场次。新包沿用原通知截止时刻。已经提交过、包括平台状态未知的同场通知，按已有队列去重。手工正文使用调用者给出的显式发送截止时间。[逐场时效补丁](../focus_quote_expiry/quote-expiry.patch) · [隔离队列回归](../focus_quote_expiry/tests/test_focus_quote_expiry.py)
+
+定时发送结果为 `UNKNOWN` 时，按原尝试编号读取已经保存的回执。后续投递可区分远端进程启动、启动后读写、回执解析、受理字段、身份核验和确认过期等原因。旧记录的 `hc_remote_unconfirmed` 只表示远端未确认。平台确认和手机实收分别取证。[远端回执分类](../delivery_diagnostics/receipt-remote.patch) · [发送器](../delivery_diagnostics/sender-remote.patch) · [通知端](../delivery_diagnostics/caller-remote.patch)

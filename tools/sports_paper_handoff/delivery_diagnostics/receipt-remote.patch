@@ -1,0 +1,71 @@
+--- a/scripts/invoke_hermes.ps1
++++ b/scripts/invoke_hermes.ps1
+@@ -15,4 +15,5 @@
+
+ function Get-ReceiptStatus($Receipt, [int]$ExitCode, [string]$OwnerId, [string]$OwnerDigest) {
++    $script:unknownReason = 'remote_receipt_fields_invalid'
+     if ($Receipt.success -isnot [bool]) { return 'UNKNOWN' }
+     if (-not $Receipt.success) {
+@@ -24,5 +25,9 @@
+         return 'REPORTED_FAILURE'
+     }
+-    if ($ExitCode -ne 0 -or $Receipt.platform -cne 'weixin' -or $Receipt.chat_id -isnot [string]) {
++    if ($ExitCode -ne 0) {
++        $script:unknownReason = 'remote_native_exit_nonzero'
++        return 'UNKNOWN'
++    }
++    if ($Receipt.platform -cne 'weixin' -or $Receipt.chat_id -isnot [string]) {
+         return 'UNKNOWN'
+     }
+@@ -32,4 +37,5 @@
+     }
+     if ([string]::IsNullOrWhiteSpace([string]$messageId)) { return 'UNKNOWN' }
++    $script:unknownReason = 'remote_receipt_identity_invalid'
+     if ($Receipt.chat_id -cne $OwnerId -and $Receipt.chat_id -cne ('weixin:' + $OwnerId)) {
+         return 'UNKNOWN'
+@@ -99,6 +105,7 @@
+         if ([DateTimeOffset]::UtcNow.ToUnixTimeSeconds() -ge $expiry) { return 'REQUEST_EXPIRED' }
+         $sendStartedAt = [DateTimeOffset]::UtcNow.ToString('o')
+-        $script:submitStarted = $true
++        $script:unknownReason = 'remote_start_unconfirmed'
+         if (-not $child.Start()) { return 'UNKNOWN' }
++        $script:unknownReason = 'remote_after_start_io'
+         $stdout = $child.StandardOutput.ReadToEndAsync()
+         $stderr = $child.StandardError.BaseStream.CopyToAsync([System.IO.Stream]::Null)
+@@ -109,9 +116,15 @@
+         $child.WaitForExit()
+         $stderr.GetAwaiter().GetResult() | Out-Null
++        $script:unknownReason = 'remote_receipt_unreadable'
+         $nativeReceipt = ConvertFrom-Json -InputObject $stdout.GetAwaiter().GetResult()
++        if ($null -eq $nativeReceipt) { return 'UNKNOWN' }
+         $result = Get-ReceiptStatus $nativeReceipt $child.ExitCode $ownerId $Packet.owner_digest
+         if ($result -eq 'ACCEPTED' -and $Packet.attempt_key) {
++            $script:unknownReason = 'remote_confirmation_unavailable'
+             $confirmed = [DateTimeOffset]::UtcNow
+-            if ($confirmed.ToUnixTimeSeconds() -ge $expiry) { return 'UNKNOWN' }
++            if ($confirmed.ToUnixTimeSeconds() -ge $expiry) {
++                $script:unknownReason = 'remote_receipt_late'
++                return 'UNKNOWN'
++            }
+             $confirmedAt = $confirmed.ToString('o')
+             $messageId = [string]$nativeReceipt.message_id
+@@ -135,11 +148,16 @@
+ }
+
+-$script:submitStarted = $false
++$script:unknownReason = $null
+ try {
+     $packet = ConvertFrom-Json -InputObject ([Console]::In.ReadToEnd())
+     $status = Invoke-Delivery $packet
+ } catch {
+-    if ($script:submitStarted) { $status = 'UNKNOWN' } else { $status = 'PREFLIGHT_FAILED' }
++    if ($script:unknownReason) { $status = 'UNKNOWN' } else { $status = 'PREFLIGHT_FAILED' }
+ }
+-if ($status -is [string]) { $status = @{ status = $status } }
++if ($status -is [string]) {
++    $status = @{ status = $status }
++    if ($status.status -ceq 'UNKNOWN' -and $packet.attempt_key -and $script:unknownReason) {
++        $status.diagnostic_code = $script:unknownReason
++    }
++}
+ [pscustomobject]$status | ConvertTo-Json -Compress -Depth 5

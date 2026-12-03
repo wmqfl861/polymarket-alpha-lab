@@ -5,10 +5,12 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import stat
 import subprocess
 import sys
+import tempfile
 from threading import Event
 from types import ModuleType, SimpleNamespace
 
@@ -16,7 +18,7 @@ import pytest
 
 
 PATCHES = Path(__file__).resolve().parents[1]
-SKILLS = Path.home() / ".codex/skills"
+SKILLS = Path(os.environ.get("SPORTS_HANDOFF_TEST_SKILLS", Path.home() / ".codex/skills"))
 SENDER = SKILLS / "hc-hermes-weixin/scripts/send_weixin.py"
 CALLER = SKILLS / "paper-football-weixin/scripts/local_weixin_delivery.py"
 KEY = "1" * 32
@@ -29,15 +31,32 @@ PINS = {
     CALLER: ("caller.patch", "8c73bd89d0c64b35bc75648bbc8695c42fb8ffb55d9eb794a03de734c2b40f36",
              "0bef3de3a23e72649c69e10e177bb242af5073ca8d1178f7e97a7f58f04e2786"),
 }
+REMOTE_PINS = {
+    SENDER: ("sender-remote.patch", "b5844fd5f441aaeb232d86c6275b573524f6e6072568d05086c9456a4682f0ba"),
+    CALLER: ("caller-remote.patch", "15cc8838990cb7d3324f1f64e061a239b6c37a45d6e109a1b69b567018d5e049"),
+}
 
 
-def load_script(path, monkeypatch):
+def patched_bytes(source, patch_name):
+    with tempfile.NamedTemporaryFile() as original:
+        original.write(source)
+        original.flush()
+        result = subprocess.run(["patch", "--batch", "--forward", "--fuzz=0", "-s", "-o", "-", original.name],
+                                input=(PATCHES / patch_name).read_bytes(), stdout=subprocess.PIPE, check=True)
+    return result.stdout
+
+
+def load_script(path, monkeypatch, *, with_remote=False):
     patch, before, after = PINS[path]
+    remote_patch, remote_digest = REMOTE_PINS[path]
     source = path.read_bytes()
     if sha256(source).hexdigest() == before:
-        source = subprocess.run(["patch", "-s", "-o", "-", str(path)], input=(PATCHES / patch).read_bytes(),
-                                stdout=subprocess.PIPE, check=True).stdout
-    assert sha256(source).hexdigest() == after, "the installed script differs from both audited versions"
+        source = patched_bytes(source, patch)
+        assert sha256(source).hexdigest() == after
+    if with_remote and sha256(source).hexdigest() == after:
+        source = patched_bytes(source, remote_patch)
+    expected = {remote_digest} if with_remote else {after, remote_digest}
+    assert sha256(source).hexdigest() in expected, "the script has an unrecognized digest"
     monkeypatch.syspath_prepend(str(path.parent))
     module = ModuleType(path.stem)
     module.__file__ = str(path)
@@ -50,8 +69,8 @@ def forbidden(*args, **kwargs):
 
 
 @pytest.fixture
-def sender(tmp_path, monkeypatch):
-    module = load_script(SENDER, monkeypatch)
+def sender(tmp_path, monkeypatch, request):
+    module = load_script(SENDER, monkeypatch, with_remote=getattr(request, "param", False))
     state = tmp_path / "state"
     state.mkdir(mode=0o700)
     script = tmp_path / "synthetic-script"
@@ -66,8 +85,8 @@ def sender(tmp_path, monkeypatch):
 
 
 @pytest.fixture
-def caller(monkeypatch):
-    module = load_script(CALLER, monkeypatch)
+def caller(monkeypatch, request):
+    module = load_script(CALLER, monkeypatch, with_remote=getattr(request, "param", False))
     module._call = forbidden
     return module
 
@@ -273,3 +292,37 @@ def test_caller_send_propagates_new_code_without_retry(caller):
                             deadline=now + timedelta(minutes=2), target_digest=TARGET, on_submit=lambda **kwargs: True)
     assert calls == ["check", "send"]
     assert (result["state"], result["reason"]) == ("unknown", "hc_invalid_remote_report")
+
+
+@pytest.mark.parametrize("sender,caller", [(True, True)], indirect=True)
+@pytest.mark.parametrize("remote_code, expected", [
+    *[(code, code) for code in (
+        "remote_start_unconfirmed", "remote_after_start_io", "remote_receipt_unreadable",
+        "remote_receipt_fields_invalid", "remote_receipt_identity_invalid", "remote_native_exit_nonzero",
+        "remote_confirmation_unavailable", "remote_receipt_late",
+    )],
+    (None, "remote_unconfirmed"), ("arbitrary text", "remote_unconfirmed"),
+    ({"unexpected": "object"}, "remote_unconfirmed"), ("transport_timeout", "remote_unconfirmed"),
+])
+def test_remote_unknown_only_records_allowlisted_reason(sender, caller, remote_code, expected):
+    report = {"status": "UNKNOWN", "diagnostic_code": remote_code, "detail": "synthetic discarded text"}
+    sender.subprocess.run = lambda *args, **kwargs: wire(report)
+    result = send(sender)
+    assert result["status"] == "UNKNOWN"
+    assert caller.diagnostic_reason(result, "receipt_unconfirmed") == "hc_" + expected
+    sender.subprocess.run = forbidden
+    diagnostic(sender, expected)
+    assert send(sender) == "UNKNOWN"
+
+
+@pytest.mark.parametrize("sender", [True], indirect=True)
+@pytest.mark.parametrize("status, expected, code", [
+    ("ACCEPTED", "UNKNOWN", "receipt_validation_failed"),
+    ("REPORTED_FAILURE", "REPORTED_FAILURE", "remote_reported_failure"),
+    ("OWNER_REPLY_REQUIRED", "OWNER_REPLY_REQUIRED", "remote_owner_reply_required"),
+])
+def test_remote_reason_cannot_override_status_or_receipt(sender, status, expected, code):
+    sender.subprocess.run = lambda *args, **kwargs: wire({"status": status, "diagnostic_code": "remote_receipt_late"})
+    result = send(sender)
+    assert result["status"] == expected
+    diagnostic(sender, code)

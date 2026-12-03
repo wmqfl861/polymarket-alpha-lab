@@ -1,0 +1,15 @@
+--- a/scripts/local_weixin_delivery.py
++++ b/scripts/local_weixin_delivery.py
+@@ -38,4 +38,12 @@
+     "invalid_remote_report": "hc_invalid_remote_report",
+     "remote_unconfirmed": "hc_remote_unconfirmed",
++    "remote_start_unconfirmed": "hc_remote_start_unconfirmed",
++    "remote_after_start_io": "hc_remote_after_start_io",
++    "remote_receipt_unreadable": "hc_remote_receipt_unreadable",
++    "remote_receipt_fields_invalid": "hc_remote_receipt_fields_invalid",
++    "remote_receipt_identity_invalid": "hc_remote_receipt_identity_invalid",
++    "remote_native_exit_nonzero": "hc_remote_native_exit_nonzero",
++    "remote_confirmation_unavailable": "hc_remote_confirmation_unavailable",
++    "remote_receipt_late": "hc_remote_receipt_late",
+     "remote_reported_failure": "hermes_reported_failure",
+     "remote_owner_reply_required": "weixin_owner_message_required",

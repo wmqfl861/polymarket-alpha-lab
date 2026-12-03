@@ -1,0 +1,196 @@
+--- a/scripts/football_daily.py
++++ b/scripts/football_daily.py
+@@ -13,7 +13,7 @@
+ from datetime import UTC, datetime, timedelta
+ from time import monotonic
+
+-from psycopg import Error as DatabaseError
++from psycopg import Error as DatabaseError, Rollback
+ from psycopg.types.json import Jsonb
+
+ from football_feed import (CONFIRMED_BASELINE, CONFIRMED_OPENED_AT, INITIAL_CONFIRMED_LINEUP,
+@@ -972,7 +972,14 @@
+     with store.native_delivery_lock(connection) as granted:
+         if not granted:
+             return {"state": "idle"}
+-        return run_worker(connection, worker_id)
++        result = run_worker(connection, worker_id)
++        # Each replacement drops at least one expired direction. Dispatch through the
++        # regular priority queue while the worker already holds the delivery lock.
++        for _ in range(FOCUS_LIMIT - 1):
++            if result["state"] != "focus_subset_queued":
++                break
++            result = run_worker(connection, worker_id)
++        return result
+
+
+ def claim_pregame_round(connection, now, target, session, candidates):
+@@ -1141,23 +1148,28 @@
+     stage_key = focus_stage_key(row["key"])
+     rows = [row]
+
+-    def current_body():
++    def current_focus():
+         now = store.db_now(connection)
+         current = store.eligible_leases(connection, rows, token, now, handoff_margin=True)
+-        return focus_body(connection, current[0], now) if current else None
++        if not current:
++            return None, None
++        return focus_body(connection, current[0], now), current[0]["detail"]
+
+     def suppress():
+-        connection.execute(
++        withdrawn_row = connection.execute(
+             """UPDATE job SET state = 'suppressed', reason = 'focus_unavailable',
+                               lease_token = NULL, lease_until = NULL
+-               WHERE key = %s AND state = 'leased' AND lease_token = %s""",
++               WHERE key = %s AND state = 'leased' AND lease_token = %s AND attempt_key IS NULL
++               RETURNING key, deadline, detail""",
+             (row["key"], token),
+-        )
++        ).fetchone()
++        if withdrawn_row and queue_fresh_focus_subset(connection, withdrawn_row, store.db_now(connection)):
++            return {"state": "focus_subset_queued", "stage": "focus", "fixtures": 0, "stage_key": stage_key}
+         return {"state": "suppressed", "stage": "focus", "fixtures": 0, "stage_key": stage_key}
+
+     with connection.transaction():
+         store.lock_queue(connection)
+-        body = current_body()
++        body, _ = current_focus()
+         if body is None:
+             return suppress()
+     expected_body = store.digest(body)
+@@ -1172,12 +1184,22 @@
+             if portfolio._installed(connection):
+                 connection.execute("SELECT 1 FROM football_notify.sports_portfolio_account WHERE restart_key = %s FOR UPDATE",
+                                    (portfolio.RESTART_KEY,)).fetchone()
+-            if current_body() != body:
++            checked_body, detail = current_focus()
++            if checked_body != body:
+                 withdrawn = suppress()
+                 return False
+-            return store.submit(connection, rows, token, target, stage_key, row["deadline"], attempt_key=attempt_key,
+-                                body_variant=body_variant, body_digest=body_digest,
+-                                delivery_route=store.PERSONAL_ROUTE)
++            expiries = focus_quote_expiries(detail)
++            with connection.transaction() as claim:
++                if not store.submit(connection, rows, token, target, stage_key, row["deadline"], attempt_key=attempt_key,
++                                    body_variant=body_variant, body_digest=body_digest, delivery_route=store.PERSONAL_ROUTE):
++                    return False
++                # A slow locked registration can cross a price boundary after current_focus().
++                # Undo the uncommitted attempt before the sender can observe a successful claim.
++                if expiries is None or (expiries and min(expiries.values()) <= store.db_now(connection)):
++                    raise Rollback(claim)
++                return True
++            withdrawn = suppress()
++            return False
+
+     try:
+         result = deliver(body, stage_key=stage_key, starts_at=row["starts_at"], deadline=row["deadline"], target_digest=target,
+@@ -1299,28 +1321,85 @@
+     return observed == {(row["id"], row["revision"], row["kickoff"]) for row in matches}
+
+
++def focus_quote_expiries(detail):
++    if "evidence" not in detail and not detail.get("correction_key"):
++        return {}  # Manual text-only notes use their caller-supplied send deadline.
++    evidence = detail.get("evidence")
++    ids = detail.get("fixture_keys")
++    if not isinstance(evidence, list) or not isinstance(ids, list) or not ids or len(evidence) != len(ids):
++        return None
++    try:
++        expiries = {item["fixture_key"]: store.timestamp(item["valid_until"]) for item in evidence}
++        return expiries if len(expiries) == len(ids) and set(expiries) == set(ids) else None
++    except (TypeError, KeyError, ValueError, OverflowError):
++        return None
++
++
++def queue_fresh_focus_subset(connection, original, now):
++    """Preserve the original note and reuse its still-current, independently bound zero-stake evidence."""
++    from sports_focus import render
++
++    detail = original["detail"]
++    expiries = focus_quote_expiries(detail)
++    if (not expiries or detail.get("correction_key") or original["deadline"] <= now + store.MIN_HANDOFF
++            or not min(expiries.values()) <= now < max(expiries.values())):
++        return False
++    try:
++        if any(item.get("sport") not in ("football", "basketball") for item in detail["evidence"]):
++            return False
++        entries = [dict(item, kickoff=store.timestamp(item["kickoff"]), quoted_at=store.timestamp(item["quoted_at"]))
++                   for item in detail["evidence"]]
++        original_body = render(entries)
++        if (not isinstance(original_body, str) or original_body != detail.get("body")
++                or store.digest(original_body) != detail.get("body_digest")):
++            return False
++    except (ArithmeticError, KeyError, TypeError, ValueError):
++        return False
++    # Other submitted or still-pending notes also occupy the normal rolling deduplication window.
++    fixture_ids = list(expiries)
++    notified = {row["id"] for row in connection.execute("""
++        SELECT id FROM unnest(%s::text[]) AS candidate(id) WHERE EXISTS (
++            SELECT 1 FROM job j WHERE j.stage='note' AND j.detail->>'kind'=%s AND j.key<>%s AND j.starts_at >= %s
++              AND j.state IN ('pending','leased','submitted','unknown','accepted')
++              AND j.detail->'fixture_keys' ? candidate.id)
++        """, (fixture_ids, store.FOCUS_KIND, original["key"], now - timedelta(hours=24)))}
++    booked = booked_fixtures(connection, fixture_ids)
++    matches = {row["id"]: row for row in verified_focus_fixtures(connection, fixture_ids, now)}
++    selected = []
++    for item in detail["evidence"]:
++        key = item["fixture_key"]
++        if (key in matches and key not in notified and (item["sport"], key) not in booked
++                and expiries[key] > now and focus_evidence_matches([item], [matches[key]])):
++            selected.append(item)
++    ids = [item["fixture_key"] for item in selected]
++    if not ids:
++        return False
++    key = "focus-subset-" + store.digest(json.dumps([original["key"], ids]))
++    try:
++        body = render([item for item in entries if item["fixture_key"] in ids])
++        queued = enqueue_focus(connection, key, original["deadline"].isoformat(), ids, body,
++                               evidence=selected, start_worker=False)
++    except (ArithmeticError, KeyError, TypeError, ValueError, store.StoreError):
++        return False
++    return queued["state"] == "queued"
++
++
+ def focus_body(connection, row, now):
+     detail = row["detail"]
+     ids, body = detail.get("fixture_keys"), detail.get("body")
+     if (detail.get("kind") != store.FOCUS_KIND or not isinstance(ids, list) or not 1 <= len(ids) <= FOCUS_LIMIT
+             or not valid_focus_body(body, len(ids)) or store.digest(body) != detail.get("body_digest")):
+         return None
+-    if detail.get("correction_key"):
+-        evidence = detail.get("evidence")
+-        if not isinstance(evidence, list) or len(evidence) != len(ids):
+-            return None
+-        try:
+-            if any(store.timestamp(item["valid_until"]) <= now for item in evidence):
+-                return None
+-        except (TypeError, KeyError, ValueError, OverflowError):
+-            return None
++    expiries = focus_quote_expiries(detail)
++    if expiries is None or any(until <= now for until in expiries.values()):
++        return None
+     matches = verified_focus_fixtures(connection, ids, now)
+     if focus_occurrences(matches) != detail.get("fixtures") or booked_fixtures(connection, ids):
+         return None
+     return body
+
+
+-def enqueue_focus(connection, key, until, fixture_ids, body, *, preview=False, evidence=None, correction_key=None):
++def enqueue_focus(connection, key, until, fixture_ids, body, *, preview=False, evidence=None, correction_key=None, start_worker=True):
+     if (not isinstance(key, str) or not FOCUS_KEY.fullmatch(key) or not isinstance(fixture_ids, (list, tuple))
+             or not 1 <= len(fixture_ids) <= FOCUS_LIMIT
+             or any(not isinstance(item, str) or not item or len(item) > 240 or "\x00" in item for item in fixture_ids)):
+@@ -1390,8 +1469,9 @@
+             """,
+             (job_key, now, cutoff, now, Jsonb(detail)),
+         )
+-    start_workers({"urgent": 1})
++    if start_worker:
++        start_workers({"urgent": 1})
+     return result | {"state": "queued"}
+
+
+ def read_focus_body(path):
