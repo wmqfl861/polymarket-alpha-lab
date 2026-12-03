@@ -35,6 +35,11 @@
       "name": "20261201133000_papersim_split_settlement.sql",
       "sha256": "e10bb5daf48c1ecf1864816475b9b559676bdb0b7b7a7650c39edd5c0d91d835",
       "transaction_wrapper": true
+    },
+    {
+      "name": "20261203110000_papersim_split_reporting.sql",
+      "sha256": "cd671198fa10163a43ef900be964ed846b02a111c56cda57b3105e8e850cc19f",
+      "transaction_wrapper": true
     }
   ]
 }

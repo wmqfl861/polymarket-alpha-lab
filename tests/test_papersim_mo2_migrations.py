@@ -1,15 +1,15 @@
 """MO-2 full papersim catalog proofs (2026-11-19 audit-optimizer 05
 node MO-2; 04 section 9).
 
-Offline: the CURRENT manifest lists exactly seven migrations -- the
+Offline: the current manifest lists exactly eight migrations: the
 frozen five-entry FX-26-era history (byte-identical on its own frozen
 tree, proven with unchanged assertions in
 ``tests/test_papersim_fx26_migrations.py``) plus the MO-2
-model-registry migration and the FX-74 payout migration -- the directory glob matches, every entry
+model registry, FX-74 payout and SPLIT reporting migrations. The directory glob matches, every entry
 hash matches the file bytes, wrappers strip and forbidden tokens stay
 out. Native (opt-in disposable cluster): full apply from an empty face
-(applied 7), upgrade from the frozen five-entry face (applied exactly
-2, the FX-26-era rows preserved), and the six-table contract: columns,
+(applied 8), upgrade from the frozen five-entry face (applied exactly
+3, the FX-26-era rows preserved), and the six-table contract: columns,
 the database-side canonical-digest CHECK (convert_to 'UTF8'), the
 CANDIDATE forward-plan CHECK, the jsonb array CHECKs, the UNFREEZE
 actor CHECK and the append-only triggers with pal_app grants.
@@ -34,7 +34,9 @@ MO2_MIGRATION = ('20261119210907_papersim_model_registry.sql',
                  '2547b93d10ffe103e5c3fb9ec457c6e95c8336eb87674f164cdc96bbe17dc416')
 SPLIT_MIGRATION = ('20261201133000_papersim_split_settlement.sql',
                    'e10bb5daf48c1ecf1864816475b9b559676bdb0b7b7a7650c39edd5c0d91d835')
-FULL_CATALOG = MO2_FROZEN_CATALOG + (MO2_MIGRATION, SPLIT_MIGRATION)
+SPLIT_REPORTING = ('20261203110000_papersim_split_reporting.sql',
+                   'cd671198fa10163a43ef900be964ed846b02a111c56cda57b3105e8e850cc19f')
+FULL_CATALOG = MO2_FROZEN_CATALOG + (MO2_MIGRATION, SPLIT_MIGRATION, SPLIT_REPORTING)
 MO2_TABLES = ('optimization_runs', 'model_specs', 'promotion_decisions',
               'model_role_events', 'shadow_predictions',
               'optimizer_control_events')
@@ -59,7 +61,7 @@ def test_live_manifest_lists_the_frozen_five_history_plus_mo2_and_split():
 
 def test_live_catalog_hashes_match_file_bytes_and_strip_wrappers():
     catalog = pm.papersim_migration_catalog(ROOT)
-    assert len(catalog) == 7
+    assert len(catalog) == 8
     for (name, digest, body), (expected_name, expected_digest) in zip(catalog, FULL_CATALOG,
                                                                       strict=True):
         assert name == expected_name
@@ -122,7 +124,7 @@ def _migrated_database():
     """A fully migrated database plus its pal_app DSN."""
     owner_dsn = _fresh_managed_database()
     owner = _connect(owner_dsn, autocommit=False)
-    assert pm.apply_pending_migrations(owner, ROOT) == {'applied': 7, 'pending_before': 7}
+    assert pm.apply_pending_migrations(owner, ROOT) == {'applied': 8, 'pending_before': 8}
     owner.commit()
     owner.close()
     return owner_dsn, owner_dsn.replace('user=pal_owner', 'user=pal_app')
@@ -133,7 +135,7 @@ def test_native_full_catalog_applies_from_an_empty_face():
     owner_dsn = _fresh_managed_database()
     owner = _connect(owner_dsn, autocommit=False)
     result = pm.apply_pending_migrations(owner, ROOT)
-    assert result == {'applied': 7, 'pending_before': 7}
+    assert result == {'applied': 8, 'pending_before': 8}
     assert _ledger(owner) == [(name, digest) for name, digest, _ in
                               pm.papersim_migration_catalog(ROOT)]
     owner.close()
@@ -150,13 +152,12 @@ def test_native_upgrade_from_the_frozen_five_entry_face(tmp_path):
     owner.close()
     owner = _connect(owner_dsn, autocommit=False)
     result = pm.apply_pending_migrations(owner, ROOT)
-    # Exactly the published MO-2 and FX-74 migrations follow the original five.
-    assert result == {'applied': 2, 'pending_before': 2}
+    assert result == {'applied': 3, 'pending_before': 3}
     owner.commit()
     owner.close()
     with _connect(owner_dsn).cursor() as cursor:
         cursor.execute("SELECT count(*) FROM papersim_private.migrations")
-        assert cursor.fetchone()[0] == 7
+        assert cursor.fetchone()[0] == 8
         cursor.execute("SELECT tablename FROM pg_tables WHERE schemaname = 'papersim' "
                        "AND tablename = ANY(%s) ORDER BY tablename", (list(MO2_TABLES),))
         assert [row[0] for row in cursor.fetchall()] == sorted(MO2_TABLES)
@@ -167,15 +168,16 @@ def test_fx74_six_applied_migrations_are_retained_and_exactly_one_is_added(tmp_p
     frozen = write_frozen_mo2_catalog(tmp_path / 'six')
     manifest = frozen / 'database/papersim/migrations.lock.json'
     entries = json.loads(manifest.read_bytes())
-    name, digest = MO2_MIGRATION
-    data = (CATALOG_DIR / name).read_bytes()
-    assert sha256(data).hexdigest() == digest
-    (frozen / 'database/papersim/migrations' / name).write_bytes(data)
-    entries['migrations'].append(dict(name=name, sha256=digest, transaction_wrapper=True))
-    manifest.write_text(json.dumps(entries), encoding='utf-8')
     with _connect(_fresh_managed_database(), autocommit=False) as owner:
-        assert pm.apply_pending_migrations(owner, frozen) == {'applied': 6, 'pending_before': 6}
-        assert _ledger(owner) == list(FULL_CATALOG[:6])
+        for length, (name, digest) in enumerate((MO2_MIGRATION, SPLIT_MIGRATION), start=6):
+            data = (CATALOG_DIR / name).read_bytes()
+            assert sha256(data).hexdigest() == digest
+            (frozen / 'database/papersim/migrations' / name).write_bytes(data)
+            entries['migrations'].append(dict(name=name, sha256=digest, transaction_wrapper=True))
+            manifest.write_text(json.dumps(entries), encoding='utf-8')
+            pending = 6 if length == 6 else 1
+            assert pm.apply_pending_migrations(owner, frozen) == {'applied': pending, 'pending_before': pending}
+            assert _ledger(owner) == list(FULL_CATALOG[:length])
         assert pm.apply_pending_migrations(owner, ROOT) == {'applied': 1, 'pending_before': 1}
         assert _ledger(owner) == list(FULL_CATALOG)
         assert pm.apply_pending_migrations(owner, ROOT) == {'applied': 0, 'pending_before': 0}

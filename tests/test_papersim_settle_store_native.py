@@ -1379,8 +1379,9 @@ def test_later_cash_insert_failure_rolls_back_its_settlement_and_keeps_receipts(
 def test_active_cash_enforcement_matches_the_released_migrations(cash_faces):
     app, _reader, _dsn = cash_faces
     migrations = pm.papersim_migration_catalog(ROOT)
-    assert len(migrations) == 7
-    assert migrations[-1][0] == '20261201133000_papersim_split_settlement.sql'
+    assert len(migrations) == 8
+    assert migrations[-2][0] == '20261201133000_papersim_split_settlement.sql'
+    assert migrations[-1][0] == '20261203110000_papersim_split_reporting.sql'
     protected = ('bankroll_events', 'entries', 'market_outcomes', 'settlements')
     assert app.execute(
         'SELECT c.relname, t.tgtype, t.tgenabled, p.proname '
@@ -1940,3 +1941,14 @@ def test_fx74_split_terminal_snapshot_books_one_cash_leg_per_held_token(app, rep
         (entries[0], "SPLIT", None, Decimal("12.505"), Decimal("0.11"), Decimal("2.395"), Decimal("12.505")),
         (entries[1], "SPLIT", None, Decimal("9.995"), Decimal("0.11"), Decimal("-2.115"), Decimal("9.995")),
     ]
+    amounts = (Decimal("0.500"), Decimal("0.220"), Decimal("0.280"))
+    assert app.execute(
+        "SELECT settlements_total, natural_settled, exit_settled, voided_settled, split_settled,"
+        " split_pnl_gross, split_fee_total, split_pnl_net, natural_hit_rate"
+        " FROM papersim.natural_settlement_summary WHERE settlements_total > 0"
+    ).fetchall() == [(2, 0, 0, 0, 2, *amounts, None)]
+    assert app.execute(
+        "SELECT entered, entries_unsettled, settled_natural, settled_exit, settled_voided, settled_split,"
+        " split_pnl_gross, split_fee_total, split_pnl_net, gross_pnl_sum, fee_total_sum, net_pnl_sum"
+        " FROM papersim.queue_summary_view"
+    ).fetchall() == [(2, 0, 0, 0, 0, 2, *amounts, *amounts)]
