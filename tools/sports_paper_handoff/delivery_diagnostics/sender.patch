@@ -1,6 +1,7 @@
 --- a/scripts/send_weixin.py
 +++ b/scripts/send_weixin.py
-@@ -123,4 +123,16 @@
+@@ -122,6 +122,18 @@
+         os.close(root)
 
 
 +DIAGNOSTIC_CODES = {
@@ -17,7 +18,9 @@
 +
  def read_receipt(key, expected=None):
      if not hex_value(key, 32):
-@@ -135,4 +147,12 @@
+         return "INVALID_INPUT"
+@@ -134,6 +146,14 @@
+                         or metadata.st_mode & 0o077 or metadata.st_size > 4096):
                      return "UNKNOWN"
                  saved = json.load(stream)
 +        if isinstance(saved, dict) and set(saved) == {"diagnostic_code", "diagnostic_at_utc"}:
@@ -30,7 +33,9 @@
 +                    "diagnostic_at_utc": at.astimezone(timezone.utc).isoformat()}
          identity = saved["identity"]
          if (not isinstance(identity, dict) or set(identity) != {"attempt_key","body_variant","target_digest","body_digest"}
-@@ -147,16 +167,10 @@
+                 or identity["attempt_key"] != key or identity["body_variant"] not in {"primary","fallback"}
+@@ -146,18 +166,12 @@
+
 
  def claim(key):
 -    with journal_directory(True) as directory:
@@ -53,7 +58,9 @@
 +    with journal_directory(exclusive) as directory:
          tempname = "." + os.urandom(16).hex()
          fd = os.open(tempname, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600, dir_fd=directory)
-@@ -166,6 +180,13 @@
+         try:
+@@ -165,8 +179,15 @@
+                 stream.write(json.dumps(saved).encode("ascii"))
                  stream.flush()
                  os.fsync(fd)
 -            os.replace(tempname, key, src_dir_fd=directory, dst_dir_fd=directory)
@@ -68,7 +75,9 @@
 +            return True
          finally:
              try:
-@@ -222,4 +243,16 @@
+                 os.unlink(tempname, dir_fd=directory)
+@@ -221,29 +242,68 @@
+             except (OSError, ValueError):
                  return "PREFLIGHT_FAILED"
      fallback = "UNKNOWN" if action == "send" else "PREFLIGHT_FAILED"
 +
@@ -85,7 +94,8 @@
 +    stage = "transport_error"
      try:
          result = subprocess.run(
-@@ -228,21 +261,48 @@
+             ["hc", "exec", "--json", "--on", machine, "--timeout", str(timeout_seconds),
+              "-i", "--", "powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script],
              input=json.dumps(request).encode("ascii"), capture_output=True, timeout=timeout_seconds + 8, check=True,
          )
 +        stage = "invalid_transport_envelope"
@@ -139,3 +149,6 @@
 +            if isinstance(visible, dict) and visible.get("status") == "ACCEPTED":
 +                return {"status": "UNKNOWN", **diagnostic(stage)}
 +        return finish(fallback, stage)
+
+
+ def main():
