@@ -97,3 +97,46 @@ def test_every_fixture_has_a_decision_and_missing_or_expired_results_are_repaire
         revised = coverage.report(conn, later)["fixtures"][0]
         assert revised["revision"] == 2 and "last_available_forecast" not in revised
         assert conn.execute("SELECT count(*) AS n FROM football_notify.sports_portfolio_position").fetchone()["n"] == 0
+
+
+def test_prediction_query_and_csv_show_finals_without_changing_the_pregame_record(db, monkeypatch):
+    import csv
+    from io import StringIO
+    from polymarket_alpha_lab.papersim import fixture_results
+    from tools.sports_paper_handoff.fixture_predictions.export_csv import export
+
+    connect, _ = db
+    games = [fixture("finished", minutes=-150), fixture("unverified", minutes=-120),
+             dict(fixture("postponed", minutes=-60), fixture_state="postponed"), fixture("future")]
+    final = {"state": "final", "home_score": 0, "away_score": 2, "basis": "espn_research_final",
+             "observed_at": NOW.isoformat(), "recorded_at": NOW.isoformat()}
+    calls = []
+
+    def lookup(connection, rows, as_of):
+        calls.append((as_of, [r["id"] for r in rows]))
+        return {("finished", 1): final}
+
+    monkeypatch.setattr(fixture_results, "retained_results", lookup)
+    with connect() as conn:
+        for row in games:
+            conn.execute("""INSERT INTO football_notify.fixture
+                (id,revision,kickoff,fixture_state,info,watch,highlight,first_seen,last_seen)
+                VALUES (%(id)s,%(revision)s,%(kickoff)s,%(fixture_state)s,%(info)s,%(watch)s,false,
+                        %(first_seen)s,%(last_seen)s)""", dict(row, info=jsonb(row["info"])))
+        coverage.reconcile(conn, NOW)
+        assert calls == []
+        report = coverage.report(conn, NOW, hours=1, past_hours=3)
+        assert calls == [(NOW, ["finished", "unverified"])]
+        assert report["stats"]["final_result_states"] == {"final": 1, "no_verified_final": 1, "postponed": 1, "not_started": 1}
+        entry = next(row for row in report["fixtures"] if row["fixture_id"] == "finished")
+        frozen = conn.execute("SELECT payload FROM football_notify.source_cache WHERE cache_key=%s",
+                              (coverage.PREFIX + "current/finished/1",)).fetchone()["payload"]
+        assert entry["final_result"] == final and entry["persisted"]
+        assert "final_result" not in frozen and frozen["sha256"] == entry["sha256"]
+        assert frozen["forecast"] == entry["forecast"] and frozen["decision"] == entry["decision"]
+        stream = StringIO()
+        export(report, stream)
+        csv_rows = {r["比赛编号"]: r for r in csv.DictReader(StringIO(stream.getvalue()))}
+        assert csv_rows["finished"]["主队终场得分"] == "0" and csv_rows["finished"]["客队终场得分"] == "2"
+        assert csv_rows["finished"]["赛果补记时间（北京）"] == "2026-12-02 18:00:00"
+        assert csv_rows["unverified"]["完赛状态"] == "尚无可核终场比分" and csv_rows["unverified"]["主队终场得分"] == ""

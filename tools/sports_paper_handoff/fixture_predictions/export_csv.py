@@ -43,7 +43,8 @@ def export(report, stream):
                      "主胜%", "平局%", "客胜%", "大2.5球%", "小2.5球%", "模型版本", "输入或行情时间（北京）",
                      "市场参考有效至（北京）", "正式结论", "正式原因", "预测缺项或来源说明", "最近一次市场核查",
                      "最近已过期概率",
-                     "零元重点方向", "平台回执", "比赛编号", "修订"])
+                     "零元重点方向", "平台回执", "比赛编号", "修订", "完赛状态", "主队终场得分", "客队终场得分",
+                     "赛果依据", "赛果取证时间（北京）", "赛果补记时间（北京）", "赛果来源缺项"])
     for row in report["fixtures"]:
         forecast, decision = row["forecast"], row["decision"]
         probabilities = forecast["probabilities"]
@@ -57,6 +58,11 @@ def export(report, stream):
         previous_values = previous.get("probabilities")
         watch_state = {"accepted": "平台已受理", "unconfirmed": "平台受理未确认",
                        "no_submission_at_cutoff": "截至本次核对尚无交寄"}.get(watch.get("platform_state"), "")
+        final = row.get("final_result", {})
+        result_state = {"not_started": "尚未开赛", "no_verified_final": "尚无可核终场比分",
+                        "final": "已核实终场", "conflict": "终场比分来源冲突",
+                        "archive_unavailable": "研究归档暂不可用", "archive_invalid": "研究原件未通过核验",
+                        "cancelled": "已取消", "postponed": "已延期"}.get(final.get("state"), "")
         causes = dict.fromkeys(label(c) for c in [forecast.get("team_model_reason"), forecast.get("reason"),
                                forecast.get("research_archive_reason"), forecast.get("archive_reason")] if c)
         writer.writerow([beijing(report["as_of"]), beijing(row["kickoff"]), {"football": "足球", "basketball": "篮球"}[row["sport"]],
@@ -70,7 +76,11 @@ def export(report, stream):
                          json.dumps({"observed_at": previous.get("quoted_at") or previous.get("observed_at"),
                                      "probabilities": previous_values}, ensure_ascii=False) if previous_values else "",
                          watch.get("direction", ""),
-                         watch_state, row["fixture_id"], row["revision"]])
+                         watch_state, row["fixture_id"], row["revision"], result_state,
+                         final.get("home_score", ""), final.get("away_score", ""),
+                         final.get("basis") or " / ".join(final.get("sources", [])),
+                         beijing(final.get("observed_at")), beijing(final.get("recorded_at")),
+                         " / ".join(dict.fromkeys(issue["reason"] for issue in final.get("source_issues", [])))])
 
 
 if __name__ == "__main__":

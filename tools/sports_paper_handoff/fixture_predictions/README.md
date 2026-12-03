@@ -27,6 +27,8 @@ python -B scripts/football_daily.py predictions --hours 24 --refresh
 python -B scripts/football_daily.py predictions --hours 24 --refresh-market
 ```
 
+逐场查询的 `final_result` 给出核对时点可见的终场比分、依据及取证时间。归属不同赛程修订、缺少身份核验或仍在进行的场次留空比分。互相矛盾的比分显示来源冲突。研究赛果另列实际补记时间。赛后字段只在查询时关联，赛前预测的摘要和时间仍可独立核验。
+
 查询 JSON 可以通过本目录的 `export_csv.py` 转成中文 CSV。时间使用北京时间，概率列的单位为百分比。
 
 将安装后的通知脚本目录加入 `PYTHONPATH`，即可从项目根目录运行 `python -m pytest -q tools/sports_paper_handoff/fixture_predictions/tests`。专项用例用合成数据检查定时器、只读查询、手动补齐和失败处理。

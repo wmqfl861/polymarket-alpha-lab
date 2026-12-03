@@ -291,7 +291,7 @@ def _summarize(entries):
     }
 
 
-def _evaluate(connection, now, hours, past_hours, *, catch_up=False):
+def _evaluate(connection, now, hours, past_hours, *, catch_up=False, include_results=False):
     from .basketball_scan.prediction_report import college_forecasts
 
     if not _time(now) or any(type(n) is not int or not 0 <= n <= HORIZON for n in (hours, past_hours)):
@@ -379,6 +379,22 @@ def _evaluate(connection, now, hours, past_hours, *, catch_up=False):
         document.update(sha256=digest, recorded_at=previous["recorded_at"] if unchanged else _iso(now),
                         persisted=unchanged)
         result.append(document)
+    if include_results:
+        from .fixture_results import retained_results
+
+        # These scores are read at query time. They are outside the saved pregame assessment and its digest.
+        inactive = {row["id"] for row in fixtures if row["last_seen"] <= now
+                    and row["fixture_state"] in {"cancelled", "postponed"}}
+        played = [row for row in fixtures if row["kickoff"] <= now and row["id"] not in inactive]
+        finals = retained_results(connection, played, now) if played else {}
+        for row, document in zip(fixtures, result, strict=True):
+            if row["id"] in inactive:
+                final = {"state": row["fixture_state"]}
+            elif row["kickoff"] > now:
+                final = {"state": "not_started"}
+            else:
+                final = finals.get((row["id"], row["revision"]), {"state": "no_verified_final"})
+            document["final_result"] = final
     return result
 
 
@@ -388,8 +404,10 @@ def report(connection, now, *, hours=24, past_hours=0):
     with connection.transaction():
         if transaction_status.name == "IDLE":
             connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-        entries = _evaluate(connection, now, hours, past_hours)
-    return {"as_of": _iso(now), "stats": _summarize(entries), "fixtures": entries}
+        entries = _evaluate(connection, now, hours, past_hours, include_results=True)
+    stats = _summarize(entries)
+    stats["final_result_states"] = dict(Counter(entry["final_result"]["state"] for entry in entries))
+    return {"as_of": _iso(now), "stats": stats, "fixtures": entries}
 
 
 def reconcile(connection, now):

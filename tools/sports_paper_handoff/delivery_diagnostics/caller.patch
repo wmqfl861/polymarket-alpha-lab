@@ -1,0 +1,46 @@
+--- a/scripts/local_weixin_delivery.py
++++ b/scripts/local_weixin_delivery.py
+@@ -26,4 +26,31 @@
+     "REPORTED_FAILURE": "hermes_reported_failure",
+ }
++
++
++DIAGNOSTIC_REASONS = {
++    "claimed_processing": "hc_claimed_processing",
++    "transport_timeout": "hc_transport_timeout",
++    "transport_error": "hc_transport_error",
++    "transport_process_failed": "hc_transport_process_failed",
++    "transport_output_truncated": "hc_transport_output_truncated",
++    "transport_interrupted": "hc_transport_interrupted",
++    "invalid_transport_envelope": "hc_invalid_transport_envelope",
++    "invalid_remote_report": "hc_invalid_remote_report",
++    "remote_unconfirmed": "hc_remote_unconfirmed",
++    "remote_reported_failure": "hermes_reported_failure",
++    "remote_owner_reply_required": "weixin_owner_message_required",
++    "remote_preflight_refused": "hc_remote_preflight_refused",
++    "receipt_validation_failed": "hc_receipt_validation_failed",
++    "receipt_journal_failed": "hc_receipt_journal_failed",
++}
++
++
++def diagnostic_reason(record, default):
++    status = record.get("status")
++    if status in REASONS:
++        return REASONS[status]
++    if status == "UNKNOWN" and isinstance(record.get("diagnostic_code"), str):
++        return DIAGNOSTIC_REASONS.get(record["diagnostic_code"], default)
++    return default
+
+
+@@ -125,5 +152,5 @@
+     if verified:
+         return verified
+-    return {**unknown, "reason": REASONS.get(record.get("status"), unknown["reason"])}
++    return {**unknown, "reason": diagnostic_reason(record, unknown["reason"])}
+
+
+@@ -138,3 +165,3 @@
+     return _verified(record, attempt_key=attempt_key, body_variant=body_variant, body_digest=body_digest,
+                      target_digest=target_digest, earliest=as_utc(submitted_at) - timedelta(seconds=2),
+-                     cutoff=as_utc(deadline)) or unknown
++                     cutoff=as_utc(deadline)) or {**unknown, "reason": diagnostic_reason(record, unknown["reason"])}
