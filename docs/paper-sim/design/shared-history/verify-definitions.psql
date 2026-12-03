@@ -1,0 +1,31 @@
+-- PostgreSQL 18 catalog output from a fresh registered installation, with search_path=pg_catalog.
+DO $$
+DECLARE mismatch text;
+BEGIN
+    WITH expected(name,digest) AS (VALUES
+      ('f:sports_history.begin_batch(text,text,bytea,text)','32715c381b1741ef71b92911e80acd93920f0379ef9770860e558ca3fa2ad66c'),
+      ('f:sports_history.manifest_time(jsonb)','bb0e1714efe66f07d79bd9e028ea92b3e89837c530bc6ab612353c01c7aa7dd2'),
+      ('f:sports_history.missing_files(text,text)','a0ac44a2f1ebf8149a3b7f1db0cd0f92fda3570a36aef3f2a1b78197ca81948f'),
+      ('f:sports_history.publish_batch(text,text)','90053e6ca42944537b2f540117d0fe59659b6a029f0f37f2300136bb6b25f7a6'),
+      ('f:sports_history.put_file(text,text,text,bytea)','1f84ff25d542db94d67da02e4165f124e2056d15822c89b06d1de9ceb2dbc7e0'),
+      ('f:sports_history.register_dataset(text,text,text,text,text)','f1dae3abefba951ba7a4ac653e305d513390f7946fa75d7f16b766a435d5537c'),
+      ('f:sports_history.reject_mutation()','ce8a5f2d115e325da9e56247a766f73cfc5e33738ebb00e0b19746002665205d'),
+      ('f:sports_history.writer_dataset(text)','30973db192cb5e6edc9e5be65b82e22665e25f8b8043500d8f3fdbf918d82a7a'),
+      ('v:alpha_files','27d68a6f29c8428537a0314235940b8a06961843a2ff06c68e07bdf87676acff'),
+      ('v:alpha_raw','bcd9103c93a103504b44a0a0e933e390c597c2416f1d75e485cd08e5cb069ac3'),
+      ('v:alpha_versions','1403e9b500a42d963c39a685d2cd32c5b6a52a9ac4bffd77faba96b9c85fdf33'),
+      ('v:peer_files','676016f982da43ca0545f4ca1d9221d534d1c00520d3bb12f4932165cbfa022e'),
+      ('v:peer_raw','be63225962ef365b5c5c5919df688dfc23ef792be3c01731d1034ddc190f1ac8'),
+      ('v:peer_versions','6e3909d47d2758b3e91e66c46dd434ff78032e367f53de93d200f026d2347fa7')
+    ), actual(name,body) AS (
+      SELECT 'f:'||p.oid::regprocedure::text, pg_get_functiondef(p.oid)
+        FROM pg_proc p WHERE p.pronamespace=to_regnamespace('sports_history')
+      UNION ALL
+      SELECT 'v:'||c.relname, array_to_string(c.reloptions,',') || chr(10) || pg_get_viewdef(c.oid,false)
+        FROM pg_class c WHERE c.relnamespace=to_regnamespace('sports_history') AND c.relkind='v'
+    ) SELECT coalesce(expected.name,actual.name) INTO mismatch FROM expected FULL JOIN actual USING(name)
+      WHERE expected.digest IS DISTINCT FROM encode(sha256(convert_to(actual.body,'UTF8')),'hex') LIMIT 1;
+    IF mismatch IS NOT NULL THEN
+        RAISE EXCEPTION 'Shared history definition fingerprint differs: %',mismatch USING ERRCODE='55000';
+    END IF;
+END $$;

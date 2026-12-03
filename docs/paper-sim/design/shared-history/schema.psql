@@ -359,4 +359,6 @@ BEGIN
             AND objname IN ('begin_batch','put_file','publish_batch','missing_files')),false)))
     ) THEN RAISE EXCEPTION 'Unexpected existing owner or database object grant for shared history'; END IF;
 END $$;
+\ir verify-definitions.psql
+\ir install-ledger.psql
 COMMIT;

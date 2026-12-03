@@ -1,0 +1,43 @@
+\set ON_ERROR_STOP on
+BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
+\if :{?snapshot_id}
+SET TRANSACTION SNAPSHOT :'snapshot_id';
+\endif
+SET LOCAL search_path=pg_catalog;
+SET LOCAL TIME ZONE 'UTC';
+SET LOCAL DateStyle='ISO, YMD';
+\ir verify-definitions.psql
+-- Only digest metadata leaves the database. Hash actual stored bytes, including incomplete publications.
+DO $$
+BEGIN
+    IF EXISTS (SELECT FROM sports_history.payload p
+        LEFT JOIN sports_history.payload s ON (s.audience,s.sha256)=(p.backing_scope,p.sha256)
+        LEFT JOIN sports_share.payload old ON p.body IS NULL AND p.backing_scope IS NULL AND old.sha256_hex=p.sha256
+        WHERE (octet_length(coalesce(p.body,s.body,old.body)),encode(sha256(coalesce(p.body,s.body,old.body)),'hex'))
+                IS DISTINCT FROM (p.byte_length,p.sha256))
+        OR EXISTS (SELECT FROM sports_history.version WHERE manifest_sha256 IS DISTINCT FROM encode(sha256(manifest_bytes),'hex'))
+        OR EXISTS (SELECT FROM sports_share.payload WHERE sha256_hex IS DISTINCT FROM encode(sha256(body),'hex')) THEN
+        RAISE EXCEPTION 'Restored original bytes or backing references differ';
+    END IF;
+END $$;
+WITH rows(name,doc) AS (
+    SELECT 'dataset',to_jsonb(d) FROM sports_history.dataset d
+    UNION ALL SELECT 'version',jsonb_build_array(version_key,dataset_id,version,manifest_sha256,octet_length(manifest_bytes))
+        FROM sports_history.version
+    UNION ALL SELECT 'member',to_jsonb(m) FROM sports_history.member m
+    UNION ALL SELECT 'payload',jsonb_build_array(audience,sha256,byte_length,body IS NOT NULL,backing_scope) FROM sports_history.payload
+    UNION ALL SELECT 'reusable',to_jsonb(r) FROM sports_history.reusable r
+    UNION ALL SELECT 'observation',to_jsonb(o) FROM sports_history.observation o
+    UNION ALL SELECT 'ready',to_jsonb(r) FROM sports_history.ready r
+    UNION ALL SELECT 'publication',to_jsonb(q) FROM sports_history.publication q
+    UNION ALL SELECT 'pilot_release',to_jsonb(a) FROM sports_share.approved_release a
+    UNION ALL SELECT 'pilot_payload',jsonb_build_array(sha256_hex,octet_length(body)) FROM sports_share.payload
+    UNION ALL SELECT 'pilot_receipt',to_jsonb(r) FROM sports_share.receipt r
+    UNION ALL SELECT 'installation',to_jsonb(i) FROM sports_history_maintenance.installation i
+    UNION ALL SELECT 'increment_successor',to_jsonb(i) FROM sports_history_access.increment_successor i
+), hashes AS (SELECT name,encode(sha256(convert_to(doc::text,'UTF8')),'hex') AS digest FROM rows),
+totals AS (SELECT name,count(*) AS rows,encode(sha256(convert_to(string_agg(digest,'' ORDER BY digest COLLATE "C"),'UTF8')),'hex') AS sha256
+    FROM hashes GROUP BY name)
+SELECT jsonb_build_object('format','shared-history-restore-inventory-v1','tables',
+       coalesce(jsonb_object_agg(name,jsonb_build_object('rows',rows,'sha256',sha256)),'{}'::jsonb)) FROM totals;
+COMMIT;

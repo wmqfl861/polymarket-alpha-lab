@@ -265,7 +265,7 @@ def run(connect, psql, pilot_body):
         current.close()
 
 
-def test_new_version_reuses_proved_originals_without_transfer(connect, psql):
+def test_new_version_reuses_proved_originals_without_transfer(connect, psql, *, pg_bin=None):
     """Cold publishers share only bodies that the production writer can prove for its audience."""
     sys.path.insert(0, str(HERE.parents[3]))
     from tools.shared_history import bulk_publish
@@ -352,6 +352,107 @@ def test_new_version_reuses_proved_originals_without_transfer(connect, psql):
         with connect(demo) as verify:
             assert verify.execute("SELECT count(*) FROM pg_largeobject_metadata").fetchone() == (0,)
 
+    check_increment_and_restore(connect, psql, demo, writer)
+    if pg_bin is not None:
+        roundtrip_archive(pg_bin, connect, psql, demo)
+
+
+def check_increment_and_restore(connect, psql, demo, writer):
+    coverage = "alpha-history-increment-coverage"
+    data = "alpha-runtime-orderbook-responses-increments"
+    first = "20261202T000000Z_20261202T010000Z"
+    second = "20261202T010000Z_20261202T020000Z"
+    competing = "20261202T010000Z_20261202T030000Z"
+    with connect(demo) as db:
+        db.execute(f"SET ROLE {writer}")
+
+        def begin(dataset, version):
+            db.execute("SELECT sports_history_access.register_dataset(%s,%s,'synthetic increment','alpha','test')",
+                       (dataset, ALPHA))
+            raw = canonical(dict(format="shared-history-v1", dataset_id=dataset, version=version, files=[]))
+            digest = sha256(raw).hexdigest()
+            db.execute("SELECT sports_history.begin_batch(%s,%s,%s,%s)", (dataset, version, raw, digest))
+            return digest
+
+        seed = begin(coverage, first)
+        previous = db.execute("SELECT sports_history.publish_batch(%s,%s)", (coverage, first)).fetchone()[0]
+        data_hash = begin(data, second)
+        begin(coverage, second)
+        begin(coverage, competing)
+        def publish(conn, dataset, version, siblings="{}"):
+            return conn.execute("SELECT sports_history_access.publish_increment(%s,%s,%s,%s,%s::jsonb)",
+                                (dataset, version, previous, seed, siblings)).fetchone()[0]
+        siblings = json.dumps({data: data_hash})
+        fail_as("55000", lambda: publish(db, coverage, second, siblings))
+        db.autocommit = False
+        data_id = publish(db, data, second)
+        with connect(demo) as other, ThreadPoolExecutor(max_workers=1) as pool:
+            other.execute(f"SET ROLE {writer}")
+            future = pool.submit(publish, other, coverage, competing)
+            try:
+                future.result(timeout=0.15)
+                raise AssertionError("competing increment ignored the publication lock")
+            except TimeoutError:
+                pass
+            db.commit()
+            fail_as("55000", lambda: future.result(timeout=5))
+        assert publish(db, data, second) == data_id
+        assert publish(db, coverage, second, siblings) > data_id
+        db.commit()
+    before = json.loads(psql(HERE / "restore-inventory.psql", "-d", demo, "-At"))
+    assert before["tables"]["increment_successor"]["rows"] == 1
+    assert before["tables"]["installation"]["rows"] == 1
+    psql(HERE / "schema.psql", "-d", demo)
+    assert before == json.loads(psql(HERE / "restore-inventory.psql", "-d", demo, "-At"))
+    with connect(demo) as admin:
+        admin.execute("ALTER VIEW sports_history.alpha_raw SET (security_barrier=false)")
+        try:
+            psql(HERE / "schema.psql", "-d", demo)
+        except AssertionError as err:
+            assert "definition fingerprint differs: v:alpha_raw" in str(err)
+        else:
+            raise AssertionError("Drifted view passed schema reinstallation")
+        admin.execute("ALTER VIEW sports_history.alpha_raw SET (security_barrier=true)")
+        admin.execute("ALTER FUNCTION sports_history.publish_batch(text,text) SET statement_timeout='5s'")
+        try:
+            psql(HERE / "schema.psql", "-d", demo)
+        except AssertionError as err:
+            assert "definition fingerprint differs: f:sports_history.publish_batch" in str(err)
+        else:
+            raise AssertionError("Drifted function passed schema reinstallation")
+        admin.execute("ALTER FUNCTION sports_history.publish_batch(text,text) RESET statement_timeout")
+
+
+def roundtrip_archive(pg_bin, connect, psql, demo):
+    """Compare a single source snapshot with its full restore on a second disposable cluster."""
+    env = {"PATH": os.defpath, "LC_ALL": "C", "PGPASSFILE": os.devnull}
+    with TemporaryDirectory(prefix="history-synthetic-dump-") as tmp:
+        archive = Path(tmp) / "history.dump"
+
+        def pg(command, connection, *args):
+            child = subprocess.run([pg_bin / command, "-h", connection.info.host, "-U", connection.info.user,
+                                    "-d", demo, *args], env=env, stdin=subprocess.DEVNULL, capture_output=True)
+            if child.returncode:
+                raise AssertionError(f"{command} failed in the disposable cluster, exit {child.returncode}")
+
+        with connect(demo) as source, source.transaction():
+            source.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
+            snapshot = source.execute("SELECT pg_export_snapshot()").fetchone()[0]
+            inventory = json.loads(psql(HERE / "restore-inventory.psql", "-d", demo, "-At",
+                                        "-v", f"snapshot_id={snapshot}"))
+            pg("pg_dump", source, "-Fc", "--snapshot", snapshot, "-f", archive)
+        with cluster(pg_bin) as (restored, restored_psql):
+            with restored("postgres") as admin:
+                for login in ("pm_history_center_writer", "pm_history_public_read"):
+                    admin.execute(f"CREATE ROLE {login} LOGIN")
+                admin.execute(f"CREATE DATABASE {demo} OWNER {OWNER} TEMPLATE template0")
+            with restored(demo) as target:
+                pg("pg_restore", target, "--exit-on-error", "--single-transaction", archive)
+            second = json.loads(restored_psql(HERE / "restore-inventory.psql", "-d", demo, "-At"))
+            assert second == inventory
+            print("synthetic two-cluster dump/restore inventoried", len(second["tables"]), "nonempty tables",
+                  "dump_sha256", sha256(archive.read_bytes()).hexdigest())
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
@@ -361,5 +462,5 @@ if __name__ == "__main__":
     print("start", datetime.now(timezone.utc).isoformat(timespec="seconds"), flush=True)
     with cluster(args.pg_bin) as setup:
         run(*setup, args.pilot_original.read_bytes())
-        test_new_version_reuses_proved_originals_without_transfer(*setup)
+        test_new_version_reuses_proved_originals_without_transfer(*setup, pg_bin=args.pg_bin)
     print("shared history native regression passed", datetime.now(timezone.utc).isoformat(timespec="seconds"))

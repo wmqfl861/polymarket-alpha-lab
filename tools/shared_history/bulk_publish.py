@@ -14,6 +14,9 @@ import sys
 from tempfile import TemporaryDirectory
 import time
 
+from tools.historical_replay.shared_history_reader import HistoryReader
+from tools.shared_history.increment_chain import COVERAGE, SOURCES, check_lower, incremental_dataset, published_predecessor
+
 CHUNK = 8 * 1024 * 1024
 GROUP = 64 * 1024 * 1024
 ITEMS = 3000
@@ -338,7 +341,44 @@ def put_group(gateway,root,sql_args,group,known):
     return byte_count
 
 
-def publish(gateway,catalog,row,known,receipts):
+def check_increment(catalog, rows, reader):
+    increments = [row for row in rows if incremental_dataset(row['dataset_id'])]
+    if not increments:
+        return None
+    coverage = [row for row in increments if row['dataset_id'] == COVERAGE]
+    checked(len(coverage) == 1 and len(rows) == len(increments), 'increment requires a complete coverage catalog')
+    cover = coverage[0]
+    root, _, members = dataset_manifest(catalog, cover)
+    summaries = [m for m in members if m['path'] == 'summary.json']
+    checked(len(summaries) == 1, 'coverage requires one summary')
+    member = summaries[0]
+    body = (root / 'blobs' / member['sha256']).read_bytes()
+    checked(len(body) == member['bytes'] and sha256(body).hexdigest() == member['sha256'], 'invalid coverage summary')
+    summary = json.loads(body)
+    after = datetime.fromisoformat(summary['after_exclusive_utc'])
+    through = datetime.fromisoformat(summary['through_inclusive_utc'])
+    checked(after.utcoffset() is not None and through.utcoffset() is not None and after < through,
+            'invalid increment bounds')
+    version = '_'.join(t.astimezone(UTC).strftime('%Y%m%dT%H%M%SZ') for t in (after, through))
+    checked(all(row['version'] == version for row in rows) and len({row['dataset_id'] for row in rows}) == len(rows),
+            'mixed or repeated increment datasets')
+    expected = {r['dataset_id']: r['manifest_sha256'] for r in increments if r != cover}
+    checked(summary.get('data_manifests') == expected, 'increment data catalogs differ from coverage')
+    prior, prev_summary = published_predecessor(reader, after, current=cover)
+    checked(summary.get('predecessor') == prior, 'increment predecessor differs from published coverage')
+    for source in SOURCES:
+        check_lower(source, prev_summary, summary[source]['lower'])
+        for boundary in ('lower', 'upper'):
+            counts = summary[source][boundary]
+            checked(isinstance(counts.get('inventory_sha256'), str) and HEX.fullmatch(counts['inventory_sha256'])
+                    and all(type(counts.get(k)) is int and counts[k] >= 0 for k in ('rows', 'bytes')),
+                    'invalid source boundary in increment coverage')
+    return prior, expected
+
+
+def publish(gateway,catalog,row,known,receipts, *, increment=None):
+    if incremental_dataset(row['dataset_id']):
+        checked(increment is not None, 'increment publication requires verified predecessor')
     root,raw,files=dataset_manifest(catalog,row)
     start=time.monotonic()
     args,missing=stage_manifest(gateway,catalog,row,files)
@@ -359,7 +399,14 @@ def publish(gateway,catalog,row,known,receipts):
         done+=len(group)
         progress(dataset=row['dataset_id'],committed=done,pending=len(missing)-done,body_bytes_in_group=size,
                  compressed_bytes_acknowledged=gateway.uploaded,elapsed_s=round(time.monotonic()-start,1))
-    batch=int(gateway.sql(f'SELECT sports_history.publish_batch({args});')[-1])
+    if incremental_dataset(row['dataset_id']):
+        prior, expected = increment
+        siblings = expected if row['dataset_id'] == COVERAGE else {}
+        batch = int(gateway.sql(f"SELECT sports_history_access.publish_increment({args},"
+                                 f"{int(prior['batch_id'])},{quote(prior['manifest_sha256'])},"
+                                 f"{quote(json.dumps(siblings))}::jsonb);")[-1])
+    else:
+        batch=int(gateway.sql(f'SELECT sports_history.publish_batch({args});')[-1])
     rec={'dataset_id':row['dataset_id'],'version':row['version'],'audience':audience,'publisher':row['publisher'],
          'manifest_sha256':row['manifest_sha256'],'files':len(files),'source_bytes':sum(f['bytes'] for f in files),
          'original_bytes_staged':original_bytes,
@@ -395,12 +442,16 @@ def main():
     args=parser.parse_args()
     sys.path.insert(0,str(args.transport_dir.resolve()))
     import transport
-    gateway=Gateway(transport,args.level,args.streams)
+    gateway = None
     known={}
     for catalog in args.catalogs:
-        for row in json.loads(catalog.read_bytes())['datasets']:
+        rows = json.loads(catalog.read_bytes())['datasets']
+        increment = check_increment(catalog, rows, HistoryReader())
+        if gateway is None:
+            gateway = Gateway(transport,args.level,args.streams)
+        for row in sorted(rows, key=lambda r: r['dataset_id'] == COVERAGE):
             if not args.only or row['dataset_id'] in args.only:
-                publish(gateway,catalog,row,known,args.receipts)
+                publish(gateway,catalog,row,known,args.receipts,increment=increment)
 
 
 if __name__=='__main__':

@@ -9,6 +9,8 @@ import json
 import os
 from pathlib import Path
 
+from tools.historical_replay.shared_history_reader import HistoryReader
+from tools.shared_history.increment_chain import COVERAGE, check_lower, published_predecessor
 from tools.historical_replay.shared_history_alpha_inventory import (
     DIGEST, FOOTBALL_DATA, HISTORY_KINDS, HTTP_KINDS, PRIVATE, PUBLIC_BODY, REPO, STUDY,
     Package, connect_managed, connect_sports_paper_peer, disclosure_risk, euro_basketball_delivery,
@@ -115,12 +117,16 @@ def snapshot_totals(conn, after, through, *, operating=False):
         table, clock, length = 'football_notify.paper_book_response', 'first_received_at', 'octet_length(raw_body)'
     else:
         table, clock, length = 'papersim.snapshots', 'fetched_at', 'byte_length'
-    query = f'SELECT COUNT(*) AS n,COALESCE(SUM({length}),0) AS size FROM {table} WHERE {clock}<=%s'
+    digest = 'response_sha256' if operating else 'content_sha256'
+    query = f"""SELECT COUNT(*) AS n, COALESCE(SUM({length}),0) AS size,
+        encode(sha256(convert_to(coalesce(string_agg({digest} || ':' || {length}::text,
+            chr(10) ORDER BY {digest} COLLATE "C"),''),'UTF8')),'hex') AS inventory
+        FROM {table} WHERE {clock}<=%s"""
     counts = {}
     for name, time in [('lower', after), ('upper', through)]:
         row = conn.execute(query, (time,)).fetchone()
-        n, size = (row['n'], row['size']) if operating else row
-        counts[name] = {'rows': int(n), 'bytes': int(size)}
+        n, size, inventory = (row['n'], row['size'], row['inventory']) if operating else row
+        counts[name] = {'rows': int(n), 'bytes': int(size), 'inventory_sha256': inventory}
     return counts
 
 
@@ -262,34 +268,39 @@ def main():
         cli.error('stage outside the repository')
     version = after.strftime('%Y%m%dT%H%M%SZ') + '_' + through.strftime('%Y%m%dT%H%M%SZ')
     os.umask(0o077)
+    predecessor, prior_window = published_predecessor(HistoryReader(), after)
     with closing(connect_managed(STUDY)) as conn, conn.transaction():
         conn.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')
         study_counts = snapshot_totals(conn, after, through)
+        check_lower('study_cumulative', prior_window, study_counts['lower'])
         datasets, study, bindings = stage_study(conn, root, version, after, through)
     with closing(connect_sports_paper_peer(read_only=True)) as conn, conn.transaction():
         conn.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')
         runtime_counts = snapshot_totals(conn, after, through, operating=True)
+        check_lower('runtime_cumulative', prior_window, runtime_counts['lower'])
         books_datasets, books = stage_books(conn, root, version, after, through)
     for rows, totals in [(study, study_counts), (books, runtime_counts)]:
-        if {k: totals['upper'][k] - v for k, v in totals['lower'].items()} != interval_totals(rows):
+        if {k: totals['upper'][k] - totals['lower'][k] for k in ('rows', 'bytes')} != interval_totals(rows):
             raise ValueError('physical interval count or bytes differs from the two source bounds')
     datasets.extend(books_datasets)
     summary = {'after_exclusive_utc': after.isoformat(), 'through_inclusive_utc': through.isoformat(),
                'study_physical': interval_totals(study), 'runtime_originals': interval_totals(books),
                'study_cumulative': study_counts, 'runtime_cumulative': runtime_counts,
+               'predecessor': predecessor,
+               'data_manifests': {d['dataset_id']: d['manifest_sha256'] for d in datasets},
                'study_index_only': dict(Counter(r['index_only'] for r in study if 'index_only' in r)),
                'runtime_index_only': sum('index_only' in r for r in books),
                'complete_http_pairs': len(bindings),
                'new_receipts_with_earlier_body': sum(b['body_before_or_at_lower_bound'] for b in bindings),
                'earlier_receipts_with_new_body': sum(b['receipt_before_or_at_lower_bound'] for b in bindings)}
-    if study or books:
-        coverage = Package(root, 'alpha-history-increment-coverage', version,
-                           'sealed interval source inventory and original receipt bindings', 'alpha', PRIVATE)
-        for name, obj in [('summary', summary), ('study-index', study), ('http-bindings', bindings), ('runtime-index', books)]:
-            data = json_bytes(obj)
-            h = coverage.blob(data)
-            coverage.add(name + '.json', f'increment/{version}/{name}', h, len(data))
-        datasets.append(coverage.finish())
+    # Empty windows also need a published upper bound for the next export.
+    coverage = Package(root, COVERAGE, version,
+                       'sealed interval source inventory and original receipt bindings', 'alpha', PRIVATE)
+    for name, obj in [('summary', summary), ('study-index', study), ('http-bindings', bindings), ('runtime-index', books)]:
+        data = json_bytes(obj)
+        h = coverage.blob(data)
+        coverage.add(name + '.json', f'increment/{version}/{name}', h, len(data))
+    datasets.append(coverage.finish())
     persist(root / 'catalogs' / (version + '.json'), json_bytes({'datasets': datasets}))
     persist(root / 'evidence' / (version + '.json'), json_bytes(summary))
     print(json.dumps(summary, sort_keys=True))

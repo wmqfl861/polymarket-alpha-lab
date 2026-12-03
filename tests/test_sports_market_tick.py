@@ -10,11 +10,41 @@ import sys
 
 import pytest
 from tools.sports_market_windows import run_scans as runner
+from tools.sports_market_windows import check_research_db as readiness
 
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNNER = ROOT / "tools/sports_market_windows/run_scans.py"
 SERVICE = ROOT / "deploy/systemd/user/pal-euro-soccer-study.service"
+
+
+def test_start_checks_registered_database_and_reports_only_an_unavailability_code(tmp_path, monkeypatch, capsys):
+    config = (SERVICE.parent / (SERVICE.name + ".d") / "database-readiness.conf").read_text()
+    assert "ExecStartPre=" in config and "tools/sports_market_windows/check_research_db.py" in config
+    monkeypatch.chdir(tmp_path)
+    class Healthy:
+        closed = False
+
+        def close(self):
+            self.closed = True
+
+    ok = Healthy()
+    monkeypatch.setattr(readiness, "connect_managed", lambda root: ok)
+    assert readiness.probe() == 0 and ok.closed
+    assert capsys.readouterr().out == ""
+
+    def unavailable(root):
+        assert root == tmp_path
+        raise OSError("private topology")
+
+    monkeypatch.setattr(readiness, "connect_managed", unavailable)
+    assert readiness.probe() == 69
+    def timeout(args, **kw):
+        assert args[-1] == "--probe" and kw["timeout"] == 10
+        raise subprocess.TimeoutExpired(args, 10)
+    monkeypatch.setattr(readiness.subprocess, "run", timeout)
+    assert readiness.main() == 69
+    assert capsys.readouterr().out == "research_database=unavailable\n"
 
 
 @pytest.mark.parametrize("owner,enabled,expected", [(True, True, True), (False, True, False), (True, False, False)])

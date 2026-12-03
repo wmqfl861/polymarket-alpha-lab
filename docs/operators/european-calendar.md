@@ -1,5 +1,7 @@
 # 五联赛赛历暂停与恢复
 
+研究服务换版时同时安装 `pal-euro-soccer-study.service.d/database-readiness.conf`，沿用现有定时器。每次启动前，探针在十秒内打开项目登记的研究库并验证实例和角色。失败时本轮停在启动前，返回 69 并输出 `research_database=unavailable`。处理这项故障时检查现有数据库单元及研究库是否可用，待下次定时运行。下述来源恢复命令只用于已经登记的来源拒绝。
+
 在研究检出运行以下命令，读取当天的 `calendar_source`。处于暂停时，`since_utc`、`category`、`http_status` 和该事件的 `pause_sha256` 同行输出。收到来源拒绝时，记录原件摘要并告知机主。五联赛共用这一来源状态，原定时器和独立新闻派发继续运行。
 
 ```sh

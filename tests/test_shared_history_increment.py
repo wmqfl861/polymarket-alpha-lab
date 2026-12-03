@@ -1,6 +1,10 @@
 from datetime import UTC, datetime, timedelta
 from hashlib import sha256
 import json
+import sys
+from contextlib import nullcontext
+
+import pytest
 
 from tools.historical_replay import shared_history_increment as inc
 
@@ -71,3 +75,69 @@ def test_prior_holdout_provenance_prevents_opening_a_new_response_with_the_same_
     assert outputs == [] and bindings == []
     assert len(index) == 2
     assert {row['index_only'] for row in index} == {'registered_holdout_or_unseparated_season'}
+
+
+@pytest.mark.parametrize("late_source", ["study_cumulative", "runtime_cumulative", None])
+def test_normal_increment_reconciles_previous_publication_before_exposing_a_catalog(tmp_path, monkeypatch, late_source):
+    from tools.shared_history import bulk_publish
+
+    start = datetime(2026, 12, 1, tzinfo=UTC)
+    end = start + timedelta(hours=1)
+    counts = {"rows": 2, "bytes": 25, "inventory_sha256": "a" * 64}
+    previous = {"through_inclusive_utc": start.isoformat(),
+                **{source: {"upper": counts.copy()} for source in ("study_cumulative", "runtime_cumulative")}}
+
+    class Reader:
+        def request(self, op):
+            assert op == "list"
+            return {"entries": [{"dataset_id": inc.COVERAGE, "version": "prior", "batch_id": 41,
+                                 "manifest_sha256": "b" * 64}]}
+
+        def manifest(self, dataset, version, digest):
+            assert (dataset, version, digest) == (inc.COVERAGE, "prior", "b" * 64)
+            return {"files": [{"path": "summary.json"}]}
+
+        def read(self, manifest, members):
+            return {"summary.json": inc.json_bytes(previous)}
+
+    class Source:
+        def transaction(self):
+            return nullcontext()
+
+        def close(self):
+            pass
+
+        def execute(self, query):
+            assert query == "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
+
+    monkeypatch.setattr(inc, "HistoryReader", Reader)
+    monkeypatch.setattr(inc, "connect_managed", lambda root: Source())
+    monkeypatch.setattr(inc, "connect_sports_paper_peer", lambda **kw: Source())
+
+    def totals(conn, after, through, operating=False):
+        source = "runtime_cumulative" if operating else "study_cumulative"
+        count = counts.copy()
+        if source == late_source:
+            count.update(rows=3, bytes=35)
+        return {"lower": count, "upper": count.copy()}
+
+    monkeypatch.setattr(inc, "snapshot_totals", totals)
+    monkeypatch.setattr(inc, "stage_study", lambda *_: ([], [], []))
+    monkeypatch.setattr(inc, "stage_books", lambda *_: ([], []))
+    monkeypatch.setattr(sys, "argv", ["increment", "--after", start.isoformat(), "--through",
+                                     end.isoformat(), "--output", str(tmp_path)])
+    if late_source:
+        with pytest.raises(ValueError, match=late_source + " predecessor boundary differs"):
+            inc.main()
+        assert not (tmp_path / "catalogs").exists()
+    else:
+        inc.main()
+        catalog, = (tmp_path / "catalogs").iterdir()
+        rows = json.loads(catalog.read_bytes())["datasets"]
+        (prior, siblings) = bulk_publish.check_increment(catalog, rows, Reader())
+        assert prior["batch_id"] == 41 and siblings == {}
+        previous["study_cumulative"]["upper"]["inventory_sha256"] = "e" * 64
+        with pytest.raises(ValueError, match="inventory_sha256"):
+            bulk_publish.check_increment(catalog, rows, Reader())
+        with pytest.raises(ValueError, match="complete coverage"):
+            bulk_publish.check_increment(catalog, [{"dataset_id": "alpha-research-espn-increments"}], Reader())

@@ -32,4 +32,5 @@ AS SELECT * FROM sports_history.alpha_raw WHERE audience='shared';
 GRANT SELECT ON sports_history_access.shared_versions,sports_history_access.shared_files,sports_history_access.shared_raw
 TO pm_history_public_read;
 GRANT CONNECT ON DATABASE pm_shared_sports_pilot TO pm_history_public_read;
+\ir publish-increment.psql
 COMMIT;
