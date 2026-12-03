@@ -91,20 +91,21 @@ def settle(connection, *, restart_key):
         errors = []
         for bet in pending:
             try:
-                if bet["sport"] == "football":
-                    resolved = football_result(connection, bet)
-                else:
-                    resolved = basketball_result(bet, now)
-                if resolved is None:
-                    outcomes["awaiting_source"] += 1
-                    continue
-                identity = {key: bet[key] for key in ("sport", "fixture_key", "fixture_revision", "market_id",
-                                                       "outcome", "token_id", "condition_id", "model_version")}
-                portfolio.settle(connection, restart_key=restart_key, **identity, result=resolved["result"], evidence=resolved["evidence"],
-                                 resolved_at=resolved["resolved_at"])
+                with connection.transaction():
+                    if bet["sport"] == "football":
+                        resolved = football_result(connection, bet)
+                    else:
+                        resolved = basketball_result(bet, now)
+                    if resolved is None:
+                        outcomes["awaiting_source"] += 1
+                        continue
+                    identity = {key: bet[key] for key in ("sport", "fixture_key", "fixture_revision", "market_id",
+                                                           "outcome", "token_id", "condition_id", "model_version")}
+                    portfolio.settle(connection, restart_key=restart_key, **identity, result=resolved["result"],
+                                     evidence=resolved["evidence"], resolved_at=resolved["resolved_at"])
                 outcomes[resolved["result"]] += 1
-            except (KeyError, ValueError, OSError, portfolio.PortfolioError) as exc:
-                errors.append({"market": bet["market_id"], "error": type(exc).__name__})
+            except Exception as exc:
+                errors.append({"market": bet["market_id"], "error": type(exc).__name__, "reason_code": "position_failed"})
         report = {"state": "needs_retry" if errors else "complete", "observed_at": now.isoformat(),
                   "due": len(pending), "outcomes": dict(outcomes), "errors": errors}
         save_cache(connection, LATEST_SETTLE, report)
@@ -114,7 +115,16 @@ def settle(connection, *, restart_key):
 def settle_and_collect(connection, *, restart_key):
     from . import forward as basketball_forward
 
-    settlement = settle(connection, restart_key=restart_key)
-    forward = basketball_forward.tick(connection)
-    return {"settlement": settlement, "basketball_observations": forward,
-            "college_price_window": college_scan(connection, window_only=True)}
+    stages = (
+        ("settlement", settle, {"restart_key": restart_key}),
+        ("basketball_observations", basketball_forward.tick, {}),
+        ("college_price_window", college_scan, {"window_only": True}),
+    )
+    reports = {}
+    for name, run, options in stages:
+        try:
+            reports[name] = run(connection, **options)
+        except Exception as exc:
+            # The scheduled session is autocommit. Individual writes own their transaction.
+            reports[name] = {"state": "failed", "reason_code": name + "_failed", "error": type(exc).__name__}
+    return reports

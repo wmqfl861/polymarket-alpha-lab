@@ -224,7 +224,7 @@ def _result(rows, clock):
                     "evidence": proof | {"selected_token": token, "selected_payout": payout}}
 
 
-def _write_result(connection, row, settled, now):
+def _write_result(connection, row, settled, now, *, retry_reason=None):
     proof = feed.record(feed.record(settled).get("evidence"))
     at = feed.record(settled).get("resolved_at")
     at = feed.stamp(at) if isinstance(at, str) else at
@@ -244,7 +244,7 @@ def _write_result(connection, row, settled, now):
         """, (STUDY, row["fixture_key"], row["fixture_revision"], row["market_id"], token, row["contract_digest"],
               row["sample_id"], row["league"], at, result, Jsonb(proof)))
         return result
-    reason = "result_evidence_mismatch" if settled else "result_source_pending"
+    reason = retry_reason or ("result_evidence_mismatch" if settled else "result_source_pending")
     connection.execute("""
         INSERT INTO football_notify.basketball_forward_result_retry (study_key, sample_id, token_id, next_at, reason_code)
         VALUES (%s,%s,%s,%s,%s) ON CONFLICT (study_key, sample_id, token_id)
@@ -396,20 +396,58 @@ def tick(connection):
         registered = _register(connection)
         now = store.db_now(connection)
         clock = feed._clock(now)
-        captures = _due_fixtures(connection, now, registered)
         captured = Counter()
         results = Counter()
+        errors = []
+        try:
+            with connection.transaction():
+                captures = _due_fixtures(connection, now, registered)
+        except Exception as exc:
+            errors.append({"reason_code": "capture_query_failed", "error": type(exc).__name__})
+            captures = []
         with ThreadPoolExecutor(max_workers=8) as workers:
-            for row, report, started, finished in workers.map(lambda row: _review(row, clock), captures):
-                if report is not None and _record(connection, row, report, started, finished):
-                    captured[row["phase"]] += 1
+            reviews = [(row, workers.submit(_review, row, clock)) for row in captures]
+            for row, future in reviews:
+                try:
+                    _, report, started, finished = future.result()
+                except Exception as exc:
+                    errors.append({"fixture": row["id"], "reason_code": "review_failed", "error": type(exc).__name__})
+                    started = finished = clock()
+                    report = {"reason_code": "review_failed", "coverage_gap": True}
+                if report is None:
+                    continue
+                try:
+                    with connection.transaction():
+                        saved = _record(connection, row, report, started, finished)
+                    if saved:
+                        captured[row["phase"]] += 1
+                except Exception as exc:
+                    errors.append({"fixture": row["id"], "reason_code": "capture_write_failed", "error": type(exc).__name__})
             due = defaultdict(list)
-            for row in _due_results(connection, clock()):
-                identity = tuple(row[name] for name in ("fixture_key", "fixture_revision", "market_id", "contract_digest"))
-                due[identity].append(row)
-            for settled_rows in workers.map(lambda rows: list(_result(rows, clock)), due.values()):
+            try:
+                with connection.transaction():
+                    for row in _due_results(connection, clock()):
+                        identity = tuple(row[name] for name in ("fixture_key", "fixture_revision", "market_id", "contract_digest"))
+                        due[identity].append(row)
+            except Exception as exc:
+                errors.append({"reason_code": "result_query_failed", "error": type(exc).__name__})
+            pending = [(rows, workers.submit(list, _result(rows, clock))) for rows in due.values()]
+            for rows, future in pending:
+                retry_reason = None
+                try:
+                    settled_rows = future.result()
+                except Exception as exc:
+                    retry_reason = "result_review_failed"
+                    errors.append({"fixture": rows[0]["fixture_key"], "reason_code": retry_reason, "error": type(exc).__name__})
+                    settled_rows = [(row, None) for row in rows]
                 for row, settled in settled_rows:
-                    results[_write_result(connection, row, settled, store.db_now(connection))] += 1
-        return status(connection) | {"captured_this_run": dict(captured), "results_this_run": dict(results)}
+                    try:
+                        with connection.transaction():
+                            outcome = _write_result(connection, row, settled, store.db_now(connection), retry_reason=retry_reason)
+                        results[outcome] += 1
+                    except Exception as exc:
+                        errors.append({"fixture": row["fixture_key"], "reason_code": "result_write_failed", "error": type(exc).__name__})
+        report = status(connection)
+        return report | {"captured_this_run": dict(captured), "results_this_run": dict(results), "errors": errors}
     finally:
         connection.execute("SELECT pg_advisory_unlock(%s,%s)", keys)

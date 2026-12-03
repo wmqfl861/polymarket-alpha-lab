@@ -117,6 +117,52 @@ def test_expired_window_is_not_backfilled_and_stale_book_is_a_gap(research_conne
         assert forward.tick(connection)["captured_this_run"] == {}
 
 
+def test_settlement_tick_isolates_fixture_review_failed_writes_results_and_other_stages(research_connect, monkeypatch):
+    from polymarket_alpha_lab.papersim.sports_settlement import service
+
+    with research_connect() as connection:
+        registered = forward._register(connection)
+        kickoff = registered + timedelta(minutes=33)
+        for key in ("a-review", "b-write", "c-healthy"):
+            _fixture(connection, key, "bkeurocup", kickoff, registered)
+        monkeypatch.setattr(store, "db_now", lambda _: registered + timedelta(minutes=4))
+        record = forward._record
+
+        def capture(row, at, phase):
+            if row["id"] == "a-review":
+                raise AttributeError("synthetic capture failure")
+            return _review(row, at)
+
+        def write(conn, row, *rest):
+            if row["id"] == "b-write":
+                conn.execute("SELECT 1 / 0")
+            return record(conn, row, *rest)
+
+        def failed_settlement(conn, **_):
+            with conn.transaction():
+                conn.execute("SELECT 1 / 0")
+
+        queried = []
+        monkeypatch.setattr(forward.basketball, "review", capture)
+        monkeypatch.setattr(forward, "_record", write)
+        monkeypatch.setattr(forward, "_due_results", lambda conn, at: queried.append(at) or [])
+        monkeypatch.setattr(service, "settle", failed_settlement)
+        monkeypatch.setattr(service, "college_scan", lambda conn, window_only: conn.execute("SELECT 1 AS checked").fetchone())
+        report = service.settle_and_collect(connection, restart_key="synthetic")
+        observed = report["basketball_observations"]
+        assert report["settlement"]["reason_code"] == "settlement_failed"
+        assert observed["captured_this_run"] == {"forward": 2}
+        assert [(err["fixture"], err["reason_code"]) for err in observed["errors"]] == [
+            ("a-review", "review_failed"), ("b-write", "capture_write_failed"),
+        ]
+        assert len(queried) == 1
+        assert report["college_price_window"] == {"checked": 1}
+        rows = connection.execute("SELECT fixture_key, complete, reason_code FROM football_notify.basketball_forward_snapshot ORDER BY fixture_key").fetchall()
+        assert [(r["fixture_key"], r["complete"], r["reason_code"]) for r in rows] == [
+            ("a-review", False, "review_failed"), ("c-healthy", True, "research_only"),
+        ]
+
+
 def _managed_snapshot(connection, registered, league, market, *, phase="forward", **changes):
     started = registered + timedelta(minutes=10)
     kickoff = started + timedelta(minutes=29 if phase == "forward" else 2)
