@@ -1,0 +1,502 @@
+{
+  "application": {
+    "bindings": {
+      "euro": {
+        "readiness": true,
+        "revision": "c038f7c1991bb842ca052d8a1d680bfdd7cc5921"
+      },
+      "jobs": {
+        "basketball-scan": "candidate",
+        "basketball-study": "candidate",
+        "football-admission": "candidate",
+        "football-evidence": "candidate",
+        "football-scan": "candidate",
+        "football-study": "candidate",
+        "settlement": "candidate"
+      }
+    },
+    "calendar_on_observation": {
+      "category": "http_refused",
+      "http_status": 401,
+      "pause_sha256": "c1c77bddf03982a92cdb86b470ea1b07d8a98eb92ee685c388d974254d1b8ade",
+      "since_utc": "2026-12-01T15:00:09.998840+00:00",
+      "status": "paused"
+    },
+    "calendar_state_after": {
+      "category": "http_refused",
+      "http_status": 401,
+      "pause_sha256": "c1c77bddf03982a92cdb86b470ea1b07d8a98eb92ee685c388d974254d1b8ade",
+      "since_utc": "2026-12-01T15:00:09.998840+00:00",
+      "status": "paused"
+    },
+    "calendar_state_before": {
+      "category": "http_refused",
+      "http_status": 401,
+      "pause_sha256": "c1c77bddf03982a92cdb86b470ea1b07d8a98eb92ee685c388d974254d1b8ade",
+      "since_utc": "2026-12-01T15:00:09.998840+00:00",
+      "status": "paused"
+    },
+    "completed_utc": "2026-12-03T14:26:28.543462+00:00",
+    "europe_readiness_probe_sha256": "c008b1746964f568da710e03ed47127087c09e1f88db3489858d010425d417d2",
+    "first_natural_five_league_scan": {
+      "checkout": "c038f7c1991bb842ca052d8a1d680bfdd7cc5921",
+      "european_research": {
+        "exit": 1,
+        "message_sha256": "a4edd657139e92a846c36c77da431dcd5d8fa1c467179a031e5b73ab36e45f78",
+        "utc": "2026-12-03T14:27:11.434498+00:00"
+      },
+      "first_five_league_reported_utc": "2026-12-03T14:27:11.339276+00:00",
+      "leagues": [
+        {
+          "captured_windows": 0,
+          "gaps": 2,
+          "league": "por",
+          "results_added": 0,
+          "returned_sealed_pause": true
+        },
+        {
+          "captured_windows": 0,
+          "gaps": 2,
+          "league": "scop",
+          "results_added": 0,
+          "returned_sealed_pause": true
+        },
+        {
+          "captured_windows": 0,
+          "gaps": 2,
+          "league": "bel1",
+          "results_added": 0,
+          "returned_sealed_pause": true
+        },
+        {
+          "captured_windows": 0,
+          "gaps": 2,
+          "league": "nor",
+          "results_added": 0,
+          "returned_sealed_pause": true
+        },
+        {
+          "captured_windows": 0,
+          "gaps": 2,
+          "league": "tur",
+          "results_added": 0,
+          "returned_sealed_pause": true
+        }
+      ],
+      "operating_market_windows": {
+        "exit": 0,
+        "message_sha256": "26ad928768aa99daf83dea6e1b69f1c61981b61e38729dd950e8e6aa5e33fcb6",
+        "utc": "2026-12-03T14:27:11.485994+00:00"
+      },
+      "operator_source_requests": 0,
+      "operator_starts": 0,
+      "results_message_sha256": "c99c963dae075f47fae39a1d192e2e031433ed5995a712af9db6466939758995",
+      "sealed_calendar_state": {
+        "category": "http_refused",
+        "http_status": 401,
+        "pause_sha256": "c1c77bddf03982a92cdb86b470ea1b07d8a98eb92ee685c388d974254d1b8ade",
+        "since_utc": "2026-12-01T15:00:09.998840+00:00",
+        "status": "paused"
+      }
+    },
+    "jobs": {
+      "basketball-scan": {
+        "candidate_database_state": "ready",
+        "old_launcher_sha256": "28f2517f4692a0a5a2dc8585b0251dd0d8392a64e1d082f4861ba3b4c9e8d02f",
+        "old_override_sha256": "31360f77ade70c5b3e411f1dbe481a00e6553399bc0b1d7a6ab2bd648e33009f",
+        "old_revision": "63ceddf8a56f0424a33c615e8e979e04fa2ec7cf",
+        "original_and_candidate_probes_identical": true,
+        "release_launcher_sha256": "5aff74cee80c556f156d2828939e73e43274569de1a369be543f8ca1700a6dba",
+        "release_override_sha256": "1651b8d5412a81be9346a64a10be6c74d7e6a82f18fc901fbcdb553f5f64ba27"
+      },
+      "basketball-study": {
+        "candidate_database_state": "ready",
+        "old_launcher_sha256": "50e7e75ba35bf117b384552b1bb6fc50e27b126ecc4ae1ed9b8b5e4c6876ea50",
+        "old_override_sha256": "1d2f8715c7714e79fd846122c5b851e83ef9a6d5116381630fb1dd11b303a02a",
+        "old_revision": "63ceddf8a56f0424a33c615e8e979e04fa2ec7cf",
+        "original_and_candidate_probes_identical": true,
+        "release_launcher_sha256": "67e22e467003bd1028913d9bb9d198739971c5f3c4fdd2c30d37cc6a3a183786",
+        "release_override_sha256": "54bd913d16e2a2e334360335cf03f9443bee09b1283bf1e45c3517a5aae4a224"
+      },
+      "football-admission": {
+        "candidate_database_state": "ready",
+        "old_launcher_sha256": "4fe53a5e337440cbee122a5fe0df9350b06404cd1446c7be46e6e006d1c88a10",
+        "old_override_sha256": "4d740167c7a8647d502946b1069481fc9e42245e367ac884d1fc47a374af48aa",
+        "old_revision": "63ceddf8a56f0424a33c615e8e979e04fa2ec7cf",
+        "original_and_candidate_probes_identical": true,
+        "release_launcher_sha256": "ca212a10793760a3ccc99db27c21ae2d795c06faca009da69a98ae875419a1bb",
+        "release_override_sha256": "921f39891fd91dd34ea1bd5491849cae643da756ea0ca523ac28aa38dcc6b615"
+      },
+      "football-evidence": {
+        "candidate_database_state": "ready",
+        "old_launcher_sha256": "27b701bfcd99d9c14b0037c5f07a694c45fa1fd449921ecdd8d8d966bdc4cab4",
+        "old_override_sha256": "b7b7b8db3c59ac10ecf62be9807b14387682425d760edc501b05c20d7deeb666",
+        "old_revision": "63ceddf8a56f0424a33c615e8e979e04fa2ec7cf",
+        "original_and_candidate_probes_identical": true,
+        "release_launcher_sha256": "7ddf74a9ca57827f9c3093a182c9dbfff8db557c74da6f93bd41f3c79235f71b",
+        "release_override_sha256": "e5b1299bf69140297f77fcefa5301470b797a014198e8f534b301ec849cd2979"
+      },
+      "football-scan": {
+        "candidate_database_state": "ready",
+        "old_launcher_sha256": "5162443c029bb5d383ac4c64832eeb22d02d343119b15a03943474378135bad1",
+        "old_override_sha256": "84944d7e1d01b56c52fcf20bdf8e0802c1154206498fb9c6c9ce51ee3a7ddf2d",
+        "old_revision": "c046a80985f8a7ef0888aa018dad3dce0e83b76a",
+        "original_and_candidate_probes_identical": true,
+        "release_launcher_sha256": "34dd01e92ec7469ac5980f2f60a61306d09c53edcfbc0b8559b2ea56472d454a",
+        "release_override_sha256": "f5939df37bf03c32dcaef3e06d92dcf93e57d7a003a41bc2f6585ff750c3117a"
+      },
+      "football-study": {
+        "candidate_database_state": "ready",
+        "old_launcher_sha256": "dbca40bd3a5de4b39e34353e76d378381f89ecbffe493e43a66a2fb48d975daa",
+        "old_override_sha256": "dbd6e6973a9a06a5e071bc16c30acfb945807a9c426f3930b48cf972e1d449e7",
+        "old_revision": "63ceddf8a56f0424a33c615e8e979e04fa2ec7cf",
+        "original_and_candidate_probes_identical": true,
+        "release_launcher_sha256": "bce27abe78e57c0e2bc750bf7c5f1cc9f312abbbfd3d6a4382a261a38913aad1",
+        "release_override_sha256": "24614512149bf0657f93dcc281d3b31045199a528a157ca4a9046a933922e4d6"
+      },
+      "settlement": {
+        "candidate_database_state": "ready",
+        "old_launcher_sha256": "731ded63578129b43e506fb22c03067d8891d8daeae9c861ce4d31ddf3676ebe",
+        "old_override_sha256": "f85cc3888c49f8b10cb7f4f7e54d6cb58336ca11b4ae1055f490e62c9aadec69",
+        "old_revision": "94a046f45a1a13b8934146c9736f137a49f9cf14",
+        "original_and_candidate_probes_identical": true,
+        "release_launcher_sha256": "c11f48706ed93d7b4a6dcd82bb35fb3245d32aa36577481cbbccb0813248fd08",
+        "release_override_sha256": "15b9c96897b2b6bb83e948a1e8697649e60c263d92b9cbfed112195d78cf657d"
+      }
+    },
+    "manual_service_starts": 0,
+    "natural_observations": {
+      "basketball-scan": {
+        "end_utc": "2026-12-03T14:58:38+00:00",
+        "process_exit": 0,
+        "service_result": "success",
+        "start_utc": "2026-12-03T14:58:00+00:00",
+        "state": "observed"
+      },
+      "basketball-study": {
+        "end_utc": "2026-12-03T15:04:32+00:00",
+        "process_exit": 0,
+        "service_result": "success",
+        "start_utc": "2026-12-03T15:04:20+00:00",
+        "state": "observed"
+      },
+      "european-research": {
+        "end_utc": "2026-12-03T15:04:13+00:00",
+        "process_exit": 1,
+        "service_result": "exit-code",
+        "start_utc": "2026-12-03T15:04:10+00:00",
+        "state": "observed"
+      },
+      "football-admission": {
+        "end_utc": "2026-12-03T15:04:03+00:00",
+        "process_exit": 0,
+        "service_result": "success",
+        "start_utc": "2026-12-03T15:04:00+00:00",
+        "state": "observed"
+      },
+      "football-evidence": {
+        "end_utc": "2026-12-03T15:04:14+00:00",
+        "process_exit": 0,
+        "service_result": "success",
+        "start_utc": "2026-12-03T15:04:12+00:00",
+        "state": "observed"
+      },
+      "football-scan": {
+        "end_utc": "2026-12-03T15:01:16+00:00",
+        "process_exit": 0,
+        "service_result": "success",
+        "start_utc": "2026-12-03T15:00:00+00:00",
+        "state": "observed"
+      },
+      "football-study": {
+        "end_utc": "2026-12-03T15:02:04+00:00",
+        "process_exit": 0,
+        "service_result": "success",
+        "start_utc": "2026-12-03T15:02:00+00:00",
+        "state": "observed"
+      },
+      "settlement": {
+        "end_utc": "2026-12-03T15:04:45+00:00",
+        "process_exit": 0,
+        "service_result": "success",
+        "start_utc": "2026-12-03T15:04:43+00:00",
+        "state": "observed"
+      }
+    },
+    "natural_observations_utc": "2026-12-03T15:05:00.489627+00:00",
+    "source_requests": 0,
+    "started_utc": "2026-12-03T14:26:22.059824+00:00"
+  },
+  "approved_retention_rule_commit": "484218228b44ce7579611781069962e4d5fb773f",
+  "center_database_repair": {
+    "access_definition_sha256": "602d599f933847d056f8d3b8a73de9a832c063c9b5376bb50fc35dbf03cef8c2",
+    "center_delivery": {
+      "archive_bytes": 26060,
+      "archive_sha256": "2ede0440833f5bffaa31fa2d24d101b253338b2f90ffbb2c806bc9a8242df91c",
+      "sql_files": 7,
+      "verified_manifest_members": 10,
+      "verified_utc": "2026-12-03T13:51:13Z"
+    },
+    "center_preflight": {
+      "ddl": "not_executed",
+      "formal_restore": "no_formal_receipt",
+      "owner": "existing_authorized_session_required",
+      "receipt_sha256": "3d7467876caa418596fbd9c919fb168e205b7f9c98551a7fc8d5e4f6107c9c9a",
+      "restore_target": "only_same_domain_evidence",
+      "verdict": "ready_for_approved_owner",
+      "version_conflict": "closed"
+    },
+    "changed_access_catalogs_rejected": 13,
+    "commit": "f5200b736339180a90088c508be809462ce7332e",
+    "dump_sha256": "bb6aaa509aa05304140a713fe981840947813e0ad5ac99a267fb12d9a3cd7c1a",
+    "ended_utc": "2026-12-03T13:44:10+00:00",
+    "equal_tables": 11,
+    "existing_table_digests_unchanged": true,
+    "exit_code": 0,
+    "operational_role_check": {
+      "client_exit": 2,
+      "ddl_count": 0,
+      "native_client_verified": true,
+      "owner_capability": "database_authentication_required",
+      "receipt_sha256": "931e517bc4c23e31740e02eb7b4302f5ce50b54a2ec2f12d8fa82f097098e54d",
+      "release": "f5200b736339180a90088c508be809462ce7332e",
+      "utc": "2026-12-03T14:42:07Z"
+    },
+    "pilot_bytes": 116149,
+    "pilot_sha256": "8d09f0f9846981626cdfec48903e1f21e7c79aabe6f92535c9e092e8e79b808b",
+    "postgres": "PostgreSQL 18.6 (Ubuntu 18.6-1.pgdg24.04+2)",
+    "predecessor_version_conflict_regression": true,
+    "production_after_release": {
+      "access": "not_run",
+      "application": "not_performed",
+      "fingerprint": "unverified",
+      "formal_restore": "no_approved_independent_target",
+      "gate": "release_received",
+      "ledger": "unverified",
+      "local_copies": "preserved",
+      "prior_packages": "superseded_unapplied",
+      "receipt_sha256": "2ec59a034c701675468ae5e930890a0186ca4d8ad49caa435efe89203f61738d",
+      "schema": "not_run"
+    },
+    "started_utc": "2026-12-03T13:43:57+00:00",
+    "unrecognized_unmarked_table_rejected": true,
+    "upgrades_and_reapplications": 2
+  },
+  "full_suites": {
+    "native": {
+      "collected": 45770,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 45676,
+        "skipped": 94
+      },
+      "exit": 0,
+      "failure_reports": 0,
+      "failure_stream_sha256": "e679794517d1253e3bcb46e0b1461c92ece24c043f137132754faaa8045ef82c",
+      "finished_utc": "2026-12-03T14:25:10+00:00",
+      "harness_exit": 0,
+      "harness_finished_utc": "2026-12-03T14:25:43+00:00",
+      "harness_started_utc": "2026-12-03T11:09:53+00:00",
+      "junit_sha256": "b73c98988f3d0e70499cdf607fddce0a0941fb43b098627563699f742c6d8949",
+      "postgres": "postgres (PostgreSQL) 18.6 (Ubuntu 18.6-1.pgdg24.04+2)",
+      "profile": "native",
+      "psycopg": "3.3.4",
+      "pytest": "9.1.1",
+      "python": "3.12.3",
+      "receipt_sha256": "7e382a9fb8ea4912861899113d91a80f2215ffb93a32168be19e369a27e9f4ff",
+      "regression": "tests.test_database_persistence_iron_rule::test_repo_wide_pins_constrain_env_reads_configs_connectors_and_shims",
+      "regression_passed": true,
+      "runner_sha256": "b2c3016e8aa65fd336c1a29e00f2fa90a98af4fe04bd8b3583c01530a06bea66",
+      "started_utc": "2026-12-03T11:10:20+00:00",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 68680,
+        "sha256": "c86228b3f13bb20012100a13d42fecab19cbf4da6cbd0c8df28bd83af52319a1"
+      }
+    },
+    "offline": {
+      "collected": 45770,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 45140,
+        "skipped": 630
+      },
+      "exit": 0,
+      "failure_reports": 0,
+      "failure_stream_sha256": "e679794517d1253e3bcb46e0b1461c92ece24c043f137132754faaa8045ef82c",
+      "finished_utc": "2026-12-03T12:17:57+00:00",
+      "harness_exit": 0,
+      "harness_finished_utc": "2026-12-03T12:18:01+00:00",
+      "harness_started_utc": "2026-12-03T11:09:38+00:00",
+      "junit_sha256": "eb1c2a2af8b4ccb16f5c2042531a599688159eea4ff22a696f308ee75c24de1c",
+      "postgres": null,
+      "profile": "offline",
+      "psycopg": null,
+      "pytest": "9.1.1",
+      "python": "3.12.3",
+      "receipt_sha256": "a35ea315c887cc9c257fd7a899bd86352d3c3c445dc9f48c2075ad7ff749fb24",
+      "regression": "tests.test_database_persistence_iron_rule::test_repo_wide_pins_constrain_env_reads_configs_connectors_and_shims",
+      "regression_passed": true,
+      "runner_sha256": "b2c3016e8aa65fd336c1a29e00f2fa90a98af4fe04bd8b3583c01530a06bea66",
+      "started_utc": "2026-12-03T11:09:55+00:00",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 101850,
+        "sha256": "c64cb0be91ddbbc5d4bafd038aaea2eba7151dd72814ac0f123966035def23c6"
+      }
+    }
+  },
+  "history_publisher": {
+    "approved_queue": {
+      "pinned_catalogs": 7,
+      "pinned_datasets": 18,
+      "pinned_increment_datasets": 0
+    },
+    "checked_at": "2026-12-03T14:26:29.204049+00:00",
+    "field_files": {
+      "publish_alpha_queue.py": {
+        "observed_sha256": "466ef9b567e8459a6ee04d3929cf4c72a329d7cf4c69fd8fe0f8b2a09bd1e475",
+        "target_sha256": "466ef9b567e8459a6ee04d3929cf4c72a329d7cf4c69fd8fe0f8b2a09bd1e475"
+      },
+      "release/tools/historical_replay/shared_history_reader.py": {
+        "observed_sha256": "ee42bd3cfaed0e1d12713614f3cc537b78630b7eabc823e75919cbc81562198a",
+        "target_sha256": "ee42bd3cfaed0e1d12713614f3cc537b78630b7eabc823e75919cbc81562198a"
+      },
+      "release/tools/shared_history/bulk_publish.py": {
+        "observed_sha256": "d103b92a69b27e41a2e210ae1bd0c1b2debf0ffcb0fcfd2ac40ac8486ddf33b8",
+        "target_sha256": "d103b92a69b27e41a2e210ae1bd0c1b2debf0ffcb0fcfd2ac40ac8486ddf33b8"
+      },
+      "release/tools/shared_history/increment_chain.py": {
+        "observed_sha256": "320a993419b143b5c983d8a77f44393430ddf51fbaec6ea72b74f860e9c62025",
+        "target_sha256": "320a993419b143b5c983d8a77f44393430ddf51fbaec6ea72b74f860e9c62025"
+      }
+    },
+    "live_publication_invoked": false,
+    "local_installed": true,
+    "manual_exporter_sha256": "3c9e8fd319adf061d0dd459d603505fc216d0453fe4c9731b7694d2851b52a47",
+    "manual_publish_cli_sha256": "d103b92a69b27e41a2e210ae1bd0c1b2debf0ffcb0fcfd2ac40ac8486ddf33b8",
+    "target_database_write_invoked": false
+  },
+  "local_receipt_sha256": {
+    "field/apply.json": "6eb456de449fb28a1f517af2ee37793207275ec8b27bfe88904a1a1e36885d2c",
+    "field/natural.json": "45fed45f01a1f392b97a8a0ec6f64358650d169def6b15a0d0f3aa2944ba4d0b",
+    "history-publisher-installed.json": "e379cae9a7e0cf80b533c0ee88cc278357f5846419e81003f3ed4dc650d249ab",
+    "notification-after-install.json": "15348ba51d0aad49432973ee2b0b4b80c755541a450805e5190210f53d005236",
+    "notification-cutover.json": "84a68d9db49c2623aab573dbd533374eb4869d03cc4495e6b019b826791495d3",
+    "notification-natural-first-batch.json": "11497885feab204098828481132f027a6bbc0d4f2da2fd7edcb787fcaa9dda0d"
+  },
+  "notification": {
+    "cutover_utc": "2026-12-03T14:28:05.937886+00:00",
+    "delivery_and_queue_unoccupied": true,
+    "distinct_test_files": 13,
+    "installed_after_sha256": {
+      "hc-hermes-weixin/scripts/invoke_hermes.ps1": "d1e842fb685ebb1f56c4624886aa859102a6f2436a7a72b89c20c534679f88ba",
+      "hc-hermes-weixin/scripts/send_weixin.py": "b5844fd5f441aaeb232d86c6275b573524f6e6072568d05086c9456a4682f0ba",
+      "paper-football-weixin/scripts/basketball_focus.py": "cac67d9a32291ac6eadef41058fb4d4820fe66bb5f603cdc4b461cbdbe80a3b0",
+      "paper-football-weixin/scripts/football_daily.py": "999e741b54d548c4e97031f8a8abf6f61dd0ab24b10d4c4c006935c9b48c6171",
+      "paper-football-weixin/scripts/football_store.py": "334a55b6129ade18725a9f5c2a0e2956caa76fd936c0e23a3bdf7a623ec5465e",
+      "paper-football-weixin/scripts/local_weixin_delivery.py": "f61e1a5b343a71c10c9be17fa611c7409887849acc3f6c7867a82db1bc2b30cb",
+      "paper-football-weixin/scripts/weixin_delivery.py": "8edf943951d480520f840b0cf238fdf7dc5eab346268f96104010a4ea1f7ddb9"
+    },
+    "installed_before_sha256": {
+      "hc-hermes-weixin/scripts/invoke_hermes.ps1": "d1e842fb685ebb1f56c4624886aa859102a6f2436a7a72b89c20c534679f88ba",
+      "hc-hermes-weixin/scripts/send_weixin.py": "b5844fd5f441aaeb232d86c6275b573524f6e6072568d05086c9456a4682f0ba",
+      "paper-football-weixin/scripts/basketball_focus.py": "cac67d9a32291ac6eadef41058fb4d4820fe66bb5f603cdc4b461cbdbe80a3b0",
+      "paper-football-weixin/scripts/football_daily.py": "39be679f5461c5da9a62c603591ac0ee677ff00e88e52cc2ff369fcaa6801231",
+      "paper-football-weixin/scripts/football_store.py": "334a55b6129ade18725a9f5c2a0e2956caa76fd936c0e23a3bdf7a623ec5465e",
+      "paper-football-weixin/scripts/local_weixin_delivery.py": "15cc8838990cb7d3324f1f64e061a239b6c37a45d6e109a1b69b567018d5e049",
+      "paper-football-weixin/scripts/weixin_delivery.py": "8edf943951d480520f840b0cf238fdf7dc5eab346268f96104010a4ea1f7ddb9"
+    },
+    "natural_first_batch": {
+      "attempt_states": {},
+      "handset_confirmation": "unobserved",
+      "observed_utc": "2026-12-03T14:29:07.278366+00:00",
+      "operator_dispatches": 0,
+      "platform_accepted_attempt_count": 0,
+      "platform_accepted_quoted_focus_count": 0,
+      "queue_at_observation": {
+        "due_jobs_count": 0,
+        "due_quoted_focus_jobs_count": 0,
+        "observed_utc": "2026-12-03T14:29:07.250938+00:00"
+      },
+      "read_only": true,
+      "submitted_attempt_count": 0,
+      "timer": {
+        "completed_tick_count": 1,
+        "failed_tick_count": 0,
+        "last_process_exit_code": 0,
+        "last_process_finished_utc": "2026-12-03T14:29:05+00:00",
+        "last_process_started_utc": "2026-12-03T14:29:00+00:00",
+        "last_timer_trigger_utc": "2026-12-03T14:29:00+00:00",
+        "timer_active": true,
+        "timer_bound_to_tick": true
+      }
+    },
+    "patch_sha256": "e4354a281db898940951216496dd5f78fff218821ae789e07e1ad3be3f26d740",
+    "schedule": {
+      "tick_runs_verified_script": true,
+      "timer_active": true,
+      "timer_triggers_tick": true,
+      "worker_runs_verified_script": true
+    },
+    "scripts_changed": 2,
+    "suites": {
+      "baseline": {
+        "errors": 0,
+        "exit_code": 0,
+        "failures": 0,
+        "files": [
+          "tools/sports_paper_handoff/delivery_diagnostics/tests/test_delivery_diagnostics.py",
+          "tools/sports_paper_handoff/fixture_predictions/tests/test_ncaa_focus_inputs.py",
+          "tools/sports_paper_handoff/fixture_predictions/tests/test_notification_prediction_hooks.py",
+          "tools/sports_paper_handoff/focus_quote_expiry/tests/test_focus_quote_expiry.py"
+        ],
+        "passed": 71,
+        "skipped": 0,
+        "tests": 71
+      },
+      "candidate": {
+        "errors": 0,
+        "exit_code": 0,
+        "failures": 0,
+        "files": [
+          "tools/sports_paper_handoff/delivery_diagnostics/tests/test_delivery_diagnostics.py",
+          "tools/sports_paper_handoff/fixture_predictions/tests/test_ncaa_focus_inputs.py",
+          "tools/sports_paper_handoff/fixture_predictions/tests/test_notification_prediction_hooks.py",
+          "tools/sports_paper_handoff/focus_quote_expiry/tests/test_transport_margin.py"
+        ],
+        "passed": 66,
+        "skipped": 0,
+        "tests": 66
+      },
+      "historical": {
+        "errors": 0,
+        "exit_code": 0,
+        "failures": 0,
+        "files": [
+          "tools/sports_paper_handoff/fx57/tests/test_basketball_book_evidence.py",
+          "tools/sports_paper_handoff/fx57/tests/test_football_book_evidence.py",
+          "tools/sports_paper_handoff/fx57/tests/test_ledger_coverage.py",
+          "tools/sports_paper_handoff/fx57_deployed/tests/test_wire_archive.py",
+          "tools/sports_paper_handoff/fx57_retained/tests/test_quote_readers.py",
+          "tools/sports_paper_handoff/tests/test_basketball_prices.py",
+          "tools/sports_paper_handoff/tests/test_football_prices.py",
+          "tools/sports_paper_handoff/tests/test_sports_best_ask.py"
+        ],
+        "passed": 26,
+        "skipped": 0,
+        "tests": 26
+      }
+    },
+    "uncovered_test_files": []
+  },
+  "tested_application_commit": "c038f7c1991bb842ca052d8a1d680bfdd7cc5921"
+}
