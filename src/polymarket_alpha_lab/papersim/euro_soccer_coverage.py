@@ -11,7 +11,7 @@ from . import euro_soccer_markets as markets
 from . import euro_soccer_sources as sources
 from . import snapshots
 from .euro_soccer_capture import identity
-from .euro_soccer_store import StudyStore
+from .euro_soccer_store import CalendarUnavailable, StudyStore
 from .sports_capture_windows import NAMESPACE, coverage, week_records, week_start
 from .store_psycopg import connect_managed
 
@@ -36,7 +36,11 @@ def read_coverage(root, week, *, leagues=None, include_receipts=False):
             league_fixtures = []
             for season in sorted(seasons):
                 try:
-                    evidence = store.fetch(sources.calendar_url(league, season), max_age=timedelta(minutes=10))
+                    evidence = store.fetch_calendar(league, season, timedelta(minutes=10))
+                except CalendarUnavailable as exc:
+                    failure = exc.record
+                    missing[league] = "independent_calendar_unavailable/" + failure["category"]
+                    break
                 except JSONDecodeError:
                     missing[league] = "independent_calendar_incomplete/JSONDecodeError"
                     break
@@ -49,12 +53,7 @@ def read_coverage(root, week, *, leagues=None, include_receipts=False):
                     "season": season, "sha256": evidence.sha256, "receipt_sha256": evidence.receipt_sha256,
                     "received_at": evidence.received_at.isoformat(),
                 })
-                try:
-                    calendar = sources.parse_calendar(league, season, evidence.raw, observed_at=evidence.received_at)
-                except (KeyError, TypeError, ValueError) as exc:
-                    missing[league] = "independent_calendar_incomplete/" + type(exc).__name__
-                    break
-                league_fixtures.extend(identity(game) for game in calendar if game.phase == "regular")
+                league_fixtures.extend(identity(game) for game in evidence.payload if game.phase == "regular")
             else:
                 fixtures.extend(league_fixtures)
         cutoff = datetime.now(UTC)

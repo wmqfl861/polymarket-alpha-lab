@@ -52,6 +52,7 @@ def inventory(connection, start, end, leagues=capture.SCOPE):
 
 
 def scan(root, infos, football, basketball):
+    calendar_gaps = {}
     unbound = [i for i in infos if capture.operating_identity(i)["fixture_id"].startswith("operating/")
                and (i["league"] in capture.FOOTBALL or i["league"] in capture.ESPN_CODES
                     or i["league"] in basketball_league_calendars.READERS)]
@@ -64,9 +65,10 @@ def scan(root, infos, football, basketball):
                 due = [i for i in unbound if week_start(datetime.fromisoformat(i["kickoff"])) == week]
                 east = ZoneInfo("America/New_York")
                 dates = {datetime.fromisoformat(i["kickoff"]).astimezone(east).date() for i in due}
-                games, _, _ = calendars.for_week(store, week, football, basketball,
+                games, _, missing = calendars.for_week(store, week, football, basketball,
                       leagues={i["league"] for i in due}, espn_days=dates | {d - timedelta(days=1) for d in dates})
                 schedules.extend(games)
+                calendar_gaps.update({league: reason for league, reason in missing.items() if league in capture.FOOTBALL})
         infos = calendars.bind_inventory(infos, schedules, football, basketball, forward_at=datetime.now(UTC))
 
     def one(info):
@@ -77,7 +79,10 @@ def scan(root, infos, football, basketball):
         except Exception as exc:
             return "source_or_fixture_error/" + type(exc).__name__
     with ThreadPoolExecutor(max_workers=8) as pool:
-        return dict(sorted(Counter(pool.map(one, infos)).items()))
+        result = dict(sorted(Counter(pool.map(one, infos)).items()))
+    if calendar_gaps:
+        result["football_calendar_gaps"] = calendar_gaps
+    return result
 
 
 def capture_key(row):

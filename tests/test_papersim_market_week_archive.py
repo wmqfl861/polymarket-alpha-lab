@@ -116,12 +116,11 @@ def test_european_schedule_gap_does_not_hide_other_denominators(monkeypatch):
     monkeypatch.setattr(europe, "connect_managed", lambda root: connection)
     fixture = SimpleNamespace(phase="regular", league="por", season="2026/2027", fixture_id="a",
                               home_id="h", away_id="v", kickoff=MONDAY - timedelta(days=2))
-    monkeypatch.setattr(europe.sources, "parse_calendar", lambda *args, **kwargs: [fixture])
-    def fetch(url, **kwargs):
-        if url == europe.sources.calendar_url("bel1", "2026/2027"):
+    def fetch(league, season, max_age):
+        if league == "bel1":
             raise ValueError("euro_study_public_response_invalid")
-        return SimpleNamespace(raw=b"fixture", sha256="a" * 64, receipt_sha256="b" * 64, received_at=MONDAY)
-    study = SimpleNamespace(fetch=fetch, records=lambda prefix: [])
+        return SimpleNamespace(payload=[fixture], sha256="a" * 64, receipt_sha256="b" * 64, received_at=MONDAY)
+    study = SimpleNamespace(fetch_calendar=fetch, records=lambda prefix: [])
     monkeypatch.setattr(europe, "StudyStore", lambda conn: study)
     report = europe.read_coverage(None, WEEK, leagues={"por", "bel1"})
     assert report["leagues"]["bel1"] == {"scheduled": None, "schedule_gap": "independent_calendar_unavailable"}
@@ -129,7 +128,7 @@ def test_european_schedule_gap_does_not_hide_other_denominators(monkeypatch):
     assert report["calendars"]["por"][0]["receipt_sha256"] == "b" * 64
     def corrupt(*args, **kwargs):
         raise ValueError("euro_study_cached_receipt_invalid")
-    study.fetch = corrupt
+    study.fetch_calendar = corrupt
     with pytest.raises(ValueError, match="cached_receipt_invalid"):
         europe.read_coverage(None, WEEK, leagues={"por"})
 

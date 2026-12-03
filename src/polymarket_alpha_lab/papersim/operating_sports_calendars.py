@@ -3,16 +3,23 @@
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+from contextlib import ExitStack, closing
 from datetime import UTC, datetime, time, timedelta
+import json
 from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 
 from . import basketball_league_calendars as official
 from . import euro_soccer_sources as european
+from . import fotmob
 from . import operating_sports_capture as operating
 from . import soccer_team_directory
+from .euro_soccer_store import CalendarUnavailable, PublicFetchError
+from .football_scan import database as football_database
+from .football_scan.calendar_access import CalendarAccess
 from .football_study import domestic_model as football_model
 from .football_study import research as football_research
+from .store_psycopg import connect_sports_paper_peer
 
 
 def _id(value):
@@ -42,6 +49,47 @@ def _named_fixture(row, home, away, fields, response):
     return row
 
 
+def _fetch_fotmob_calendar(store, league, season):
+    league_id = str(operating.FOTMOB_IDS[league])
+    url = "https://www.fotmob.com/api/data/leagues?" + urlencode({"id": league_id, "season": season})
+
+    def decode(raw, _received_at):
+        if fotmob._HTML_DOCUMENT.match(raw[:4096]):
+            raise PublicFetchError("euro_study_calendar_html", "html_instead_of_calendar", 200)
+        doc = json.loads(raw)
+        if (str(doc["details"]["id"]) != league_id or doc["details"]["selectedSeason"] != season
+                or not isinstance(doc["fixtures"]["allMatches"], list) or not doc["fixtures"]["allMatches"]):
+            raise ValueError("unverified league calendar")
+        return doc
+
+    # Serialize the permission check, request and possible refusal with the calendar owner and manual recovery.
+    # The business connection is closed before reading any market or basketball source.
+    with ExitStack() as stack:
+        try:
+            peer = stack.enter_context(closing(connect_sports_paper_peer()))
+            acquired = football_database.lock_scan(peer)
+            access = CalendarAccess(football_database.CalendarEvents(peer))
+        except Exception as exc:
+            raise CalendarUnavailable({"category": "calendar_state_unavailable"}) from exc
+        if access.pause is not None:
+            raise CalendarUnavailable(access.pause)
+        if not acquired:
+            raise CalendarUnavailable({"category": "calendar_scan_busy"})
+        age = timedelta(minutes=10)
+        if access.recovered_at is not None:
+            age = max(timedelta(0), min(age, datetime.now(UTC) - access.recovered_at))
+        try:
+            return store.fetch(url, max_age=age, decode_calendar=decode)
+        except PublicFetchError as exc:
+            if exc.category not in {"http_refused", "html_instead_of_calendar"}:
+                raise
+            try:
+                access.record_refusal(league, season, datetime.now(UTC), exc)
+            except Exception as storage_error:
+                raise CalendarUnavailable({"category": "calendar_pause_record_failed", "http_status": exc.http_status}) from storage_error
+            raise CalendarUnavailable(access.pause) from None
+
+
 def _fotmob(store, league, week):
     ids = operating.FOTMOB_IDS
     seasons = set()
@@ -51,12 +99,8 @@ def _fotmob(store, league, week):
                     else f"{year}/{year+1}")
     games, evidence = [], []
     for season in sorted(seasons):
-        url = "https://www.fotmob.com/api/data/leagues?" + urlencode({"id": ids[league], "season": season})
-        read = store.fetch(url, max_age=timedelta(minutes=10))
+        read = _fetch_fotmob_calendar(store, league, season)
         doc, league_id = read.payload, str(ids[league])
-        if (str(doc["details"]["id"]) != league_id or doc["details"]["selectedSeason"] != season
-                or not isinstance(doc["fixtures"]["allMatches"], list) or not doc["fixtures"]["allMatches"]):
-            raise ValueError("unverified league calendar")
         evidence.append(read)
         for raw in doc["fixtures"]["allMatches"]:
             if (raw.get("isFriendly") is True or european._excluded(raw["status"])
@@ -249,9 +293,13 @@ def bind_inventory(infos, schedules, football, basketball, *, forward_at=None):
 
 def for_week(store, week, football, basketball, *, leagues=None, espn_days=None):
     games, sources, missing = [], {}, {}
+    fotmob_gap = None
     for league in sorted(operating.SCOPE if leagues is None else leagues):
         try:
             if league in operating.FOOTBALL:
+                if fotmob_gap:
+                    missing[league] = fotmob_gap
+                    continue
                 fixtures, evidence = _fotmob(store, league, week)
             elif league in operating.ESPN_CODES:
                 fixtures, evidence = _espn(store, league, week, basketball, espn_days)
@@ -274,6 +322,9 @@ def for_week(store, week, football, basketball, *, leagues=None, espn_days=None)
                 raise ValueError("duplicate independent schedule fixture")
             games.extend(current)
             sources[league] = [_reference(read) for read in evidence]
+        except CalendarUnavailable as exc:
+            fotmob_gap = "independent_calendar_unavailable/" + exc.record["category"]
+            missing[league] = fotmob_gap
         except (KeyError, ValueError, OSError, TypeError, AttributeError) as exc:
             missing[league] = "independent_calendar_unavailable_or_incomplete/" + type(exc).__name__
     return games, sources, missing
