@@ -31,7 +31,7 @@ def vector(prediction, market):
     return [over, 1 - over]
 
 
-def direction_checks(model, market, prices, closing, outcome, window):
+def direction_checks(model, market, prices, closing, outcome, window, *, o25_hits=None):
     variants = [vector(v, market) for v in model['variants']]
     checks = []
     for i, name in enumerate(DIRECTIONS[market]):
@@ -43,6 +43,23 @@ def direction_checks(model, market, prices, closing, outcome, window):
         quote = {'direction': name, 'price': prices[i], 'proxy_ask': entry, 'gate_price': execution_price,
                  'fee': fee, **gate, 'passes_price_checks': all(gate['checks'].values()),
                  'payout': int(outcome == i), 'realized': int(outcome == i) - execution_price - fee if fee is not None else None}
+        applicable = market == 'over_2_5' and name == 'over'
+        flagged = False
+        if applicable:
+            lambdas = model.get('lambdas')
+            if o25_hits is None or lambdas is None:
+                flagged = None
+            else:
+                home, away = lambdas
+                flagged, _ = gates.under_risk_check(kind='total', side='over', o25_hits=o25_hits,
+                                                   lambda_home=home, lambda_away=away, lambda_total=home + away)
+        sensitivity = None if flagged is None else gate
+        if flagged:
+            sensitivity = epl_xg_asof.price_checks([v[i] for v in variants], entry, under_risk=True)
+        quote['under_risk'] = {'applicable': applicable, 'flagged': flagged,
+                               'o25_hits': o25_hits if applicable else None,
+                               'lambdas': model.get('lambdas') if applicable else None,
+                               'passed': all(sensitivity['checks'].values()) if sensitivity else None}
         if window == 'preclose' and closing is not None:
             quote.update(close_minus_preclose=closing[i] - prices[i], close_minus_proxy_ask=closing[i] - entry)
         checks.append(quote)
@@ -81,7 +98,8 @@ def replay_rows(audit, targets):
             if model['status'] != 'available':
                 continue
             row['price_gates'][name] = {
-                window: {market: direction_checks(model, market, prices, row['close'][market], row['outcomes'][market], window)
+                window: {market: direction_checks(model, market, prices, row['close'][market], row['outcomes'][market],
+                                                  window, o25_hits=raw['o25_hits'])
                          for market, prices in row[window].items() if prices is not None} for window in WINDOWS}
     return rows
 
@@ -131,7 +149,12 @@ def realization(observed, draws):
                   and g['adjusted_edge'] is not None and g['adjusted_edge'] >= threshold - gates.GATE_EPSILON]
         by_minimum[str(threshold)] = summary(cohort)
     clv = [(b, g) for b, g in selected if 'close_minus_preclose' in g]
-    return {'primary': summary(selected), 'by_minimum_adjusted_edge': by_minimum,
+    known = [(b, g) for b, g in directions if g['under_risk']['passed'] is not None]
+    sensitivity = {'assessable_directions': len(known), 'unknown_directions': len(directions) - len(known),
+                   'flagged_directions': sum(g['under_risk']['flagged'] is True for _, g in known),
+                   'primary_pass_excluded': sum(g['passes_price_checks'] and not g['under_risk']['passed'] for _, g in known),
+                   **summary([(b, g) for b, g in known if g['under_risk']['passed']])}
+    return {'primary': summary(selected), 'under_risk_sensitivity': sensitivity, 'by_minimum_adjusted_edge': by_minimum,
             'by_entry_price': [{'lower': lo, 'upper': hi, **summary([(b, g) for b, g in selected if
                                lo <= g['gate_price'] and (g['gate_price'] < hi or g['gate_price'] == hi == gates.ENTRY_WINDOW[1])])}
                                for lo, hi in bands],

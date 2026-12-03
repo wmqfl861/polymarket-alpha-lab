@@ -894,13 +894,21 @@ def _cmd_evaluate(args) -> int:
     from polymarket_alpha_lab.papersim import evaluation
 
     try:
+        cumulative_since = getattr(args, "cumulative_since", None)
+        if cumulative_since is not None and args.week_start is None:
+            raise ValueError("--cumulative-since requires --week-start")
         if args.week_start is not None:
             from .strategy_weekly import managed_week
             if not args.managed:
                 raise ValueError("weekly evaluation requires the managed B1 and registered sports instances")
             start = datetime.datetime.combine(args.week_start, datetime.time.min, tzinfo=datetime.timezone.utc)
             until = min(start + datetime.timedelta(weeks=1), datetime.datetime.now(datetime.timezone.utc))
-            print(json.dumps(managed_week(Path(args.repo_root), start, until), sort_keys=True, allow_nan=False))
+            since = (datetime.datetime.combine(cumulative_since, datetime.time.min, tzinfo=datetime.timezone.utc)
+                     if cumulative_since is not None else None)
+            if since is not None and since > start:
+                raise ValueError("--cumulative-since must be no later than --week-start")
+            print(json.dumps(managed_week(Path(args.repo_root), start, until, cumulative_since=since),
+                             sort_keys=True, allow_nan=False))
             return 0
         if args.json_input is not None:
             candidates = _evaluation_candidates_from_json(Path(args.json_input))
@@ -2720,6 +2728,8 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     evaluate_parser.add_argument("--week-start", type=datetime.date.fromisoformat,
                                  help="UTC Monday for weekly repository and small-CNY strategy tables")
+    evaluate_parser.add_argument("--cumulative-since", type=datetime.date.fromisoformat,
+                                 help="first UTC date of the cumulative tables (default: all available history)")
     evaluate_parser.add_argument(
         "--pnl-basis", choices=("recorded", "recomputed"), default="recorded",
         help="gross-PnL basis for ROI metrics (default: recorded; store reads "

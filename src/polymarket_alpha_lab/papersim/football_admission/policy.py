@@ -123,7 +123,8 @@ def active_scopes(connection) -> frozenset[Scope]:
         return EXISTING_SCOPES
     rows = connection.execute(
         """SELECT decision FROM football_notify.football_admission_state
-           WHERE decision->>'policy_version' = %s AND decision->>'status' = 'market_admitted'""",
+           WHERE decision->>'policy_version' = %s AND
+                 (decision->>'status' = 'market_admitted' OR decision->'formal_promotion'->>'paused' = 'true')""",
         (POLICY_VERSION,),
     ).fetchall()
     decisions = [row["decision"] for row in rows]
@@ -132,6 +133,9 @@ def active_scopes(connection) -> frozenset[Scope]:
     active = set(EXISTING_SCOPES)
     for decision in decisions:
         scope = _decode_scope(decision["scope"])
+        if decision.get("formal_promotion", {}).get("paused") is True:
+            active.discard(scope)
+            continue
         if (scope and scope[0] in GATE_E_FIXTURES and scope[1:4] == ("match_winner", None, None)
                 and scope[4] == MODEL_VERSION_SOCCER and decision.get("admission_rule") == POLICY_VERSION):
             active.add(scope)
@@ -647,7 +651,7 @@ def _decisions(studies, groups, observation_counts, score_scopes, promotions, mi
         scope_studies[scope].append(_evaluate_study(study, groups))
     shadow_scopes = {(league, "match_winner", None, None, MODEL_VERSION_SOCCER) for league in GATE_E_FIXTURES}
     conditional_scopes = {(league, "match_winner", None, None, MODEL_VERSION_SOCCER) for league in CLUB_CONTINENTAL}
-    scopes = set(observation_counts) | shadow_scopes | conditional_scopes | set(score_scopes) | previous
+    scopes = set(observation_counts) | shadow_scopes | conditional_scopes | set(score_scopes) | set(promotions) | previous
     for scope in sorted(scopes, key=str):
         league, kind, line, _, version = scope
         count = observation_counts.get(scope, {})
@@ -666,6 +670,8 @@ def _decisions(studies, groups, observation_counts, score_scopes, promotions, mi
         })
         if not gates.suspension_policy(kind, cross_league=league in CLUB_CONTINENTAL).eligible:
             status, reasons = "restricted", ["project_market_kind_restricted"]
+        elif formal.get("paused") is True:
+            status, reasons = "restricted", ["managed_queue_paused"]
         elif scope in EXISTING_SCOPES:
             status, reasons = "existing_approved", ["project_domestic_r23_approved"]
         elif scope in shadow_scopes:
@@ -688,8 +694,6 @@ def _decisions(studies, groups, observation_counts, score_scopes, promotions, mi
             if formal["status"] == evaluation.VERDICT_PASS:
                 admission_rule = evaluation.PROMOTION_RULES_VERSION
                 status, reasons = "market_admitted", ["od_g_six_criteria_pass"]
-            elif formal.get("paused"):
-                status, reasons = "restricted", ["managed_queue_paused"]
             else:
                 status, reasons = "shadow", ["od_g_exact_scope_not_passed"]
         else:
@@ -743,7 +747,18 @@ def evaluate(connection):
         _declare_studies(connection, studies, now)
         observations = _study_observations(connection, studies, now)
         score_scopes = _score_scopes(connection, now)
-        promotions, missing_promotion_reason = _formal_promotions(connection, score_scopes, now)
+        # A domestic default is still subject to a verified pause on that exact queue.
+        monitored = {scope: {"registered": None} for scope in EXISTING_SCOPES}
+        promotions, missing_promotion_reason = _formal_promotions(connection, monitored | score_scopes, now)
+        for item in connection.execute(
+                """SELECT decision FROM football_notify.football_admission_state
+                   WHERE decision->>'policy_version' = %s AND decision->'formal_promotion'->>'paused' = 'true'""",
+                (POLICY_VERSION,)).fetchall():
+            saved = item["decision"]
+            scope = _decode_scope(saved["scope"])
+            if scope is not None and scope not in promotions:
+                # Missing evidence in this tick cannot clear the last positive pause.
+                promotions[scope] = saved["formal_promotion"]
         decisions = tuple(_decisions(studies, observations, _observation_counts(connection),
                                      score_scopes, promotions, missing_promotion_reason, _previous_scopes(connection)))
         for decision in decisions:

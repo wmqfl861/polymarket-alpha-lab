@@ -125,6 +125,27 @@ def _scope(league):
     return league, "match_winner", None, None, MODEL
 
 
+def test_exact_formal_pause_survives_missing_assessment_and_overrides_domestic_default(connection, monkeypatch):
+    scope = admission.scope_key("epl", "total", "2.5", None, MODEL)
+    other = admission.scope_key("epl", "total", "3.5", None, MODEL)
+    assert {scope, other} <= admission.active_scopes(connection)
+    verdict = {"status": evaluation.VERDICT_NOT_ASSESSABLE, "paused": True}
+    def assessed(_, monitored, __):
+        assert scope in monitored
+        return {scope: verdict}, ""
+    monkeypatch.setattr(admission, "_formal_promotions", assessed)
+    first = admission.evaluate(connection)
+    assert any(d["scope"] == admission._scope_document(scope) and d["reasons"] == ["managed_queue_paused"]
+               for d in first["decisions"])
+    monkeypatch.setattr(admission, "_formal_promotions", lambda *_: ({}, "unavailable"))
+    admission.evaluate(connection)
+    assert scope not in admission.active_scopes(connection) and other in admission.active_scopes(connection)
+    verdict["paused"] = False
+    monkeypatch.setattr(admission, "_formal_promotions", assessed)
+    admission.evaluate(connection)
+    assert {scope, other} <= admission.active_scopes(connection)
+
+
 def _decision(document, league):
     return next(item for item in document["decisions"]
                 if admission._decode_scope(item["scope"]) == _scope(league))

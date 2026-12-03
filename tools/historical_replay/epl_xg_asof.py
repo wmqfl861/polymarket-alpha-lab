@@ -32,10 +32,16 @@ def fixture_inputs(audit, target):
 def forecast(audit, target):
     fold, snapshot = fixture_inputs(audit, target)
     latest = max((game.kickoff for game in fold.train), default=None)
+    last_five = [
+        [g for g in fold.train if team in (g.home_team, g.away_team)][-5:]
+        for team in (target.home_team, target.away_team)
+    ]
     result = {
         "cutoff": fold.cutoff.isoformat(),
         "training_fixtures": len(fold.train),
         "latest_training_kickoff": latest.isoformat() if latest is not None else None,
+        "o25_hits": (sum(g.home_goals + g.away_goals > 2.5 for games in last_five for g in games)
+                     if all(len(games) == 5 for games in last_five) else None),
     }
     if snapshot is None:
         return {**result, "status": "incomplete_previous_season"}
@@ -57,6 +63,7 @@ def forecast(audit, target):
         for direction in range(3)
     ]
     result["over_2_5"] = soccer_model.median([variant["over_2_5"] for variant in result["variants"]])
+    result["lambdas"] = [soccer_model.median([v.lambdas[i] for v in variants]) for i in (0, 1)]
     baseline = soccer_model.variant_outputs(
         fmean(game.home_goals for game in fold.train), fmean(game.away_goals for game in fold.train),
     )
@@ -67,7 +74,7 @@ def forecast(audit, target):
     return {**result, "status": "available"}
 
 
-def price_checks(variants, entry):
+def price_checks(variants, entry, *, under_risk=False):
     """Run the four registered price checks at the CSV proxy without assuming fill, liquidity or news."""
     # A single level at the CSV price makes the frozen gate function evaluate that
     # price. Only its four price-dependent results describe the historical row.
@@ -76,13 +83,13 @@ def price_checks(variants, entry):
     if entry <= 0:
         raise ValueError("expected a positive proxy price")
     level = (entry, gates.DEFAULT_NOTIONAL_USD / entry)
-    result = gates.evaluate_candidate(quote, [level], fee_rate=gates.FEE_RATE_SPORTS)
+    result = gates.evaluate_candidate(quote, [level], fee_rate=gates.FEE_RATE_SPORTS, under_risk=under_risk)
     return {
         "checks": {
             "entry_window": result.checks["entry_window"],
             "variant_spread": result.checks["variant_spread<=6c"],
             "worst_edge": result.checks["worst>=+4c"],
-            "net_after_haircut": result.checks["exec>=+5c"],
+            "net_after_haircut": result.checks["exec>=+8c" if under_risk else "exec>=+5c"],
         },
         "median": median, "spread": result.variant_spread, "worst_edge": result.worst_variant_edge,
         "adjusted_edge": result.exec_edge_haircut, "depth": None, "liquidity": None, "news": None,

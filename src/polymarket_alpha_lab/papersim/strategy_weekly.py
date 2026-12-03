@@ -58,18 +58,36 @@ def queue_tables(records):
             "wire_verified_best_ask_realization": stats.realization(wire_asks)}
 
 
-def weekly_report(records, start, until):
+def _layers(records):
+    grouped = {"repository_scan": defaultdict(list), "small_cny": defaultdict(list)}
+    for row in records:
+        grouped[row["layer"]][row["queue"]].append(row)
+    return {
+        layer: {"queues": {name: queue_tables(rows) for name, rows in sorted(queues.items())},
+                "all": queue_tables([r for rows in queues.values() for r in rows])}
+        for layer, queues in grouped.items()}
+
+
+def weekly_report(records, start, until, *, cumulative_since=None):
     if start.weekday() or start.tzinfo != UTC or start.time() != time.min:
         raise ValueError("week must begin at Monday 00:00 UTC")
     if not start < until <= start + timedelta(days=7):
         raise ValueError("end must fall within the selected UTC week")
-    grouped = {"repository_scan": defaultdict(list), "small_cny": defaultdict(list)}
+    if cumulative_since is not None and (cumulative_since.tzinfo != UTC or cumulative_since > start):
+        raise ValueError("cumulative start must be UTC and no later than the selected week")
+    cumulative, current = [], []
     for row in records:
-        grouped[row["layer"]][row["queue"]].append(row)
-    return {"week_start_utc": start.isoformat(), "as_of_utc": until.isoformat(), "layers": {
-        layer: {"queues": {name: queue_tables(rows) for name, rows in sorted(queues.items())},
-                "all": queue_tables([r for rows in queues.values() for r in rows])}
-        for layer, queues in grouped.items()}}
+        at = row["kickoff"] or row.get("evaluated_at")
+        if at is None or at >= until or (cumulative_since is not None and at < cumulative_since):
+            continue
+        cumulative.append(row)
+        if at >= start:
+            current.append(row)
+    layers = _layers(current)
+    return {"week_start_utc": start.isoformat(), "as_of_utc": until.isoformat(), "layers": layers,
+            "cumulative": {"since_utc": cumulative_since.isoformat() if cumulative_since else None,
+                           "as_of_utc": until.isoformat(),
+                           "layers": layers if len(current) == len(cumulative) else _layers(cumulative)}}
 
 
 def _entry_quote(conn, position, signal):
@@ -172,18 +190,19 @@ def repository_scan(conn, start, until):
                                                         c["market_type"] or c["market_kind"]))
         yield {"layer": "repository_scan", "queue": queue, "fixture": c["event_key"],
                "market": c["condition_id"] or c["market_id"] or c["market_slug"], "side": c["side"],
-               "kickoff": c["event_start_at"], "model": (c["model_probability"] if c["model_probability"] is not None
+               "kickoff": c["event_start_at"], "evaluated_at": c["evaluated_at"],
+               "model": (c["model_probability"] if c["model_probability"] is not None
                                                         else c["median_probability"]),
                "mid": _decision_mid(c), "price": c["price"] if c["price"] is not None else c["ask"],
                "price_basis": "recorded_entry" if c["price"] is not None else "decision_ask",
                "rate": rate, "payout": payout}
 
 
-def managed_week(root, start, until):
+def managed_week(root, start, until, *, cumulative_since=None):
     rows = []
     for opener, read in ((lambda: store_psycopg.connect_managed(root), repository_scan),
                          (lambda: store_psycopg.connect_sports_paper_peer(read_only=True), small_cny)):
         with closing(opener()) as conn, conn.transaction():
             conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
-            rows.extend(read(conn, start, until))
-    return weekly_report(rows, start, until)
+            rows.extend(read(conn, cumulative_since or datetime.min.replace(tzinfo=UTC), until))
+    return weekly_report(rows, start, until, cumulative_since=cumulative_since)

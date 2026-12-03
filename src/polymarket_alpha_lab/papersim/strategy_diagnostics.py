@@ -102,8 +102,9 @@ def week_mean(items, blocks, draws=4000):
         groups[block][0] += value
         groups[block][1] += 1
     n = sum(count for _, count in groups.values())
+    selected_blocks = sum(count > 0 for _, count in groups.values())
     means = []
-    if n and len(groups) > 1:
+    if selected_blocks >= 2:
         rng = Random(13)
         totals = list(groups.values())
         for _ in range(draws):
@@ -111,8 +112,12 @@ def week_mean(items, blocks, draws=4000):
             count = sum(x[1] for x in chosen)
             if count:
                 means.append(sum(x[0] for x in chosen) / count)
+    complete = selected_blocks >= 2 and draws > 0 and len(means) == draws
+    status = ("estimated" if complete else "insufficient_selected_weeks" if selected_blocks < 2
+              else "incomplete_bootstrap")
     return {"n": n, "mean": sum(x[0] for x in groups.values()) / n if n else None,
-            "interval_95": interval(means), "blocks": len(groups), "valid_draws": len(means), "seed": 13}
+            "interval_95": interval(means) if complete else None, "blocks": len(groups),
+            "selected_blocks": selected_blocks, "interval_status": status, "valid_draws": len(means), "seed": 13}
 
 
 def edges(rows):
@@ -138,6 +143,7 @@ def realization(rows, *, draws=4000):
         realized = week_mean([(b["block"], 100*b["realized"]) for b in selected], blocks, draws)
         return {"bets": len(selected), "claimed_cents": fmean(100*b["claimed"] for b in selected) if selected else None,
                 "realized_cents": realized["mean"], "realized_ci95_cents": realized["interval_95"],
+                "selected_blocks": realized["selected_blocks"], "interval_status": realized["interval_status"],
                 "valid_draws": realized["valid_draws"]}
     selected = [b for b in bets if b["claimed"] >= primary]
     bands = [(gates.ENTRY_WINDOW[0], 0.30), (0.30, 0.45), (0.45, 0.55), (0.55, gates.ENTRY_WINDOW[1])]

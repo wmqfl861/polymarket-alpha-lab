@@ -140,6 +140,22 @@ def test_stopping_lines_respect_sample_sizes_and_both_strict_bounds():
     assert not scoring.stopping_lines(info, bets)['L2_record_only']
 
 
+def test_low_scoring_sensitivity_rejects_a_primary_pass_and_marks_missing_form():
+    model = {'variants': [{'over_2_5': .57}] * 10, 'lambdas': [1.6, 1.4]}
+    prices = [.495, .505]
+    args = model, 'over_2_5', prices, prices, 0, 'preclose'
+    over, under = scoring.direction_checks(*args, o25_hits=3)
+    assert over['adjusted_edge'] == .0575 and over['passes_price_checks']
+    assert over['under_risk']['flagged'] is True and over['under_risk']['passed'] is False
+    assert not under['under_risk']['applicable'] and under['under_risk']['passed'] == under['passes_price_checks']
+    unknown, _ = scoring.direction_checks(*args, o25_hits=None)
+    assert unknown['under_risk']['passed'] is None and unknown['passes_price_checks']
+    tables = scoring.realization([{'block': 'w1', 'gates': [over, under, unknown]}], 10)
+    assert tables['primary']['bets'] == 2
+    sensitivity = tables['under_risk_sensitivity']
+    assert (sensitivity['bets'], sensitivity['unknown_directions'], sensitivity['primary_pass_excluded']) == (0, 1, 1)
+
+
 def test_cli_missing_seasons_exits_without_artifacts(tmp_path, monkeypatch, capsys):
     class EmptyStore:
         read_only = False

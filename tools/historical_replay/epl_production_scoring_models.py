@@ -60,10 +60,10 @@ class WalkForward:
             if p is None:
                 return {'status': 'wp_p4_prediction_refused', 'selection': selection}
             predictions.append({'params': dict(spec.params), 'winner': [p.home_win, p.draw, p.away_win],
-                                'over_2_5': p.over_probability(2.5)})
+                                'over_2_5': p.over_probability(2.5), 'lambdas': [p.lambda_home, p.lambda_away]})
         return {'status': 'available', 'selection': selection, 'training_fixtures': training,
                 'winner': predictions[0]['winner'], 'over_2_5': predictions[0]['over_2_5'],
-                'variants': predictions}
+                'variants': predictions, 'lambdas': predictions[0]['lambdas']}
 
     def fit(self, fold):
         config, selection = p4.select_config(self.audit, fold, folds=self.inner, cache=self.grid_cache)
