@@ -7,6 +7,8 @@ from urllib.parse import parse_qs, urlsplit
 
 from .basketball_scan.prediction_report import _instant
 from .basketball_study.public_data import document_digest, numeric_id, record, utc_iso
+from .euro_soccer_store import source_state
+from .source_pauses import CacheEvents
 from .football_scan.espn_research_evidence import (
     LEAGUES,
     WIRE_PREFIX,
@@ -248,15 +250,12 @@ def _packets(connection, fixtures, now, kinds):
     keys = {PREFIX + kind + "/" + key[0] + "/" + str(key[1]): (key, kind) for key in fixtures for kind in kinds}
     docs = {key: {} for key in fixtures}
     pause_key = PREFIX + "source-pause"
-    pause = {}
+    _, pause, _, _ = source_state(CacheEvents(connection), pause_key, as_of=now)
     for row in connection.execute(
-        "SELECT cache_key,payload FROM football_notify.source_cache WHERE cache_key=ANY(%s)", ([*keys, pause_key],)
+        "SELECT cache_key,payload FROM football_notify.source_cache WHERE cache_key=ANY(%s)", (list(keys),)
     ):
-        if row["cache_key"] == pause_key:
-            pause = record(row["payload"])
-        else:
-            key, kind = keys[row["cache_key"]]
-            docs[key][kind] = record(row["payload"])
+        key, kind = keys[row["cache_key"]]
+        docs[key][kind] = record(row["payload"])
 
     future = {
         PREFIX + "status-history/" + key[0] + "/" + str(key[1]) + "/": key
@@ -280,7 +279,7 @@ def _packets(connection, fixtures, now, kinds):
             doc = record(historic["payload"])
             if historic["cache_key"].rsplit("/", 1)[-1] == document_digest(doc):
                 docs[future[historic["prefix"]]]["status"] = doc
-    return docs, pause
+    return docs, pause or {}
 
 
 def _pause_notice(pause, now):

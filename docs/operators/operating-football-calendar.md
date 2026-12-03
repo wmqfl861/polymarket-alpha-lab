@@ -15,3 +15,21 @@ python -m polymarket_alpha_lab.papersim.football_scan --calendar-status
 ```sh
 python -m polymarket_alpha_lab.papersim.football_scan --resume-calendar "$PAUSE_SHA256" --basis "$OWNER_DECISION"
 ```
+
+## 其他采集来源的暂停与恢复
+
+在相应采集任务使用的检出和本地运行绑定中，分别查询 `football-evidence`（足球前向证据的 FotMob 详情）、`espn-finals`（两联赛 ESPN 终场）或 `gamma-reference`（Gamma 市场参考价）。每个来源有独立的拒绝和恢复记录。状态中的 `pause` 保留当时的原因、时刻和状态码。
+
+```sh
+python -m polymarket_alpha_lab.papersim.source_pauses football-evidence
+python -m polymarket_alpha_lab.papersim.source_pauses football-evidence --resume "$PAUSE_SHA256" --basis "$OWNER_DECISION"
+```
+
+苏超两队订阅的名称分别为 `dundee-fc` 和 `hearts-fc`。指定新闻研究任务原有的受管数据库根目录。恢复后，下一个尚未封存的日窗按原时刻采集。
+
+```sh
+python -m polymarket_alpha_lab.papersim.source_pauses dundee-fc --repo-root "$STUDY_ROOT"
+python -m polymarket_alpha_lab.papersim.source_pauses dundee-fc --repo-root "$STUDY_ROOT" --resume "$PAUSE_SHA256" --basis "$OWNER_DECISION"
+```
+
+每次新拒绝都要把当前摘要交给机主决定。机主明确授权时，将当前状态中的 `pause_sha256` 和本次依据传给同一来源。操作在对应采集锁内追加带时刻的恢复记录。返回 `busy` 时，待该轮采集结束再执行。状态变为 `active` 后由原任务在下一次到期时发出原请求；后续再被拒绝会生成新的摘要。

@@ -15,6 +15,8 @@ from urllib.request import Request, build_opener
 from ...public_http import PublicBodyError, read_public_body
 from ...team_research_agent_types import strict_json
 from ..adapters.polymarket import _NoRedirect
+from ..euro_soccer_store import source_state
+from ..source_pauses import CacheEvents
 from ..sports_paper_portfolio_store import db_now, jsonb
 from ..store_psycopg import lock_not_available_type
 from . import espn_research_evidence as ev
@@ -432,7 +434,8 @@ def collect(connection, *, budget_seconds=12, max_requests=MAX_REQUESTS, fetch=f
     outcomes = Counter()
     try:
         with connection.transaction():
-            pause = ev.saved_value(connection, SOURCE_PAUSE)
+            events = CacheEvents(connection)
+            pause_key, pause, _, _ = source_state(events, SOURCE_PAUSE)
             if pause is not None:
                 return report | {"state": "paused", "pause": pause}
             rows = _due(connection, clock())
@@ -456,8 +459,8 @@ def collect(connection, *, budget_seconds=12, max_requests=MAX_REQUESTS, fetch=f
                         "observed_at": ev.iso(now),
                         "recorded_at": ev.iso(now),
                     }
-                    ev.save_once(connection, SOURCE_PAUSE, pause)
-                    report.update(state="paused", pause=ev.saved_value(connection, SOURCE_PAUSE))
+                    report.update(state="paused", pause=events.save(pause_key, pause))
+                with connection.transaction():
                     _status(connection, row, "source_failure", error.reason, clock)
                 outcomes["source_failure"] += 1
                 break

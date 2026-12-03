@@ -157,6 +157,8 @@ def scan_league(store, league, *, clock=utc_now, current=None):
         except CalendarUnavailable as exc:
             report["previous_calendar_failure"] = exc.record
             report["gaps"].append("previous_calendar_unavailable")
+            if exc.record.get("category") in {"http_refused", "html_instead_of_calendar"}:
+                return report
     calendar = previous + current
     if due_now:
         discovered, gaps = markets.discover_markets(league, at, at + HORIZON + timedelta(seconds=1), store.fetch)

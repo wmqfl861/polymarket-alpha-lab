@@ -417,6 +417,32 @@ def test_old_manual_result_and_already_started_unbound_fixture_never_request_dat
         assert run(conn, AFTER + timedelta(hours=2), {})[0]["state"] == "idle"
 
 
+def test_espn_resume_preserves_original_refusal_in_asof_result_read(db, monkeypatch):
+    from polymarket_alpha_lab.papersim import espn_fixture_results, euro_soccer_store as archive, source_pauses
+
+    connect, _ = db
+    with connect() as conn:
+        seed(conn, fixture())
+
+        def refuse(url):
+            raise collector.SourceRefused("http_refused", 403)
+
+        first, seen = run(conn, BEFORE, {}, refuse)
+        assert len(seen) == 1
+        events = source_pauses.CacheEvents(conn)
+        digest = archive.source_status(events, collector.SOURCE_PAUSE)["pause_sha256"]
+        when = BEFORE + timedelta(seconds=10)
+        monkeypatch.setattr(archive, "_utc_now", lambda: when)
+        monkeypatch.setattr(source_pauses, "connect_sports_paper_peer", lambda **kwargs: connect())
+        assert source_pauses.main(["espn-finals", "--resume", digest, "--basis", "isolated owner decision"]) == 0
+        assert espn_fixture_results._packets(conn, {}, BEFORE, ())[1] == first["pause"]
+        assert espn_fixture_results._packets(conn, {}, when, ())[1] == {}
+        subsequent, seen = run(conn, when + timedelta(seconds=1), {}, refuse)
+        assert len(seen) == 1 and subsequent["state"] == "paused"
+        assert archive.source_status(events, collector.SOURCE_PAUSE)["pause_sha256"] != digest
+        assert espn_fixture_results._packets(conn, {}, BEFORE, ())[1] == first["pause"]
+
+
 def test_revision_changed_during_read_cannot_publish_old_binding(db):
     connect, _ = db
     f = fixture()

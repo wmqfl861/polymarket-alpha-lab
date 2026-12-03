@@ -152,7 +152,7 @@ def club_evidence(store, as_of):
         stop = PREFIX + "source-pauses/" + name
         saved = store.latest(key)
         if saved is None:
-            paused = store.latest(stop)
+            pause_key, paused, _, _ = archive.source_state(store, stop)
             if paused:
                 saved = {"source": name, "status": "paused_after_http_refusal", "items": []}
             else:
@@ -166,7 +166,7 @@ def club_evidence(store, as_of):
                     if isinstance(exc, HTTPError):
                         http_status = exc.code
                     if http_status in (401, 403, 429):
-                        store.save(stop, {"source": name, "status": "paused_after_http_refusal",
+                        store.save(pause_key, {"source": name, "status": "paused_after_http_refusal",
                                           "http_status": http_status, "at_utc": as_of.isoformat()})
                     saved = {"source": name, "status": "source_unavailable", "items": [],
                              "http_status": http_status if isinstance(http_status, int) else None}

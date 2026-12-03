@@ -252,6 +252,24 @@ def test_temporary_server_failure_does_not_disable_future_daily_collection(monke
     assert net.calls == {DUNDEE: 2, HEARTS: 2}
 
 
+def test_club_recovery_uses_the_retained_refusal_and_keeps_each_daily_slot(monkeypatch):
+    net, store = Opener(429), MemorySlots()
+    monkeypatch.setattr(transport, "build_opener", lambda *_: net)
+    sources.club_evidence(store, AT)
+    old = dict(store.slots)
+    key = sources.PREFIX + "source-pauses/dundee-fc"
+    first = transport.source_status(store, key)
+    transport.recover_source(store, key, first["pause_sha256"], "owner approved one further request")
+    assert sources.club_evidence(store, AT)[0] == old[sources.PREFIX + "feeds/dundee-fc/" + AT.date().isoformat()]
+    store.clock += timedelta(days=1)
+    assert sources.club_evidence(store, store.clock)[0]["http_status"] == 429
+    second = transport.source_status(store, key)
+    assert first["pause_sha256"] != second["pause_sha256"]
+    with pytest.raises(ValueError, match="calendar_pause_reference_mismatch"):
+        transport.recover_source(store, key, first["pause_sha256"], "older approval")
+    assert net.calls == {DUNDEE: 2, HEARTS: 2} and all(store.slots[k] == v for k, v in old.items())
+
+
 def test_registered_reader_accepts_only_two_exact_read_requests():
     request = sources.ClubFeedStore.validate_request(DUNDEE, None)
     assert request["method"] == "GET" and request["response_media_type"] == "application/rss+xml"

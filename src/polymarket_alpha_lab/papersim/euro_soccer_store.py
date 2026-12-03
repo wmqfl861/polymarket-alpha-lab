@@ -158,21 +158,28 @@ def _document(key, raw):
     return envelope["document"]
 
 
-def calendar_state(store):
-    """Follow immutable pause/recovery pairs, starting with the original legacy key."""
-    pause_key = _CALENDAR_PAUSE
+def source_state(store, first_key, *, as_of=None):
+    """Follow one source's immutable first refusal and its digest-bound releases."""
+    namespace = "calendar-source/fotmob" if first_key == _CALENDAR_PAUSE else first_key
+    pause_key = first_key
     recovery = None
     while (pause := store.latest(pause_key)) is not None:
         pause_id = sha256(document_bytes(pause_key, pause)).hexdigest()
-        recovery_key = f"calendar-source/fotmob/recovered/{pause_id}"
+        recovery_key = f"{namespace}/recovered/{pause_id}"
         next_recovery = store.latest(recovery_key)
         if next_recovery is None:
             return pause_key, pause, recovery_key, recovery
         if next_recovery.get("pause_sha256") != pause_id:
             raise ValueError("calendar_recovery_binding_invalid")
+        if as_of is not None and datetime.fromisoformat(next_recovery["recovered_utc"]) > as_of:
+            return pause_key, pause, recovery_key, recovery
         recovery = next_recovery
-        pause_key = f"calendar-source/fotmob/paused-after/{pause_id}"
+        pause_key = f"{namespace}/paused-after/{pause_id}"
     return pause_key, None, None, recovery
+
+
+def calendar_state(store):
+    return source_state(store, _CALENDAR_PAUSE)
 
 
 def calendar_status(store):
@@ -183,9 +190,9 @@ def calendar_status(store):
             "http_status": pause["http_status"], "pause_sha256": sha256(document_bytes(key, pause)).hexdigest()}
 
 
-def recover_calendar(store, pause_id, basis):
-    """Called under the scan lock. A stale authorization cannot release a newer pause."""
-    key, pause, recovery_key, last = calendar_state(store)
+def recover_source(store, first_key, pause_id, basis):
+    """Called under the collector's lock, against the exact active pause."""
+    key, pause, recovery_key, last = source_state(store, first_key)
     if not basis or not basis.strip() or len(basis) > 500 or not basis.isprintable():
         raise ValueError("calendar_recovery_basis_required")
     if pause is None:
@@ -196,6 +203,17 @@ def recover_calendar(store, pause_id, basis):
         raise ValueError("calendar_pause_reference_mismatch")
     return store.save(recovery_key, {"pause_sha256": pause_id, "basis": basis,
                                     "recovered_utc": _utc_now().isoformat()})
+
+
+def recover_calendar(store, pause_id, basis):
+    return recover_source(store, _CALENDAR_PAUSE, pause_id, basis)
+
+
+def source_status(store, first_key):
+    key, pause, _, recovery = source_state(store, first_key)
+    if pause is None:
+        return {"state": "active", "last_recovery": recovery}
+    return {"state": "paused", "pause": pause, "pause_sha256": sha256(document_bytes(key, pause)).hexdigest()}
 
 
 class StudyStore:

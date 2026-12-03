@@ -97,6 +97,23 @@ def test_elapsed_window_cannot_be_backfilled(monkeypatch):
     assert study._observe(store, GAME, (GAME,), [], [], "forward", lambda: next(moments)) is None
 
 
+@pytest.mark.parametrize("reason", ["http_refused", "html_instead_of_calendar"])
+def test_previous_season_refusal_ends_the_current_league_tick(monkeypatch, reason):
+    def previous(*args):
+        raise study.CalendarUnavailable({"category": reason, "http_status": 403})
+
+    def unexpected(*args):
+        pytest.fail("post-refusal lookup")
+
+    store = Store()
+    monkeypatch.setattr(study, "_calendar", previous)
+    monkeypatch.setattr(study.markets, "discover_markets", unexpected)
+    monkeypatch.setattr(study, "_observe", unexpected)
+    result = study.scan_league(store, "por", current=(GAME,), clock=lambda: TIP - timedelta(minutes=2))
+    assert result["previous_calendar_failure"]["category"] == reason
+    assert result["captured"] == {} and result["results_added"] == 0 and not store.docs
+
+
 def test_fresh_report_that_play_has_started_precludes_a_pregame_record(monkeypatch):
     at = TIP - timedelta(minutes=2)
     store = Store()

@@ -342,7 +342,11 @@ def _assess(db, row, event, fetched, digest, now, counts):
 
 
 def _collect(db, now, limit, fetch):
-    pause = _cache(db, PAUSE)
+    from .euro_soccer_store import source_state
+    from .source_pauses import CacheEvents
+
+    events = CacheEvents(db)
+    pause_key, pause, _, _ = source_state(events, PAUSE)
     if pause:
         return {"state": "paused", **pause}
     fixtures = _candidates(db, now, limit)
@@ -386,7 +390,7 @@ def _collect(db, now, limit, fetch):
         received = db.execute("SELECT clock_timestamp() AS at").fetchone()["at"]
         pause = {"reason": fault.reason, "status": fault.status, "observed_at": utc_iso(received)}
         with db.transaction():
-            _save(db, PAUSE, pause, immutable=True)
+            pause = events.save(pause_key, pause)
         return {**summary, "state": "paused", **pause}
     except pm._PublicReadError as fault:
         return {**summary, "state": "unavailable", "reason": fault.reason_code}

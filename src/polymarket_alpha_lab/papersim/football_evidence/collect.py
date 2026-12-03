@@ -6,10 +6,13 @@ from . import database as store
 from . import public_data as feed
 from ..football_admission.windows import FORECAST_END, FORECAST_OPEN
 from ..sports_paper_portfolio_store import jsonb as Jsonb
-from ..store_psycopg import sql_composition
+from ..euro_soccer_store import source_state, source_status
+from ..source_pauses import CacheEvents, EVIDENCE_PAUSE
+from ..store_psycopg import connect_sports_paper_peer, sql_composition
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime, timedelta
+from threading import Lock
 from polymarket_alpha_lab.papersim.pipeline import MODEL_VERSION_SOCCER
 import re
 import time
@@ -75,12 +78,39 @@ def _get_match(identity, clock, deadline):
         payload = feed.fotmob.fetch_match_details(
             identity[0], allow_public_fetch=True, timeout=7, budget=feed.public_budget(deadline, requests=2),
         )
+    except feed.fotmob.FotMobSourceRefusal:
+        raise
     except Exception:
         return None
     general, status, actual = model._prematch_identity(payload)
     if actual == identity:
         return payload, general, status, clock()
     return None
+
+
+class MatchDetails:
+    """Serialize this tick's FotMob requests and commit its first refusal independently."""
+
+    def __init__(self, pause_key, connect):
+        self.pause_key = pause_key
+        self.connect = connect
+        self.lock = Lock()
+        self.refusal = None
+
+    def __call__(self, identity, clock, deadline):
+        with self.lock:
+            if self.refusal is not None:
+                raise self.refusal
+            try:
+                return _get_match(identity, clock, deadline)
+            except feed.fotmob.FotMobSourceRefusal as error:
+                self.refusal = error
+                with self.connect(read_only=False) as control:
+                    CacheEvents(control).save(self.pause_key, {
+                        "scope": "football-evidence", "category": error.category,
+                        "http_status": error.http_status, "failed_utc": store.db_now(control).isoformat(),
+                    })
+                raise
 
 
 def _prematch(match, kickoff):
@@ -356,7 +386,7 @@ def _observation(contract, market, option, context, quote, book, live, market_at
     }
 
 
-def _capture(fixture, now, cache, active, domestic_registration=None):
+def _capture(fixture, now, cache, active, domestic_registration=None, *, get_match):
     from ..football_admission.policy import scope_key
 
     kickoff = fixture["kickoff"]
@@ -369,7 +399,7 @@ def _capture(fixture, now, cache, active, domestic_registration=None):
     if not contexts or not all(identity) or now >= kickoff:
         return [], "existing_versions_current" if completed_versions else "model_or_fixture_unavailable", set()
     with ThreadPoolExecutor(max_workers=2) as pool:
-        match_work = pool.submit(_get_match, identity, clock, deadline)
+        match_work = pool.submit(get_match, identity, clock, deadline)
         markets, complete = _markets(info, kickoff, clock, deadline)
         match = match_work.result()
     if not markets:
@@ -484,13 +514,13 @@ def _rehydrate(recommendation, now):
     return None
 
 
-def _closing_quotes(contracts, now):
+def _closing_quotes(contracts, now, *, get_match):
     first = contracts[0]
     kickoff = first["kickoff"]
     clock = feed._clock(now)
     deadline = time.monotonic() + min(10, max(0, (kickoff - now).total_seconds()))
     identity = (first["fixture_id"], first["provider_league_id"], *first["team_ids"])
-    match = _get_match(identity, clock, deadline)
+    match = get_match(identity, clock, deadline)
     if not _prematch(match, kickoff):
         return []
     contracts = _verified_contracts(contracts, clock, deadline)
@@ -589,13 +619,13 @@ def _terminal_quote(contract, clock, deadline):
     return None
 
 
-def _settle(contracts, now):
+def _settle(contracts, now, *, get_match):
     first = contracts[0]
     identity = (first["fixture_id"], first["provider_league_id"], *first["team_ids"])
     kickoff = first["kickoff"]
     clock = feed._clock(now)
     deadline = time.monotonic() + 14
-    match = _get_match(identity, clock, deadline)
+    match = get_match(identity, clock, deadline)
     score = _regulation_result(match, kickoff)
     terminal = {}
     if score is not None:
@@ -722,7 +752,7 @@ def _due_contracts(connection, now, phase):
     return grouped
 
 
-def _collect_forecasts(connection, now):
+def _collect_forecasts(connection, now, get_match):
     from ..football_admission.policy import active_scopes
     from .domestic import read_registered
 
@@ -737,7 +767,7 @@ def _collect_forecasts(connection, now):
 
     def capture(row):
         try:
-            return _capture(row, now, cache, active, registration)
+            return _capture(row, now, cache, active, registration, get_match=get_match)
         except (AttributeError, KeyError, OSError, TypeError, ValueError, OverflowError):
             return [], "invalid_fixture_evidence", set()
 
@@ -776,11 +806,11 @@ def _collect_forecasts(connection, now):
     return len(due), inserted
 
 
-def _collect_contract_phase(connection, now, phase, fetch, table):
+def _collect_contract_phase(connection, now, phase, fetch, table, get_match):
     due = _due_contracts(connection, now, phase)
     inserted = 0
     with ThreadPoolExecutor(max_workers=4) as pool:
-        for (key, batch), outcomes in zip(due.items(), pool.map(lambda rows: fetch(rows, now), due.values())):
+        for (key, batch), outcomes in zip(due.items(), pool.map(lambda rows: fetch(rows, now, get_match=get_match), due.values())):
             with connection.transaction():
                 current = store.db_now(connection)
                 accepted = [row for row in outcomes if row["observed_at"] <= current]
@@ -797,7 +827,7 @@ def _collect_contract_phase(connection, now, phase, fetch, table):
     return len(due), inserted
 
 
-def collect(connection):
+def collect(connection, *, control_connect=connect_sports_paper_peer):
     """Run bounded collection on the validated local notification connection."""
     ensure_schema(connection)
     lock = (store.LOCK_NAMESPACE, COLLECT_LOCK)
@@ -805,6 +835,11 @@ def collect(connection):
     if not granted:
         return {"state": "already_running"}
     try:
+        events = CacheEvents(connection)
+        key, pause, _, _ = source_state(events, EVIDENCE_PAUSE)
+        if pause is not None:
+            return source_status(events, EVIDENCE_PAUSE)
+        get_match = MatchDetails(key, control_connect)
         now = store.db_now(connection)
         pending = _due_recommendations(connection, now)
         hydrated = 0
@@ -820,14 +855,19 @@ def collect(connection):
                           phase, "source_pending", current + delay)
         # The last pre-kickoff quote has the shortest deadline.
         closing_fixtures, closing_quotes = _collect_contract_phase(
-            connection, store.db_now(connection), "close", _closing_quotes, "football_forward_close"
+            connection, store.db_now(connection), "close", _closing_quotes, "football_forward_close", get_match
         )
-        forecast_fixtures, forecasts = _collect_forecasts(connection, store.db_now(connection))
+        forecast_fixtures, forecasts = _collect_forecasts(connection, store.db_now(connection), get_match)
         settling_fixtures, results = _collect_contract_phase(
-            connection, store.db_now(connection), "settle", _settle, "football_forward_result"
+            connection, store.db_now(connection), "settle", _settle, "football_forward_result", get_match
         )
         return {"state": "collected", "closing_fixtures": closing_fixtures, "closing_quotes": closing_quotes,
                 "forecast_fixtures": forecast_fixtures, "observations": forecasts,
                 "recommendation_contracts": hydrated, "settling_fixtures": settling_fixtures, "results": results}
+    except feed.fotmob.FotMobSourceRefusal:
+        status = source_status(events, EVIDENCE_PAUSE)
+        if status["state"] != "paused":
+            raise RuntimeError("football_evidence_refusal_not_persisted")
+        return status
     finally:
         connection.execute("SELECT pg_advisory_unlock(%s,%s)", lock)

@@ -163,7 +163,7 @@ def _seed(conn, row):
     market._save(conn, market.PREFIX + "current/fixture/2", {"scope": "reference", "forecast": {"basis": "unavailable"}})
 
 
-def test_private_postgres_wire_retention_quota_and_permanent_refusal_latch(db):
+def test_private_postgres_wire_retention_quota_and_permanent_refusal_latch(db, monkeypatch):
     connect, _ = db
     with connect() as conn:
         now = conn.execute("SELECT clock_timestamp() AS t").fetchone()["t"]
@@ -196,3 +196,14 @@ def test_private_postgres_wire_retention_quota_and_permanent_refusal_latch(db):
         assert market.collect(conn, future, fetch=refused)["state"] == "paused"
         assert market.collect(conn, future + timedelta(minutes=30), fetch=injected)["state"] == "paused"
         assert len(calls) == 2 and market._cache(conn, market.PAUSE)["status"] == 429
+        from polymarket_alpha_lab.papersim import euro_soccer_store as archive, source_pauses
+
+        events = source_pauses.CacheEvents(conn)
+        digest = archive.source_status(events, market.PAUSE)["pause_sha256"]
+        first_pause = events.latest(market.PAUSE)
+        monkeypatch.setattr(source_pauses, "connect_sports_paper_peer", lambda **kwargs: connect())
+        assert source_pauses.main(["gamma-reference", "--resume", digest, "--basis", "isolated owner decision"]) == 0
+        assert market.collect(conn, future + timedelta(seconds=15), fetch=refused)["state"] == "request_quota"
+        assert market.collect(conn, future + timedelta(seconds=90), fetch=refused)["state"] == "paused"
+        assert len(calls) == 3 and events.latest(market.PAUSE) == first_pause
+        assert archive.source_status(events, market.PAUSE)["pause_sha256"] != digest
