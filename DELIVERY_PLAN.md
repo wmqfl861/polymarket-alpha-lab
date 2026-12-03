@@ -5451,3 +5451,5 @@ F4 的低进球风险敏感性以 `e4e075b1` 推送 main 的登记为准。F5 �
 批 70 对苏超 2026/27 作逐场对账。批 65 的 92 条里有 40 条与 OpenFootball 已有比分逐场相符，已标记复用，余下 52 条仍引用批 65。本批新增 11 月 21 日 Falkirk 2–1 St Johnstone 一场赛果。861 于 15:09:31 UTC 用普通账户验回两件、7,506 字节。批 63 至 70 共八个版本、41 件、1,927,737 字节，Alpha、共享普通读口和 861 均逐件核对，差异为零。原件保留署名与许可，3,019 个内嵌时钟逐项核对，中心发行时间另列。[批 63–66 固定版本](docs/paper-sim/research/shared-history-refresh-20261203.json) · [批 67–70 固定版本](docs/paper-sim/research/shared-history-refresh-20261203-followup.json)
 
 批 71 补入两场在旧档记为取消的 2025/26 比赛。荷甲 NAC Breda 对 SC Heerenveen 于 5 月 10 日开球，5 月 11 日续赛完场，常规比分 2–0，精确完赛时刻留空。法甲 FC Nantes 对 Toulouse FC 于 5 月 17 日第 22 分钟中断，5 月 28 日的行政判定为 0–0，常规比分留空。861 于 15:22:23 UTC 独立读回两件、6,594 字节。至批 71，三方普通读口累计核对九个版本、43 件、1,934,331 字节及 3,029 个内嵌时钟，差异为零。[两场中断比赛的原件、分类与三方读回](docs/paper-sim/research/shared-history-refresh-20261203-interrupted.json)
+
+批 72 补证丹超 Odense 主场 1–0 Sønderjyske 的当地比赛日期为 2026 年 8 月 3 日。两方普通读口以整行摘要核对批 68 的无日期记录，同一场回测计一次。批 68 对误列 Midtjylland 的旧比分所作的撤回继续生效。861 于 15:45:44 UTC 独立读回本批 1 件、3,924 字节。批 63 至 72 的三个普通读口共核对 10 个版本、44 件、1,938,255 字节及 3,035 个原件内的时间字段，差异为零。[丹超日期更正与三方读回](docs/paper-sim/research/shared-history-refresh-20261203-denmark-date.json)

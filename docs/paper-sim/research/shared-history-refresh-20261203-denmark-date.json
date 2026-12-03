@@ -1,0 +1,155 @@
+{
+  "format": "shared-history-refresh-readback-v1",
+  "date_utc": "2026-12-03",
+  "publisher_project": "polymarket861",
+  "audience": "shared",
+  "comparison": "The Alpha project and shared ordinary readers listed each pinned release and returned all member bodies. Paths, bytes, checksums, source rights and clocks agree with the independent publisher project readbacks.",
+  "clock_method": {
+    "derived_members": "Each manifest records null for the derived member’s own source publication and publisher receipt. The source revisions, response receipts and row observations retain their own clocks inside the original bytes.",
+    "embedded_fields": [
+      "http_requested_at",
+      "known_at",
+      "publisher_received_at",
+      "received_at",
+      "requested_at",
+      "revision_at",
+      "source_published_at"
+    ],
+    "embedded_digest": "Collect matching field values as [slash-delimited root path, original value] pairs, with zero-based row or array indices. For CSV, parse each row as a dictionary keyed by its header. Sort the pairs lexicographically by path and hash compact UTF-8 JSON with SHA-256, retaining nulls and original timestamp strings.",
+    "ranges": "The UTC bounds summarize source_published_at or revision_at for upstream publication and received_at or publisher_received_at for responses. A null range means the member supplies no value for those fields.",
+    "ordinary_reads": "Alpha and shared member UTCs mark completion of a full-package response from each reader. Publisher member UTCs identify the corresponding response from the issuer. Where a row carries a publisher receipt, its member’s source records preserve the contributing receipt times."
+  },
+  "preceding_receipt": {
+    "document": "shared-history-refresh-20261203-interrupted.json",
+    "sha256": "22067cfe61758c42bedfee163c069d4cf9feca481995817e44ce1cb541dd2b92",
+    "batches": [
+      71
+    ]
+  },
+  "packages": [
+    {
+      "batch_id": 72,
+      "dataset_id": "peer-results-refresh-denmark-date-reconciliation",
+      "version": "delta-20261203-4a9bef390e8d",
+      "manifest_sha256": "f27587ba3a6a5c60203d4c55e951abaff1f29ede7e379148fc14a78b39797e0c",
+      "producer_manifest_sha256": "31bd2d9f43b584698dfa1e0daa873e8305cb70606f119f32c221a9038d07b8e9",
+      "member_count": 1,
+      "total_bytes": 3924,
+      "producer_manifest_prepared_at_utc": "2026-12-03T15:35:33.545235Z",
+      "center_published_at_utc": "2026-12-03T15:44:31.852909Z",
+      "coverage": {
+        "competition": "Danish Superliga",
+        "season": "2026-27",
+        "new_dated_scores": 1,
+        "previously_undated_score_superseded": 1,
+        "result": {
+          "date": "2026-08-03",
+          "competition_local_timezone": "Europe/Copenhagen",
+          "home": "Odense",
+          "away": "Sønderjyske",
+          "h90": 1,
+          "a90": 0,
+          "stage": "regular"
+        },
+        "date_basis": "Date and both clubs in the league match-report permalink printed by the pinned public club page; independently checked against the finished fixture. The inconsistent display opponent on the club page is excluded.",
+        "prior_batch": 68,
+        "prior_manifest_sha256": "ca89c1e9ba49c372e41ae17a18196c04c2f8313c8bb9074f322e5d347e666263",
+        "prior_member_sha256": "32eb0bc316f111c812a0c4b7e39b30f754441c13bf942695033c9d00fa16b59c",
+        "prior_row_sha256": "4da63ac62d8c2a69d95da27e845d966e6871119f7065691fc1a673929608e971",
+        "previously_withdrawn_batch_65_row_sha256": "a7981f3519f6022b45d7d296c498bb6584fb86f00a7994ffda4903338d0d4534",
+        "batch_68_withdrawal_action": "withdraw_from_dated_replay_and_fitting",
+        "reconciliation_evidence_sha256": "5767305632d2b779da5645dd63567398ce92fa354a7efcfe2705f41ec4984c5f"
+      },
+      "ordinary_readbacks": {
+        "polymarket-alpha-lab": {
+          "list_read_at_utc": "2026-12-03T15:45:24.447548Z",
+          "manifest_read_at_utc": "2026-12-03T15:45:28.151851Z",
+          "members_read_at_utc": "2026-12-03T15:45:32.408652Z"
+        },
+        "shared": {
+          "list_read_at_utc": "2026-12-03T15:45:24.098053Z",
+          "manifest_read_at_utc": "2026-12-03T15:45:27.740227Z",
+          "members_read_at_utc": "2026-12-03T15:45:32.771220Z"
+        },
+        "polymarket861": {
+          "list_reads_at_utc": [
+            "2026-12-03T15:45:31.825409Z",
+            "2026-12-03T15:45:36.345010Z"
+          ],
+          "manifest_read_at_utc": "2026-12-03T15:45:40.321742Z",
+          "verified_at_utc": "2026-12-03T15:45:44.824151Z"
+        }
+      },
+      "members": [
+        {
+          "path": "football/den/2026-27/dated-odense-sonderjyske.json",
+          "bytes": 3924,
+          "sha256": "1e110c07f5ec3d639bc1420b0a56b389471f6bbf80da8191e160c0c6be5ed36e",
+          "source_family": "Wikimedia-public-results-derived",
+          "license": "CC-BY-SA-4.0",
+          "source_credit": [
+            "English Wikipedia contributors"
+          ],
+          "source_revisions": [
+            {
+              "provider": "English Wikipedia contributors",
+              "revision": 1388902472,
+              "license": "CC-BY-SA-4.0",
+              "source_published_at": "2026-11-30T20:22:44Z",
+              "publisher_received_at": "2026-12-03T13:27:30.859626Z"
+            },
+            {
+              "provider": "English Wikipedia contributors",
+              "revision": 1389093300,
+              "license": "CC-BY-SA-4.0",
+              "source_published_at": "2026-12-01T19:54:26Z",
+              "publisher_received_at": "2026-12-03T13:36:32.453704Z"
+            }
+          ],
+          "source_published_at": null,
+          "publisher_received_at": null,
+          "embedded_clocks": {
+            "entries": 6,
+            "sha256": "5f57c3894cf5c597b3df92a469e387c80386005109a374d6353f88e1842bb031",
+            "null_entries": 0,
+            "upstream_revision_or_publication_range_utc": [
+              "2026-11-30T20:22:44Z",
+              "2026-12-01T19:54:26Z"
+            ],
+            "source_response_receipt_range_utc": [
+              "2026-12-03T13:27:30.859626Z",
+              "2026-12-03T13:36:32.453704Z"
+            ]
+          },
+          "center_received_at_utc": "2026-12-03T15:44:26.494743Z",
+          "publisher_ordinary_member_read_at_utc": "2026-12-03T15:45:44.823023Z"
+        }
+      ]
+    }
+  ],
+  "package_count": 1,
+  "member_count": 1,
+  "total_bytes": 3924,
+  "checked_embedded_clock_entries": 6,
+  "difference_count": 0,
+  "readback_receipt_sha256": {
+    "alpha_and_shared_first_verification": [
+      {
+        "batches": [
+          72
+        ],
+        "sha256": "c495e8cabe15c59dd9f94a231bf6ba057bdc97e02798f7e15dad179e75b6c450",
+        "verified_at_utc": "2026-12-03T15:44:43.806283Z"
+      }
+    ],
+    "publisher_project": [
+      {
+        "batches": [
+          72
+        ],
+        "sha256": "7c110fc5b0adcc1ca72b8e2ceda0c5b718736cbe265c24f0a5f7e08de4bd11fe",
+        "verified_at_utc": "2026-12-03T15:45:44.825055Z"
+      }
+    ]
+  }
+}
