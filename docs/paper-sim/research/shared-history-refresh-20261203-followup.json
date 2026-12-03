@@ -1,0 +1,1004 @@
+{
+  "format": "shared-history-refresh-readback-v1",
+  "date_utc": "2026-12-03",
+  "publisher_project": "polymarket861",
+  "audience": "shared",
+  "preceding_receipt": {
+    "document": "shared-history-refresh-20261203.json",
+    "sha256": "f34253d4b7702c97e657d0029d9d6a6b15e8951bdfa596560dfe02cfed093f16",
+    "batches": [
+      63,
+      64,
+      65,
+      66
+    ]
+  },
+  "package_count": 4,
+  "member_count": 13,
+  "total_bytes": 229722,
+  "checked_embedded_clock_entries": 474,
+  "difference_count": 0,
+  "comparison": "The Alpha project and shared ordinary readers listed each pinned release and returned all member bodies. Paths, bytes, checksums, source rights and clocks agree with the independent publisher project readbacks.",
+  "clock_method": {
+    "derived_members": "Each manifest records null for the derived member’s own source publication and publisher receipt. The source revisions, response receipts and row observations retain their own clocks inside the original bytes.",
+    "embedded_fields": [
+      "http_requested_at",
+      "known_at",
+      "publisher_received_at",
+      "received_at",
+      "requested_at",
+      "revision_at",
+      "source_published_at"
+    ],
+    "embedded_digest": "Collect matching field values as [slash-delimited root path, original value] pairs, with zero-based row or array indices. For CSV, parse each row as a dictionary keyed by its header. Sort the pairs lexicographically by path and hash compact UTF-8 JSON with SHA-256, retaining nulls and original timestamp strings.",
+    "ranges": "The UTC bounds summarize source_published_at or revision_at for upstream publication and received_at or publisher_received_at for responses. A null range means the member supplies no value for those fields.",
+    "ordinary_reads": "Alpha and shared member UTCs mark completion of a full-package response from each reader. Publisher member UTCs identify the corresponding response from the issuer. Where a row carries a publisher receipt, its member’s source records preserve the contributing receipt times."
+  },
+  "readback_receipt_sha256": {
+    "alpha_and_shared_first_verification": [
+      {
+        "batches": [
+          67
+        ],
+        "sha256": "581bd54c9409f7c0625e04609ad14085b0157f982ed1a9d5f26796be8f25c53a",
+        "verified_at_utc": "2026-12-03T14:35:24.830768Z"
+      },
+      {
+        "batches": [
+          68
+        ],
+        "sha256": "32c10404e14e4c9d1926bd292fccb53369760e7133066fe4e39c47c1a0bb737d",
+        "verified_at_utc": "2026-12-03T14:51:47.958931Z"
+      },
+      {
+        "batches": [
+          69
+        ],
+        "sha256": "578aa60c99b4b1fb815b71d56aeec0ae68aeac86833f9379ea827b4dd969288f",
+        "verified_at_utc": "2026-12-03T14:54:06.063436Z"
+      },
+      {
+        "batches": [
+          70
+        ],
+        "sha256": "af3788372a08337c501e0606cd00415f6bb5403f26e8aff0eb85535f811a841b",
+        "verified_at_utc": "2026-12-03T15:07:33.301058Z"
+      }
+    ],
+    "publisher_project": [
+      {
+        "batches": [
+          67
+        ],
+        "sha256": "ec6649c72a4bd3b5a4d2f1690a86ad9a23f285c240c04c27537aa4ab964022be",
+        "verified_at_utc": "2026-12-03T14:41:29.766259Z"
+      },
+      {
+        "batches": [
+          68
+        ],
+        "sha256": "8c84f6eb459f5d95bcd0f705955da2547b857af28cbe5c9b242b23faf56f52b3",
+        "verified_at_utc": "2026-12-03T14:53:00.286441Z"
+      },
+      {
+        "batches": [
+          69
+        ],
+        "sha256": "508d2d3499c3b4bf256a428e69deb5236d8caa9ca70a83f0fdd6180bb1f5e99e",
+        "verified_at_utc": "2026-12-03T14:56:51.176053Z"
+      },
+      {
+        "batches": [
+          70
+        ],
+        "sha256": "e88776b89af5036d7c98df8515bdb2575de19f4e903d78f5aaf031896af92664",
+        "verified_at_utc": "2026-12-03T15:09:31.467432Z"
+      }
+    ]
+  },
+  "packages": [
+    {
+      "batch_id": 67,
+      "dataset_id": "peer-results-refresh-previous-aus-bel",
+      "version": "delta-20261203-229b51905f69",
+      "manifest_sha256": "754c6a7f972a5d35c2484bb9715c7b34dd9ca1e08482f9d812427b8a46c9c2be",
+      "producer_manifest_sha256": "392dd1f8f08c38bbf6e9795c4c32069ee5ad0bae8034f5c058a09c6ffa7877b2",
+      "member_count": 2,
+      "total_bytes": 166155,
+      "producer_manifest_prepared_at_utc": "2026-12-03T14:32:14.759163Z",
+      "center_published_at_utc": "2026-12-03T14:35:13.108669Z",
+      "ordinary_readbacks": {
+        "polymarket-alpha-lab": {
+          "list_read_at_utc": "2026-12-03T14:36:27.365531Z",
+          "manifest_read_at_utc": "2026-12-03T14:36:30.785234Z",
+          "members_read_at_utc": "2026-12-03T14:36:34.591775Z"
+        },
+        "shared": {
+          "list_read_at_utc": "2026-12-03T14:36:26.112990Z",
+          "manifest_read_at_utc": "2026-12-03T14:36:29.970437Z",
+          "members_read_at_utc": "2026-12-03T14:36:33.882493Z"
+        },
+        "polymarket861": {
+          "list_reads_at_utc": [
+            "2026-12-03T14:41:14.272538Z",
+            "2026-12-03T14:41:19.487358Z"
+          ],
+          "manifest_read_at_utc": "2026-12-03T14:41:24.459366Z",
+          "verified_at_utc": "2026-12-03T14:41:29.765580Z"
+        }
+      },
+      "coverage": {
+        "competitions": 2,
+        "season": "2025-26",
+        "new_regulation_scores": 343,
+        "member_licenses": {
+          "CC-BY-SA-4.0": 2
+        }
+      },
+      "members": [
+        {
+          "path": "football/aus/2025-26/regulation-delta.json",
+          "bytes": 61194,
+          "sha256": "d435516ef1dfc01a5d74c5bd7de5c743ea8d69024ee8a1a5374a470c1e9c081b",
+          "source_family": "Wikimedia-season-score-facts",
+          "source_credit": [
+            "English Wikipedia contributors",
+            "Spanish Wikipedia contributors"
+          ],
+          "credited_revisions": 4,
+          "license": "CC-BY-SA-4.0",
+          "coverage": {
+            "record_type": "regulation scores",
+            "records": 156,
+            "expected_season_regulation_games": 156,
+            "source_match_dates": [
+              "2025-10-17",
+              "2026-04-26"
+            ],
+            "stage_scope": "A-League Men regular season. The finals series falls outside the source scope.",
+            "records_by_stage": {
+              "regular": 156
+            },
+            "producer_cross_check": "The publisher checked the competition results matrix and each team schedule."
+          },
+          "source_published_at": null,
+          "publisher_received_at": null,
+          "embedded_clocks": {
+            "entries": 168,
+            "sha256": "1bfbaa0cd8e18ef6e2153402fa329bcbf8b32fe38be7a251bdaf072e07b3cb58",
+            "null_entries": 0,
+            "upstream_revision_or_publication_range_utc": [
+              "2026-11-26T10:56:23Z",
+              "2026-11-28T15:01:25Z"
+            ],
+            "source_response_receipt_range_utc": [
+              "2026-12-03T13:39:15.453521Z",
+              "2026-12-03T14:22:47.434437Z"
+            ]
+          },
+          "center_received_at_utc": "2026-12-03T14:35:03.072930Z",
+          "publisher_ordinary_member_read_at_utc": "2026-12-03T14:41:29.580796Z"
+        },
+        {
+          "path": "football/bel1/2025-26/regulation-delta.json",
+          "bytes": 104961,
+          "sha256": "64e1fa544a36f1e830c34ebc73313b69ec90715b6479d1a87f762aae08902284",
+          "source_family": "Wikimedia-season-score-facts",
+          "source_credit": [
+            "Dutch Wikipedia contributors",
+            "English Wikipedia contributors",
+            "French Wikipedia contributors"
+          ],
+          "credited_revisions": 17,
+          "license": "CC-BY-SA-4.0",
+          "coverage": {
+            "record_type": "regulation scores",
+            "records": 187,
+            "expected_season_regulation_games": 312,
+            "source_match_dates": [
+              "2025-11-08",
+              "2026-05-24"
+            ],
+            "stage_scope": "Belgian regular season and championship, Europe and relegation groups. Standalone European and relegation playoffs fall outside the source scope.",
+            "records_by_stage": {
+              "champion_split": 30,
+              "europe_split": 28,
+              "regular": 128,
+              "relegation_split": 1
+            },
+            "earlier_center_member": {
+              "dataset_id": "peer-openfootball-eleven-football-json",
+              "version": "source-8d66101a2f0c9aee7879",
+              "manifest_sha256": "3fb71640910f1a5e3b03e762f7ce8d4225af64e67eca8459ebafc7b07f3b3b18",
+              "batch_id": 6,
+              "member_path": "2025-26/be.1.json",
+              "member_sha256": "12026263f17f5e34af3f618df2094734071d23e7460e97fdc8a5c948f0087ab5",
+              "member_bytes": 52633,
+              "ordinary_shared_read_at_utc": "2026-12-03T14:36:10.785864Z",
+              "raw_match_entries": 240,
+              "scored_fixtures": 104,
+              "unique_scored_fixtures": 104,
+              "date_range": [
+                "2025-07-25",
+                "2025-11-02"
+              ]
+            },
+            "distinct_scored_fixtures_with_earlier_member": 291,
+            "unmatched_scoped_fixtures": 21,
+            "source_gap": "The submitted edition omits unmatched fixture dates. The earlier member’s scored fixtures precede the first new fixture date."
+          },
+          "source_published_at": null,
+          "publisher_received_at": null,
+          "embedded_clocks": {
+            "entries": 238,
+            "sha256": "61bb2a26d4e580dace87899a9df05cdbee7bad98649e7db8d96253297c17be4e",
+            "null_entries": 0,
+            "upstream_revision_or_publication_range_utc": [
+              "2026-06-04T21:47:13Z",
+              "2026-11-28T15:41:45Z"
+            ],
+            "source_response_receipt_range_utc": [
+              "2026-12-03T13:39:17.353292Z",
+              "2026-12-03T14:26:32.544079Z"
+            ]
+          },
+          "center_received_at_utc": "2026-12-03T14:35:03.084703Z",
+          "publisher_ordinary_member_read_at_utc": "2026-12-03T14:41:29.580796Z"
+        }
+      ]
+    },
+    {
+      "batch_id": 68,
+      "dataset_id": "peer-results-refresh-football-corrections",
+      "version": "delta-20261203-9a710888a997",
+      "manifest_sha256": "ca89c1e9ba49c372e41ae17a18196c04c2f8313c8bb9074f322e5d347e666263",
+      "producer_manifest_sha256": "1b0a40e86a597846773638bb624b9fef266e469164aa36d49d2c12d9ec041417",
+      "member_count": 8,
+      "total_bytes": 42365,
+      "producer_manifest_prepared_at_utc": "2026-12-03T14:46:34.978548Z",
+      "center_published_at_utc": "2026-12-03T14:51:35.872607Z",
+      "ordinary_readbacks": {
+        "polymarket-alpha-lab": {
+          "list_read_at_utc": "2026-12-03T14:53:02.826090Z",
+          "manifest_read_at_utc": "2026-12-03T14:53:06.631052Z",
+          "members_read_at_utc": "2026-12-03T14:53:11.133792Z"
+        },
+        "shared": {
+          "list_read_at_utc": "2026-12-03T14:53:03.438543Z",
+          "manifest_read_at_utc": "2026-12-03T14:53:07.101796Z",
+          "members_read_at_utc": "2026-12-03T14:53:11.319282Z"
+        },
+        "polymarket861": {
+          "list_reads_at_utc": [
+            "2026-12-03T14:52:42.684315Z",
+            "2026-12-03T14:52:46.581680Z"
+          ],
+          "manifest_read_at_utc": "2026-12-03T14:52:50.788280Z",
+          "verified_at_utc": "2026-12-03T14:53:00.286001Z"
+        }
+      },
+      "coverage": {
+        "season": "2026-27",
+        "dated_regulation_scores_added": 26,
+        "prior_dated_rows_withdrawn": 1,
+        "net_change_in_dated_regulation_scores": 25,
+        "undated_observations_in_dedicated_members": 46,
+        "undated_replacement_scores_in_withdrawal_record": 1,
+        "by_league": {
+          "bel1": {
+            "dated_added": 24,
+            "undated_observations": 17,
+            "prior_dated_rows_withdrawn": 0
+          },
+          "den": {
+            "dated_added": 1,
+            "undated_observations": 29,
+            "prior_dated_rows_withdrawn": 1
+          },
+          "fr": {
+            "dated_added": 1,
+            "undated_observations": 0,
+            "prior_dated_rows_withdrawn": 0
+          }
+        },
+        "deduplication": "Compared all 26 dated additions with each other and with the three referenced batch 65 league members by competition, season, local date and ordered home and away teams.",
+        "older_ordinary_readback": {
+          "batch_id": 65,
+          "dataset_id": "peer-results-refresh-football-15",
+          "version": "delta-20261203-c7f374ec7ea6",
+          "manifest_sha256": "9357f5e158ac6dbe322aa094a7e24ec23283d2b2ce35a4635004f8789a72fbd5",
+          "ordinary_shared_member_read_at_utc": "2026-12-03T14:50:41.083499Z",
+          "members": [
+            {
+              "path": "football/bel1/2026-27/regulation-delta.json",
+              "sha256": "637d91913ca0ec413aadfdb683a877e82dd519f8fcdaedea537ca4946702cd19",
+              "bytes": 42280
+            },
+            {
+              "path": "football/den/2026-27/regulation-delta.json",
+              "sha256": "a2681d37da6fbfb1223e521a85dd45c2299b2f3fd6364aca526510836b73512c",
+              "bytes": 35754
+            },
+            {
+              "path": "football/fr/2026-27/regulation-delta.json",
+              "sha256": "3a98ae7ce4632b4cce892f2a67e3c8e7629c9c23da6b40964bbbf9a1647649af",
+              "bytes": 25636
+            }
+          ],
+          "withdrawal_target_matches": 1,
+          "withdrawal_target_row_sha256": "a7981f3519f6022b45d7d296c498bb6584fb86f00a7994ffda4903338d0d4534"
+        },
+        "center_supersession_readback_sha256": "be726189f410de03916b3fa9a79577cc591cbdf15ae5e9f8e0b72c590d6a0d1d"
+      },
+      "members": [
+        {
+          "path": "football/bel1/2026-27/dated-club-results.json",
+          "bytes": 6205,
+          "sha256": "5e5e0d1af151769cf9aa907917d676b14cfb6330c4ace55d91ab9842a156393d",
+          "source_family": "Wikimedia-public-results-derived",
+          "source_credit": [
+            "Dutch Wikipedia contributors"
+          ],
+          "source_licenses": [
+            {
+              "attribution": "Dutch Wikipedia contributors",
+              "license": "CC-BY-SA-4.0"
+            }
+          ],
+          "license": "CC-BY-SA-4.0",
+          "coverage": {
+            "record_type": "dated regulation scores",
+            "records": 13,
+            "source_match_dates": [
+              "2026-08-09",
+              "2026-11-28"
+            ]
+          },
+          "source_published_at": null,
+          "publisher_received_at": null,
+          "embedded_clocks": {
+            "entries": 6,
+            "sha256": "73acdb46b32f659e449c92da65b39cedcad0e57775988e67e03c34da2218a1bd",
+            "null_entries": 0,
+            "upstream_revision_or_publication_range_utc": [
+              "2026-12-01T10:39:47Z",
+              "2026-12-01T10:40:05Z"
+            ],
+            "source_response_receipt_range_utc": [
+              "2026-12-03T14:11:38.514727Z",
+              "2026-12-03T14:11:38.514727Z"
+            ]
+          },
+          "center_received_at_utc": "2026-12-03T14:51:30.978613Z",
+          "publisher_ordinary_member_read_at_utc": "2026-12-03T14:52:55.470941Z"
+        },
+        {
+          "path": "football/bel1/2026-27/dated-regular-additions.json",
+          "bytes": 6804,
+          "sha256": "679385ef805cdbe5874e94351657813113bc4d934004044faf4950a7aabb8520",
+          "source_family": "Wikimedia-public-results-derived",
+          "source_credit": [
+            "English Wikipedia contributors",
+            "OpenFootball contributors"
+          ],
+          "source_licenses": [
+            {
+              "attribution": "English Wikipedia contributors",
+              "license": "CC-BY-SA-4.0"
+            },
+            {
+              "attribution": "OpenFootball contributors",
+              "license": "CC0-1.0"
+            }
+          ],
+          "license": "CC-BY-SA-4.0",
+          "coverage": {
+            "record_type": "dated regulation scores",
+            "records": 11,
+            "source_match_dates": [
+              "2026-08-09",
+              "2026-09-19"
+            ],
+            "dated_calendar_source": {
+              "attribution": "OpenFootball contributors",
+              "license": "CC0-1.0",
+              "commit": "df7421b6291b465076c3ec6bb6a76bfdeb079921",
+              "source_commit_at_utc": "2026-08-08T09:04:27Z",
+              "credited_rows": 11
+            }
+          },
+          "source_published_at": null,
+          "publisher_received_at": null,
+          "embedded_clocks": {
+            "entries": 5,
+            "sha256": "aaf813877e5d45e3089b971c52e04447677caff868e286247004f3f237abefb3",
+            "null_entries": 0,
+            "upstream_revision_or_publication_range_utc": [
+              "2026-11-30T20:17:05Z",
+              "2026-11-30T20:17:05Z"
+            ],
+            "source_response_receipt_range_utc": [
+              "2026-12-03T13:27:30.859626Z",
+              "2026-12-03T14:19:15.500903Z"
+            ]
+          },
+          "center_received_at_utc": "2026-12-03T14:51:30.985153Z",
+          "publisher_ordinary_member_read_at_utc": "2026-12-03T14:52:55.470941Z"
+        },
+        {
+          "path": "football/bel1/2026-27/score-observations-es-undated.json",
+          "bytes": 2663,
+          "sha256": "63144a587b9d87439ca329ba956af70b14008f8be527cfe14aef6bbc95ec6799",
+          "source_family": "Wikimedia-public-results-derived",
+          "source_credit": [
+            "Spanish Wikipedia contributors"
+          ],
+          "source_licenses": [
+            {
+              "attribution": "Spanish Wikipedia contributors",
+              "license": "CC-BY-SA-4.0"
+            }
+          ],
+          "license": "CC-BY-SA-4.0",
+          "coverage": {
+            "record_type": "undated score observations",
+            "records": 5,
+            "verified_match_dates": 0
+          },
+          "source_published_at": null,
+          "publisher_received_at": null,
+          "embedded_clocks": {
+            "entries": 3,
+            "sha256": "cfa35f6ee16f6a5fc147546cd069015aa51624386fe95391f6d76377c83c59c7",
+            "null_entries": 0,
+            "upstream_revision_or_publication_range_utc": [
+              "2026-11-30T13:50:16Z",
+              "2026-11-30T13:50:16Z"
+            ],
+            "source_response_receipt_range_utc": [
+              "2026-12-03T13:29:32.053893Z",
+              "2026-12-03T13:29:32.053893Z"
+            ]
+          },
+          "center_received_at_utc": "2026-12-03T14:51:30.986912Z",
+          "publisher_ordinary_member_read_at_utc": "2026-12-03T14:52:55.470941Z"
+        },
+        {
+          "path": "football/bel1/2026-27/score-observations-undated.json",
+          "bytes": 6105,
+          "sha256": "5da52140005b73caa6688ed58c8e083634cdc9be2944f1b354469c46690f3ade",
+          "source_family": "Wikimedia-public-results-derived",
+          "source_credit": [
+            "English Wikipedia contributors"
+          ],
+          "source_licenses": [
+            {
+              "attribution": "English Wikipedia contributors",
+              "license": "CC-BY-SA-4.0"
+            }
+          ],
+          "license": "CC-BY-SA-4.0",
+          "coverage": {
+            "record_type": "undated score observations",
+            "records": 12,
+            "verified_match_dates": 0
+          },
+          "source_published_at": null,
+          "publisher_received_at": null,
+          "embedded_clocks": {
+            "entries": 3,
+            "sha256": "789bc1c5c7c07a79dbb41e9736fab30d92f42ba5df02848d5d283c6487ee3f94",
+            "null_entries": 0,
+            "upstream_revision_or_publication_range_utc": [
+              "2026-11-30T20:17:05Z",
+              "2026-11-30T20:17:05Z"
+            ],
+            "source_response_receipt_range_utc": [
+              "2026-12-03T13:27:30.859626Z",
+              "2026-12-03T13:27:30.859626Z"
+            ]
+          },
+          "center_received_at_utc": "2026-12-03T14:51:30.989288Z",
+          "publisher_ordinary_member_read_at_utc": "2026-12-03T14:52:55.470941Z"
+        },
+        {
+          "path": "football/den/2026-27/dated-regular-additions.json",
+          "bytes": 1622,
+          "sha256": "d35c4c88b0ee1fd860075010601df3eadf272ed7504ad681198cf848b4e87384",
+          "source_family": "Wikimedia-public-results-derived",
+          "source_credit": [
+            "English Wikipedia contributors"
+          ],
+          "source_licenses": [
+            {
+              "attribution": "English Wikipedia contributors",
+              "license": "CC-BY-SA-4.0"
+            }
+          ],
+          "license": "CC-BY-SA-4.0",
+          "coverage": {
+            "record_type": "dated regulation scores",
+            "records": 1,
+            "source_match_dates": [
+              "2026-07-24",
+              "2026-07-24"
+            ]
+          },
+          "source_published_at": null,
+          "publisher_received_at": null,
+          "embedded_clocks": {
+            "entries": 3,
+            "sha256": "d1a793593c491529cb98e4a7f91bf05eaa107ee8f8c815a62e2883f7658ea0f2",
+            "null_entries": 0,
+            "upstream_revision_or_publication_range_utc": [
+              "2026-12-01T19:54:26Z",
+              "2026-12-01T19:54:26Z"
+            ],
+            "source_response_receipt_range_utc": [
+              "2026-12-03T13:36:32.453704Z",
+              "2026-12-03T13:36:32.453704Z"
+            ]
+          },
+          "center_received_at_utc": "2026-12-03T14:51:30.990979Z",
+          "publisher_ordinary_member_read_at_utc": "2026-12-03T14:52:55.470941Z"
+        },
+        {
+          "path": "football/den/2026-27/score-observations-undated.json",
+          "bytes": 12513,
+          "sha256": "32eb0bc316f111c812a0c4b7e39b30f754441c13bf942695033c9d00fa16b59c",
+          "source_family": "Wikimedia-public-results-derived",
+          "source_credit": [
+            "English Wikipedia contributors"
+          ],
+          "source_licenses": [
+            {
+              "attribution": "English Wikipedia contributors",
+              "license": "CC-BY-SA-4.0"
+            }
+          ],
+          "license": "CC-BY-SA-4.0",
+          "coverage": {
+            "record_type": "undated score observations",
+            "records": 29,
+            "verified_match_dates": 0
+          },
+          "source_published_at": null,
+          "publisher_received_at": null,
+          "embedded_clocks": {
+            "entries": 3,
+            "sha256": "43408b786f86a50ccb88bbdc923ddb886bb06739027d0d7b904986f26d5dbeb1",
+            "null_entries": 0,
+            "upstream_revision_or_publication_range_utc": [
+              "2026-11-30T20:22:44Z",
+              "2026-11-30T20:22:44Z"
+            ],
+            "source_response_receipt_range_utc": [
+              "2026-12-03T13:27:30.859626Z",
+              "2026-12-03T13:27:30.859626Z"
+            ]
+          },
+          "center_received_at_utc": "2026-12-03T14:51:30.995057Z",
+          "publisher_ordinary_member_read_at_utc": "2026-12-03T14:53:00.282779Z"
+        },
+        {
+          "path": "football/den/2026-27/withdrawal-batch-65.json",
+          "bytes": 3672,
+          "sha256": "a09efda0e457bc03e81bd3a3bc7ff7202e7381a7b9cbe051a5d8428f8eb6b156",
+          "source_family": "Wikimedia-public-results-derived",
+          "source_credit": [
+            "Danish Wikipedia contributors",
+            "English Wikipedia contributors"
+          ],
+          "source_licenses": [
+            {
+              "attribution": "Danish Wikipedia contributors",
+              "license": "CC-BY-SA-4.0"
+            },
+            {
+              "attribution": "English Wikipedia contributors",
+              "license": "CC-BY-SA-4.0"
+            }
+          ],
+          "license": "CC-BY-SA-4.0",
+          "coverage": {
+            "record_type": "withdrawal of a dated result",
+            "records": 1,
+            "action": "withdraw_from_dated_replay_and_fitting",
+            "target": {
+              "batch_id": 65,
+              "dataset_id": "peer-results-refresh-football-15",
+              "manifest_sha256": "9357f5e158ac6dbe322aa094a7e24ec23283d2b2ce35a4635004f8789a72fbd5",
+              "path": "football/den/2026-27/regulation-delta.json",
+              "row_encoding": "UTF-8 sorted compact JSON keys, original full row, no final newline",
+              "row_sha256": "a7981f3519f6022b45d7d296c498bb6584fb86f00a7994ffda4903338d0d4534",
+              "version": "delta-20261203-c7f374ec7ea6",
+              "member_sha256": "a2681d37da6fbfb1223e521a85dd45c2299b2f3fd6364aca526510836b73512c",
+              "matched_full_rows": 1
+            },
+            "withdrawn_result": {
+              "date": "2026-08-03",
+              "home": "Odense",
+              "away": "Midtjylland",
+              "h90": 1,
+              "a90": 0
+            },
+            "replacement_score": {
+              "date": null,
+              "home": "Odense",
+              "away": "Midtjylland",
+              "h90": 1,
+              "a90": 1
+            },
+            "replacement_source_credits": [
+              "Danish Wikipedia contributors",
+              "English Wikipedia contributors"
+            ],
+            "application": "Remove the dated result from replay and model fitting. Keep the corroborated replacement as an undated correction pending a publicly verified match date."
+          },
+          "source_published_at": null,
+          "publisher_received_at": null,
+          "embedded_clocks": {
+            "entries": 6,
+            "sha256": "35f3424f475c67be62c99314cef7c527c2ef55bc70db2f9d1cf6b47f362fd911",
+            "null_entries": 0,
+            "upstream_revision_or_publication_range_utc": [
+              "2026-09-21T18:24:09Z",
+              "2026-11-30T20:22:44Z"
+            ],
+            "source_response_receipt_range_utc": [
+              "2026-12-03T13:27:30.859626Z",
+              "2026-12-03T13:29:41.765282Z"
+            ]
+          },
+          "center_received_at_utc": "2026-12-03T14:51:30.996869Z",
+          "publisher_ordinary_member_read_at_utc": "2026-12-03T14:53:00.282779Z"
+        },
+        {
+          "path": "football/fr/2026-27/dated-regular-additions.json",
+          "bytes": 2781,
+          "sha256": "78d8c3c3affa5259cf945e27d028d0505c194e924a39463fd277bb137ac08b25",
+          "source_family": "Wikimedia-public-results-derived",
+          "source_credit": [
+            "French Wikipedia contributors"
+          ],
+          "source_licenses": [
+            {
+              "attribution": "French Wikipedia contributors",
+              "license": "CC-BY-SA-4.0"
+            }
+          ],
+          "license": "CC-BY-SA-4.0",
+          "coverage": {
+            "record_type": "dated regulation scores",
+            "records": 1,
+            "source_match_dates": [
+              "2026-11-02",
+              "2026-11-02"
+            ]
+          },
+          "source_published_at": null,
+          "publisher_received_at": null,
+          "embedded_clocks": {
+            "entries": 6,
+            "sha256": "50492d360e150fd3d07a1cc3f00d74af9666336dcf180cf587ee1465b91205ee",
+            "null_entries": 0,
+            "upstream_revision_or_publication_range_utc": [
+              "2026-11-30T20:21:23Z",
+              "2026-12-02T08:12:32Z"
+            ],
+            "source_response_receipt_range_utc": [
+              "2026-12-03T13:29:40.853312Z",
+              "2026-12-03T14:32:24.746645Z"
+            ]
+          },
+          "center_received_at_utc": "2026-12-03T14:51:30.997710Z",
+          "publisher_ordinary_member_read_at_utc": "2026-12-03T14:53:00.282779Z"
+        }
+      ]
+    },
+    {
+      "batch_id": 69,
+      "dataset_id": "peer-results-refresh-previous-bel-supplement",
+      "version": "delta-20261203-dd1812d5c7ac",
+      "manifest_sha256": "012b26b397b72a14cb0357f0b68b62d43f854b7634e57f265dc6fd2aecbcab43",
+      "producer_manifest_sha256": "6bc72dcb9d49c4c17c66ec5295837ae95435fa086f222f07598024d3fb7fb6d9",
+      "member_count": 1,
+      "total_bytes": 13696,
+      "producer_manifest_prepared_at_utc": "2026-12-03T14:48:27.877953Z",
+      "center_published_at_utc": "2026-12-03T14:53:53.803004Z",
+      "ordinary_readbacks": {
+        "polymarket-alpha-lab": {
+          "list_read_at_utc": "2026-12-03T14:56:58.716008Z",
+          "manifest_read_at_utc": "2026-12-03T14:57:04.574136Z",
+          "members_read_at_utc": "2026-12-03T14:57:09.814165Z"
+        },
+        "shared": {
+          "list_read_at_utc": "2026-12-03T14:57:00.029506Z",
+          "manifest_read_at_utc": "2026-12-03T14:57:04.321285Z",
+          "members_read_at_utc": "2026-12-03T14:57:17.205531Z"
+        },
+        "polymarket861": {
+          "list_reads_at_utc": [
+            "2026-12-03T14:56:36.367549Z",
+            "2026-12-03T14:56:42.567510Z"
+          ],
+          "manifest_read_at_utc": "2026-12-03T14:56:46.267189Z",
+          "verified_at_utc": "2026-12-03T14:56:51.175689Z"
+        }
+      },
+      "coverage": {
+        "competition": "Belgian Pro League",
+        "season": "2025-26",
+        "new_regulation_scores": 21,
+        "center_fixture_overlap_receipt_sha256": "288b14ef947a5bfc80ea7e27f9ab79da39ae2eb2f162959ab1d204ee970054dc",
+        "source_roles": [
+          {
+            "attribution": "Damir Devetak / Football Charts",
+            "license": "CC-BY-4.0",
+            "doi": "10.5281/zenodo.22295583",
+            "fields": "Competition match date and UTC kickoff"
+          },
+          {
+            "attribution": "English Wikipedia contributors",
+            "license": "CC-BY-SA-4.0",
+            "revision": 1385009941,
+            "fields": "Competition stage, ordered home and away teams, and score"
+          }
+        ],
+        "scope": "Domestic regular season and championship, Europe and relegation groups. Standalone European and relegation playoffs fall outside the scope.",
+        "season_reconciliation": {
+          "matches_in_earlier_center_member": 104,
+          "earlier_center_member_sha256": "12026263f17f5e34af3f618df2094734071d23e7460e97fdc8a5c948f0087ab5",
+          "matches_in_batch_67": 187,
+          "batch_67_member_sha256": "64e1fa544a36f1e830c34ebc73313b69ec90715b6479d1a87f762aae08902284",
+          "supplement_matches": 21,
+          "identity_fields": [
+            "competition local date",
+            "home club",
+            "away club"
+          ],
+          "team_names_in_earlier_member": {
+            "mapping_to_batch_67_names": {
+              "Cercle Brugge": "Cercle Brugge",
+              "Club Brugge KV": "Club Brugge",
+              "FCV Dender EH": "Dender",
+              "KAA Gent": "Gent",
+              "KRC Genk": "Genk",
+              "KV Mechelen": "Mechelen",
+              "KVC Westerlo": "Westerlo",
+              "Oud-Heverlee Leuven": "Oud-Heverlee Leuven",
+              "RAAL La Louviére": "La Louvière",
+              "RSC Anderlecht": "Anderlecht",
+              "Royal Antwerp FC": "Antwerp",
+              "SV Zulte Waregem": "Zulte Waregem",
+              "Sint-Truidense VV": "Sint-Truiden",
+              "Sporting Charleroi": "Charleroi",
+              "Standard Liège": "Standard Liège",
+              "Union Saint-Gilloise": "Union Saint-Gilloise"
+            }
+          },
+          "pairwise_duplicate_fixture_keys": 0,
+          "unique_scored_fixtures": 312,
+          "expected_regulation_games": 312,
+          "remaining_unmatched_fixtures": 0,
+          "records_by_stage": {
+            "champion_split": 30,
+            "europe_split": 30,
+            "regular": 240,
+            "relegation_split": 12
+          }
+        }
+      },
+      "members": [
+        {
+          "path": "football/bel1/2025-26/remaining-21-regulation.json",
+          "bytes": 13696,
+          "sha256": "959caa421147ce6ad4d37a6163046dcd5747589a6077e875270f90b396bd80e5",
+          "source_family": "Football-Charts-Wikimedia-results-derived",
+          "source_credit": [
+            "Damir Devetak / Football Charts",
+            "English Wikipedia contributors"
+          ],
+          "source_licenses": [
+            {
+              "attribution": "Damir Devetak / Football Charts",
+              "license": "CC-BY-4.0"
+            },
+            {
+              "attribution": "English Wikipedia contributors",
+              "license": "CC-BY-SA-4.0"
+            }
+          ],
+          "license": "CC-BY-SA-4.0",
+          "coverage": {
+            "record_type": "dated regulation scores",
+            "records": 21,
+            "source_match_dates": [
+              "2025-11-07",
+              "2026-05-19"
+            ],
+            "records_by_stage": {
+              "europe_split": 2,
+              "regular": 8,
+              "relegation_split": 11
+            },
+            "brussels_match_dates_checked_against_kickoff_utc": 21
+          },
+          "source_published_at": null,
+          "publisher_received_at": null,
+          "embedded_clocks": {
+            "entries": 26,
+            "sha256": "405bd19e01de20fcf962120f739992d37c944c9483bd8a18cfe0b8f4afc00745",
+            "null_entries": 0,
+            "upstream_revision_or_publication_range_utc": [
+              "2026-10-13T18:36:19Z",
+              "2026-11-11T11:00:17Z"
+            ],
+            "source_response_receipt_range_utc": [
+              "2026-12-03T13:39:17.353292Z",
+              "2026-12-03T14:43:49.879757Z"
+            ]
+          },
+          "center_received_at_utc": "2026-12-03T14:53:48.206746Z",
+          "publisher_ordinary_member_read_at_utc": "2026-12-03T14:56:51.168426Z"
+        }
+      ]
+    },
+    {
+      "batch_id": 70,
+      "dataset_id": "peer-results-refresh-scotland-reconciliation",
+      "version": "delta-20261203-63b254ad44e5",
+      "manifest_sha256": "9c67c7d1e96c115a5800bac90938bacb89166b63ae67b11fcca56ff5dad11086",
+      "producer_manifest_sha256": "66d4c17927cef28818367dac0a726b062f6d6e381ddb2383c84caa04c009d5e3",
+      "member_count": 2,
+      "total_bytes": 7506,
+      "producer_manifest_prepared_at_utc": "2026-12-03T14:56:55.171379Z",
+      "center_published_at_utc": "2026-12-03T15:07:20.311165Z",
+      "ordinary_readbacks": {
+        "polymarket-alpha-lab": {
+          "list_read_at_utc": "2026-12-03T15:14:27.033577Z",
+          "manifest_read_at_utc": "2026-12-03T15:14:40.369608Z",
+          "members_read_at_utc": "2026-12-03T15:14:44.956642Z"
+        },
+        "shared": {
+          "list_read_at_utc": "2026-12-03T15:14:27.049114Z",
+          "manifest_read_at_utc": "2026-12-03T15:14:31.233173Z",
+          "members_read_at_utc": "2026-12-03T15:14:34.794388Z"
+        },
+        "polymarket861": {
+          "list_reads_at_utc": [
+            "2026-12-03T15:09:18.167495Z",
+            "2026-12-03T15:09:22.264847Z"
+          ],
+          "manifest_read_at_utc": "2026-12-03T15:09:26.158222Z",
+          "verified_at_utc": "2026-12-03T15:09:31.465847Z"
+        }
+      },
+      "coverage": {
+        "competition": "Scottish Premiership",
+        "season": "2026-27",
+        "prior_batch": {
+          "batch_id": 65,
+          "dataset_id": "peer-results-refresh-football-15",
+          "manifest_sha256": "9357f5e158ac6dbe322aa094a7e24ec23283d2b2ce35a4635004f8789a72fbd5",
+          "path": "football/sco/2026-27/regulation-delta.json",
+          "sha256": "01b7f2718a0a992104cdc0fafc28072700c3a81f84624722af62d33bb01506e2",
+          "version": "delta-20261203-c7f374ec7ea6"
+        },
+        "existing_calendar_member": {
+          "bytes": 12952,
+          "dataset_id": "peer-openfootball-native-europe",
+          "manifest_sha256": "76781a6f9774923271dc2efd7c2ecb98857916231bcfde9e4cd2a15cdf221aa1",
+          "path": "scotland/2026-27_sco1.txt",
+          "sha256": "e530a161d35f0101e2c5038426d25a88a32cf1ff4cfa0ef718cc0e4a04b14855",
+          "version": "source-fa545c71fb66f3bfab89"
+        },
+        "prior_score_rows": 92,
+        "equivalent_rows_reused": 40,
+        "remaining_rows_read_from_prior_batch": 52,
+        "new_regulation_scores": 1,
+        "new_result": {
+          "date": "2026-11-21",
+          "home": "Falkirk",
+          "away": "St Johnstone",
+          "h90": 2,
+          "a90": 1
+        },
+        "dated_fixture_source": "OpenFootball",
+        "result_source": "English Wikipedia contributors",
+        "result_source_revision": 1389399312,
+        "reconciliation_verification_sha256": "682f413f9c2dee14cacbbda2aa16b9c6969e13c587706a774a1c49f6b8a7d564"
+      },
+      "members": [
+        {
+          "path": "football/sco/2026-27/batch-65-reuse-receipt.json",
+          "bytes": 4793,
+          "sha256": "d7bb62f184843349581fb26047101507e692c4de3828a9f9e3851df3f543e347",
+          "source_family": "Wikimedia-OpenFootball-public-results-reconciliation",
+          "source_credit": [
+            "English Wikipedia contributors",
+            "OpenFootball contributors"
+          ],
+          "source_licenses": [
+            {
+              "attribution": "English Wikipedia contributors",
+              "license": "CC-BY-SA-4.0"
+            },
+            {
+              "attribution": "OpenFootball contributors",
+              "license": "CC0-1.0"
+            }
+          ],
+          "license": "CC-BY-SA-4.0",
+          "coverage": {
+            "records": 40,
+            "record_type": "references to equivalent prior scores",
+            "complete_prior_row_hash_matches": 40,
+            "new_scores": 0,
+            "remaining_batch_65_rows": 52
+          },
+          "source_published_at": null,
+          "publisher_received_at": null,
+          "embedded_clocks": {
+            "entries": 2,
+            "sha256": "eac14f860544159fe7f23c32bf36522d328c7726bc444be480ff133c643717fe",
+            "null_entries": 2,
+            "upstream_revision_or_publication_range_utc": null,
+            "source_response_receipt_range_utc": null
+          },
+          "center_received_at_utc": "2026-12-03T15:07:14.124453Z",
+          "publisher_ordinary_member_read_at_utc": "2026-12-03T15:09:31.460270Z"
+        },
+        {
+          "path": "football/sco/2026-27/falkirk-november21.json",
+          "bytes": 2713,
+          "sha256": "7a0f2cfb6d09f0d32a4845cc88421978f181cbec0307b6da0254bb98e1cbfc1c",
+          "source_family": "Wikimedia-OpenFootball-public-results-reconciliation",
+          "source_credit": [
+            "English Wikipedia contributors",
+            "OpenFootball contributors"
+          ],
+          "source_licenses": [
+            {
+              "attribution": "English Wikipedia contributors",
+              "license": "CC-BY-SA-4.0"
+            },
+            {
+              "attribution": "OpenFootball contributors",
+              "license": "CC0-1.0"
+            }
+          ],
+          "license": "CC-BY-SA-4.0",
+          "coverage": {
+            "records": 1,
+            "record_type": "dated regulation score",
+            "result": {
+              "date": "2026-11-21",
+              "home": "Falkirk",
+              "away": "St Johnstone",
+              "h90": 2,
+              "a90": 1
+            }
+          },
+          "source_published_at": null,
+          "publisher_received_at": null,
+          "embedded_clocks": {
+            "entries": 5,
+            "sha256": "2734d27a21539c707f6002b8d46da779891c6fb995da75d4c9f2ef3eb3a72df7",
+            "null_entries": 2,
+            "upstream_revision_or_publication_range_utc": [
+              "2026-12-03T13:07:26Z",
+              "2026-12-03T13:07:26Z"
+            ],
+            "source_response_receipt_range_utc": [
+              "2026-12-03T13:27:29.357099Z",
+              "2026-12-03T13:27:29.357099Z"
+            ]
+          },
+          "center_received_at_utc": "2026-12-03T15:07:14.127388Z",
+          "publisher_ordinary_member_read_at_utc": "2026-12-03T15:09:31.460270Z"
+        }
+      ]
+    }
+  ]
+}
