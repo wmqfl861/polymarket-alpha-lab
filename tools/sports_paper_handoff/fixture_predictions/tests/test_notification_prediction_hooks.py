@@ -12,6 +12,7 @@ import pytest
 import football_daily as daily
 import sports_runtime
 from polymarket_alpha_lab import papersim
+from polymarket_alpha_lab.papersim.football_scan import research_final_tick
 
 
 NOW = datetime(2026, 12, 2, 10, tzinfo=UTC)
@@ -75,6 +76,14 @@ def runtime(monkeypatch):
         return {"state": "complete", "requested_events": 0}
 
     monkeypatch.setattr(papersim, "prediction_market_reference", SimpleNamespace(collect=market_reference), raising=False)
+    def research_finals(conn, seconds_left):
+        assert conn is db
+        if seconds_left < 7:
+            return {"state": "deferred"}
+        assert db.transactions == 0
+        calls.append("research_finals")
+        return {"state": "idle"}
+    monkeypatch.setattr(research_final_tick, "run_with_budget", research_finals)
     monkeypatch.setattr(daily.store, "db_now", lambda conn: NOW)
     monkeypatch.setattr(daily.store, "binding", lambda conn: {"target_digest": "test", "activated_at": NOW})
     for name in ("lock_queue", "sweep"):
@@ -91,7 +100,7 @@ def runtime(monkeypatch):
 def test_tick_reconciles_after_worker_dispatch_and_lineups_in_a_bounded_transaction(runtime):
     db, _, calls = runtime
     result = daily.plan_tick(db)
-    assert calls == ["workers", "lineups", "reconcile", "market_reference"]
+    assert calls == ["workers", "lineups", "reconcile", "market_reference", "research_finals"]
     assert result["state"] == "planned" and result["workers"] == ["routine"]
     assert result["prediction_coverage"]["predicted"] == 2
     assert db.transactions == db.rollbacks == 0
@@ -108,7 +117,7 @@ def test_tick_marks_failed_coverage_without_undoing_notifications(runtime, monke
 
     monkeypatch.setattr(model, "reconcile", fail)
     summary = daily.plan_tick(db)
-    assert calls == ["workers", "lineups"] and summary["workers"] == ["routine"]
+    assert calls == ["workers", "lineups", "research_finals"] and summary["workers"] == ["routine"]
     assert summary["state"] == "partial" and db.rollbacks == 1
     assert summary["prediction_coverage"] == {
         "state": "error", "reason": "prediction_refresh_failed", "error_type": "ValueError"
@@ -117,11 +126,12 @@ def test_tick_marks_failed_coverage_without_undoing_notifications(runtime, monke
 
 def test_busy_tick_leaves_coverage_queued_for_the_next_minute(runtime, monkeypatch):
     db, _, calls = runtime
-    clock = iter((100.0, 146.0))
+    clock = iter((100.0, 146.0, 146.0))
     monkeypatch.setattr(daily, "monotonic", lambda: next(clock))
     result = daily.plan_tick(db)
     assert result["state"] == "partial"
     assert result["prediction_coverage"]["state"] == "deferred"
+    assert result["research_finals"]["state"] == "deferred"
     assert calls == ["workers", "lineups"] and db.statements == []
 
 
@@ -130,6 +140,15 @@ def test_pending_coverage_is_exposed_as_partial(runtime, monkeypatch):
     monkeypatch.setattr(model, "reconcile", lambda *args: {"state": "retry", "pending_persistence": 1})
     result = daily.plan_tick(db)
     assert result["state"] == "partial" and result["prediction_coverage"]["pending_persistence"] == 1
+
+
+def test_sports_workers_and_market_review_continue_while_research_finals_are_paused(runtime, monkeypatch):
+    db, _, calls = runtime
+    monkeypatch.setattr(research_final_tick, "run_with_budget", lambda conn, left: {"state": "paused"})
+    result = daily.plan_tick(db)
+    assert calls == ["workers", "lineups", "reconcile", "market_reference"]
+    assert result["state"] == "partial" and result["workers"] == ["routine"]
+    assert result["research_finals"]["state"] == "paused" and result["market_reference"]["state"] == "complete"
 
 
 def setup_cli(monkeypatch, db, *arguments):

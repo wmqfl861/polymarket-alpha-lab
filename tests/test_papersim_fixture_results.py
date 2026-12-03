@@ -309,6 +309,18 @@ def test_archived_college_final_rechecks_pregame_identity_time_neutral_and_uniqu
     def read(a, b, when=FILED):
         return college_result_archive.scores(Archive(a, b), {key: f}, when)
 
+    def cancel(source):
+        stopped = deepcopy(source)
+        status = {"period": 0, "type": {"name": "STATUS_CANCELED", "state": "post", "completed": False}}
+        stopped["status"] = stopped["competitions"][0]["status"] = status
+        return stopped
+
+    cancelled = cancel(pre)
+    (terminal,) = read([cancelled], [cancelled])
+    assert terminal[1]["state"] == "cancelled" and terminal[1]["home_score"] is None
+    assert read([cancelled], [post]) == []
+    assert read([cancelled], [cancelled], TIP) == []
+
     (matched,) = read([pre], [post])
     assert matched[0] == key and matched[1]["neutral"] is True
     assert (matched[1]["home_id"], matched[1]["home_score"], matched[1]["away_score"]) == ("22", 70, 59)
@@ -391,3 +403,385 @@ def test_isolated_database_never_reads_production_archive_but_verified_archive_e
         save(con, results.RESEARCH_PREFIX + soccer["id"] + "/1", None)
         save(con, results.PREGAME_PREFIX + soccer["id"] + "/1", ["incorrect format"])
         assert len(results.retained_results(con, [f, soccer], FILED)) == 1
+
+
+def ongoing_fixture_evidence(connection, fixture):
+    import base64
+    import gzip
+    import json
+    from hashlib import sha256
+
+    from polymarket_alpha_lab.papersim import espn_fixture_results as ongoing
+    from polymarket_alpha_lab.papersim.basketball_study.public_data import (
+        document_digest,
+    )
+
+    def save_wire(value):
+        raw = json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode()
+        digest = sha256(raw).hexdigest()
+        save(
+            connection,
+            ongoing.WIRE_PREFIX + digest,
+            {
+                "encoding": "gzip+base64",
+                "bytes": len(raw),
+                "sha256": digest,
+                "body": base64.b64encode(gzip.compress(raw, mtime=0)).decode(),
+            },
+        )
+        return digest, len(raw)
+
+    def save_observation(form, route, value, at):
+        wire, size = save_wire(value)
+        endpoint = f"https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/{route}?"
+        query = "event=200" if route == "summary" else "dates=20261124&limit=100"
+        receipt, _ = save_wire(
+            {
+                "url": endpoint + query,
+                "bytes": size,
+                "sha256": wire,
+                "requested_at": utc_iso(at - timedelta(microseconds=3)),
+                "received_at": utc_iso(at),
+            }
+        )
+        form.update(
+            {route + "_sha256": wire, route + "_receipt_sha256": receipt, route + "_observed_at": utc_iso(at)}
+        )
+
+    identity = {
+        "fixture_id": fixture["id"],
+        "revision": 1,
+        "league": "epl",
+        "kickoff": utc_iso(TIP),
+        "home": "Home",
+        "away": "Away",
+        "espn_league": "eng.1",
+        "espn_league_id": "700",
+        "official_event_id": "200",
+        "home_id": "7",
+        "away_id": "8",
+    }
+    league = {
+        "id": "700",
+        "slug": "eng.1",
+        "uid": "s:600~l:700",
+        "name": "English Premier League",
+        "isTournament": False,
+    }
+    uid = "s:600~l:700~e:200"
+    pre = identity | {"basis": "espn_research_binding", "recorded_at": utc_iso(BEFORE + timedelta(minutes=1))}
+    post = identity | {
+        "basis": "espn_research_final",
+        "research_only": True,
+        "result_scope": results.FULL_TIME,
+        "home_score": 2,
+        "away_score": 1,
+        "observed_at": utc_iso(FINAL),
+        "recorded_at": utc_iso(FILED),
+    }
+    for form, at, final in ((pre, BEFORE, False), (post, FINAL, True)):
+        typ = (
+            {
+                "id": "28",
+                "name": "STATUS_FULL_TIME",
+                "state": "post",
+                "completed": True,
+                "detail": "FT",
+                "shortDetail": "FT",
+            }
+            if final
+            else {
+                "id": "1",
+                "name": "STATUS_SCHEDULED",
+                "state": "pre",
+                "completed": False,
+                "detail": "Scheduled",
+                "shortDetail": "Scheduled",
+            }
+        )
+        status = {"type": typ, "period": 2 if final else 0}
+        sides = []
+        for orientation, tid, school, goals in (("home", "7", "Home", 2), ("away", "8", "Away", 1)):
+            sides.append(
+                {
+                    "id": tid,
+                    "homeAway": orientation,
+                    "score": str(goals if final else 0),
+                    "team": {
+                        "id": tid,
+                        "displayName": school,
+                        "name": school,
+                        "shortDisplayName": school,
+                        "abbreviation": school.upper(),
+                    },
+                }
+            )
+        competition = {
+            "id": "200",
+            "uid": uid + "~c:200",
+            "timeValid": True,
+            "date": utc_iso(TIP),
+            "neutralSite": False,
+            "status": status,
+            "competitors": sides,
+        }
+        event = {
+            "id": "200",
+            "uid": uid,
+            "date": utc_iso(TIP),
+            "status": status,
+            "competitions": [competition],
+            "season": {"type": 1, "year": 2026},
+        }
+        summary = {
+            "format": {"regulation": {"periods": 2, "clock": 2700, "slug": "half"}},
+            "header": {
+                "timeValid": True,
+                "id": "200",
+                "uid": uid,
+                "league": league,
+                "competitions": [competition],
+                "season": {"type": 1, "year": 2026},
+            },
+        }
+        save_observation(form, "scoreboard", {"leagues": [league], "events": [event]}, at - timedelta(seconds=2))
+        save_observation(form, "summary", summary, at)
+    post["binding_sha256"] = document_digest(pre)
+    base = f"/{fixture['id']}/1"
+    save(connection, ongoing.PREFIX + "binding" + base, pre)
+    save(connection, ongoing.PREFIX + "verified" + base, post)
+    return pre, post
+
+
+def test_ongoing_espn_final_requires_original_wire_and_binding_and_retains_manual_path(db):
+    from polymarket_alpha_lab.papersim import espn_fixture_results as ongoing
+
+    connect, _ = db
+    f = fixture()
+    key = (f["id"], 1)
+    suffix = "/" + f["id"] + "/1"
+    with connect() as con:
+        pre, post = ongoing_fixture_evidence(con, f)
+        final = results.retained_results(con, [f], FILED)[key]
+        assert final["state"] == "final" and (final["home_score"], final["away_score"]) == (2, 1)
+        assert final["binding_sha256"] == post["binding_sha256"] and final["research_only"] is True
+        before = results.retained_results(con, [f], FILED - timedelta(microseconds=1))[key]
+        assert before["state"] == "no_verified_final" and "home_score" not in before
+        for change in (
+            {"away_score": 8},
+            {"home_id": "9"},
+            {"espn_league_id": "740"},
+            {"binding_sha256": "f" * 64},
+            {"scoreboard_observed_at": utc_iso(BEFORE)},
+            {"revision": 2},
+        ):
+            save(con, ongoing.PREFIX + "verified" + suffix, post | change)
+            bad = results.retained_results(con, [f], FILED)[key]
+            assert bad["state"] == "conflict" and "home_score" not in bad
+        save(con, ongoing.PREFIX + "verified" + suffix, post)
+        save(
+            con,
+            ongoing.WIRE_PREFIX + pre["summary_sha256"],
+            {"encoding": "gzip+base64", "sha256": pre["summary_sha256"], "bytes": 999, "body": "bad base64"},
+        )
+        assert results.retained_results(con, [f], FILED)[key]["state"] == "conflict"
+
+
+def test_ongoing_espn_status_reports_source_failures_and_progress_only_in_the_two_leagues(db):
+    from polymarket_alpha_lab.papersim import espn_fixture_results as ongoing
+
+    connect, _ = db
+    f = fixture()
+    key = (f["id"], 1)
+    la = f | {"id": "other", "info": f["info"] | {"id": "other", "league": "lal"}}
+    unrelated = f | {"id": "third", "info": f["info"] | {"id": "third", "league": "bun"}}
+    stub = {
+        "fixture_id": f["id"],
+        "revision": 1,
+        "kickoff": utc_iso(TIP),
+        "league": "epl",
+        "home": "Home",
+        "away": "Away",
+        "observed_at": utc_iso(FINAL),
+        "recorded_at": utc_iso(FILED),
+        "home_score": 9,
+        "away_score": 9,
+    }
+    status_key = ongoing.PREFIX + "status/" + f["id"] + "/1"
+    with connect() as con:
+        for state in (
+            "scheduled",
+            "in_progress",
+            "postponed",
+            "cancelled",
+            "no_binding",
+            "source_failure",
+            "conflict",
+            "final",
+        ):
+            save(con, status_key, stub | {"state": state})
+            result = results.retained_results(con, [f], FILED)[key]
+            assert result["state"] == ("no_verified_final" if state == "final" else state)
+            assert result["description"] and "home_score" not in result
+        assert results.retained_results(con, [f], FILED - timedelta(seconds=1)) == {}
+        save(con, status_key, stub | {"home": "wrong", "state": "in_progress"})
+        assert results.retained_results(con, [f], FILED)[key]["state"] == "conflict"
+        save(
+            con,
+            ongoing.PREFIX + "source-pause",
+            {
+                "state": "paused",
+                "reason": "http_refused",
+                "scope": "epl_lal_espn_research_finals",
+                "observed_at": utc_iso(FINAL),
+                "recorded_at": utc_iso(FILED),
+                "http_status": 403,
+            },
+        )
+        out = results.retained_results(con, [la, unrelated], FILED)
+        assert set(out) == {("other", 1)} and out["other", 1]["state"] == "source_failure"
+        assert out["other", 1]["http_status"] == 403
+
+
+def test_upcoming_espn_tracking_reads_only_visible_pregame_status_and_binding(db):
+    from polymarket_alpha_lab.papersim import espn_fixture_results as ongoing
+    from polymarket_alpha_lab.papersim.basketball_study.public_data import document_digest
+
+    connect, _ = db
+    f = fixture() | {"first_seen": BEFORE - timedelta(days=1)}
+    key = (f["id"], 1)
+    suffix = f"/{f['id']}/1"
+    future = f | {"id": "seen-later", "first_seen": TIP, "info": f["info"] | {"id": "seen-later"}}
+    unrelated = f | {"id": "untracked", "info": f["info"] | {"id": "untracked", "league": "bun"}}
+    with connect() as con:
+        pre, _ = ongoing_fixture_evidence(con, f)
+        stamp = BEFORE + timedelta(minutes=2)
+        scheduled = results._instant(pre["recorded_at"])
+        assert scheduled < stamp < TIP
+        absent = ongoing.upcoming_status(con, [f], BEFORE)[key]
+        assert absent["binding_state"] == "awaiting_binding" and "official_id" not in absent
+        track = ongoing.upcoming_status(con, [f, unrelated, future], stamp)
+        assert list(track) == [key] and track[key]["state"] == "not_started"
+        assert track[key]["binding_state"] == "bound" and track[key]["collection_state"] == "scheduled"
+        assert (
+            "home_score" not in track[key]
+            and "away_score" not in track[key]
+            and track[key]["official_id"] == "200"
+        )
+        doc = {k: pre[k] for k in ("fixture_id", "revision", "kickoff", "league", "home", "away")}
+        postpone = doc | {
+            "state": "postponed",
+            "reason": "schedule_changed",
+            "observed_at": utc_iso(stamp),
+            "recorded_at": utc_iso(stamp),
+            "home_score": 8,
+            "away_score": 9,
+        }
+        historical = (
+            ongoing.PREFIX + "status-history" + suffix + "/" + utc_iso(stamp) + "/" + document_digest(postpone)
+        )
+        save(con, historical, postpone)
+        save(
+            con,
+            ongoing.PREFIX + "status" + suffix,
+            doc | {"state": "in_progress", "observed_at": utc_iso(TIP), "recorded_at": utc_iso(TIP)},
+        )
+        track = ongoing.upcoming_status(con, [f], stamp)[key]
+        assert (
+            track["collection_state"] == "postponed"
+            and track["binding_state"] == "bound"
+            and "home_score" not in track
+        )
+        assert ongoing.upcoming_status(con, [f], TIP) == {}
+        save(
+            con,
+            ongoing.PREFIX + "source-pause",
+            {
+                "state": "paused",
+                "reason": "html_response",
+                "scope": "epl_lal_espn_research_finals",
+                "observed_at": utc_iso(BEFORE),
+                "recorded_at": utc_iso(BEFORE),
+                "http_status": 200,
+            },
+        )
+        assert ongoing.upcoming_status(con, [f], BEFORE)[key]["collection_state"] == "source_failure"
+        save(con, ongoing.PREFIX + "binding" + suffix, pre | {"home": "wrong"})
+        assert ongoing.upcoming_status(con, [f], stamp)[key]["collection_state"] == "conflict"
+
+
+def test_score_reader_hawaii_apostrophes_keep_exact_tip_both_teams_and_uniqueness():
+    from polymarket_alpha_lab.papersim.basketball_scan import college_result_archive as archive
+
+    f = fixture("cbb")
+    f["info"].update(home="San Diego Toreros", away="Hawaii Rainbow Warriors")
+    event = {
+        "id": "51",
+        "kickoff": utc_iso(TIP),
+        "home_id": "1",
+        "away_id": "2",
+        "state": "final",
+        "neutral": False,
+        "home_names": ["San Diego Toreros"],
+        "away_names": ["Hawai'i Rainbow Warriors"],
+    }
+    for rendered in ("Hawai'i", "Hawai’i", "Hawaiʻi", "Hawaiʼi"):
+        games = {"51": (event | {"away_names": [rendered + " Rainbow Warriors"]}, {})}
+        assert archive._score_fixture(f["info"], games, TIP, ("final",))["id"] == "51"
+    assert (
+        archive._score_fixture(f["info"], {"51": (event, {}), "52": (event | {"id": "52"}, {})}, TIP, ("final",))
+        is None
+    )
+    assert (
+        archive._score_fixture(
+            f["info"] | {"home": "San Diego State Aztecs"}, {"51": (event, {})}, TIP, ("final",)
+        )
+        is None
+    )
+    assert archive._score_fixture(f["info"], {"51": (event, {})}, TIP + timedelta(minutes=1), ("final",)) is None
+    assert (
+        archive._score_fixture(
+            f["info"], {"51": (event | {"away_names": ["Hawai-i Rainbow Warriors"]}, {})}, TIP, ("final",)
+        )
+        is None
+    )
+
+
+def test_college_cancelled_report_is_terminal_without_scores_and_refuses_conflicting_scores(db, monkeypatch):
+    from polymarket_alpha_lab.papersim.basketball_scan import college_result_archive as archive
+
+    connect, _ = db
+    f = fixture("cbb")
+    key = (f["id"], 1)
+    cancelled = {
+        "id": "99",
+        "state": "cancelled",
+        "home_id": "1",
+        "away_id": "2",
+        "home_score": None,
+        "away_score": None,
+    }
+    receipt = {"final_observed_at": utc_iso(FINAL), "pregame_sha256": "a" * 64, "final_sha256": "b" * 64}
+    monkeypatch.setattr(archive, "retained", lambda *args: [(key, cancelled, receipt)])
+    with connect() as con:
+        report = results.retained_results(con, [f], FILED)[key]
+        assert report["state"] == "cancelled" and report["verified"] and "home_score" not in report
+
+        def registered(*args):
+            yield (
+                key,
+                {
+                    "basis": "college_registered_final",
+                    "state": "final",
+                    "home_score": 70,
+                    "away_score": 55,
+                    "official_id": "99",
+                    "home_id": "1",
+                    "away_id": "2",
+                    "observed_at": utc_iso(FINAL),
+                },
+            )
+
+        monkeypatch.setattr(results, "_college", registered)
+        conflict = results.retained_results(con, [f], FILED)[key]
+        assert conflict["state"] == "conflict" and "away_score" not in conflict

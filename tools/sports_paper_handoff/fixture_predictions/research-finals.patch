@@ -1,0 +1,24 @@
+--- a/scripts/football_daily.py
++++ b/scripts/football_daily.py
+@@ -550,13 +550,20 @@
+     coverage = refresh_predictions(connection, budget_seconds=min(5.0, 45.0 - (monotonic() - started)))
+     market = {"state": "deferred", "reason": "coverage_or_tick_budget_pending"}
+     if coverage.get("state") == "complete" and monotonic() - started < 35:
+         market = refresh_market_predictions(connection)
++    try:
++        from polymarket_alpha_lab.papersim.football_scan.research_final_tick import run_with_budget
++
++        finals = run_with_budget(connection, 45.0 - (monotonic() - started))
++    except ImportError:
++        finals = {"state": "error", "reason": "research_final_collector_unavailable"}
+     incomplete = (coverage.get("state") != "complete"
++                  or finals["state"] in {"error", "deferred", "paused", "partial"}
+                   or market.get("state") in {"error", "deferred", "paused", "unavailable"})
+     return {"state": "partial" if incomplete else "planned", "schedule_notifications": "disabled",
+             "due": classes, "workers": workers, "confirmed_lineups": lineups,
+-            "prediction_coverage": coverage, "market_reference": market}
++            "prediction_coverage": coverage, "market_reference": market, "research_finals": finals}
+
+
+ def review_context(info, update):
+     if not isinstance(update, dict) or not isinstance(update.get("review_context"), dict):

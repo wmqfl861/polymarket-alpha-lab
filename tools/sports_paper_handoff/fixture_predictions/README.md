@@ -31,4 +31,8 @@ python -B scripts/football_daily.py predictions --hours 24 --refresh-market
 
 查询 JSON 可以通过本目录的 `export_csv.py` 转成中文 CSV。时间使用北京时间，概率列的单位为百分比。
 
+英超、西甲的 ESPN 研究比分随原有分钟任务运行。当前通知派工、首发和盘口检查完成后，剩余时间够用才启动独立的短时采集进程。进程以联赛、开球时间及双方球队绑定比赛，从两份来源都读到常规时间终场比分后才发布。每轮状态可从分钟任务的 `research_finals` 字段读取。来源拒绝后暂停该项采集。
+
+已安装逐场查询的通知脚本可继续应用 [研究比分定时补丁](research-finals.patch)。应用前脚本摘要为 `995295bba44e7306d88358eaa8a4061e45cc9f90ae97fc79005b252f159d60e2`，应用后为 `eaf4355f820ad17a5158b3918547fa52070350b813d4bf6a9caa2690545ce220`。子进程从已验证的通知连接取得业务库与角色的逻辑名称，独立核实同一个数据库实例。
+
 将安装后的通知脚本目录加入 `PYTHONPATH`，即可从项目根目录运行 `python -m pytest -q tools/sports_paper_handoff/fixture_predictions/tests`。专项用例用合成数据检查定时器、只读查询、手动补齐和失败处理。

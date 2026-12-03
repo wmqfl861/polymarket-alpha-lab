@@ -380,6 +380,7 @@ def _evaluate(connection, now, hours, past_hours, *, catch_up=False, include_res
                         persisted=unchanged)
         result.append(document)
     if include_results:
+        from .espn_fixture_results import upcoming_status
         from .fixture_results import retained_results
 
         # These scores are read at query time. They are outside the saved pregame assessment and its digest.
@@ -387,13 +388,17 @@ def _evaluate(connection, now, hours, past_hours, *, catch_up=False, include_res
                     and row["fixture_state"] in {"cancelled", "postponed"}}
         played = [row for row in fixtures if row["kickoff"] <= now and row["id"] not in inactive]
         finals = retained_results(connection, played, now) if played else {}
+        upcoming = upcoming_status(connection, future, now)
         for row, document in zip(fixtures, result, strict=True):
+            key = (row["id"], row["revision"])
             if row["id"] in inactive:
                 final = {"state": row["fixture_state"]}
             elif row["kickoff"] > now:
                 final = {"state": "not_started"}
+                if key in upcoming:
+                    document["research_result_tracking"] = upcoming[key]
             else:
-                final = finals.get((row["id"], row["revision"]), {"state": "no_verified_final"})
+                final = finals.get(key, {"state": "no_verified_final"})
             document["final_result"] = final
     return result
 

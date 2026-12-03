@@ -1,41 +1,30 @@
 """Verify and import already-retained ESPN research finals into the notification PostgreSQL."""
 
 import argparse
-import base64
-from dataclasses import dataclass
-from datetime import UTC, datetime
-import gzip
-from hashlib import sha256
 import json
+from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
-import re
 from urllib.parse import parse_qs, urlsplit
 
-from polymarket_alpha_lab.papersim.sports_paper_portfolio_store import jsonb
-
+from polymarket_alpha_lab.papersim.football_scan.espn_research_evidence import (
+    LEAGUES,
+    competition,
+    digest,
+    full_time,
+    iso,
+    moment,
+    only,
+    read_wire,
+    require,
+    save_once,
+    saved_value,
+    sides,
+    wire_doc,
+)
 
 PREFIX = "sports/research-fixture-result/v1/"
 SEALED = "sports/prediction-report/v1/sealed/"
-LEAGUES = {"epl": ("eng.1", "700"), "lal": ("esp.1", "740")}
-
-
-def require(ok, reason):
-    if not ok:
-        raise ValueError(reason)
-
-
-def moment(value):
-    d = value if isinstance(value, datetime) else datetime.fromisoformat(value)
-    require(d.utcoffset() is not None, "missing time zone")
-    return d.astimezone(UTC)
-
-
-def iso(value):
-    return moment(value).isoformat().replace("+00:00", "Z")
-
-
-def digest(data):
-    return sha256(data).hexdigest()
 
 
 @dataclass
@@ -64,53 +53,6 @@ def load_wire(folder, basename, league, route, query):
     if receipt.get("requested_at") is not None:
         require(moment(receipt["requested_at"]) <= observed, "ESPN receipt chronology invalid")
     return Wire(raw, evidence, json.loads(raw), observed)
-
-
-def only(items, reason):
-    require(isinstance(items, list) and len(items) == 1, reason)
-    return items[0]
-
-
-def full_time(status, *, require_period):
-    typ = status.get("type", {})
-    require(typ.get("name") == "STATUS_FULL_TIME" and typ.get("state") == "post" and typ.get("completed") is True
-            and typ.get("shortDetail") == "FT" and typ.get("detail") == "FT", "result is not a regulation full-time final")
-    require(status.get("period") == 2 if require_period else status.get("period") in (None, 2),
-            "extra time or unidentified final period")
-
-
-def sides(comp, *, final):
-    teams = comp["competitors"]
-    require(len(teams) == 2 and {x.get("homeAway") for x in teams} == {"home", "away"},
-            "team orientations incomplete")
-    ids, scores = {}, {}
-    for team in teams:
-        side, team_id = team["homeAway"], team.get("id")
-        require(isinstance(team_id, str) and team_id.isascii() and team_id.isdigit()
-                and team_id == team["team"].get("id"), "inconsistent team id")
-        ids[side] = team_id
-        require(not any(team.get(k) is not None for k in ("shootoutScore", "aggregateScore")),
-                "aggregate or shootout score outside result scope")
-        if final:
-            score = team.get("score")
-            require(isinstance(score, str) and score.isascii() and score.isdigit()
-                    and str(int(score)) == score, "invalid regulation score")
-            scores[side] = int(score)
-    require(ids["home"] != ids["away"], "duplicate ESPN team identity")
-    return ids, scores
-
-
-def competition(header, event_id, kickoff):
-    comp = only(header["competitions"], "multiple or missing competitions")
-    require(header.get("id") == comp.get("id") == event_id and moment(comp["date"]) == kickoff,
-            "ESPN event or kickoff mismatch")
-    require(not any(container.get(k) is True for container in (header, comp) for k in
-                    ("cancelled", "canceled", "postponed", "abandoned", "forfeit", "shootout")),
-            "non-regulation event status")
-    notes = (n.get("text", "") for node in (comp, header) for n in node.get("notes", []) if isinstance(n, dict))
-    require(not any(re.search(r"\b(?:postponed|cancelled|canceled|abandoned|forfeited|penalty shootout|after extra time)\b",
-                              text, re.I) for text in notes), "non-regulation event note")
-    return comp
 
 
 def verify_final(fixture, model, sealed, pre, board, summary, report_sha, models_sha):
@@ -165,31 +107,6 @@ def verify_final(fixture, model, sealed, pre, board, summary, report_sha, models
         "scoreboard_receipt_sha256": digest(board.receipt_body), "summary_receipt_sha256": digest(summary.receipt_body),
         "scoreboard_observed_at": iso(board.observed), "summary_observed_at": iso(summary.observed),
     }
-
-
-def save_once(conn, key, value):
-    row = conn.execute(
-        "INSERT INTO football_notify.source_cache(cache_key,payload) VALUES(%s,%s) ON CONFLICT DO NOTHING RETURNING cache_key",
-        (key, jsonb(value)),
-    ).fetchone()
-    return row is not None
-
-
-def saved_value(conn, key):
-    row = conn.execute("SELECT payload FROM football_notify.source_cache WHERE cache_key=%s", (key,)).fetchone()
-    return row["payload"] if row else None
-
-
-def wire_doc(blob):
-    return {"encoding": "gzip+base64", "bytes": len(blob), "sha256": digest(blob),
-            "body": base64.b64encode(gzip.compress(blob, mtime=0)).decode("ascii")}
-
-
-def read_wire(data):
-    require(data["encoding"] == "gzip+base64", "unsupported evidence encoding")
-    raw = gzip.decompress(base64.b64decode(data["body"], validate=True))
-    require(len(raw) == data["bytes"] and digest(raw) == data["sha256"], "stored wire does not verify")
-    return raw
 
 
 def retain_batch(conn, records, originals):

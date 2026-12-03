@@ -1,6 +1,7 @@
 """Match pregame and final versions of the same retained NCAA scoreboard event."""
 
 import json
+import re
 from contextlib import closing
 from datetime import timedelta
 from functools import cache
@@ -37,6 +38,32 @@ def _registered_caller(connection):
     except (StoreError, Error, OSError, ValueError, KeyError):
         return False
     return True
+
+
+# Internal apostrophes in school names vary between the US and market feeds (Hawai'i / Hawaii).
+# Retain the original label as well, and still require a unique two-sided match.
+_INTERNAL_APOSTROPHE = re.compile(r"(?<=[^\W\d_])['’ʻʼ](?=[^\W\d_])")
+
+
+def _score_fixture(info, games, tip, states):
+    local = dict(info)
+    for side in ("home", "away"):
+        for field in (side, side + "_alias", side + "_abbr"):
+            if isinstance(local.get(field), str):
+                local[field] = _INTERNAL_APOSTROPHE.sub("", local[field])
+    matches = {}
+    for game_id, (game, board) in games.items():
+        if game["state"] not in states or _instant(game["kickoff"]) != tip:
+            continue
+        names = {}
+        for side in ("home", "away"):
+            field = side + "_names"
+            labels = game[field]
+            names[field] = list(
+                dict.fromkeys([*labels, *(_INTERNAL_APOSTROPHE.sub("", label) for label in labels)])
+            )
+        matches[game_id] = (game | names, board)
+    return college_forward._matching_fixture(local, matches, tip, states=states)
 
 
 def scores(originals, fixtures, now, registered=None, errors=None):
@@ -82,7 +109,7 @@ def scores(originals, fixtures, now, registered=None, errors=None):
         games, _ = college_forward._event_day(boards, league, day)
         return games, receipts
 
-    def match_at(key, row, until, state, official_id=None):
+    def match_at(key, row, until, states, official_id=None):
         info, tip = row["info"], row["kickoff"]
         try:
             games, receipts = day_at(info["league"], college.season_day(tip), until)
@@ -91,7 +118,7 @@ def scores(originals, fixtures, now, registered=None, errors=None):
             return None
         if official_id is not None:
             games = {official_id: games[official_id]} if official_id in games else {}
-        game = college_forward._matching_fixture(info, games, tip, states=(state,))
+        game = _score_fixture(info, games, tip, states)
         if game:
             return game, receipts[games[game["id"]][1]["url"]]
         return None
@@ -102,7 +129,7 @@ def scores(originals, fixtures, now, registered=None, errors=None):
         if known:
             # A registered forecast already froze the pregame provider IDs in its own source table.
             # Compare that result with the latest retained version of this exact event for corrections.
-            after = match_at(key, fixture, now, "final", known["official_id"])
+            after = match_at(key, fixture, now, ("final", "cancelled"), known["official_id"])
             if after:
                 final, ref = after
                 if (final["home_id"], final["away_id"]) == (known["home_id"], known["away_id"]) and (
@@ -122,14 +149,16 @@ def scores(originals, fixtures, now, registered=None, errors=None):
                         )
                     )
             continue
-        before = match_at(key, fixture, fixture["kickoff"], "scheduled")
+        before = match_at(key, fixture, fixture["kickoff"], ("scheduled", "cancelled"))
         if not before:
             continue
-        after = match_at(key, fixture, now, "final")
+        after = match_at(key, fixture, now, ("final", "cancelled"))
         if not after:
             continue
         pregame, pre_receipt = before
         final, final_receipt = after
+        if pregame["state"] == "cancelled" and final["state"] != "cancelled":
+            continue
         # Both sides have been oriented to the market, including registered neutral-site reversal.
         if not all(
             pregame[field] == final[field] for field in ("id", "home_id", "away_id", "neutral", "provider")

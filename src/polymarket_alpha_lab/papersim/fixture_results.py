@@ -417,11 +417,34 @@ def retained_results(connection, fixtures, now, *, errors=None):
         for key, proof in read(connection, inputs, now):
             if proof:
                 candidates[key].append(proof)
+    from .espn_fixture_results import ongoing_results
+
+    statuses = {}
+    for key, status in ongoing_results(connection, research, now).items():
+        if status["state"] == "final":
+            candidates[key].append(status)
+        else:
+            statuses[key] = status
     registered = {key: proofs[0] for key, proofs in candidates.items() if key in college_fixtures}
     archive_issues = []
     for key, game, evidence in college_result_archive.retained(
         connection, college_fixtures, now, registered, archive_issues
     ):
+        if game["state"] == "cancelled":
+            statuses[key] = {
+                "state": "cancelled",
+                "verified": True,
+                "research_only": True,
+                "basis": "college_sealed_scoreboards",
+                "reason": "registered_official_game_cancelled",
+                "description": "ESPN 同场记分板确认取消，未产生终场比分。",
+                "official_id": game["id"],
+                "home_id": game["home_id"],
+                "away_id": game["away_id"],
+                "observed_at": evidence["final_observed_at"],
+                **evidence,
+            }
+            continue
         proof = _proof(
             college_fixtures[key],
             now,
@@ -447,6 +470,19 @@ def retained_results(connection, fixtures, now, *, errors=None):
             }
         else:
             out[key] = min(proofs, key=lambda p: (PRIORITY.index(p["basis"]), _instant(p["observed_at"])))
+    for key, status in statuses.items():
+        if key in out and out[key]["state"] == "final" and status["state"] in {"postponed", "cancelled"}:
+            out[key] = {
+                "state": "conflict",
+                "verified": False,
+                "reason": "retained_terminal_states_conflict",
+                "description": "已封存的终场比分与此场的延期或取消记录冲突。",
+                "sources": [out[key]["basis"], status["basis"]],
+            }
+        elif key not in out or status["state"] == "conflict":
+            out[key] = status
+        else:
+            out[key]["research_collection"] = status
     for issue in archive_issues:
         key = (issue["fixture_id"], issue["revision"])
         if errors is not None:
