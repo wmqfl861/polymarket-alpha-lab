@@ -1,0 +1,157 @@
+{
+  "external_boundary_reconciliation_would_detect_delta": true,
+  "git_blob_ids": {
+    "docs/paper-sim/research/shared-history-20261202/increment-20261202T014000Z.json": "433962d3afccc96549cefbe8200a5e0819670394",
+    "docs/paper-sim/research/shared-history-20261202/increment-20261202T024000Z.json": "0a3d6bb15f7a2fb155f1164d018c3b1268c9d532",
+    "tools/historical_replay/shared_history_alpha_inventory.py": "ebb2c5371150e55fb62bf04fc3b733b41a6f9a83",
+    "tools/historical_replay/shared_history_increment.py": "d66f106c67cd7f3cda019bcd2f563d7398869ce4"
+  },
+  "method": "The pinned CLI runs both staging functions, their SQL, the package builder and the interval count/byte checks. Two pure Python row sources take frozen copies at extraction time and apply comparisons from the original SQL to synthetic rows. A dictionary stores staged packages in memory. The fixture contains only direct research snapshots and runtime order-book bodies. This probe covers application selection and count logic.",
+  "revision": "3b9ead10e95fd0f08084bbff0bbec4f92f8e184e",
+  "second_lower_minus_first_upper": {
+    "runtime": {
+      "bytes": 19,
+      "rows": 1
+    },
+    "study": {
+      "bytes": 17,
+      "rows": 1
+    }
+  },
+  "setup": "A source row dated at second 8 becomes visible only after window 1 completed. A positive control dated at second 15 becomes visible at that same stage.",
+  "source_references": [
+    "tools/historical_replay/shared_history_increment.py:113",
+    "tools/historical_replay/shared_history_increment.py:129",
+    "tools/historical_replay/shared_history_increment.py:233",
+    "tools/historical_replay/shared_history_increment.py:265",
+    "tools/historical_replay/shared_history_increment.py:273",
+    "docs/paper-sim/design/shared-history/reading.md:67",
+    "docs/paper-sim/design/shared-history/reading.md:77",
+    "docs/paper-sim/research/shared-history-20261202/increment-20261202T024000Z.json:91"
+  ],
+  "tracked_adjacent_windows": {
+    "last_receipt_verified_utc": "2026-12-02T03:15:57.407403+00:00",
+    "last_source_through_utc": "2026-12-02T02:40:00+00:00",
+    "preceding_catalog_and_readback_digests_matched": true,
+    "recorded_cumulative_totals_on_both_sides": {
+      "runtime": {
+        "bytes": 678337467,
+        "rows": 8052
+      },
+      "study": {
+        "bytes": 3758770505,
+        "rows": 71507
+      }
+    },
+    "shared_boundary_utc": "2026-12-02T01:40:00+00:00"
+  },
+  "windows": [
+    {
+      "cumulative": {
+        "runtime": {
+          "lower": {
+            "bytes": 0,
+            "rows": 0
+          },
+          "upper": {
+            "bytes": 20,
+            "rows": 1
+          }
+        },
+        "study": {
+          "lower": {
+            "bytes": 0,
+            "rows": 0
+          },
+          "upper": {
+            "bytes": 18,
+            "rows": 1
+          }
+        }
+      },
+      "pinned_cli_completed_including_its_count_and_byte_gate": true,
+      "selected": {
+        "runtime": [
+          "first"
+        ],
+        "study": [
+          "first"
+        ]
+      },
+      "window_seconds": [
+        0,
+        10
+      ]
+    },
+    {
+      "cumulative": {
+        "runtime": {
+          "lower": {
+            "bytes": 39,
+            "rows": 2
+          },
+          "upper": {
+            "bytes": 61,
+            "rows": 3
+          }
+        },
+        "study": {
+          "lower": {
+            "bytes": 35,
+            "rows": 2
+          },
+          "upper": {
+            "bytes": 55,
+            "rows": 3
+          }
+        }
+      },
+      "pinned_cli_completed_including_its_count_and_byte_gate": true,
+      "selected": {
+        "runtime": [
+          "on-time"
+        ],
+        "study": [
+          "on-time"
+        ]
+      },
+      "window_seconds": [
+        10,
+        20
+      ]
+    },
+    {
+      "cumulative": {
+        "runtime": {
+          "lower": {
+            "bytes": 61,
+            "rows": 3
+          },
+          "upper": {
+            "bytes": 61,
+            "rows": 3
+          }
+        },
+        "study": {
+          "lower": {
+            "bytes": 55,
+            "rows": 3
+          },
+          "upper": {
+            "bytes": 55,
+            "rows": 3
+          }
+        }
+      },
+      "pinned_cli_completed_including_its_count_and_byte_gate": true,
+      "selected": {
+        "runtime": [],
+        "study": []
+      },
+      "window_seconds": [
+        20,
+        30
+      ]
+    }
+  ]
+}

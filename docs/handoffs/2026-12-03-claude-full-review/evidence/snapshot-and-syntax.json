@@ -1,0 +1,48 @@
+{
+  "snapshot": {
+    "revision": "3b9ead10e95fd0f08084bbff0bbec4f92f8e184e",
+    "tree": "da6f5d3b67dc104a065619bf53f863410325a687",
+    "files": 9230,
+    "content_manifest_sha256": "530a68f098e33e0f044e4c47ffb7dec9b0c6535084bd1afc4953a79cc8695b23",
+    "max_relative_path_length": 139,
+    "modes": {
+      "100644": 9228,
+      "100755": 2
+    },
+    "github_archive_sha256": "185502de56eb349a8ad9d1ba26f31ac9710a4f85737ac256be384f8c71d39fb4"
+  },
+  "zip_matches_approved_public_commit_archive": true,
+  "matched_extracted_path_and_blob_inventory": 9230,
+  "delta_from_prior_review": {
+    "added": 301,
+    "modified": 43,
+    "removed": 0
+  },
+  "checks": {
+    "revision": "3b9ead10e95fd0f08084bbff0bbec4f92f8e184e",
+    "prior_reviewed_commit": "e27f6ce6577a2598a1b401859b426e7c87b1b5fe",
+    "syntax_checked": {
+      "src": 3038,
+      "tests": 3468,
+      "tools": 140,
+      "scripts": 23,
+      "node": 2
+    },
+    "syntax_failures": [],
+    "frozen_core": {
+      "src/polymarket_alpha_lab/papersim/soccer_model.py": {
+        "sha256": "e1c5df21dfa7db3cd9eac669921101c76fca743715b1ba72e9bd94a8f33c97ac",
+        "identical_to_prior_audited_commit": true
+      },
+      "src/polymarket_alpha_lab/papersim/xg.py": {
+        "sha256": "ea13d5898aac2ab9e74b7a932f54008236483597ef6d9a1575e2513b00952a99",
+        "identical_to_prior_audited_commit": true
+      },
+      "src/polymarket_alpha_lab/papersim/gates.py": {
+        "sha256": "b3b417399e6629a8632e9a2483a0104f3961fd6f16ab9daf6651ea88e8195e9f",
+        "identical_to_prior_audited_commit": true
+      }
+    },
+    "papersim_fixture_directory_changes": []
+  }
+}

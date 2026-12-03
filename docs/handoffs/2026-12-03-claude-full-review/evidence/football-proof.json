@@ -1,0 +1,55 @@
+{
+  "closing_work": [
+    {
+      "reason": "source_pending",
+      "retry_after_seconds": 25
+    },
+    {
+      "reason": "source_pending",
+      "retry_after_seconds": 25
+    }
+  ],
+  "commit": "3b9ead10e95fd0f08084bbff0bbec4f92f8e184e",
+  "database": "memory_double",
+  "evidence_cli_pause_reads": 0,
+  "evidence_cli_pause_writes": 0,
+  "initial_scan_pause_http_status": 429,
+  "real_sockets": 0,
+  "runs": [
+    {
+      "closing_fixtures": 1,
+      "closing_quotes": 0,
+      "mock_http_calls": 1,
+      "second": 0,
+      "state": "collected"
+    },
+    {
+      "closing_fixtures": 0,
+      "closing_quotes": 0,
+      "mock_http_calls": 0,
+      "second": 10,
+      "state": "collected"
+    },
+    {
+      "closing_fixtures": 1,
+      "closing_quotes": 0,
+      "mock_http_calls": 1,
+      "second": 26,
+      "state": "collected"
+    }
+  ],
+  "scan_pause_same_after": true,
+  "scenario": "synthetic_epl_closing_contract",
+  "scope": "football-scan/seven-leagues",
+  "transport": "in_process_mock",
+  "transport_classifications": [
+    [
+      "http_refused",
+      401
+    ],
+    [
+      "http_refused",
+      401
+    ]
+  ]
+}

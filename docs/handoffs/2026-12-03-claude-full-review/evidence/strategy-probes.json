@@ -1,0 +1,30 @@
+{
+  "replay_over_2_5": {
+    "ask": 0.5,
+    "median": 0.57,
+    "recent_over_hits": 3,
+    "combined_expected_goals": 3.0,
+    "risk_reason": "combined last-5 O2.5 hits 3/10",
+    "after_fees_edge": 0.0575,
+    "all_registered_replay_price_checks": true,
+    "operating_risk_price_check": false
+  },
+  "bootstrap_one_contributing_week": {
+    "n": 1,
+    "mean": -3.0,
+    "interval_95": [
+      -3.0,
+      -3.0
+    ],
+    "blocks": 2,
+    "valid_draws": 3031,
+    "seed": 13
+  },
+  "fourteen_days_request": "end must fall within the selected UTC week",
+  "existing_scope_with_synthetic_pause": {
+    "scope": "EPL total 2.5",
+    "paused_field": true,
+    "admission_status": "existing_approved",
+    "existing_scopes": 432
+  }
+}

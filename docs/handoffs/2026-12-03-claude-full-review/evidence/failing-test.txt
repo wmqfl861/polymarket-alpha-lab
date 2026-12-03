@@ -1,0 +1,48 @@
+tests.test_database_persistence_iron_rule::test_repo_wide_pins_constrain_env_reads_configs_connectors_and_shims
+
+def test_repo_wide_pins_constrain_env_reads_configs_connectors_and_shims() -> None:
+        env_violations, config_violations, connector_violations, shim_violations = [], [], [], []
+        config_count = shim_count = 0
+        for relative_path in _src_relative_paths():
+            source_text = (REPO_ROOT / relative_path).read_text(encoding="utf-8")
+            if fnmatch(Path(relative_path).name, CONFIG_MODULE_PATTERN):
+                config_count += 1; config_violations.extend(_config_module_validation_violations(
+                    REPO_ROOT / relative_path, _parse_cached(relative_path)))
+            elif "environ" in source_text or "getenv" in source_text:
+                env_violations.extend(_environment_read_violations(REPO_ROOT / relative_path, _parse_cached(relative_path),
+                    kind="dsn environment read outside config module", dsn_keys_only=True))
+            if relative_path not in FROZEN_CONNECTOR_ALLOWLIST and "psycopg" in source_text:
+                if (violation := _connector_reference_violation(REPO_ROOT / relative_path, _parse_cached(relative_path))):
+                    connector_violations.append(violation)
+            if LOCAL_DSN_VALIDATOR_SHIM in source_text:
+                tree = _parse_cached(relative_path); shims = [n for n in ast.walk(tree)
+                    if isinstance(n, ast.FunctionDef) and n.name == LOCAL_DSN_VALIDATOR_SHIM]
+                shim_count += len(shims); shim_violations.extend(_local_dsn_shim_violations(REPO_ROOT / relative_path, tree))
+        assert config_count >= 56, "expected the discovered supabase config modules"; \
+        assert env_violations == [], _format_violations(tuple(env_violations)); assert config_violations == [], _format_violations(tuple(config_violations)); \
+>       assert connector_violations == [], _format_violations(tuple(connector_violations)); assert shim_count >= 1, \
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: src/polymarket_alpha_lab/papersim/basketball_scan/college_result_archive.py:30: connector outside frozen allowlist Connection
+E         src/polymarket_alpha_lab/papersim/football_scan/research_finals.py:269: connector outside frozen allowlist LockNotAvailable
+E       assert [StaticViolation(path=PosixPath('src/polymarket_alpha_lab/papersim/basketball_scan/college_result_archive.py'), line_number=30, kind='connector outside frozen allowlist', name='Connection'), StaticViolation(path=PosixPath('src/polymarket_alpha_lab/papersim/football_scan/research_finals.py'), line_number=269, kind='connector outside frozen allowlist', name='LockNotAvailable')] == []
+E
+E         Left contains 2 more items, first extra item: StaticViolation(path=PosixPath('src/polymarket_alpha_lab/papersim/basketball_scan/college_result_archive.py'), line_number=30, kind='connector outside frozen allowlist', name='Connection')
+E
+E         Full diff:
+E         - []
+E         + [
+E         +     StaticViolation(
+E         +         path=PosixPath('src/polymarket_alpha_lab/papersim/basketball_scan/college_result_archive.py'),
+E         +         line_number=30,
+E         +         kind='connector outside frozen allowlist',
+E         +         name='Connection',
+E         +     ),
+E         +     StaticViolation(
+E         +         path=PosixPath('src/polymarket_alpha_lab/papersim/football_scan/research_finals.py'),
+E         +         line_number=269,
+E         +         kind='connector outside frozen allowlist',
+E         +         name='LockNotAvailable',
+E         +     ),
+E         + ]
+
+tests/test_database_persistence_iron_rule.py:1356: AssertionError

@@ -1,0 +1,189 @@
+{
+  "revision": "3b9ead10e95fd0f08084bbff0bbec4f92f8e184e",
+  "default_offline_suite": {
+    "source_commit": "3b9ead10e95fd0f08084bbff0bbec4f92f8e184e",
+    "profile": "offline",
+    "scope": "full default collection; no file filter, deselection or xfail override",
+    "harness_started_utc": "2026-12-03T05:44:38+00:00",
+    "harness_finished_utc": "2026-12-03T06:35:56+00:00",
+    "pytest_started_utc": "2026-12-03T05:44:53+00:00",
+    "pytest_finished_utc": "2026-12-03T06:35:53+00:00",
+    "python_version": "3.12.3",
+    "pytest_version": "9.1.1",
+    "postgres_version": null,
+    "counts": {
+      "passed": 45129,
+      "skipped": 626,
+      "failed": 1,
+      "errors": 0
+    },
+    "collected": 45756,
+    "exit_code": 1,
+    "harness_exit": 1,
+    "readback_database_production_access": false,
+    "junit_counts": {
+      "tests": 45756,
+      "errors": 0,
+      "failures": 1,
+      "skipped": 626
+    },
+    "junit_sha256": "d134e2b9d008615a9aeb21caa122c903f22c598f1f02471c3d53def89adffb5a",
+    "stdout_sha256": "fcd2cd090e5716288d54dcff0dac7eb4f648a6588d5179528ac48fe239cbae77",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "failed_nodes": [
+      "tests.test_database_persistence_iron_rule::test_repo_wide_pins_constrain_env_reads_configs_connectors_and_shims"
+    ]
+  },
+  "native_targeted_suite": {
+    "source_commit": "3b9ead10e95fd0f08084bbff0bbec4f92f8e184e",
+    "profile": "native",
+    "scope": "targeted test-environment validation only",
+    "harness_started_utc": "2026-12-03T05:53:42+00:00",
+    "harness_finished_utc": "2026-12-03T05:59:39+00:00",
+    "pytest_started_utc": "2026-12-03T05:54:09+00:00",
+    "pytest_finished_utc": "2026-12-03T05:59:33+00:00",
+    "python_version": "3.12.3",
+    "pytest_version": "9.1.1",
+    "postgres_version": "postgres (PostgreSQL) 18.6 (Ubuntu 18.6-1.pgdg24.04+2)",
+    "counts": {
+      "passed": 771,
+      "skipped": 0,
+      "failed": 0,
+      "errors": 0
+    },
+    "collected": 771,
+    "exit_code": 0,
+    "harness_exit": 0,
+    "readback_database_production_access": false,
+    "junit_counts": {
+      "tests": 771,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "junit_sha256": "816b9a0548af50636e64d354e9057910f85ab0df21b19ba82f8da7510afe3894",
+    "stdout_sha256": "217dda6dbdbfb43d520087ffe49cd8e21b169bc285556f3d8cd5a30b0afb72a8",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "selected_tests": [
+      "tests/test_basketball_historical_prefix.py",
+      "tests/test_european_cup_center_inputs.py",
+      "tests/test_historical_closed_season_publications.py",
+      "tests/test_legacy_understat_inputs.py",
+      "tests/test_papersim_basketball_focus_input_reader.py",
+      "tests/test_papersim_basketball_prediction_report.py",
+      "tests/test_papersim_epl_production_scoring.py",
+      "tests/test_papersim_epl_xg_asof.py",
+      "tests/test_papersim_espn_research_finals.py",
+      "tests/test_papersim_euro_soccer_store.py",
+      "tests/test_papersim_fixture_predictions.py",
+      "tests/test_papersim_fixture_results.py",
+      "tests/test_papersim_football_research_tick.py",
+      "tests/test_papersim_fotmob_refusals.py",
+      "tests/test_papersim_import_research_finals.py",
+      "tests/test_papersim_market_week_archive.py",
+      "tests/test_papersim_mo2_migrations.py",
+      "tests/test_papersim_named_soccer_total.py",
+      "tests/test_papersim_optimize_registry_native.py",
+      "tests/test_papersim_prediction_market_reference.py",
+      "tests/test_papersim_retained_fixture_predictions.py",
+      "tests/test_papersim_settle_store_native.py",
+      "tests/test_papersim_split_settlement.py",
+      "tests/test_papersim_strategy_diagnostics.py",
+      "tests/test_papersim_window_calendar_pauses.py",
+      "tests/test_registered_football_training.py",
+      "tests/test_restore_legacy_source.py",
+      "tests/test_retained_fotmob.py",
+      "tests/test_retained_fotmob_calendars.py",
+      "tests/test_shared_history_book_inputs.py",
+      "tests/test_shared_history_bulk_publish.py",
+      "tests/test_shared_history_fotmob_cache.py",
+      "tests/test_shared_history_increment.py",
+      "tests/test_shared_history_legacy_espn.py",
+      "tests/test_shared_history_reader_command.py",
+      "tests/test_shared_history_replay_inputs.py",
+      "tests/test_shared_openfootball_consumer.py",
+      "tests/test_sports_football_calendar_events.py",
+      "tests/test_sports_football_detail_refusals.py",
+      "tests/test_sports_football_scan_refusal.py",
+      "tests/test_sports_paper_football_prediction_report.py",
+      "tests/test_fx49_weixin_delivery.py",
+      "tests/test_fx49_notification_entry.py",
+      "tests/test_papersim_gates.py",
+      "tests/test_papersim_ledger.py",
+      "tests/test_papersim_fees.py",
+      "tests/test_project_postgres_migration_compat.py"
+    ]
+  },
+  "installed_message_and_quote_integrations": {
+    "revision": "3b9ead10e95fd0f08084bbff0bbec4f92f8e184e",
+    "scope": "deployed notification and shortlist scripts; isolated PostgreSQL and synthetic external transport",
+    "test_directories": [
+      "tools/sports_paper_handoff/fixture_predictions/tests",
+      "tools/sports_paper_handoff/delivery_diagnostics/tests",
+      "tools/sports_paper_handoff/focus_quote_expiry/tests"
+    ],
+    "start_utc": "2026-12-03T06:00:55.437702+00:00",
+    "end_utc": "2026-12-03T06:01:02.440670+00:00",
+    "exit_code": 0,
+    "summary": "71 passed in 6.38s",
+    "failed_nodes": [],
+    "stdout_sha256": "88193aa8010af7c4e8caa6858a2705f86c97c4bc8544606e8c631a4671f0cf5f"
+  },
+  "archived_message_integrations": {
+    "source_commit": "3b9ead10e95fd0f08084bbff0bbec4f92f8e184e",
+    "profile": "native",
+    "scope": "targeted test-environment validation only",
+    "harness_started_utc": "2026-12-03T06:15:05+00:00",
+    "harness_finished_utc": "2026-12-03T06:16:03+00:00",
+    "pytest_started_utc": "2026-12-03T06:15:30+00:00",
+    "pytest_finished_utc": "2026-12-03T06:16:01+00:00",
+    "python_version": "3.12.3",
+    "pytest_version": "9.1.1",
+    "postgres_version": "postgres (PostgreSQL) 18.6 (Ubuntu 18.6-1.pgdg24.04+2)",
+    "counts": {
+      "passed": 26,
+      "skipped": 0,
+      "failed": 0,
+      "errors": 0
+    },
+    "collected": 26,
+    "exit_code": 0,
+    "harness_exit": 0,
+    "readback_database_production_access": false,
+    "junit_counts": {
+      "tests": 26,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "junit_sha256": "6ab728cf527934dedaae0fc1f2b49fbae5199760b7993b167503c0295efd5084",
+    "stdout_sha256": "d6580ad908630d60f1a447dc0c5bbee9b75914b3ac135463c49db52364202385",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "selected_tests": [
+      "tools/sports_paper_handoff/tests",
+      "tools/sports_paper_handoff/fx57/tests",
+      "tools/sports_paper_handoff/fx57_deployed/tests",
+      "tools/sports_paper_handoff/fx57_retained/tests"
+    ]
+  },
+  "initial_native_environment_attempt": {
+    "start_utc": "2026-12-03T05:49:13.128447+00:00",
+    "end_utc": "2026-12-03T05:51:18.361130+00:00",
+    "exit_code": 1,
+    "summary": "7 failed, 747 passed, 84 skipped, 4 errors in 123.93s (0:02:03)"
+  },
+  "initial_native_environment_note": "The initial native run used the system PostgreSQL layout instead of the project portable runtime. The targeted suite was rerun in the registered isolated environment; the three additional integration paths were checked separately.",
+  "independent_failing_gate_rerun": {
+    "revision": "3b9ead10e95fd0f08084bbff0bbec4f92f8e184e",
+    "node": "tests/test_database_persistence_iron_rule.py::test_repo_wide_pins_constrain_env_reads_configs_connectors_and_shims",
+    "start_utc": "2026-12-03T06:16:32.511857+00:00",
+    "end_utc": "2026-12-03T06:16:43.123756+00:00",
+    "exit_code": 1,
+    "failed": true,
+    "both_imports_reported": {
+      "basketball": true,
+      "football": true
+    },
+    "stdout_sha256": "88bda0ad45809e1b89382e8f6017986bb2d28cb6275d5b805142c6c5b3d03a6d"
+  }
+}

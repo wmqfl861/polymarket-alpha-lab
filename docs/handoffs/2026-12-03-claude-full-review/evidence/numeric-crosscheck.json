@@ -1,0 +1,25 @@
+{
+  "revision": "3b9ead10e95fd0f08084bbff0bbec4f92f8e184e",
+  "source_digest_matches": {
+    "development-tables.json": "89fb594aa06bd8db74cf20a40e49ba4bfa786dce8ef05e0ce7c2106ffdf4ffdc",
+    "epl-tables.json": "b867d68092be9cbde660437511357be8d89d8b7f10547ed889d085299e35224b",
+    "seven-tables.json": "d045b252675b7246880f8bc412114c36d33e5523db33ca03db22a67ab2d7d086"
+  },
+  "entry_closing": {
+    "cny_small_stake": {
+      "entries": 11,
+      "covered": 11,
+      "coverage": 1.0,
+      "mean_cents_per_share": -0.9063636363636364
+    },
+    "frozen_prototype": {
+      "entries": 71,
+      "covered": 22,
+      "coverage": 0.30985915492957744,
+      "mean_cents_per_share": -0.7109090909090909
+    }
+  },
+  "entry_closing_input_sha256": "ed27776c33b14a5d0000b6aac2dbb6a2d39d63ae7407b23fa085ab856514e0eb",
+  "development_rows": 1186,
+  "scope": "Archived input digests, development row count, and per-entry closing midpoint less entry price. Confidence intervals were not refit in this check."
+}

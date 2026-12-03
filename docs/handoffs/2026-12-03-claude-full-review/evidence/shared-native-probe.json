@@ -1,0 +1,9 @@
+{
+  "source_commit": "3b9ead10e95fd0f08084bbff0bbec4f92f8e184e",
+  "started_utc": "2026-12-03T06:41:33.102025+00:00",
+  "database_scope": "new local socket-only test cluster; synthetic data",
+  "archived_version_reuse_test": "passed",
+  "concurrent_readers": 2,
+  "verified_same_body_sha256": "a97cc769a7c4eaff85eb7322caf37f0f0189a24580a80295154d05242027916c",
+  "finished_utc": "2026-12-03T06:41:36.716019+00:00"
+}

@@ -1,0 +1,14 @@
+{
+  "basketball_tick": {
+    "due_fixtures": 2,
+    "exception_in_first_fixture": "AttributeError",
+    "forward_writes": 0,
+    "terminal_retry_queries": 0,
+    "ncaa_window_calls": 0
+  },
+  "daily_history_gap": {
+    "league": "cbb",
+    "ratings_available_with_both_dates": true,
+    "ratings_available_with_middle_date_missing": false
+  }
+}
