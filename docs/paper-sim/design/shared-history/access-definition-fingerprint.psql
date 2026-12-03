@@ -1,0 +1,81 @@
+-- Catalog OIDs and ACL item ordering can change across a full dump and restore.
+-- Expand grants to logical principals and retain only a SHA-256 in the receipt.
+WITH access_schema AS (
+    SELECT oid FROM pg_namespace WHERE nspname='sports_history_access'
+), objects(kind, name, owner_id, grants, definition) AS (
+    SELECT 'schema', n.nspname::text, n.nspowner,
+           coalesce(n.nspacl, acldefault('n', n.nspowner)),
+           jsonb_build_array(obj_description(n.oid, 'pg_namespace'))
+      FROM pg_namespace n JOIN access_schema s USING(oid)
+    UNION ALL
+    SELECT 'function', p.oid::regprocedure::text, p.proowner,
+           coalesce(p.proacl, acldefault('f', p.proowner)),
+           jsonb_build_array(pg_get_functiondef(p.oid), obj_description(p.oid, 'pg_proc'))
+      FROM pg_proc p JOIN access_schema s ON p.pronamespace=s.oid
+    UNION ALL
+    SELECT 'relation', c.relname::text, c.relowner,
+           coalesce(c.relacl, acldefault('r', c.relowner)),
+           jsonb_build_array(c.relkind, c.relpersistence, c.relrowsecurity, c.relforcerowsecurity,
+               ARRAY(SELECT opt FROM unnest(c.reloptions) AS opt ORDER BY opt COLLATE "C"),
+               CASE WHEN c.relkind IN ('v','m') THEN pg_get_viewdef(c.oid,false) END,
+               obj_description(c.oid,'pg_class'))
+      FROM pg_class c JOIN access_schema s ON c.relnamespace=s.oid
+     WHERE c.relkind IN ('r','p','v','m','f')
+    UNION ALL
+    SELECT 'column', format('%I.%I',c.relname,a.attname), c.relowner,
+           coalesce(a.attacl, '{}'::aclitem[]),
+           jsonb_build_array(a.attnum, format_type(a.atttypid,a.atttypmod), a.attnotnull,
+               a.attidentity,a.attgenerated,pg_get_expr(d.adbin,d.adrelid),a.attcollation::regcollation::text)
+      FROM pg_attribute a JOIN pg_class c ON a.attrelid=c.oid
+      JOIN access_schema s ON c.relnamespace=s.oid
+      LEFT JOIN pg_attrdef d ON d.adrelid=c.oid AND d.adnum=a.attnum
+     WHERE c.relkind IN ('r','p','v','m','f') AND a.attnum>0 AND NOT a.attisdropped
+    UNION ALL
+    SELECT 'constraint', format('%I.%I',c.relname,k.conname), c.relowner, '{}'::aclitem[],
+           jsonb_build_array(pg_get_constraintdef(k.oid,false), k.convalidated,k.conenforced)
+      FROM pg_constraint k JOIN pg_class c ON k.conrelid=c.oid
+      JOIN access_schema s ON c.relnamespace=s.oid
+    UNION ALL
+    SELECT 'index', format('%I.%I',c.relname,idx.relname), idx.relowner, '{}'::aclitem[],
+           jsonb_build_array(pg_get_indexdef(i.indexrelid),i.indisvalid,i.indisready,i.indislive)
+      FROM pg_index i JOIN pg_class c ON c.oid=i.indrelid JOIN pg_class idx ON idx.oid=i.indexrelid
+      JOIN access_schema s ON c.relnamespace=s.oid
+    UNION ALL
+    SELECT 'trigger', format('%I.%I',c.relname,t.tgname), c.relowner, '{}'::aclitem[],
+           jsonb_build_array(pg_get_triggerdef(t.oid,false),t.tgenabled)
+      FROM pg_trigger t JOIN pg_class c ON c.oid=t.tgrelid
+      JOIN access_schema s ON c.relnamespace=s.oid WHERE NOT t.tgisinternal
+    UNION ALL
+    SELECT 'rule', format('%I.%I',c.relname,r.rulename), c.relowner, '{}'::aclitem[],
+           jsonb_build_array(pg_get_ruledef(r.oid,false),r.ev_enabled)
+      FROM pg_rewrite r JOIN pg_class c ON c.oid=r.ev_class
+      JOIN access_schema s ON c.relnamespace=s.oid WHERE r.rulename<>'_RETURN'
+    UNION ALL
+    SELECT 'row-policy', format('%I.%I',c.relname,p.polname), c.relowner, '{}'::aclitem[],
+           jsonb_build_array(p.polcmd,p.polpermissive,pg_get_expr(p.polqual,p.polrelid),
+             pg_get_expr(p.polwithcheck,p.polrelid),
+             ARRAY(SELECT (CASE WHEN principal=0 THEN 'PUBLIC' ELSE pg_get_userbyid(principal)::text END) COLLATE "C" AS name
+                     FROM unnest(p.polroles) AS principal ORDER BY name))
+      FROM pg_policy p JOIN pg_class c ON c.oid=p.polrelid JOIN access_schema s ON c.relnamespace=s.oid
+), records AS (
+    SELECT jsonb_build_array(o.kind,o.name,pg_get_userbyid(o.owner_id),o.definition,
+        ARRAY(SELECT jsonb_build_array(pg_get_userbyid(a.grantor),
+                    CASE WHEN a.grantee=0 THEN 'PUBLIC' ELSE pg_get_userbyid(a.grantee) END,
+                    a.privilege_type, a.is_grantable) AS grant_details
+                FROM aclexplode(nullif(o.grants,'{}'::aclitem[])) a
+               ORDER BY pg_get_userbyid(a.grantor)::text COLLATE "C",
+                        (CASE WHEN a.grantee=0 THEN 'PUBLIC' ELSE pg_get_userbyid(a.grantee)::text END) COLLATE "C",
+                        a.privilege_type COLLATE "C", a.is_grantable))::text AS record
+      FROM objects o
+)
+SELECT coalesce(encode(sha256(convert_to(string_agg(record,E'\n' ORDER BY record COLLATE "C"),'UTF8')),'hex'),'missing') AS access_sha256
+  FROM records
+\gset
+
+-- Reference from the registered clean PostgreSQL 18 installation. Any difference is kept for inspection.
+SELECT :'access_sha256'='af234c23050905889dba72f8cb4247d9616891d98e5231228ea91fecbe6ea242' AS access_definitions_match
+\gset
+\if :access_definitions_match
+\else
+DO $$ BEGIN RAISE EXCEPTION 'Shared history access definition fingerprint differs' USING ERRCODE='55000'; END $$;
+\endif

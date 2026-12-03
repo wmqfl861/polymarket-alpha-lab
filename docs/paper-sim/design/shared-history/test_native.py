@@ -352,7 +352,10 @@ def test_new_version_reuses_proved_originals_without_transfer(connect, psql, *, 
         with connect(demo) as verify:
             assert verify.execute("SELECT count(*) FROM pg_largeobject_metadata").fetchone() == (0,)
 
+    from access_fingerprint_checks import check_access_fingerprint
+
     check_increment_and_restore(connect, psql, demo, writer)
+    check_access_fingerprint(connect, psql, HERE, demo)
     if pg_bin is not None:
         roundtrip_archive(pg_bin, connect, psql, demo)
 
@@ -360,30 +363,40 @@ def test_new_version_reuses_proved_originals_without_transfer(connect, psql, *, 
 def check_increment_and_restore(connect, psql, demo, writer):
     coverage = "alpha-history-increment-coverage"
     data = "alpha-runtime-orderbook-responses-increments"
+    research = "alpha-research-football-increments"
     first = "20261202T000000Z_20261202T010000Z"
     second = "20261202T010000Z_20261202T020000Z"
     competing = "20261202T010000Z_20261202T030000Z"
     with connect(demo) as db:
         db.execute(f"SET ROLE {writer}")
 
-        def begin(dataset, version):
+        def begin(dataset, version, summary=None):
             db.execute("SELECT sports_history_access.register_dataset(%s,%s,'synthetic increment','alpha','test')",
                        (dataset, ALPHA))
-            raw = canonical(dict(format="shared-history-v1", dataset_id=dataset, version=version, files=[]))
+            body = canonical(summary) if summary is not None else None
+            files = [] if body is None else [member("summary.json", f"increment/{version}/summary", body)]
+            raw = canonical(dict(format="shared-history-v1", dataset_id=dataset, version=version, files=files))
             digest = sha256(raw).hexdigest()
             db.execute("SELECT sports_history.begin_batch(%s,%s,%s,%s)", (dataset, version, raw, digest))
+            if body is not None:
+                db.execute("SELECT sports_history.put_file(%s,%s,'summary.json',%s)", (dataset, version, body))
             return digest
 
         seed = begin(coverage, first)
         previous = db.execute("SELECT sports_history.publish_batch(%s,%s)", (coverage, first)).fetchone()[0]
+        predecessor = {"batch_id": previous, "version": first, "manifest_sha256": seed}
         data_hash = begin(data, second)
-        begin(coverage, second)
-        begin(coverage, competing)
+        research_hash = begin(research, second)
+        required = {data: data_hash, research: research_hash}
+        summary_hash = begin(coverage, second, {"predecessor": predecessor, "data_manifests": required})
+        begin(coverage, competing, {"predecessor": predecessor, "data_manifests": {}})
         def publish(conn, dataset, version, siblings="{}"):
             return conn.execute("SELECT sports_history_access.publish_increment(%s,%s,%s,%s,%s::jsonb)",
                                 (dataset, version, previous, seed, siblings)).fetchone()[0]
-        siblings = json.dumps({data: data_hash})
+        siblings = json.dumps(required)
         fail_as("55000", lambda: publish(db, coverage, second, siblings))
+        fail_as("55000", lambda: publish(db, coverage, second))
+        fail_as("22023", lambda: publish(db, data, second, siblings))
         db.autocommit = False
         data_id = publish(db, data, second)
         with connect(demo) as other, ThreadPoolExecutor(max_workers=1) as pool:
@@ -397,14 +410,36 @@ def check_increment_and_restore(connect, psql, demo, writer):
             db.commit()
             fail_as("55000", lambda: future.result(timeout=5))
         assert publish(db, data, second) == data_id
-        assert publish(db, coverage, second, siblings) > data_id
         db.commit()
+        db.autocommit = True
+        fail_as("55000", lambda: publish(db, coverage, second, json.dumps({data: data_hash})))
+        fail_as("55000", lambda: publish(db, coverage, second, siblings))
+        research_id = publish(db, research, second)
+        fail_as("55000", lambda: publish(db, coverage, second, json.dumps({**required, "extra": data_hash})))
+        published = publish(db, coverage, second, siblings)
+        assert published > research_id > data_id
+        assert publish(db, coverage, second, siblings) == published
+        fail_as("55000", lambda: publish(db, coverage, second))
+        empty = "20261202T020000Z_20261202T030000Z"
+        begin(coverage, empty, {"predecessor": {"batch_id": published, "version": second, "manifest_sha256": summary_hash},
+                                "data_manifests": {}})
+        assert db.execute("SELECT sports_history_access.publish_increment(%s,%s,%s,%s,'{}')",
+                          (coverage, empty, published, summary_hash)).fetchone()[0] > published
+        assert publish(db, coverage, second, siblings) == published
     before = json.loads(psql(HERE / "restore-inventory.psql", "-d", demo, "-At"))
-    assert before["tables"]["increment_successor"]["rows"] == 1
+    assert before["tables"]["increment_successor"]["rows"] == 2
     assert before["tables"]["installation"]["rows"] == 1
     psql(HERE / "schema.psql", "-d", demo)
     assert before == json.loads(psql(HERE / "restore-inventory.psql", "-d", demo, "-At"))
     with connect(demo) as admin:
+        admin.execute("ALTER TABLE sports_history_access.increment_successor ADD COLUMN unexpected int")
+        try:
+            psql(HERE / "access.psql", "-d", demo)
+        except AssertionError:
+            assert admin.execute("SELECT count(*) FROM sports_history_access.increment_successor").fetchone() == (2,)
+        else:
+            raise AssertionError("A different successor table was accepted")
+        admin.execute("ALTER TABLE sports_history_access.increment_successor DROP COLUMN unexpected")
         admin.execute("ALTER VIEW sports_history.alpha_raw SET (security_barrier=false)")
         try:
             psql(HERE / "schema.psql", "-d", demo)

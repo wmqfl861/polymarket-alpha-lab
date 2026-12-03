@@ -7,6 +7,7 @@ SET LOCAL search_path=pg_catalog;
 SET LOCAL TIME ZONE 'UTC';
 SET LOCAL DateStyle='ISO, YMD';
 \ir verify-definitions.psql
+\ir access-definition-fingerprint.psql
 -- Only digest metadata leaves the database. Hash actual stored bytes, including incomplete publications.
 DO $$
 BEGIN
@@ -38,6 +39,7 @@ WITH rows(name,doc) AS (
 ), hashes AS (SELECT name,encode(sha256(convert_to(doc::text,'UTF8')),'hex') AS digest FROM rows),
 totals AS (SELECT name,count(*) AS rows,encode(sha256(convert_to(string_agg(digest,'' ORDER BY digest COLLATE "C"),'UTF8')),'hex') AS sha256
     FROM hashes GROUP BY name)
-SELECT jsonb_build_object('format','shared-history-restore-inventory-v1','tables',
+SELECT jsonb_build_object('format','shared-history-restore-inventory-v1',
+       'access_definition_sha256',:'access_sha256','tables',
        coalesce(jsonb_object_agg(name,jsonb_build_object('rows',rows,'sha256',sha256)),'{}'::jsonb)) FROM totals;
 COMMIT;

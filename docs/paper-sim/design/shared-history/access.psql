@@ -33,4 +33,5 @@ GRANT SELECT ON sports_history_access.shared_versions,sports_history_access.shar
 TO pm_history_public_read;
 GRANT CONNECT ON DATABASE pm_shared_sports_pilot TO pm_history_public_read;
 \ir publish-increment.psql
+\ir access-definition-fingerprint.psql
 COMMIT;

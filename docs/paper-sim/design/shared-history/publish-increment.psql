@@ -1,13 +1,50 @@
 -- Included under the registered store owner and installer transaction.
-CREATE TABLE IF NOT EXISTS sports_history_access.increment_successor (
-    predecessor bigint PRIMARY KEY REFERENCES sports_history.publication(batch_id),
-    version text UNIQUE NOT NULL
-);
+DO $install$
+DECLARE
+    rel oid := to_regclass('sports_history_access.increment_successor');
+    marker constant text := 'Shared history increment successor v1';
+    legacy boolean;
+BEGIN
+    IF rel IS NULL THEN
+        CREATE TABLE sports_history_access.increment_successor (
+            predecessor bigint PRIMARY KEY REFERENCES sports_history.publication(batch_id),
+            version text UNIQUE NOT NULL
+        );
+    ELSE
+        -- The first installer did not mark the table. Recognize it by its exact companion function.
+        SELECT EXISTS (
+            SELECT FROM pg_proc WHERE oid=to_regprocedure('sports_history_access.publish_increment(text,text,bigint,text,jsonb)')
+              AND proowner='sports_share_pilot_owner'::regrole AND prosecdef
+              AND encode(sha256(convert_to(prosrc,'UTF8')),'hex')='83249c1fc8fff18a715f352da43c69ce315223a2eef666cb8b5396d49ec1b0a9'
+        ) INTO legacy;
+        IF NOT EXISTS (SELECT FROM pg_class WHERE oid=rel AND relkind='r' AND relpersistence='p'
+                      AND relowner='sports_share_pilot_owner'::regrole AND NOT (relispartition OR relrowsecurity))
+           OR (obj_description(rel,'pg_class') IS DISTINCT FROM marker
+               AND NOT (obj_description(rel,'pg_class') IS NULL AND legacy))
+           OR ARRAY(SELECT attname||':'||format_type(atttypid,atttypmod) FROM pg_attribute
+                    WHERE attrelid=rel AND attnum>0 AND NOT attisdropped ORDER BY attnum)
+              <>ARRAY['predecessor:bigint','version:text']
+           OR EXISTS (SELECT FROM pg_attribute WHERE attrelid=rel AND attnum>0 AND NOT attisdropped
+                      AND (NOT attnotnull OR atthasdef OR attidentity<>'' OR attgenerated<>''))
+           OR ARRAY(SELECT pg_get_constraintdef(oid) FROM pg_constraint WHERE conrelid=rel AND contype<>'n'
+                    ORDER BY pg_get_constraintdef(oid) COLLATE "C")
+              <>ARRAY['FOREIGN KEY (predecessor) REFERENCES sports_history.publication(batch_id)',
+                      'PRIMARY KEY (predecessor)','UNIQUE (version)']
+           OR EXISTS (SELECT FROM pg_constraint WHERE conrelid=rel AND NOT (convalidated AND conenforced))
+           OR EXISTS (SELECT FROM pg_inherits WHERE inhparent=rel OR inhrelid=rel) THEN
+            RAISE EXCEPTION 'Incompatible increment successor table' USING ERRCODE='55000';
+        END IF;
+    END IF;
+    COMMENT ON TABLE sports_history_access.increment_successor IS 'Shared history increment successor v1';
+END $install$;
 REVOKE ALL ON sports_history_access.increment_successor FROM PUBLIC;
 CREATE OR REPLACE FUNCTION sports_history_access.publish_increment(
     p_id text, p_version text, p_predecessor bigint, p_manifest text, p_siblings jsonb)
 RETURNS bigint LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
-DECLARE last_id bigint; last_manifest text; chosen text; done bigint;
+DECLARE
+    last_id bigint; last_manifest text; chosen text; done bigint;
+    coverage constant text := 'alpha-history-increment-coverage';
+    summary_body text; summary jsonb; predecessor_identity jsonb;
 BEGIN
     IF p_id IS NULL OR NOT (p_id IN ('alpha-history-increment-coverage','alpha-runtime-orderbook-responses-increments')
         OR p_id ~ '^alpha-research-[a-z0-9-]+-increments$')
@@ -24,17 +61,47 @@ BEGIN
     END IF;
     SELECT q.batch_id INTO done FROM sports_history.publication q JOIN sports_history.version v USING(version_key)
         WHERE v.dataset_id=p_id AND v.version=p_version;
+    SELECT jsonb_build_object('batch_id',q.batch_id,'version',v.version,'manifest_sha256',v.manifest_sha256)
+      INTO predecessor_identity FROM sports_history.publication q JOIN sports_history.version v USING(version_key)
+      WHERE q.batch_id=p_predecessor AND v.dataset_id=coverage AND v.manifest_sha256=p_manifest;
+    IF predecessor_identity IS NULL THEN
+        RAISE EXCEPTION 'Unknown increment predecessor' USING ERRCODE='55000';
+    END IF;
+    IF p_id=coverage THEN
+        -- Before publication alpha_raw cannot see this version. Resolve the staged member using the same backing scopes.
+        SELECT convert_from(coalesce(x.body, shared.body, old.body),'UTF8') INTO summary_body
+          FROM sports_history.version v JOIN sports_history.member m USING(version_key)
+          JOIN sports_history.ready r USING(version_key,path)
+          JOIN sports_history.payload x ON x.audience='alpha' AND x.sha256=m.sha256
+          LEFT JOIN sports_history.payload shared ON (shared.audience,shared.sha256)=(x.backing_scope,x.sha256)
+          LEFT JOIN sports_share.payload old ON x.body IS NULL AND x.backing_scope IS NULL AND old.sha256_hex=x.sha256
+          WHERE v.dataset_id=p_id AND v.version=p_version AND m.path='summary.json';
+        IF summary_body IS NULL OR NOT (summary_body IS JSON OBJECT WITH UNIQUE KEYS) THEN
+            RAISE EXCEPTION 'Increment coverage requires a staged JSON summary' USING ERRCODE='55000';
+        END IF;
+        summary:=summary_body::jsonb;
+        IF summary->'predecessor' IS DISTINCT FROM predecessor_identity
+           OR summary->'data_manifests' IS DISTINCT FROM p_siblings THEN
+            RAISE EXCEPTION 'Increment dependencies or predecessor differ from coverage summary' USING ERRCODE='55000';
+        END IF;
+    ELSIF p_siblings<>'{}'::jsonb THEN
+        RAISE EXCEPTION 'Only increment coverage declares dependencies' USING ERRCODE='22023';
+    END IF;
+    IF EXISTS (SELECT FROM jsonb_each_text(p_siblings) s WHERE NOT EXISTS (
+        SELECT FROM sports_history.publication q JOIN sports_history.version v USING(version_key)
+        JOIN sports_history.dataset d USING(dataset_id)
+        WHERE v.dataset_id=s.key AND v.version=p_version AND v.manifest_sha256=s.value
+          AND d.audience='alpha' AND d.publisher='polymarket-alpha-lab'
+          AND (d.dataset_id='alpha-runtime-orderbook-responses-increments'
+               OR d.dataset_id ~ '^alpha-research-[a-z0-9-]+-increments$'))) THEN
+        RAISE EXCEPTION 'Increment data publications incomplete' USING ERRCODE='55000';
+    END IF;
     IF chosen=p_version AND done IS NOT NULL THEN RETURN done; END IF;
     SELECT q.batch_id, v.manifest_sha256 INTO last_id, last_manifest FROM sports_history.publication q
         JOIN sports_history.version v USING(version_key) WHERE v.dataset_id='alpha-history-increment-coverage'
         ORDER BY q.batch_id DESC LIMIT 1;
     IF last_id IS NULL OR (last_id,last_manifest) IS DISTINCT FROM (p_predecessor,p_manifest) THEN
         RAISE EXCEPTION 'Published increment predecessor has changed' USING ERRCODE='55000';
-    END IF;
-    IF EXISTS (SELECT FROM jsonb_each_text(p_siblings) s WHERE NOT EXISTS (
-        SELECT FROM sports_history.publication q JOIN sports_history.version v USING(version_key)
-        WHERE v.dataset_id=s.key AND v.version=p_version AND v.manifest_sha256=s.value)) THEN
-        RAISE EXCEPTION 'Increment data publications incomplete' USING ERRCODE='55000';
     END IF;
     INSERT INTO sports_history_access.increment_successor VALUES(p_predecessor,p_version) ON CONFLICT DO NOTHING;
     RETURN sports_history.publish_batch(p_id,p_version);
