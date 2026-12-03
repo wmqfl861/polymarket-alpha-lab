@@ -1,0 +1,632 @@
+{
+  "schema": "scheduled-sports-repairs-v1",
+  "assembled_at_utc": "2026-12-03T01:53:51.287785Z",
+  "scope": "Scheduled paper sports processing, retained-input replay and zero-stake observations.",
+  "research_football_results": {
+    "timer_and_result_reader_commit": "79e48edbf1baff616490f7458abc19d6b5abfcf2",
+    "scoped_team_identity_commit": "784adce273d7c1e738840fd6f56c619b20ae4080",
+    "production_observed_at_utc": "2026-12-03T01:21:21.329834Z",
+    "lookahead_hours": 72,
+    "normal_ticks_observed": 33,
+    "fixture_coverage": {
+      "Premier League": {
+        "fixtures": 8,
+        "bound": 8
+      },
+      "La Liga": {
+        "fixtures": 5,
+        "bound": 5
+      }
+    },
+    "unique_upcoming_fixture_revisions": 13,
+    "fixture_revisions_present_in_multiple_groups": 0,
+    "all_upcoming_fixtures_scoreless_in_pregame_read": true,
+    "natural_tick_public_requests": 22,
+    "body_and_receipt_documents_reverified": 39,
+    "next_idle_tick_made_zero_requests": true,
+    "closed_game_replay": {
+      "observed_at_utc": "2026-12-03T01:04:15.015175Z",
+      "real_originals": 24,
+      "original_bytes": 6286347,
+      "public_requests_during_replay": 0,
+      "pre_read_no_scores": 10,
+      "ordinary_read_final": 10,
+      "csv_final_rows": 10,
+      "ordinary_forecast_and_decision_unchanged": true,
+      "all_finals_equal_previously_independent_result": true
+    },
+    "all_sports_historical_reference_cohort": {
+      "start_inclusive_utc": "2026-12-01T20:52:00Z",
+      "end_exclusive_utc": "2026-12-02T20:52:00Z",
+      "final": 100,
+      "no_verified_final": 15,
+      "cancelled": 1
+    },
+    "first_upcoming_natural_final_checks": [
+      {
+        "league": "Premier League",
+        "home": "Tottenham Hotspur FC",
+        "away": "Fulham FC",
+        "kickoff_utc": "2026-12-03T20:00:00Z",
+        "observed_at_utc": "2026-12-03T00:51:14.764602Z",
+        "fixture_binding": "bound",
+        "score_state": "not_started",
+        "score_verified": false,
+        "next_scheduled_check_utc": "2026-12-03T21:45:00Z"
+      },
+      {
+        "league": "La Liga",
+        "home": "Deportivo Alavés",
+        "away": "RCD Espanyol de Barcelona",
+        "kickoff_utc": "2026-12-04T20:00:00Z",
+        "observed_at_utc": "2026-12-03T00:51:14.770483Z",
+        "fixture_binding": "bound",
+        "score_state": "not_started",
+        "score_verified": false,
+        "next_scheduled_check_utc": "2026-12-04T21:45:00Z"
+      }
+    ]
+  },
+  "nba_settlement_and_forward_window": {
+    "previous_release": "63ceddf8a56f0424a33c615e8e979e04fa2ec7cf",
+    "activated_release": "94a046f45a1a13b8934146c9736f137a49f9cf14",
+    "activated_utc": "2026-12-03T01:06:04.667495Z",
+    "manual_business_starts": 0,
+    "read_only_preflight": {
+      "read_only": true,
+      "state": "ready",
+      "tables_verified": 13,
+      "indexes_verified": 3,
+      "existing_account_bound": true
+    },
+    "previous_24h": {
+      "from_utc": "2026-12-02T00:50:00Z",
+      "until_utc": "2026-12-03T00:50:00Z",
+      "exit_zero": 1349,
+      "exit_failure": 91,
+      "distinct_failed_fixture_windows": {
+        "forward": 13,
+        "closing": 8
+      }
+    },
+    "same_input_replay": {
+      "fixture": "Knicks at Bulls",
+      "kickoff_utc": "2026-12-02T01:00:00Z",
+      "existing_rating_observed_utc": "2026-12-02T00:58:02.020491Z",
+      "rating_sha256": "85dc818e61d39112ad763331ccc7b8d8aea1332cde9652397ddd5a5c62005fdc",
+      "same_retained_pregame_inputs": true,
+      "public_requests": 0,
+      "independent_production_runs": 0,
+      "traces": [
+        {
+          "release": "63ceddf8a56f0424a33c615e8e979e04fa2ec7cf",
+          "observations": [
+            {
+              "observed_utc": "2026-12-02T00:58:46.527110Z",
+              "state": "AttributeError",
+              "attribute": "VARIANT_NAMES"
+            },
+            {
+              "observed_utc": "2026-12-02T00:59:46.608687Z",
+              "state": "AttributeError",
+              "attribute": "VARIANT_NAMES"
+            }
+          ]
+        },
+        {
+          "release": "94a046f45a1a13b8934146c9736f137a49f9cf14",
+          "observations": [
+            {
+              "observed_utc": "2026-12-02T00:58:46.527110Z",
+              "state": "verified",
+              "distributions": 10,
+              "matches_retained_sha256": true
+            },
+            {
+              "observed_utc": "2026-12-02T00:59:46.608687Z",
+              "state": "verified",
+              "distributions": 10,
+              "matches_retained_sha256": true
+            }
+          ]
+        }
+      ]
+    },
+    "first_repaired_forward_window": {
+      "fixture": {
+        "home": "Suns",
+        "away": "Kings",
+        "primary_model": "wp-nba-v1",
+        "shadow_model": "wp-nba-ratings-20261122-v1",
+        "kickoff_utc": "2026-12-03T02:00:00Z"
+      },
+      "from_inclusive_utc": "2026-12-03T01:30:00Z",
+      "until_exclusive_utc": "2026-12-03T01:40:00Z",
+      "observed_at_utc": "2026-12-03T01:40:20.299563Z",
+      "window_closed": true,
+      "snapshots": 10,
+      "distinct_minutes": 10,
+      "natural_completions": 10,
+      "natural_failures": 0,
+      "complete_snapshots": 0,
+      "per_snapshot": {
+        "observations": 66,
+        "distinct_markets": 33,
+        "match_winner_rows": 2,
+        "primary_and_shadow_probabilities": 66,
+        "same_window_books": 66,
+        "directly_verified_contract_rows": 2,
+        "availability_baseline_missing_rows": 66,
+        "totals_market_rows": 64,
+        "totals_market_rows_with_unverified_overtime_rule": 64
+      },
+      "observed_moneyline_asks_during_window": {
+        "home": [
+          0.76
+        ],
+        "away": [
+          0.25
+        ]
+      },
+      "snapshot_status": "research_only",
+      "formal_pregame_jobs": [
+        {
+          "stage": "t90",
+          "state": "suppressed",
+          "reason": "research_only"
+        },
+        {
+          "stage": "t30",
+          "state": "suppressed",
+          "reason": "research_only"
+        }
+      ],
+      "formal_positions": 0,
+      "rounds": [
+        {
+          "captured_utc": "2026-12-03T01:30:46.774136Z",
+          "observation_sha256": "94ae953b65a2e0a27b9a968149a7ef2d4fce055562d312dd787a2f98a8b01b00",
+          "completed_utc": "2026-12-03T01:30:50.096256Z",
+          "settlement_status": "complete"
+        },
+        {
+          "captured_utc": "2026-12-03T01:31:47.829499Z",
+          "observation_sha256": "65c45827c1f584191bba4d343ef94430ecf5b43d96426460302c8a1f037c2672",
+          "completed_utc": "2026-12-03T01:31:50.588485Z",
+          "settlement_status": "complete"
+        },
+        {
+          "captured_utc": "2026-12-03T01:32:47.711369Z",
+          "observation_sha256": "cffcee20a1c95f9d732ef946a13305221d1c91df8ee6a9411107b06c18ec1a34",
+          "completed_utc": "2026-12-03T01:32:50.316985Z",
+          "settlement_status": "complete"
+        },
+        {
+          "captured_utc": "2026-12-03T01:33:47.199298Z",
+          "observation_sha256": "028f7b6295934b6b0c5350a0f8e5299734b25a4e438aea5a2499c21584335b04",
+          "completed_utc": "2026-12-03T01:33:49.802564Z",
+          "settlement_status": "complete"
+        },
+        {
+          "captured_utc": "2026-12-03T01:34:47.235769Z",
+          "observation_sha256": "bc5dd0179ade3f052bb4cbf54234410ced693bcd6882b834ca664231417ac8a3",
+          "completed_utc": "2026-12-03T01:34:49.526734Z",
+          "settlement_status": "complete"
+        },
+        {
+          "captured_utc": "2026-12-03T01:35:47.476503Z",
+          "observation_sha256": "cf017699272b0f521acc6bb539f365eb5d16d1056bf4eae61f372f3e6f1cdfd8",
+          "completed_utc": "2026-12-03T01:35:50.458434Z",
+          "settlement_status": "complete"
+        },
+        {
+          "captured_utc": "2026-12-03T01:36:47.119160Z",
+          "observation_sha256": "4cbd5063132a0c742b3c7f587420c04b300e66e9a0b7fe5574fe07a4581652ed",
+          "completed_utc": "2026-12-03T01:36:50.836501Z",
+          "settlement_status": "complete"
+        },
+        {
+          "captured_utc": "2026-12-03T01:37:47.843721Z",
+          "observation_sha256": "21da870d2ba7426b5b57e1843f834b1214e0bff62ed8e7bc52af4c02e06c99c6",
+          "completed_utc": "2026-12-03T01:37:50.194386Z",
+          "settlement_status": "complete"
+        },
+        {
+          "captured_utc": "2026-12-03T01:38:47.167679Z",
+          "observation_sha256": "98977040f525bfdab363f83ccada23a16c8526add7c4afe71274bce7bd1daacf",
+          "completed_utc": "2026-12-03T01:38:49.206972Z",
+          "settlement_status": "complete"
+        },
+        {
+          "captured_utc": "2026-12-03T01:39:48.033969Z",
+          "observation_sha256": "13c7d5fde11f362dea713604fe7a317ea067aaa9a4d7fe57077c1df9c0d6a1f3",
+          "completed_utc": "2026-12-03T01:39:50.324002Z",
+          "settlement_status": "complete"
+        }
+      ]
+    }
+  },
+  "ncaa_zero_stake_focus": {
+    "source_commit": "7df06a71b8bff2d6846bb916b46619b801e298d9",
+    "installed_utc": "2026-12-03T01:32:14Z",
+    "prior_24h_natural_rounds": 144,
+    "prior_24h_distinct_college_games_queued": {
+      "cbb": 0,
+      "cwbb": 0
+    },
+    "same_database_comparison": {
+      "observed_utc": "2026-12-03T01:26:00.570763Z",
+      "previous_reader": {
+        "nba": 4
+      },
+      "candidate_reader": {
+        "nba": 4,
+        "cbb": 24,
+        "cwbb": 44
+      },
+      "read_only": true,
+      "public_requests": 0
+    },
+    "natural_round": {
+      "scheduled_utc": "2026-12-03T01:38:00Z",
+      "service_finished_utc": "2026-12-03T01:38:29.172914Z",
+      "service_state": "success",
+      "from_natural_timer": true,
+      "distinct_invocations": 1,
+      "manual_publications": 0,
+      "stages": [
+        {
+          "stage": "current_model_inputs",
+          "at_utc": "2026-12-03T01:38:21.363069Z",
+          "men": 23,
+          "women": 44
+        },
+        {
+          "stage": "independently_matched",
+          "at_utc": "2026-12-03T01:38:23.421153Z",
+          "men": 23,
+          "women": 42
+        },
+        {
+          "stage": "verified_contract",
+          "at_utc": "2026-12-03T01:38:27.914291Z",
+          "men": 23,
+          "women": 0
+        },
+        {
+          "stage": "priced_direction_passed",
+          "at_utc": "2026-12-03T01:38:28.846961Z",
+          "men": 6,
+          "women": 0
+        },
+        {
+          "stage": "eligible_for_ranking",
+          "at_utc": "2026-12-03T01:38:28.847399Z",
+          "men": 4,
+          "women": 0
+        }
+      ],
+      "combined_queued_at_utc": "2026-12-03T01:38:28.909421Z",
+      "combined_queue_state": "queued",
+      "combined_queue_items": 4,
+      "source_errors": 0
+    },
+    "historical_quotes": {
+      "unit": "Price and probability are fractions of one. Stakes are denominated in CNY.",
+      "pricing_rule": "Break-even probability = best ask + fee rate × best ask × (1 − best ask).",
+      "validity": "Each quote expired at its recorded UTC deadline. These values describe the observed scan.",
+      "zero_stake_directions": [
+        {
+          "away": "Alabama Crimson Tide",
+          "home": "Miami Hurricanes",
+          "tipoff_utc": "2026-12-03T02:15:00Z",
+          "direction_to_win": "Alabama Crimson Tide",
+          "stake_cny": 0,
+          "quote_observed_utc": "2026-12-03T01:38:27.065000Z",
+          "quote_valid_until_utc": "2026-12-03T01:40:27.065000Z",
+          "historical_best_ask": "0.33",
+          "fee_rate": "0.05",
+          "model_win_probability": "0.46319630869026374",
+          "fee_inclusive_break_even_probability": "0.341055",
+          "player_news_evidence": "unverified"
+        },
+        {
+          "away": "Montana Grizzlies",
+          "home": "Northern Arizona Lumberjacks",
+          "tipoff_utc": "2026-12-04T01:00:00Z",
+          "direction_to_win": "Montana Grizzlies",
+          "stake_cny": 0,
+          "quote_observed_utc": "2026-12-03T01:36:42.743000Z",
+          "quote_valid_until_utc": "2026-12-03T01:38:42.743000Z",
+          "historical_best_ask": "0.46",
+          "fee_rate": "0.05",
+          "model_win_probability": "0.5653627659235876",
+          "fee_inclusive_break_even_probability": "0.47242",
+          "player_news_evidence": "unverified"
+        },
+        {
+          "away": "Washington State Cougars",
+          "home": "Southern Illinois Salukis",
+          "tipoff_utc": "2026-12-04T01:00:00Z",
+          "direction_to_win": "Southern Illinois Salukis",
+          "stake_cny": 0,
+          "quote_observed_utc": "2026-12-03T01:38:28.196000Z",
+          "quote_valid_until_utc": "2026-12-03T01:40:28.196000Z",
+          "historical_best_ask": "0.51",
+          "fee_rate": "0.05",
+          "model_win_probability": "0.5871495070145555",
+          "fee_inclusive_break_even_probability": "0.522495",
+          "player_news_evidence": "unverified"
+        },
+        {
+          "away": "California Golden Bears",
+          "home": "Utah Utes",
+          "tipoff_utc": "2026-12-03T02:00:00Z",
+          "direction_to_win": "California Golden Bears",
+          "stake_cny": 0,
+          "quote_observed_utc": "2026-12-03T01:38:22.245000Z",
+          "quote_valid_until_utc": "2026-12-03T01:40:22.245000Z",
+          "historical_best_ask": "0.52",
+          "fee_rate": "0.05",
+          "model_win_probability": "0.6322687925674393",
+          "fee_inclusive_break_even_probability": "0.53248",
+          "player_news_evidence": "unverified"
+        }
+      ]
+    },
+    "same_round_book_samples": {
+      "quote_read_from_utc": "2026-12-03T01:38:27.914291Z",
+      "quote_read_until_utc": "2026-12-03T01:38:28.846961Z",
+      "retained_responses": 1,
+      "batch_lengths": [
+        54
+      ],
+      "cases": [
+        {
+          "home": "Utah Utes",
+          "away": "California Golden Bears",
+          "book_received_utc": "2026-12-03T01:38:28.369601Z",
+          "book_sha256": "b1789794c74eb32289f42ebd45650616365199318bf6f4272ff0ebd8bd1f571d",
+          "sides": [
+            {
+              "side": "home",
+              "model_probability": 0.3677312074325607,
+              "historical_best_ask": 0.49,
+              "quote_observed_utc": "2026-12-03T01:38:22.245000Z",
+              "fee_rate": 0.05,
+              "fee_inclusive_break_even_probability": 0.502495,
+              "price_gate": "model_below_market"
+            },
+            {
+              "side": "away",
+              "model_probability": 0.6322687925674393,
+              "historical_best_ask": 0.52,
+              "quote_observed_utc": "2026-12-03T01:38:22.245000Z",
+              "fee_rate": 0.05,
+              "fee_inclusive_break_even_probability": 0.53248,
+              "price_gate": "passes_price_checks"
+            }
+          ]
+        },
+        {
+          "home": "Wyoming Cowboys",
+          "away": "Austin Peay Governors",
+          "book_received_utc": "2026-12-03T01:38:28.369601Z",
+          "book_sha256": "b1789794c74eb32289f42ebd45650616365199318bf6f4272ff0ebd8bd1f571d",
+          "sides": [
+            {
+              "side": "home",
+              "model_probability": 0.6295711048022467,
+              "historical_best_ask": 0.9,
+              "quote_observed_utc": "2026-12-03T01:38:27.191000Z",
+              "fee_rate": 0.05,
+              "fee_inclusive_break_even_probability": 0.9045,
+              "price_gate": "model_below_market"
+            },
+            {
+              "side": "away",
+              "model_probability": 0.37042889519775335,
+              "historical_best_ask": 0.11,
+              "quote_observed_utc": "2026-12-03T01:38:27.191000Z",
+              "fee_rate": 0.05,
+              "fee_inclusive_break_even_probability": 0.114895,
+              "price_gate": "model_market_gap_above_cap"
+            }
+          ]
+        }
+      ]
+    },
+    "womens_contract_evidence": {
+      "independently_matched": 42,
+      "verified_in_natural_round": 0,
+      "archive_comparison_hours": 36,
+      "cases": [
+        {
+          "home": "Oregon Ducks",
+          "away": "Southern Jaguars",
+          "tipoff_utc": "2026-12-03T02:00:00Z",
+          "metadata_observed_utc": "2026-12-03T01:30:10.433787Z",
+          "registered_home_probability": 0.8198155046934594,
+          "body_sha256": "045526ef5f44ce7d2d22eb4d390f703fc12503e14048c88b1b044418f17d4713",
+          "receipt_sha256": "f697d1ed7acbec68591f3b592b1b845234714f389751bdcd0a8b6a7d877ddb86",
+          "exact_primary_market": true,
+          "active": true,
+          "closed": false,
+          "accepting_orders": true,
+          "winner_side_clauses": 0,
+          "registered_winner_mapping_verified": false,
+          "overtime_scope": "overtime_unverified",
+          "contains_split_on_no_result": true,
+          "registered_contract_accepted": false
+        },
+        {
+          "home": "Portland Pilots",
+          "away": "South Carolina State Bulldogs",
+          "tipoff_utc": "2026-12-03T02:00:00Z",
+          "metadata_observed_utc": "2026-12-03T01:30:10.445977Z",
+          "registered_home_probability": 0.8896783093862157,
+          "body_sha256": "050803201bd1f9029fa19add8bf0811f74b411901a0abd4945b6c06093870734",
+          "receipt_sha256": "f3136e0df6650807d2ab5771fa0fb881808129ba592db1da8d83e1876185ecc8",
+          "exact_primary_market": true,
+          "active": true,
+          "closed": false,
+          "accepting_orders": true,
+          "winner_side_clauses": 0,
+          "registered_winner_mapping_verified": false,
+          "overtime_scope": "overtime_unverified",
+          "contains_split_on_no_result": true,
+          "registered_contract_accepted": false
+        },
+        {
+          "home": "New Mexico Lobos",
+          "away": "Loyola Marymount Lions",
+          "tipoff_utc": "2026-12-03T02:00:00Z",
+          "metadata_observed_utc": "2026-12-03T01:30:10.516646Z",
+          "registered_home_probability": 0.44183425579536556,
+          "body_sha256": "c7fd86e05d4812c6becb4c2179b855cca81c2fac1029fdabe2c3a8bf2e437893",
+          "receipt_sha256": "b48dea4225f6beaa952caadf97139ba1041cd4340eb958b358141abc6e15a5f4",
+          "exact_primary_market": true,
+          "active": true,
+          "closed": false,
+          "accepting_orders": true,
+          "winner_side_clauses": 0,
+          "registered_winner_mapping_verified": false,
+          "overtime_scope": "overtime_unverified",
+          "contains_split_on_no_result": true,
+          "registered_contract_accepted": false
+        },
+        {
+          "home": "San Diego Toreros",
+          "away": "Fresno State Bulldogs",
+          "tipoff_utc": "2026-12-03T02:00:00Z",
+          "metadata_observed_utc": "2026-12-03T01:30:10.533922Z",
+          "registered_home_probability": 0.4323742597705411,
+          "body_sha256": "c95964911557d0e1c150afb0aa485298147788e4f44b2579e6f9e529b2fc3ce9",
+          "receipt_sha256": "b87329531e7775c24f062ecf6251eafe52f7c72aa9e85b6c2fd4b2fbf43c3bd4",
+          "exact_primary_market": true,
+          "active": true,
+          "closed": false,
+          "accepting_orders": true,
+          "winner_side_clauses": 0,
+          "registered_winner_mapping_verified": false,
+          "overtime_scope": "overtime_unverified",
+          "contains_split_on_no_result": true,
+          "registered_contract_accepted": false
+        }
+      ],
+      "limitation": "The retained pre-scan contract metadata explains the four sampled rejections. Contemporaneous contract responses for all 42 matches were unavailable in this evidence set.",
+      "exact_archived_contracts_replayed": 4
+    },
+    "combined_delivery": {
+      "items": 4,
+      "normal_submission_attempts": 1,
+      "submitted_at_utc": "2026-12-03T01:38:42.313306Z",
+      "remote_response_at_utc": "2026-12-03T01:39:04.169080Z",
+      "remote_status": "hc_remote_unconfirmed",
+      "job_state": "unknown",
+      "platform_receipt_observed": false,
+      "platform_confirmed_at_utc": null,
+      "resends": 0,
+      "per_quote_validity_seconds": 120,
+      "all_four_quotes_valid_at_submission": true,
+      "least_remaining_quote_validity_seconds": "0.429694",
+      "least_remaining_quote_direction": "Montana Grizzlies",
+      "platform_deadline_rule": "The earlier of kickoff and ten minutes after the earliest reference quote in the combined message.",
+      "platform_receipt_deadline_utc": "2026-12-03T01:46:42.743000Z",
+      "final_scheduled_attempt_check": {
+        "checked_utc": "2026-12-03T01:52:02.273844Z",
+        "readback_observed_utc": "2026-12-03T01:52:37.953354Z",
+        "same_existing_attempt": true,
+        "method": "Scheduled read-only receipt check",
+        "job_state": "unknown",
+        "attempt_state": "unknown",
+        "platform_confirmed_at_utc": null,
+        "has_platform_receipt": false,
+        "diagnostic_status": "remote_unconfirmed",
+        "diagnostic_utc": "2026-12-03T01:39:04.169080Z"
+      }
+    },
+    "second_natural_round": {
+      "priced_at_utc": "2026-12-03T01:48:30.466557Z",
+      "men_passing_price": 6,
+      "women_passing_price": 0,
+      "ranked_at_utc": "2026-12-03T01:48:30.466834Z",
+      "men_eligible_for_ranking": 4,
+      "women_eligible_for_ranking": 0,
+      "round_completed_utc": "2026-12-03T01:48:30.483109Z",
+      "owner_focus_state": "no_focus",
+      "previously_queued_fixtures_deduplicated": 4,
+      "new_delivery_jobs": 0
+    },
+    "ordinary_per_game_readback": {
+      "observed_utc": "2026-12-03T01:50:33.966345Z",
+      "read_only": true,
+      "exit_code": 0,
+      "games": [
+        {
+          "direction_to_win": "California Golden Bears",
+          "zero_stake_watch_persisted": true,
+          "reference_quote_observed_utc": "2026-12-03T01:38:22.245000Z",
+          "reference_quote_valid_until_utc": "2026-12-03T01:40:22.245000Z",
+          "formal_paper_decision": "not_recommended",
+          "formal_paper_reason": "research_only",
+          "platform_state": "unconfirmed"
+        },
+        {
+          "direction_to_win": "Alabama Crimson Tide",
+          "zero_stake_watch_persisted": true,
+          "reference_quote_observed_utc": "2026-12-03T01:38:27.065000Z",
+          "reference_quote_valid_until_utc": "2026-12-03T01:40:27.065000Z",
+          "formal_paper_decision": "not_recommended",
+          "formal_paper_reason": "research_only",
+          "platform_state": "unconfirmed"
+        },
+        {
+          "direction_to_win": "Montana Grizzlies",
+          "zero_stake_watch_persisted": true,
+          "reference_quote_observed_utc": "2026-12-03T01:36:42.743000Z",
+          "reference_quote_valid_until_utc": "2026-12-03T01:38:42.743000Z",
+          "formal_paper_decision": "not_recommended",
+          "formal_paper_reason": "research_only",
+          "platform_state": "unconfirmed"
+        },
+        {
+          "direction_to_win": "Southern Illinois Salukis",
+          "zero_stake_watch_persisted": true,
+          "reference_quote_observed_utc": "2026-12-03T01:38:28.196000Z",
+          "reference_quote_valid_until_utc": "2026-12-03T01:40:28.196000Z",
+          "formal_paper_decision": "not_recommended",
+          "formal_paper_reason": "research_only",
+          "platform_state": "unconfirmed"
+        }
+      ]
+    }
+  },
+  "targeted_regressions": {
+    "source_commit": "7df06a71b8bff2d6846bb916b46619b801e298d9",
+    "python": "3.12.3",
+    "pytest": "9.1.1",
+    "started_utc": "2026-12-03T01:33:21.302320Z",
+    "ended_utc": "2026-12-03T01:34:06.870856Z",
+    "summary": "257 passed in 44.62s",
+    "exit_code": 0
+  },
+  "input_receipt_sha256": {
+    "natural_football_timer": "fc8ac8d36d54c3a634b02cc3eab0553940240b78ae6feb82b29783227ab76eb4",
+    "archived_football_replay": "666a21cf694012d97b66ff290274a63ab984ab91641c82b84767f1a279ccf51c",
+    "historical_reference_cohort": "ad6ec1ee2ef0e20b825b3b2ec8686d1ef5c1a9e2e0112e18213f10e415398898",
+    "first_english_live_target": "83aad5bb633adcf936de53db064333954e4abdece7c66dfea3ce1c5dc734825b",
+    "first_spanish_live_target": "138308d573b58878a5a0844fb208e6b1d3dd558af742ea251cc1e329d2dbb146",
+    "nba_before": "367ed7daf3e1d261868eb0cc20e2eab3d85cfee1828288410d45b6876aa06106",
+    "nba_activation": "1d7b0c330cb2083371086e34b03b6711ee0dbbb8fd8cd92bd51418d44233285b",
+    "nba_same_input_replay": "2dc077af89d7745a73e66983e0e480cdce037ea66ef487b445a01166fe5a0556",
+    "nba_repaired_natural_window": "6ab236fd1a4057b07231cb17f949437cc1e706028292c90f9b4fec893799f43f",
+    "ncaa_previous_coverage": "9e19e92b602728138bef25e6d41600d83a6ec8119ddb42d64226253928969827",
+    "ncaa_input_comparison": "80e29f9371be5d1fdbda3c790a2634cf471edfe8cc59beea15cb282e23ccd062",
+    "ncaa_first_stages": "604df24ce52ba61385b978fdac79a40afbde397701b448aebd28886050978486",
+    "ncaa_first_live_round": "c03a22f6881bda4121b017be30d0c6c95323fb9f11db042b81dfaedae9d356bf",
+    "installed_regressions": "bf9cea3188a466167fc7f5ec2abfab9aeff15c23ff1a1c9247b5e0470b72bbce",
+    "ncaa_ordinary_per_game_readback": "36e6bf2094ea7c32cc036b28d2337f1ceb389c3fbb4aeec72231d18717ac481c",
+    "ncaa_final_scheduled_delivery_readback": "acaed4552fa3a5ca4a393ea1f3f3097d807ff17836695377d8130212d2a9ce74"
+  }
+}
