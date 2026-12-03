@@ -36,3 +36,11 @@ python -B scripts/football_daily.py predictions --hours 24 --refresh-market
 已安装逐场查询的通知脚本可继续应用 [研究比分定时补丁](research-finals.patch)。应用前脚本摘要为 `995295bba44e7306d88358eaa8a4061e45cc9f90ae97fc79005b252f159d60e2`，应用后为 `eaf4355f820ad17a5158b3918547fa52070350b813d4bf6a9caa2690545ce220`。子进程从已验证的通知连接取得业务库与角色的逻辑名称，独立核实同一个数据库实例。
 
 将安装后的通知脚本目录加入 `PYTHONPATH`，即可从项目根目录运行 `python -m pytest -q tools/sports_paper_handoff/fixture_predictions/tests`。专项用例用合成数据检查定时器、只读查询、手动补齐和失败处理。
+
+## NCAA 零元重点的赛前概率
+
+篮球重点入口按当前赛程修订读取与逐场查询相同的登记模型预测。独立只读进程使用原业务库的逻辑名称，核实数据库对端，并按查询时刻重建可用的评级。原始首次预测继续用于研究对账。已取得合格概率的场次，男女各按开球顺序取原定的前 44 场，再用当轮 ESPN 记分板复查双方、比赛编号、中立场和开球时间。现行含加时合约、双边报价、手续费、人员依据和足篮合计前五的筛选照常执行。
+
+自然扫描的 `ncaa_focus` 日志逐步记录男女篮有可用模型、通过独立赛程核对、合约合格、数值通过和可参加排名的场数。读进程临时不可用时，原先仍在有效期的冻结预测可继续使用，此时日志显示 `current_reader_unavailable_frozen_inputs`。[篮球重点部署补丁](ncaa-focus.patch)
+
+补丁应用于通知技能的 `scripts/basketball_focus.py`。应用前 SHA-256 为 `1dd4174d02557d8f97182780e212520122fe55a58b0e0732ccfc81ef39b4200d`，应用后为 `cac67d9a32291ac6eadef41058fb4d4820fe66bb5f603cdc4b461cbdbe80a3b0`。从技能根目录执行 `git apply --check` 可核对当前版本。

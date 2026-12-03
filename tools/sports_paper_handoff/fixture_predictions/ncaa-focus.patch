@@ -1,0 +1,144 @@
+--- a/scripts/basketball_focus.py
++++ b/scripts/basketball_focus.py
+@@ -3,7 +3,10 @@
+ from __future__ import annotations
+
+ from concurrent.futures import Future, ThreadPoolExecutor
+-from datetime import timedelta
++from datetime import date, timedelta
++import json
++import subprocess
++import sys
+ from threading import Lock
+ from time import monotonic
+
+@@ -39,6 +42,59 @@
+ MIN_WORST_NET_EDGE = 0.02
+
+
++def _ncaa_counts(stage, rows):
++    counts = {league: 0 for league in college.LEAGUES}
++    for row in rows:
++        league = row.get("league_code") or row.get("info", {}).get("league")
++        if league in counts:
++            counts[league] += 1
++    print(json.dumps({"ncaa_focus": {"stage": stage, "leagues": counts}}), file=sys.stderr, flush=True)
++
++
++def _current_college_rows(connection, args, now):
++    fixtures = connection.execute("""
++        SELECT id, revision, info, kickoff FROM fixture
++        WHERE info->>'sport'='basketball' AND info->>'league'=ANY(%s) AND fixture_state='scheduled'
++          AND kickoff>%s AND kickoff<=%s AND last_seen BETWEEN %s AND %s AND missing_scans<2
++        ORDER BY kickoff, id
++        """, (list(college.LEAGUES), *args)).fetchall()
++    if not fixtures:
++        return []
++    request = {"as_of": now.isoformat(),
++               "fixtures": [[r["id"], r["revision"], r["kickoff"].isoformat()] for r in fixtures]}
++    # The sports scan and the current projection package have separate release pins.
++    # The child independently verifies the existing peer and opens a read-only transaction.
++    child = subprocess.run(
++        [sys.executable, "-I", "-B", "-m", "polymarket_alpha_lab.papersim.basketball_scan.focus_input_reader"],
++        input=json.dumps(request).encode(), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=8,
++        env={"PAL_PG_DATABASE": connection.info.dbname, "PAL_PG_ROLE": connection.info.user}, check=True,
++    )
++    result = json.loads(child.stdout)
++    if not isinstance(result, dict) or result.get("state") != "complete" or not isinstance(result.get("forecasts"), dict):
++        raise ValueError("invalid_college_projection_response")
++    selected = []
++    counts = dict.fromkeys(college.LEAGUES, 0)
++    for row in fixtures:
++        league = row["info"]["league"]
++        model = result["forecasts"].get(row["id"])
++        if (not isinstance(model, dict) or model.get("model_version") != college.VERSION
++                or model.get("revision") != row["revision"] or feed.stamp(model.get("kickoff")) != row["kickoff"]
++                or counts[league] >= COLLEGE_FIXTURES_PER_LEAGUE):
++            continue
++        observed = feed.stamp(model.get("model_observed_at"))
++        if observed is None or observed > now or observed >= row["kickoff"]:
++            continue
++        try:
++            through = date.fromisoformat(model["ratings_through"])
++            fields = {key: model[key] for key in ("official_id", "home_id", "away_id", "neutral", "home_probability",
++                                                   "model_version", "source_url")}
++        except (KeyError, TypeError, ValueError):
++            continue
++        selected.append(row | fields | {"model_observed_at": observed, "ratings_through": through})
++        counts[league] += 1
++    return selected
++
++
+ def _fixtures(connection, now, end):
+     args = (now, end, now - store.FIXTURE_FRESHNESS, now)
+     nba = connection.execute("""
+@@ -50,7 +106,19 @@
+         """, (*args, NBA_FIXTURES)).fetchall()
+     if not connection.execute("SELECT to_regclass('football_notify.college_basketball_forecast') AS ready").fetchone()["ready"]:
+         return nba
+-    college_rows = connection.execute("""
++    try:
++        college_rows = _current_college_rows(connection, args, now)
++    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
++        # Preserve the original independently eligible frozen rows if the current reader is unavailable.
++        college_rows = _frozen_college_rows(connection, args, now)
++        _ncaa_counts("current_reader_unavailable_frozen_inputs", college_rows)
++    else:
++        _ncaa_counts("current_model_inputs", college_rows)
++    return nba + college_rows
++
++
++def _frozen_college_rows(connection, args, now):
++    return connection.execute("""
+         WITH ranked AS (
+             SELECT f.id, f.revision, f.info, f.kickoff, p.official_id, p.home_id, p.away_id, p.neutral,
+                    p.home_probability, p.ratings_through, p.observed_at AS model_observed_at, p.source_url,
+@@ -67,7 +135,6 @@
+         """, (college.VERSION, list(college.LEAGUES), *args, now,
+               college.season_day(now) - timedelta(days=3), college.season_day(now) - timedelta(days=2),
+               COLLEGE_FIXTURES_PER_LEAGUE)).fetchall()
+-    return nba + college_rows
+
+
+ def _recent_boxes(clock, deadline):
+@@ -260,10 +327,10 @@
+     """Read existing fixture revisions and public books without creating a position."""
+     if now.utcoffset() is None or end.utcoffset() is None or end <= now:
+         raise ValueError("basketball focus requires an aware, future window")
++    clock = feed._clock(now)
+     rows = _fixtures(connection, now, min(end, now + timedelta(hours=24)))
+     if not rows:
+         return []
+-    clock = feed._clock(now)
+     deadline = monotonic() + PUBLIC_SECONDS
+     college_days = {(row["info"]["league"], college.season_day(row["kickoff"])) for row in rows if "official_id" in row}
+     board_keys = sorted(college_days | {(league, day - timedelta(days=1)) for league, day in college_days})
+@@ -279,15 +346,19 @@
+         for row in rows:
+             if "official_id" in row:
+                 if _college_fixture(row, slates):
++                    slate = slates[(row["info"]["league"], college.season_day(row["kickoff"]))]
++                    row = row | {"source_url": slate[row["official_id"]][1]["url"]}
+                     work.append((row, None, pool.submit(_college_market, row, clock, deadline)))
+             elif (verified := nba_requests[row["id"]].result()) is not None:
+                 pair, player_contexts[row["id"]] = verified
+                 work.append((row, pair, pool.submit(_nba_markets, row, pair, clock, deadline)))
++        _ncaa_counts("independently_matched", (row for row, pair, job in work if pair is None))
+         selected = []
+         for row, pair, job in work:
+             contracts = job.result()
+             if contracts:
+                 selected.extend((row, pair, market) for market in (contracts if pair else (contracts,)))
++        _ncaa_counts("verified_contract", (row for row, pair, market in selected if pair is None))
+         if not selected:
+             return []
+         # Match direct metadata to the originating event for NBA. NCAA already uses the direct slug endpoint.
+@@ -308,4 +379,7 @@
+         observation = _evaluate(row, pair, market, books, clock(), player_contexts.get(row["id"]))
+         if observation:
+             observations.append(observation)
+-    return _preferred_by_fixture(observations, clock())
++    _ncaa_counts("priced_direction_passed", observations)
++    preferred = _preferred_by_fixture(observations, clock())
++    _ncaa_counts("eligible_for_ranking", preferred)
++    return preferred
