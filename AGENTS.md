@@ -84,3 +84,5 @@ Avoid using website scraping as a primary data path unless a needed field is una
 
 云端审计方只读，不改项目代码。每轮审核的文档发布在 `handoff/` 开头的保留分支上，这些分支不删除、不强推。
 审核包里提交给 owner 的决定项默认按审计方的推荐执行；owner 另有答复时以 owner 的答复为准。
+
+共享历史原件由中心库保管方负责备份与恢复验证。取得正式库全量跨故障域恢复回执、并核对数据和定义摘要之前，暂停删除其本地历史副本。

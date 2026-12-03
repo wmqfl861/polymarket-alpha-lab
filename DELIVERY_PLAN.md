@@ -5437,3 +5437,5 @@ GitHub 于 04:12:44 UTC 启用规则集 `28447768`。04:14:35 UTC 逐分支核�
 审核提交为 `3b9ead10`，裁决包保留在 `handoff/claude-full-review-2026-12-03` 的 `ac92e047`。F1 的两项驱动依赖回到受管边界。F2、F3 增加采集方自己的拒绝与按摘要恢复记录。F6 逐场、逐阶段隔离篮球结算异常。F7 按前驱回执及清单校验历史增量。F8 已加入库定义指纹、安装账和恢复清单，正式中心库取得全量跨故障域恢复回执前暂停下一轮历史副本清理。F11 在已有研究服务前检查数据库，失败输出独立原因码。[来源暂停操作](docs/operators/operating-football-calendar.md) · [归档保管及还原](docs/paper-sim/design/shared-history/storage.md)
 
 F4 的低进球风险敏感性以 `e4e075b1` 推送 main 的登记为准。F5 的累计表分别报告仓库内队列和人民币层。F9 的 25 秒传输余量按 `3a6b537b` 登记；F10 的工具回归和实际调度绑定由发布核对器留据。F13 的第一代预测器与参数优先顺序已登记为激活前核验项，备线保持冻结。[风险分析登记](docs/paper-sim/research/review-20261203/opt18-risk-registration.md) · [准入、周评和 V1 限制](docs/operators/strategy-review-controls.md)
+
+2026-12-03 11:29 UTC 读回 F8 根规则成稿的 owner 答复“同意按此原文追加”。这是答复的读回时刻。经确认的两句话已原样追加至根目录 AGENTS.md。F12 新迁移 `08a2fa5b` 在两个 B1 报表分别增加半额兑付分项；两笔模拟结算合计毛盈亏 +0.500、费用 0.220、净盈亏 +0.280。
