@@ -15,7 +15,7 @@ from ..basketball_study.public_data import utc_iso
 from ..sports_focus_archive import Originals
 from ..sports_paper_portfolio_store import StoreError
 from ..sports_settlement import college, college_forward
-from ..store_psycopg import connect_managed
+from ..store_psycopg import connect_managed, driver_error_type, is_native_connection
 from .prediction_report import _instant
 
 
@@ -27,15 +27,13 @@ def _issue(errors, key, reason):
 
 
 def _registered_caller(connection):
-    from psycopg import Connection, Error
-
-    if not isinstance(connection, Connection):
+    if not is_native_connection(connection):
         return False
     try:
         identity = connection.execute("SELECT current_database() AS database, current_user AS role").fetchone()
         with connection.transaction():
             sports_paper_peer.verify(connection, sports_paper_peer.registered_postmaster(), **identity)
-    except (StoreError, Error, OSError, ValueError, KeyError):
+    except (StoreError, driver_error_type(), OSError, ValueError, KeyError):
         return False
     return True
 
@@ -185,8 +183,6 @@ def scores(originals, fixtures, now, registered=None, errors=None):
 
 
 def retained(connection, fixtures, now, registered, errors=None):
-    from psycopg import Error
-
     checked = {}
     for key, row in fixtures.items():
         first, last = _instant(row.get("first_seen")), _instant(row.get("last_seen"))
@@ -210,7 +206,7 @@ def retained(connection, fixtures, now, registered, errors=None):
             study.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
             study.execute("SET LOCAL statement_timeout='2s'")
             return scores(Originals(study), checked, now, registered, errors)
-    except (Error, OSError, ValueError, TypeError, KeyError) as exc:
+    except (driver_error_type(), OSError, ValueError, TypeError, KeyError) as exc:
         category = (
             "archive_invalid"
             if isinstance(exc, (KeyError, TypeError, json.JSONDecodeError))

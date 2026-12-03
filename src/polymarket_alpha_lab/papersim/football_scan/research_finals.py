@@ -16,6 +16,7 @@ from ...public_http import PublicBodyError, read_public_body
 from ...team_research_agent_types import strict_json
 from ..adapters.polymarket import _NoRedirect
 from ..sports_paper_portfolio_store import db_now, jsonb
+from ..store_psycopg import lock_not_available_type
 from . import espn_research_evidence as ev
 
 PREFIX = "sports/research-fixture-result/ongoing-v1/"
@@ -266,15 +267,13 @@ def _verify_binding(conn, row, binding):
 
 
 def _current(conn, row, *, pregame):
-    from psycopg.errors import LockNotAvailable
-
     try:
         live = conn.execute(
             """SELECT id,revision,kickoff,fixture_state,info,first_seen FROM football_notify.fixture
                WHERE id=%s FOR SHARE NOWAIT""",
             (row["id"],),
         ).fetchone()
-    except LockNotAvailable:
+    except lock_not_available_type():
         raise BadSource("fixture_busy") from None
     ev.require(
         live is not None

@@ -4857,6 +4857,20 @@ def driver_error_type():
     return Error
 
 
+def is_native_connection(connection) -> bool:
+    """Identify a caller-supplied connection before verifying its registered peer."""
+    from psycopg import Connection
+
+    return isinstance(connection, Connection)
+
+
+def lock_not_available_type():
+    """Classify a NOWAIT conflict without treating other database errors as contention."""
+    from psycopg.errors import LockNotAvailable
+
+    return LockNotAvailable
+
+
 def optional_driver_errors() -> tuple[type[Exception], ...]:
     """Exception types raised by the native driver, if it is installed."""
     try:
