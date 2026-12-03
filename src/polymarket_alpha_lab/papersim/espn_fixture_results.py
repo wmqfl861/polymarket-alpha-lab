@@ -12,6 +12,7 @@ from .football_scan.espn_research_evidence import (
     WIRE_PREFIX,
     bind_event,
     read_wire,
+    stored_team_identity_matches,
     verify_observations,
 )
 from .football_scan.research_finals import MAX_BYTES, PREFIX
@@ -175,15 +176,29 @@ def _pair(row, pre, final, wires, now):
         return conflict
     try:
         identity = bind_event(
-            row, _observation(pre, wires, "scoreboard", row), _observation(pre, wires, "summary", row)
+            row,
+            _observation(pre, wires, "scoreboard", row),
+            _observation(pre, wires, "summary", row),
+            identity_as_of=min(pa, pb),
         )
         if any(
-            identity[k] != pre[k]
-            for k in ("espn_league", "espn_league_id", "official_event_id", "home_id", "away_id")
+            identity.get(k) != pre.get(k)
+            for k in (
+                "espn_league",
+                "espn_league_id",
+                "official_event_id",
+                "home_id",
+                "away_id",
+                "registered_team_identity",
+            )
         ):
             return conflict
         score = verify_observations(
-            row, pre, _observation(final, wires, "scoreboard", row), _observation(final, wires, "summary", row)
+            row,
+            pre,
+            _observation(final, wires, "scoreboard", row),
+            _observation(final, wires, "summary", row),
+            identity_as_of=min(pa, pb),
         )
         if score != {"home": home, "away": away}:
             return conflict
@@ -296,6 +311,7 @@ def _bound_at(doc, row, now):
         and doc.get("basis") == "espn_research_binding"
         and _identity(doc, row)
         and _espn_ids(doc, row["info"])
+        and stored_team_identity_matches(doc, row["info"], min(board, summary))
         and _hashes(doc)
     )
 

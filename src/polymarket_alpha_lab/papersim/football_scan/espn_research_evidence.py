@@ -14,6 +14,11 @@ from ..sports_paper_portfolio_store import jsonb
 LEAGUES = {"epl": ("eng.1", "700"), "lal": ("esp.1", "740")}
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/"
 WIRE_PREFIX = "sports/research-fixture-result/v1/wire/"
+# The November 29 Gamma event and ESPN schedule are retained with their original receipts in
+# docs/paper-sim/research/espn-team-identity-20261203/. This is the later receipt.
+DEPORTIVO_AVAILABLE_AT = datetime(2026, 12, 2, 16, 27, 26, 566681, tzinfo=UTC)
+DEPORTIVO_GAMMA_ID = "3284602"
+DEPORTIVO_ESPN_ID = "90"
 
 
 def require(ok, reason):
@@ -195,20 +200,70 @@ def official_id(value):
     return isinstance(value, str) and re.fullmatch(r"[1-9][0-9]{0,15}", value) is not None
 
 
-def matches_teams(info, comp):
-    """Use the same complete-name and declared alias lookup as the existing public reader."""
+def _deportivo_identity(info, side, team, identity_as_of):
+    """One independently evidenced pair of provider identities, visible only at a known pregame cutoff."""
+    if (
+        info.get("league") != "lal"
+        or not isinstance(info.get("id"), str)
+        or re.fullmatch(r"gamma:lal:[1-9][0-9]*", info["id"]) is None
+        or info.get(side) != "RC Deportivo A Coruña"
+        or info.get(side + "_id") != DEPORTIVO_GAMMA_ID
+        or not all(official_id(info.get(key)) for key in ("home_id", "away_id"))
+        or info["home_id"] == info["away_id"]
+        or team.get("id") != DEPORTIVO_ESPN_ID
+        or team.get("displayName") != "Deportivo"
+        or any(team.get(key) not in (None, "Deportivo") for key in ("name", "shortDisplayName"))
+        or not isinstance(identity_as_of, datetime)
+        or identity_as_of.utcoffset() is None
+    ):
+        return False
+    try:
+        return DEPORTIVO_AVAILABLE_AT <= identity_as_of < moment(info.get("kickoff"))
+    except (ValueError, TypeError):
+        return False
+
+
+def _deportivo_registration(info, side):
+    return {
+        "side": side,
+        "gamma_home_id": info["home_id"],
+        "gamma_away_id": info["away_id"],
+        "gamma_team_name": info[side],
+        "espn_team_id": DEPORTIVO_ESPN_ID,
+        "espn_team_name": "Deportivo",
+        "evidence_available_at": iso(DEPORTIVO_AVAILABLE_AT),
+    }
+
+
+def stored_team_identity_matches(binding, info, identity_as_of):
+    proof = binding.get("registered_team_identity")
+    if proof is None:
+        return True
+    side = proof.get("side") if isinstance(proof, dict) else None
+    if side not in ("home", "away"):
+        return False
+    team = {"id": binding.get(side + "_id"), "displayName": proof.get("espn_team_name")}
+    return _deportivo_identity(info, side, team, identity_as_of) and proof == _deportivo_registration(
+        info, side
+    )
+
+
+def matches_teams(info, comp, *, identity_as_of=None):
+    """Compare both independently oriented sides, including documented provider-specific identities."""
     teams = {item["homeAway"]: item["team"] for item in comp["competitors"]}
     for side in ("home", "away"):
         ours = {team_key(info.get(key)) for key in (side, side + "_alias")} - {""}
         theirs = {team_key(teams[side].get(key)) for key in ("displayName", "shortDisplayName", "name")} - {""}
         other = "home" if side == "away" else "away"
         other_keys = {team_key(info.get(key)) for key in (other, other + "_alias")} - {""}
-        if not ours & theirs or other_keys & theirs:
+        if other_keys & theirs or (
+            not ours & theirs and not _deportivo_identity(info, side, teams[side], identity_as_of)
+        ):
             return False
     return True
 
 
-def board_event(fixture, payload, binding=None):
+def board_event(fixture, payload, binding=None, *, identity_as_of=None):
     verify_fixture(fixture)
     info, kick = fixture["info"], moment(fixture["kickoff"])
     code, league_id = LEAGUES[info["league"]]
@@ -222,7 +277,7 @@ def board_event(fixture, payload, binding=None):
         elif moment(event["date"]) == kick:
             candidate = only(event["competitions"], "ambiguous_competitions")
             sides(candidate, final=False)
-            if matches_teams(info, candidate):
+            if matches_teams(info, candidate, identity_as_of=identity_as_of):
                 found.append(event)
     if not found:
         raise LookupError("scoreboard_fixture_missing")
@@ -235,7 +290,10 @@ def board_event(fixture, payload, binding=None):
         "event_or_kickoff_mismatch",
     )
     ids, _ = sides(comp, final=False)
-    require(all(official_id(i) for i in ids.values()) and matches_teams(info, comp), "team_identity_mismatch")
+    require(
+        all(official_id(i) for i in ids.values()) and matches_teams(info, comp, identity_as_of=identity_as_of),
+        "team_identity_mismatch",
+    )
     if binding is not None:
         require(all(ids[k] == binding[k + "_id"] for k in ("home", "away")), "bound_team_id_mismatch")
     return event, comp, ids
@@ -270,8 +328,8 @@ def game_state(status):
     raise ValueError("unrecognized_event_state")
 
 
-def bind_event(fixture, board_payload, summary_payload):
-    event, board_comp, ids = board_event(fixture, board_payload)
+def bind_event(fixture, board_payload, summary_payload, *, identity_as_of=None):
+    event, board_comp, ids = board_event(fixture, board_payload, identity_as_of=identity_as_of)
     event_id = event["id"]
     competition(event, event_id, moment(fixture["kickoff"]))
     summary_comp = _summary_comp(fixture, event_id, summary_payload)
@@ -283,21 +341,29 @@ def bind_event(fixture, board_payload, summary_payload):
         "event_not_scheduled",
     )
     require(
-        ids == sides(summary_comp, final=False)[0] and matches_teams(fixture["info"], summary_comp),
+        ids == sides(summary_comp, final=False)[0]
+        and matches_teams(fixture["info"], summary_comp, identity_as_of=identity_as_of),
         "pregame_team_id_or_name_mismatch",
     )
     code, league_id = LEAGUES[fixture["info"]["league"]]
-    return {
+    identity = {
         "official_event_id": event_id,
         "espn_league": code,
         "espn_league_id": league_id,
         "home_id": ids["home"],
         "away_id": ids["away"],
     }
+    # Exact names and declared aliases preserve the existing binding format. Record the additional
+    # Gamma identity whenever one of the two ESPN originals actually needed the registered mapping.
+    info = fixture["info"]
+    if not all(matches_teams(info, comp) for comp in (board_comp, summary_comp)):
+        side = "home" if ids["home"] == DEPORTIVO_ESPN_ID else "away"
+        identity["registered_team_identity"] = _deportivo_registration(info, side)
+    return identity
 
 
-def verify_observations(fixture, binding, board_payload, summary_payload):
-    event, comp, ids = board_event(fixture, board_payload, binding)
+def verify_observations(fixture, binding, board_payload, summary_payload, *, identity_as_of=None):
+    event, comp, ids = board_event(fixture, board_payload, binding, identity_as_of=identity_as_of)
     code, league_id = LEAGUES[fixture["info"]["league"]]
     require((binding["espn_league"], binding["espn_league_id"]) == (code, league_id), "bound_league_mismatch")
     require(
@@ -320,7 +386,8 @@ def verify_observations(fixture, binding, board_payload, summary_payload):
     board_ids, board_scores = sides(comp, final=True)
     summary_ids, summary_scores = sides(summary, final=True)
     require(
-        ids == board_ids == summary_ids and matches_teams(fixture["info"], summary),
+        ids == board_ids == summary_ids
+        and matches_teams(fixture["info"], summary, identity_as_of=identity_as_of),
         "final_team_identity_conflict",
     )
     require(board_scores == summary_scores, "final_scores_conflict")

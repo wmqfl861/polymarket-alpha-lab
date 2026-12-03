@@ -237,7 +237,7 @@ def _verify_binding(conn, row, binding):
         and all(binding.get(k) == v for k, v in _id(row).items()),
         "pregame_binding_identity_or_clock",
     )
-    payloads = []
+    payloads, observed_at = [], []
     for route, url in (("scoreboard", _url(row)), ("summary", _url(row, binding["official_event_id"]))):
         raw_sha, receipt_sha = binding[route + "_sha256"], binding[route + "_receipt_sha256"]
         raw = ev.read_wire(ev.saved_value(conn, ev.WIRE_PREFIX + raw_sha), max_bytes=MAX_BYTES)
@@ -254,8 +254,15 @@ def _verify_binding(conn, row, binding):
             "pregame_wire_mismatch",
         )
         payloads.append(json.loads(raw))
-    inferred = ev.bind_event(row, *payloads)
-    ev.require(all(binding[k] == v for k, v in inferred.items()), "stored_pregame_ids_differ")
+        observed_at.append(received)
+    identity_as_of = min(observed_at)
+    inferred = ev.bind_event(row, *payloads, identity_as_of=identity_as_of)
+    ev.require(
+        all(binding.get(k) == v for k, v in inferred.items())
+        and binding.get("registered_team_identity") == inferred.get("registered_team_identity"),
+        "stored_pregame_ids_differ",
+    )
+    return identity_as_of
 
 
 def _current(conn, row, *, pregame):
@@ -277,7 +284,18 @@ def _current(conn, row, *, pregame):
         and live["fixture_state"] in ({"scheduled"} if pregame else {"scheduled", "started"})
         and all(
             live["info"].get(k) == row["info"].get(k)
-            for k in ("id", "kickoff", "league", "home", "away", "home_alias", "away_alias", "sport")
+            for k in (
+                "id",
+                "kickoff",
+                "league",
+                "home",
+                "away",
+                "home_id",
+                "away_id",
+                "home_alias",
+                "away_alias",
+                "sport",
+            )
         ),
         "fixture_changed_during_collection",
     )
@@ -293,10 +311,11 @@ def _process(conn, row, batch, clock, evidence):
     ev.verify_fixture(row)
     board = batch.observe(_url(row))
     evidence.update(board.fields("scoreboard"))
+    identity_as_of = board.received
     if binding:
         with conn.transaction():
-            _verify_binding(conn, row, binding)
-    event, comp, _ = ev.board_event(row, board.payload, binding)
+            identity_as_of = _verify_binding(conn, row, binding)
+    event, comp, _ = ev.board_event(row, board.payload, binding, identity_as_of=identity_as_of)
     state = ev.game_state(event["status"])
     ev.require(state == ev.game_state(comp["status"]), "scoreboard_state_conflict")
     if state not in ({"final"} if binding else {"scheduled"}):
@@ -325,7 +344,8 @@ def _process(conn, row, batch, clock, evidence):
             if not (row["first_seen"] <= min(board.requested, summary.requested) and recorded < kickoff):
                 _status(conn, row, "no_binding", "no_pregame_binding", clock)
                 return "no_binding"
-            identity = ev.bind_event(row, board.payload, summary.payload)
+            identity_as_of = min(board.received, summary.received)
+            identity = ev.bind_event(row, board.payload, summary.payload, identity_as_of=identity_as_of)
             # Require one operating event for this provider fixture in this competition/time slot.
             peers = conn.execute(
                 """SELECT id,revision,kickoff,info FROM football_notify.fixture
@@ -333,7 +353,9 @@ def _process(conn, row, batch, clock, evidence):
                      AND first_seen<=%s AND fixture_state='scheduled'""",
                 (kickoff, row["info"]["league"], recorded),
             )
-            matching = [p["id"] for p in peers if ev.matches_teams(p["info"], comp)]
+            matching = [
+                p["id"] for p in peers if ev.matches_teams(p["info"], comp, identity_as_of=identity_as_of)
+            ]
             ev.require(matching == [row["id"]], "ambiguous_operating_fixture")
             value = (
                 _id(row)
@@ -355,7 +377,9 @@ def _process(conn, row, batch, clock, evidence):
             )
             return "bound"
         ev.require(kickoff < min(board.requested, summary.requested), "final_requested_before_kickoff")
-        verified = ev.verify_observations(row, binding, board.payload, summary.payload)
+        verified = ev.verify_observations(
+            row, binding, board.payload, summary.payload, identity_as_of=identity_as_of
+        )
         result = _id(row) | {
             k: binding[k] for k in ("official_event_id", "home_id", "away_id", "espn_league", "espn_league_id")
         }

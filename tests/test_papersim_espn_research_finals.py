@@ -1,10 +1,12 @@
 """Offline two-league ESPN research acquisition against disposable PostgreSQL."""
 
 import json
+import tarfile
 from copy import deepcopy
 from datetime import UTC, datetime, timedelta
 from email.message import Message
 from io import BytesIO
+from pathlib import Path
 from urllib.error import HTTPError
 
 import pytest
@@ -128,6 +130,174 @@ def run(conn, at, docs, before_fetch=None, **options):
 
 def item(conn, kind, r):
     return evidence.saved_value(conn, collector._key(kind, r))
+
+
+def test_deportivo_provider_registration_reconstructs_from_both_originals_and_receipts():
+    path = (
+        Path(__file__).resolve().parents[1]
+        / "docs/paper-sim/research/espn-team-identity-20261203/originals.tar.gz"
+    )
+    assert (
+        evidence.digest(path.read_bytes()) == "3d0bee3d4b11cc79c9383c7132e4206aeac3c96b726d07ba7ff0c3c4d78f4811"
+    )
+    hashes = {
+        "gamma-event.json": "7f62849d1bc82f371f8c0989a1361ef02d52c4b2b29839954bb243143c745f13",
+        "gamma-receipt.json": "72fbf1be5a88d2af49402598160013fa90f340fbf63b36e983463df289a22a06",
+        "espn-schedule.json": "35c80521c382e9105339f71defbb2578a281e4deb3faad3416f60600ffa83c80",
+        "espn-receipt.json": "d49d99460576b7b46fc4ef0e8c04f94f2fdf6af3ffb12b421745986b27b69338",
+    }
+    with tarfile.open(path, "r:gz") as source:
+        assert sorted(source.getnames()) == sorted(hashes)
+        wires = {key: source.extractfile(key).read() for key in hashes}
+    assert {key: evidence.digest(raw) for key, raw in wires.items()} == hashes
+    gamma = json.loads(wires["gamma-event.json"])
+    gr = json.loads(wires["gamma-receipt.json"])
+    schedule = json.loads(wires["espn-schedule.json"])
+    er = json.loads(wires["espn-receipt.json"])
+    assert gr["body_sha256"] == hashes["gamma-event.json"] and er["sha256"] == hashes["espn-schedule.json"]
+    assert gr["request"]["url"] == "https://gamma-api.polymarket.com/events/1437509"
+    assert er["url"] == evidence.ESPN + "all/teams/83/schedule?season=2026"
+    assert er["bytes"] == len(wires["espn-schedule.json"])
+    assert (
+        max(evidence.moment(receipt["received_at"]) for receipt in (gr, er)) == evidence.DEPORTIVO_AVAILABLE_AT
+    )
+    assert (gamma["id"], gamma["slug"]) == ("1437509", "lal-dep-bar-2026-11-29")
+    assert [(t["ordering"], str(t["id"]), t["name"], t["league"]) for t in gamma["teams"]] == [
+        ("home", evidence.DEPORTIVO_GAMMA_ID, "RC Deportivo A Coruña", "lal"),
+        ("away", "101042", "FC Barcelona", "lal"),
+    ]
+    (event,) = [e for e in schedule["events"] if e["id"] == "401882794"]
+    (comp,) = event["competitions"]
+    assert event["league"]["slug"] == "esp.1"
+    assert (
+        evidence.moment(event["date"]) == evidence.moment(comp["date"]) == evidence.moment(gamma["startTime"])
+    )
+    assert [
+        (t["homeAway"], t["id"], t["team"]["id"], t["team"]["displayName"]) for t in comp["competitors"]
+    ] == [
+        ("home", evidence.DEPORTIVO_ESPN_ID, evidence.DEPORTIVO_ESPN_ID, "Deportivo"),
+        ("away", "83", "83", "Barcelona"),
+    ]
+    assert (comp["venue"]["fullName"], comp["venue"]["address"]["city"]) == ("Riazor", "La Coruña")
+
+
+def deportivo_game(*, done, deportivo_side="away"):
+    fixture_row = fixture(0, "lal")
+    packets = documents([fixture_row], done=done)
+    info = fixture_row["info"]
+    info["id"] = fixture_row["id"] = "gamma:lal:90112345"
+    opponent = "home" if deportivo_side == "away" else "away"
+    info.update(
+        {
+            deportivo_side: "RC Deportivo A Coruña",
+            deportivo_side + "_id": "3284602",
+            opponent: "Real Racing Club",
+            opponent + "_id": "3284301",
+        }
+    )
+    board = packets[collector._url(fixture_row)]["events"][0]["competitions"][0]
+    summary = packets[collector._url(fixture_row, "300")]["header"]["competitions"][0]
+    for competition in (board, summary):
+        for member in competition["competitors"]:
+            team_id, name = (
+                ("90", "Deportivo") if member["homeAway"] == deportivo_side else ("87", "Racing Santander")
+            )
+            member["id"] = team_id
+            member["team"] = {"id": team_id, "displayName": name, "name": name, "shortDisplayName": name}
+    return fixture_row, packets
+
+
+@pytest.mark.parametrize("side", ["home", "away"])
+def test_deportivo_provider_identity_requires_both_source_ids_exact_names_scope_and_pregame_time(side):
+    f, packets = deportivo_game(done=False, deportivo_side=side)
+    info = f["info"]
+    board = packets[collector._url(f)]
+    summary = packets[collector._url(f, "300")]
+    competition = board["events"][0]["competitions"][0]
+    cutoff = evidence.DEPORTIVO_AVAILABLE_AT
+    assert (
+        evidence.bind_event(f, board, summary, identity_as_of=cutoff)["registered_team_identity"]["side"]
+        == side
+    )
+    for unseen in (None, cutoff - timedelta(microseconds=1), datetime(2026, 12, 2), "invalid", f["kickoff"]):
+        assert not evidence.matches_teams(info, competition, identity_as_of=unseen)
+    other = "home" if side == "away" else "away"
+    for patch in (
+        {side + "_id": None},
+        {side + "_id": "90909"},
+        {side: "Deportivo Alavés"},
+        {other + "_id": None},
+        {other + "_id": "3284602"},
+        {other: "Deportivo"},
+        {"league": "epl"},
+        {"id": "other:lal:90112345"},
+    ):
+        assert not evidence.matches_teams(info | patch, competition, identity_as_of=cutoff)
+    for patch in ({"id": "99"}, {"displayName": "Deportivo Alavés"}, {"shortDisplayName": "Alaves"}):
+        conflict = deepcopy(summary)
+        candidate = next(
+            x for x in conflict["header"]["competitions"][0]["competitors"] if x["homeAway"] == side
+        )
+        candidate["team"].update(patch)
+        if "id" in patch:
+            candidate["id"] = patch["id"]
+        with pytest.raises(ValueError):
+            evidence.bind_event(f, board, conflict, identity_as_of=cutoff)
+    duplicated = deepcopy(board)
+    duplicated["events"].append(deepcopy(board["events"][0]))
+    with pytest.raises(ValueError, match="ambiguous_scoreboard_event"):
+        evidence.bind_event(f, duplicated, summary, identity_as_of=cutoff)
+
+
+def test_deportivo_provider_identity_survives_collector_and_readback_and_checks_saved_gamma_ids(db):
+    from polymarket_alpha_lab.papersim import fixture_predictions
+
+    connect, _ = db
+    f, pre = deportivo_game(done=False)
+    _, final = deportivo_game(done=True)
+    f["first_seen"] = evidence.DEPORTIVO_AVAILABLE_AT - timedelta(days=1)
+    with connect() as conn:
+        seed(conn, f)
+        assert run(conn, BEFORE, pre)[0]["bound"] == 1
+        proof = item(conn, "binding", f)["registered_team_identity"]
+        assert (proof["side"], proof["gamma_home_id"], proof["gamma_away_id"], proof["espn_team_id"]) == (
+            "away",
+            "3284301",
+            "3284602",
+            "90",
+        )
+        pre_report = fixture_predictions.report(conn, BEFORE)["fixtures"][0]
+        assert pre_report["research_result_tracking"]["binding_state"] == "bound"
+        assert run(conn, AFTER, final)[0]["finals"] == 1
+        result = fixture_predictions.report(conn, AFTER, hours=0, past_hours=3)["fixtures"][0]["final_result"]
+        assert (result["verified"], result["home_score"], result["away_score"]) == (True, 0, 2)
+        assert fixture_predictions.report(conn, BEFORE)["fixtures"][0] == pre_report
+        conn.execute(
+            "UPDATE football_notify.fixture SET info=jsonb_set(info,'{away_id}',%s) WHERE id=%s",
+            (jsonb("123"), f["id"]),
+        )
+        assert (
+            fixture_predictions.report(conn, BEFORE)["fixtures"][0]["research_result_tracking"]["binding_state"]
+            == "conflict"
+        )
+        assert (
+            fixture_predictions.report(conn, AFTER, hours=0, past_hours=3)["fixtures"][0]["final_result"][
+                "state"
+            ]
+            == "conflict"
+        )
+
+
+def test_two_operating_fixtures_cannot_claim_the_registered_deportivo_identity(db):
+    connect, _ = db
+    f, pre = deportivo_game(done=False)
+    other = deepcopy(f)
+    other["id"] = other["info"]["id"] = "gamma:lal:90112346"
+    with connect() as conn:
+        seed(conn, f)
+        seed(conn, other)
+        report, _ = run(conn, BEFORE, pre)
+        assert report["bound"] == 0 and report["outcomes"] == {"conflict": 2}
 
 
 def test_both_leagues_share_day_boards_immutable_binding_and_paired_raw_finals(db):
