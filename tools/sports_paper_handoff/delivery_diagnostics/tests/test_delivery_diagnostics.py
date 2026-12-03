@@ -35,6 +35,7 @@ REMOTE_PINS = {
     SENDER: ("sender-remote.patch", "b5844fd5f441aaeb232d86c6275b573524f6e6072568d05086c9456a4682f0ba"),
     CALLER: ("caller-remote.patch", "15cc8838990cb7d3324f1f64e061a239b6c37a45d6e109a1b69b567018d5e049"),
 }
+TRANSPORT_MARGIN_CALLER_SHA256 = "f61e1a5b343a71c10c9be17fa611c7409887849acc3f6c7867a82db1bc2b30cb"
 
 
 def patched_bytes(source, patch_name):
@@ -56,6 +57,8 @@ def load_script(path, monkeypatch, *, with_remote=False):
     if with_remote and sha256(source).hexdigest() == after:
         source = patched_bytes(source, remote_patch)
     expected = {remote_digest} if with_remote else {after, remote_digest}
+    if path == CALLER:
+        expected.add(TRANSPORT_MARGIN_CALLER_SHA256)
     assert sha256(source).hexdigest() in expected, "the script has an unrecognized digest"
     monkeypatch.syspath_prepend(str(path.parent))
     module = ModuleType(path.stem)

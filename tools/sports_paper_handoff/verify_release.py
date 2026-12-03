@@ -34,7 +34,7 @@ PINS = {
 }
 ARCHIVED = ("tests", "fx57/tests", "fx57_deployed/tests", "fx57_retained/tests")
 BASELINE = ("fixture_predictions/tests", "focus_quote_expiry/tests/test_focus_quote_expiry.py", "delivery_diagnostics/tests")
-CANDIDATE = ("fixture_predictions/tests", "focus_quote_expiry/tests/test_transport_margin.py")
+CANDIDATE = ("fixture_predictions/tests", "focus_quote_expiry/tests/test_transport_margin.py", "delivery_diagnostics/tests")
 
 
 def digest(path):
