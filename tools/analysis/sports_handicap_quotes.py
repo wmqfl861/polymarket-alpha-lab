@@ -33,6 +33,19 @@ def registered(directory, entry):
     return json.loads(raw), receipt
 
 
+def registered_reader(directory):
+    """Verify each distinct raw response and receipt once during a single replay."""
+    verified = {}
+
+    def read(entry):
+        key = (entry["source"], entry["body_sha256"], entry["receipt_sha256"])
+        if key not in verified:
+            verified[key] = registered(directory, entry)
+        return verified[key]
+
+    return read
+
+
 def handicap(event, market, sport):
     """Identify the team giving points from both the question and its settlement clauses."""
     if sport not in {"football", "basketball"}:
@@ -97,9 +110,10 @@ def quote(raw, token, condition, received):
             "book_age_seconds": round(age.total_seconds(), 3), "within_five_minutes": age <= timedelta(minutes=5)}
 
 
-def replay(directory, *, allow_missing_books=False):
+def replay(directory, *, allow_missing_books=False, read_registered=None):
+    read = read_registered or registered_reader(directory)
     manifest = json.loads((directory / "manifest.json").read_bytes())
-    books, batch = registered(directory, manifest["books"])
+    books, batch = read(manifest["books"])
     received = common.stamp(batch["received_at"])
     by_token = {book["asset_id"]: book for book in books}
     request = batch["request"]
@@ -111,7 +125,7 @@ def replay(directory, *, allow_missing_books=False):
     used = set()
     output = []
     for entry in manifest["markets"]:
-        event, discovery = registered(directory, entry)
+        event, discovery = read(entry)
         if discovery["request"] != {"method": "GET", "body": None,
                                     "url": pm.GAMMA_EVENTS_URL + "/" + event["id"]}:
             raise ValueError("Gamma receipt does not bind the requested event")

@@ -17,9 +17,14 @@ from tools.analysis import sports_history_inventory as inventory
 class PriceConnection:
     """Reuse one TLS connection for the registered public price endpoint."""
 
-    def __init__(self, stopped):
+    def __init__(self, stopped, dispatch):
         self.stopped = stopped
+        self.dispatch = dispatch
         self.connection = HTTPSConnection(urlsplit(http.PRICES).hostname, timeout=15)
+
+    def stop(self):
+        with self.dispatch:
+            self.stopped.set()
 
     def open(self, request, timeout):
         url = urlsplit(request.full_url)
@@ -30,16 +35,14 @@ class PriceConnection:
             "GET",
         ):
             raise ValueError("Unexpected historical price endpoint")
-        if self.stopped.is_set():
-            raise InterruptedError("Collection stopped")
-        self.connection.request(
-            "GET", url.path + "?" + url.query, headers=dict(request.header_items())
-        )
+        with self.dispatch:
+            if self.stopped.is_set():
+                raise InterruptedError("Collection stopped")
+            self.connection.request(
+                "GET", url.path + "?" + url.query, headers=dict(request.header_items())
+            )
         response = self.connection.getresponse()
         response.url = request.full_url
-        # A non-200 stops all later requests before reading the rejection body.
-        if response.status != 200:
-            self.stopped.set()
         return response
 
     def close(self):
@@ -64,6 +67,7 @@ def capture_prices(root):
     )
     jobs = iter(pending)
     lock = Lock()
+    dispatch = Lock()
     stopped = Event()
     completed = 0
 
@@ -71,7 +75,7 @@ def capture_prices(root):
         nonlocal completed
         with (
             closing(inventory.connect_managed(root)) as connection,
-            closing(PriceConnection(stopped)) as opener,
+            closing(PriceConnection(stopped, dispatch)) as opener,
         ):
             while not stopped.is_set():
                 with lock:
@@ -80,7 +84,7 @@ def capture_prices(root):
                     break
                 started = http._utc_now()
                 try:
-                    http.fetch_and_archive(connection, url, opener=opener)
+                    http.fetch_and_archive(connection, url, opener=opener, on_stop=opener.stop)
                 except (
                     TimeoutError,
                     RemoteDisconnected,
@@ -99,7 +103,7 @@ def capture_prices(root):
                         return
                     raise
                 except Exception:
-                    stopped.set()
+                    opener.stop()
                     raise
                 with lock:
                     completed += 1

@@ -69,7 +69,12 @@ def main(argv=None):
     except Exception as error:
         raise SystemExit('sports_settlement_failed_' + type(error).__name__) from None
     print(json.dumps(result, ensure_ascii=False, default=str))
+    if not args.check_database and any(
+        stage.get('state') in {'failed', 'needs_retry'} or stage.get('errors') for stage in result.values()
+    ):
+        return 1
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

@@ -49,7 +49,7 @@ Summarize team readiness for long-term team-memory with `polymarket-alpha-lab te
 
 ## Project Iron Rules
 
-- Persistent project data must use only the local Supabase/Postgres instance on this host. Do not add SQLite, Redis, Mongo, SQLAlchemy, hosted database assumptions, generic database abstraction layers, or file-backed database substitutes as durable persistence.
+- Store operating snapshots, queues and paper ledgers in project-managed native PostgreSQL. Historical replays read pinned versions of archives published to the shared history database. See [database setup](database/quickstart.md) and [historical replay access](docs/paper-sim/design/shared-history/reading.md).
 - Any raw DSN from environment variables, config objects, CLI plumbing, tests, fixtures, or helper constructors must pass through `validate_local_postgres_dsn` before a connection, psycopg wrapper, or persistence adapter uses it.
 - Phase 1 is paper-only, report-only, and readonly. It must not add live trading, account authentication, wallet/private-key handling, account reads, order signing, order submission, order cancellation, order replacement, or exchange/order mutation.
 - DB-backed features in Phase 1 are local paper evidence storage and readback only. Persisted and recovered report surfaces must preserve `paper_only=True`, `report_only=True`, and `readonly=True` wherever those flags exist.

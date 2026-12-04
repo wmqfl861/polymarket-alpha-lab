@@ -282,8 +282,8 @@ def validate_batch(contracts, response, kickoff, slot):
                 continue
             if not book.book_observed_at or not since <= book.book_observed_at <= response.received_at:
                 gaps.add("book_outside_window_or_stale")
-            if (not book.best_bid or not book.best_ask or min(book.best_bid.size, book.best_ask.size) <= 0
-                    or book.best_bid.price >= book.best_ask.price):
+            bid, ask = book.executable_top
+            if bid is None or ask is None or bid.price >= ask.price:
                 gaps.add("executable_levels_missing")
     return gaps
 

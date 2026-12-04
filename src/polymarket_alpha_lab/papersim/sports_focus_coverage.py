@@ -114,9 +114,10 @@ def assess_window(kickoff, slot, received, contracts, rows, earlier=()):
             if at is None or at > received:
                 reasons.add("invalid")
                 continue
-            if not book.best_bid or not book.best_ask or book.best_bid.size <= 0 or book.best_ask.size <= 0:
+            bid, ask = book.executable_top
+            if bid is None or ask is None:
                 reasons.add("missing_edge")
-            elif book.best_bid.price >= book.best_ask.price:
+            elif bid.price >= ask.price:
                 reasons.add("invalid")
             if received - at > timedelta(minutes=5):
                 signature = quote_signature(raw)

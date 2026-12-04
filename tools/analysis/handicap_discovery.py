@@ -5,7 +5,7 @@ from polymarket_alpha_lab.papersim.adapters import polymarket as pm
 from polymarket_alpha_lab.papersim.basketball_study import public_data as common
 from polymarket_alpha_lab.papersim.football_evidence import public_data as football
 
-from .sports_handicap_quotes import handicap, registered
+from .sports_handicap_quotes import handicap
 
 
 def check_fixture_event(fixture, ref, event, *, legacy_selection=False):
@@ -99,16 +99,16 @@ def discover(fixture_rows, fixture_ids, get_event):
     return picks, coverage
 
 
-def replay_coverage(directory, manifest, snapshots):
+def replay_coverage(manifest, snapshots, read_registered):
     """Recover the selected or absent fixture lines from each registered Gamma response."""
     coverage = manifest["fixture_discovery"]
-    fixtures = {row["fixture"]["id"]: row for row in snapshots}
+    fixtures = {row.get("registered_fixture_id", row["fixture"]["id"]): row for row in snapshots}
     if not coverage or set(coverage) != set(fixtures) or len(fixtures) != len(snapshots):
         raise ValueError("discovered fixtures and registered fixture inputs differ")
     events = {}
     for detail in coverage.values():
         for ref in detail["events"]:
-            event, receipt = registered(directory, ref)
+            event, receipt = read_registered(ref)
             event_id = common.numeric_id(event.get("id"))
             url = pm.GAMMA_EVENTS_URL + "/" + event_id if event_id else None
             if (not event_id or receipt["request"] != {"url": url, "method": "GET", "body": None}

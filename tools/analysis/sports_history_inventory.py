@@ -28,12 +28,22 @@ def endpoint(url):
 def receipt_index(conn, *, cutoff=None):
     with conn.transaction():
         cursor = conn.execute(
-            "SELECT content_sha256, content FROM papersim.snapshots "
-            "WHERE kind=%s AND starts_with(source,%s) ORDER BY fetched_at,content_sha256",
-            (http.RECEIPT_KIND, http.NAMESPACE + "/receipts/"),
+            """
+            WITH observations AS MATERIALIZED (
+                SELECT content_sha256, content, fetched_at,
+                       convert_from(content,'UTF8')::jsonb AS receipt
+                  FROM papersim.snapshots WHERE kind=ANY(%s) AND starts_with(source,%s)
+            )
+            SELECT r.content_sha256, r.content,
+                   (SELECT substring(b.content FROM 1 FOR 256) FROM papersim.snapshots b
+                     WHERE b.content_sha256 = r.receipt->>'body_sha256'
+                       AND r.receipt->>'status'='200' AND NOT (r.receipt ? 'stop_reason'))
+              FROM observations r ORDER BY fetched_at,content_sha256
+            """,
+            ([http.RECEIPT_KIND, http.BODYLESS_REFUSAL_KIND], http.NAMESPACE + "/receipts/"),
         )
         receipts, rejected = {}, {}
-        for digest, data in cursor:
+        for digest, data, prefix in cursor:
             raw = bytes(data)
             if sha256(raw).hexdigest() != digest:
                 raise ValueError("Public history receipt digest mismatch")
@@ -47,7 +57,19 @@ def receipt_index(conn, *, cutoff=None):
             if rec["request"]["method"] != "GET" or rec["namespace"] != http.NAMESPACE:
                 raise ValueError("Inconsistent public history receipt")
             rec["receipt_sha256"] = digest
-            if rec["status"] != 200:
+            prefix = bytes(prefix) if prefix is not None else None
+            # For old receipts whose entire prefix is whitespace, inspect the rest before admitting work.
+            if prefix and not prefix.removeprefix(b"\xef\xbb\xbf").strip():
+                row = conn.execute("SELECT content FROM papersim.snapshots WHERE content_sha256=%s",
+                                   (rec["body_sha256"],)).fetchone()
+                if row is None or sha256(bytes(row[0])).hexdigest() != rec["body_sha256"]:
+                    raise ValueError("Public history body missing or changed")
+                prefix = bytes(row[0])
+            stop = rec.get("stop_reason") or http.response_stop(
+                rec["status"], rec["response_headers"]["content_type"], prefix
+            )
+            if stop:
+                rec["stop_reason"] = stop
                 rejected[endpoint(url)] = rec
             else:
                 receipts.setdefault(url, rec)

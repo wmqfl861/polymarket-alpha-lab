@@ -526,6 +526,13 @@ class OrderBookSnapshot:
     def best_ask(self) -> BookLevel | None:
         return self.asks[0] if self.asks else None
 
+    @property
+    def executable_top(self) -> tuple[BookLevel | None, BookLevel | None]:
+        """Best bid and ask with resting shares in the reported ladders."""
+        bid = next((level for level in self.bids if level.size > 0), None)
+        ask = next((level for level in self.asks if level.size > 0), None)
+        return bid, ask
+
 
 @dataclass(frozen=True, slots=True)
 class TokenRejection:

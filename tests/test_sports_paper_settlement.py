@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from contextlib import nullcontext
 from types import SimpleNamespace
 
 import pytest
@@ -64,6 +65,26 @@ def test_missing_key_before_native_driver_or_database(monkeypatch, capsys):
     with pytest.raises(SystemExit, match='sports_settlement_failed_ValueError'):
         ordinary.main([])
     assert capsys.readouterr().out == ''
+
+
+@pytest.mark.parametrize('stages, exit_code', [
+    (('complete', 'registered', 'idle'), 0),
+    (('another_settlement_running', 'running', 'awaiting_registration'), 0),
+    (('needs_retry', 'registered', 'complete'), 1),
+    (('failed', 'failed', 'failed'), 1),
+])
+def test_scheduled_command_propagates_stage_failures_after_printing_all_reports(monkeypatch, capsys, stages, exit_code):
+    result = {name: {'state': state} for name, state in zip(
+        ('settlement', 'basketball_observations', 'college_price_window'), stages, strict=True)}
+    monkeypatch.setenv('PAL_PAPER_ACCOUNT_KEY', 'synthetic-test')
+    monkeypatch.setattr(ordinary, 'connect_sports_paper_peer', lambda **_: nullcontext(object()))
+    monkeypatch.setattr(ordinary, 'require_existing_account', lambda *_: None)
+    monkeypatch.setattr(ordinary.service, 'settle_and_collect', lambda *_, **__: result)
+    assert ordinary.main([]) == exit_code
+    assert json.loads(capsys.readouterr().out) == result
+    result['basketball_observations']['errors'] = [{'reason_code': 'capture_write_failed'}]
+    assert ordinary.main([]) == 1
+    assert json.loads(capsys.readouterr().out) == result
 
 
 def test_driverless_entry_uses_fixed_error(tmp_path):

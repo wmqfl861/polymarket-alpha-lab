@@ -123,7 +123,7 @@ def _entry_quote(conn, position, signal):
     if (not evidence or any(evidence[k] != signal.get(k) for k in fields)
             or Decimal(evidence["best_ask_price"]) != position["price"]):
         raise ValueError("weekly position book, side or recorded ask disagrees")
-    bid, ask = parsed.best_bid, parsed.best_ask
+    bid, ask = parsed.executable_top
     mid = (bid.price + ask.price) / 2 if bid and ask and 0 < bid.price < ask.price < 1 else None
     return mid, "wire_verified_best_ask"
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from datetime import date
 from hashlib import sha256
+from http.client import HTTPException
 import json
 import re
 from urllib.error import HTTPError
@@ -14,12 +15,14 @@ from urllib.request import ProxyHandler, Request, build_opener
 from polymarket_alpha_lab.papersim import snapshots
 from polymarket_alpha_lab.papersim.adapters import contracts, polymarket as pm
 from polymarket_alpha_lab.papersim.snapshots import SnapshotRegistration
-from polymarket_alpha_lab.public_http import read_public_body
+from polymarket_alpha_lab.public_http import PublicBodyError, read_public_body
 
 
 NAMESPACE = "phase-zero-public-history-20261130/v1"
 RAW_KIND = "public_market_history_response_v1"
 RECEIPT_KIND = "public_market_history_receipt_v1"
+# Ordinary receipt kinds always refer to a registered, complete original.
+BODYLESS_REFUSAL_KIND = "public_market_history_bodyless_refusal_v1"
 REGISTRY = pm.GAMMA_BASE_URL + "/sports"
 EVENTS = pm.GAMMA_EVENTS_URL
 MARKETS = pm.GAMMA_MARKETS_BY_CONDITION_URL
@@ -74,6 +77,18 @@ class Rejected(PublicHistoryError):
 
 def _utc_now() -> datetime:
     return datetime.now(UTC)
+
+
+def response_stop(status, content_type, body=None):
+    if status != 200:
+        return "http_status"
+    if content_type in ("text/html", "application/xhtml+xml") or (
+        body is not None and body.removeprefix(b"\xef\xbb\xbf").lstrip().startswith(b"<")
+    ):
+        return "unexpected_markup"
+    if content_type != "application/json":
+        return "unexpected_content_type"
+    return None
 
 
 def _number(text, length):
@@ -240,7 +255,7 @@ def archive_transport_gap(connection, url, requested_at, reason):
         )["content_sha256"]
 
 
-def fetch_and_archive(connection, url: str, *, opener=None, now=None) -> dict:
+def fetch_and_archive(connection, url: str, *, opener=None, now=None, on_stop=None) -> dict:
     """Fetch one allowlisted public GET, archive body and receipt, then decode success JSON."""
     _validate_url(url)
     requested_at = (now or _utc_now()).astimezone(UTC)
@@ -257,6 +272,8 @@ def fetch_and_archive(connection, url: str, *, opener=None, now=None) -> dict:
         opener = build_opener(ProxyHandler({}), pm._NoRedirect())
     status = None
     response_headers = {}
+    raw = None
+    body_error = None
     try:
         response = opener.open(request, timeout=15)
     except HTTPError as error:
@@ -272,7 +289,19 @@ def fetch_and_archive(connection, url: str, *, opener=None, now=None) -> dict:
                 raise PublicHistoryError("unexpected_public_history_status")
             if getattr(response, "geturl", lambda: url)() != url:
                 raise PublicHistoryError("public_history_redirect_refused")
-            raw = read_public_body(response, contracts.HARD_MAX_RESPONSE_BYTES)
+            stop = response_stop(status, response_headers["content_type"])
+            if stop and on_stop is not None:
+                on_stop()
+            try:
+                raw = read_public_body(response, contracts.HARD_MAX_RESPONSE_BYTES)
+            except (PublicBodyError, OSError, HTTPException) as error:
+                if not stop:
+                    raise
+                body_error = str(error) if isinstance(error, PublicBodyError) else "public_response_unreadable"
+            if not stop:
+                stop = response_stop(status, response_headers["content_type"], raw)
+                if stop and on_stop is not None:
+                    on_stop()
     except PublicHistoryError:
         raise
     except Exception as error:
@@ -282,7 +311,7 @@ def fetch_and_archive(connection, url: str, *, opener=None, now=None) -> dict:
     if received_at < requested_at:
         raise PublicHistoryError("public_history_receipt_time_invalid")
     request_record = {"method": "GET", "url": url}
-    body_sha256 = sha256(raw).hexdigest()
+    body_sha256 = sha256(raw).hexdigest() if raw is not None else None
     receipt = {
         "namespace": NAMESPACE,
         "request": request_record,
@@ -292,6 +321,10 @@ def fetch_and_archive(connection, url: str, *, opener=None, now=None) -> dict:
         "response_headers": response_headers,
         "body_sha256": body_sha256,
     }
+    if stop:
+        receipt["stop_reason"] = stop
+    if body_error is not None:
+        receipt["body_error"] = body_error
     receipt_bytes = json.dumps(
         receipt,
         sort_keys=True,
@@ -300,41 +333,31 @@ def fetch_and_archive(connection, url: str, *, opener=None, now=None) -> dict:
         allow_nan=False,
     ).encode("utf-8")
     key = sha256(url.encode("ascii")).hexdigest()
-    raw_source = f"{NAMESPACE}/responses/{key}/{body_sha256}"
     receipt_source = f"{NAMESPACE}/receipts/{key}/{sha256(receipt_bytes).hexdigest()}"
     with connection.transaction():
-        body_row = snapshots.register_snapshot(
-            connection,
-            SnapshotRegistration(
-                raw,
-                RAW_KIND,
-                raw_source,
-                received_at,
-            ),
-        )
+        if raw is not None:
+            snapshots.register_snapshot(connection, SnapshotRegistration(
+                raw, RAW_KIND, f"{NAMESPACE}/responses/{key}/{body_sha256}", received_at
+            ))
         receipt_row = snapshots.register_snapshot(
             connection,
             SnapshotRegistration(
                 receipt_bytes,
-                RECEIPT_KIND,
+                RECEIPT_KIND if raw is not None else BODYLESS_REFUSAL_KIND,
                 receipt_source,
                 received_at,
             ),
         )
     evidence = {
         "status": status,
-        "body_sha256": body_row["content_sha256"],
+        "body_sha256": body_sha256,
         "receipt_sha256": receipt_row["content_sha256"],
         "requested_at": requested_at.isoformat(),
         "received_at": received_at.isoformat(),
-        "byte_length": len(raw),
+        "byte_length": len(raw) if raw is not None else (0 if body_error == "public_response_empty" else None),
     }
-    if status != 200:
-        raise Rejected(status, evidence)
-    if response_headers["content_type"] != "application/json":
-        raise PublicHistoryError(
-            f"public_history_content_type_invalid; evidence={evidence}"
-        )
+    if stop:
+        raise Rejected(status, {**evidence, "stop_reason": stop})
     try:
         payload = json.loads(raw)
     except (UnicodeDecodeError, json.JSONDecodeError) as error:

@@ -99,6 +99,15 @@ def test_old_quote_requires_an_earlier_identical_fresh_original_and_no_newer_ver
     assert obsolete["old_quotes"][0]["classification"] == "older_than_known_update"
 
 
+def test_focus_window_uses_resting_levels_behind_empty_prices():
+    rows = [raw("1", CUT), raw("2", CUT)]
+    rows[0]["bids"].append({"price": ".70", "size": "0"})
+    rows[0]["asks"].append({"price": ".30", "size": "0"})
+    assert focus.assess_window(TIP, "forward", CUT, [contract()], rows)["complete"]
+    rows[0]["bids"][0]["price"] = ".60"
+    assert focus.assess_window(TIP, "forward", CUT, [contract()], rows)["gaps"] == ["invalid"]
+
+
 def test_forward_listing_does_not_require_a_book_or_a_window_record():
     observations = [
         (leg, str(n), CUT - timedelta(hours=1), CUT + timedelta(seconds=4), "f" * 64) for n, leg in enumerate(LEGS)

@@ -1,8 +1,16 @@
-from datetime import datetime
+from datetime import UTC, datetime, timedelta
+from email.message import Message
+from hashlib import sha256
+from io import BytesIO
+import json
+from threading import Event, Lock
+from urllib.request import Request
 
 import pytest
 
+from tests.test_papersim_snapshots import FakeConn
 from tools.analysis import polymarket_public_history as http
+from tools.analysis import sports_history_collect as collect
 from tools.analysis import sports_history_contracts as contracts
 from tools.analysis import sports_history_freeze as freeze
 from tools.analysis import sports_history_inventory as inventory
@@ -48,6 +56,132 @@ def test_rejected_route_remains_stopped_with_new_parameters(monkeypatch):
     with pytest.raises(http.Rejected) as err:
         reader.get(http.events_page_url("42", 20, season=True))
     assert err.value.status == 406
+
+
+class _HistoryArchive(FakeConn):
+    def execute(self, sql, params):
+        if "WITH observations" in sql:
+            kinds, prefix = params
+            result = []
+            for row in self.snapshots.values():
+                if row["kind"] not in kinds or not row["source"].startswith(prefix):
+                    continue
+                rec = json.loads(row["content"])
+                body = self.snapshots.get(rec["body_sha256"])
+                first = body["content"][:256] if body and rec["status"] == 200 and "stop_reason" not in rec else None
+                result.append((row["content_sha256"], row["content"], first))
+            return result
+        assert sql.startswith("SELECT content FROM papersim.snapshots")
+        row = self.snapshots.get(params[0])
+        class Cursor:
+            def fetchone(self):
+                return (row["content"],) if row else None
+        return Cursor()
+
+
+class _Response(BytesIO):
+    def __init__(self, status, media, raw, length, error=None):
+        super().__init__(raw)
+        self.status = status
+        self.headers = Message()
+        self.headers["Content-Type"] = media
+        self.headers["Content-Length"] = str(length)
+        self.error = error
+
+    def open(self, request, timeout):
+        return self
+
+    def read(self, n):
+        if self.error is not None:
+            raise self.error
+        return super().read(n)
+
+
+@pytest.mark.parametrize(("status", "media", "raw", "length", "body_error"), [
+    (429, "application/json", b"", 0, "public_response_empty"),
+    (403, "application/json", b"{}", 9, "public_response_incomplete"),
+    (429, "application/json", b"{}", 2, "public_response_unreadable"),
+    (200, "text/html", b"", 0, "public_response_empty"),
+    (200, "text/html", b"<html>", 6, None),
+    (200, "application/json", b"\xef\xbb\xbf <html>", 10, None),
+    (200, "text/plain", b"[]", 2, None),
+])
+def test_refusal_is_archived_before_restart_without_inventing_a_body(
+    monkeypatch, status, media, raw, length, body_error
+):
+    archive = _HistoryArchive()
+    url = http.events_page_url("42", 0, season=True)
+    error = TimeoutError() if body_error == "public_response_unreadable" else None
+    with pytest.raises(http.Rejected) as stopped:
+        http.fetch_and_archive(archive, url, opener=_Response(status, media, raw, length, error))
+    receipt = json.loads(archive.snapshots[stopped.value.evidence["receipt_sha256"]]["content"])
+    if body_error:
+        assert receipt["body_sha256"] is None and receipt["body_error"] == body_error
+        assert {row["kind"] for row in archive.snapshots.values()} == {http.BODYLESS_REFUSAL_KIND}
+    else:
+        assert archive.snapshots[receipt["body_sha256"]]["content"] == raw
+        assert {row["kind"] for row in archive.snapshots.values()} == {http.RAW_KIND, http.RECEIPT_KIND}
+    before = datetime.fromisoformat(receipt["received_at"]) - timedelta(microseconds=1)
+    assert not inventory.ArchivedReader(archive, collect=False, cutoff=before).rejected
+    assert inventory.ArchivedReader(archive, collect=False).get(url) == (None, None)
+    restarted = inventory.ArchivedReader(archive, collect=True)
+    assert set(restarted.rejected) == {inventory.endpoint(url)}
+    monkeypatch.setattr(http, "fetch_and_archive", lambda *a: pytest.fail("request after retained refusal"))
+    with pytest.raises(http.Rejected) as repeated:
+        restarted.get(http.events_page_url("42", 20, season=True))
+    assert repeated.value.evidence["receipt_sha256"] == stopped.value.evidence["receipt_sha256"]
+
+
+@pytest.mark.parametrize(("media", "body", "accepted"), [
+    ("application/json", b'[{"sport":"nba"}]', True),
+    ("text/plain", b'[{"sport":"nba"}]', False),
+    ("application/json", b" " * 300 + b"<html>temporary page</html>", False),
+])
+def test_existing_receipts_replay_only_admissible_json(media, body, accepted, monkeypatch):
+    archive = _HistoryArchive()
+    at = datetime.now(UTC)
+    url = http.events_page_url("42", 0, season=True)
+    digest = sha256(body).hexdigest()
+    register = http.snapshots.register_snapshot
+    register(archive, http.SnapshotRegistration(body, http.RAW_KIND, http.NAMESPACE + "/responses/test", at))
+    receipt = {"namespace": http.NAMESPACE, "request": {"method": "GET", "url": url}, "status": 200,
+               "body_sha256": digest, "received_at": at.isoformat(), "response_headers": {"content_type": media}}
+    record = register(archive, http.SnapshotRegistration(json.dumps(receipt).encode(), http.RECEIPT_KIND,
+                                                          http.NAMESPACE + "/receipts/test", at))
+    reader = inventory.ArchivedReader(archive, collect=True)
+    monkeypatch.setattr(http, "fetch_and_archive", lambda *a: pytest.fail("unexpected request during readback"))
+    if accepted:
+        assert reader.get(url) == ([{"sport": "nba"}], record["content_sha256"])
+    else:
+        with pytest.raises(http.Rejected):
+            reader.get(http.events_page_url("42", 20, season=True))
+        assert url not in reader.receipts
+
+
+def test_price_workers_check_shared_stop_before_next_dispatch(monkeypatch):
+    stopped, dispatch = Event(), Lock()
+    opener = collect.PriceConnection(stopped, dispatch)
+    peer = collect.PriceConnection(stopped, dispatch)
+    class Connection:
+        host = opener.connection.host
+        requests = 0
+
+        def request(self, *args, **kwargs):
+            self.requests += 1
+
+        def getresponse(self):
+            return _Response(429, "application/json", b"", 0)
+
+    connection = Connection()
+    monkeypatch.setattr(opener, "connection", connection)
+    monkeypatch.setattr(peer, "connection", connection)
+    start = int(http.START.timestamp())
+    url = http.prices_history_url("42", start, start + 60)
+    with pytest.raises(http.Rejected):
+        http.fetch_and_archive(_HistoryArchive(), url, opener=opener, on_stop=opener.stop)
+    with pytest.raises(InterruptedError):
+        peer.open(Request(url, method="GET"), 15)
+    assert connection.requests == 1
 
 
 def test_basketball_moneyline_directions_follow_official_away_first_order():

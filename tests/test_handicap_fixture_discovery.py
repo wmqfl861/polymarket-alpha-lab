@@ -7,6 +7,7 @@ import pytest
 
 from tests.test_handicap_probabilities import fixture_market
 from tools.analysis import handicap_capture as capture
+from tools.analysis import sports_handicap_quotes as quotes
 
 
 AT = "2026-11-30T06:50:20Z"
@@ -75,7 +76,32 @@ def test_root_and_more_markets_share_one_batch_and_each_registered_response(tmp_
     assert len({r["token_id"] for r in store.calls[-1][1]}) == 4
     evidence = json.loads((out / "research-receipt.json").read_bytes())
     assert store.saved[evidence["inputs"]["key"]]["manifest"] == manifest
+    reads = []
+    original = quotes.registered
+
+    def read(directory, entry):
+        reads.append(entry["source"])
+        return original(directory, entry)
+
+    monkeypatch.setattr(quotes, "registered", read)
     assert report == capture.preview(out, json.loads((out / "fixtures.json").read_bytes()))
+    assert sorted(reads) == sorted([ref["source"] for ref in cover["events"]] + [manifest["books"]["source"]])
+
+
+def test_fixture_alias_and_model_input_round_trip_through_spread_discovery(tmp_path, monkeypatch):
+    fixture, root, child = fixture_events()
+    fixture["model"]["observed_at"] = AT
+    key = "registered-football-fixture"
+    source = {"fixture": fixture, "registered_fixture_id": key, "observed_at": AT}
+    row = {**source, "sha256": capture.common.document_digest(source)}
+    out = tmp_path / "capture"
+    report = capture.capture(Store(monkeypatch, (root, child)), {key: row}, [], out, fixture_ids=[key])
+    assert list(report["fixture_discovery"]) == [key]
+    assert report["markets"][0]["forecast"]["fixture_id"] == key
+    assert report["markets"][0]["forecast"]["model_sha256"] == fixture["model"]["sha256"]
+    assert report == capture.preview(out, [row])
+    with pytest.raises(ValueError, match="digest invalid"):
+        capture.preview(out, [row | {"registered_fixture_id": fixture["id"]}])
 
 
 @pytest.mark.parametrize("change", ["different_tokens", "different_condition", "different_margin", "alias_conflict",

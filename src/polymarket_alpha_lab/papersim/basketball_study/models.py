@@ -210,6 +210,10 @@ def nba_retest(games, snapshot, strict_pm, diagnostic_pm, cached):
         prior_hash = document_digest([prior_hash, daily])
     for game in paired:
         raw = sources[(game["date"], game["home"], game["away"])]
+        # The operational WP-NBA forecaster declines neutral-site targets.
+        # Their observed scores remain in the snapshot and the history hashes above.
+        if raw["neutral"]:
+            continue
         key, day = raw["event_id"], game["date"]
         saved = record(cached.get(key))
         digest = day_hashes[day]

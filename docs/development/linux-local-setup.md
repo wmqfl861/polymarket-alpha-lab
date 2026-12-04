@@ -154,11 +154,12 @@ configuration file to import automatically. Do not copy or import it wholesale
 for onboarding. Only configure the variables required for a specific later
 database task.
 
-Local Supabase/Postgres remains the only durable project data store. Every
-raw DSN must pass `validate_local_postgres_dsn` before a connection or
-persistence adapter is constructed.
+The operating database is project-managed native PostgreSQL. Validate each
+raw operating DSN with `validate_local_postgres_dsn` before constructing a
+connection or persistence adapter. Historical replay commands use the pinned
+archive versions described in the [shared history reader guide](../paper-sim/design/shared-history/reading.md).
 
-The real Supabase smoke test inserts, reads back, and deletes test rows. It
+The legacy-named local database smoke test inserts, reads back, and deletes test rows. It
 remains disabled by default. A later integration check needs a confirmed
 existing local instance, the required schema, and an explicitly agreed
 test-write and cleanup scope. Onboarding does not run that integration check.

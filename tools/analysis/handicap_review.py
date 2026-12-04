@@ -12,7 +12,7 @@ from polymarket_alpha_lab.papersim.football_admission.inputs import BOOK_AGE as 
 
 from .handicap_discovery import replay_coverage
 from .handicap_probabilities import fixture_probabilities
-from .sports_handicap_quotes import registered, replay
+from .sports_handicap_quotes import registered_reader, replay
 
 
 BOOK_AGE = {"football": FOOTBALL_BOOK_AGE, "basketball": timedelta(minutes=2)}
@@ -26,6 +26,8 @@ def _snapshot_index(snapshots):
         fixture = row["fixture"]
         observed = common.stamp(row["observed_at"])
         signed = {"fixture": fixture, "observed_at": row["observed_at"]}
+        if "registered_fixture_id" in row:
+            signed["registered_fixture_id"] = row["registered_fixture_id"]
         if observed is None or not isinstance(fixture, dict) or common.document_digest(signed) != row["sha256"]:
             raise ValueError("fixture snapshot time or digest invalid")
         key = (fixture.get("sport", "football"), fixture["base_slug"])
@@ -59,7 +61,7 @@ def _priced_side(market, side, forecast, fixture, cutoff, batch_digest, snapshot
         official = fixture.get("basketball_official", {}) if market["sport"] == "basketball" else {
             "id": fixture["fixture_id"], "home_id": fixture["fotmob_home_id"], "away_id": fixture["fotmob_away_id"]}
         result["hypothetical_fill"] = {
-            "schema": "spread-research-fill/v1", "sport": market["sport"], "fixture_id": fixture["id"],
+            "schema": "spread-research-fill/v1", "sport": market["sport"], "fixture_id": forecast["fixture_id"],
             "fixture_home": fixture["home"], "fixture_away": fixture["away"], "team": prediction["team"],
             "side": side, "handicap": prediction["handicap"], "token_id": prediction["token_id"],
             "kickoff": market["kickoff"], "settlement_scope": market["settlement_scope"],
@@ -77,13 +79,14 @@ def preview(directory, snapshots=()):
     """Recompute one-share price-screen scenarios and every omitted market from original bytes."""
     manifest = json.loads((directory / "manifest.json").read_bytes())
     by_event = _snapshot_index(snapshots)
-    coverage = replay_coverage(directory, manifest, snapshots) if "fixture_discovery" in manifest else None
+    read_registered = registered_reader(directory)
+    coverage = replay_coverage(manifest, snapshots, read_registered) if "fixture_discovery" in manifest else None
     if "books" not in manifest:
         if not coverage or manifest["markets"]:
             raise ValueError("market selections require a registered book batch")
         return {"received_at": None, "batch_sha256": None, "markets": [], "research_only": True,
                 "amount_cny": 0, "formal_entries": 0, "one_share_scenarios": 0, "fixture_discovery": coverage}
-    archive = replay(directory, allow_missing_books=True)
+    archive = replay(directory, allow_missing_books=True, read_registered=read_registered)
     cutoff = common.stamp(archive["received_at"])
     markets = []
     for listing, entry in zip(archive["markets"], manifest["markets"], strict=True):
@@ -116,7 +119,7 @@ def preview(directory, snapshots=()):
         if model_at is None or model_at > observed:
             blockers.append("model_unavailable_at_fixture_snapshot")
             continue
-        event, _ = registered(directory, entry)
+        event, _ = read_registered(entry)
         market, = (m for m in event["markets"] if m["id"] == listing["market_id"])
         try:
             forecast = fixture_probabilities(fixture, event, market, as_of=cutoff, include_conditional=True)
@@ -124,6 +127,8 @@ def preview(directory, snapshots=()):
             if str(error) not in blockers:
                 blockers.append(str(error))
             continue
+        if "registered_fixture_id" in snapshot:
+            forecast["fixture_id"] = snapshot["registered_fixture_id"]
         if "assumed_score_scope" in forecast:
             row["conditional_forecast"] = forecast
         else:

@@ -100,9 +100,14 @@ def _archive(connection, raw, fetched, requested):
     return digest
 
 
+def _registered_identity(fixture):
+    source = fixture["info"].get("id")
+    return bool(source) and source in (fixture["id"], fixture.get("registered_source_id"))
+
+
 def _event_matches(fixture, event, observed):
     info, kickoff = fixture["info"], fixture["kickoff"]
-    if (info.get("id") != fixture["id"] or stamp(info.get("kickoff")) != kickoff or observed >= kickoff
+    if (not _registered_identity(fixture) or stamp(info.get("kickoff")) != kickoff or observed >= kickoff
             or numeric_id(info.get("root_event_id")) != numeric_id(event.get("id"))
             or not numeric_id(event.get("id")) or event.get("slug") != info.get("base_slug")
             or not numeric_id(event.get("gameId")) or numeric_id(event["gameId"]) != numeric_id(info.get("game_id"))
@@ -232,7 +237,7 @@ def valid_reference(packet, row, now):
             return False
         digest, info, kickoff = packet["sha256"], row["info"], row["kickoff"]
         if (not isinstance(digest, str) or not re.fullmatch("[0-9a-f]{64}", digest)
-                or packet["basis"] != "market_reference" or packet["models"] != []
+                or not _registered_identity(row) or packet["basis"] != "market_reference" or packet["models"] != []
                 or packet["reason"] != "gamma_full_game_bid_ask_midpoints" or packet["fixture_id"] != row["id"]
                 or type(packet["revision"]) != int or packet["revision"] != row["revision"]
                 or stamp(packet["kickoff"]) != kickoff or now >= kickoff or row["fixture_state"] != "scheduled"
@@ -287,8 +292,10 @@ def valid_reference(packet, row, now):
 def _candidates(db, now, limit):
     return db.execute(
         """
-        SELECT f.id,f.revision,f.kickoff,f.fixture_state,f.info,wire.payload AS wire_receipt
+        SELECT f.id,f.revision,f.kickoff,f.fixture_state,f.info,wire.payload AS wire_receipt,
+               alias.source_id AS registered_source_id
           FROM football_notify.fixture f
+          LEFT JOIN football_notify.fixture_alias alias ON alias.source_id=f.info->>'id' AND alias.fixture_key=f.id
           JOIN football_notify.source_cache s
             ON s.cache_key=%(prefix)s||'current/'||f.id||'/'||f.revision::text
           LEFT JOIN football_notify.source_cache r

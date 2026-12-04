@@ -26,16 +26,24 @@ def read_fixtures(ids):
     import football_store
 
     with football_store.connect(read_only=True) as db:
-        rows = db.execute("SELECT id, info FROM fixture WHERE id = ANY(%s) "
-                          "AND fixture_state = 'scheduled' AND kickoff > clock_timestamp()", (sorted(ids),)).fetchall()
+        rows = db.execute("""
+            SELECT f.id, f.info, a.source_id AS registered_source_id FROM fixture f
+              LEFT JOIN fixture_alias a ON a.source_id=f.info->>'id' AND a.fixture_key=f.id
+             WHERE f.id=ANY(%s) AND f.fixture_state='scheduled' AND f.kickoff > clock_timestamp()
+        """, (sorted(ids),)).fetchall()
         observed = common.utc_iso(football_store.db_now(db))
     if {row["id"] for row in rows} != ids:
         raise ValueError("requested fixture missing or already started")
     result = {}
     for row in rows:
-        if row["info"].get("id") != row["id"]:
-            raise ValueError("scheduled row and fixture revision disagree")
-        fields = {"fixture": row["info"], "observed_at": observed}
+        info = row["info"]
+        source_id = info.get("id")
+        fields = {"fixture": info, "observed_at": observed}
+        if source_id != row["id"]:
+            if not source_id or row["registered_source_id"] != source_id:
+                raise ValueError("scheduled row and fixture revision disagree")
+            # Leave the signed model input intact and bind the confirmed alias in the export.
+            fields["registered_fixture_id"] = row["id"]
         result[row["id"]] = {**fields, "sha256": common.document_digest(fields)}
     return result
 

@@ -207,3 +207,49 @@ def test_private_postgres_wire_retention_quota_and_permanent_refusal_latch(db, m
         assert market.collect(conn, future + timedelta(seconds=90), fetch=refused)["state"] == "paused"
         assert len(calls) == 3 and events.latest(market.PAUSE) == first_pause
         assert archive.source_status(events, market.PAUSE)["pause_sha256"] != digest
+
+
+def test_provider_game_id_added_after_first_scan_keeps_registered_market_and_handicap_identity(db, monkeypatch):
+    import sys
+    from contextlib import nullcontext
+    from types import SimpleNamespace
+
+    from polymarket_alpha_lab.papersim import fixture_predictions
+    from polymarket_alpha_lab.papersim.football_scan import public_data, service
+    from tools.analysis import handicap_capture
+
+    connect, _ = db
+    with connect() as conn:
+        conn.execute("SET search_path=football_notify,pg_catalog")
+        now = conn.execute("SELECT clock_timestamp() AS t").fetchone()["t"]
+        row, event = sample(now=now)
+        for observed_event in (event | {"gameId": None}, event):
+            fixtures, rejected = public_data._event_fixtures(
+                {event["id"]: observed_event}, {event["id"]}, now, now + timedelta(hours=2), {}
+            )
+            assert not rejected
+            registered = service.replace_fixture(conn, fixtures[0], row["kickoff"], now)
+        key = registered["id"]
+        source = registered["info"]["id"]
+        assert key != source and registered["revision"] == 1
+        market._save(conn, market.PREFIX + f"current/{key}/1", {"scope": "reference", "forecast": {"basis": "unavailable"}})
+        def read(ids):
+            assert ids == [event["id"]]
+            return json.dumps([event]).encode(), now
+
+        assert market.collect(conn, now, fetch=read)["counts"] == {"recorded": 1}
+        packet = market._cache(conn, market.PREFIX + f"market/{key}/1")
+        proof, = fixture_predictions._rows(conn, now, 2, 0)
+        assert proof["registered_source_id"] == source and packet["fixture_id"] == key
+        assert len(packet["probabilities"]) == 3 and market.valid_reference(packet, proof, now)
+        assert not market.valid_reference(packet, dict(proof, registered_source_id=None), now)
+        with pytest.raises(ValueError, match="identity_or_time"):
+            market.parse_fixture_reference(proof, dict(event, gameId=999), now, packet["sha256"])
+
+        monkeypatch.setitem(sys.modules, "football_store", SimpleNamespace(
+            connect=lambda *, read_only: nullcontext(conn), db_now=lambda _: now))
+        exported = handicap_capture.read_fixtures({key})[key]
+        assert exported["registered_fixture_id"] == key and exported["fixture"] == registered["info"]
+        conn.execute("UPDATE fixture SET info=info || %s WHERE id=%s", (market.jsonb({"id": "unregistered"}), key))
+        with pytest.raises(ValueError, match="fixture revision disagree"):
+            handicap_capture.read_fixtures({key})

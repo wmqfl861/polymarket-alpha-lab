@@ -17,6 +17,28 @@ def football():
     return event, market
 
 
+@pytest.mark.parametrize("changed", ["body_sha256", "receipt_sha256"])
+def test_batch_reuses_verified_evidence_and_rechecks_changed_digests(monkeypatch, changed):
+    entry = json.loads((ARCHIVE / "manifest.json").read_bytes())["markets"][0]
+    calls = []
+    original = quotes.registered
+
+    def count(directory, reference):
+        calls.append(reference["source"])
+        return original(directory, reference)
+
+    monkeypatch.setattr(quotes, "registered", count)
+    read = quotes.registered_reader(ARCHIVE)
+    expected = read(entry)
+    assert read({**entry, "market_id": "different-market"}) is expected
+    assert len(calls) == 1
+    with pytest.raises(ValueError, match="digest mismatch"):
+        read({**entry, changed: "0" * 64})
+    assert len(calls) == 2
+    assert quotes.registered_reader(ARCHIVE)(entry) == expected
+    assert len(calls) == 3
+
+
 def test_official_spread_exports_reproduce_all_four_asks_and_contract_specific_terms():
     report = quotes.replay(ARCHIVE)
     assert report == json.loads((ARCHIVE / "quotes.json").read_bytes())

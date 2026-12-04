@@ -1,8 +1,12 @@
 from datetime import UTC, datetime, timedelta
+from decimal import Decimal
+from hashlib import sha256
+import json
+from types import SimpleNamespace
 
 import pytest
 
-from polymarket_alpha_lab.papersim import strategy_weekly
+from polymarket_alpha_lab.papersim import sports_paper_pricing, strategy_weekly
 from polymarket_alpha_lab.papersim.strategy_diagnostics import week_mean
 
 
@@ -37,6 +41,21 @@ def test_realization_interval_requires_two_selected_weeks_and_every_draw():
     incomplete = week_mean([("w1", 1), ("w2", 3)], ["w1", "w2", "w3"])
     assert 0 < incomplete["valid_draws"] < 4000
     assert incomplete["interval_95"] is None and incomplete["interval_status"] == "incomplete_bootstrap"
+
+
+def test_wire_verified_midpoint_uses_positive_sized_quotes():
+    opened = datetime(2026, 12, 4, tzinfo=UTC)
+    token, condition = "19", "0x" + "b" * 64
+    raw = {"asset_id": token, "market": condition, "timestamp": str(int(opened.timestamp() * 1000)),
+           "bids": [{"price": ".47", "size": "4"}],
+           "asks": [{"price": ".48", "size": "0"}, {"price": ".51", "size": "6"}]}
+    encoded = json.dumps(raw).encode()
+    receipt = {"raw_body": encoded, "first_received_at": opened}
+    signal = sports_paper_pricing.book_evidence(raw, token_id=token, condition_id=condition, observed_at=opened)
+    signal.update(book_response_index=-1, book_response_sha256=sha256(encoded).hexdigest())
+    position = {"opened_at": opened, "token_id": token, "condition_id": condition, "price": Decimal(".51")}
+    conn = SimpleNamespace(execute=lambda *args: SimpleNamespace(fetchone=lambda: receipt))
+    assert strategy_weekly._entry_quote(conn, position, signal) == (.49, "wire_verified_best_ask")
 
 
 def test_managed_week_includes_cumulative_intervals_and_keeps_layers_separate(monkeypatch):

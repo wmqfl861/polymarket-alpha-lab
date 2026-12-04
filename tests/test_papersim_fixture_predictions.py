@@ -140,3 +140,75 @@ def test_prediction_query_and_csv_show_finals_without_changing_the_pregame_recor
         assert csv_rows["finished"]["主队终场得分"] == "0" and csv_rows["finished"]["客队终场得分"] == "2"
         assert csv_rows["finished"]["赛果补记时间（北京）"] == "2026-12-02 18:00:00"
         assert csv_rows["unverified"]["完赛状态"] == "尚无可核终场比分" and csv_rows["unverified"]["主队终场得分"] == ""
+
+
+def test_published_model_survives_later_scans_in_as_of_and_postgame_reports(db):
+    from tests.test_sports_paper_football_prediction_report import START, TIME, attached
+
+    connect, _ = db
+    info = attached()
+    key = info["id"]
+    next_scan = TIME + timedelta(minutes=40)
+    with connect() as connection:
+        connection.execute("""INSERT INTO football_notify.fixture
+            (id,revision,kickoff,fixture_state,info,watch,highlight,first_seen,last_seen)
+            VALUES (%s,1,%s,'scheduled',%s,true,false,%s,%s)""",
+            (key, START, jsonb(info), TIME - timedelta(hours=1), TIME))
+        coverage.reconcile(connection, TIME)
+        original, = coverage.report(connection, TIME, hours=72)["fixtures"]
+        assert len(original["forecast"]["probabilities"]) == 5
+        connection.execute("UPDATE football_notify.fixture SET info=info-'model',last_seen=%s WHERE id=%s",
+                           (next_scan, key))
+        coverage.reconcile(connection, next_scan)
+        assert coverage.report(connection, TIME, hours=72)["fixtures"] == [original]
+        for cutoff in (TIME - timedelta(minutes=1), TIME + timedelta(minutes=26), next_scan):
+            report, = coverage.report(connection, cutoff, hours=72)["fixtures"]
+            assert not report["forecast"]["probabilities"]
+
+        after = START + timedelta(minutes=30)
+        historical_key = coverage.PREFIX + "history/" + key + "/1/" + original["sha256"]
+        with connection.transaction(force_rollback=True):
+            connection.execute("UPDATE football_notify.source_cache SET payload=payload || %s WHERE cache_key=%s",
+                               (jsonb({"home": "conflicting snapshot"}), historical_key))
+            assert not coverage.report(connection, TIME, hours=72)["fixtures"][0]["forecast"]["probabilities"]
+            assert not coverage.report(connection, after, hours=0, past_hours=1)["fixtures"][0]["forecast"]["probabilities"]
+
+        later_tick = START + timedelta(days=2)
+        assert coverage.reconcile(connection, later_tick)["changed"] == 1
+        assert coverage.reconcile(connection, later_tick)["changed"] == 0
+        assert coverage.reconcile(connection, after)["changed"] == 0
+        result, = coverage.report(connection, after, hours=0, past_hours=1)["fixtures"]
+        forecast = result["forecast"]
+        assert forecast["basis"] == "retained_pregame_model"
+        assert forecast["source_assessment_sha256"] == original["sha256"]
+        assert forecast["published_at"] == original["recorded_at"]
+        assert forecast["models"] == original["forecast"]["models"]
+        assert forecast["probabilities"] == original["forecast"]["probabilities"]
+        assert result["decision"]["status"] == "not_recommended"
+        connection.execute("UPDATE football_notify.fixture SET revision=2 WHERE id=%s", (key,))
+        revised, = coverage.report(connection, after, hours=0, past_hours=1)["fixtures"]
+        assert not revised["forecast"]["probabilities"]
+
+
+def test_as_of_replay_keeps_expired_market_quote_out_of_forecast(db):
+    connect, _ = db
+    row = fixture()
+    with connect() as connection:
+        connection.execute("""INSERT INTO football_notify.fixture
+            (id,revision,kickoff,fixture_state,info,watch,highlight,first_seen,last_seen)
+            VALUES (%(id)s,1,%(kickoff)s,'scheduled',%(info)s,true,false,%(first_seen)s,%(last_seen)s)""",
+            dict(row, info=jsonb(row["info"])))
+        packet = market(row)
+        for suffix, doc in (("market-wire/" + packet["sha256"], {"sha256": packet["sha256"]}),
+                            ("market/g1/1", packet)):
+            connection.execute("INSERT INTO football_notify.source_cache VALUES (%s,%s)",
+                               (coverage.PREFIX + suffix, jsonb(doc)))
+        coverage.reconcile(connection, NOW)
+        original, = coverage.report(connection, NOW)["fixtures"]
+        later = NOW + timedelta(minutes=10)
+        connection.execute("UPDATE football_notify.fixture SET last_seen=%s", (later,))
+        coverage.reconcile(connection, later)
+        assert coverage.report(connection, NOW)["fixtures"] == [original]
+        expired, = coverage.report(connection, NOW + timedelta(minutes=5))["fixtures"]
+        assert not expired["forecast"]["probabilities"]
+        assert expired["last_available_forecast"]["valid_until"] == packet["valid_until"]

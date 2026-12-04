@@ -6,9 +6,9 @@ from datetime import UTC, datetime, timedelta
 import hashlib
 import json
 
-from .football_admission.calendar import COMPETITIONS as ACTIVE_FOOTBALL
+from .football_admission.calendar import COMPETITIONS as ACTIVE_FOOTBALL, MODEL_AGE
 from .football_evidence.database import is_hex
-from .football_evidence.research import COMPETITIONS as RESEARCH_FOOTBALL
+from .football_evidence.research import COMPETITIONS as RESEARCH_FOOTBALL, FORECAST_AGE
 from .sports_settlement.basketball import RESEARCH_LEAGUES as RESEARCH_BASKETBALL
 from .sports_paper_portfolio_store import jsonb
 
@@ -35,6 +35,71 @@ def _digest(document):
     return hashlib.sha256(body.encode()).hexdigest()
 
 
+def _published_pregame(connection, fixtures, now, *, team_only=False):
+    """Read each cutoff assessment or the last published pregame team model."""
+    if not fixtures:
+        return {}
+    wanted = {f["id"]: f for f in fixtures}
+    stems = [f"{PREFIX}history/{f['id']}/{f['revision']}/" for f in fixtures]
+    # A history key ends in a lowercase hex digest. Bound its prefix with the source_cache primary key.
+    rows = connection.execute("""
+        SELECT wanted.id, published.payload
+          FROM unnest(%(ids)s::text[], %(stems)s::text[], %(kickoffs)s::timestamptz[]) AS wanted(id,stem,kickoff)
+          CROSS JOIN LATERAL (
+            SELECT h.payload FROM football_notify.source_cache h
+             WHERE h.cache_key >= wanted.stem AND h.cache_key < wanted.stem || 'g'
+               AND h.cache_key = wanted.stem || (h.payload->>'sha256')
+               AND h.payload->>'sha256' ~ '^[a-f0-9]{64}$'
+               AND (NOT %(team_only)s OR (h.payload#>>'{forecast,basis}' NOT IN ('unavailable','market_reference')
+                                          AND h.payload#>'{forecast,probabilities}' <> '{}'::jsonb))
+               AND CASE WHEN pg_input_is_valid(h.payload->>'recorded_at','timestamptz')
+                        THEN (h.payload->>'recorded_at')::timestamptz <= %(now)s
+                             AND (h.payload->>'recorded_at')::timestamptz < wanted.kickoff ELSE false END
+             ORDER BY (h.payload->>'recorded_at')::timestamptz DESC, h.cache_key LIMIT 1
+          ) published
+        """, {"ids": list(wanted), "stems": stems, "kickoffs": [f["kickoff"] for f in fixtures],
+              "team_only": team_only, "now": now})
+    retained = {}
+    for item in rows:
+        key, document = item["id"], item["payload"]
+        fixture = wanted[key]
+        content = {k: v for k, v in document.items() if k not in {"sha256", "recorded_at"}}
+        if _bound(fixture, document) and _time(document.get("recorded_at")) and document["sha256"] == _digest(content):
+            retained[key] = document
+    return retained
+
+
+def _forecast_at_cutoff(published, now):
+    """Reapply time bounds to a forecast whose fixture was overwritten by a later scan."""
+    if not published:
+        return _empty("fixture_updated_after_cutoff")
+    forecast = published["forecast"]
+    if forecast["basis"] == "market_reference":
+        expiry = _time(forecast.get("valid_until"))
+        return forecast if expiry and now < expiry else _empty("market_reference_expired")
+    models = forecast.get("models", [])
+    valid = []
+    for model in models:
+        expiry = _time(model.get("valid_until"))
+        if expiry and (now > expiry or (now == expiry and "ratings_through" in model)):
+            continue
+        age = {"attached_team_model": MODEL_AGE, "registered_research_forecast": FORECAST_AGE}.get(model.get("basis"))
+        if age is not None:
+            observed = _time(model.get("observed_at"))
+            if not observed or not observed <= now <= observed + age:
+                continue
+        valid.append(model)
+    if len(valid) < len(models):
+        if not valid:
+            return _empty("published_model_expired")
+        selected = valid[0] if "model_version" in forecast else valid[-1]
+        result = dict(forecast, models=valid, probabilities=selected["probabilities"])
+        if "model_version" in result:
+            result["model_version"] = selected["model_version"]
+        return result
+    return forecast
+
+
 def _rows(connection, now, hours, past_hours, catch_up=False):
     # Start at the fixture register, including the research leagues whose watch flag is false.
     return connection.execute(
@@ -46,19 +111,22 @@ def _rows(connection, now, hours, past_hours, catch_up=False):
              WHERE %(catch_up)s AND old.kickoff < %(start)s AND old.first_seen < old.kickoff
                AND (done.cache_key IS NULL OR (done.payload->>'scope'='reference'
                  AND done.payload#>>'{forecast,basis}' IN ('unavailable','market_reference')
-                 AND NOT done.payload ? 'forward_evidence_checked'
-                 AND (EXISTS (SELECT 1 FROM football_notify.football_forward_observation o
+                 AND (NOT done.payload ? 'published_team_evidence_checked'
+                   OR (NOT done.payload ? 'forward_evidence_checked' AND
+                      (EXISTS (SELECT 1 FROM football_notify.football_forward_observation o
                               WHERE o.fixture_key=old.id AND o.fixture_revision=old.revision
                                 AND o.kickoff=old.kickoff AND o.model_probability IS NOT NULL AND o.observed_at<old.kickoff)
                    OR EXISTS (SELECT 1 FROM football_notify.basketball_forward_snapshot b
                               WHERE b.fixture_key=old.id AND b.fixture_revision=old.revision
-                                AND b.kickoff=old.kickoff AND b.captured_at<old.kickoff))))
+                                AND b.kickoff=old.kickoff AND b.captured_at<old.kickoff))))))
              ORDER BY old.kickoff DESC, old.id LIMIT 64
         )
         SELECT f.id, f.revision, f.kickoff, f.fixture_state, f.info, f.watch, f.first_seen, f.last_seen,
                c.payload AS saved, replay.payload AS replay, market.payload AS market_reference,
-               wire.payload->>'sha256' AS market_wire_sha256, attempt.payload AS market_check
+               wire.payload->>'sha256' AS market_wire_sha256, attempt.payload AS market_check,
+               alias.source_id AS registered_source_id
           FROM football_notify.fixture f
+          LEFT JOIN football_notify.fixture_alias alias ON alias.source_id=f.info->>'id' AND alias.fixture_key=f.id
           LEFT JOIN football_notify.source_cache c
             ON c.cache_key = %(prefix)s || 'current/' || f.id || '/' || f.revision::text
           LEFT JOIN football_notify.source_cache replay
@@ -299,6 +367,9 @@ def _evaluate(connection, now, hours, past_hours, *, catch_up=False, include_res
     fixtures = _rows(connection, now, hours, past_hours, catch_up)
     if not fixtures:
         return []
+    superseded = [f for f in fixtures if f["last_seen"] > now or
+                  (_time((f["saved"] or {}).get("recorded_at")) or now) > now]
+    published = _published_pregame(connection, superseded, now)
     reviews, positions = _decisions(connection, fixtures, now)
     watches = _research_watches(connection, fixtures, now)
     future = [f for f in fixtures if f["kickoff"] > now and f["fixture_state"] == "scheduled"]
@@ -331,7 +402,10 @@ def _evaluate(connection, now, hours, past_hours, *, catch_up=False, include_res
     forecasts, past_missing = {}, []
     for row in fixtures:
         try:
-            forecast = _forecast(row, now, college, seasons, research_cache)
+            if row["kickoff"] > now and (row["last_seen"] > now or row["id"] in published):
+                forecast = _forecast_at_cutoff(published.get(row["id"]), now)
+            else:
+                forecast = _forecast(row, now, college, seasons, research_cache)
         except (ValueError, TypeError, KeyError, ArithmeticError) as error:
             # One malformed packet must remain visible without starving the other games.
             forecast = _empty("invalid_model_evidence")
@@ -343,12 +417,18 @@ def _evaluate(connection, now, hours, past_hours, *, catch_up=False, include_res
     if past_missing:
         from .retained_fixture_predictions import retained_forecasts
         forecasts.update(retained_forecasts(connection, past_missing, now))
+        unresolved = [f for f in past_missing if forecasts[f["id"]]["basis"] in {"unavailable", "market_reference"}
+                      and not (f["saved"] or {}).get("published_team_evidence_checked")]
+        for key, assessment in _published_pregame(connection, unresolved, now, team_only=True).items():
+            forecasts[key] = dict(assessment["forecast"], basis="retained_pregame_model",
+                                  original_basis=assessment["forecast"]["basis"],
+                                  source_assessment_sha256=assessment["sha256"], published_at=assessment["recorded_at"])
 
     result = []
     for row in fixtures:
         info, forecast = row["info"], forecasts[row["id"]]
         key = (row["id"], row["revision"])
-        previous = row["saved"] or {}
+        previous = published.get(key[0]) or row["saved"] or {}
         if not (_bound(row, previous) and _time(previous.get("recorded_at")) and _time(previous["recorded_at"]) <= now):
             previous = {}
         document = {
@@ -361,6 +441,7 @@ def _evaluate(connection, now, hours, past_hours, *, catch_up=False, include_res
             document["zero_stake_watch"] = watches[key]
         if row["kickoff"] <= now and document["scope"] == "reference" and forecast["basis"] in ("unavailable", "market_reference"):
             document["forward_evidence_checked"] = True
+            document["published_team_evidence_checked"] = True
         if not forecast["probabilities"]:
             check = row.get("market_check") or {}
             at = _time(check.get("observed_at"))

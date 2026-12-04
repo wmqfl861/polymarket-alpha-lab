@@ -48,6 +48,12 @@ def test_one_batch_requires_all_assets_at_current_executable_levels():
                  row("12")]) == {"book_outside_window_or_stale"}
     assert gaps([row("11"), row("12") | {"market": "different"}]) == {"condition_mismatch"}
     assert gaps([row("11"), row("12") | {"asks": []}]) == {"executable_levels_missing"}
+    deeper = row("12")
+    deeper["bids"].append({"price": ".50", "size": "0"})
+    deeper["asks"].append({"price": ".35", "size": "0"})
+    assert gaps([row("11"), deeper]) == set()
+    deeper["asks"][0]["size"] = "0"
+    assert gaps([row("11"), deeper]) == {"executable_levels_missing"}
 
 
 def test_competition_calendar_ids_cannot_collide_with_unconfirmed_runtime_inventory():
