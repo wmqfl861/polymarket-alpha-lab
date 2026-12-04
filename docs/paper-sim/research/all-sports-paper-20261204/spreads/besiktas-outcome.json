@@ -1,0 +1,67 @@
+{
+  "market_id": "7407617",
+  "side": "home",
+  "team": "Beşiktaş",
+  "home_line": 5.5,
+  "scope": "full_game_including_overtime",
+  "review_sha256": "a4323f58a895a29a968ffe5a08aff9edc5ce603d36773d6e42e6e999da153060",
+  "entry_at": "2026-12-04T06:38:46.300870Z",
+  "entry_price": 0.49,
+  "fee_per_share": 0.012495000000000001,
+  "quantity_shares": 1,
+  "amount_cny": 0,
+  "retained_proof_before_one_off": {
+    "official": 0,
+    "gamma": 0
+  },
+  "public_requests": [
+    {
+      "source": "official",
+      "state": "received",
+      "received_at": "2026-12-04T19:02:01.038394Z",
+      "sha256": "c541f90687256b8c657247e68e2160b40461679ed2770ebb4f15d6fdea27e909",
+      "receipt_sha256": "5d784f698e58ee37c1ea319f1c123e57514d6054aab6d975f053d682e9b37065"
+    },
+    {
+      "source": "gamma",
+      "state": "received",
+      "received_at": "2026-12-04T19:02:02.147367Z",
+      "sha256": "b4ffe07f396dad4cdc91663d8a3bd9155fbed1a3b2484a3c8f33ae00d2f3c235",
+      "receipt_sha256": "79a12b8e08146fac14676f1893488717ed930a15daa086d4568779d8f5efa5f9"
+    }
+  ],
+  "as_of": "2026-12-04T19:02:02.339468Z",
+  "status": "pending",
+  "reason": "awaiting_both_final_evidence",
+  "official_result": null,
+  "payout_per_share": null,
+  "net_pnl_per_share": null,
+  "latest_evidence": {
+    "official": {
+      "receipt_sha256": "5d784f698e58ee37c1ea319f1c123e57514d6054aab6d975f053d682e9b37065",
+      "sha256": "c541f90687256b8c657247e68e2160b40461679ed2770ebb4f15d6fdea27e909",
+      "received_at": "2026-12-04T19:02:01.038394+00:00"
+    },
+    "latest_observed_contract_flags": {
+      "active": true,
+      "closed": false,
+      "acceptingOrders": true,
+      "closedTime": null,
+      "umaResolutionStatus": null
+    },
+    "gamma": {
+      "receipt_sha256": "79a12b8e08146fac14676f1893488717ed930a15daa086d4568779d8f5efa5f9",
+      "sha256": "b4ffe07f396dad4cdc91663d8a3bd9155fbed1a3b2484a3c8f33ae00d2f3c235",
+      "received_at": "2026-12-04T19:02:02.147367+00:00"
+    },
+    "official_fixture": {
+      "source": "euroleague",
+      "id": "E2026_146",
+      "played": false,
+      "parsed_state": "scheduled",
+      "home_score_final": null,
+      "away_score_final": null,
+      "raw_game_status": "Confirmed"
+    }
+  }
+}

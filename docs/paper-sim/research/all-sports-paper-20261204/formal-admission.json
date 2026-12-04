@@ -1,0 +1,60 @@
+{
+  "inventory_read_utc": "2026-12-04T17:01:09.887562Z",
+  "basketball_admission": {
+    "report_at": "2026-12-04T16:04:31.819043Z",
+    "NBA_Gate_E": {
+      "nba": {
+        "n": 201,
+        "mad": 0.09666511118944368,
+        "model_brier": 0.2215894091470106,
+        "market_brier": 0.21181803482587067,
+        "favorite_flips": 32,
+        "model_log_loss": 0.6422038109102319,
+        "market_log_loss": 0.6105501420009286
+      },
+      "nba_ratings": {
+        "n": 201,
+        "mad": 0.06487802145150433,
+        "model_brier": 0.2222725349839864,
+        "market_brier": 0.21181803482587067,
+        "favorite_flips": 21,
+        "model_log_loss": 0.6389326973838927,
+        "market_log_loss": 0.6105501420009283
+      }
+    },
+    "approved_families_by_model": {},
+    "managed_euro_total_scopes": []
+  },
+  "formal_positions_by_league": [
+    {
+      "league": "elc",
+      "total": 4,
+      "open": 0,
+      "settled": 4
+    },
+    {
+      "league": "epl",
+      "total": 2,
+      "open": 0,
+      "settled": 2
+    },
+    {
+      "league": "ere",
+      "total": 1,
+      "open": 0,
+      "settled": 1
+    },
+    {
+      "league": "lal",
+      "total": 2,
+      "open": 0,
+      "settled": 2
+    },
+    {
+      "league": "sea",
+      "total": 2,
+      "open": 0,
+      "settled": 2
+    }
+  ]
+}

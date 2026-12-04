@@ -1,0 +1,86 @@
+{
+  "code_commit": "4be8c687f3fc73d24ca52bb819fcc8e7e0d0f377",
+  "field_receipt_sha256": "39eebb9e50133cb4b23aeb53b097f355ea8e81c53baba5b05e69029779cc6a37",
+  "switched_at_utc": "2026-12-04T20:00:37.976744+00:00",
+  "previous_code_commit": "b45de2c1a6fa05dfa2dbe1bb35a5232064a232a4",
+  "manual_service_starts": 0,
+  "unit_changes": 0,
+  "first_scheduled_run": {
+    "decisions": {},
+    "end_utc": "2026-12-04T20:01:13+00:00",
+    "european_scan_exit": 1,
+    "five_league_calendar": "paused",
+    "five_league_count": 5,
+    "overall_exit": 1,
+    "scan_exit": 0,
+    "settlement": {},
+    "start_utc": "2026-12-04T20:01:09+00:00",
+    "window_contracts": 6,
+    "unmatched_windows": 2
+  },
+  "calendar": {
+    "category": "http_refused",
+    "http_status": 401,
+    "pause_sha256": "c1c77bddf03982a92cdb86b470ea1b07d8a98eb92ee685c388d974254d1b8ade",
+    "since_utc": "2026-12-01T15:00:09.998840+00:00",
+    "status": "paused"
+  },
+  "suites": {
+    "offline": {
+      "collected": 45998,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 45359,
+        "skipped": 639
+      },
+      "deployed_sports_reference_verified": true,
+      "exit": 0,
+      "finished_utc": "2026-12-04T18:13:31+00:00",
+      "pytest": "9.1.1",
+      "python": "3.12.3",
+      "receipt_sha256": "4510f9ff4a3d5a9c5f890192197d2a24bb708e000de6467d9ef5b6e8f61ceebb",
+      "registered_handoff_inputs": 6,
+      "runner_sha256": "2672e4d9e3d62203e5478ef634ffa56859881d31504a6b70b9cc62c519abc339",
+      "started_utc": "2026-12-04T17:29:43+00:00",
+      "pytest_exit": 0,
+      "harness_exit": 0,
+      "junit_sha256": "49b3e259f65d3ee8f4bc2ecc9a03c9c768dfde69aaf948772183639ddb7d15c7"
+    },
+    "native": {
+      "collected": 45998,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 45904,
+        "skipped": 94
+      },
+      "deployed_sports_reference_verified": true,
+      "exit": 0,
+      "finished_utc": "2026-12-04T19:59:49+00:00",
+      "pytest": "9.1.1",
+      "python": "3.12.3",
+      "receipt_sha256": "80340a3b4eca721038d79f99da494f1c5d0234f7e2f33ea0f8842f8727f79715",
+      "registered_handoff_inputs": 6,
+      "runner_sha256": "2672e4d9e3d62203e5478ef634ffa56859881d31504a6b70b9cc62c519abc339",
+      "started_utc": "2026-12-04T17:29:51+00:00",
+      "pytest_exit": 0,
+      "harness_exit": 0,
+      "junit_sha256": "fa8929055420a3531987263c791945ddacb328e0c51798c3e132dde39826766e"
+    }
+  },
+  "first_scheduled_run_periods": [
+    {
+      "league": "elc",
+      "fixed_window": "closing",
+      "kickoff_utc": "2026-12-04T20:00:00+00:00",
+      "reason": "current_fixture_identity_unmatched"
+    },
+    {
+      "league": "lal",
+      "fixed_window": "closing",
+      "kickoff_utc": "2026-12-04T20:00:00+00:00",
+      "reason": "current_fixture_identity_unmatched"
+    }
+  ]
+}
