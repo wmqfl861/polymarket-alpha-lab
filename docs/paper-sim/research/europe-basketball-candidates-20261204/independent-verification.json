@@ -1,0 +1,243 @@
+{
+  "verified": true,
+  "data_bytes": 7430800,
+  "counts": {
+    "rows": 311,
+    "ids": 183,
+    "predicted_arms": 394,
+    "compared_forecast_scalars": 1182,
+    "compared_metric_scalars": 60,
+    "max_forecast_abs_error": 2.842170943040401e-14,
+    "max_metric_abs_error": 8.104628079763643e-15
+  },
+  "coverage": {
+    "bkeurocup": {
+      "fixture_day": {
+        "targets": 128,
+        "old_available": 80,
+        "candidate_available": 80,
+        "paired": 80,
+        "paired_utc_weeks": 5
+      },
+      "previous_day": {
+        "targets": 128,
+        "old_available": 80,
+        "candidate_available": 80,
+        "paired": 80,
+        "paired_utc_weeks": 5
+      }
+    },
+    "bkvtb": {
+      "fixture_day": {
+        "targets": 55,
+        "old_available": 38,
+        "candidate_available": 36,
+        "paired": 36,
+        "paired_utc_weeks": 7
+      }
+    }
+  },
+  "controls": {
+    "day_controls_paired": 80,
+    "identical_history_targets": 48,
+    "identical_history_paired": 29
+  },
+  "timing": {
+    "raw_explicit_availability": 0,
+    "date_only": 0
+  },
+  "delta_and_ci": {
+    "bkeurocup": {
+      "fixture_day": {
+        "home_brier": [
+          0.0,
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "home_log_loss": [
+          0.0,
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "total_mae": [
+          0.0,
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "margin_mae": [
+          0.0,
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "previous_day": {
+        "home_brier": [
+          0.0,
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "home_log_loss": [
+          0.0,
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "total_mae": [
+          -0.028535063761518487,
+          [
+            -0.05738533834366777,
+            0.007212568645539719
+          ]
+        ],
+        "margin_mae": [
+          0.0,
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    "bkvtb": {
+      "fixture_day": {
+        "home_brier": [
+          0.002642550989392452,
+          [
+            -0.0011173426355250997,
+            0.006803607782010513
+          ]
+        ],
+        "home_log_loss": [
+          0.0019464370551323326,
+          [
+            -0.007334347628181093,
+            0.011305895424240524
+          ]
+        ],
+        "total_mae": [
+          0.171771653619345,
+          [
+            -0.28677761327717005,
+            0.6028226760519485
+          ]
+        ],
+        "margin_mae": [
+          -0.0259585858892058,
+          [
+            -0.7564556934093913,
+            0.6602311063774712
+          ]
+        ]
+      }
+    }
+  },
+  "known_examples": [
+    {
+      "league": "bkvtb",
+      "fixture": "1081887",
+      "home": "697",
+      "away": "688",
+      "home_score": 82,
+      "away_score": 68,
+      "kickoff": "2026-11-18T16:00:00Z",
+      "horizon": "fixture_day",
+      "cutoff": "2026-11-18T00:00:00Z",
+      "old": {
+        "home_win": 0.9322024443656448,
+        "margin": 21.943922426600444,
+        "total": 167.69746817018833
+      },
+      "old_missing": null,
+      "old_basis": {
+        "finals": 1520,
+        "latest_available_at": "2026-11-15T18:00:00Z"
+      },
+      "candidate": {
+        "home_win": 0.9389540046405076,
+        "margin": 23.452117041063808,
+        "total": 170.72683667546488
+      },
+      "candidate_missing": null,
+      "candidate_basis": {
+        "finals": 1510,
+        "latest_available_at": "2026-11-15T18:00:00Z"
+      }
+    },
+    {
+      "league": "bkeurocup",
+      "fixture": "U2026_120",
+      "home": "LLI",
+      "away": "SIA",
+      "home_score": 68,
+      "away_score": 55,
+      "kickoff": "2026-11-17T19:30:00Z",
+      "horizon": "previous_day",
+      "cutoff": "2026-11-16T00:00:00Z",
+      "old": {
+        "home_win": 0.7072963238350048,
+        "margin": 8.432286769311165,
+        "total": 162.39763005129865
+      },
+      "old_missing": null,
+      "old_basis": {
+        "finals": 1426,
+        "latest_available_at": "2026-11-13T01:00:00Z"
+      },
+      "candidate": {
+        "home_win": 0.7072963238350048,
+        "margin": 8.432286769311165,
+        "total": 162.68613279712014
+      },
+      "candidate_missing": null,
+      "candidate_basis": {
+        "finals": 1426,
+        "latest_available_at": "2026-11-13T01:00:00Z"
+      }
+    },
+    {
+      "league": "bkeurocup",
+      "fixture": "U2026_120",
+      "home": "LLI",
+      "away": "SIA",
+      "home_score": 68,
+      "away_score": 55,
+      "kickoff": "2026-11-17T19:30:00Z",
+      "horizon": "fixture_day",
+      "cutoff": "2026-11-17T00:00:00Z",
+      "old": {
+        "home_win": 0.7072963238350048,
+        "margin": 8.432286769311165,
+        "total": 162.68613279712014
+      },
+      "old_missing": null,
+      "old_basis": {
+        "finals": 1426,
+        "latest_available_at": "2026-11-13T01:00:00Z"
+      },
+      "candidate": {
+        "home_win": 0.7072963238350048,
+        "margin": 8.432286769311165,
+        "total": 162.68613279712014
+      },
+      "candidate_missing": null,
+      "candidate_basis": {
+        "finals": 1426,
+        "latest_available_at": "2026-11-13T01:00:00Z"
+      }
+    }
+  ],
+  "rows_gzip_sha256": "0b384b7b9318054701bea22e5ce81df069f5ec7f46958727919dedd937703abf",
+  "rows_json_sha256": "0f52226968c0e2c525e93a6b22ad33971c2c78952e00a042f283f8e1160aa63f",
+  "scores_json_sha256": "c8f9265a92a5e39aee60ebdaace28e5e24fddc70d020ed1016ca13c53ed56437"
+}

@@ -1,0 +1,466 @@
+{
+  "audit": {
+    "bkeurocup": {
+      "controls": {
+        "day_controls_paired": 80,
+        "identical_history_paired": 29,
+        "identical_history_targets": 48
+      },
+      "inputs": {
+        "history_finals": 1442,
+        "members": {
+          "U2018.json": {
+            "history_finals": 186,
+            "source_rows": 186
+          },
+          "U2019.json": {
+            "history_finals": 168,
+            "not_a_parsed_final": 12,
+            "source_rows": 180
+          },
+          "U2020.json": {
+            "history_finals": 185,
+            "source_rows": 185
+          },
+          "U2021.json": {
+            "history_finals": 189,
+            "not_a_parsed_final": 6,
+            "source_rows": 195
+          },
+          "U2022.json": {
+            "history_finals": 195,
+            "source_rows": 195
+          },
+          "U2023.json": {
+            "history_finals": 195,
+            "source_rows": 195
+          },
+          "U2024.json": {
+            "history_finals": 196,
+            "source_rows": 196
+          },
+          "U2026.json": {
+            "history_finals": 128,
+            "not_a_parsed_final": 96,
+            "source_rows": 224,
+            "targets": 128
+          }
+        },
+        "sorted_target_ids_lf_sha256": "cff13c87ba86e89127682bd22e626425851f540d75b093d0b02d267745d86a0a",
+        "targets": 128
+      }
+    },
+    "bkvtb": {
+      "controls": {},
+      "inputs": {
+        "candidate_finals": 1513,
+        "candidate_removals": [
+          {
+            "away_score": 81,
+            "home_score": 92,
+            "id": "1083383",
+            "reason": "other_competition/vtb-supercup",
+            "source_member": "VTB-api-2027.json"
+          },
+          {
+            "away_score": 90,
+            "home_score": 82,
+            "id": "1083387",
+            "reason": "other_competition/vtb-supercup",
+            "source_member": "VTB-api-2027.json"
+          },
+          {
+            "away_score": 78,
+            "home_score": 88,
+            "id": "1083454",
+            "reason": "other_competition/vtb-supercup",
+            "source_member": "VTB-api-2027.json"
+          },
+          {
+            "away_score": 73,
+            "home_score": 78,
+            "id": "1083457",
+            "reason": "other_competition/vtb-supercup",
+            "source_member": "VTB-api-2027.json"
+          },
+          {
+            "away_score": 100,
+            "home_score": 76,
+            "id": "1083459",
+            "reason": "other_competition/vtb-supercup",
+            "source_member": "VTB-api-2027.json"
+          },
+          {
+            "away_score": 79,
+            "home_score": 91,
+            "id": "1083460",
+            "reason": "other_competition/vtb-supercup",
+            "source_member": "VTB-api-2027.json"
+          },
+          {
+            "away_score": 79,
+            "home_score": 83,
+            "id": "1083461",
+            "reason": "other_competition/vtb-supercup",
+            "source_member": "VTB-api-2027.json"
+          },
+          {
+            "away_score": 59,
+            "home_score": 79,
+            "id": "1083462",
+            "reason": "other_competition/vtb-supercup",
+            "source_member": "VTB-api-2027.json"
+          },
+          {
+            "away_score": 88,
+            "home_score": 82,
+            "id": "1083463",
+            "reason": "other_competition/vtb-supercup",
+            "source_member": "VTB-api-2027.json"
+          },
+          {
+            "away_score": 0,
+            "home_score": 20,
+            "id": "569281",
+            "reason": "score_outside_30_200",
+            "source_member": "VTB-info-2021.json"
+          }
+        ],
+        "old_finals": 1523,
+        "sources": {
+          "VTB-api-2027.json": {
+            "additional_candidate_exclusions": {
+              "other_competition/vtb-supercup": 9
+            },
+            "candidate_finals": 55,
+            "duplicate_rows": 0,
+            "old_exclusions": {
+              "not_final": 55
+            },
+            "old_finals": 64,
+            "raw_rows": 119,
+            "targets": 55
+          },
+          "VTB-info-2019.json": {
+            "additional_candidate_exclusions": {},
+            "candidate_finals": 205,
+            "duplicate_rows": 0,
+            "old_exclusions": {},
+            "old_finals": 205,
+            "raw_rows": 205,
+            "targets": 0
+          },
+          "VTB-info-2020.json": {
+            "additional_candidate_exclusions": {},
+            "candidate_finals": 121,
+            "duplicate_rows": 0,
+            "old_exclusions": {},
+            "old_finals": 121,
+            "raw_rows": 121,
+            "targets": 0
+          },
+          "VTB-info-2021.json": {
+            "additional_candidate_exclusions": {
+              "score_outside_30_200": 1
+            },
+            "candidate_finals": 174,
+            "duplicate_rows": 0,
+            "old_exclusions": {},
+            "old_finals": 175,
+            "raw_rows": 175,
+            "targets": 0
+          },
+          "VTB-info-2022.json": {
+            "additional_candidate_exclusions": {},
+            "candidate_finals": 121,
+            "duplicate_rows": 0,
+            "old_exclusions": {},
+            "old_finals": 121,
+            "raw_rows": 121,
+            "targets": 0
+          },
+          "VTB-info-2023.json": {
+            "additional_candidate_exclusions": {},
+            "candidate_finals": 229,
+            "duplicate_rows": 0,
+            "old_exclusions": {},
+            "old_finals": 229,
+            "raw_rows": 229,
+            "targets": 0
+          },
+          "VTB-info-2024.json": {
+            "additional_candidate_exclusions": {},
+            "candidate_finals": 307,
+            "duplicate_rows": 0,
+            "old_exclusions": {},
+            "old_finals": 307,
+            "raw_rows": 307,
+            "targets": 0
+          },
+          "VTB-info-2025.json": {
+            "additional_candidate_exclusions": {},
+            "candidate_finals": 301,
+            "duplicate_rows": 0,
+            "old_exclusions": {},
+            "old_finals": 301,
+            "raw_rows": 301,
+            "targets": 0
+          }
+        },
+        "targets": 55
+      }
+    }
+  },
+  "bootstrap": {
+    "draws": 4000,
+    "minimum_weeks": 4,
+    "seed": 1119,
+    "unit": "UTC ISO kickoff week"
+  },
+  "model_file_sha256": "eb8cc590daa4ce82020d528680c8180ac3f8290e41dd1ae7f28ddf9aa04c7f31",
+  "parameter_sha256": "dba48075bc68d7e43391996ea3904aeab5585168aadb2d9b20ff54b75ceb2f62",
+  "publications": [
+    {
+      "dataset": "alpha-repository-official-basketball",
+      "manifest_sha256": "e6c70b195e6bbf95ce50f6ea3609fc88d0ac8c28ad84a895d09c65c351494840",
+      "members": [
+        {
+          "bytes": 471184,
+          "path": "europe-basketball/U2018.json",
+          "sha256": "d4305b3dc36747a13242df021721133c98d8a0cca575209bfecbafea06041d65"
+        },
+        {
+          "bytes": 405045,
+          "path": "europe-basketball/U2019.json",
+          "sha256": "0db6ca1195fd8ae5ccef7a79762c42fc59af7b12252e5a7c0f15dd82142c4908"
+        },
+        {
+          "bytes": 462435,
+          "path": "europe-basketball/U2020.json",
+          "sha256": "94637f9bed914ad608c58c42c301e6f96f4d75609b3bb61cee076715f38f668c"
+        },
+        {
+          "bytes": 493452,
+          "path": "europe-basketball/U2021.json",
+          "sha256": "b8dad19b9f66066db8be3577ac0f2e1df5226417595b9d42bdd3eb7fe5c7e490"
+        },
+        {
+          "bytes": 484385,
+          "path": "europe-basketball/U2022.json",
+          "sha256": "59fb74555e997e0bb9c31c2f9424ec63c57eec0f6685ab127a56a90dc7c1c50a"
+        },
+        {
+          "bytes": 479637,
+          "path": "europe-basketball/U2023.json",
+          "sha256": "2aaead95ae95915b60b58c916fdbef895f9b122fe56b9653c791a293f4fef94b"
+        },
+        {
+          "bytes": 482197,
+          "path": "europe-basketball/U2024.json",
+          "sha256": "f868c319f8d41e2aebaea17cfac2d6c8d8aadad82d331a530c57d869706c7c25"
+        },
+        {
+          "bytes": 456837,
+          "path": "europe-basketball/U2026.json",
+          "sha256": "3f70808e04db5863b570630f12a1ba3c1862f8175651a628f3bc429b0c2995b8"
+        },
+        {
+          "bytes": 353760,
+          "path": "europe-basketball/VTB-api-2027.json",
+          "sha256": "7f97df69999a6e82f37aa3746d94b13b053a94b3cb6f871affde63a235e993a0"
+        }
+      ],
+      "version": "20261201T234000Z-r3"
+    },
+    {
+      "dataset": "alpha-europe-basketball-archived-seasons",
+      "manifest_sha256": "ec2d53822f11a50283269c20343bb2eb7e2fa8f1ec11849723646150a531f33f",
+      "members": [
+        {
+          "bytes": 440818,
+          "path": "vtb/infobasket/VTB-info-2019.json",
+          "sha256": "ad2d3db114ba1a41ea27d3fb200e4819ba9132a97b1f4abf691fcaffd999f8af"
+        },
+        {
+          "bytes": 223395,
+          "path": "vtb/infobasket/VTB-info-2020.json",
+          "sha256": "c5d03aee93f009e74ce5742cd4d7fc0add2974a8dafac2ae1bc479a75b5437ad"
+        },
+        {
+          "bytes": 322550,
+          "path": "vtb/infobasket/VTB-info-2021.json",
+          "sha256": "b1d28f1921a45e96111173c56460e77745371d954afb94deb54ae689013b7a7b"
+        },
+        {
+          "bytes": 263528,
+          "path": "vtb/infobasket/VTB-info-2022.json",
+          "sha256": "5a9c4b7503b0c0bd3698bdeb1ea582317650022120bf4bc95ca1a1b123b01779"
+        },
+        {
+          "bytes": 552042,
+          "path": "vtb/infobasket/VTB-info-2023.json",
+          "sha256": "6ab37c6e2e67f3821f3086f7cb463a736e56e87383d914e9c22c3205d0838830"
+        },
+        {
+          "bytes": 777982,
+          "path": "vtb/infobasket/VTB-info-2024.json",
+          "sha256": "16957fe0bcf612d7fd930e659cddd76958dc72f5f71d51297c4584c567afc031"
+        },
+        {
+          "bytes": 761553,
+          "path": "vtb/infobasket/VTB-info-2025.json",
+          "sha256": "67b942fac0840f0f5406100ac4996c5a0302569e2cf0f034bbd6dd289e14fd42"
+        }
+      ],
+      "version": "20261202-eligible-seasons-r1"
+    }
+  ],
+  "registration_commit": "3dd18a9174e91b878396f824bc47e3bf822db33c",
+  "research_only": true,
+  "rows": 311,
+  "rows_gzip_sha256": "0b384b7b9318054701bea22e5ce81df069f5ec7f46958727919dedd937703abf",
+  "rows_json_sha256": "0f52226968c0e2c525e93a6b22ad33971c2c78952e00a042f283f8e1160aa63f",
+  "scores": {
+    "bkeurocup": {
+      "fixture_day": {
+        "candidate_available": 80,
+        "losses": {
+          "home_brier": {
+            "candidate": 0.20963057433658885,
+            "candidate_minus_old": 0.0,
+            "old": 0.20963057433658885,
+            "paired_week_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "home_log_loss": {
+            "candidate": 0.6081796723694518,
+            "candidate_minus_old": 0.0,
+            "old": 0.6081796723694518,
+            "paired_week_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "margin_mae": {
+            "candidate": 10.751447243710382,
+            "candidate_minus_old": 0.0,
+            "old": 10.751447243710382,
+            "paired_week_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "total_mae": {
+            "candidate": 14.256611508472087,
+            "candidate_minus_old": 0.0,
+            "old": 14.256611508472087,
+            "paired_week_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "old_available": 80,
+        "paired": 80,
+        "paired_utc_weeks": 5,
+        "targets": 128
+      },
+      "previous_day": {
+        "candidate_available": 80,
+        "losses": {
+          "home_brier": {
+            "candidate": 0.20963057433658885,
+            "candidate_minus_old": 0.0,
+            "old": 0.20963057433658885,
+            "paired_week_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "home_log_loss": {
+            "candidate": 0.6081796723694518,
+            "candidate_minus_old": 0.0,
+            "old": 0.6081796723694518,
+            "paired_week_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "margin_mae": {
+            "candidate": 10.751447243710382,
+            "candidate_minus_old": 0.0,
+            "old": 10.751447243710382,
+            "paired_week_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "total_mae": {
+            "candidate": 14.26865635833552,
+            "candidate_minus_old": -0.02853506376152204,
+            "old": 14.29719142209704,
+            "paired_week_ci95": [
+              -0.057385338343672744,
+              0.0072125686455368765
+            ]
+          }
+        },
+        "old_available": 80,
+        "paired": 80,
+        "paired_utc_weeks": 5,
+        "targets": 128
+      }
+    },
+    "bkvtb": {
+      "fixture_day": {
+        "candidate_available": 36,
+        "losses": {
+          "home_brier": {
+            "candidate": 0.09923968662407874,
+            "candidate_minus_old": 0.002642550989392445,
+            "old": 0.0965971356346863,
+            "paired_week_ci95": [
+              -0.001117342635525118,
+              0.006803607782010522
+            ]
+          },
+          "home_log_loss": {
+            "candidate": 0.3326977223270897,
+            "candidate_minus_old": 0.0019464370551323207,
+            "old": 0.3307512852719574,
+            "paired_week_ci95": [
+              -0.007334347628181098,
+              0.011305895424240524
+            ]
+          },
+          "margin_mae": {
+            "candidate": 10.634059231776247,
+            "candidate_minus_old": -0.025958585889205812,
+            "old": 10.660017817665453,
+            "paired_week_ci95": [
+              -0.7564556934093919,
+              0.6602311063774706
+            ]
+          },
+          "total_mae": {
+            "candidate": 16.68609335840922,
+            "candidate_minus_old": 0.1717716536193505,
+            "old": 16.514321704789868,
+            "paired_week_ci95": [
+              -0.28677761327716195,
+              0.6028226760519494
+            ]
+          }
+        },
+        "old_available": 38,
+        "paired": 36,
+        "paired_utc_weeks": 7,
+        "targets": 55
+      }
+    }
+  },
+  "source_manifest_sha256": "3bdaa4e5ae77da6281f09c83fdc12e3a95077a68a60453c117482191316c7dff",
+  "study_model_file_sha256": "a22af1ac4a414ec19fa349d82e14023a033a0e632635e6089805094ccf766f7d"
+}
