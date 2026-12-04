@@ -77,11 +77,15 @@ def _college_projection(info, saved, as_of, tip):
 
 
 def _total_lines(info, as_of):
-    return sorted({line for contract in rows(info.get("basketball_contracts"))
-                   if contract.get("market_kind") == "total" and contract.get("team_side") is None
-                   and contract.get("settlement_scope") == basketball.EXPLICIT_OT
-                   and basketball._fresh_managed_contract(info, contract, as_of)
-                   and (line := number(contract.get("line"))) is not None and line > 0})
+    last_verified = {}
+    for contract in rows(info.get("basketball_contracts")):
+        line = number(contract.get("line"))
+        if (contract.get("market_kind") == "total" and contract.get("team_side") is None
+                and contract.get("settlement_scope") == basketball.EXPLICIT_OT and line is not None and line > 0
+                and basketball._fresh_managed_contract(info, contract, as_of)):
+            observed = _instant(contract["direct_contract_observed_at"])
+            last_verified[line] = max(observed, last_verified.get(line, observed))
+    return sorted((line, utc_iso(observed + basketball._MODEL_AGE)) for line, observed in last_verified.items())
 
 
 def basketball_predictions(info, *, as_of, college_forecast=None):
@@ -145,7 +149,8 @@ def basketball_predictions(info, *, as_of, college_forecast=None):
             if type(value) in (int, float) and isfinite(value):
                 entry[name] = value
         entry["totals"] = [{"line": line, "over": quote(document, "total", line, "over")["model_median"],
-                            "under": quote(document, "total", line, "under")["model_median"]} for line in lines]
+                            "under": quote(document, "total", line, "under")["model_median"],
+                            "contract_valid_until": until} for line, until in lines]
         entries.append(entry)
     # The existing NBA watch projection preferentially displays the ratings version.
     result = {"probabilities": entries[-1]["probabilities"] if entries else {}, "models": entries,

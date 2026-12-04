@@ -212,3 +212,79 @@ def test_as_of_replay_keeps_expired_market_quote_out_of_forecast(db):
         expired, = coverage.report(connection, NOW + timedelta(minutes=5))["fixtures"]
         assert not expired["forecast"]["probabilities"]
         assert expired["last_available_forecast"]["valid_until"] == packet["valid_until"]
+
+
+def test_as_of_reports_preserve_provider_names_decision_and_repeated_publication_clocks(db):
+    from polymarket_alpha_lab.papersim.football_scan.service import replace_fixture
+    from tests.test_sports_paper_football_prediction_report import START, TIME, attached
+
+    ready = dict(attached(), home_id="18", away_id="27", watch=True)
+    missing = {k: v for k, v in ready.items() if k != "model"}
+    renamed = dict(missing, home="Home FC United")
+    del renamed["fixture_id"]
+    connect, _ = db
+    with connect() as conn:
+        conn.execute("SET search_path=football_notify,pg_catalog")
+        originals = []
+        for minute, info in enumerate((ready, missing, ready, renamed)):
+            at = TIME + timedelta(minutes=minute)
+            assert replace_fixture(conn, info, START, at)["revision"] == 1
+            assert coverage.reconcile(conn, at)["changed"] == 1
+            assert coverage.reconcile(conn, at)["changed"] == 0
+            document, = coverage.report(conn, at, hours=72)["fixtures"]
+            originals.append(document)
+
+        for minute, original in enumerate(originals):
+            returned, = coverage.report(conn, TIME + timedelta(minutes=minute), hours=72)["fixtures"]
+            assert returned == original
+        assert originals[0]["sha256"] == originals[2]["sha256"]
+        assert originals[0]["recorded_at"] != originals[2]["recorded_at"]
+        assert originals[0]["home"] != originals[3]["home"]
+        assert originals[0]["decision"]["reason"] != originals[3]["decision"]["reason"]
+        records = conn.execute("SELECT count(*) AS n FROM source_cache WHERE starts_with(cache_key,%s)",
+                               (coverage.PREFIX + "publication/",)).fetchone()["n"]
+        assert records == 4
+
+        # On upgrade the old writer might only have retained the last recurrence in its current pointer.
+        conn.execute("DELETE FROM source_cache WHERE starts_with(cache_key,%s)", (coverage.PREFIX + "publication/",))
+        suffix = ready["id"] + "/1"
+        conn.execute("""UPDATE source_cache AS current SET payload=jsonb_set(history.payload,'{recorded_at}',%s)
+                          FROM source_cache AS history WHERE history.cache_key=%s AND current.cache_key=%s""",
+                     (jsonb(originals[2]["recorded_at"]), coverage.PREFIX + "history/" + suffix + "/" + originals[2]["sha256"],
+                      coverage.PREFIX + "current/" + suffix))
+        assert coverage.reconcile(conn, TIME + timedelta(minutes=3))["changed"] == 1
+        assert coverage.report(conn, TIME + timedelta(minutes=2), hours=72)["fixtures"] == [originals[2]]
+
+
+def test_basketball_contract_expires_at_its_own_clock_in_historical_forecasts(db):
+    from polymarket_alpha_lab.papersim.football_scan.service import replace_fixture
+    from polymarket_alpha_lab.papersim.sports_settlement import basketball
+    from tests.test_papersim_basketball_prediction_report import NOW as observed, TIP, model_fixture
+
+    info = model_fixture("nba")
+    verified = observed - basketball._MODEL_AGE + timedelta(minutes=1)
+    info["basketball_contracts"] = [{"market_id": "123", "condition_id": "0x" + "a" * 64, "market_kind": "total",
+                                     "line": 217.5, "team_side": None, "settlement_scope": basketball.EXPLICIT_OT,
+                                     "contract_digest": "b" * 64, "fixture_key": info["id"], "kickoff": info["kickoff"],
+                                     "direct_contract_verified": True, "direct_contract_observed_at": verified.isoformat()}]
+    connect, _ = db
+    with connect() as conn:
+        conn.execute("SET search_path=football_notify,pg_catalog")
+        replace_fixture(conn, info, TIP, observed)
+        coverage.reconcile(conn, observed)
+        first, = coverage.report(conn, observed)["fixtures"]
+        after = observed + timedelta(minutes=2)
+        expected, = coverage.report(conn, after)["fixtures"]
+        replace_fixture(conn, info, TIP, after + timedelta(minutes=1))
+        coverage.reconcile(conn, after + timedelta(minutes=1))
+        assert coverage.report(conn, observed)["fixtures"] == [first]
+        past, = coverage.report(conn, after)["fixtures"]
+        assert past == expected
+        assert len(past["forecast"]["probabilities"]) == 2
+        assert all(not m["totals"] for m in past["forecast"]["models"])
+        for model in first["forecast"]["models"]:
+            assert [item["line"] for item in model["totals"]] == [217.5]
+            for item in model["totals"]:
+                del item["contract_valid_until"]
+        assert coverage._forecast_at_cutoff(first, observed) == first["forecast"]
+        assert all(not model["totals"] for model in coverage._forecast_at_cutoff(first, after)["models"])

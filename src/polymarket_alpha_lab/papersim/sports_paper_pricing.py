@@ -47,7 +47,7 @@ def best_ask(levels: Iterable) -> float | None:
     return lowest
 
 
-def _best_ask_details(levels: Iterable) -> tuple[Decimal, Decimal] | None:
+def best_ask_details(levels: Iterable) -> tuple[Decimal, Decimal] | None:
     """Return the lowest valid ask and all shares resting at that exact price."""
     lowest = None
     size_at_lowest = Decimal(0)
@@ -79,7 +79,7 @@ def book_evidence(raw_book, *, token_id, condition_id, observed_at):
         return None
     if not isinstance(raw_book.get("asks"), list):
         return None
-    details = _best_ask_details(raw_book["asks"])
+    details = best_ask_details(raw_book["asks"])
     if details is None or not isinstance(observed_at, datetime) or observed_at.utcoffset() is None:
         return None
     try:

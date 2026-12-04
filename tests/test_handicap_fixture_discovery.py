@@ -70,6 +70,7 @@ def test_root_and_more_markets_share_one_batch_and_each_registered_response(tmp_
     report = discover(store, fixture, out, repeat=True)
     assert len(report["markets"]) == 2 and report["formal_entries"] == report["one_share_scenarios"] == 0
     manifest = json.loads((out / "manifest.json").read_bytes())
+    assert manifest["ask_depth_method"] == quotes.DEPTH_METHOD
     cover = manifest["fixture_discovery"][fixture["id"]]
     assert cover["status"] == "spreads_found" and cover["market_ids"] == [m["id"] for m in child["markets"]]
     assert [url for url, _ in store.calls] == [*store.events, BOOKS]

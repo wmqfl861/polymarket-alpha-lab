@@ -8,10 +8,14 @@ import json
 from pathlib import Path
 import re
 
+from polymarket_alpha_lab.papersim import sports_paper_pricing
 from polymarket_alpha_lab.papersim.adapters import polymarket as pm
 from polymarket_alpha_lab.papersim.basketball_study import public_data as common
 from polymarket_alpha_lab.papersim.basketball_study.research import CONDITION_ID, _market_scope
 from polymarket_alpha_lab.papersim.football_evidence.public_data import _fee_rate, _regulation
+
+
+DEPTH_METHOD = "sum_at_best_ask"
 
 
 def registered(directory, entry):
@@ -94,18 +98,23 @@ def handicap(event, market, sport):
     return giver, amount, tokens, threshold, scope
 
 
-def quote(raw, token, condition, received):
+def quote(raw, token, condition, received, *, sum_depth=True):
     if raw["asset_id"] != token or raw["market"] != condition:
         raise ValueError("CLOB token or condition does not match Gamma")
     book = pm._parse_order_book(token, raw)
-    bid = next((level for level in book.bids if level.size > 0), None)
-    ask = next((level for level in book.asks if level.size > 0), None)
+    bid, ask = book.executable_top
     if not bid or not ask or bid.price >= ask.price:
         raise ValueError("Missing positive-sized two-sided book or crossed prices")
+    ask_size = ask.size
+    if sum_depth:
+        depth = sports_paper_pricing.best_ask_details(raw["asks"])
+        if not depth or float(depth[0]) != ask.price:
+            raise ValueError("Displayed depth does not match the parsed best ask")
+        ask_size = float(depth[1])
     if not book.book_observed_at or book.book_observed_at > received:
         raise ValueError("Missing or future exchange timestamp")
     age = received - book.book_observed_at
-    return {"token_id": token, "bid": bid.price, "ask": ask.price, "ask_size": ask.size,
+    return {"token_id": token, "bid": bid.price, "ask": ask.price, "ask_size": ask_size,
             "gross_decimal_odds": round(1 / ask.price, 4), "exchange_time": book.book_observed_at.isoformat(),
             "book_age_seconds": round(age.total_seconds(), 3), "within_five_minutes": age <= timedelta(minutes=5)}
 
@@ -113,6 +122,9 @@ def quote(raw, token, condition, received):
 def replay(directory, *, allow_missing_books=False, read_registered=None):
     read = read_registered or registered_reader(directory)
     manifest = json.loads((directory / "manifest.json").read_bytes())
+    if "ask_depth_method" in manifest and manifest["ask_depth_method"] != DEPTH_METHOD:
+        raise ValueError("Unknown registered ask depth method")
+    sum_depth = "ask_depth_method" in manifest
     books, batch = read(manifest["books"])
     received = common.stamp(batch["received_at"])
     by_token = {book["asset_id"]: book for book in books}
@@ -149,7 +161,7 @@ def replay(directory, *, allow_missing_books=False, read_registered=None):
             try:
                 if book is None:
                     raise ValueError("Missing requested outcome book")
-                result = quote(book, token, market["conditionId"], received)
+                result = quote(book, token, market["conditionId"], received, sum_depth=sum_depth)
             except (ValueError, pm._MarketRejected) as error:
                 if not allow_missing_books:
                     raise

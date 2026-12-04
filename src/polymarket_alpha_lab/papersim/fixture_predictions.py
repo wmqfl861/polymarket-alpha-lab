@@ -40,25 +40,34 @@ def _published_pregame(connection, fixtures, now, *, team_only=False):
     if not fixtures:
         return {}
     wanted = {f["id"]: f for f in fixtures}
-    stems = [f"{PREFIX}history/{f['id']}/{f['revision']}/" for f in fixtures]
-    # A history key ends in a lowercase hex digest. Bound its prefix with the source_cache primary key.
+    suffixes = [f"{f['id']}/{f['revision']}/" for f in fixtures]
+    # The original content index stores its first publication. The clock index also covers recurrences.
     rows = connection.execute("""
         SELECT wanted.id, published.payload
-          FROM unnest(%(ids)s::text[], %(stems)s::text[], %(kickoffs)s::timestamptz[]) AS wanted(id,stem,kickoff)
+          FROM unnest(%(ids)s::text[], %(suffixes)s::text[], %(kickoffs)s::timestamptz[]) AS wanted(id,suffix,kickoff)
           CROSS JOIN LATERAL (
-            SELECT h.payload FROM football_notify.source_cache h
-             WHERE h.cache_key >= wanted.stem AND h.cache_key < wanted.stem || 'g'
-               AND h.cache_key = wanted.stem || (h.payload->>'sha256')
-               AND h.payload->>'sha256' ~ '^[a-f0-9]{64}$'
+            SELECT jsonb_set(h.payload, '{recorded_at}', to_jsonb(e.at)) AS payload
+              FROM (
+                SELECT b.payload->>'sha256' AS digest, b.payload->>'recorded_at' AS at, 0 AS ordinal
+                  FROM football_notify.source_cache b
+                 WHERE b.cache_key >= %(history)s || wanted.suffix AND b.cache_key < %(history)s || wanted.suffix || 'g'
+                   AND b.cache_key = %(history)s || wanted.suffix || (b.payload->>'sha256')
+                UNION ALL
+                SELECT t.payload->>'sha256', t.payload->>'recorded_at', (t.payload->>'sequence')::int
+                  FROM football_notify.source_cache t
+                 WHERE t.cache_key >= %(changes)s || wanted.suffix AND t.cache_key < %(changes)s || wanted.suffix || ':'
+                   AND t.cache_key = %(changes)s || wanted.suffix || (t.payload->>'recorded_at') || '/' || (t.payload->>'sequence')
+              ) e
+              JOIN football_notify.source_cache h ON h.cache_key = %(history)s || wanted.suffix || e.digest
+             WHERE h.payload->>'sha256'=e.digest AND e.digest ~ '^[a-f0-9]{64}$'
                AND (NOT %(team_only)s OR (h.payload#>>'{forecast,basis}' NOT IN ('unavailable','market_reference')
                                           AND h.payload#>'{forecast,probabilities}' <> '{}'::jsonb))
-               AND CASE WHEN pg_input_is_valid(h.payload->>'recorded_at','timestamptz')
-                        THEN (h.payload->>'recorded_at')::timestamptz <= %(now)s
-                             AND (h.payload->>'recorded_at')::timestamptz < wanted.kickoff ELSE false END
-             ORDER BY (h.payload->>'recorded_at')::timestamptz DESC, h.cache_key LIMIT 1
+               AND CASE WHEN pg_input_is_valid(e.at,'timestamptz') THEN
+                     e.at::timestamptz <= %(now)s AND e.at::timestamptz < wanted.kickoff ELSE false END
+             ORDER BY e.at::timestamptz DESC, e.ordinal DESC, h.cache_key LIMIT 1
           ) published
-        """, {"ids": list(wanted), "stems": stems, "kickoffs": [f["kickoff"] for f in fixtures],
-              "team_only": team_only, "now": now})
+        """, {"ids": list(wanted), "suffixes": suffixes, "kickoffs": [f["kickoff"] for f in fixtures],
+              "history": PREFIX + "history/", "changes": PREFIX + "publication/", "team_only": team_only, "now": now})
     retained = {}
     for item in rows:
         key, document = item["id"], item["payload"]
@@ -74,6 +83,8 @@ def _forecast_at_cutoff(published, now):
     if not published:
         return _empty("fixture_updated_after_cutoff")
     forecast = published["forecast"]
+    if _time(published["recorded_at"]) == now:
+        return forecast
     if forecast["basis"] == "market_reference":
         expiry = _time(forecast.get("valid_until"))
         return forecast if expiry and now < expiry else _empty("market_reference_expired")
@@ -88,6 +99,11 @@ def _forecast_at_cutoff(published, now):
             observed = _time(model.get("observed_at"))
             if not observed or not observed <= now <= observed + age:
                 continue
+        if "totals" in model:
+            totals = [line for line in model["totals"] if (until := _time(line.get("contract_valid_until")))
+                      and now <= until]
+            if len(totals) != len(model["totals"]):
+                model = dict(model, totals=totals)
         valid.append(model)
     if len(valid) < len(models):
         if not valid:
@@ -97,6 +113,8 @@ def _forecast_at_cutoff(published, now):
         if "model_version" in result:
             result["model_version"] = selected["model_version"]
         return result
+    if valid != models:
+        return dict(forecast, models=valid)
     return forecast
 
 
@@ -258,6 +276,20 @@ def _decision(row, forecast, review, official, now):
 
 def _empty(reason):
     return {"basis": "unavailable", "probabilities": {}, "models": [], "reason": reason}
+
+
+def _published_decision(row, published, forecast, review, position, now):
+    if review or position:
+        return _decision(row, forecast, review, position, now)
+    decision = published["decision"]
+    reason = decision["reason"]
+    if reason == "before_formal_review_window" and row["kickoff"] - now <= timedelta(minutes=90):
+        reason = "no_completed_formal_review"
+    if not forecast["probabilities"] and published["forecast"]["probabilities"] and reason in {
+        "market_reference_only", "research_only", "before_formal_review_window", "no_completed_formal_review"
+    }:
+        reason = forecast.get("reason_code") or forecast["reason"]
+    return dict(decision, reason=reason)
 
 
 def _market(row, now):
@@ -437,6 +469,10 @@ def _evaluate(connection, now, hours, past_hours, *, catch_up=False, include_res
             "kickoff": _iso(row["kickoff"]), "scope": _scope(row), "forecast": forecast,
             "decision": _decision(row, forecast, reviews.get(key), positions.get(key), now),
         }
+        if key[0] in published and row["kickoff"] > now:
+            for field in ("sport", "league", "home", "away", "scope"):
+                document[field] = previous[field]
+            document["decision"] = _published_decision(row, previous, forecast, reviews.get(key), positions.get(key), now)
         if key in watches:
             document["zero_stake_watch"] = watches[key]
         if row["kickoff"] <= now and document["scope"] == "reference" and forecast["basis"] in ("unavailable", "market_reference"):
@@ -518,11 +554,7 @@ def reconcile(connection, now):
                     SELECT u.id || '/' || u.revision::text AS suffix, u.document
                     FROM jsonb_to_recordset(%(rows)s) AS u(id text, revision integer, document jsonb)
                     JOIN football_notify.fixture f ON f.id=u.id AND f.revision=u.revision AND f.last_seen<=%(now)s
-                ), history AS (
-                    INSERT INTO football_notify.source_cache (cache_key, payload)
-                    SELECT %(prefix)s || 'history/' || suffix || '/' || (document->>'sha256'), document FROM valid
-                    ON CONFLICT DO NOTHING
-                )
+                ), advanced AS (
                 INSERT INTO football_notify.source_cache AS previous (cache_key, payload)
                 SELECT %(prefix)s || 'current/' || suffix, document FROM valid
                 ON CONFLICT (cache_key) DO UPDATE SET payload=excluded.payload
@@ -530,8 +562,39 @@ def reconcile(connection, now):
                            THEN (previous.payload->>'recorded_at')::timestamptz ELSE '-infinity'::timestamptz END)
                       <= (excluded.payload->>'recorded_at')::timestamptz
                   AND previous.payload->>'sha256' IS DISTINCT FROM excluded.payload->>'sha256'
+                RETURNING substring(cache_key FROM length(%(prefix)s || 'current/')+1) AS suffix, payload AS doc,
+                          OLD.payload AS prior
+                ), history AS (
+                    INSERT INTO football_notify.source_cache (cache_key, payload)
+                    SELECT %(prefix)s || 'history/' || suffix || '/' || (doc->>'sha256'), doc FROM advanced
+                    ON CONFLICT DO NOTHING
+                ), occurrences AS (
+                    SELECT suffix, doc, 1 AS successor FROM advanced
+                    UNION ALL
+                    SELECT a.suffix, a.prior, 0 FROM advanced a
+                      JOIN football_notify.source_cache h ON h.cache_key =
+                            %(prefix)s || 'history/' || a.suffix || '/' || (a.prior->>'sha256')
+                     WHERE h.payload->>'recorded_at' <> a.prior->>'recorded_at'
+                       AND (h.payload - 'recorded_at') = (a.prior - 'recorded_at')
+                       AND NOT EXISTS (SELECT 1 FROM football_notify.source_cache t
+                         WHERE starts_with(t.cache_key, %(prefix)s || 'publication/' || a.suffix || '/' ||
+                                           (a.prior->>'recorded_at') || '/') AND t.payload->>'sha256'=a.prior->>'sha256')
+                ), clocks AS (
+                    SELECT doc, successor, %(prefix)s || 'publication/' || suffix || '/' || (doc->>'recorded_at') || '/' AS stem
+                      FROM occurrences
+                ), sequenced AS (
+                    SELECT c.*, row_number() OVER (PARTITION BY stem ORDER BY successor) +
+                                     (SELECT count(*) FROM football_notify.source_cache t
+                                      WHERE t.cache_key >= c.stem AND t.cache_key < c.stem || ':') AS seq
+                      FROM clocks c
+                ), published AS (
+                    INSERT INTO football_notify.source_cache(cache_key,payload)
+                    SELECT stem || seq::text, jsonb_build_object('recorded_at', doc->>'recorded_at', 'sha256', doc->>'sha256',
+                                                               'sequence', seq) FROM sequenced
+                )
+                SELECT count(*) AS n FROM advanced
                 """, {"prefix": PREFIX, "rows": jsonb(updates), "now": now},
-            ).rowcount
+            ).fetchone()["n"]
         stats = _summarize(entries)
         stats["pending_persistence"] -= changed
         if any(item["league"] in {"cbb", "cwbb"} and _time(item["kickoff"]) > now

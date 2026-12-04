@@ -59,18 +59,38 @@ def test_rejected_route_remains_stopped_with_new_parameters(monkeypatch):
 
 
 class _HistoryArchive(FakeConn):
+    def cursor(self, *, name=None):
+        if name is None:
+            return super().cursor()
+        archive = self
+
+        class Observations:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def execute(self, sql, params):
+                assert name == "public_history_receipts" and "WITH observations" in sql
+                self.params = params
+
+            def __iter__(self):
+                kinds, prefix, *_ = self.params
+                return archive.observations(kinds, prefix)
+
+        return Observations()
+
+    def observations(self, kinds, prefix):
+        for row in self.snapshots.values():
+            if row["kind"] not in kinds or not row["source"].startswith(prefix):
+                continue
+            rec = json.loads(row["content"])
+            body = self.snapshots.get(rec["body_sha256"])
+            legacy = body and rec["status"] == 200 and "stop_reason" not in rec and "json_status" not in rec
+            yield row["content_sha256"], row["content"], body["content"] if legacy else None
+
     def execute(self, sql, params):
-        if "WITH observations" in sql:
-            kinds, prefix = params
-            result = []
-            for row in self.snapshots.values():
-                if row["kind"] not in kinds or not row["source"].startswith(prefix):
-                    continue
-                rec = json.loads(row["content"])
-                body = self.snapshots.get(rec["body_sha256"])
-                first = body["content"][:256] if body and rec["status"] == 200 and "stop_reason" not in rec else None
-                result.append((row["content_sha256"], row["content"], first))
-            return result
         assert sql.startswith("SELECT content FROM papersim.snapshots")
         row = self.snapshots.get(params[0])
         class Cursor:
@@ -117,10 +137,10 @@ def test_refusal_is_archived_before_restart_without_inventing_a_body(
     receipt = json.loads(archive.snapshots[stopped.value.evidence["receipt_sha256"]]["content"])
     if body_error:
         assert receipt["body_sha256"] is None and receipt["body_error"] == body_error
-        assert {row["kind"] for row in archive.snapshots.values()} == {http.BODYLESS_REFUSAL_KIND}
+        assert {row["kind"] for row in archive.snapshots.values()} == {http.BODYLESS_REFUSAL_KIND, http.ROUTE_STOP_KIND}
     else:
         assert archive.snapshots[receipt["body_sha256"]]["content"] == raw
-        assert {row["kind"] for row in archive.snapshots.values()} == {http.RAW_KIND, http.RECEIPT_KIND}
+        assert {row["kind"] for row in archive.snapshots.values()} == {http.RAW_KIND, http.RECEIPT_KIND, http.ROUTE_STOP_KIND}
     before = datetime.fromisoformat(receipt["received_at"]) - timedelta(microseconds=1)
     assert not inventory.ArchivedReader(archive, collect=False, cutoff=before).rejected
     assert inventory.ArchivedReader(archive, collect=False).get(url) == (None, None)
@@ -182,6 +202,60 @@ def test_price_workers_check_shared_stop_before_next_dispatch(monkeypatch):
     with pytest.raises(InterruptedError):
         peer.open(Request(url, method="GET"), 15)
     assert connection.requests == 1
+
+
+def test_idle_reader_and_price_fetch_observe_committed_route_marker(monkeypatch):
+    archive = _HistoryArchive()
+    first = inventory.ArchivedReader(archive, collect=True)
+    idle = inventory.ArchivedReader(archive, collect=True)
+    url = http.prices_history_url("41", 1, 61)
+    sibling = http.prices_history_url("42", 1, 61)
+    monkeypatch.setattr(http, "build_opener", lambda *a: _Response(429, "application/json", b"", 0))
+    with pytest.raises(http.Rejected) as original:
+        first.get(url)
+
+    class NoDispatch:
+        def open(self, *args, **kwargs):
+            pytest.fail("dispatched after the other collector committed its stop")
+
+    monkeypatch.setattr(http, "build_opener", lambda *a: NoDispatch())
+    with pytest.raises(http.Rejected) as from_reader:
+        idle.get(sibling)
+    with pytest.raises(http.Rejected) as from_worker:
+        http.fetch_and_archive(archive, sibling, opener=NoDispatch())
+    assert (from_reader.value.evidence["receipt_sha256"] == from_worker.value.evidence["receipt_sha256"]
+            == original.value.evidence["receipt_sha256"])
+    assert http.fetch_and_archive(archive, http.REGISTRY,
+                                  opener=_Response(200, "application/json", b"[]", 2))["payload"] == []
+
+
+@pytest.mark.parametrize("legacy", [True, False])
+def test_invalid_json_is_an_archived_gap_until_a_valid_receipt_exists(legacy):
+    archive = _HistoryArchive()
+    raw = b'{"sport":'
+    url = http.REGISTRY
+    if legacy:
+        at = datetime.now(UTC)
+        digest = sha256(raw).hexdigest()
+        register = http.snapshots.register_snapshot
+        register(archive, http.SnapshotRegistration(raw, http.RAW_KIND, http.NAMESPACE + "/responses/test", at))
+        receipt = {"namespace": http.NAMESPACE, "request": {"method": "GET", "url": url}, "status": 200,
+                   "body_sha256": digest, "received_at": at.isoformat(), "response_headers": {"content_type": "application/json"}}
+        register(archive, http.SnapshotRegistration(json.dumps(receipt).encode(), http.RECEIPT_KIND,
+                                                     http.NAMESPACE + "/receipts/test", at))
+    else:
+        with pytest.raises(http.PublicHistoryError, match="public_history_json_invalid"):
+            http.fetch_and_archive(archive, url, opener=_Response(200, "application/json", raw, len(raw)))
+        rec, = [r for r in archive.snapshots.values() if r["kind"] == http.RECEIPT_KIND]
+        document = json.loads(rec["content"])
+        assert document["json_status"] == "invalid"
+        at = rec["fetched_at"]
+    assert archive.snapshots[sha256(raw).hexdigest()]["content"] == raw
+    good = http.fetch_and_archive(archive, url, opener=_Response(200, "application/json", b"[]", 2))
+    earlier = inventory.ArchivedReader(archive, collect=False, cutoff=at)
+    assert url not in earlier.receipts and not earlier.rejected
+    assert earlier.get(url) == (None, None)
+    assert inventory.ArchivedReader(archive, collect=False).get(url) == ([], good["receipt_sha256"])
 
 
 def test_basketball_moneyline_directions_follow_official_away_first_order():

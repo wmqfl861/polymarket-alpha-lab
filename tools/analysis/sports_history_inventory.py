@@ -26,8 +26,10 @@ def endpoint(url):
 
 
 def receipt_index(conn, *, cutoff=None):
-    with conn.transaction():
-        cursor = conn.execute(
+    with conn.transaction(), conn.cursor(name="public_history_receipts") as cursor:
+        # Stream original bodies only for legacy receipts without a recorded JSON verdict.
+        cursor.itersize = 32
+        cursor.execute(
             """
             WITH observations AS MATERIALIZED (
                 SELECT content_sha256, content, fetched_at,
@@ -35,15 +37,18 @@ def receipt_index(conn, *, cutoff=None):
                   FROM papersim.snapshots WHERE kind=ANY(%s) AND starts_with(source,%s)
             )
             SELECT r.content_sha256, r.content,
-                   (SELECT substring(b.content FROM 1 FOR 256) FROM papersim.snapshots b
+                   (SELECT b.content FROM papersim.snapshots b
                      WHERE b.content_sha256 = r.receipt->>'body_sha256'
-                       AND r.receipt->>'status'='200' AND NOT (r.receipt ? 'stop_reason'))
-              FROM observations r ORDER BY fetched_at,content_sha256
+                       AND r.receipt->>'status'='200' AND NOT (r.receipt ? 'stop_reason')
+                       AND NOT (r.receipt ? 'json_status'))
+              FROM observations r
+             WHERE (%s::timestamptz IS NULL OR (r.receipt->>'received_at')::timestamptz <= %s)
+             ORDER BY fetched_at,content_sha256
             """,
-            ([http.RECEIPT_KIND, http.BODYLESS_REFUSAL_KIND], http.NAMESPACE + "/receipts/"),
+            ([http.RECEIPT_KIND, http.BODYLESS_REFUSAL_KIND], http.NAMESPACE + "/receipts/", cutoff, cutoff),
         )
         receipts, rejected = {}, {}
-        for digest, data, prefix in cursor:
+        for digest, data, legacy_body in cursor:
             raw = bytes(data)
             if sha256(raw).hexdigest() != digest:
                 raise ValueError("Public history receipt digest mismatch")
@@ -57,22 +62,25 @@ def receipt_index(conn, *, cutoff=None):
             if rec["request"]["method"] != "GET" or rec["namespace"] != http.NAMESPACE:
                 raise ValueError("Inconsistent public history receipt")
             rec["receipt_sha256"] = digest
-            prefix = bytes(prefix) if prefix is not None else None
-            # For old receipts whose entire prefix is whitespace, inspect the rest before admitting work.
-            if prefix and not prefix.removeprefix(b"\xef\xbb\xbf").strip():
-                row = conn.execute("SELECT content FROM papersim.snapshots WHERE content_sha256=%s",
-                                   (rec["body_sha256"],)).fetchone()
-                if row is None or sha256(bytes(row[0])).hexdigest() != rec["body_sha256"]:
-                    raise ValueError("Public history body missing or changed")
-                prefix = bytes(row[0])
+            legacy_body = bytes(legacy_body) if legacy_body is not None else None
             stop = rec.get("stop_reason") or http.response_stop(
-                rec["status"], rec["response_headers"]["content_type"], prefix
+                rec["status"], rec["response_headers"]["content_type"], legacy_body
             )
             if stop:
                 rec["stop_reason"] = stop
                 rejected[endpoint(url)] = rec
-            else:
-                receipts.setdefault(url, rec)
+                continue
+            verdict = rec.get("json_status")
+            if verdict is None:
+                if legacy_body is None or sha256(legacy_body).hexdigest() != rec["body_sha256"]:
+                    raise ValueError("Public history body missing or changed")
+                try:
+                    json.loads(legacy_body)
+                except (ValueError, RecursionError):
+                    continue
+            elif verdict != "valid":
+                continue
+            receipts.setdefault(url, rec)
     return receipts, rejected
 
 

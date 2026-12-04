@@ -18,7 +18,7 @@ from polymarket_alpha_lab.papersim.store_psycopg import connect_managed
 
 from .handicap_discovery import check_fixture_event, discover
 from .handicap_review import preview
-from .sports_handicap_quotes import handicap, registered
+from .sports_handicap_quotes import DEPTH_METHOD, handicap, registered
 
 
 def read_fixtures(ids):
@@ -132,6 +132,7 @@ def capture(store, fixture_rows, selections, directory, *, fixture_ids=()):
             raise ValueError("repeated outcome token across selected contracts")
         manifest = {"markets": selected}
         if tokens:
+            manifest["ask_depth_method"] = DEPTH_METHOD
             response = store.fetch(pm.CLOB_BASE_URL + "/books", [{"token_id": t} for t in tokens])
             manifest["books"] = _export_response(store, staging, "clob-books", response)
         if coverage:

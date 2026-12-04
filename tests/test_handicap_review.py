@@ -11,6 +11,7 @@ from polymarket_alpha_lab.papersim.basketball_scan.models import model_document
 from polymarket_alpha_lab.papersim.basketball_study import public_data as common
 from tests.test_handicap_probabilities import ARCHIVE, fixture_market
 from tools.analysis.handicap_review import preview
+from tools.analysis.sports_handicap_quotes import DEPTH_METHOD
 
 
 def soccer_snapshot():
@@ -88,7 +89,7 @@ def test_revision_cannot_introduce_later_or_mismatched_evidence(problem):
             "model_unavailable_at_fixture_snapshot" if problem == "late_model" else "no_pregame_fixture_snapshot_at_quote"]
 
 
-@pytest.mark.parametrize("problem", ["stale_other_token", "less_than_one_share", "missing_other_token",
+@pytest.mark.parametrize("problem", ["stale_other_token", "less_than_one_share", "split_best_ask", "missing_other_token",
                                      "invalid_other_book", "invalid_peer_market_book"])
 def test_one_share_requires_a_fresh_pair_and_executable_size(tmp_path, problem):
     for path in ARCHIVE.iterdir():
@@ -112,6 +113,11 @@ def test_one_share_requires_a_fresh_pair_and_executable_size(tmp_path, problem):
         by_token[away["token_id"]]["bids"] = "invalid"
     elif problem == "invalid_peer_market_book":
         by_token[basketball["sides"][0]["token_id"]]["asks"] = "invalid"
+    elif problem == "split_best_ask":
+        asks = by_token[home["token_id"]]["asks"]
+        best = min(asks, key=lambda level: float(level["price"]))
+        best["size"] = "0.4"
+        asks.append(dict(best, size="0.8"))
     else:
         for level in by_token[home["token_id"]]["asks"]:
             level["size"] = "0.1"
@@ -124,6 +130,19 @@ def test_one_share_requires_a_fresh_pair_and_executable_size(tmp_path, problem):
     result = preview(tmp_path, [soccer_snapshot()])
     row = result["markets"][0]
     assert row["forecast"]["sides"]["home"]["model_median"] > .5
+    if problem == "split_best_ask":
+        assert row["sides"][0]["ask_size"] == 0.4 and result["one_share_scenarios"] == 0
+        manifest["ask_depth_method"] = DEPTH_METHOD
+        manifest_path.write_text(json.dumps(manifest))
+        revalued = preview(tmp_path, [soccer_snapshot()])
+        home_side = revalued["markets"][0]["sides"][0]
+        assert home_side["ask_size"] == 1.2 and home_side["hypothetical_fill"]["quantity_shares"] == 1
+        assert revalued["one_share_scenarios"] == 1
+        manifest["ask_depth_method"] = "unregistered"
+        manifest_path.write_text(json.dumps(manifest))
+        with pytest.raises(ValueError, match="Unknown registered ask depth"):
+            preview(tmp_path, [soccer_snapshot()])
+        return
     if problem == "invalid_peer_market_book":
         assert result["one_share_scenarios"] == 1
         assert "unavailable_two_sided_book" in result["markets"][1]["blockers"]

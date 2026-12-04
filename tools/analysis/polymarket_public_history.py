@@ -23,6 +23,7 @@ RAW_KIND = "public_market_history_response_v1"
 RECEIPT_KIND = "public_market_history_receipt_v1"
 # Ordinary receipt kinds always refer to a registered, complete original.
 BODYLESS_REFUSAL_KIND = "public_market_history_bodyless_refusal_v1"
+ROUTE_STOP_KIND = "public_market_history_route_stop_v1"
 REGISTRY = pm.GAMMA_BASE_URL + "/sports"
 EVENTS = pm.GAMMA_EVENTS_URL
 MARKETS = pm.GAMMA_MARKETS_BY_CONDITION_URL
@@ -89,6 +90,33 @@ def response_stop(status, content_type, body=None):
     if content_type != "application/json":
         return "unexpected_content_type"
     return None
+
+
+def _route_marker(url):
+    parts = urlsplit(url)
+    route = parts.netloc + "/" + parts.path.split("/")[1]
+    # Stable bytes make the existing snapshot primary key an indexed stop lookup.
+    return (NAMESPACE + "/stopped/" + route).encode("ascii")
+
+
+def _check_route(connection, marker):
+    digest = sha256(marker).hexdigest()
+    with connection.transaction():
+        row = snapshots.read_snapshot(connection, digest)
+        if row is None:
+            return
+        prefix = NAMESPACE + "/receipts/"
+        if row["content"] != marker or row["kind"] != ROUTE_STOP_KIND or not row["source"].startswith(prefix):
+            raise PublicHistoryError("invalid_public_history_route_stop")
+        receipt_digest = row["source"][len(prefix):]
+        receipt = snapshots.read_snapshot(connection, receipt_digest)
+        if (receipt is None or sha256(receipt["content"]).hexdigest() != receipt_digest
+                or receipt["kind"] not in (RECEIPT_KIND, BODYLESS_REFUSAL_KIND)):
+            raise PublicHistoryError("invalid_public_history_refusal_receipt")
+        record = json.loads(receipt["content"])
+        if not record.get("stop_reason") or _route_marker(record["request"]["url"]) != marker:
+            raise PublicHistoryError("invalid_public_history_refusal_receipt")
+        raise Rejected(record["status"], {"receipt_sha256": receipt_digest, "stop_reason": record["stop_reason"]})
 
 
 def _number(text, length):
@@ -270,6 +298,8 @@ def fetch_and_archive(connection, url: str, *, opener=None, now=None, on_stop=No
     )
     if opener is None:
         opener = build_opener(ProxyHandler({}), pm._NoRedirect())
+    marker = _route_marker(url)
+    _check_route(connection, marker)
     status = None
     response_headers = {}
     raw = None
@@ -325,20 +355,22 @@ def fetch_and_archive(connection, url: str, *, opener=None, now=None, on_stop=No
         receipt["stop_reason"] = stop
     if body_error is not None:
         receipt["body_error"] = body_error
-    receipt_bytes = json.dumps(
-        receipt,
-        sort_keys=True,
-        ensure_ascii=False,
-        separators=(",", ":"),
-        allow_nan=False,
-    ).encode("utf-8")
     key = sha256(url.encode("ascii")).hexdigest()
-    receipt_source = f"{NAMESPACE}/receipts/{key}/{sha256(receipt_bytes).hexdigest()}"
     with connection.transaction():
         if raw is not None:
             snapshots.register_snapshot(connection, SnapshotRegistration(
                 raw, RAW_KIND, f"{NAMESPACE}/responses/{key}/{body_sha256}", received_at
             ))
+        if not stop:
+            try:
+                payload = json.loads(raw)
+                receipt["json_status"] = "valid"
+            except (ValueError, RecursionError):
+                receipt["json_status"] = "invalid"
+        receipt_bytes = json.dumps(
+            receipt, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False
+        ).encode("utf-8")
+        receipt_source = f"{NAMESPACE}/receipts/{key}/{sha256(receipt_bytes).hexdigest()}"
         receipt_row = snapshots.register_snapshot(
             connection,
             SnapshotRegistration(
@@ -348,6 +380,10 @@ def fetch_and_archive(connection, url: str, *, opener=None, now=None, on_stop=No
                 received_at,
             ),
         )
+        if stop:
+            snapshots.register_snapshot(connection, SnapshotRegistration(
+                marker, ROUTE_STOP_KIND, NAMESPACE + "/receipts/" + receipt_row["content_sha256"], received_at
+            ))
     evidence = {
         "status": status,
         "body_sha256": body_sha256,
@@ -358,11 +394,7 @@ def fetch_and_archive(connection, url: str, *, opener=None, now=None, on_stop=No
     }
     if stop:
         raise Rejected(status, {**evidence, "stop_reason": stop})
-    try:
-        payload = json.loads(raw)
-    except (UnicodeDecodeError, json.JSONDecodeError) as error:
-        raise PublicHistoryError(
-            f"public_history_json_invalid; evidence={evidence}"
-        ) from error
+    if receipt["json_status"] != "valid":
+        raise PublicHistoryError(f"public_history_json_invalid; evidence={evidence}")
     evidence["payload"] = payload
     return evidence
