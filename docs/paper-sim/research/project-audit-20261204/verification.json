@@ -484,5 +484,379 @@
     "live_file_changes": 0,
     "host_systemd_commands": 0,
     "business_calls": 0
+  },
+  "full_suites": {
+    "offline": {
+      "source_commit": "b45de2c1a6fa05dfa2dbe1bb35a5232064a232a4",
+      "profile": "offline",
+      "python_version": "3.12.3",
+      "pytest_version": "9.1.1",
+      "postgres_version": null,
+      "pytest_started_utc": "2026-12-04T10:55:21+00:00",
+      "pytest_finished_utc": "2026-12-04T11:44:29+00:00",
+      "exit_code": 0,
+      "harness_exit": 0,
+      "counts": {
+        "passed": 45256,
+        "skipped": 635,
+        "failed": 0,
+        "errors": 0
+      },
+      "collected": 45891,
+      "test_command": "python -m pytest -q -ra -p no:cacheprovider -p tools.pytest_failure_evidence --tb=long --show-capture=all --capture=fd -o verbosity_assertions=2 --failure-evidence /gate/failures.jsonl --junitxml=<temporary-file>",
+      "runner_sha256": "2672e4d9e3d62203e5478ef634ffa56859881d31504a6b70b9cc62c519abc339",
+      "frozen_test_input_commits": [
+        "1a2760bc411f1157647be6ec87a57cd368b2eb9a",
+        "195017196f90287128f27af9ae832ea42864e5dc",
+        "bcce1b17f7263ab89859febfcb56188c295ab371",
+        "a56b7d03f73c405685446c475919f63879ed7aaf",
+        "151f4e4ab913e729b1bf47face6ceb1df285535d",
+        "7f73a3e5e2cf1519ee1b18104950eabacaf3be26"
+      ],
+      "deployed_sports_reference_verified": true,
+      "psycopg_version": null,
+      "receipt_sha256": "aa1e9a62a0252aa18a79ffb5bd9c5d1ff8874f3264821227e273303db2e8cc7b",
+      "failure_evidence_sha256": "e679794517d1253e3bcb46e0b1461c92ece24c043f137132754faaa8045ef82c",
+      "stdout_sha256": "5d3624c7be1152b44b74911ffdc142c507bec84cb60f3dc4bec5d1f6957ea9c2",
+      "junit_sha256": "d1e09c570925319047f1ac9e6aeae21b2428d4f6409f342eb025ad920602a724"
+    },
+    "native": {
+      "source_commit": "b45de2c1a6fa05dfa2dbe1bb35a5232064a232a4",
+      "profile": "native",
+      "python_version": "3.12.3",
+      "pytest_version": "9.1.1",
+      "postgres_version": "postgres (PostgreSQL) 18.6 (Ubuntu 18.6-1.pgdg24.04+2)",
+      "pytest_started_utc": "2026-12-04T10:55:50+00:00",
+      "pytest_finished_utc": "2026-12-04T13:39:36+00:00",
+      "exit_code": 0,
+      "harness_exit": 0,
+      "counts": {
+        "passed": 45797,
+        "skipped": 94,
+        "failed": 0,
+        "errors": 0
+      },
+      "collected": 45891,
+      "test_command": "python -m pytest -q -o cache_dir=/gate/cache/pytest -p tools.pytest_failure_evidence --tb=long --show-capture=all --capture=fd -o verbosity_assertions=2 --failure-evidence /gate/failures.jsonl --junitxml=<temporary-file>",
+      "runner_sha256": "2672e4d9e3d62203e5478ef634ffa56859881d31504a6b70b9cc62c519abc339",
+      "frozen_test_input_commits": [
+        "1a2760bc411f1157647be6ec87a57cd368b2eb9a",
+        "195017196f90287128f27af9ae832ea42864e5dc",
+        "bcce1b17f7263ab89859febfcb56188c295ab371",
+        "a56b7d03f73c405685446c475919f63879ed7aaf",
+        "151f4e4ab913e729b1bf47face6ceb1df285535d",
+        "7f73a3e5e2cf1519ee1b18104950eabacaf3be26"
+      ],
+      "deployed_sports_reference_verified": true,
+      "psycopg_version": "3.3.4",
+      "receipt_sha256": "0a2ad0c00c82f46502d113fea72ea1a58db3fb853b455966193576875ce7b7d7",
+      "failure_evidence_sha256": "e679794517d1253e3bcb46e0b1461c92ece24c043f137132754faaa8045ef82c",
+      "stdout_sha256": "4c207fb758e2e19e635f3a26bde9a7a12e492c8b378deee9fa70c1d3929471e5",
+      "junit_sha256": "8569f8f762de550c766f6e8841510beb482d7de937a80de21e02d8f3fa72d621"
+    }
+  },
+  "field_release": {
+    "target": "b45de2c1a6fa05dfa2dbe1bb35a5232064a232a4",
+    "started_utc": "2026-12-04T13:40:24.370654+00:00",
+    "completed_utc": "2026-12-04T13:40:31.519137+00:00",
+    "bindings": {
+      "euro": {
+        "readiness": true,
+        "revision": "b45de2c1a6fa05dfa2dbe1bb35a5232064a232a4"
+      },
+      "jobs": {
+        "basketball-study": "candidate",
+        "settlement": "candidate"
+      }
+    },
+    "manual_service_starts": 0,
+    "source_requests": 0,
+    "existing_scan_news_dispatch_guards_held": true,
+    "calendar_state_before": {
+      "category": "http_refused",
+      "http_status": 401,
+      "pause_sha256": "c1c77bddf03982a92cdb86b470ea1b07d8a98eb92ee685c388d974254d1b8ade",
+      "since_utc": "2026-12-01T15:00:09.998840+00:00",
+      "status": "paused"
+    },
+    "calendar_state_after": {
+      "category": "http_refused",
+      "http_status": 401,
+      "pause_sha256": "c1c77bddf03982a92cdb86b470ea1b07d8a98eb92ee685c388d974254d1b8ade",
+      "since_utc": "2026-12-01T15:00:09.998840+00:00",
+      "status": "paused"
+    },
+    "release_script_sha256": "a45e73bbfc8dac39132e19848cd684c7ab8e495ac8e7a28b207a6728efa02de4",
+    "preparation": {
+      "previous_revision": "c038f7c1991bb842ca052d8a1d680bfdd7cc5921",
+      "business_checks": {
+        "basketball-study": {
+          "candidate_database_state": "ready",
+          "old_launcher_sha256": "67e22e467003bd1028913d9bb9d198739971c5f3c4fdd2c30d37cc6a3a183786",
+          "old_override_sha256": "54bd913d16e2a2e334360335cf03f9443bee09b1283bf1e45c3517a5aae4a224",
+          "old_revision": "c038f7c1991bb842ca052d8a1d680bfdd7cc5921",
+          "original_and_candidate_probes_identical": true,
+          "release_launcher_sha256": "9b5a9c84124ac834ea9160d72303c9f0e66e25055291833d5f18ba2055cd0b1b",
+          "release_override_sha256": "4cbd2e24a2a3b73a106ef3e55ecb3e020b8180dedbc07b8d2b00b7bc94dd91a2"
+        },
+        "settlement": {
+          "candidate_database_state": "ready",
+          "old_launcher_sha256": "c11f48706ed93d7b4a6dcd82bb35fb3245d32aa36577481cbbccb0813248fd08",
+          "old_override_sha256": "15b9c96897b2b6bb83e948a1e8697649e60c263d92b9cbfed112195d78cf657d",
+          "old_revision": "c038f7c1991bb842ca052d8a1d680bfdd7cc5921",
+          "original_and_candidate_probes_identical": true,
+          "release_launcher_sha256": "2e455d7de96419c731b30809f08168a437f3bd3585ca275ce83bcccd0b12630e",
+          "release_override_sha256": "8b64eebd4b456528e834a0f7f13830598006c677c6f3c874eba834881930b42e"
+        }
+      },
+      "euro_candidate_probe": {
+        "candidate_import_origin_verified": true,
+        "exit": 0,
+        "read_only": true,
+        "sha256": "c008b1746964f568da710e03ed47127087c09e1f88db3489858d010425d417d2"
+      }
+    }
+  },
+  "deployment_rehearsal_with_registered_inputs": {
+    "target": "b45de2c1a6fa05dfa2dbe1bb35a5232064a232a4",
+    "script_sha256": "a45e73bbfc8dac39132e19848cd684c7ab8e495ac8e7a28b207a6728efa02de4",
+    "runner_sha256": "2672e4d9e3d62203e5478ef634ffa56859881d31504a6b70b9cc62c519abc339",
+    "tested_without_deployed_reference_or_one_missing_object": true,
+    "transactions": [
+      "apply_three_selected",
+      "idempotent_apply",
+      "restore_originals",
+      "idempotent_original",
+      "automatic_restore_on_reload_error",
+      "continue_interrupted_switch",
+      "undo_interrupted_switch",
+      "preserve_unknown_override",
+      "existing_research_readiness_retained"
+    ],
+    "checks": [
+      "offline_matched",
+      "offline_registered_handoff_inputs",
+      "offline_registered_handoff_inputs",
+      "offline_wrong_identity",
+      "offline_failed_or_incomplete",
+      "offline_wrong_scope",
+      "offline_counts",
+      "offline_junit_mismatch_denied",
+      "native_matched",
+      "native_registered_handoff_inputs",
+      "native_registered_handoff_inputs",
+      "native_wrong_identity",
+      "native_failed_or_incomplete",
+      "native_wrong_scope",
+      "native_counts",
+      "native_junit_mismatch_denied"
+    ],
+    "writes_to_installed_units": 0,
+    "business_calls": 0,
+    "host_systemd_invocations": 0
+  },
+  "natural_service_runs": {
+    "basketball-study": {
+      "end_utc": "2026-12-04T14:04:27+00:00",
+      "process_exit": 0,
+      "service_result": "success",
+      "start_utc": "2026-12-04T14:04:20+00:00",
+      "state": "observed"
+    },
+    "european-research": {
+      "end_utc": "2026-12-04T14:04:12+00:00",
+      "process_exit": 1,
+      "service_result": "exit-code",
+      "start_utc": "2026-12-04T14:04:10+00:00",
+      "state": "observed"
+    },
+    "settlement": {
+      "end_utc": "2026-12-04T14:03:46+00:00",
+      "process_exit": 0,
+      "service_result": "success",
+      "start_utc": "2026-12-04T14:03:43+00:00",
+      "state": "observed"
+    }
+  },
+  "field_editable_after_pinned_switch": {
+    "label": "after-pinned-switch",
+    "read_utc": "2026-12-04T13:40:33.584351+00:00",
+    "exit_code": 0,
+    "mode": "existing predictions CLI, read-only, 24 hours",
+    "verified_source": "b45de2c1a6fa05dfa2dbe1bb35a5232064a232a4",
+    "module_sha256": "1d1a212c899454894d5a764071ff627f26d593eade60383d6070cbc60dd6de43",
+    "counts": {
+      "fixtures": 160,
+      "with_decision": 160,
+      "reference": 53,
+      "reference_with_probabilities": 44,
+      "reference_without_probabilities": 9,
+      "reference_market_only": 1,
+      "pending_persistence": 1
+    },
+    "missing_probability_reasons": [
+      {
+        "league": "cbb",
+        "reason_codes": [
+          "scheduled_team_time_identity_unverified"
+        ],
+        "fixtures": 3
+      },
+      {
+        "league": "cbb",
+        "reason_codes": [
+          "team_history_sparse"
+        ],
+        "fixtures": 1
+      },
+      {
+        "league": "col2",
+        "reason_codes": [
+          "research_forecast_missing"
+        ],
+        "fixtures": 1
+      },
+      {
+        "league": "cwbb",
+        "reason_codes": [
+          "scheduled_team_time_identity_unverified"
+        ],
+        "fixtures": 2
+      },
+      {
+        "league": "cwbb",
+        "reason_codes": [
+          "team_history_sparse"
+        ],
+        "fixtures": 1
+      },
+      {
+        "league": "epl",
+        "reason_codes": [
+          "team_model_missing"
+        ],
+        "fixtures": 1
+      }
+    ],
+    "as_of_utc": "2026-12-04T13:40:32.893964+00:00"
+  },
+  "notification_timer_after_release": {
+    "verified_source": "b45de2c1a6fa05dfa2dbe1bb35a5232064a232a4",
+    "timer_active": true,
+    "start_utc": "2026-12-04T13:41:00+00:00",
+    "end_utc": "2026-12-04T13:41:04+00:00",
+    "exit_code": 0,
+    "service_result": "success",
+    "as_of_utc": "2026-12-04T13:41:25.644046+00:00",
+    "verified_module_digests": {
+      "fixture_predictions": "1d1a212c899454894d5a764071ff627f26d593eade60383d6070cbc60dd6de43",
+      "prediction_market_reference": "b9e80c1890751f9fead22bcf3d61742fe85222a2e317ff16ae5bdf9bb434f3af"
+    }
+  },
+  "calendar_state_at_natural_readback": {
+    "category": "http_refused",
+    "http_status": 401,
+    "pause_sha256": "c1c77bddf03982a92cdb86b470ea1b07d8a98eb92ee685c388d974254d1b8ade",
+    "since_utc": "2026-12-01T15:00:09.998840+00:00",
+    "status": "paused"
+  },
+  "first_european_fixed_window_run": {
+    "inspected_from_utc": "2026-12-04T13:40:31.519137+00:00",
+    "inspected_until_utc": "2026-12-04T13:41:54.099251+00:00",
+    "first_branch_outcomes": {
+      "european_research": {
+        "exit": 1,
+        "clock_utc": "2026-12-04T13:41:11.539974+00:00"
+      },
+      "operating_market_windows": {
+        "exit": 0,
+        "clock_utc": "2026-12-04T13:41:11.671121+00:00"
+      }
+    },
+    "branch_status_lines_observed": 2,
+    "sealed_pause_digest_present_in_journal_text": false
+  },
+  "earlier_full_environment_missing_public_sports_reference": {
+    "offline": {
+      "source_commit": "b45de2c1a6fa05dfa2dbe1bb35a5232064a232a4",
+      "counts": {
+        "passed": 45256,
+        "skipped": 635,
+        "failed": 0,
+        "errors": 0
+      },
+      "collected": 45891,
+      "pytest_started_utc": "2026-12-04T08:09:19+00:00",
+      "pytest_finished_utc": "2026-12-04T08:59:02+00:00",
+      "harness_exit": 0,
+      "exit_code": 0,
+      "runner_sha256": "b2c3016e8aa65fd336c1a29e00f2fa90a98af4fe04bd8b3583c01530a06bea66",
+      "receipt_sha256": "ca1bd3e44d04cac0affb87040342efc34fe54053381b9402b04ca60a93d8da77",
+      "failure_evidence_sha256": "e679794517d1253e3bcb46e0b1461c92ece24c043f137132754faaa8045ef82c",
+      "junit_sha256": "136e88e41031304c1371f17eca343eae91369c13cbf5eccc0d5e89d945dedd33",
+      "failed_test_names": []
+    },
+    "native": {
+      "source_commit": "b45de2c1a6fa05dfa2dbe1bb35a5232064a232a4",
+      "counts": {
+        "passed": 45796,
+        "skipped": 94,
+        "failed": 1,
+        "errors": 0
+      },
+      "collected": 45891,
+      "pytest_started_utc": "2026-12-04T08:09:26+00:00",
+      "pytest_finished_utc": "2026-12-04T10:56:35+00:00",
+      "harness_exit": 1,
+      "exit_code": 1,
+      "runner_sha256": "b2c3016e8aa65fd336c1a29e00f2fa90a98af4fe04bd8b3583c01530a06bea66",
+      "receipt_sha256": "ca66a7dc91a2641e766f31aa0a746a9c6d3ef667799317f0cad36d4c2347d1d3",
+      "failure_evidence_sha256": "2783dc54aeaa4997e9e1a7c4522b14cd512e616a6695eba4280998e7cfc2a3f0",
+      "junit_sha256": "13f296448dd61794bad5e35a0518bb54b7c07f9ef9bb041824eacedd49f4f831",
+      "failed_test_names": [
+        "test_sports_paper_basketball_scan.test_registered_basketball_scan_keeps_fixture_queue_and_cache_parity"
+      ]
+    }
+  },
+  "historical_input_full_junit_case": {
+    "test": "test_registered_basketball_scan_keeps_fixture_queue_and_cache_parity",
+    "results": {
+      "final": {
+        "native": {
+          "status": "failure",
+          "seconds": 2.273
+        },
+        "offline": {
+          "status": "skipped",
+          "seconds": 0.001
+        }
+      },
+      "with-history": {
+        "native": {
+          "status": "passed",
+          "seconds": 3.574
+        },
+        "offline": {
+          "status": "skipped",
+          "seconds": 0.001
+        }
+      }
+    }
+  },
+  "historical_input_diagnostic": {
+    "selected_tests": [
+      "tests/test_papersim_capture_marks_native.py::test_register_close_window_through_managed_cli",
+      "tests/test_sports_paper_basketball_scan.py::test_registered_basketball_scan_keeps_fixture_queue_and_cache_parity"
+    ],
+    "runner_sha256": "2672e4d9e3d62203e5478ef634ffa56859881d31504a6b70b9cc62c519abc339",
+    "counts": {
+      "passed": 2,
+      "skipped": 0,
+      "failed": 0,
+      "errors": 0
+    },
+    "exit_code": 0,
+    "harness_exit": 0,
+    "deployed_sports_reference_verified": true
   }
 }
