@@ -13,6 +13,10 @@ from pathlib import Path
 import sys
 from zoneinfo import ZoneInfo
 
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from tools.analysis import sports_research_scan
 from polymarket_alpha_lab.papersim import basketball_league_calendars
 from polymarket_alpha_lab.papersim import euro_soccer_sources as european_sources
 from polymarket_alpha_lab.papersim import operating_basketball_sources as basketball_feed
@@ -228,12 +232,19 @@ def main():
         start, end = at, at + timedelta(minutes=75, seconds=1)
     with closing(football_store.connect(read_only=True)) as connection:
         infos = inventory(connection, start, end)
+    research_error = None
     if args.action == "coverage":
         result = weekly(args.repo_root, infos, week, football_feed, basketball_feed)
     else:
         infos = [info for info in infos
                  if capture.scheduled_slot(info["league"], datetime.fromisoformat(info["kickoff"]), at)]
         result = scan(args.repo_root, infos, football_feed, basketball_feed)
+        if at >= sports_research_scan.positions.REGISTERED:
+            try:
+                result["one_share_research"] = sports_research_scan.consume(args.repo_root)
+            except Exception as exc:
+                research_error = type(exc).__name__
+                result["one_share_research"] = {"error": research_error}
         if sealed := seal_week(args.repo_root, football_store, football_feed, basketball_feed, datetime.now(UTC)):
             result["archived_week"] = sealed
         archive_at = datetime.now(UTC)
@@ -242,6 +253,8 @@ def main():
                 if focus_week := focus_archive.seal_next(capture.MarketStore(connection), archive_at):
                     result["archived_focus_week"] = focus_week
     print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2 if args.action == "coverage" else None))
+    if research_error:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

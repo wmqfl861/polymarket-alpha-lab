@@ -1,0 +1,134 @@
+{
+  "original_inventory_at": "2026-12-04T17:01:42.505552Z",
+  "actual_capture_utc": "2026-12-04T17:20:08.065241+00:00",
+  "actual_review_sealed_utc": "2026-12-04T17:20:08.434543Z",
+  "fixtures_total": 288,
+  "football_no_fresh_model": 241,
+  "college_moneyline_models_have_no_point_spread": {
+    "cwbb": 17,
+    "cbb": 26
+  },
+  "pro_basketball_fixtures_submitted": 4,
+  "pro_basketball_fixtures_with_one_live_book_batch": 3,
+  "live_spread_markets": 36,
+  "live_tokens": 72,
+  "source_refusals": 0,
+  "one_share_hypotheticals": 0,
+  "new_unique_direction_entries": 0,
+  "total_cny": 0,
+  "official_ledger_entries": 0,
+  "known_prior_same_direction": {
+    "observations": 2,
+    "unique_contract_tokens": 1,
+    "first_entry_price": 0.49,
+    "fixture_kickoff_utc": "2026-12-04T17:00:00+00:00"
+  },
+  "current_four_fixtures": [
+    {
+      "fixture_key": "gamma:basketball:euroleague:5983097",
+      "home": "Olympiacos B.C.",
+      "away": "ASVEL Lyon-Villeurbanne",
+      "kickoff": "2026-12-04T19:15:00Z",
+      "discovery_status": "spreads_found",
+      "priced_markets": 1,
+      "market_blockers": {},
+      "side_price_failures": {
+        "worst_edge": 2,
+        "exec_edge": 2
+      }
+    },
+    {
+      "fixture_key": "gamma:basketball:euroleague:5983098",
+      "home": "Zalgiris Kaunas",
+      "away": "BC Dubai",
+      "kickoff": "2026-12-04T18:00:00Z",
+      "discovery_status": "spreads_found",
+      "priced_markets": 1,
+      "market_blockers": {},
+      "side_price_failures": {
+        "worst_edge": 2,
+        "exec_edge": 2
+      }
+    },
+    {
+      "fixture_key": "gamma:basketball:nba:20025091",
+      "home": "Hawks",
+      "away": "76ers",
+      "kickoff": "2026-12-05T00:00:00Z",
+      "discovery_status": "no_registered_fixture_event",
+      "priced_markets": 0,
+      "market_blockers": {},
+      "side_price_failures": {}
+    },
+    {
+      "fixture_key": "gamma:basketball:nba:20025093",
+      "home": "Mavericks",
+      "away": "Spurs",
+      "kickoff": "2026-12-05T02:30:00Z",
+      "discovery_status": "spreads_found",
+      "priced_markets": 34,
+      "market_blockers": {
+        "overtime_unverified": 34,
+        "stale_two_sided_book": 2
+      },
+      "side_price_failures": {}
+    }
+  ],
+  "registered_review": {
+    "inputs": {
+      "key": "spread-research/v1/0f92b41d5503cd0da44f993b2bdd8abf816a5172807d305944d4af4f7ea1efc2/inputs",
+      "sha256": "42872cdfc2fc62a3f9f2d7c0a7e8dab75267d6c70f8b7d6c3df557f2b4c360d0"
+    },
+    "review": {
+      "key": "spread-research/v1/0f92b41d5503cd0da44f993b2bdd8abf816a5172807d305944d4af4f7ea1efc2/review",
+      "sha256": "6595da570b45a0c49627d3a7eb5d664d3c937067fa32e4f0610312e2e6c1d3ea"
+    },
+    "recorded_at": "2026-12-04T17:20:08.434543Z"
+  },
+  "hashed_responses_verified_in_study_database": [
+    {
+      "body_sha256": "2326d254cc94284b8f05b77f2fc7fd7a9c737dd9c978250ffde1c601d5230e3b",
+      "receipt_sha256": "0f92b41d5503cd0da44f993b2bdd8abf816a5172807d305944d4af4f7ea1efc2",
+      "received_at": "2026-12-04T17:20:08.065241+00:00"
+    },
+    {
+      "body_sha256": "30aed86cb20e947bd9770ebee112509966e4ceab80390a56393a149c146fa851",
+      "receipt_sha256": "59e12721545f6aa75bad5b043708970278065f204c5342ff0f4f766bf1e9e414",
+      "received_at": "2026-12-04T17:20:05.334157+00:00"
+    },
+    {
+      "body_sha256": "107121f00402f79ff2c6b44762ce9bf520bc62a3e93e91f8c355cb7d2d6eed56",
+      "receipt_sha256": "ea0936c89cb29aa94796d94c67c523e1aace9f8f3d63cc96e42131d11207f777",
+      "received_at": "2026-12-04T17:20:05.902968+00:00"
+    },
+    {
+      "body_sha256": "c5c01526cdfefc0d1379ce93367b94dbf770943e9b69dd2a1113e0116fffd35f",
+      "receipt_sha256": "3fecd66379c0ca30b542fdffd4d9c28f8cfbfa96d1e4832b9e09aba9f29dafde",
+      "received_at": "2026-12-04T17:20:07.398705+00:00"
+    },
+    {
+      "body_sha256": "3a443cf3c125a73be393a19b4f9925a9874373a945ef9fee2e3749b8fabaa256",
+      "receipt_sha256": "5b3a8ebe7b17377dad6b4eb5735c34c4d455deea5c780b68aac713aa10f77e6f",
+      "received_at": "2026-12-04T17:02:32.905570+00:00"
+    }
+  ],
+  "root_reconciliation": {
+    "fixture_key": "gamma:basketball:nba:20025091",
+    "old_discovery": "no_registered_fixture_event",
+    "separately_registered_root_event_id": "1471215",
+    "retained_gamma_utc": "2026-12-04T17:02:32.905570+00:00",
+    "root_sha256": "3a443cf3c125a73be393a19b4f9925a9874373a945ef9fee2e3749b8fabaa256",
+    "root_receipt_sha256": "5b3a8ebe7b17377dad6b4eb5735c34c4d455deea5c780b68aac713aa10f77e6f",
+    "current_version_found_markets_offline": 33,
+    "original_scopes": {
+      "overtime_unverified": 33
+    },
+    "additional_live_orders_or_books": 0,
+    "old_receipt_replay_identical": true
+  },
+  "originals_source": "project-private PostgreSQL raw public body and receipt, original handicap review and model inputs",
+  "artifacts": [
+    "fixtures.csv",
+    "contract-sides.csv"
+  ]
+}

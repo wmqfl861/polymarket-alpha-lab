@@ -192,3 +192,58 @@ def test_unregistered_event_and_excess_batch_never_request_books(tmp_path, monke
     empty = discover(store, fixture, tmp_path / "empty")
     assert empty["fixture_discovery"][fixture["id"]]["status"] == "no_registered_fixture_event"
     assert not store.calls
+
+
+def test_dedicated_root_is_verified_and_keeps_old_exact_margin_only_archive_replayable(tmp_path, monkeypatch):
+    fixture, root, _ = fixture_events()
+    fixture["root_event_id"] = root["id"]
+    fixture["events"] = [{"id": "1234", "slug": fixture["base_slug"] + "-exact-margin"}]
+    fixture["model"]["observed_at"] = AT
+    store = Store(monkeypatch, (root,))
+    out = tmp_path / "new"
+    report = discover(store, fixture, out)
+    fixture_id = fixture["id"]
+    assert report["fixture_discovery"][fixture_id]["market_ids"] == [root["markets"][0]["id"]]
+    assert report["markets"][0]["forecast"]["model_sha256"] == fixture["model"]["sha256"]
+    assert [url for url, _ in store.calls] == [*store.events, BOOKS]
+    sealed = json.loads((out / "fixtures.json").read_bytes())
+    assert sealed[0]["fixture"]["events"] == [{"id": "1234", "slug": fixture["base_slug"] + "-exact-margin"}]
+    assert capture.preview(out, sealed) == report
+
+    # Old captures sealed this exact fixture as missing its parent and contain no source or book.
+    output = tmp_path / "historical"
+    output.mkdir()
+    old_detail = {"events": [], "market_ids": [], "unverified_market_ids": [], "status": "no_registered_fixture_event"}
+    old_manifest = {"markets": [], "fixture_discovery": {fixture_id: old_detail}}
+    (output / "manifest.json").write_text(json.dumps(old_manifest))
+    old = capture.preview(output, sealed)
+    assert old["fixture_discovery"] == old_manifest["fixture_discovery"] and not old["markets"]
+    assert old["batch_sha256"] is None
+    old_manifest["fixture_event_method"] = "unrecognized"
+    (output / "manifest.json").write_text(json.dumps(old_manifest))
+    with pytest.raises(ValueError, match="unknown spread fixture event method"):
+        capture.preview(output, sealed)
+
+
+@pytest.mark.parametrize("change", ["conflicting_id", "conflicting_slug", "game_id", "kickoff", "teams", "closed"])
+def test_separately_registered_root_fails_closed_before_books(tmp_path, monkeypatch, change):
+    fixture, root, _ = fixture_events()
+    fixture["root_event_id"] = root["id"]
+    fixture["events"] = [{"id": "1234", "slug": fixture["base_slug"] + "-exact-margin"}]
+    if change == "conflicting_id":
+        fixture["events"].append({"id": "555", "slug": fixture["base_slug"]})
+    elif change == "conflicting_slug":
+        fixture["events"][0]["id"] = root["id"]
+    elif change == "game_id":
+        root["gameId"] = "555"
+    elif change == "kickoff":
+        root["startTime"] = "2026-12-01T00:00:00Z"
+    elif change == "teams":
+        root["teams"] = deepcopy(root["teams"])
+        root["teams"][0].update(id=555, name="Different Team")
+    else:
+        root["closed"] = True
+    store = Store(monkeypatch, (root,))
+    with pytest.raises(ValueError, match="conflicting|disagree"):
+        discover(store, fixture, tmp_path / "output")
+    assert BOOKS not in [url for url, _ in store.calls]

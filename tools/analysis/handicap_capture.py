@@ -16,7 +16,7 @@ from polymarket_alpha_lab.papersim.basketball_study import public_data as common
 from polymarket_alpha_lab.papersim.euro_soccer_store import document_bytes
 from polymarket_alpha_lab.papersim.store_psycopg import connect_managed
 
-from .handicap_discovery import check_fixture_event, discover
+from .handicap_discovery import ROOT_EVENT_METHOD, check_fixture_event, discover, fixture_event_view
 from .handicap_review import preview
 from .sports_handicap_quotes import DEPTH_METHOD, handicap, registered
 
@@ -88,7 +88,7 @@ def capture(store, fixture_rows, selections, directory, *, fixture_ids=()):
     if len({market for _, _, market in selections}) != len(selections):
         raise ValueError("duplicate selected market")
     for fixture_id, event_id, market_id in selections:
-        fixture = fixture_rows[fixture_id]["fixture"]
+        fixture = fixture_event_view(fixture_rows[fixture_id]["fixture"], ROOT_EVENT_METHOD)
         if (not common.numeric_id(event_id) or not common.numeric_id(market_id)
                 or not any(common.numeric_id(ref.get("id")) == event_id for ref in common.rows(fixture["events"]))):
             raise ValueError("requested event is not bound to the selected fixture")
@@ -103,7 +103,7 @@ def capture(store, fixture_rows, selections, directory, *, fixture_ids=()):
                 events[event_id] = _registered_event(store, staging, event_id)
             return events[event_id]
 
-        discovered, coverage = discover(fixture_rows, fixture_ids, get_event)
+        discovered, coverage = discover(fixture_rows, fixture_ids, get_event, event_method=ROOT_EVENT_METHOD)
         picks = list(dict.fromkeys(tuple(pick) for pick in [*selections, *discovered]))
         if len(picks) > operating_sports_capture.MAX_BATCH // 2:
             raise ValueError("fixture spreads exceed one registered book batch; request fewer fixtures or select markets")
@@ -111,12 +111,14 @@ def capture(store, fixture_rows, selections, directory, *, fixture_ids=()):
         conditions = set()
         for fixture_id, event_id, market_id in picks:
             event, archive = get_event(event_id)
-            fixture = fixture_rows[fixture_id]["fixture"]
+            original = fixture_rows[fixture_id]["fixture"]
+            fixture = fixture_event_view(original, ROOT_EVENT_METHOD)
             if (fixture_id, event_id, market_id) in explicit:
                 refs = [ref for ref in common.rows(fixture.get("events")) if common.numeric_id(ref.get("id")) == event_id]
                 if len(refs) != 1:
                     raise ValueError("ambiguous registered event for the explicit fixture selection")
-                check_fixture_event(fixture, refs[0], event, legacy_selection=True)
+                inferred_root = fixture is not original and event_id == common.numeric_id(fixture.get("root_event_id"))
+                check_fixture_event(fixture, refs[0], event, legacy_selection=not inferred_root)
             market, = (m for m in event["markets"] if m.get("id") == market_id)
             if common.stamp(market.get("gameStartTime")) != common.stamp(event.get("startTime")):
                 raise ValueError("selected market and registered event kickoff disagree")
@@ -130,7 +132,7 @@ def capture(store, fixture_rows, selections, directory, *, fixture_ids=()):
             selected.append({**archive, "market_id": market_id, "sport": sport})
         if len(set(tokens)) != len(tokens):
             raise ValueError("repeated outcome token across selected contracts")
-        manifest = {"markets": selected}
+        manifest = {"markets": selected, "fixture_event_method": ROOT_EVENT_METHOD}
         if tokens:
             manifest["ask_depth_method"] = DEPTH_METHOD
             response = store.fetch(pm.CLOB_BASE_URL + "/books", [{"token_id": t} for t in tokens])

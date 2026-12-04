@@ -1,0 +1,289 @@
+﻿sport,league,kickoff_utc,home,away,fixture_key,spread_status,contracts_currently_priced,new_one_share_simulations
+football,bl2,2026-12-04T17:30:00Z,DSC Arminia Bielefeld,SG Dynamo Dresden,gamma:bl2:90118114,missing_fresh_registered_football_model,0,0
+football,bl2,2026-12-04T17:30:00Z,FC Energie Cottbus,VfL Osnabrück,gamma:bl2:90118118,missing_fresh_registered_football_model,0,0
+football,saf1,2026-12-04T17:30:00Z,Marumo Gallants FC,Chippa United FC,gamma:saf1:73258900,missing_fresh_registered_football_model,0,0
+football,spl,2026-12-04T17:30:00Z,Al Nassr Saudi Club,Al Qadisiyah Saudi Club,gamma:spl:90121400,missing_fresh_registered_football_model,0,0
+basketball,euroleague,2026-12-04T18:00:00Z,Zalgiris Kaunas,BC Dubai,gamma:basketball:euroleague:5983098,worst_variant_and_net_edge_below_threshold,1,0
+football,bl3,2026-12-04T18:00:00Z,MSV Duisburg,SV Waldhof Mannheim 07,gamma:bl3:72680328,missing_fresh_registered_football_model,0,0
+football,nor,2026-12-04T18:00:00Z,Molde FK,Viking FK,gamma:nor:90107650,missing_fresh_registered_football_model,0,0
+football,pt2,2026-12-04T18:00:00Z,Leixoes SC,CD Feirense,gamma:pt2:72531706,missing_fresh_registered_football_model,0,0
+football,rou1,2026-12-04T18:00:00Z,FCV Farul Constanţa,FCSB,gamma:rou1:90116993,missing_fresh_registered_football_model,0,0
+football,aut,2026-12-04T18:30:00Z,SCR Altach,FC Salzburg,gamma:aut:72345614,missing_fresh_registered_football_model,0,0
+basketball,cwbb,2026-12-04T19:00:00Z,St. John's Red Storm,Providence Friars,gamma:basketball:cwbb:154347,registered_college_model_has_no_margin_distribution,0,0
+football,bel2,2026-12-04T19:00:00Z,Jeugd KAA Gent B,Royal Excelsior Virton,gamma:bel2:72302242,missing_fresh_registered_football_model,0,0
+football,bel2,2026-12-04T19:00:00Z,RFC Liege,KSC Lokeren-Temse,gamma:bel2:72302246,missing_fresh_registered_football_model,0,0
+football,cafcl,2026-12-04T19:00:00Z,MC Alger,Zamalek SC,gamma:cafcl:76163326,missing_fresh_registered_football_model,0,0
+football,ere,2026-12-04T19:00:00Z,Telstar 1963,FC Groningen,gamma:ere:90111664,missing_fresh_registered_football_model,0,0
+football,fr2,2026-12-04T19:00:00Z,Montpellier HSC,FC Nantes,gamma:fr2:90112157,missing_fresh_registered_football_model,0,0
+football,fr2,2026-12-04T19:00:00Z,Dijon Football Côte d'Or,FC Sochaux-Montbéliard,gamma:fr2:90112159,missing_fresh_registered_football_model,0,0
+football,fr2,2026-12-04T19:00:00Z,Clermont Foot 63,FC Metz,gamma:fr2:90112160,missing_fresh_registered_football_model,0,0
+football,fr2,2026-12-04T19:00:00Z,Grenoble Foot 38,En Avant Guingamp,gamma:fr2:90112161,missing_fresh_registered_football_model,0,0
+football,fr2,2026-12-04T19:00:00Z,US Boulogne Côte d'Opale,Pau FC,gamma:fr2:90112162,missing_fresh_registered_football_model,0,0
+football,fr2,2026-12-04T19:00:00Z,FC Annecy,Stade Lavallois Mayenne FC,gamma:fr2:90112164,missing_fresh_registered_football_model,0,0
+football,ned2,2026-12-04T19:00:00Z,Helmond Sport,Jong FC Utrecht,gamma:ned2:72044872,missing_fresh_registered_football_model,0,0
+football,ned2,2026-12-04T19:00:00Z,MVV Maastricht,FC Dordrecht,gamma:ned2:72044876,missing_fresh_registered_football_model,0,0
+football,ned2,2026-12-04T19:00:00Z,RKC Waalwijk,Jong AZ Alkmaar,gamma:ned2:72044878,missing_fresh_registered_football_model,0,0
+football,ned2,2026-12-04T19:00:00Z,TOP Oss,Almere City FC,gamma:ned2:72044880,missing_fresh_registered_football_model,0,0
+football,ned2,2026-12-04T19:00:00Z,Vitesse Arnhem,VVV Venlo,gamma:ned2:72044882,missing_fresh_registered_football_model,0,0
+basketball,euroleague,2026-12-04T19:15:00Z,Olympiacos B.C.,ASVEL Lyon-Villeurbanne,gamma:basketball:euroleague:5983097,worst_variant_and_net_edge_below_threshold,1,0
+football,bun,2026-12-04T19:30:00Z,FC Bayern München,SC Paderborn 07,gamma:bun:90118400,missing_fresh_registered_football_model,0,0
+football,efa,2026-12-04T19:30:00Z,Wimborne Town FC,Bradford City AFC,gamma:efa:90123959,missing_fresh_registered_football_model,0,0
+football,itsb,2026-12-04T19:30:00Z,Pisa SC,UC Sampdoria,gamma:itsb:90120784,missing_fresh_registered_football_model,0,0
+football,pol,2026-12-04T19:30:00Z,Zaglebie Lubin,Wisla Krakow,gamma:pol:72043378,missing_fresh_registered_football_model,0,0
+football,serc,2026-12-04T19:30:00Z,Pro Vercelli 1892,AC Lumezzane,gamma:serc:73293406,missing_fresh_registered_football_model,0,0
+football,serc,2026-12-04T19:30:00Z,US Livorno 1915,Vis Pesaro 1898,gamma:serc:73294144,missing_fresh_registered_football_model,0,0
+football,serc,2026-12-04T19:30:00Z,Audace Cerignola,ASD Sorrento 1945,gamma:serc:73294884,missing_fresh_registered_football_model,0,0
+football,efa,2026-12-04T19:45:00Z,Wycombe Wanderers FC,Milton Keynes Dons FC,gamma:efa:90123958,missing_fresh_registered_football_model,0,0
+football,enl,2026-12-04T19:45:00Z,Wealdstone FC,Woking FC,gamma:enl:90119947,missing_fresh_registered_football_model,0,0
+football,fl1,2026-12-04T19:45:00Z,Toulouse FC,Paris Saint-Germain FC,gamma:fl1:90112456,missing_fresh_registered_football_model,0,0
+football,nirl1,2026-12-04T19:45:00Z,Limavady United FC,Coleraine FC,gamma:nirl1:72346452,missing_fresh_registered_football_model,0,0
+football,sea,2026-12-04T19:45:00Z,Bologna FC 1909,AS Roma,gamma:sea:90111245,missing_fresh_registered_football_model,0,0
+football,elc,2026-12-04T20:00:00Z,Sheffield United FC,West Ham United FC,gamma:elc:90116470,missing_fresh_registered_football_model,0,0
+football,es3,2026-12-04T20:00:00Z,Villarreal CF B,AD Alcorcon,gamma:es3:73068270,missing_fresh_registered_football_model,0,0
+football,lal,2026-12-04T20:00:00Z,Deportivo Alavés,RCD Espanyol de Barcelona,gamma:lal:90117270,missing_fresh_registered_football_model,0,0
+football,por,2026-12-04T20:15:00Z,Sporting CP,CS Marítimo,gamma:por:90118717,missing_fresh_registered_football_model,0,0
+football,par1,2026-12-04T20:30:00Z,Club Olimpia,Sportivo San Lorenzo,gamma:par1:77362622,missing_fresh_registered_football_model,0,0
+basketball,cbb,2026-12-04T21:00:00Z,Prairie View A&M Panthers,Jarvis Christian Bulldogs,gamma:basketball:cbb:78502,registered_college_model_has_no_margin_distribution,0,0
+football,col2,2026-12-04T21:00:00Z,Envigado FC,Real Cartagena FC,gamma:col2:77371438,missing_fresh_registered_football_model,0,0
+basketball,cbb,2026-12-04T23:00:00Z,Bryant Bulldogs,Brown Bears,gamma:basketball:cbb:74055,registered_college_model_has_no_margin_distribution,0,0
+basketball,cbb,2026-12-04T23:00:00Z,Tennessee State Tigers,Grambling State Tigers,gamma:basketball:cbb:74058,registered_college_model_has_no_margin_distribution,0,0
+basketball,cbb,2026-12-04T23:00:00Z,New Haven Chargers,Columbia Lions,gamma:basketball:cbb:78054,registered_college_model_has_no_margin_distribution,0,0
+basketball,cbb,2026-12-04T23:30:00Z,Niagara Purple Eagles,Mount St. Mary's Mountaineers,gamma:basketball:cbb:76725,registered_college_model_has_no_margin_distribution,0,0
+basketball,cwbb,2026-12-04T23:30:00Z,Cincinnati Bearcats,Ball State Cardinals,gamma:basketball:cwbb:154348,registered_college_model_has_no_margin_distribution,0,0
+basketball,cbb,2026-12-05T00:00:00Z,Connecticut Huskies,Illinois Fighting Illini,gamma:basketball:cbb:74054,registered_college_model_has_no_margin_distribution,0,0
+basketball,cbb,2026-12-05T00:00:00Z,Seton Hall Pirates,Kansas State Wildcats,gamma:basketball:cbb:74056,registered_college_model_has_no_margin_distribution,0,0
+basketball,cbb,2026-12-05T00:00:00Z,Duke Blue Devils,Harvard Crimson,gamma:basketball:cbb:74057,registered_college_model_has_no_margin_distribution,0,0
+basketball,cbb,2026-12-05T00:00:00Z,Fairleigh Dickinson Knights,Lafayette Leopards,gamma:basketball:cbb:76173,registered_college_model_has_no_margin_distribution,0,0
+basketball,cbb,2026-12-05T00:00:00Z,High Point Panthers,Wagner Seahawks,gamma:basketball:cbb:76380,registered_college_model_has_no_margin_distribution,0,0
+basketball,cbb,2026-12-05T00:00:00Z,Canisius Golden Griffins,Rider Broncs,gamma:basketball:cbb:76381,registered_college_model_has_no_margin_distribution,0,0
+basketball,cbb,2026-12-05T00:00:00Z,Iona Gaels,Quinnipiac Bobcats,gamma:basketball:cbb:76726,registered_college_model_has_no_margin_distribution,0,0
+basketball,cbb,2026-12-05T00:00:00Z,Siena Saints,Merrimack College Warriors,gamma:basketball:cbb:78053,registered_college_model_has_no_margin_distribution,0,0
+basketball,cbb,2026-12-05T00:00:00Z,Marist Red Foxes,Sacred Heart Pioneers,gamma:basketball:cbb:78055,registered_college_model_has_no_margin_distribution,0,0
+basketball,cbb,2026-12-05T00:00:00Z,Fairfield Stags,Manhattan Jaspers,gamma:basketball:cbb:78056,registered_college_model_has_no_margin_distribution,0,0
+basketball,cwbb,2026-12-05T00:00:00Z,West Virginia Mountaineers,Harvard Crimson,gamma:basketball:cwbb:150774,registered_college_model_has_no_margin_distribution,0,0
+basketball,cwbb,2026-12-05T00:00:00Z,South Florida Bulls,Morgan State Bears,gamma:basketball:cwbb:151558,registered_college_model_has_no_margin_distribution,0,0
+basketball,cwbb,2026-12-05T00:00:00Z,Howard Bison,Hampton Pirates,gamma:basketball:cwbb:154349,registered_college_model_has_no_margin_distribution,0,0
+basketball,cwbb,2026-12-05T00:00:00Z,Prairie View A&M Panthers,Hofstra Pride,gamma:basketball:cwbb:154350,registered_college_model_has_no_margin_distribution,0,0
+basketball,cwbb,2026-12-05T00:00:00Z,North Florida Ospreys,South Alabama Jaguars,gamma:basketball:cwbb:154351,registered_college_model_has_no_margin_distribution,0,0
+basketball,cwbb,2026-12-05T00:00:00Z,Butler Bulldogs,Seton Hall Pirates,gamma:basketball:cwbb:154352,registered_college_model_has_no_margin_distribution,0,0
+basketball,cwbb,2026-12-05T00:00:00Z,Lindenwood Lions,South Dakota Coyotes,gamma:basketball:cwbb:154353,registered_college_model_has_no_margin_distribution,0,0
+basketball,nba,2026-12-05T00:00:00Z,Hawks,76ers,gamma:basketball:nba:20025091,capture_missing_registered_parent;retained_parent_33_spreads_have_no_overtime_clause,0,0
+basketball,cwbb,2026-12-05T00:30:00Z,Omaha Mavericks,Stephen F. Austin Lumberjacks,gamma:basketball:cwbb:154354,registered_college_model_has_no_margin_distribution,0,0
+basketball,cbb,2026-12-05T01:00:00Z,Rice Owls,Sam Houston Bearkats,gamma:basketball:cbb:76727,registered_college_model_has_no_margin_distribution,0,0
+basketball,cbb,2026-12-05T01:00:00Z,North Texas Mean Green,Bradley Braves,gamma:basketball:cbb:78498,registered_college_model_has_no_margin_distribution,0,0
+basketball,cbb,2026-12-05T01:00:00Z,Northern Iowa Panthers,Wartburg Knights,gamma:basketball:cbb:78855,registered_college_model_has_no_margin_distribution,0,0
+basketball,cwbb,2026-12-05T01:00:00Z,Tarleton State Texans,Schreiner Mountaineers,gamma:basketball:cwbb:156111,registered_college_model_has_no_margin_distribution,0,0
+basketball,cbb,2026-12-05T01:30:00Z,Florida A&M Rattlers,Norfolk State Spartans,gamma:basketball:cbb:78497,registered_college_model_has_no_margin_distribution,0,0
+football,per1,2026-12-05T01:30:00Z,Club Universitario de Deportes,CS Huancayo,gamma:per1:90124193,missing_fresh_registered_football_model,0,0
+basketball,cwbb,2026-12-05T02:00:00Z,San Francisco Dons,Boise State Broncos,gamma:basketball:cwbb:154355,registered_college_model_has_no_margin_distribution,0,0
+basketball,cwbb,2026-12-05T02:00:00Z,Gonzaga Bulldogs,Yale Bulldogs,gamma:basketball:cwbb:154356,registered_college_model_has_no_margin_distribution,0,0
+basketball,nba,2026-12-05T02:30:00Z,Mavericks,Spurs,gamma:basketball:nba:20025093,34_spreads_have_no_overtime_clause,34,0
+basketball,cbb,2026-12-05T03:00:00Z,Loyola Marymount Lions,Hawaii Rainbow Warriors,gamma:basketball:cbb:74059,registered_college_model_has_no_margin_distribution,0,0
+football,jap,2026-12-05T04:00:00Z,JEF United Ichihara Chiba,Kashima Antlers,gamma:jap:90113112,missing_fresh_registered_football_model,0,0
+basketball,cwbb,2026-12-05T05:00:00Z,Murray State Racers,Southeast Missouri State Redhawks,gamma:basketball:cwbb:154578,registered_college_model_has_no_margin_distribution,0,0
+football,ja2,2026-12-05T05:00:00Z,Ventforet Kōfu,Sagan Tosu,gamma:ja2:90113512,missing_fresh_registered_football_model,0,0
+football,ja2,2026-12-05T05:00:00Z,Yokohama FC,Vanraure Hachinohe FC,gamma:ja2:90113513,missing_fresh_registered_football_model,0,0
+football,ja2,2026-12-05T05:00:00Z,Hokkaidō Consadole Sapporo,Albirex Niigata,gamma:ja2:90113514,missing_fresh_registered_football_model,0,0
+football,ja2,2026-12-05T05:00:00Z,Tochigi City FC,Tegevajaro Miyazaki,gamma:ja2:90113516,missing_fresh_registered_football_model,0,0
+football,ja2,2026-12-05T05:00:00Z,Tokushima Vortis,Júbilo Iwata,gamma:ja2:90113517,missing_fresh_registered_football_model,0,0
+football,ja2,2026-12-05T05:00:00Z,Fujieda MYFC,Blaublitz Akita,gamma:ja2:90113519,missing_fresh_registered_football_model,0,0
+football,ja3,2026-12-05T05:00:00Z,SC Sagamihara,Thespa Gunma,gamma:ja3:72152264,missing_fresh_registered_football_model,0,0
+football,ja3,2026-12-05T05:00:00Z,Matsumoto Yamaga FC,Kochi United SC,gamma:ja3:72152266,missing_fresh_registered_football_model,0,0
+football,ja3,2026-12-05T05:00:00Z,FC Gifu,Reilac Shiga FC,gamma:ja3:72152270,missing_fresh_registered_football_model,0,0
+football,ja3,2026-12-05T05:00:00Z,Giravanz Kitakyushu,Tochigi SC,gamma:ja3:72152282,missing_fresh_registered_football_model,0,0
+football,jap,2026-12-05T05:00:00Z,Urawa Red Diamonds,Nagoya Grampus,gamma:jap:90113113,missing_fresh_registered_football_model,0,0
+football,jap,2026-12-05T05:00:00Z,Tōkyō Verdy,Kyōto Sanga FC,gamma:jap:90113114,missing_fresh_registered_football_model,0,0
+football,kor,2026-12-05T05:00:00Z,Jeju SK FC,Bucheon FC 1995,gamma:kor:90123739,missing_fresh_registered_football_model,0,0
+football,kor,2026-12-05T05:00:00Z,Gimcheon Sangmu FC,Pohang Steelers FC,gamma:kor:90123740,missing_fresh_registered_football_model,0,0
+football,kor,2026-12-05T05:00:00Z,FC Anyang,Gwangju FC,gamma:kor:90123741,missing_fresh_registered_football_model,0,0
+football,jap,2026-12-05T06:00:00Z,Cerezo Ōsaka,FC Mito Holly Hock,gamma:jap:90113115,missing_fresh_registered_football_model,0,0
+football,jap,2026-12-05T06:00:00Z,V-Varen Nagasaki,Shimizu S-Pulse,gamma:jap:90113120,missing_fresh_registered_football_model,0,0
+football,idn1,2026-12-05T08:30:00Z,Persijap Jepara,Arema FC,gamma:idn1:73576766,missing_fresh_registered_football_model,0,0
+football,aus,2026-12-05T08:40:00Z,Western Sydney Wanderers FC,Perth Glory FC,gamma:aus:90121141,missing_fresh_registered_football_model,0,0
+football,rus,2026-12-05T10:00:00Z,FK Akron Tolyatti,FK Orenburg,gamma:rus:90115003,missing_fresh_registered_football_model,0,0
+football,aze1,2026-12-05T10:30:00Z,Imisli FK,Gabala FK,gamma:aze1:73409356,missing_fresh_registered_football_model,0,0
+football,tur,2026-12-05T10:30:00Z,Konyaspor,Gaziantep FK,gamma:tur:90119522,missing_fresh_registered_football_model,0,0
+football,pt2,2026-12-05T11:00:00Z,FC Porto B,Academica de Coimbra,gamma:pt2:72531708,missing_fresh_registered_football_model,0,0
+football,pt2,2026-12-05T11:00:00Z,CD Tondela,FC Penafiel,gamma:pt2:72531712,missing_fresh_registered_football_model,0,0
+football,tha1,2026-12-05T11:00:00Z,Chonburi FC,Rasisalai United,gamma:tha1:72942588,missing_fresh_registered_football_model,0,0
+football,ukr1,2026-12-05T11:00:00Z,FK Polissia,FK Epitsentr Dunaivtsi,gamma:ukr1:90120406,missing_fresh_registered_football_model,0,0
+football,ukr1,2026-12-05T11:00:00Z,FK LNZ Cherkasy,FK Kolos Kovalivka,gamma:ukr1:90120408,missing_fresh_registered_football_model,0,0
+football,ukr1,2026-12-05T11:00:00Z,FK Karpaty Lviv,FK Obolon Kyiv,gamma:ukr1:90120526,missing_fresh_registered_football_model,0,0
+football,isp,2026-12-05T11:30:00Z,FC Goa,Mumbai City FC,gamma:isp:90123344,missing_fresh_registered_football_model,0,0
+football,tha1,2026-12-05T11:30:00Z,Sisaket United FC,Lamphun Warriors FC,gamma:tha1:72942590,missing_fresh_registered_football_model,0,0
+football,bl2,2026-12-05T12:00:00Z,1. FC Nürnberg,VfL Bochum,gamma:bl2:90118110,missing_fresh_registered_football_model,0,0
+football,bl2,2026-12-05T12:00:00Z,1. FC Kaiserslautern,SpVgg Greuther Fürth,gamma:bl2:90118111,missing_fresh_registered_football_model,0,0
+football,bl2,2026-12-05T12:00:00Z,Karlsruher SC,Holstein Kiel,gamma:bl2:90118112,missing_fresh_registered_football_model,0,0
+football,idn1,2026-12-05T12:00:00Z,Garuda Yaksa,Borneo Samarinda,gamma:idn1:73576768,missing_fresh_registered_football_model,0,0
+football,idn1,2026-12-05T12:00:00Z,Java United FC,Psim Yogyakarta,gamma:idn1:73576770,missing_fresh_registered_football_model,0,0
+football,tha1,2026-12-05T12:00:00Z,Bangkok United FC,Pattani FC,gamma:tha1:72942592,missing_fresh_registered_football_model,0,0
+football,rus,2026-12-05T12:15:00Z,FK Rodina Moskva,PFK CSKA Moskva,gamma:rus:90115004,missing_fresh_registered_football_model,0,0
+football,spl,2026-12-05T12:15:00Z,Al Fayha Saudi Club,Al Fateh Saudi Club,gamma:spl:90121406,missing_fresh_registered_football_model,0,0
+football,elc,2026-12-05T12:30:00Z,Bolton Wanderers FC,Blackburn Rovers FC,gamma:elc:90116467,missing_fresh_registered_football_model,0,0
+football,elc,2026-12-05T12:30:00Z,Middlesbrough FC,Derby County FC,gamma:elc:90116471,missing_fresh_registered_football_model,0,0
+football,elc,2026-12-05T12:30:00Z,Bristol City FC,Swansea City AFC,gamma:elc:90116472,missing_fresh_registered_football_model,0,0
+football,elc,2026-12-05T12:30:00Z,Watford FC,Millwall FC,gamma:elc:90116477,missing_fresh_registered_football_model,0,0
+football,enl,2026-12-05T12:30:00Z,Gateshead FC,Hornchurch FC,gamma:enl:90119948,missing_fresh_registered_football_model,0,0
+football,epl,2026-12-05T12:30:00Z,Chelsea FC,Liverpool FC,gamma:epl:90114201,missing_fresh_registered_football_model,0,0
+football,uae1,2026-12-05T12:45:00Z,Hatta SC,Ittihad Kalba FC,gamma:uae1:75174760,missing_fresh_registered_football_model,0,0
+football,bl3,2026-12-05T13:00:00Z,SC Verl,FC Ingolstadt 04,gamma:bl3:72680332,missing_fresh_registered_football_model,0,0
+football,bl3,2026-12-05T13:00:00Z,VfB Stuttgart II,SG Sonnenhof Grossaspach,gamma:bl3:72680336,missing_fresh_registered_football_model,0,0
+football,bl3,2026-12-05T13:00:00Z,Fortuna Cologne,Hansa Rostock,gamma:bl3:72680340,missing_fresh_registered_football_model,0,0
+football,bl3,2026-12-05T13:00:00Z,SV Meppen 1912,Rot-Weiss Essen,gamma:bl3:72680342,missing_fresh_registered_football_model,0,0
+football,bl3,2026-12-05T13:00:00Z,FC Wurzburger Kickers,FC Viktoria Cologne,gamma:bl3:72680344,missing_fresh_registered_football_model,0,0
+football,bul,2026-12-05T13:00:00Z,FC CSKA 1948,FC Lokomotiv 1929 Sofia,gamma:bul:71998308,missing_fresh_registered_football_model,0,0
+football,es2,2026-12-05T13:00:00Z,Real Sociedad de Fútbol B,CD Leganés,gamma:es2:90117692,missing_fresh_registered_football_model,0,0
+football,fr2,2026-12-05T13:00:00Z,USL Dunkerque,Red Star FC,gamma:fr2:90112163,missing_fresh_registered_football_model,0,0
+football,isr,2026-12-05T13:00:00Z,Maccabi Tel Aviv FC,Ironi Tiberias,gamma:isr:72225470,missing_fresh_registered_football_model,0,0
+football,lal,2026-12-05T13:00:00Z,Real Racing Club,RC Deportivo A Coruña,gamma:lal:90117269,missing_fresh_registered_football_model,0,0
+football,qat1,2026-12-05T13:00:00Z,Qatar SC,AL Wakrah SC,gamma:qat1:76805482,missing_fresh_registered_football_model,0,0
+football,tur2,2026-12-05T13:00:00Z,Manisa Futbol Kulubu,Bandirmaspor,gamma:tur2:72735960,missing_fresh_registered_football_model,0,0
+football,tur,2026-12-05T13:00:00Z,Amed Sportif,Alanyaspor,gamma:tur:90119525,missing_fresh_registered_football_model,0,0
+football,hun,2026-12-05T13:30:00Z,Debreceni VSC,Kisvarda FC,gamma:hun:72302714,missing_fresh_registered_football_model,0,0
+football,saf1,2026-12-05T13:30:00Z,Lamontville Golden Arrows,Kruger United,gamma:saf1:73258902,missing_fresh_registered_football_model,0,0
+football,saf1,2026-12-05T13:30:00Z,Milford FC,Kaizer Chiefs,gamma:saf1:73258910,missing_fresh_registered_football_model,0,0
+football,serc,2026-12-05T13:30:00Z,Calcio Desenzano,AC Carpi,gamma:serc:73293396,missing_fresh_registered_football_model,0,0
+football,serc,2026-12-05T13:30:00Z,Dolomiti Bellunesi,AS Cittadella,gamma:serc:73293398,missing_fresh_registered_football_model,0,0
+football,serc,2026-12-05T13:30:00Z,Campobasso FC,Delfino Pescara,gamma:serc:73294138,missing_fresh_registered_football_model,0,0
+football,serc,2026-12-05T13:30:00Z,US Sambenedettese,Ravenna FC 1913,gamma:serc:73294152,missing_fresh_registered_football_model,0,0
+football,serc,2026-12-05T13:30:00Z,SEF Torres Sassari,AS Gubbio,gamma:serc:73294154,missing_fresh_registered_football_model,0,0
+football,serc,2026-12-05T13:30:00Z,Inter Milano U23,SSC Bari,gamma:serc:73294892,missing_fresh_registered_football_model,0,0
+football,pol,2026-12-05T13:45:00Z,KS Cracovia Krakow,Widzew Lodz,gamma:pol:72043368,missing_fresh_registered_football_model,0,0
+football,blr1,2026-12-05T14:00:00Z,FC Slutsk,FK Arsenal Dzerzhinsk,gamma:blr1:77363124,missing_fresh_registered_football_model,0,0
+football,cze1,2026-12-05T14:00:00Z,SK Sigma Olomouc,SK Artis Brno,gamma:cze1:90114613,missing_fresh_registered_football_model,0,0
+football,cze1,2026-12-05T14:00:00Z,FC Slovan Liberec,FC Zbrojovka Brno,gamma:cze1:90114615,missing_fresh_registered_football_model,0,0
+football,cze1,2026-12-05T14:00:00Z,1. FC Slovácko,FK Jablonec,gamma:cze1:90114617,missing_fresh_registered_football_model,0,0
+football,hr1,2026-12-05T14:00:00Z,NK Rudeš,NK Istra 1961,gamma:hr1:90110813,missing_fresh_registered_football_model,0,0
+football,isp,2026-12-05T14:00:00Z,Inter Kashi FC,Mohun Bagan Super Giant,gamma:isp:90123345,missing_fresh_registered_football_model,0,0
+football,itsb,2026-12-05T14:00:00Z,Cesena FC,Carrarese Calcio,gamma:itsb:90120779,missing_fresh_registered_football_model,0,0
+football,itsb,2026-12-05T14:00:00Z,Modena FC 2018,SS Arezzo,gamma:itsb:90120781,missing_fresh_registered_football_model,0,0
+football,itsb,2026-12-05T14:00:00Z,Mantova 1911,Ascoli Calcio 1898 FC,gamma:itsb:90120783,missing_fresh_registered_football_model,0,0
+football,sea,2026-12-05T14:00:00Z,AC Monza,Como 1907,gamma:sea:90111249,missing_fresh_registered_football_model,0,0
+football,slo,2026-12-05T14:00:00Z,Olimpija Ljubljana,FC Koper,gamma:slo:72278562,missing_fresh_registered_football_model,0,0
+football,wwcquefa,2026-12-05T14:00:00Z,Iceland,Portugal,gamma:wwcquefa:5801245,missing_fresh_registered_football_model,0,0
+football,bun,2026-12-05T14:30:00Z,Bayer 04 Leverkusen,Borussia Mönchengladbach,gamma:bun:90118401,missing_fresh_registered_football_model,0,0
+football,bun,2026-12-05T14:30:00Z,SC Freiburg,TSG 1899 Hoffenheim,gamma:bun:90118402,missing_fresh_registered_football_model,0,0
+football,bun,2026-12-05T14:30:00Z,FC Augsburg,1. FC Köln,gamma:bun:90118403,missing_fresh_registered_football_model,0,0
+football,bun,2026-12-05T14:30:00Z,1. FC Union Berlin,Hamburger SV,gamma:bun:90118404,missing_fresh_registered_football_model,0,0
+football,bun,2026-12-05T14:30:00Z,RB Leipzig,1. FSV Mainz 05,gamma:bun:90118405,missing_fresh_registered_football_model,0,0
+football,rus,2026-12-05T14:30:00Z,FK Zenit,FK Baltika Kaliningrad,gamma:rus:90114998,missing_fresh_registered_football_model,0,0
+football,svk1,2026-12-05T14:30:00Z,MFK Ružomberok,AS Trenčín,gamma:svk1:90112006,missing_fresh_registered_football_model,0,0
+football,svk1,2026-12-05T14:30:00Z,MFK Zemplín Michalovce,ŠK Slovan Bratislava,gamma:svk1:90112007,missing_fresh_registered_football_model,0,0
+football,svk1,2026-12-05T14:30:00Z,KFC Komárno,MFK Dukla Banská Bystrica,gamma:svk1:90112008,missing_fresh_registered_football_model,0,0
+football,spl,2026-12-05T14:40:00Z,Al Riyadh Saudi Club,Al Hazem SC,gamma:spl:90121404,missing_fresh_registered_football_model,0,0
+football,bel2,2026-12-05T15:00:00Z,Koninklijke Lierse Sportkring,Sporting Hasselt,gamma:bel2:72302240,missing_fresh_registered_football_model,0,0
+football,bel2,2026-12-05T15:00:00Z,Jong KRC Genk,Royal Francs Borains,gamma:bel2:72302252,missing_fresh_registered_football_model,0,0
+football,efa,2026-12-05T15:00:00Z,Wigan Athletic FC,Barnsley FC,gamma:efa:90123951,missing_fresh_registered_football_model,0,0
+football,efa,2026-12-05T15:00:00Z,Grimsby Town FC,Oldham Athletic AFC,gamma:efa:90123952,missing_fresh_registered_football_model,0,0
+football,efa,2026-12-05T15:00:00Z,Reading FC,Stockport County FC,gamma:efa:90123953,missing_fresh_registered_football_model,0,0
+football,efa,2026-12-05T15:00:00Z,Chesterfield FC,Cheltenham Town FC,gamma:efa:90123955,missing_fresh_registered_football_model,0,0
+football,efa,2026-12-05T15:00:00Z,Rotherham United FC,Bristol Rovers FC,gamma:efa:90123956,missing_fresh_registered_football_model,0,0
+football,efa,2026-12-05T15:00:00Z,York City FC,Carlisle United FC,gamma:efa:90123957,missing_fresh_registered_football_model,0,0
+football,efa,2026-12-05T15:00:00Z,Colchester United FC,Mansfield Town FC,gamma:efa:90123960,missing_fresh_registered_football_model,0,0
+football,efa,2026-12-05T15:00:00Z,Port Vale FC,Leyton Orient FC,gamma:efa:90123961,missing_fresh_registered_football_model,0,0
+football,efa,2026-12-05T15:00:00Z,Rochdale AFC,Newport County AFC,gamma:efa:90123962,missing_fresh_registered_football_model,0,0
+football,efa,2026-12-05T15:00:00Z,Exeter City FC,Stevenage FC,gamma:efa:90123963,missing_fresh_registered_football_model,0,0
+football,efa,2026-12-05T15:00:00Z,Shrewsbury Town FC,Burton Albion FC,gamma:efa:90123964,missing_fresh_registered_football_model,0,0
+football,el2,2026-12-05T15:00:00Z,Walsall FC,Crawley Town FC,gamma:el2:90115798,missing_fresh_registered_football_model,0,0
+football,el2,2026-12-05T15:00:00Z,Tranmere Rovers FC,Salford City FC,gamma:el2:90115912,missing_fresh_registered_football_model,0,0
+football,elc,2026-12-05T15:00:00Z,Wolverhampton Wanderers FC,Southampton FC,gamma:elc:90116466,missing_fresh_registered_football_model,0,0
+football,elc,2026-12-05T15:00:00Z,Stoke City FC,Queens Park Rangers FC,gamma:elc:90116468,missing_fresh_registered_football_model,0,0
+football,elc,2026-12-05T15:00:00Z,Norwich City FC,Wrexham AFC,gamma:elc:90116469,missing_fresh_registered_football_model,0,0
+football,elc,2026-12-05T15:00:00Z,Cardiff City FC,Lincoln City FC,gamma:elc:90116474,missing_fresh_registered_football_model,0,0
+football,elc,2026-12-05T15:00:00Z,Portsmouth FC,West Bromwich Albion FC,gamma:elc:90116475,missing_fresh_registered_football_model,0,0
+football,elc,2026-12-05T15:00:00Z,Charlton Athletic FC,Birmingham City FC,gamma:elc:90116476,missing_fresh_registered_football_model,0,0
+football,enl,2026-12-05T15:00:00Z,Southend United FC,Harrogate Town AFC,gamma:enl:90119950,missing_fresh_registered_football_model,0,0
+football,enl,2026-12-05T15:00:00Z,Yeovil Town FC,Hartlepool United FC,gamma:enl:90119951,missing_fresh_registered_football_model,0,0
+football,enl,2026-12-05T15:00:00Z,Aldershot Town FC,Forest Green Rovers FC,gamma:enl:90119952,missing_fresh_registered_football_model,0,0
+football,enl,2026-12-05T15:00:00Z,Kidderminster Harriers FC,Scunthorpe United FC,gamma:enl:90119953,missing_fresh_registered_football_model,0,0
+football,enl,2026-12-05T15:00:00Z,Tamworth FC,Altrincham FC,gamma:enl:90119955,missing_fresh_registered_football_model,0,0
+football,enl,2026-12-05T15:00:00Z,Solihull Moors FC,Eastleigh FC,gamma:enl:90119956,missing_fresh_registered_football_model,0,0
+football,enl,2026-12-05T15:00:00Z,Worthing FC,Boston United FC,gamma:enl:90119957,missing_fresh_registered_football_model,0,0
+football,epl,2026-12-05T15:00:00Z,Aston Villa FC,Crystal Palace FC,gamma:epl:90114199,missing_fresh_registered_football_model,0,0
+football,epl,2026-12-05T15:00:00Z,Manchester United FC,Coventry City FC,gamma:epl:90114204,missing_fresh_registered_football_model,0,0
+football,epl,2026-12-05T15:00:00Z,Leeds United FC,Ipswich Town FC,gamma:epl:90114206,missing_fresh_registered_football_model,0,0
+football,epl,2026-12-05T15:00:00Z,AFC Bournemouth,Hull City AFC,gamma:epl:90114208,missing_fresh_registered_football_model,0,0
+football,nirl1,2026-12-05T15:00:00Z,Carrick Rangers,Ballymena United,gamma:nirl1:72346446,missing_fresh_registered_football_model,0,0
+football,nirl1,2026-12-05T15:00:00Z,Cliftonville FC,Bangor FC,gamma:nirl1:72346448,missing_fresh_registered_football_model,0,0
+football,nirl1,2026-12-05T15:00:00Z,Dungannon Swifts,Glentoran FC,gamma:nirl1:72346450,missing_fresh_registered_football_model,0,0
+football,nirl1,2026-12-05T15:00:00Z,Portadown FC,Crusaders FC,gamma:nirl1:72346456,missing_fresh_registered_football_model,0,0
+football,nln,2026-12-05T15:00:00Z,Bedford Town Football Club,Morecambe FC,gamma:nln:72759540,missing_fresh_registered_football_model,0,0
+football,nln,2026-12-05T15:00:00Z,Brackley Town FC,Marine FC,gamma:nln:72759542,missing_fresh_registered_football_model,0,0
+football,nln,2026-12-05T15:00:00Z,Chester FC,Oxford City,gamma:nln:72759544,missing_fresh_registered_football_model,0,0
+football,nln,2026-12-05T15:00:00Z,Harborough Town FC,Scarborough Athletic,gamma:nln:72759546,missing_fresh_registered_football_model,0,0
+football,nln,2026-12-05T15:00:00Z,Hednesford Town,Darlington FC,gamma:nln:72759548,missing_fresh_registered_football_model,0,0
+football,nln,2026-12-05T15:00:00Z,Hereford FC,Hebburn Town,gamma:nln:72759550,missing_fresh_registered_football_model,0,0
+football,nln,2026-12-05T15:00:00Z,Macclesfield FC,Chorley FC,gamma:nln:72759552,missing_fresh_registered_football_model,0,0
+football,nln,2026-12-05T15:00:00Z,South Shields,King's Lynn Town,gamma:nln:72759554,missing_fresh_registered_football_model,0,0
+football,nln,2026-12-05T15:00:00Z,Southport FC,Merthyr Town,gamma:nln:72759556,missing_fresh_registered_football_model,0,0
+football,nln,2026-12-05T15:00:00Z,Spalding United,Buxton FC,gamma:nln:72759558,missing_fresh_registered_football_model,0,0
+football,nln,2026-12-05T15:00:00Z,Spennymoor Town FC,AFC Telford United,gamma:nln:72759560,missing_fresh_registered_football_model,0,0
+football,nln,2026-12-05T15:00:00Z,Worksop Town,Radcliffe FC,gamma:nln:72759562,missing_fresh_registered_football_model,0,0
+football,nls,2026-12-05T15:00:00Z,AFC Totton,Maidstone United FC,gamma:nls:72758386,missing_fresh_registered_football_model,0,0
+football,nls,2026-12-05T15:00:00Z,Chelmsford City,Slough Town,gamma:nls:72758388,missing_fresh_registered_football_model,0,0
+football,nls,2026-12-05T15:00:00Z,Dagenham and Redbridge FC,Folkestone Invicta,gamma:nls:72758392,missing_fresh_registered_football_model,0,0
+football,nls,2026-12-05T15:00:00Z,Ebbsfleet United FC,Torquay United,gamma:nls:72758396,missing_fresh_registered_football_model,0,0
+football,nls,2026-12-05T15:00:00Z,Farnborough FC,Truro City,gamma:nls:72758398,missing_fresh_registered_football_model,0,0
+football,nls,2026-12-05T15:00:00Z,Hampton & Richmond Borough,Farnham Town,gamma:nls:72758400,missing_fresh_registered_football_model,0,0
+football,nls,2026-12-05T15:00:00Z,Horsham FC,Weston-super-Mare,gamma:nls:72758402,missing_fresh_registered_football_model,0,0
+football,nls,2026-12-05T15:00:00Z,Maidenhead United FC,Braintree Town FC,gamma:nls:72758404,missing_fresh_registered_football_model,0,0
+football,nls,2026-12-05T15:00:00Z,Tonbridge Angels,Dorking Wanderers,gamma:nls:72758406,missing_fresh_registered_football_model,0,0
+football,nls,2026-12-05T15:00:00Z,Walton and Hersham FC,Billericay Town,gamma:nls:72758408,missing_fresh_registered_football_model,0,0
+football,nor,2026-12-05T15:00:00Z,Aalesunds FK,FK Bodø/Glimt,gamma:nor:90107651,missing_fresh_registered_football_model,0,0
+football,rou1,2026-12-05T15:00:00Z,FK Csíkszereda Miercurea Ciuc,FC Argeș Pitești,gamma:rou1:90116997,missing_fresh_registered_football_model,0,0
+football,scop,2026-12-05T15:00:00Z,Aberdeen FC,Dundee United FC,gamma:scop:90113944,missing_fresh_registered_football_model,0,0
+football,scop,2026-12-05T15:00:00Z,Motherwell FC,Kilmarnock FC,gamma:scop:90113945,missing_fresh_registered_football_model,0,0
+football,scop,2026-12-05T15:00:00Z,Celtic FC,St Johnstone FC,gamma:scop:90113946,missing_fresh_registered_football_model,0,0
+football,scop,2026-12-05T15:00:00Z,Dundee FC,Falkirk FC,gamma:scop:90113948,missing_fresh_registered_football_model,0,0
+football,srb,2026-12-05T15:00:00Z,FK Crvena Zvezda Belgrade,FK Zeleznicar Pancevo,gamma:srb:72083170,missing_fresh_registered_football_model,0,0
+football,wwcquefa,2026-12-05T15:00:00Z,Sweden,Scotland,gamma:wwcquefa:5801251,missing_fresh_registered_football_model,0,0
+football,wwcquefa,2026-12-05T15:10:00Z,Austria,Switzerland,gamma:wwcquefa:5801249,missing_fresh_registered_football_model,0,0
+football,es2,2026-12-05T15:15:00Z,CE Sabadell FC,SD Eibar,gamma:es2:90117686,missing_fresh_registered_football_model,0,0
+football,lal,2026-12-05T15:15:00Z,Rayo Vallecano de Madrid,Levante UD,gamma:lal:90117267,missing_fresh_registered_football_model,0,0
+football,uae1,2026-12-05T15:25:00Z,Al Dhafra SSC,Baniyas Club,gamma:uae1:75174762,missing_fresh_registered_football_model,0,0
+football,uae1,2026-12-05T15:25:00Z,Sharjah FC,Khor Fakkan Club,gamma:uae1:75174764,missing_fresh_registered_football_model,0,0
+football,bl3,2026-12-05T15:30:00Z,Fortuna Dusseldorf,SV Wehen Wiesbaden,gamma:bl3:72680346,missing_fresh_registered_football_model,0,0
+football,bul,2026-12-05T15:30:00Z,PFC CSKA Sofia,FK Septemvri Sofia,gamma:bul:71998310,missing_fresh_registered_football_model,0,0
+football,ere,2026-12-05T15:30:00Z,Willem II Tilburg,Feyenoord Rotterdam,gamma:ere:90111660,missing_fresh_registered_football_model,0,0
+football,isr,2026-12-05T15:30:00Z,Hapoel Petah Tikva FC,Hapoel Ironi Kiryat Shmona FC,gamma:isr:72225472,missing_fresh_registered_football_model,0,0
+football,por,2026-12-05T15:30:00Z,CD Nacional,Sport Lisboa e Benfica,gamma:por:90118713,missing_fresh_registered_football_model,0,0
+football,qat1,2026-12-05T15:30:00Z,Lusail SC,Al Rayyan SC,gamma:qat1:76805484,missing_fresh_registered_football_model,0,0
+football,aut,2026-12-05T16:00:00Z,TSV Hartberg,Grazer AK 1902,gamma:aut:72345608,missing_fresh_registered_football_model,0,0
+basketball,cwbb,2026-12-05T16:00:00Z,Dartmouth Big Green,Iona Gaels,gamma:basketball:cwbb:151956,registered_college_model_has_no_margin_distribution,0,0
+football,cafcl,2026-12-05T16:00:00Z,Africain,Young Africans SC,gamma:cafcl:76163328,missing_fresh_registered_football_model,0,0
+football,den,2026-12-05T16:00:00Z,Aarhus GF,Randers FC,gamma:den:90110703,missing_fresh_registered_football_model,0,0
+football,hun,2026-12-05T16:00:00Z,Ujpest FC Budapest,Paksi FC,gamma:hun:72302710,missing_fresh_registered_football_model,0,0
+football,isr,2026-12-05T16:00:00Z,Hapoel Ramat Gan Givatayim FC,Hapoel Jerusalem FC,gamma:isr:72225468,missing_fresh_registered_football_model,0,0
+football,mar1,2026-12-05T16:00:00Z,HUS Agadir,Wydad Sportif Témara,gamma:mar1:90124233,missing_fresh_registered_football_model,0,0
+football,saf1,2026-12-05T16:00:00Z,Mamelodi Sundowns,Polokwane City,gamma:saf1:73258906,missing_fresh_registered_football_model,0,0
+football,saf1,2026-12-05T16:00:00Z,Sekhukhune United,AmaZulu FC,gamma:saf1:73258908,missing_fresh_registered_football_model,0,0
+football,tur2,2026-12-05T16:00:00Z,Istanbulspor AS,Umraniyespor,gamma:tur2:72735956,missing_fresh_registered_football_model,0,0
+football,tur,2026-12-05T16:00:00Z,Rams Başakşehir FK,Fenerbahçe SK,gamma:tur:90119523,missing_fresh_registered_football_model,0,0
+football,wwcquefa,2026-12-05T16:00:00Z,Norway,Wales,gamma:wwcquefa:5801247,missing_fresh_registered_football_model,0,0
+football,fl1,2026-12-05T16:15:00Z,Lille OSC,AJ Auxerre,gamma:fl1:90112454,missing_fresh_registered_football_model,0,0
+football,itsb,2026-12-05T16:15:00Z,Calcio Padova,L.R. Vicenza,gamma:itsb:90120782,missing_fresh_registered_football_model,0,0
+football,pol,2026-12-05T16:30:00Z,LKP Motor Lublin,KKS Lech Poznan,gamma:pol:72043364,missing_fresh_registered_football_model,0,0
+football,serc,2026-12-05T16:30:00Z,Forli FC,Spezia Calcio,gamma:serc:73294140,missing_fresh_registered_football_model,0,0
+football,serc,2026-12-05T16:30:00Z,Perugia Calcio Spa,Latina Calcio,gamma:serc:73294148,missing_fresh_registered_football_model,0,0
+football,serc,2026-12-05T16:30:00Z,Altamura Societa' Sportiva SRL,FC Crotone,gamma:serc:73294882,missing_fresh_registered_football_model,0,0
+football,serc,2026-12-05T16:30:00Z,Casertana FC,Potenza Calcio,gamma:serc:73294886,missing_fresh_registered_football_model,0,0
+football,serc,2026-12-05T16:30:00Z,AC Savoia 1908,Barletta Calcio,gamma:serc:73294898,missing_fresh_registered_football_model,0,0
+football,slo,2026-12-05T16:30:00Z,Nafta 1903 Lendava,NK Brinje Grosuplje,gamma:slo:72278560,missing_fresh_registered_football_model,0,0
+football,rus,2026-12-05T16:45:00Z,RFK Akhmat Groznyi,FK Lokomotiv Moskva,gamma:rus:90115000,missing_fresh_registered_football_model,0,0
+basketball,cbb,2026-12-05T17:00:00Z,Louisville Cardinals,Michigan Wolverines,gamma:basketball:cbb:74068,registered_college_model_has_no_margin_distribution,0,0
+basketball,cbb,2026-12-05T17:00:00Z,Baylor Bears,Memphis Tigers,gamma:basketball:cbb:74103,registered_college_model_has_no_margin_distribution,0,0
+basketball,cbb,2026-12-05T17:00:00Z,St. John's Red Storm,Arizona Wildcats,gamma:basketball:cbb:74104,registered_college_model_has_no_margin_distribution,0,0
+basketball,cbb,2026-12-05T17:00:00Z,Florida State Seminoles,Dayton Flyers,gamma:basketball:cbb:74106,registered_college_model_has_no_margin_distribution,0,0
+basketball,cbb,2026-12-05T17:00:00Z,Rhode Island Rams,Providence Friars,gamma:basketball:cbb:74109,registered_college_model_has_no_margin_distribution,0,0
+basketball,cbb,2026-12-05T17:00:00Z,Oklahoma Sooners,Arizona State Sun Devils,gamma:basketball:cbb:74113,registered_college_model_has_no_margin_distribution,0,0
+basketball,cwbb,2026-12-05T17:00:00Z,Rutgers Scarlet Knights,Ohio State Buckeyes,gamma:basketball:cwbb:154583,registered_college_model_has_no_margin_distribution,0,0
+basketball,cwbb,2026-12-05T17:00:00Z,Southeastern Louisiana Lions,Incarnate Word Cardinals,gamma:basketball:cwbb:154584,registered_college_model_has_no_margin_distribution,0,0
+football,cze1,2026-12-05T17:00:00Z,AC Sparta Praha,FK Mladá Boleslav,gamma:cze1:90114612,missing_fresh_registered_football_model,0,0
+football,hr1,2026-12-05T17:00:00Z,NK Slaven Belupo,HNK Hajduk Split,gamma:hr1:90110812,missing_fresh_registered_football_model,0,0
+football,nor,2026-12-05T17:00:00Z,Vålerenga Fotball,Rosenborg BK,gamma:nor:90107649,missing_fresh_registered_football_model,0,0
+football,sea,2026-12-05T17:00:00Z,Frosinone Calcio,FC Internazionale Milano,gamma:sea:90111248,missing_fresh_registered_football_model,0,0
+football,sui,2026-12-05T17:00:00Z,FC Vaduz,Young Boys Bern,gamma:sui:74379786,missing_fresh_registered_football_model,0,0
+football,sui,2026-12-05T17:00:00Z,FC Thun,FC Luzern,gamma:sui:74379788,missing_fresh_registered_football_model,0,0
+football,svk1,2026-12-05T17:00:00Z,MŠK Žilina,FC Spartak Trnava,gamma:svk1:90112005,missing_fresh_registered_football_model,0,0
+football,wwcquefa,2026-12-05T17:00:00Z,Ireland,Poland,gamma:wwcquefa:5801253,missing_fresh_registered_football_model,0,0
+football,wwcquefa,2026-12-05T17:00:00Z,Netherlands,Slovenia,gamma:wwcquefa:5801255,missing_fresh_registered_football_model,0,0

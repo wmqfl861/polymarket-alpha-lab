@@ -10,7 +10,7 @@ from polymarket_alpha_lab.papersim.basketball_study import public_data as common
 from polymarket_alpha_lab.papersim.basketball_study.research import EXPLICIT_OT
 from polymarket_alpha_lab.papersim.football_admission.inputs import BOOK_AGE as FOOTBALL_BOOK_AGE
 
-from .handicap_discovery import replay_coverage
+from .handicap_discovery import fixture_event_view, replay_coverage
 from .handicap_probabilities import fixture_probabilities
 from .sports_handicap_quotes import registered_reader, replay
 
@@ -111,7 +111,7 @@ def preview(directory, snapshots=()):
             blockers.append("no_pregame_fixture_snapshot_at_quote")
             continue
         snapshot = revisions[observed]
-        fixture = snapshot["fixture"]
+        fixture = fixture_event_view(snapshot["fixture"], manifest.get("fixture_event_method"))
         if not fixture.get("model"):
             blockers.append("missing_pregame_model")
             continue

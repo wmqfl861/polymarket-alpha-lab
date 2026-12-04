@@ -1,0 +1,101 @@
+{
+  "verified_at": "2026-12-04T17:27:05.311612+00:00",
+  "pre_v2_captures": 13,
+  "total_contract_observations": 862,
+  "total_one_share_observations": 2,
+  "mismatches": 0,
+  "network_source_requests": 0,
+  "rows": [
+    {
+      "inputs_sha256": "e5c5809844322822eb997fa8163ec965bab3adaf96c850a3000401c100242de8",
+      "original_review_sha256": "a4323f58a895a29a968ffe5a08aff9edc5ce603d36773d6e42e6e999da153060",
+      "recomputed_review_sha256": "a4323f58a895a29a968ffe5a08aff9edc5ce603d36773d6e42e6e999da153060",
+      "markets": 70,
+      "one_share_observations": 1
+    },
+    {
+      "inputs_sha256": "42872cdfc2fc62a3f9f2d7c0a7e8dab75267d6c70f8b7d6c3df557f2b4c360d0",
+      "original_review_sha256": "6595da570b45a0c49627d3a7eb5d664d3c937067fa32e4f0610312e2e6c1d3ea",
+      "recomputed_review_sha256": "6595da570b45a0c49627d3a7eb5d664d3c937067fa32e4f0610312e2e6c1d3ea",
+      "markets": 36,
+      "one_share_observations": 0
+    },
+    {
+      "inputs_sha256": "4a81a18d1f0a6f31c4f621204b87efbffafdab1793c21ff6cf5e9cc848777c58",
+      "original_review_sha256": "1149395f3e5a5febc3ba5699584af7e5896630052ed0244a4d37d92717a3228b",
+      "recomputed_review_sha256": "1149395f3e5a5febc3ba5699584af7e5896630052ed0244a4d37d92717a3228b",
+      "markets": 50,
+      "one_share_observations": 0
+    },
+    {
+      "inputs_sha256": "c6f1a970cba1f36decd243fc9f3346e079ed5e7875c8ce7e93f81aab76cc8928",
+      "original_review_sha256": "da0720eb9d8aee59a2df1c452d42c0563d543f0c3bdf7079db46414a701a1b3b",
+      "recomputed_review_sha256": "da0720eb9d8aee59a2df1c452d42c0563d543f0c3bdf7079db46414a701a1b3b",
+      "markets": 54,
+      "one_share_observations": 0
+    },
+    {
+      "inputs_sha256": "468d53e3d0069a802cdb7645ba9576b1fd62ede8573a7bc7b7b23769f473816a",
+      "original_review_sha256": "eb661e52a735b2454718395189bd9f8490a4be4635f32fa82591bfd536f23d07",
+      "recomputed_review_sha256": "eb661e52a735b2454718395189bd9f8490a4be4635f32fa82591bfd536f23d07",
+      "markets": 3,
+      "one_share_observations": 0
+    },
+    {
+      "inputs_sha256": "e5930613d42950d8afc6dadfa27a83429bad7f6db439f60f9d2637b1293e48f9",
+      "original_review_sha256": "59ce313e3c626d91e3aed669c71ecdcb0e42519aed289e786860502ffa4c1308",
+      "recomputed_review_sha256": "59ce313e3c626d91e3aed669c71ecdcb0e42519aed289e786860502ffa4c1308",
+      "markets": 80,
+      "one_share_observations": 0
+    },
+    {
+      "inputs_sha256": "a8b982e409ce86b101d80c95ad8027e731c5555bf1e9805995cc8b9b01e0850f",
+      "original_review_sha256": "3314fedef7b954efbd20a4f65719fcf7170b2d4303a675d17b83574b5016715e",
+      "recomputed_review_sha256": "3314fedef7b954efbd20a4f65719fcf7170b2d4303a675d17b83574b5016715e",
+      "markets": 37,
+      "one_share_observations": 0
+    },
+    {
+      "inputs_sha256": "0bb78549b83179ed7cf9b2f732666688312677b35be14ce97b99e845696a712e",
+      "original_review_sha256": "bbf8003be30106d2883c1d4e30ab956d0255ca45a4365978c08f51c3766cc73a",
+      "recomputed_review_sha256": "bbf8003be30106d2883c1d4e30ab956d0255ca45a4365978c08f51c3766cc73a",
+      "markets": 212,
+      "one_share_observations": 0
+    },
+    {
+      "inputs_sha256": "2118e8035e32aed416b4bf553a8c3b74a1016fc581608590fa34fd9498175586",
+      "original_review_sha256": "331e7a71e97b172643d5f555a70fc873cd0ffceb27834d879e835078d52b1bb1",
+      "recomputed_review_sha256": "331e7a71e97b172643d5f555a70fc873cd0ffceb27834d879e835078d52b1bb1",
+      "markets": 214,
+      "one_share_observations": 0
+    },
+    {
+      "inputs_sha256": "349a8357bcb20e9805145c770950e22b3a1fe094f24ecdf2dbeae4304a9d7b38",
+      "original_review_sha256": "7e586aacd1feec03455214248b895b344fc9b1a452599f682f038381e3d9c9a7",
+      "recomputed_review_sha256": "7e586aacd1feec03455214248b895b344fc9b1a452599f682f038381e3d9c9a7",
+      "markets": 0,
+      "one_share_observations": 0
+    },
+    {
+      "inputs_sha256": "bf828b46b4014fff7912b91d9682ca91797e192cedf18656fe4e077ddee58897",
+      "original_review_sha256": "3f4e2b2a2839e641278c3235d9e375bf07ce34e9c5a873b3667e8e49f6230ab3",
+      "recomputed_review_sha256": "3f4e2b2a2839e641278c3235d9e375bf07ce34e9c5a873b3667e8e49f6230ab3",
+      "markets": 100,
+      "one_share_observations": 0
+    },
+    {
+      "inputs_sha256": "2973508baafb9535c49111d15e28c7b4d77b7f364869c5c41eec3fd82103c52a",
+      "original_review_sha256": "8c3b31eb94d0288dfae68b58dc02d65721e7ef8b62fd5057b1b7b07db78c63a3",
+      "recomputed_review_sha256": "8c3b31eb94d0288dfae68b58dc02d65721e7ef8b62fd5057b1b7b07db78c63a3",
+      "markets": 3,
+      "one_share_observations": 0
+    },
+    {
+      "inputs_sha256": "7016d186cbb687c07a98d02cbf9dff3076c5da49dc4efd8fc1560e64c21f992d",
+      "original_review_sha256": "f1b57af23738e86866302c081a7bf9781c72ea77c71d36f34a86ce2c5617979d",
+      "recomputed_review_sha256": "f1b57af23738e86866302c081a7bf9781c72ea77c71d36f34a86ce2c5617979d",
+      "markets": 3,
+      "one_share_observations": 1
+    }
+  ]
+}

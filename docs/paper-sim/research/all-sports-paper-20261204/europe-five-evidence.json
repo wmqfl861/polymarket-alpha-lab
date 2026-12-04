@@ -1,0 +1,149 @@
+{
+  "as_of": "2026-12-04T17:12:30.993824+00:00",
+  "current": {
+    "calendar": {
+      "category": "http_refused",
+      "http_status": 401,
+      "sha256": "c1c77bddf03982a92cdb86b470ea1b07d8a98eb92ee685c388d974254d1b8ade",
+      "since_utc": "2026-12-01T15:00:09.998840+00:00",
+      "status": "paused"
+    },
+    "leagues": {
+      "bel1": {
+        "fresh_windows": [],
+        "model_version": "euro-soccer-venue-lineups-20261128-v1",
+        "winner_simulation_gap": "registered_winner_variants_missing"
+      },
+      "nor": {
+        "fresh_windows": [],
+        "model_version": "euro-soccer-venue-lineups-20261128-v1",
+        "winner_simulation_gap": "registered_winner_variants_missing"
+      },
+      "por": {
+        "fresh_windows": [],
+        "model_version": "euro-soccer-venue-lineups-20261128-v1",
+        "winner_simulation_gap": "registered_winner_variants_missing"
+      },
+      "scop": {
+        "fresh_windows": [],
+        "model_version": "euro-soccer-venue-lineups-20261128-v1",
+        "winner_simulation_gap": "registered_winner_variants_missing"
+      },
+      "tur": {
+        "fresh_windows": [],
+        "model_version": "euro-soccer-venue-lineups-20261128-v1",
+        "winner_simulation_gap": "registered_winner_variants_missing"
+      }
+    }
+  },
+  "next_24h_ends": "2026-12-05T17:12:30.993824+00:00",
+  "retained": {
+    "bel1": {
+      "fixed_windows": 21,
+      "fixed_windows_with_book": 21,
+      "forecast_observations": 24,
+      "forecast_status": {
+        "team_baseline": 5,
+        "team_news_scenario": 19
+      },
+      "last_fixed_window": {
+        "book_sha256": "2f2c6ba470f00d6b365711876b2d686a46bf8e762ee9e152caaa94d8ac33e8d0",
+        "document_key": "sports-market-windows-v1/bel1/5811823/7978-9991/2026-11-29T18:15:00+00:00/closing",
+        "document_sha256": "f93f6ee6e7491e356af98437e69289621447835fc0e3bbb03e4fca1cdf5a9377",
+        "received_at": "2026-11-29T18:12:12.719552+00:00",
+        "slot": "closing"
+      },
+      "last_forecast": {
+        "document_key": "euro-soccer-venue-lineups-20261128-v1/bel1/5811823/2026-2027/regular/7978-9991/20261129T181500Z/closing",
+        "document_sha256": "4f8d5f25267cf4781883f571e8636264606ccef3399932b08924b9c30d7a232b",
+        "observed_at": "2026-11-29T18:12:16.505853+00:00"
+      },
+      "observations_for_fixtures_starting_next_24h": 0
+    },
+    "nor": {
+      "fixed_windows": 24,
+      "fixed_windows_with_book": 24,
+      "forecast_observations": 24,
+      "forecast_status": {
+        "team_news_scenario": 24
+      },
+      "last_fixed_window": {
+        "book_sha256": "d01f1ac58f838d7751df6d0fa4c8df7d29f2f721d444baadc3172ae9252c5e4d",
+        "document_key": "sports-market-windows-v1/nor/5105064/8476-8448/2026-11-30T18:00:00+00:00/closing",
+        "document_sha256": "896332162ce1b08c05321fe039a833768c3e4120307655e01df3b59ced5df4f7",
+        "received_at": "2026-11-30T17:57:12.141643+00:00",
+        "slot": "closing"
+      },
+      "last_forecast": {
+        "document_key": "euro-soccer-venue-lineups-20261128-v1/nor/5105064/2026/regular/8476-8448/20261130T180000Z/closing",
+        "document_sha256": "9e9c431fe90aed98e1df342a46a190475ad2319e0374153d01d8d679fae84c35",
+        "observed_at": "2026-11-30T17:57:15.416060+00:00"
+      },
+      "observations_for_fixtures_starting_next_24h": 0
+    },
+    "por": {
+      "fixed_windows": 24,
+      "fixed_windows_with_book": 24,
+      "forecast_observations": 24,
+      "forecast_status": {
+        "team_baseline": 3,
+        "team_news_scenario": 21
+      },
+      "last_fixed_window": {
+        "book_sha256": "381aa2206511a2bc5e1aa4e1936d60e6951dab9b3805f38f8f74b3da2c1b6cc2",
+        "document_key": "sports-market-windows-v1/por/5887688/9772-1634/2026-11-30T20:15:00+00:00/closing",
+        "document_sha256": "e06411f396e15c6afc5f78119e7326b58c24c0a191a51e6637cc123074fb5788",
+        "received_at": "2026-11-30T20:12:12.914571+00:00",
+        "slot": "closing"
+      },
+      "last_forecast": {
+        "document_key": "euro-soccer-venue-lineups-20261128-v1/por/5887688/2026-2027/regular/9772-1634/20261130T201500Z/closing",
+        "document_sha256": "36aa5424932ca63ef3ebdbbec531577b16b8ab5b81ccb836369789371a0d88e3",
+        "observed_at": "2026-11-30T20:12:17.550448+00:00"
+      },
+      "observations_for_fixtures_starting_next_24h": 0
+    },
+    "scop": {
+      "fixed_windows": 18,
+      "fixed_windows_with_book": 18,
+      "forecast_observations": 24,
+      "forecast_status": {
+        "team_news_scenario": 24
+      },
+      "last_fixed_window": {
+        "book_sha256": "460542287fb9fa097b09abac17f70b7cee5e00f4c11f69aa906ff0bd0972fbb2",
+        "document_key": "sports-market-windows-v1/scop/5793984/9860-9925/2026-11-29T15:00:00+00:00/closing",
+        "document_sha256": "f4ee970901ad22c65c84558e8d2b734b3256fc2d616e10ce52e37d58f2886d5d",
+        "received_at": "2026-11-29T14:57:13.249863+00:00",
+        "slot": "closing"
+      },
+      "last_forecast": {
+        "document_key": "euro-soccer-venue-lineups-20261128-v1/scop/5793993/2026-2027/regular/8467-9800/20261202T194500Z/preview",
+        "document_sha256": "9cae08edf1068aaaa4a222878317ac74d55f66b734ea4916e695c7913a7f507f",
+        "observed_at": "2026-11-30T19:50:13.918597+00:00"
+      },
+      "observations_for_fixtures_starting_next_24h": 0
+    },
+    "tur": {
+      "fixed_windows": 18,
+      "fixed_windows_with_book": 18,
+      "forecast_observations": 21,
+      "forecast_status": {
+        "team_news_scenario": 21
+      },
+      "last_fixed_window": {
+        "book_sha256": "0d56e259bada8bb3b2c31decac1867ad3588e66224847ffd4db2d53c1aab4be7",
+        "document_key": "sports-market-windows-v1/tur/5904819/10188-8637/2026-11-30T18:00:00+00:00/closing",
+        "document_sha256": "2b968ab7f523be83513f746557a2abda1ed69b7b4831d699506fa84441592d94",
+        "received_at": "2026-11-30T17:57:12.538867+00:00",
+        "slot": "closing"
+      },
+      "last_forecast": {
+        "document_key": "euro-soccer-venue-lineups-20261128-v1/tur/5904819/2026-2027/regular/10188-8637/20261130T180000Z/closing",
+        "document_sha256": "86d433805f9e63f6ccbe20ee0078201f8de192ecdba03aed4c957bfbe18ce254",
+        "observed_at": "2026-11-30T17:57:15.989392+00:00"
+      },
+      "observations_for_fixtures_starting_next_24h": 0
+    }
+  }
+}

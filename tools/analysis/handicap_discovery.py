@@ -8,6 +8,29 @@ from polymarket_alpha_lab.papersim.football_evidence import public_data as footb
 from .sports_handicap_quotes import handicap
 
 
+ROOT_EVENT_METHOD = "registered-events-and-root/v2"
+
+
+def fixture_event_view(fixture, method):
+    """Resolve the separately registered parent without modifying the retained fixture or its model."""
+    if method is None:
+        return fixture
+    if method != ROOT_EVENT_METHOD:
+        raise ValueError("unknown spread fixture event method")
+    if fixture.get("root_event_id") in (None, ""):
+        return fixture
+    root, base = common.numeric_id(fixture["root_event_id"]), fixture.get("base_slug")
+    if not root or root == "0" or not isinstance(base, str) or not base:
+        raise ValueError("invalid registered root event identity")
+    events = common.rows(fixture.get("events"))
+    matched = [ref for ref in events if common.numeric_id(ref.get("id")) == root or ref.get("slug") == base]
+    if any(common.numeric_id(ref.get("id")) != root or ref.get("slug") != base for ref in matched):
+        raise ValueError("conflicting registered root event identity")
+    if matched:
+        return fixture
+    return dict(fixture, events=[{"id": root, "slug": base}, *events])
+
+
 def check_fixture_event(fixture, ref, event, *, legacy_selection=False):
     # Historical explicit selections may only retain the fixture's base slug and Gamma event ID.
     slug = event.get("slug")
@@ -49,10 +72,10 @@ def _line_signature(fixture_id, market):
     return common.document_digest([fixture_id, {k: market.get(k) for k in fields}, pairs])
 
 
-def discover(fixture_rows, fixture_ids, get_event):
+def discover(fixture_rows, fixture_ids, get_event, *, event_method=None):
     picks, coverage, conditions, market_ids = [], {}, {}, {}
     for fixture_id in sorted(set(fixture_ids)):
-        fixture = fixture_rows[fixture_id]["fixture"]
+        fixture = fixture_event_view(fixture_rows[fixture_id]["fixture"], event_method)
         base = fixture["base_slug"]
         detail = {"events": [], "market_ids": [], "unverified_market_ids": []}
         coverage[fixture_id] = detail
@@ -67,6 +90,8 @@ def discover(fixture_rows, fixture_ids, get_event):
         selected_conditions = set()
         for event_id, ref in refs.items():
             event, archive = get_event(event_id)
+            if common.numeric_id(event.get("id")) != event_id:
+                raise ValueError("registered Gamma event and response ID disagree")
             check_fixture_event(fixture, ref, event)
             detail["events"].append(archive)
             listed_ids = Counter(common.numeric_id(m.get("id")) for m in common.rows(event["markets"]))
@@ -115,7 +140,7 @@ def replay_coverage(manifest, snapshots, read_registered):
                     or events.setdefault(event_id, (event, ref))[1] != ref):
                 raise ValueError("fixture discovery evidence disagrees with its registered event")
     try:
-        picks, rebuilt = discover(fixtures, sorted(coverage), events.__getitem__)
+        picks, rebuilt = discover(fixtures, sorted(coverage), events.__getitem__, event_method=manifest.get("fixture_event_method"))
     except KeyError as error:
         raise ValueError("fixture discovery is missing a registered event") from error
     market_refs = [{**events[event][1], "market_id": market, "sport": fixtures[fixture]["fixture"].get("sport", "football")}

@@ -1,0 +1,31 @@
+{
+  "read_back_at_utc": "2026-12-04T17:18:21.523598+00:00",
+  "registry_observation": {
+    "fixtures": 288,
+    "reviewed_on_same_batch": 38,
+    "replayed_positions": 4,
+    "differences": 0,
+    "expired_on_present_clock": 38,
+    "cash_cny_per_public_position": 0
+  },
+  "window_schemas": {
+    "operating-market-windows-v1/": 120,
+    "sports-market-windows-v1/": 105
+  },
+  "confirmed_regressions": {
+    "football_official_ft_only": "PENDING",
+    "independent_score_and_terminal": "WIN",
+    "split_without_independent_game_status": "PENDING",
+    "nba_neutral": "blocked",
+    "nba_unknown_venue": "blocked",
+    "nba_confirmed_non_neutral": "eligible",
+    "fixed_window_external_ids_conflict_matched": 0,
+    "fixed_window_external_ids_same_matched": 1,
+    "fixed_window_operating_id_fallback_matched": 1
+  },
+  "focused_native_tests": {
+    "summary": "92 passed in 30.60s",
+    "sha256": "01c2733295c553dbc49b96f95c921c473df86f9f2a7a385e0988b008c777eda0"
+  },
+  "live_inquiries": false
+}

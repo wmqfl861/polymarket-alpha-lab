@@ -115,17 +115,25 @@ def _download(request) -> bytes:
                 category = "http_refused" if status in (401, 403, 429) else "http_error"
                 raise PublicFetchError("euro_study_http_rejected", category, status)
             endpoint = urlsplit(request["url"])
-            if (endpoint.netloc == fotmob.HOST and endpoint.path == "/api/data/leagues"
-                    and response.geturl() == request["url"] and status == 200
+            gamma_event = re.fullmatch(re.escape(pm.GAMMA_EVENTS_URL) + r"/[1-9][0-9]*", request["url"])
+            market_html = ("html_instead_of_event" if gamma_event else
+                           "html_instead_of_book" if request["url"] == pm.CLOB_BASE_URL + "/books" else None)
+            if (response.geturl() == request["url"] and status == 200
                     and getattr(response, "headers", None) is not None
                     and response.headers.get_content_type() in {"text/html", "application/xhtml+xml"}):
-                raise PublicFetchError("euro_study_calendar_html", "html_instead_of_calendar", status)
+                if endpoint.netloc == fotmob.HOST and endpoint.path == "/api/data/leagues":
+                    raise PublicFetchError("euro_study_calendar_html", "html_instead_of_calendar", status)
+                if market_html:
+                    raise PublicFetchError("public_market_html", market_html, status)
             if media_type == "application/json":
                 pm._verify_public_response(response, request["url"])
             elif (response.status != 200 or response.geturl() != request["url"]
                   or response.headers.get_content_type() != media_type):
                 raise ValueError("euro_study_public_response_invalid")
-            return read_public_body(response, contracts.HARD_MAX_RESPONSE_BYTES)
+            raw = read_public_body(response, contracts.HARD_MAX_RESPONSE_BYTES)
+            if market_html and raw.removeprefix(b"\xef\xbb\xbf").lstrip().startswith(b"<"):
+                raise PublicFetchError("public_market_html", market_html, status)
+            return raw
     except HTTPError as exc:
         exc.close()
         refused = exc.code in (401, 403, 429)
@@ -388,12 +396,31 @@ class StudyStore:
         if not isinstance(document, dict):
             raise ValueError("euro_study_document_invalid")
         raw = document_bytes(key, document)
+        return self._seal_once(key, source, lambda: raw)
+
+    def save_at_decision(self, key, decide):
+        """Decide under the slot lock using the database clock. None declines the slot."""
+        self._require_idle()
+        def current():
+            at, = self.conn.execute("SELECT clock_timestamp()").fetchone()
+            document = decide(at)
+            if document is None:
+                return None
+            if not isinstance(document, dict):
+                raise ValueError("euro_study_document_invalid")
+            return document_bytes(key, document)
+        return self._seal_once(key, _document_source(key), current)
+
+    def _seal_once(self, key, source, build):
         with self.conn.transaction():
             self.conn.execute("SET TRANSACTION ISOLATION LEVEL READ COMMITTED")
             self.conn.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", (source,))
             existing = self._latest(key, source)
             if existing is not None:
                 return existing
+            raw = build()
+            if raw is None:
+                return None
             registered = self._register(raw, _DOCUMENT, source, _utc_now())
             if registered["kind"] != _DOCUMENT or registered["source"] != source:
                 raise ValueError("euro_study_document_binding_invalid")
