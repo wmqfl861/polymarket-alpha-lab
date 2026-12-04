@@ -1,0 +1,3812 @@
+{
+  "football": {
+    "observed_at": "2026-12-04T05:30:04.558197+00:00",
+    "counts": {
+      "fixtures": 6,
+      "events_read": 12,
+      "open_full_game_verified_halflines": 60,
+      "fixtures_with_live_spread_model_inputs": 0,
+      "zero_stake_recommended": 0,
+      "formal_simulation_admitted": 0
+    },
+    "fixtures": [
+      {
+        "league": "ere",
+        "home": "Telstar 1963",
+        "away": "FC Groningen",
+        "kickoff": "2026-12-04T19:00:00+00:00",
+        "market_counts": {
+          "90_minutes_plus_stoppage": 10
+        },
+        "model_evidence": "no_verified_pregame_ten_variant_inputs",
+        "event_receipts": [
+          {
+            "url": "https://gamma-api.polymarket.com/events/1485925",
+            "received_at": "2026-12-04T05:29:51.371677+00:00",
+            "sha256": "6b24bc06fb4731f50b61b674813715c14206e033a57cc502f5ad5c95d1ea582b"
+          },
+          {
+            "url": "https://gamma-api.polymarket.com/events/1501986",
+            "received_at": "2026-12-04T05:29:52.865548+00:00",
+            "sha256": "e18f227551b9822dda15bc014587350bedcfb2b17feccc2eb8de75d672c02de6"
+          }
+        ],
+        "markets": [
+          {
+            "market_id": "7563329",
+            "condition_id": "0x01fb0e231a0e552edbab08b155a36df882000000000000000000000000000000",
+            "event_id": "1501986",
+            "slug": "ere-tel-gro-2026-12-04-spread-home-1pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 2,
+            "sides": [
+              {
+                "team": "Telstar 1963",
+                "side": "home",
+                "signed_line": -1.5,
+                "token": "895889032633645006463947823675537551616212531003840708626699122111573655552"
+              },
+              {
+                "team": "FC Groningen",
+                "side": "away",
+                "signed_line": 1.5,
+                "token": "895889032633645006463947823675537551616212531003840708626699122111573655553"
+              }
+            ]
+          },
+          {
+            "market_id": "7563330",
+            "condition_id": "0x01106c99eb3f372e252d245f5043305f07000000000000000000000000000000",
+            "event_id": "1501986",
+            "slug": "ere-tel-gro-2026-12-04-spread-away-1pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 2,
+            "sides": [
+              {
+                "team": "FC Groningen",
+                "side": "away",
+                "signed_line": -1.5,
+                "token": "481331939871407902723011511716909613626064080328821361969016216155326513152"
+              },
+              {
+                "team": "Telstar 1963",
+                "side": "home",
+                "signed_line": 1.5,
+                "token": "481331939871407902723011511716909613626064080328821361969016216155326513153"
+              }
+            ]
+          },
+          {
+            "market_id": "7563331",
+            "condition_id": "0x01dfb9cd8be9363a7eb7e6c31828aedb95000000000000000000000000000000",
+            "event_id": "1501986",
+            "slug": "ere-tel-gro-2026-12-04-spread-home-2pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 3,
+            "sides": [
+              {
+                "team": "Telstar 1963",
+                "side": "home",
+                "signed_line": -2.5,
+                "token": "847602108626415438279057946778402335080437975831927628798756365779356090368"
+              },
+              {
+                "team": "FC Groningen",
+                "side": "away",
+                "signed_line": 2.5,
+                "token": "847602108626415438279057946778402335080437975831927628798756365779356090369"
+              }
+            ]
+          },
+          {
+            "market_id": "7563332",
+            "condition_id": "0x01236e56f4e68d8397fc2068c1f0537aee000000000000000000000000000000",
+            "event_id": "1501986",
+            "slug": "ere-tel-gro-2026-12-04-spread-away-2pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 3,
+            "sides": [
+              {
+                "team": "FC Groningen",
+                "side": "away",
+                "signed_line": -2.5,
+                "token": "514914032295113260345528649449681404800578594975207030278001919192641568768"
+              },
+              {
+                "team": "Telstar 1963",
+                "side": "home",
+                "signed_line": 2.5,
+                "token": "514914032295113260345528649449681404800578594975207030278001919192641568769"
+              }
+            ]
+          },
+          {
+            "market_id": "7563333",
+            "condition_id": "0x0193709113d0c9c960caf7765eb1e6bddf000000000000000000000000000000",
+            "event_id": "1501986",
+            "slug": "ere-tel-gro-2026-12-04-spread-home-3pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 4,
+            "sides": [
+              {
+                "team": "Telstar 1963",
+                "side": "home",
+                "signed_line": -3.5,
+                "token": "712816273975620202110019437036651706200746990676766509189138576457995386880"
+              },
+              {
+                "team": "FC Groningen",
+                "side": "away",
+                "signed_line": 3.5,
+                "token": "712816273975620202110019437036651706200746990676766509189138576457995386881"
+              }
+            ]
+          },
+          {
+            "market_id": "7563334",
+            "condition_id": "0x010ba34536cd1bb98887388e8fbc36da74000000000000000000000000000000",
+            "event_id": "1501986",
+            "slug": "ere-tel-gro-2026-12-04-spread-away-3pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 4,
+            "sides": [
+              {
+                "team": "FC Groningen",
+                "side": "away",
+                "signed_line": -3.5,
+                "token": "472875016957915921893715949040866379917939273115038700446590185987163291648"
+              },
+              {
+                "team": "Telstar 1963",
+                "side": "home",
+                "signed_line": 3.5,
+                "token": "472875016957915921893715949040866379917939273115038700446590185987163291649"
+              }
+            ]
+          },
+          {
+            "market_id": "7563335",
+            "condition_id": "0x015f556b611cf21164ec88c073aef1f414000000000000000000000000000000",
+            "event_id": "1501986",
+            "slug": "ere-tel-gro-2026-12-04-spread-home-4pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 5,
+            "sides": [
+              {
+                "team": "Telstar 1963",
+                "side": "home",
+                "signed_line": -4.5,
+                "token": "620752863118183294667511475116008926657266268835422286468145066764528517120"
+              },
+              {
+                "team": "FC Groningen",
+                "side": "away",
+                "signed_line": 4.5,
+                "token": "620752863118183294667511475116008926657266268835422286468145066764528517121"
+              }
+            ]
+          },
+          {
+            "market_id": "7563336",
+            "condition_id": "0x01b08a2cfe2ad9ed62f263b7c20be65ab3000000000000000000000000000000",
+            "event_id": "1501986",
+            "slug": "ere-tel-gro-2026-12-04-spread-away-4pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 5,
+            "sides": [
+              {
+                "team": "FC Groningen",
+                "side": "away",
+                "signed_line": -4.5,
+                "token": "764231585984722560131084366218954729412403224688677544192101729809863802880"
+              },
+              {
+                "team": "Telstar 1963",
+                "side": "home",
+                "signed_line": 4.5,
+                "token": "764231585984722560131084366218954729412403224688677544192101729809863802881"
+              }
+            ]
+          },
+          {
+            "market_id": "7563337",
+            "condition_id": "0x0113b718043bd2f029eaa14b0c427dff8a000000000000000000000000000000",
+            "event_id": "1501986",
+            "slug": "ere-tel-gro-2026-12-04-spread-home-5pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 6,
+            "sides": [
+              {
+                "team": "Telstar 1963",
+                "side": "home",
+                "signed_line": -5.5,
+                "token": "487146609880097698840080030737450875160878272224414067865808980973528809472"
+              },
+              {
+                "team": "FC Groningen",
+                "side": "away",
+                "signed_line": 5.5,
+                "token": "487146609880097698840080030737450875160878272224414067865808980973528809473"
+              }
+            ]
+          },
+          {
+            "market_id": "7563338",
+            "condition_id": "0x01282b88115ce5271c05f81970868166c5000000000000000000000000000000",
+            "event_id": "1501986",
+            "slug": "ere-tel-gro-2026-12-04-spread-away-5pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 6,
+            "sides": [
+              {
+                "team": "FC Groningen",
+                "side": "away",
+                "signed_line": -5.5,
+                "token": "523287174648584285776620463284190423279550278819765673375778543179977981952"
+              },
+              {
+                "team": "Telstar 1963",
+                "side": "home",
+                "signed_line": 5.5,
+                "token": "523287174648584285776620463284190423279550278819765673375778543179977981953"
+              }
+            ]
+          }
+        ],
+        "archived_calendar": {
+          "official_fixture_id": "5781826",
+          "received_at_utc_to_the_second": "2026-12-01T09:01:14Z",
+          "fixture_team_schedule_rows_with_final_results": 28,
+          "previous_season_result_rows": 306
+        }
+      },
+      {
+        "league": "bun",
+        "home": "FC Bayern München",
+        "away": "SC Paderborn 07",
+        "kickoff": "2026-12-04T19:30:00+00:00",
+        "market_counts": {
+          "90_minutes_plus_stoppage": 10
+        },
+        "model_evidence": "no_verified_pregame_ten_variant_inputs",
+        "event_receipts": [
+          {
+            "url": "https://gamma-api.polymarket.com/events/1465009",
+            "received_at": "2026-12-04T05:29:53.554137+00:00",
+            "sha256": "59b6c0d786954c876171d25a1e66b2a1565a943f31fabccd3f127be611438652"
+          },
+          {
+            "url": "https://gamma-api.polymarket.com/events/1465060",
+            "received_at": "2026-12-04T05:29:54.995246+00:00",
+            "sha256": "ca3f48c6d54902ec324fec9683038af0d055a0481ea598430c0e717b94eae979"
+          }
+        ],
+        "markets": [
+          {
+            "market_id": "7379342",
+            "condition_id": "0x9cf98aeaeb9a743f176dbdb5265c9337c3aff3530661377c9db2b795611faa4d",
+            "event_id": "1465060",
+            "slug": "bun-bay-scp-2026-12-04-spread-home-1pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 2,
+            "sides": [
+              {
+                "team": "FC Bayern München",
+                "side": "home",
+                "signed_line": -1.5,
+                "token": "2948661261979823680867842332899886797053392233365425913578113774308885459244"
+              },
+              {
+                "team": "SC Paderborn 07",
+                "side": "away",
+                "signed_line": 1.5,
+                "token": "91672579896894857871195923531814638934189808805910173837676822072008621463803"
+              }
+            ]
+          },
+          {
+            "market_id": "7379343",
+            "condition_id": "0x229b41bdc30797626e479dbc475b48d1d6bffcbb5ba4def0cbb8618243e87c47",
+            "event_id": "1465060",
+            "slug": "bun-bay-scp-2026-12-04-spread-away-1pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 2,
+            "sides": [
+              {
+                "team": "SC Paderborn 07",
+                "side": "away",
+                "signed_line": -1.5,
+                "token": "52871261321884819607613754985841289421438977425769862054064743815453600853455"
+              },
+              {
+                "team": "FC Bayern München",
+                "side": "home",
+                "signed_line": 1.5,
+                "token": "38521524736552647184165123350775741946834249582605002027797432713819523815976"
+              }
+            ]
+          },
+          {
+            "market_id": "7379344",
+            "condition_id": "0x4451fc95a6d94d63c7ade8a8d2627da110d7ea8ae6ce447061d78dc5c27a0afa",
+            "event_id": "1465060",
+            "slug": "bun-bay-scp-2026-12-04-spread-home-2pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 3,
+            "sides": [
+              {
+                "team": "FC Bayern München",
+                "side": "home",
+                "signed_line": -2.5,
+                "token": "67290496532272145692248717188512662206973180020263527530204544710913598835349"
+              },
+              {
+                "team": "SC Paderborn 07",
+                "side": "away",
+                "signed_line": 2.5,
+                "token": "87335383474874481707383599761483374061849205706851517798504867565369192403313"
+              }
+            ]
+          },
+          {
+            "market_id": "7379345",
+            "condition_id": "0x28842ea197736d89756c2653cde2d85f784807489dc3c5081e17f29b08b7bf51",
+            "event_id": "1465060",
+            "slug": "bun-bay-scp-2026-12-04-spread-away-2pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 3,
+            "sides": [
+              {
+                "team": "SC Paderborn 07",
+                "side": "away",
+                "signed_line": -2.5,
+                "token": "91634809622288490033088436146385808822428534712916225936550134378442802314253"
+              },
+              {
+                "team": "FC Bayern München",
+                "side": "home",
+                "signed_line": 2.5,
+                "token": "24048259931334776211521451388657528110816707694341225467307122706661332694049"
+              }
+            ]
+          },
+          {
+            "market_id": "7379346",
+            "condition_id": "0x92499cc5b3452f1e1220571f8b8a9935c18969414a5d980ebbfe4355e8801ff9",
+            "event_id": "1465060",
+            "slug": "bun-bay-scp-2026-12-04-spread-home-3pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 4,
+            "sides": [
+              {
+                "team": "FC Bayern München",
+                "side": "home",
+                "signed_line": -3.5,
+                "token": "24352859268763392134174732708977809292488790859358211906282508261920025857107"
+              },
+              {
+                "team": "SC Paderborn 07",
+                "side": "away",
+                "signed_line": 3.5,
+                "token": "66766744918656585760901792450398341192021436305103339640345824060911019042254"
+              }
+            ]
+          },
+          {
+            "market_id": "7379348",
+            "condition_id": "0x2e596912c0c694f3e35cf914f51c42782e570dc23acd26e0645bbc8731db50f9",
+            "event_id": "1465060",
+            "slug": "bun-bay-scp-2026-12-04-spread-away-3pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 4,
+            "sides": [
+              {
+                "team": "SC Paderborn 07",
+                "side": "away",
+                "signed_line": -3.5,
+                "token": "71316101118274116667612477501842379901038065303129070052603715619189811069725"
+              },
+              {
+                "team": "FC Bayern München",
+                "side": "home",
+                "signed_line": 3.5,
+                "token": "12452773735963998697873098603543425452685983714441597899708088605859848028164"
+              }
+            ]
+          },
+          {
+            "market_id": "7379350",
+            "condition_id": "0xd8dc63bd788c57a66d56ffb3c17a6e7949e4c2fa143da5f7dc244d496cb4fd23",
+            "event_id": "1465060",
+            "slug": "bun-bay-scp-2026-12-04-spread-home-4pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 5,
+            "sides": [
+              {
+                "team": "FC Bayern München",
+                "side": "home",
+                "signed_line": -4.5,
+                "token": "41716754038308588026844063319848992090247154042285423868000947523874415321124"
+              },
+              {
+                "team": "SC Paderborn 07",
+                "side": "away",
+                "signed_line": 4.5,
+                "token": "60421906936882321779909576307507617764045247386823238050526978653534159433451"
+              }
+            ]
+          },
+          {
+            "market_id": "7379352",
+            "condition_id": "0xdcd2b5c5e0c283b7e427b8fbf3f52f75721c06ce9c976f5bcf06c53da6613a28",
+            "event_id": "1465060",
+            "slug": "bun-bay-scp-2026-12-04-spread-away-4pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 5,
+            "sides": [
+              {
+                "team": "SC Paderborn 07",
+                "side": "away",
+                "signed_line": -4.5,
+                "token": "90283362073287535268290085063316996955601012137789016763043019962450779645361"
+              },
+              {
+                "team": "FC Bayern München",
+                "side": "home",
+                "signed_line": 4.5,
+                "token": "62937884564538203896827280867006439712817524852776298321673899899181895488630"
+              }
+            ]
+          },
+          {
+            "market_id": "7379354",
+            "condition_id": "0x6d700a761f2d10185df17272898dbd0f6818e806f35a9dbc6cb28a5ebcb7a1d5",
+            "event_id": "1465060",
+            "slug": "bun-bay-scp-2026-12-04-spread-home-5pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 6,
+            "sides": [
+              {
+                "team": "FC Bayern München",
+                "side": "home",
+                "signed_line": -5.5,
+                "token": "91189289493518580342557779101038724632722638173055209872419792979051741873663"
+              },
+              {
+                "team": "SC Paderborn 07",
+                "side": "away",
+                "signed_line": 5.5,
+                "token": "44868893760190056410427945246940486504248773106798567626426016852438585648632"
+              }
+            ]
+          },
+          {
+            "market_id": "7379357",
+            "condition_id": "0x5a5509f70590e1852697e89d1940a8fa504a701c0c2aeaaf71dd47595d5db334",
+            "event_id": "1465060",
+            "slug": "bun-bay-scp-2026-12-04-spread-away-5pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 6,
+            "sides": [
+              {
+                "team": "SC Paderborn 07",
+                "side": "away",
+                "signed_line": -5.5,
+                "token": "21417434274485212998315448970504213132605842137161416566867883702662831066399"
+              },
+              {
+                "team": "FC Bayern München",
+                "side": "home",
+                "signed_line": 5.5,
+                "token": "108536982761988855165642476234964968065287673922199189551487042340649784442861"
+              }
+            ]
+          }
+        ],
+        "archived_calendar": {
+          "official_fixture_id": "5881244",
+          "received_at_utc_to_the_second": "2026-12-01T09:01:11Z",
+          "fixture_team_schedule_rows_with_final_results": 22,
+          "previous_season_result_rows": 306
+        }
+      },
+      {
+        "league": "fl1",
+        "home": "Toulouse FC",
+        "away": "Paris Saint-Germain FC",
+        "kickoff": "2026-12-04T19:45:00+00:00",
+        "market_counts": {
+          "90_minutes_plus_stoppage": 10
+        },
+        "model_evidence": "no_verified_pregame_ten_variant_inputs",
+        "event_receipts": [
+          {
+            "url": "https://gamma-api.polymarket.com/events/1465085",
+            "received_at": "2026-12-04T05:29:55.814817+00:00",
+            "sha256": "db50c3e21ca2ca6d310cdb061242e461a04b2ecdd2c9edd662e3e9c394292550"
+          },
+          {
+            "url": "https://gamma-api.polymarket.com/events/1465130",
+            "received_at": "2026-12-04T05:29:57.323353+00:00",
+            "sha256": "36491adfadd6192ee7dd2aa6cac9e223409c36f81961776595fde19d55c4cb40"
+          }
+        ],
+        "markets": [
+          {
+            "market_id": "7379626",
+            "condition_id": "0x0964998447e69ff4d64026a9da3ffd2dd6f33a6a749ac353284017d3aef46e17",
+            "event_id": "1465130",
+            "slug": "fl1-tou-psg-2026-12-04-spread-home-1pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 2,
+            "sides": [
+              {
+                "team": "Toulouse FC",
+                "side": "home",
+                "signed_line": -1.5,
+                "token": "59449426611746309292318726777281120364708522385452173204528439246557792447399"
+              },
+              {
+                "team": "Paris Saint-Germain FC",
+                "side": "away",
+                "signed_line": 1.5,
+                "token": "17759560314429937363830596086116952936953864276267709647228234150493571631618"
+              }
+            ]
+          },
+          {
+            "market_id": "7379628",
+            "condition_id": "0xd4e31afcceace099fd4e864db672a8a203ec215f3c2c50a0553ddd6c190b3bd9",
+            "event_id": "1465130",
+            "slug": "fl1-tou-psg-2026-12-04-spread-away-1pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 2,
+            "sides": [
+              {
+                "team": "Paris Saint-Germain FC",
+                "side": "away",
+                "signed_line": -1.5,
+                "token": "108488535346264609501296744087694119324005541126032652220935194280517023616183"
+              },
+              {
+                "team": "Toulouse FC",
+                "side": "home",
+                "signed_line": 1.5,
+                "token": "86593220780812118132055913496120656197454545576612261623963036161619023908342"
+              }
+            ]
+          },
+          {
+            "market_id": "7379630",
+            "condition_id": "0x4762c8bb3e664407c96f87673283c5c0bb745b0c9b86aa5d020804c45ef8b58d",
+            "event_id": "1465130",
+            "slug": "fl1-tou-psg-2026-12-04-spread-home-2pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 3,
+            "sides": [
+              {
+                "team": "Toulouse FC",
+                "side": "home",
+                "signed_line": -2.5,
+                "token": "7618102775078020959933740786470012343912309854479771767774873096614237661210"
+              },
+              {
+                "team": "Paris Saint-Germain FC",
+                "side": "away",
+                "signed_line": 2.5,
+                "token": "852829817315950630925069558046585888392230088979114978559926857943161661512"
+              }
+            ]
+          },
+          {
+            "market_id": "7379632",
+            "condition_id": "0x25ac682dc51595e2c0f6249dc5e33154600051e774acb550b5b3778d6448551e",
+            "event_id": "1465130",
+            "slug": "fl1-tou-psg-2026-12-04-spread-away-2pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 3,
+            "sides": [
+              {
+                "team": "Paris Saint-Germain FC",
+                "side": "away",
+                "signed_line": -2.5,
+                "token": "50864957744204027841516950401696603373884838148322667363918621653718520039295"
+              },
+              {
+                "team": "Toulouse FC",
+                "side": "home",
+                "signed_line": 2.5,
+                "token": "72885003314453095681228990089868027536383261813042364296761388080317650538899"
+              }
+            ]
+          },
+          {
+            "market_id": "7379634",
+            "condition_id": "0x22bfabc5ee8112230a31aa7374fe621cb079aa1512f44c687795177d846f090e",
+            "event_id": "1465130",
+            "slug": "fl1-tou-psg-2026-12-04-spread-home-3pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 4,
+            "sides": [
+              {
+                "team": "Toulouse FC",
+                "side": "home",
+                "signed_line": -3.5,
+                "token": "94501396013383996531698340920692842162066593143629617941051725681302397986096"
+              },
+              {
+                "team": "Paris Saint-Germain FC",
+                "side": "away",
+                "signed_line": 3.5,
+                "token": "109756250816935870379267945166423093564342685810225782963612398780581853374027"
+              }
+            ]
+          },
+          {
+            "market_id": "7379636",
+            "condition_id": "0x3c9944fecd9ea481bed5ff53a69f4cb65a27fd552e0b993cd928b81cc015d973",
+            "event_id": "1465130",
+            "slug": "fl1-tou-psg-2026-12-04-spread-away-3pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 4,
+            "sides": [
+              {
+                "team": "Paris Saint-Germain FC",
+                "side": "away",
+                "signed_line": -3.5,
+                "token": "76636523562037141447990238890675846827251537732525677360301581736528659424417"
+              },
+              {
+                "team": "Toulouse FC",
+                "side": "home",
+                "signed_line": 3.5,
+                "token": "8914522513137965572668991329351836177449764816857320916991810670813184366857"
+              }
+            ]
+          },
+          {
+            "market_id": "7379638",
+            "condition_id": "0xcb5e59e95d765846c1fefb24648d28f2e52552f3be59f618d66fe8f8a21256eb",
+            "event_id": "1465130",
+            "slug": "fl1-tou-psg-2026-12-04-spread-home-4pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 5,
+            "sides": [
+              {
+                "team": "Toulouse FC",
+                "side": "home",
+                "signed_line": -4.5,
+                "token": "80038798485727234666564170567725873446928412078649131881279143073205217825562"
+              },
+              {
+                "team": "Paris Saint-Germain FC",
+                "side": "away",
+                "signed_line": 4.5,
+                "token": "41479291555182551081202165250606288877154688650632928556122405722466788821284"
+              }
+            ]
+          },
+          {
+            "market_id": "7379640",
+            "condition_id": "0x49d50e9f3fb0cdc0f5fa89ff3881685a0bba8c34658de0c08da6458ea31c1716",
+            "event_id": "1465130",
+            "slug": "fl1-tou-psg-2026-12-04-spread-away-4pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 5,
+            "sides": [
+              {
+                "team": "Paris Saint-Germain FC",
+                "side": "away",
+                "signed_line": -4.5,
+                "token": "81036701446605008190249174007341713320711457825692915754962058508515315336247"
+              },
+              {
+                "team": "Toulouse FC",
+                "side": "home",
+                "signed_line": 4.5,
+                "token": "75627353962434013180532890287909459954884193918240261331986340532426568488818"
+              }
+            ]
+          },
+          {
+            "market_id": "7379642",
+            "condition_id": "0x092ac079c078af09887038f324dc6a8073159a202f8d46e65e7dc0692d60b976",
+            "event_id": "1465130",
+            "slug": "fl1-tou-psg-2026-12-04-spread-home-5pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 6,
+            "sides": [
+              {
+                "team": "Toulouse FC",
+                "side": "home",
+                "signed_line": -5.5,
+                "token": "56989168028490048485026030715502485805293971142874719508901283790005682149968"
+              },
+              {
+                "team": "Paris Saint-Germain FC",
+                "side": "away",
+                "signed_line": 5.5,
+                "token": "113719762747036918176172003345022492395935562186567609306039799621723126002306"
+              }
+            ]
+          },
+          {
+            "market_id": "7379644",
+            "condition_id": "0x5fb7dc3314edb7f8b96e740f5825ed7e3f86494286d62632735afc8e42b8c91e",
+            "event_id": "1465130",
+            "slug": "fl1-tou-psg-2026-12-04-spread-away-5pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 6,
+            "sides": [
+              {
+                "team": "Paris Saint-Germain FC",
+                "side": "away",
+                "signed_line": -5.5,
+                "token": "49988513184493504160602884295894598368699737603896686305655234230207321942342"
+              },
+              {
+                "team": "Toulouse FC",
+                "side": "home",
+                "signed_line": 5.5,
+                "token": "79301611596497838351387469467972690760002371303359124175146634686363030107245"
+              }
+            ]
+          }
+        ],
+        "archived_calendar": {
+          "official_fixture_id": "5803016",
+          "received_at_utc_to_the_second": "2026-12-01T09:01:14Z",
+          "fixture_team_schedule_rows_with_final_results": 24,
+          "previous_season_result_rows": 306
+        }
+      },
+      {
+        "league": "sea",
+        "home": "Bologna FC 1909",
+        "away": "AS Roma",
+        "kickoff": "2026-12-04T19:45:00+00:00",
+        "market_counts": {
+          "90_minutes_plus_stoppage": 10
+        },
+        "model_evidence": "no_verified_pregame_ten_variant_inputs",
+        "event_receipts": [
+          {
+            "url": "https://gamma-api.polymarket.com/events/1465143",
+            "received_at": "2026-12-04T05:29:58.087815+00:00",
+            "sha256": "19630269bb10ff135e0f7baff83a0175943fdea2dd9ab28f579f0f8bbda92118"
+          },
+          {
+            "url": "https://gamma-api.polymarket.com/events/1465232",
+            "received_at": "2026-12-04T05:29:59.575077+00:00",
+            "sha256": "1b8ff83d5069d51827ed9c01e289fd5654e571728b5622fdeaf5a721be5cd9c5"
+          }
+        ],
+        "markets": [
+          {
+            "market_id": "7379968",
+            "condition_id": "0x481274ca18767054601770c4796a687fd89040ab2d796e7b632c1208ffcfcee5",
+            "event_id": "1465232",
+            "slug": "sea-bol-rom-2026-12-04-spread-home-1pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 2,
+            "sides": [
+              {
+                "team": "Bologna FC 1909",
+                "side": "home",
+                "signed_line": -1.5,
+                "token": "33957962640263818519754723454802094456342140987767743297507216060924292747848"
+              },
+              {
+                "team": "AS Roma",
+                "side": "away",
+                "signed_line": 1.5,
+                "token": "85937131844356631508780641351286289144786217392371332068840390606411003009859"
+              }
+            ]
+          },
+          {
+            "market_id": "7379969",
+            "condition_id": "0x2da61300a599a8d74b37692a6e872e772d965ad3dc34192b7a125e1d1e550bd7",
+            "event_id": "1465232",
+            "slug": "sea-bol-rom-2026-12-04-spread-away-1pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 2,
+            "sides": [
+              {
+                "team": "AS Roma",
+                "side": "away",
+                "signed_line": -1.5,
+                "token": "51491625415580812120728791968587722556753637414639115138397781359724419370234"
+              },
+              {
+                "team": "Bologna FC 1909",
+                "side": "home",
+                "signed_line": 1.5,
+                "token": "69568192640711790379791835659071275069973175152103382782994038802509847850423"
+              }
+            ]
+          },
+          {
+            "market_id": "7379971",
+            "condition_id": "0x32561ada0943fca8a828d09dea7076f9936810f128cc93e5493965f51ae311e4",
+            "event_id": "1465232",
+            "slug": "sea-bol-rom-2026-12-04-spread-home-2pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 3,
+            "sides": [
+              {
+                "team": "Bologna FC 1909",
+                "side": "home",
+                "signed_line": -2.5,
+                "token": "82154628375399385889583174750129461878779076442001788101150718473440498656385"
+              },
+              {
+                "team": "AS Roma",
+                "side": "away",
+                "signed_line": 2.5,
+                "token": "17690898036353793809992647143826356793141484670765341398324925291108117935164"
+              }
+            ]
+          },
+          {
+            "market_id": "7379972",
+            "condition_id": "0xb4d61f36726a95cfa1b6f61ca4f829ff0666ecfcaceecd83dfe296e411f72d91",
+            "event_id": "1465232",
+            "slug": "sea-bol-rom-2026-12-04-spread-away-2pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 3,
+            "sides": [
+              {
+                "team": "AS Roma",
+                "side": "away",
+                "signed_line": -2.5,
+                "token": "46991059786320629038517597009925669406061624774008794952911428119159619084118"
+              },
+              {
+                "team": "Bologna FC 1909",
+                "side": "home",
+                "signed_line": 2.5,
+                "token": "2504554530752058053784679642772712292937663978512524446827859361512731017203"
+              }
+            ]
+          },
+          {
+            "market_id": "7379973",
+            "condition_id": "0xb8c3331e14f59413da093d7713d54acd3ac61c607b8cd393cacfa678bc857149",
+            "event_id": "1465232",
+            "slug": "sea-bol-rom-2026-12-04-spread-home-3pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 4,
+            "sides": [
+              {
+                "team": "Bologna FC 1909",
+                "side": "home",
+                "signed_line": -3.5,
+                "token": "10666868156513507255418761017214376443415651329344952820835163862196157398753"
+              },
+              {
+                "team": "AS Roma",
+                "side": "away",
+                "signed_line": 3.5,
+                "token": "20470426308578500105689764995243875864832102884480527083869123817238981528590"
+              }
+            ]
+          },
+          {
+            "market_id": "7379974",
+            "condition_id": "0x006cf3acaff0d76796619d4ef2786962c52da3c54682fe29927b1ab486aee5c4",
+            "event_id": "1465232",
+            "slug": "sea-bol-rom-2026-12-04-spread-away-3pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 4,
+            "sides": [
+              {
+                "team": "AS Roma",
+                "side": "away",
+                "signed_line": -3.5,
+                "token": "84929905973130596981214461872427652908409099694428905147849667406831399797513"
+              },
+              {
+                "team": "Bologna FC 1909",
+                "side": "home",
+                "signed_line": 3.5,
+                "token": "89167670495054022883466392470252746448655151871421557368968615144440684018438"
+              }
+            ]
+          },
+          {
+            "market_id": "7379976",
+            "condition_id": "0x7da6f30a704c2f5d7c0f1994e0ae91bc107d2404629cad4f63ac6044a29f3782",
+            "event_id": "1465232",
+            "slug": "sea-bol-rom-2026-12-04-spread-home-4pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 5,
+            "sides": [
+              {
+                "team": "Bologna FC 1909",
+                "side": "home",
+                "signed_line": -4.5,
+                "token": "58289085244926276218969889946325053760787847301755492647912558321270456419142"
+              },
+              {
+                "team": "AS Roma",
+                "side": "away",
+                "signed_line": 4.5,
+                "token": "67571094748624547478839242702207199507468393653284158519550339001661730236824"
+              }
+            ]
+          },
+          {
+            "market_id": "7379977",
+            "condition_id": "0x767dbb2255c93b88845e9b68909d4482f6f4cb0b9f04b637b5103082ceeea4ca",
+            "event_id": "1465232",
+            "slug": "sea-bol-rom-2026-12-04-spread-away-4pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 5,
+            "sides": [
+              {
+                "team": "AS Roma",
+                "side": "away",
+                "signed_line": -4.5,
+                "token": "90416263032211034267318584286268487926551764169020451649016564420132544208381"
+              },
+              {
+                "team": "Bologna FC 1909",
+                "side": "home",
+                "signed_line": 4.5,
+                "token": "101179378722157376302832698183953937230171737568303423739638472554693212843983"
+              }
+            ]
+          },
+          {
+            "market_id": "7379978",
+            "condition_id": "0x804c01d1e4db2b05d51b0585cda65e5457e092d8f04c0dd5817f0c832133ae21",
+            "event_id": "1465232",
+            "slug": "sea-bol-rom-2026-12-04-spread-home-5pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 6,
+            "sides": [
+              {
+                "team": "Bologna FC 1909",
+                "side": "home",
+                "signed_line": -5.5,
+                "token": "81100955347309770736221001227980559354008837901561951762327065814974442857555"
+              },
+              {
+                "team": "AS Roma",
+                "side": "away",
+                "signed_line": 5.5,
+                "token": "61144841382665316332785019596676653502598265960724797179533065577237504072655"
+              }
+            ]
+          },
+          {
+            "market_id": "7379980",
+            "condition_id": "0xc25ea5eb526eefff43777de1a9002deb71a3298a7532a54c187445f24ce3e08a",
+            "event_id": "1465232",
+            "slug": "sea-bol-rom-2026-12-04-spread-away-5pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 6,
+            "sides": [
+              {
+                "team": "AS Roma",
+                "side": "away",
+                "signed_line": -5.5,
+                "token": "41008602338125090835010791394729542536099274311077053908373236524951449445055"
+              },
+              {
+                "team": "Bologna FC 1909",
+                "side": "home",
+                "signed_line": 5.5,
+                "token": "53700523155286195665550180955537579999458016274476363644776283343240445373407"
+              }
+            ]
+          }
+        ],
+        "archived_calendar": {
+          "official_fixture_id": "5749771",
+          "received_at_utc_to_the_second": "2026-12-01T09:01:18Z",
+          "fixture_team_schedule_rows_with_final_results": 26,
+          "previous_season_result_rows": 380
+        }
+      },
+      {
+        "league": "elc",
+        "home": "Sheffield United FC",
+        "away": "West Ham United FC",
+        "kickoff": "2026-12-04T20:00:00+00:00",
+        "market_counts": {
+          "90_minutes_plus_stoppage": 10
+        },
+        "model_evidence": "no_verified_pregame_ten_variant_inputs",
+        "event_receipts": [
+          {
+            "url": "https://gamma-api.polymarket.com/events/1486115",
+            "received_at": "2026-12-04T05:30:00.362206+00:00",
+            "sha256": "fe809e5576b10a27dbd98e631d962c550e19d72a6de01710105d49e4319ea51b"
+          },
+          {
+            "url": "https://gamma-api.polymarket.com/events/1502506",
+            "received_at": "2026-12-04T05:30:01.814594+00:00",
+            "sha256": "f1a918a3f9e57bf3086da45c00778fff5fb89403dbf1401fb26af2cd43e666e3"
+          }
+        ],
+        "markets": [
+          {
+            "market_id": "7565611",
+            "condition_id": "0x015e5182f206ffe5be9fc6b61229b1ab30000000000000000000000000000000",
+            "event_id": "1502506",
+            "slug": "elc-she-whu-2026-12-04-spread-home-1pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 2,
+            "sides": [
+              {
+                "team": "Sheffield United FC",
+                "side": "home",
+                "signed_line": -1.5,
+                "token": "618959044408045332562604048588020068630087567904822620708682405560694341632"
+              },
+              {
+                "team": "West Ham United FC",
+                "side": "away",
+                "signed_line": 1.5,
+                "token": "618959044408045332562604048588020068630087567904822620708682405560694341633"
+              }
+            ]
+          },
+          {
+            "market_id": "7565612",
+            "condition_id": "0x017009cc9b861d5c52327efeb6a409137a000000000000000000000000000000",
+            "event_id": "1502506",
+            "slug": "elc-she-whu-2026-12-04-spread-away-1pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 2,
+            "sides": [
+              {
+                "team": "West Ham United FC",
+                "side": "away",
+                "signed_line": -1.5,
+                "token": "650267351763263439099996724671515153079130560481300749168879069808027500544"
+              },
+              {
+                "team": "Sheffield United FC",
+                "side": "home",
+                "signed_line": 1.5,
+                "token": "650267351763263439099996724671515153079130560481300749168879069808027500545"
+              }
+            ]
+          },
+          {
+            "market_id": "7565613",
+            "condition_id": "0x010ec82cf441bf42ebe5e1b8928e9cd5b4000000000000000000000000000000",
+            "event_id": "1502506",
+            "slug": "elc-she-whu-2026-12-04-spread-home-2pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 3,
+            "sides": [
+              {
+                "team": "Sheffield United FC",
+                "side": "home",
+                "signed_line": -2.5,
+                "token": "478430268720421197796920925193972856382888651924060261464886392038149324800"
+              },
+              {
+                "team": "West Ham United FC",
+                "side": "away",
+                "signed_line": 2.5,
+                "token": "478430268720421197796920925193972856382888651924060261464886392038149324801"
+              }
+            ]
+          },
+          {
+            "market_id": "7565614",
+            "condition_id": "0x013110406097516ebd512405f41834ac5d000000000000000000000000000000",
+            "event_id": "1502506",
+            "slug": "elc-she-whu-2026-12-04-spread-away-2pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 3,
+            "sides": [
+              {
+                "team": "West Ham United FC",
+                "side": "away",
+                "signed_line": -2.5,
+                "token": "539000518307771221509631126502248666864927232774847426185961599929191235584"
+              },
+              {
+                "team": "Sheffield United FC",
+                "side": "home",
+                "signed_line": 2.5,
+                "token": "539000518307771221509631126502248666864927232774847426185961599929191235585"
+              }
+            ]
+          },
+          {
+            "market_id": "7565615",
+            "condition_id": "0x01a2d16a96adcd2aedb015590cb378816c000000000000000000000000000000",
+            "event_id": "1502506",
+            "slug": "elc-she-whu-2026-12-04-spread-home-3pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 4,
+            "sides": [
+              {
+                "team": "Sheffield United FC",
+                "side": "home",
+                "signed_line": -3.5,
+                "token": "739987411686532109718365128339273376920516477235574824579239463662297022464"
+              },
+              {
+                "team": "West Ham United FC",
+                "side": "away",
+                "signed_line": 3.5,
+                "token": "739987411686532109718365128339273376920516477235574824579239463662297022465"
+              }
+            ]
+          },
+          {
+            "market_id": "7565616",
+            "condition_id": "0x016c00fef196a11bfc69f1b4024ae06f79000000000000000000000000000000",
+            "event_id": "1502506",
+            "slug": "elc-she-whu-2026-12-04-spread-away-3pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 4,
+            "sides": [
+              {
+                "team": "West Ham United FC",
+                "side": "away",
+                "signed_line": -3.5,
+                "token": "643139204848012957948697363992648885574417041082741246814446877922109161472"
+              },
+              {
+                "team": "Sheffield United FC",
+                "side": "home",
+                "signed_line": 3.5,
+                "token": "643139204848012957948697363992648885574417041082741246814446877922109161473"
+              }
+            ]
+          },
+          {
+            "market_id": "7565617",
+            "condition_id": "0x01dfc4852da73d785a7a89f5054e74a0ef000000000000000000000000000000",
+            "event_id": "1502506",
+            "slug": "elc-she-whu-2026-12-04-spread-home-4pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 5,
+            "sides": [
+              {
+                "team": "Sheffield United FC",
+                "side": "home",
+                "signed_line": -4.5,
+                "token": "847676076793575494452501677422254314647228414947476311135415519257588400128"
+              },
+              {
+                "team": "West Ham United FC",
+                "side": "away",
+                "signed_line": 4.5,
+                "token": "847676076793575494452501677422254314647228414947476311135415519257588400129"
+              }
+            ]
+          },
+          {
+            "market_id": "7565618",
+            "condition_id": "0x01175753e138d7c7659cdb1f133ab41858000000000000000000000000000000",
+            "event_id": "1502506",
+            "slug": "elc-she-whu-2026-12-04-spread-away-4pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 5,
+            "sides": [
+              {
+                "team": "West Ham United FC",
+                "side": "away",
+                "signed_line": -4.5,
+                "token": "493553044399562813048511308916828757150839541467114721809124118781786849280"
+              },
+              {
+                "team": "Sheffield United FC",
+                "side": "home",
+                "signed_line": 4.5,
+                "token": "493553044399562813048511308916828757150839541467114721809124118781786849281"
+              }
+            ]
+          },
+          {
+            "market_id": "7565619",
+            "condition_id": "0x0182ef9bdfde04d89f434f40eac42b99a1000000000000000000000000000000",
+            "event_id": "1502506",
+            "slug": "elc-she-whu-2026-12-04-spread-home-5pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 6,
+            "sides": [
+              {
+                "team": "Sheffield United FC",
+                "side": "home",
+                "signed_line": -5.5,
+                "token": "683656686749047036844364997110351282858231444968550685026276621226245881856"
+              },
+              {
+                "team": "West Ham United FC",
+                "side": "away",
+                "signed_line": 5.5,
+                "token": "683656686749047036844364997110351282858231444968550685026276621226245881857"
+              }
+            ]
+          },
+          {
+            "market_id": "7565620",
+            "condition_id": "0x019497ca90c874d7518b29251c0afb97e5000000000000000000000000000000",
+            "event_id": "1502506",
+            "slug": "elc-she-whu-2026-12-04-spread-away-5pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 6,
+            "sides": [
+              {
+                "team": "West Ham United FC",
+                "side": "away",
+                "signed_line": -5.5,
+                "token": "714853839025492393240538868918969069272562657401741128997052354934524084224"
+              },
+              {
+                "team": "Sheffield United FC",
+                "side": "home",
+                "signed_line": 5.5,
+                "token": "714853839025492393240538868918969069272562657401741128997052354934524084225"
+              }
+            ]
+          }
+        ],
+        "archived_calendar": {
+          "official_fixture_id": "5836978",
+          "received_at_utc_to_the_second": "2026-12-01T09:01:18Z",
+          "fixture_team_schedule_rows_with_final_results": 36,
+          "previous_season_result_rows": 552
+        }
+      },
+      {
+        "league": "lal",
+        "home": "Deportivo Alavés",
+        "away": "RCD Espanyol de Barcelona",
+        "kickoff": "2026-12-04T20:00:00+00:00",
+        "market_counts": {
+          "90_minutes_plus_stoppage": 10
+        },
+        "model_evidence": "no_verified_pregame_ten_variant_inputs",
+        "event_receipts": [
+          {
+            "url": "https://gamma-api.polymarket.com/events/1465045",
+            "received_at": "2026-12-04T05:30:02.722101+00:00",
+            "sha256": "fdba7a05053f12c097bfd312a6774663cbebe29a163562bba69c1e68e5fe0449"
+          },
+          {
+            "url": "https://gamma-api.polymarket.com/events/1465091",
+            "received_at": "2026-12-04T05:30:04.522980+00:00",
+            "sha256": "ae01f42e887065163b890c2891aa3fe79789750f3852cfdee79ccc45dbfef90b"
+          }
+        ],
+        "markets": [
+          {
+            "market_id": "7379440",
+            "condition_id": "0xa0698e9780196ffd3569fbd8b1b5a0a5ae3463440ee0dc587dd8b5f1bbca7e3c",
+            "event_id": "1465091",
+            "slug": "lal-ala-esp-2026-12-04-spread-home-1pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 2,
+            "sides": [
+              {
+                "team": "Deportivo Alavés",
+                "side": "home",
+                "signed_line": -1.5,
+                "token": "99520453786821120655895397578624100705458095004436708124894842902409453689089"
+              },
+              {
+                "team": "RCD Espanyol de Barcelona",
+                "side": "away",
+                "signed_line": 1.5,
+                "token": "28274488133318831879289265122963028027275324796902207336221147044139740256980"
+              }
+            ]
+          },
+          {
+            "market_id": "7379441",
+            "condition_id": "0xb85f83926a77039fc9b2ef9fcb60142595e51df729d5da5cbfc226f00701eb7c",
+            "event_id": "1465091",
+            "slug": "lal-ala-esp-2026-12-04-spread-away-1pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 2,
+            "sides": [
+              {
+                "team": "RCD Espanyol de Barcelona",
+                "side": "away",
+                "signed_line": -1.5,
+                "token": "18775021701881620464805016967678059688194504300154319190631277146611125262094"
+              },
+              {
+                "team": "Deportivo Alavés",
+                "side": "home",
+                "signed_line": 1.5,
+                "token": "17548044649439736690789742884572932801223416451979562457920609933969371629873"
+              }
+            ]
+          },
+          {
+            "market_id": "7379442",
+            "condition_id": "0xec8adfe1286ac705d73331688bd632ccedf9bb0cee6a52e812ab2d5d7eba5c0a",
+            "event_id": "1465091",
+            "slug": "lal-ala-esp-2026-12-04-spread-home-2pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 3,
+            "sides": [
+              {
+                "team": "Deportivo Alavés",
+                "side": "home",
+                "signed_line": -2.5,
+                "token": "16574708218704678415263202442169791891508130718741822797315619267437389271114"
+              },
+              {
+                "team": "RCD Espanyol de Barcelona",
+                "side": "away",
+                "signed_line": 2.5,
+                "token": "32427663529136784627553431911771520603360610047065493704932247401123565526361"
+              }
+            ]
+          },
+          {
+            "market_id": "7379443",
+            "condition_id": "0x2be7a98bb3c66d2b36145a71fa41c07813b0bc29eba5a859962c6ef9e57b2fa8",
+            "event_id": "1465091",
+            "slug": "lal-ala-esp-2026-12-04-spread-away-2pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 3,
+            "sides": [
+              {
+                "team": "RCD Espanyol de Barcelona",
+                "side": "away",
+                "signed_line": -2.5,
+                "token": "85193906814686143828308838022364482647845074177328668593428854275111928696899"
+              },
+              {
+                "team": "Deportivo Alavés",
+                "side": "home",
+                "signed_line": 2.5,
+                "token": "95287517433692590525750404353563423465518435513203694875783262351079067477872"
+              }
+            ]
+          },
+          {
+            "market_id": "7379444",
+            "condition_id": "0x16d05f6e6326ef20acb4e59f55a9692d31fde9ff10c08edfb67d7a5d0b91d874",
+            "event_id": "1465091",
+            "slug": "lal-ala-esp-2026-12-04-spread-home-3pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 4,
+            "sides": [
+              {
+                "team": "Deportivo Alavés",
+                "side": "home",
+                "signed_line": -3.5,
+                "token": "95081149711827010234541046129593163406534735526490191275939733034516925694455"
+              },
+              {
+                "team": "RCD Espanyol de Barcelona",
+                "side": "away",
+                "signed_line": 3.5,
+                "token": "21897936750908494130456018514096920832688246702109425960762842637854872782677"
+              }
+            ]
+          },
+          {
+            "market_id": "7379445",
+            "condition_id": "0x3a0ca2f2f8b42155c1a76bfec0767384ef59a06b2e1db6b2b37445fb29417cd8",
+            "event_id": "1465091",
+            "slug": "lal-ala-esp-2026-12-04-spread-away-3pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 4,
+            "sides": [
+              {
+                "team": "RCD Espanyol de Barcelona",
+                "side": "away",
+                "signed_line": -3.5,
+                "token": "25637196043902432668143901107730123513642681212566921270138076224702958595810"
+              },
+              {
+                "team": "Deportivo Alavés",
+                "side": "home",
+                "signed_line": 3.5,
+                "token": "50245208289673054568164823394656003947098067499737745524459132551019722721660"
+              }
+            ]
+          },
+          {
+            "market_id": "7379446",
+            "condition_id": "0xa89655d6902463121f3638ba915531e6d4972f43fad04615e1afd567fd1d568f",
+            "event_id": "1465091",
+            "slug": "lal-ala-esp-2026-12-04-spread-home-4pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 5,
+            "sides": [
+              {
+                "team": "Deportivo Alavés",
+                "side": "home",
+                "signed_line": -4.5,
+                "token": "97569600210522371568145413148365400686190622823710589465318140303372643165844"
+              },
+              {
+                "team": "RCD Espanyol de Barcelona",
+                "side": "away",
+                "signed_line": 4.5,
+                "token": "90932815528239583088246568579377919268697909884600572505900364387241340806435"
+              }
+            ]
+          },
+          {
+            "market_id": "7379447",
+            "condition_id": "0x5ac37d96b4941b704d6090247a8a4d7d0ece184293a3a37dc362407ec259f9f5",
+            "event_id": "1465091",
+            "slug": "lal-ala-esp-2026-12-04-spread-away-4pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 5,
+            "sides": [
+              {
+                "team": "RCD Espanyol de Barcelona",
+                "side": "away",
+                "signed_line": -4.5,
+                "token": "56888522375400310259999429410092560675589787498038307872417166533351174484106"
+              },
+              {
+                "team": "Deportivo Alavés",
+                "side": "home",
+                "signed_line": 4.5,
+                "token": "97634185513846619517617359879892511858371572728726528163487439124099556343836"
+              }
+            ]
+          },
+          {
+            "market_id": "7379448",
+            "condition_id": "0x5a15cde8fa636f99e61172cfe40a73685970d314d98d683b4b03ec941b95cc0c",
+            "event_id": "1465091",
+            "slug": "lal-ala-esp-2026-12-04-spread-home-5pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 6,
+            "sides": [
+              {
+                "team": "Deportivo Alavés",
+                "side": "home",
+                "signed_line": -5.5,
+                "token": "24461676594616350855194326406846659078535501975247274030433780556389643047722"
+              },
+              {
+                "team": "RCD Espanyol de Barcelona",
+                "side": "away",
+                "signed_line": 5.5,
+                "token": "50910206791784017068104889278178089400345925905132499498798589806185873851584"
+              }
+            ]
+          },
+          {
+            "market_id": "7379449",
+            "condition_id": "0xb294fe067720111e21070266fcdb4ec22aa59db2376f49100f3cd496e66f3602",
+            "event_id": "1465091",
+            "slug": "lal-ala-esp-2026-12-04-spread-away-5pt5",
+            "status": "90_minutes_plus_stoppage",
+            "minimum_winning_margin": 6,
+            "sides": [
+              {
+                "team": "RCD Espanyol de Barcelona",
+                "side": "away",
+                "signed_line": -5.5,
+                "token": "7699590202279449995129355742584825771027077229932947851156181072473712116476"
+              },
+              {
+                "team": "Deportivo Alavés",
+                "side": "home",
+                "signed_line": 5.5,
+                "token": "25670512905693105041743306057096859976320673975477181767892987447815497477562"
+              }
+            ]
+          }
+        ],
+        "archived_calendar": {
+          "official_fixture_id": "5868151",
+          "received_at_utc_to_the_second": "2026-12-01T09:01:16Z",
+          "fixture_team_schedule_rows_with_final_results": 28,
+          "previous_season_result_rows": 380
+        }
+      }
+    ],
+    "window_utc": {
+      "from": "2026-12-04T05:29:50.324075+00:00",
+      "until": "2026-12-05T05:29:50.324075+00:00"
+    },
+    "input_recheck": {
+      "checked_from_utc": "2026-12-04T06:14Z",
+      "checked_through_utc": "2026-12-04T06:20Z",
+      "model_max_input_age_minutes": 25,
+      "fixtures_with_usable_inputs": 0,
+      "fixtures_matched_in_older_calendar": 6,
+      "calendar_pause_http_status": 401,
+      "calendar_pause_at": "2026-12-01T15:00:09.998840Z",
+      "calendar_pause_sha256": "c1c77bddf03982a92cdb86b470ea1b07d8a98eb92ee685c388d974254d1b8ade",
+      "fresh_research_fotmob_receipts": 0,
+      "shared_history_versions_visible": 71,
+      "latest_visible_shared_history_publication": "2026-12-03T15:44:31.852909Z"
+    }
+  },
+  "nba": {
+    "observed_at": "2026-12-04T05:24:30.963325+00:00",
+    "fixtures": [
+      {
+        "away": "76ers",
+        "home": "Hawks",
+        "kickoff": "2026-12-05 00:00:00+00:00",
+        "counts": {
+          "overtime_unverified": 33
+        },
+        "models_as_of": "2026-12-04T05:18:02.652488Z",
+        "spread_model_version": "wp-nba-v1",
+        "model_sha256": "88aab84cb05105d8757ec3fdd1a622a5ab7e788f4f96cfbed47da5e736c2d560",
+        "conditional_forecasts": [
+          {
+            "market": "7413355",
+            "line": 1.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "2a73a7e7f99c3d49c7c3165e01739ca0e8ca3fd41c8f4de153ddd7792151675e",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-home-1pt5",
+            "projections": [
+              {
+                "direction": "Hawks -1.5",
+                "side": "home",
+                "central": 0.5356409596313129,
+                "ratings": null
+              },
+              {
+                "direction": "76ers +1.5",
+                "side": "away",
+                "central": 0.46435904036868714,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413361",
+            "line": 2.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "25fbca59b6b430cde80e5fcb26bfca6dcc54e42d3ff61d506c9f72cc79d73e37",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-home-2pt5",
+            "projections": [
+              {
+                "direction": "Hawks -2.5",
+                "side": "home",
+                "central": 0.5070498180612764,
+                "ratings": null
+              },
+              {
+                "direction": "76ers +2.5",
+                "side": "away",
+                "central": 0.4929501819387237,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413369",
+            "line": 3.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "ca8606d94c01f7ee93e7b02f66909d3779c3b3a4003fb7a676ad1aeddc7f2432",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-home-3pt5",
+            "projections": [
+              {
+                "direction": "Hawks -3.5",
+                "side": "home",
+                "central": 0.4788521291160669,
+                "ratings": null
+              },
+              {
+                "direction": "76ers +3.5",
+                "side": "away",
+                "central": 0.5211478708839331,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413375",
+            "line": -1.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "b5e87a3755624b90dfb624feaef2cd250969a79db34b93a19abd5534bc52070b",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-away-1pt5",
+            "projections": [
+              {
+                "direction": "76ers -1.5",
+                "side": "away",
+                "central": 0.380907622564733,
+                "ratings": null
+              },
+              {
+                "direction": "Hawks +1.5",
+                "side": "home",
+                "central": 0.619092377435267,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413381",
+            "line": 4.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "bbbfe2e3afbd9f6217459b6e86ad5eaaaba02e01470937a6e7595360103d024e",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-home-4pt5",
+            "projections": [
+              {
+                "direction": "Hawks -4.5",
+                "side": "home",
+                "central": 0.4519666930230303,
+                "ratings": null
+              },
+              {
+                "direction": "76ers +4.5",
+                "side": "away",
+                "central": 0.5480333069769696,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413387",
+            "line": -2.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "4d0f3a636fee7825f6aa72cfc6e9e1067926c3e42cb957c5da62611f15774b85",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-away-2pt5",
+            "projections": [
+              {
+                "direction": "76ers -2.5",
+                "side": "away",
+                "central": 0.35427843575603246,
+                "ratings": null
+              },
+              {
+                "direction": "Hawks +2.5",
+                "side": "home",
+                "central": 0.6457215642439675,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413393",
+            "line": 5.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "d499deef9cbf9f40c5ca25ead667d38ef63a8ae83bfc19c1321c0ae339bc3efc",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-home-5pt5",
+            "projections": [
+              {
+                "direction": "Hawks -5.5",
+                "side": "home",
+                "central": 0.42426693767380974,
+                "ratings": null
+              },
+              {
+                "direction": "76ers +5.5",
+                "side": "away",
+                "central": 0.5757330623261903,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413399",
+            "line": -3.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "26967cf88548458971e66b9a540e61f565a72c37d4f47b02e01bad0a70ea7ae5",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-away-3pt5",
+            "projections": [
+              {
+                "direction": "76ers -3.5",
+                "side": "away",
+                "central": 0.32834650326407605,
+                "ratings": null
+              },
+              {
+                "direction": "Hawks +3.5",
+                "side": "home",
+                "central": 0.671653496735924,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413405",
+            "line": 6.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "29776499d30a4ad83d3cae1c6631872b950b4a6e686b4e1a43700db1bdcf68bd",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-home-6pt5",
+            "projections": [
+              {
+                "direction": "Hawks -6.5",
+                "side": "home",
+                "central": 0.39677832909269595,
+                "ratings": null
+              },
+              {
+                "direction": "76ers +6.5",
+                "side": "away",
+                "central": 0.6032216709073042,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413411",
+            "line": -4.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "bdc233bf42a2ab34921fa458e2c615420014e0db2ad849f2abd7531acf7c32f5",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-away-4pt5",
+            "projections": [
+              {
+                "direction": "76ers -4.5",
+                "side": "away",
+                "central": 0.30322014071905556,
+                "ratings": null
+              },
+              {
+                "direction": "Hawks +4.5",
+                "side": "home",
+                "central": 0.6967798592809444,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413417",
+            "line": 7.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "81be6d8209295a1a2824dfe3f9f781f3a219e4e491aa0a60b2e7dca6c3cb5b9c",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-home-7pt5",
+            "projections": [
+              {
+                "direction": "Hawks -7.5",
+                "side": "home",
+                "central": 0.3697952097114405,
+                "ratings": null
+              },
+              {
+                "direction": "76ers +7.5",
+                "side": "away",
+                "central": 0.6302047902885595,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413423",
+            "line": -6.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "9cb631edfd9924f9489393924557f6c7af0bb41667e110b79e42fd836b27b921",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-away-6pt5",
+            "projections": [
+              {
+                "direction": "76ers -6.5",
+                "side": "away",
+                "central": 0.25575935037781045,
+                "ratings": null
+              },
+              {
+                "direction": "Hawks +6.5",
+                "side": "home",
+                "central": 0.7442406496221896,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413429",
+            "line": 9.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "ff47098b44e7082f8f5b4f6f699edd6f4abdee4d8517f9281663514e02200235",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-home-9pt5",
+            "projections": [
+              {
+                "direction": "Hawks -9.5",
+                "side": "home",
+                "central": 0.31783052455927413,
+                "ratings": null
+              },
+              {
+                "direction": "76ers +9.5",
+                "side": "away",
+                "central": 0.6821694754407259,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413435",
+            "line": -8.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "5a367afe72ee6e674efa155808578b906dc5def23d276010e916e4eb7da7f20b",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-away-8pt5",
+            "projections": [
+              {
+                "direction": "76ers -8.5",
+                "side": "away",
+                "central": 0.21251765247705967,
+                "ratings": null
+              },
+              {
+                "direction": "Hawks +8.5",
+                "side": "home",
+                "central": 0.7874823475229403,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413441",
+            "line": 11.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "948b105d10444520c8c8128dfe3acb978d9476dde4298fc453e25c36ebb06d50",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-home-11pt5",
+            "projections": [
+              {
+                "direction": "Hawks -11.5",
+                "side": "home",
+                "central": 0.26924270415256235,
+                "ratings": null
+              },
+              {
+                "direction": "76ers +11.5",
+                "side": "away",
+                "central": 0.7307572958474375,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413447",
+            "line": -10.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "92ca79f2e506a23b838a7893f560cadb867635f4ea4e8de4652b19a480989b9b",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-away-10pt5",
+            "projections": [
+              {
+                "direction": "76ers -10.5",
+                "side": "away",
+                "central": 0.17389978599673628,
+                "ratings": null
+              },
+              {
+                "direction": "Hawks +10.5",
+                "side": "home",
+                "central": 0.8261002140032637,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413453",
+            "line": 13.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "2735aa034f39d58803ee45d7e71c4924ddd236212275b93b2c9e7edd838ab951",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-home-13pt5",
+            "projections": [
+              {
+                "direction": "Hawks -13.5",
+                "side": "home",
+                "central": 0.22471389522184343,
+                "ratings": null
+              },
+              {
+                "direction": "76ers +13.5",
+                "side": "away",
+                "central": 0.7752861047781565,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413457",
+            "line": -12.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "b598fd196fc208adda61a4d9091b05a8dc0cafd934c7ca2e5f94bb10281edd30",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-away-12pt5",
+            "projections": [
+              {
+                "direction": "76ers -12.5",
+                "side": "away",
+                "central": 0.14009213961696038,
+                "ratings": null
+              },
+              {
+                "direction": "Hawks +12.5",
+                "side": "home",
+                "central": 0.8599078603830397,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413461",
+            "line": 15.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "769e554634ffc2a712bf56d04b6e4e86408000f3a621a9b78b1878adf04b72ef",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-home-15pt5",
+            "projections": [
+              {
+                "direction": "Hawks -15.5",
+                "side": "home",
+                "central": 0.1847132904369247,
+                "ratings": null
+              },
+              {
+                "direction": "76ers +15.5",
+                "side": "away",
+                "central": 0.8152867095630753,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413465",
+            "line": -14.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "95ac9827af7c3ce0a47b456667bd8715ed8e82de0bb98bace4b805110cebe3d1",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-away-14pt5",
+            "projections": [
+              {
+                "direction": "76ers -14.5",
+                "side": "away",
+                "central": 0.11107792784514858,
+                "ratings": null
+              },
+              {
+                "direction": "Hawks +14.5",
+                "side": "home",
+                "central": 0.8889220721548514,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413469",
+            "line": 17.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "7f558cdcedfdefd3877c48daf9b0e751c71fd6bc3c2314aac0afe0f2f6873398",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-home-17pt5",
+            "projections": [
+              {
+                "direction": "Hawks -17.5",
+                "side": "home",
+                "central": 0.14949033177738869,
+                "ratings": null
+              },
+              {
+                "direction": "76ers +17.5",
+                "side": "away",
+                "central": 0.8505096682226112,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413473",
+            "line": -16.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "fdc2756759fc10151260d6bcd59f852ec0467e537ac0083b6f58521a5b112be2",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-away-16pt5",
+            "projections": [
+              {
+                "direction": "76ers -16.5",
+                "side": "away",
+                "central": 0.08666563703791741,
+                "ratings": null
+              },
+              {
+                "direction": "Hawks +16.5",
+                "side": "home",
+                "central": 0.9133343629620826,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413477",
+            "line": 19.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "14dd0728b6320e1c8f8cbd9f9c3d595bb8cde6fec59fdf676659ff0fcc095b1a",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-home-19pt5",
+            "projections": [
+              {
+                "direction": "Hawks -19.5",
+                "side": "home",
+                "central": 0.11908529125917092,
+                "ratings": null
+              },
+              {
+                "direction": "76ers +19.5",
+                "side": "away",
+                "central": 0.8809147087408291,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413481",
+            "line": -18.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "628f8f98fc1a04c87e11accf87e2478ae3fcedb89b337b52cbc817c8999244fe",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-away-18pt5",
+            "projections": [
+              {
+                "direction": "76ers -18.5",
+                "side": "away",
+                "central": 0.06652628027884044,
+                "ratings": null
+              },
+              {
+                "direction": "Hawks +18.5",
+                "side": "home",
+                "central": 0.9334737197211596,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413485",
+            "line": 21.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "f4db00c495edd6957029ac5c2f6471a79608291633f5555d3938683e4749fa90",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-home-21pt5",
+            "projections": [
+              {
+                "direction": "Hawks -21.5",
+                "side": "home",
+                "central": 0.09335426017274401,
+                "ratings": null
+              },
+              {
+                "direction": "76ers +21.5",
+                "side": "away",
+                "central": 0.906645739827256,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413489",
+            "line": -20.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "86651c80a4d8ef9530b64cc1ae72bfa3c5af73f00ec7037a7dcc130f09ffd218",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-away-20pt5",
+            "projections": [
+              {
+                "direction": "76ers -20.5",
+                "side": "away",
+                "central": 0.05023467354381089,
+                "ratings": null
+              },
+              {
+                "direction": "Hawks +20.5",
+                "side": "home",
+                "central": 0.9497653264561892,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413493",
+            "line": 23.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "76f9618823d57a31606dbdc0f54007fca2b11abdab525fc8faba90356c1fb49a",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-home-23pt5",
+            "projections": [
+              {
+                "direction": "Hawks -23.5",
+                "side": "home",
+                "central": 0.07200431955357607,
+                "ratings": null
+              },
+              {
+                "direction": "76ers +23.5",
+                "side": "away",
+                "central": 0.9279956804464239,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413497",
+            "line": -22.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "97382d754dbdff76e075c9054c31eda36f0cf75afb25d8c2f6300a0fea536920",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-away-22pt5",
+            "projections": [
+              {
+                "direction": "76ers -22.5",
+                "side": "away",
+                "central": 0.03731028714670476,
+                "ratings": null
+              },
+              {
+                "direction": "Hawks +22.5",
+                "side": "home",
+                "central": 0.9626897128532952,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413501",
+            "line": 25.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "a787ba4d5108ad7e3f3ec6ff00a12b81a3aa02779211d85e4369a5e2eb272d8b",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-home-25pt5",
+            "projections": [
+              {
+                "direction": "Hawks -25.5",
+                "side": "home",
+                "central": 0.05463412585158028,
+                "ratings": null
+              },
+              {
+                "direction": "76ers +25.5",
+                "side": "away",
+                "central": 0.9453658741484197,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413505",
+            "line": -24.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "532ced4224a80232954ed64e2d8ed729336407f25362eaa39110cc2a007c2582",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-away-24pt5",
+            "projections": [
+              {
+                "direction": "76ers -24.5",
+                "side": "away",
+                "central": 0.027254075864960536,
+                "ratings": null
+              },
+              {
+                "direction": "Hawks +24.5",
+                "side": "home",
+                "central": 0.9727459241350395,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413507",
+            "line": 27.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "d34eadd5625ea81eac172ad0116e1abe651da38ca76dcda4ede414b78cfa55b5",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-home-27pt5",
+            "projections": [
+              {
+                "direction": "Hawks -27.5",
+                "side": "home",
+                "central": 0.04077530456125404,
+                "ratings": null
+              },
+              {
+                "direction": "76ers +27.5",
+                "side": "away",
+                "central": 0.959224695438746,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413978",
+            "line": -26.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "761d95e4c29885b345e50e4e6ad5562ba346400b13b174cb5c5083dc97f574f0",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-away-26pt5",
+            "projections": [
+              {
+                "direction": "76ers -26.5",
+                "side": "away",
+                "central": 0.019578832780689115,
+                "ratings": null
+              },
+              {
+                "direction": "Hawks +26.5",
+                "side": "home",
+                "central": 0.9804211672193108,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413981",
+            "line": 29.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "c38c0d078b0a166dbdb36d50cf5bc23cd895706627f9e3db683b99787026a58c",
+            "url": "https://polymarket.com/event/nba-phi-atl-2026-12-04/nba-phi-atl-2026-12-04-spread-home-29pt5",
+            "projections": [
+              {
+                "direction": "Hawks -29.5",
+                "side": "home",
+                "central": 0.029930766098553475,
+                "ratings": null
+              },
+              {
+                "direction": "76ers +29.5",
+                "side": "away",
+                "central": 0.9700692339014465,
+                "ratings": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "away": "Spurs",
+        "home": "Mavericks",
+        "kickoff": "2026-12-05 02:30:00+00:00",
+        "counts": {
+          "overtime_unverified": 34
+        },
+        "models_as_of": "2026-12-04T05:18:02.652488Z",
+        "spread_model_version": "wp-nba-v1",
+        "model_sha256": "8083b29a1f5f45186c5677832d8550c0cb1c634e54d37c15d73968a40640f187",
+        "conditional_forecasts": [
+          {
+            "market": "7413356",
+            "line": -8.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "76974140a129d50cdd840b31d750534bce9b7b4cfa76d475122f7ce13fe755f8",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-8pt5",
+            "projections": [
+              {
+                "direction": "Spurs -8.5",
+                "side": "away",
+                "central": 0.5420712901159012,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +8.5",
+                "side": "home",
+                "central": 0.45792870988409884,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413363",
+            "line": -9.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "548b076e03514c71f2f6ea81f310c2adfe688345e4059a8dcf45c9745d4e4bef",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-9pt5",
+            "projections": [
+              {
+                "direction": "Spurs -9.5",
+                "side": "away",
+                "central": 0.5138281086703915,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +9.5",
+                "side": "home",
+                "central": 0.4861718913296085,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413370",
+            "line": -7.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "d7046ac72f47fd4f3adf63a34c1cc07173159673dd5427a6b3abf92515f37c87",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-7pt5",
+            "projections": [
+              {
+                "direction": "Spurs -7.5",
+                "side": "away",
+                "central": 0.5699943085773096,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +7.5",
+                "side": "home",
+                "central": 0.43000569142269046,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413376",
+            "line": -10.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "79ff942f8d45b53652e94d3af629f2d5c761317cb5d82f55b8174510e7752f4d",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-10pt5",
+            "projections": [
+              {
+                "direction": "Spurs -10.5",
+                "side": "away",
+                "central": 0.48562599021551806,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +10.5",
+                "side": "home",
+                "central": 0.514374009784482,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413382",
+            "line": -6.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "55328e08fd7736d95e588f54e38327ba1c3d88850e9bc2cecfb9bd358d815bc3",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-6pt5",
+            "projections": [
+              {
+                "direction": "Spurs -6.5",
+                "side": "away",
+                "central": 0.597570136562322,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +6.5",
+                "side": "home",
+                "central": 0.402429863437678,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413388",
+            "line": -11.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "5dede724e2106125cc8b5a6013fa0cc91a4e6caa10adf7794366ca076b9c7105",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-11pt5",
+            "projections": [
+              {
+                "direction": "Spurs -11.5",
+                "side": "away",
+                "central": 0.45781486586514025,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +11.5",
+                "side": "home",
+                "central": 0.5421851341348598,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413394",
+            "line": -5.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "bf1b1016602e0348ebd3075dd2f6cd4a2cef7285d05845a9adf40a5a814edb03",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-5pt5",
+            "projections": [
+              {
+                "direction": "Spurs -5.5",
+                "side": "away",
+                "central": 0.6246664590986908,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +5.5",
+                "side": "home",
+                "central": 0.3753335409013092,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413400",
+            "line": -12.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "a4dfcebcb57d593aab29c29fee173eaaf3d1a028b7ba6c013f0b49e1568745fc",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-12pt5",
+            "projections": [
+              {
+                "direction": "Spurs -12.5",
+                "side": "away",
+                "central": 0.4298929813962941,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +12.5",
+                "side": "home",
+                "central": 0.5701070186037058,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413406",
+            "line": -4.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "e280fe4bb040b6d16ebdee9f6be2f705185a6d4fe11c8e08d1b9710f07a2757b",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-4pt5",
+            "projections": [
+              {
+                "direction": "Spurs -4.5",
+                "side": "away",
+                "central": 0.6511580796466959,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +4.5",
+                "side": "home",
+                "central": 0.3488419203533041,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413412",
+            "line": -13.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "d6f97f6637b73827f4dddbb87093bd305b5976671526dce92c6cc1113fc120d4",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-13pt5",
+            "projections": [
+              {
+                "direction": "Spurs -13.5",
+                "side": "away",
+                "central": 0.4023188362682326,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +13.5",
+                "side": "home",
+                "central": 0.5976811637317674,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413418",
+            "line": -3.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "f74be6d16a3d0f25d07e2357f6efd690753a996b99038a4eb6dae7955a8dd907",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-3pt5",
+            "projections": [
+              {
+                "direction": "Spurs -3.5",
+                "side": "away",
+                "central": 0.6769286577078996,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +3.5",
+                "side": "home",
+                "central": 0.32307134229210044,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413424",
+            "line": -14.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "b75f3b5223ee80aea2cde44f6631ae6988c1950968750df10e4281cc21af906d",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-14pt5",
+            "projections": [
+              {
+                "direction": "Spurs -14.5",
+                "side": "away",
+                "central": 0.37522472032801263,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +14.5",
+                "side": "home",
+                "central": 0.6247752796719874,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413430",
+            "line": -2.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "45fd64856de33d2b60d8ab336e27b94149eed4179f5d55428ab0e33710f55295",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-2pt5",
+            "projections": [
+              {
+                "direction": "Spurs -2.5",
+                "side": "away",
+                "central": 0.7018722289493806,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +2.5",
+                "side": "home",
+                "central": 0.2981277710506194,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413436",
+            "line": -16.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "2f05391a339d6273c3fb5a7a68645b37f3c4bfcf8700528e60fb737779c67e63",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-16pt5",
+            "projections": [
+              {
+                "direction": "Spurs -16.5",
+                "side": "away",
+                "central": 0.32296836923457484,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +16.5",
+                "side": "home",
+                "central": 0.6770316307654252,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413442",
+            "line": -18.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "c93e67d90d7723db493a3509d8a2753962694b9ffabd3f8103545d2cb4d7a70f",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-18pt5",
+            "projections": [
+              {
+                "direction": "Spurs -18.5",
+                "side": "away",
+                "central": 0.2740100230715826,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +18.5",
+                "side": "home",
+                "central": 0.7259899769284174,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413448",
+            "line": 1.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "8be67e5f3f5c290f3764726b6d5261d5eaaf5ad05c8722d77ab933014c026462",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-home-1pt5",
+            "projections": [
+              {
+                "direction": "Mavericks -1.5",
+                "side": "home",
+                "central": 0.20831635072964927,
+                "ratings": null
+              },
+              {
+                "direction": "Spurs +1.5",
+                "side": "away",
+                "central": 0.7916836492703507,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413454",
+            "line": -20.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "2a9ef582bdb01100555aebd72e7ef3ff8761c393e01ab32b5330e3db6f541350",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-20pt5",
+            "projections": [
+              {
+                "direction": "Spurs -20.5",
+                "side": "away",
+                "central": 0.22905155138043687,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +20.5",
+                "side": "home",
+                "central": 0.7709484486195631,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413458",
+            "line": 3.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "ff2d4413b9ae05ea17bb60421206d2da6ca4bbce7ae39bd4093c53719f896067",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-home-3pt5",
+            "projections": [
+              {
+                "direction": "Mavericks -3.5",
+                "side": "home",
+                "central": 0.17019907446516278,
+                "ratings": null
+              },
+              {
+                "direction": "Spurs +3.5",
+                "side": "away",
+                "central": 0.8298009255348372,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413462",
+            "line": -22.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "28ec1090a927e6ef3af62f86950723d8a35d617250dd7d7003736f7b227d6438",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-22pt5",
+            "projections": [
+              {
+                "direction": "Spurs -22.5",
+                "side": "away",
+                "central": 0.18858357477363336,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +22.5",
+                "side": "home",
+                "central": 0.8114164252263667,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413466",
+            "line": 5.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "5038cf2c4ffba3065a1d918cff49ff4c49f0fe63b16b39d5565232bbebd2e5c3",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-home-5pt5",
+            "projections": [
+              {
+                "direction": "Mavericks -5.5",
+                "side": "home",
+                "central": 0.13689816364660498,
+                "ratings": null
+              },
+              {
+                "direction": "Spurs +5.5",
+                "side": "away",
+                "central": 0.8631018363533951,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413470",
+            "line": -24.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "68208632ad73ea4c81697a349b0db33089c97cf5bfff8647b0df376845ec0055",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-24pt5",
+            "projections": [
+              {
+                "direction": "Spurs -24.5",
+                "side": "away",
+                "central": 0.15287690865152193,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +24.5",
+                "side": "home",
+                "central": 0.8471230913484781,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413474",
+            "line": 7.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "7754f385b483e3f16523d1e5ba9105c9d22a7c8b05b627efd25245ddb9d96ec5",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-home-7pt5",
+            "projections": [
+              {
+                "direction": "Mavericks -7.5",
+                "side": "home",
+                "central": 0.10837675048123446,
+                "ratings": null
+              },
+              {
+                "direction": "Spurs +7.5",
+                "side": "away",
+                "central": 0.8916232495187656,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413478",
+            "line": -26.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "463d1db6a18d8754d0c9ddf05359ab4f29e129e853be686bacff3ad8cefac353",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-26pt5",
+            "projections": [
+              {
+                "direction": "Spurs -26.5",
+                "side": "away",
+                "central": 0.12199156840564662,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +26.5",
+                "side": "home",
+                "central": 0.8780084315943534,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413482",
+            "line": 9.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "c33573d040895d4d496b90900fa07c82f7fca51043e73c9c4ed654980970aefb",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-home-9pt5",
+            "projections": [
+              {
+                "direction": "Mavericks -9.5",
+                "side": "home",
+                "central": 0.0844269960760565,
+                "ratings": null
+              },
+              {
+                "direction": "Spurs +9.5",
+                "side": "away",
+                "central": 0.9155730039239435,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413486",
+            "line": -28.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "593b31d5e98f55aca54d582b6af90ebeb4cb4a1f76639891bc8a64df70828e30",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-28pt5",
+            "projections": [
+              {
+                "direction": "Spurs -28.5",
+                "side": "away",
+                "central": 0.09580052189224714,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +28.5",
+                "side": "home",
+                "central": 0.9041994781077529,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413490",
+            "line": 11.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "a79d642d5a5c3b94fbc0b166658dd324a7fc03d03d25423bfdacd9f95a7c7a1d",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-home-11pt5",
+            "projections": [
+              {
+                "direction": "Mavericks -11.5",
+                "side": "home",
+                "central": 0.06470798055249906,
+                "ratings": null
+              },
+              {
+                "direction": "Spurs +11.5",
+                "side": "away",
+                "central": 0.935292019447501,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413494",
+            "line": -30.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "1ce5314836b3e9758da02397025f6b0dcb0572113cb4a64a340314a02f99e319",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-30pt5",
+            "projections": [
+              {
+                "direction": "Spurs -30.5",
+                "side": "away",
+                "central": 0.07402405408366064,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +30.5",
+                "side": "home",
+                "central": 0.9259759459163394,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413498",
+            "line": 13.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "ec1b097ce607b0b030548695f0e7057adad9980b4172058fae408e038883a31e",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-home-13pt5",
+            "projections": [
+              {
+                "direction": "Mavericks -13.5",
+                "side": "home",
+                "central": 0.04878709869022209,
+                "ratings": null
+              },
+              {
+                "direction": "Spurs +13.5",
+                "side": "away",
+                "central": 0.9512129013097779,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413502",
+            "line": -32.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "710e78ddcefacbbe489bf065001430e0d5d2b7cf54c05603ad5a8389abb91299",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-32pt5",
+            "projections": [
+              {
+                "direction": "Spurs -32.5",
+                "side": "away",
+                "central": 0.05627000223438905,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +32.5",
+                "side": "home",
+                "central": 0.943729997765611,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413506",
+            "line": 15.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "134478bdf9d285b211d7630b00c763a77d9e78264b2321b84ea71a217c6c08dd",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-home-15pt5",
+            "projections": [
+              {
+                "direction": "Mavericks -15.5",
+                "side": "home",
+                "central": 0.036180592452803945,
+                "ratings": null
+              },
+              {
+                "direction": "Spurs +15.5",
+                "side": "away",
+                "central": 0.9638194075471961,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413508",
+            "line": -34.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "3b68a2cee7a2bf9ccd4a1803e4236455f0f54076227203a51a95cddb9d93ccef",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-34pt5",
+            "projections": [
+              {
+                "direction": "Spurs -34.5",
+                "side": "away",
+                "central": 0.042075217398921005,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +34.5",
+                "side": "home",
+                "central": 0.957924782601079,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413979",
+            "line": 17.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "869a3745bd27d359619910bda2ed1f720d298d26227b1dce34ef3615c91efea0",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-home-17pt5",
+            "projections": [
+              {
+                "direction": "Mavericks -17.5",
+                "side": "home",
+                "central": 0.026389743474380584,
+                "ratings": null
+              },
+              {
+                "direction": "Spurs +17.5",
+                "side": "away",
+                "central": 0.9736102565256195,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413982",
+            "line": -36.5,
+            "giving_team": "away",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "8511636d34411b3db7de726a0e058da76121cb0da8023138ae3f48b324db6516",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-away-36pt5",
+            "projections": [
+              {
+                "direction": "Spurs -36.5",
+                "side": "away",
+                "central": 0.030944283822544105,
+                "ratings": null
+              },
+              {
+                "direction": "Mavericks +36.5",
+                "side": "home",
+                "central": 0.9690557161774559,
+                "ratings": null
+              }
+            ]
+          },
+          {
+            "market": "7413984",
+            "line": 19.5,
+            "giving_team": "home",
+            "settlement_scope": "overtime_unverified",
+            "contract_sha256": "c6a1ff2bdcbfe5aa02ef6f20a80d07406c5e98eb74f5ec1d959b88e82ec2e0f7",
+            "url": "https://polymarket.com/event/nba-sas-dal-2026-12-04/nba-sas-dal-2026-12-04-spread-home-19pt5",
+            "projections": [
+              {
+                "direction": "Mavericks -19.5",
+                "side": "home",
+                "central": 0.018930406771507757,
+                "ratings": null
+              },
+              {
+                "direction": "Spurs +19.5",
+                "side": "away",
+                "central": 0.9810695932284923,
+                "ratings": null
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "window_utc": {
+      "from": "2026-12-04T05:24:26.537660+00:00",
+      "until": "2026-12-05T05:24:26.537660+00:00"
+    }
+  },
+  "college": {
+    "counts": {
+      "cbb": 20,
+      "cwbb": 15
+    },
+    "fixtures": [
+      {
+        "home": "Xavier Musketeers",
+        "away": "Marquette Golden Eagles",
+        "league": "cwbb",
+        "kickoff": "2026-12-04 16:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "St. John's Red Storm",
+        "away": "Providence Friars",
+        "league": "cwbb",
+        "kickoff": "2026-12-04 19:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Prairie View A&M Panthers",
+        "away": "Jarvis Christian Bulldogs",
+        "league": "cbb",
+        "kickoff": "2026-12-04 21:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Bryant Bulldogs",
+        "away": "Brown Bears",
+        "league": "cbb",
+        "kickoff": "2026-12-04 23:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Tennessee State Tigers",
+        "away": "Grambling State Tigers",
+        "league": "cbb",
+        "kickoff": "2026-12-04 23:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "New Haven Chargers",
+        "away": "Columbia Lions",
+        "league": "cbb",
+        "kickoff": "2026-12-04 23:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Niagara Purple Eagles",
+        "away": "Mount St. Mary's Mountaineers",
+        "league": "cbb",
+        "kickoff": "2026-12-04 23:30:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Cincinnati Bearcats",
+        "away": "Ball State Cardinals",
+        "league": "cwbb",
+        "kickoff": "2026-12-04 23:30:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Connecticut Huskies",
+        "away": "Illinois Fighting Illini",
+        "league": "cbb",
+        "kickoff": "2026-12-05 00:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Seton Hall Pirates",
+        "away": "Kansas State Wildcats",
+        "league": "cbb",
+        "kickoff": "2026-12-05 00:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Duke Blue Devils",
+        "away": "Harvard Crimson",
+        "league": "cbb",
+        "kickoff": "2026-12-05 00:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Fairleigh Dickinson Knights",
+        "away": "Lafayette Leopards",
+        "league": "cbb",
+        "kickoff": "2026-12-05 00:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "High Point Panthers",
+        "away": "Wagner Seahawks",
+        "league": "cbb",
+        "kickoff": "2026-12-05 00:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Canisius Golden Griffins",
+        "away": "Rider Broncs",
+        "league": "cbb",
+        "kickoff": "2026-12-05 00:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Iona Gaels",
+        "away": "Quinnipiac Bobcats",
+        "league": "cbb",
+        "kickoff": "2026-12-05 00:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Siena Saints",
+        "away": "Merrimack College Warriors",
+        "league": "cbb",
+        "kickoff": "2026-12-05 00:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Marist Red Foxes",
+        "away": "Sacred Heart Pioneers",
+        "league": "cbb",
+        "kickoff": "2026-12-05 00:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Fairfield Stags",
+        "away": "Manhattan Jaspers",
+        "league": "cbb",
+        "kickoff": "2026-12-05 00:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "West Virginia Mountaineers",
+        "away": "Harvard Crimson",
+        "league": "cwbb",
+        "kickoff": "2026-12-05 00:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "South Florida Bulls",
+        "away": "Morgan State Bears",
+        "league": "cwbb",
+        "kickoff": "2026-12-05 00:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Howard Bison",
+        "away": "Hampton Pirates",
+        "league": "cwbb",
+        "kickoff": "2026-12-05 00:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Prairie View A&M Panthers",
+        "away": "Hofstra Pride",
+        "league": "cwbb",
+        "kickoff": "2026-12-05 00:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "North Florida Ospreys",
+        "away": "South Alabama Jaguars",
+        "league": "cwbb",
+        "kickoff": "2026-12-05 00:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Butler Bulldogs",
+        "away": "Seton Hall Pirates",
+        "league": "cwbb",
+        "kickoff": "2026-12-05 00:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Lindenwood Lions",
+        "away": "South Dakota Coyotes",
+        "league": "cwbb",
+        "kickoff": "2026-12-05 00:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Omaha Mavericks",
+        "away": "Stephen F. Austin Lumberjacks",
+        "league": "cwbb",
+        "kickoff": "2026-12-05 00:30:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Rice Owls",
+        "away": "Sam Houston Bearkats",
+        "league": "cbb",
+        "kickoff": "2026-12-05 01:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "North Texas Mean Green",
+        "away": "Bradley Braves",
+        "league": "cbb",
+        "kickoff": "2026-12-05 01:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Northern Iowa Panthers",
+        "away": "Wartburg Knights",
+        "league": "cbb",
+        "kickoff": "2026-12-05 01:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Tarleton State Texans",
+        "away": "Schreiner Mountaineers",
+        "league": "cwbb",
+        "kickoff": "2026-12-05 01:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Florida A&M Rattlers",
+        "away": "Norfolk State Spartans",
+        "league": "cbb",
+        "kickoff": "2026-12-05 01:30:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "San Francisco Dons",
+        "away": "Boise State Broncos",
+        "league": "cwbb",
+        "kickoff": "2026-12-05 02:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Gonzaga Bulldogs",
+        "away": "Yale Bulldogs",
+        "league": "cwbb",
+        "kickoff": "2026-12-05 02:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Loyola Marymount Lions",
+        "away": "Hawaii Rainbow Warriors",
+        "league": "cbb",
+        "kickoff": "2026-12-05 03:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      },
+      {
+        "home": "Murray State Racers",
+        "away": "Southeast Missouri State Redhawks",
+        "league": "cwbb",
+        "kickoff": "2026-12-05 05:00:00+00:00",
+        "spread_status": "no_registered_college_margin_model"
+      }
+    ]
+  },
+  "euroleague": {
+    "price_screen_at": "2026-12-04 05:33:00.188792+00:00",
+    "fixtures": [
+      {
+        "home": "Besiktas",
+        "away": "Panathinaikos",
+        "kickoff": "2026-12-04 17:00:00+00:00",
+        "official_id": "E2026_146",
+        "official_source": "https://api-live.euroleague.net/v2/competitions/E/seasons/E2026/games",
+        "terms_sha256": "98d0be4984305b97743232d5afbab7a77b8b2b30d8f695cffaf1eaa8ebb0b74b",
+        "model_sha256": "969e2dfec7773448654558cc631f837acdf5a27a87cebc49946301b6cf218e31",
+        "direct_market_url": "https://polymarket.com/event/euroleague-besiktas-panathin-2026-12-04",
+        "market_id": "7407617",
+        "directions": [
+          {
+            "direction": "Panathinaikos -5.5",
+            "team_side": "away",
+            "full_game_cover_probability": {
+              "model_median": 0.35265400075589715,
+              "qs_variants": [
+                0.3537037703447442,
+                0.35265400075589715
+              ]
+            },
+            "ask": 0.52,
+            "bid": 0.51,
+            "fee": 0.01248,
+            "book_observed_at": "2026-12-04 05:32:00.203000+00:00",
+            "book_response_sha256": "1c450b9e76292240c36482c5a0cfe966c85fd368e12d1cb9117ade3a9fb61a27",
+            "raw_best_ask_size": 5.0,
+            "price_check": {
+              "market_id": "7407617",
+              "direction": "Panathinaikos -5.5",
+              "entry": 0.52,
+              "net_edge": -0.1798,
+              "adjusted_net_edge": -0.1798,
+              "worst_variant_gross_edge": -0.1673,
+              "variant_span": 0.001,
+              "failed": [
+                "worst_edge",
+                "exec_edge",
+                "news_concordant"
+              ]
+            }
+          },
+          {
+            "direction": "Besiktas +5.5",
+            "team_side": "home",
+            "full_game_cover_probability": {
+              "model_median": 0.6473459992441029,
+              "qs_variants": [
+                0.6462962296552558,
+                0.6473459992441029
+              ]
+            },
+            "ask": 0.49,
+            "bid": 0.48,
+            "fee": 0.012495000000000001,
+            "book_observed_at": "2026-12-04 05:32:00.203000+00:00",
+            "book_response_sha256": "1c450b9e76292240c36482c5a0cfe966c85fd368e12d1cb9117ade3a9fb61a27",
+            "raw_best_ask_size": 214.8,
+            "price_check": {
+              "market_id": "7407617",
+              "direction": "Besiktas +5.5",
+              "entry": 0.49,
+              "net_edge": 0.1448,
+              "adjusted_net_edge": 0.1448,
+              "worst_variant_gross_edge": 0.1563,
+              "variant_span": 0.001,
+              "failed": [
+                "news_concordant"
+              ]
+            },
+            "price_sensitivity": [
+              {
+                "ask": 0.58,
+                "adjusted_net_edge": 0.0551,
+                "price_checks_failed": []
+              },
+              {
+                "ask": 0.59,
+                "adjusted_net_edge": 0.0452,
+                "price_checks_failed": [
+                  "exec_edge"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "home": "Zalgiris Kaunas",
+        "away": "BC Dubai",
+        "kickoff": "2026-12-04 18:00:00+00:00",
+        "official_id": "E2026_147",
+        "official_source": "https://api-live.euroleague.net/v2/competitions/E/seasons/E2026/games",
+        "terms_sha256": "11ad6e78c6a78d86d62074b51fa138017eaefcd444cca72a6b83b3ec2f56861f",
+        "model_sha256": "e360cc393ce40eefa702223aaaeb6700e1e5febc113615fd6efb9d41a73a57d7",
+        "direct_market_url": "https://polymarket.com/event/euroleague-kaunas-dubai-2026-12-04",
+        "market_id": "7407619",
+        "directions": [
+          {
+            "direction": "Zalgiris Kaunas -4.5",
+            "team_side": "home",
+            "full_game_cover_probability": {
+              "model_median": 0.48524763575903734,
+              "qs_variants": [
+                0.4469240497291506,
+                0.48524763575903734
+              ]
+            },
+            "ask": 0.47,
+            "bid": 0.46,
+            "fee": 0.012455,
+            "book_observed_at": "2026-12-04 05:32:50.694000+00:00",
+            "book_response_sha256": "aa8d7dc3d5c078e1dd3b71579ba0bbc7ddf6757969c60b9b460a6ce1f5cdf9f2",
+            "raw_best_ask_size": 171.6,
+            "price_check": {
+              "market_id": "7407619",
+              "direction": "Zalgiris Kaunas -4.5",
+              "entry": 0.47,
+              "net_edge": 0.0027,
+              "adjusted_net_edge": 0.0014,
+              "worst_variant_gross_edge": -0.0231,
+              "variant_span": 0.0383,
+              "failed": [
+                "worst_edge",
+                "exec_edge",
+                "news_concordant"
+              ]
+            }
+          },
+          {
+            "direction": "BC Dubai +4.5",
+            "team_side": "away",
+            "full_game_cover_probability": {
+              "model_median": 0.5147523642409626,
+              "qs_variants": [
+                0.5530759502708493,
+                0.5147523642409626
+              ]
+            },
+            "ask": 0.54,
+            "bid": 0.53,
+            "fee": 0.01242,
+            "book_observed_at": "2026-12-04 05:32:50.694000+00:00",
+            "book_response_sha256": "aa8d7dc3d5c078e1dd3b71579ba0bbc7ddf6757969c60b9b460a6ce1f5cdf9f2",
+            "raw_best_ask_size": 5.0,
+            "price_check": {
+              "market_id": "7407619",
+              "direction": "BC Dubai +4.5",
+              "entry": 0.54,
+              "net_edge": -0.0376,
+              "adjusted_net_edge": -0.0188,
+              "worst_variant_gross_edge": -0.0252,
+              "variant_span": 0.0383,
+              "failed": [
+                "worst_edge",
+                "exec_edge",
+                "news_concordant"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "home": "Olympiacos B.C.",
+        "away": "ASVEL Lyon-Villeurbanne",
+        "kickoff": "2026-12-04 19:15:00+00:00",
+        "official_id": "E2026_150",
+        "official_source": "https://api-live.euroleague.net/v2/competitions/E/seasons/E2026/games",
+        "terms_sha256": "487ab053fe5650cbeb818ccf5b8300c0d6070e8e5c48d05f178e1ea1556a934c",
+        "model_sha256": "25a412a5724d5aa89fa5158e530f227525009c87a726c9f4034cb20bc20a45c6",
+        "direct_market_url": "https://polymarket.com/event/euroleague-olympiac-lyonvill-2026-12-04",
+        "market_id": "7407621",
+        "directions": [
+          {
+            "direction": "Olympiacos B.C. -13.5",
+            "team_side": "home",
+            "full_game_cover_probability": {
+              "model_median": 0.6171942617651438,
+              "qs_variants": [
+                0.5633690592690314,
+                0.6171942617651438
+              ]
+            },
+            "ask": 0.56,
+            "bid": 0.55,
+            "fee": 0.012320000000000001,
+            "book_observed_at": "2026-12-04 05:32:48.728000+00:00",
+            "book_response_sha256": "eaaa920017f271d01abe2585c11d6c93d1253887aa9e9757c01a84497cef21d0",
+            "raw_best_ask_size": 5.0,
+            "price_check": {
+              "market_id": "7407621",
+              "direction": "Olympiacos B.C. -13.5",
+              "entry": 0.56,
+              "net_edge": 0.0449,
+              "adjusted_net_edge": 0.0449,
+              "worst_variant_gross_edge": 0.0034,
+              "variant_span": 0.0538,
+              "failed": [
+                "worst_edge",
+                "exec_edge",
+                "news_concordant"
+              ]
+            }
+          },
+          {
+            "direction": "ASVEL Lyon-Villeurbanne +13.5",
+            "team_side": "away",
+            "full_game_cover_probability": {
+              "model_median": 0.3828057382348562,
+              "qs_variants": [
+                0.43663094073096864,
+                0.3828057382348562
+              ]
+            },
+            "ask": 0.45,
+            "bid": 0.44,
+            "fee": 0.012375000000000002,
+            "book_observed_at": "2026-12-04 05:32:48.728000+00:00",
+            "book_response_sha256": "eaaa920017f271d01abe2585c11d6c93d1253887aa9e9757c01a84497cef21d0",
+            "raw_best_ask_size": 192.0,
+            "price_check": {
+              "market_id": "7407621",
+              "direction": "ASVEL Lyon-Villeurbanne +13.5",
+              "entry": 0.45,
+              "net_edge": -0.0796,
+              "adjusted_net_edge": -0.0796,
+              "worst_variant_gross_edge": -0.0672,
+              "variant_span": 0.0538,
+              "failed": [
+                "worst_edge",
+                "exec_edge",
+                "news_concordant"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "managed_reviews": [
+      {
+        "received_at": "2026-12-04T05:48:12.122186+00:00",
+        "batch_sha256": "50a18ca8ac659c8d06b179597e0ba0eece51c1f988242fc04b219d1da1da25d8",
+        "one_share_scenarios": 0,
+        "formal_entries": 0,
+        "study_receipt": {
+          "inputs": {
+            "key": "spread-research/v1/4f28ea9e2d1c275abc43d1a7dd0ddf7c02f0ce739592c36e0dc2751f6c781a41/inputs",
+            "sha256": "468d53e3d0069a802cdb7645ba9576b1fd62ede8573a7bc7b7b23769f473816a"
+          },
+          "review": {
+            "key": "spread-research/v1/4f28ea9e2d1c275abc43d1a7dd0ddf7c02f0ce739592c36e0dc2751f6c781a41/review",
+            "sha256": "eb661e52a735b2454718395189bd9f8490a4be4635f32fa82591bfd536f23d07"
+          },
+          "recorded_at": "2026-12-04T05:48:12.352905Z"
+        },
+        "manifest": {
+          "markets": [
+            {
+              "source": "gamma-1470614",
+              "body_sha256": "5d86faa4c7a375eb1ac58225a22c18f2ea6d599fa9aa96d95426babc68bcbfc4",
+              "receipt_sha256": "e58651bf16cd4f0d625b040e93fbb9c1b9f45439e6465d417c93d68a991471d9",
+              "market_id": "7407617",
+              "sport": "basketball"
+            },
+            {
+              "source": "gamma-1470613",
+              "body_sha256": "ce86fedde5a360ecab24ed1dc7878d921d8fa130515247e1fd276ecbfb0e9ea7",
+              "receipt_sha256": "786229dc7fc01f4d42285386925f9ca9d33d77ab8392a6fd903f761e4fed5645",
+              "market_id": "7407619",
+              "sport": "basketball"
+            },
+            {
+              "source": "gamma-1470612",
+              "body_sha256": "08ba08d8e86f3632bcd239e2da8629df31c267b80b045cad1fb49dc4bfd6f02a",
+              "receipt_sha256": "a523f8f8b1b0d0486b54b43cd21ef7d43a4684ee6d6207b7d4f8f48786567dd4",
+              "market_id": "7407621",
+              "sport": "basketball"
+            }
+          ],
+          "books": {
+            "source": "clob-books",
+            "body_sha256": "50a18ca8ac659c8d06b179597e0ba0eece51c1f988242fc04b219d1da1da25d8",
+            "receipt_sha256": "4f28ea9e2d1c275abc43d1a7dd0ddf7c02f0ce739592c36e0dc2751f6c781a41"
+          }
+        },
+        "markets": [
+          {
+            "market_id": "7407617",
+            "kickoff": "2026-12-04T17:00:00+00:00",
+            "event": "euroleague-besiktas-panathin-2026-12-04",
+            "settlement_scope": "full_game_including_overtime",
+            "blockers": [
+              "stale_two_sided_book"
+            ],
+            "quotes": [
+              {
+                "team": "Panathinaikos",
+                "handicap": -5.5,
+                "bid": 0.51,
+                "ask": 0.52,
+                "ask_size": 5.0,
+                "book_age_seconds": 138.293,
+                "exchange_time": "2026-12-04T05:45:53.829000+00:00"
+              },
+              {
+                "team": "Besiktas",
+                "handicap": 5.5,
+                "bid": 0.48,
+                "ask": 0.49,
+                "ask_size": 214.8,
+                "book_age_seconds": 138.293,
+                "exchange_time": "2026-12-04T05:45:53.829000+00:00"
+              }
+            ]
+          },
+          {
+            "market_id": "7407619",
+            "kickoff": "2026-12-04T18:00:00+00:00",
+            "event": "euroleague-kaunas-dubai-2026-12-04",
+            "settlement_scope": "full_game_including_overtime",
+            "blockers": [],
+            "quotes": [
+              {
+                "team": "Zalgiris Kaunas",
+                "handicap": -4.5,
+                "bid": 0.45,
+                "ask": 0.47,
+                "ask_size": 3416.6,
+                "book_age_seconds": 54.131,
+                "exchange_time": "2026-12-04T05:47:17.991000+00:00"
+              },
+              {
+                "team": "BC Dubai",
+                "handicap": 4.5,
+                "bid": 0.53,
+                "ask": 0.55,
+                "ask_size": 3367.71,
+                "book_age_seconds": 54.131,
+                "exchange_time": "2026-12-04T05:47:17.991000+00:00"
+              }
+            ]
+          },
+          {
+            "market_id": "7407621",
+            "kickoff": "2026-12-04T19:15:00+00:00",
+            "event": "euroleague-olympiac-lyonvill-2026-12-04",
+            "settlement_scope": "full_game_including_overtime",
+            "blockers": [
+              "stale_two_sided_book"
+            ],
+            "quotes": [
+              {
+                "team": "Olympiacos B.C.",
+                "handicap": -13.5,
+                "bid": 0.55,
+                "ask": 0.57,
+                "ask_size": 187.0,
+                "book_age_seconds": 629.336,
+                "exchange_time": "2026-12-04T05:37:42.786000+00:00"
+              },
+              {
+                "team": "ASVEL Lyon-Villeurbanne",
+                "handicap": 13.5,
+                "bid": 0.43,
+                "ask": 0.45,
+                "ask_size": 187.0,
+                "book_age_seconds": 629.336,
+                "exchange_time": "2026-12-04T05:37:42.786000+00:00"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "received_at": "2026-12-04T05:54:18.225080+00:00",
+        "batch_sha256": "a5abc112404ce02091426a6a4950d511354f2683a06b1362e263ebace822b363",
+        "one_share_scenarios": 0,
+        "formal_entries": 0,
+        "study_receipt": {
+          "inputs": {
+            "key": "spread-research/v1/f3aa2bede153081e1f0c07f998fc0db1c91d2315bcc4b38da67307b08ea537d1/inputs",
+            "sha256": "2973508baafb9535c49111d15e28c7b4d77b7f364869c5c41eec3fd82103c52a"
+          },
+          "review": {
+            "key": "spread-research/v1/f3aa2bede153081e1f0c07f998fc0db1c91d2315bcc4b38da67307b08ea537d1/review",
+            "sha256": "8c3b31eb94d0288dfae68b58dc02d65721e7ef8b62fd5057b1b7b07db78c63a3"
+          },
+          "recorded_at": "2026-12-04T05:54:18.465141Z"
+        },
+        "manifest": {
+          "markets": [
+            {
+              "source": "gamma-1470614",
+              "body_sha256": "0f1415662e165bc7f59b97f79e50101310907360ae1a14c2b600af3eb3751fe1",
+              "receipt_sha256": "1142c596172d6722e45a84d1a88e1b437a2f2ee2b143e6a1430f5b1797ff1f75",
+              "market_id": "7407617",
+              "sport": "basketball"
+            },
+            {
+              "source": "gamma-1470613",
+              "body_sha256": "d3ef037e77947fee55f9ff07bdc1da3c345d27318b526efe8e7374e56badd4bf",
+              "receipt_sha256": "6b8dbbb85e074b27cee7d9bd34670ab97ae1299ffa58965512468d5e4d492e0b",
+              "market_id": "7407619",
+              "sport": "basketball"
+            },
+            {
+              "source": "gamma-1470612",
+              "body_sha256": "90d80f702c2a128a0e253445937cb1a544033e1cf956ea4deeaa720519aa22f8",
+              "receipt_sha256": "919fc59343fc54049215c457cf9c6bec309618c6267bc80f70ba68a9584a3ceb",
+              "market_id": "7407621",
+              "sport": "basketball"
+            }
+          ],
+          "books": {
+            "source": "clob-books",
+            "body_sha256": "a5abc112404ce02091426a6a4950d511354f2683a06b1362e263ebace822b363",
+            "receipt_sha256": "f3aa2bede153081e1f0c07f998fc0db1c91d2315bcc4b38da67307b08ea537d1"
+          }
+        },
+        "markets": [
+          {
+            "market_id": "7407617",
+            "kickoff": "2026-12-04T17:00:00+00:00",
+            "event": "euroleague-besiktas-panathin-2026-12-04",
+            "settlement_scope": "full_game_including_overtime",
+            "blockers": [
+              "stale_two_sided_book"
+            ],
+            "quotes": [
+              {
+                "team": "Panathinaikos",
+                "handicap": -5.5,
+                "bid": 0.51,
+                "ask": 0.52,
+                "ask_size": 5.0,
+                "book_age_seconds": 504.396,
+                "exchange_time": "2026-12-04T05:45:53.829000+00:00"
+              },
+              {
+                "team": "Besiktas",
+                "handicap": 5.5,
+                "bid": 0.48,
+                "ask": 0.49,
+                "ask_size": 214.8,
+                "book_age_seconds": 504.396,
+                "exchange_time": "2026-12-04T05:45:53.829000+00:00"
+              }
+            ]
+          },
+          {
+            "market_id": "7407619",
+            "kickoff": "2026-12-04T18:00:00+00:00",
+            "event": "euroleague-kaunas-dubai-2026-12-04",
+            "settlement_scope": "full_game_including_overtime",
+            "blockers": [
+              "stale_two_sided_book"
+            ],
+            "quotes": [
+              {
+                "team": "Zalgiris Kaunas",
+                "handicap": -4.5,
+                "bid": 0.45,
+                "ask": 0.47,
+                "ask_size": 3416.6,
+                "book_age_seconds": 420.234,
+                "exchange_time": "2026-12-04T05:47:17.991000+00:00"
+              },
+              {
+                "team": "BC Dubai",
+                "handicap": 4.5,
+                "bid": 0.53,
+                "ask": 0.55,
+                "ask_size": 3367.71,
+                "book_age_seconds": 420.234,
+                "exchange_time": "2026-12-04T05:47:17.991000+00:00"
+              }
+            ]
+          },
+          {
+            "market_id": "7407621",
+            "kickoff": "2026-12-04T19:15:00+00:00",
+            "event": "euroleague-olympiac-lyonvill-2026-12-04",
+            "settlement_scope": "full_game_including_overtime",
+            "blockers": [
+              "stale_two_sided_book"
+            ],
+            "quotes": [
+              {
+                "team": "Olympiacos B.C.",
+                "handicap": -13.5,
+                "bid": 0.55,
+                "ask": 0.57,
+                "ask_size": 187.0,
+                "book_age_seconds": 175.103,
+                "exchange_time": "2026-12-04T05:51:23.122000+00:00"
+              },
+              {
+                "team": "ASVEL Lyon-Villeurbanne",
+                "handicap": 13.5,
+                "bid": 0.43,
+                "ask": 0.45,
+                "ask_size": 187.0,
+                "book_age_seconds": 175.103,
+                "exchange_time": "2026-12-04T05:51:23.122000+00:00"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "window_utc": {
+      "from": "2026-12-04 05:32:52.735381+00:00",
+      "until": "2026-12-05 05:32:52.735381+00:00"
+    }
+  }
+}

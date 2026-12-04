@@ -97,7 +97,7 @@ def quote(raw, token, condition, received):
             "book_age_seconds": round(age.total_seconds(), 3), "within_five_minutes": age <= timedelta(minutes=5)}
 
 
-def replay(directory):
+def replay(directory, *, allow_missing_books=False):
     manifest = json.loads((directory / "manifest.json").read_bytes())
     books, batch = registered(directory, manifest["books"])
     received = common.stamp(batch["received_at"])
@@ -105,7 +105,8 @@ def replay(directory):
     request = batch["request"]
     requested = [row["token_id"] for row in request["body"]]
     if (received is None or request["url"] != pm.CLOB_BASE_URL + "/books" or request["method"] != "POST"
-            or len(by_token) != len(books) or sorted(requested) != sorted(by_token)):
+            or len(by_token) != len(books) or len(set(requested)) != len(requested)
+            or not by_token.keys() <= set(requested) or not allow_missing_books and len(by_token) != len(requested)):
         raise ValueError("Invalid batch or request and response token sets differ")
     used = set()
     output = []
@@ -123,14 +124,23 @@ def replay(directory):
                 or event.get("archived") or common._gamma_state(event) != "scheduled"):
             raise ValueError("Fixture clock or pregame event state mismatch")
         giver, amount, tokens, threshold, scope = handicap(event, market, entry["sport"])
-        if used.intersection(tokens.values()) or not set(tokens.values()) <= by_token.keys():
+        if used.intersection(tokens.values()) or not set(tokens.values()) <= set(requested):
             raise ValueError("Repeated or missing outcome token in the selected markets")
         used.update(tokens.values())
-        sides = [
-            {"team": team, "handicap": -amount if team == giver else amount,
-             **quote(by_token[token], token, market["conditionId"], received)}
-            for team, token in tokens.items()
-        ]
+        sides = []
+        for team, token in tokens.items():
+            book = by_token.get(token)
+            if book is not None and book.get("market") != market["conditionId"]:
+                raise ValueError("CLOB token or condition does not match Gamma")
+            try:
+                if book is None:
+                    raise ValueError("Missing requested outcome book")
+                result = quote(book, token, market["conditionId"], received)
+            except (ValueError, pm._MarketRejected) as error:
+                if not allow_missing_books:
+                    raise
+                result = {"token_id": token, "quote_error": str(error)}
+            sides.append({"team": team, "handicap": -amount if team == giver else amount, **result})
         row = {"sport": entry["sport"], "event": event["slug"], "market": market["slug"],
                "market_id": market["id"], "kickoff": kickoff.isoformat(), "giving_team": giver,
                "minimum_winning_margin": threshold, "settlement_scope": scope,
@@ -138,7 +148,7 @@ def replay(directory):
         if entry["sport"] == "basketball":
             row["parent_event_scope"] = _market_scope(event.get("description") or "")
         output.append(row)
-    if used != by_token.keys():
+    if used != set(requested):
         raise ValueError("Batch contains tokens outside the selected markets")
     return {"received_at": batch["received_at"], "batch_sha256": batch["body_sha256"], "markets": output}
 
