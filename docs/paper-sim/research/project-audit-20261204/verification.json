@@ -1,0 +1,488 @@
+{
+  "baseline": "4727a006a2cd05fc6685a2dffa99c55d2838420e",
+  "verified_source": "b45de2c1a6fa05dfa2dbe1bb35a5232064a232a4",
+  "profiles": {
+    "data": 38,
+    "runtime": 86,
+    "markets": 221
+  },
+  "fixture_publications": {
+    "source_commit": "b45de2c1a6fa05dfa2dbe1bb35a5232064a232a4",
+    "metadata_original_digest": "8adfbf1e9beea181e036d13c5f0a780b2411de4847ae30815f1f66007bd7ab05",
+    "four_published_states": [
+      5,
+      0,
+      5,
+      0
+    ],
+    "old_writer_current_recurrence_preserved": true,
+    "historical_total_excludes_expired_contract": true,
+    "moneyline_unaffected": true,
+    "bulk": {
+      "synthetic_fixtures": 80,
+      "changes_per_fixture": 36,
+      "unrelated_rows": 40000,
+      "all_cutoffs_matched": true,
+      "batch_seconds": [
+        0.15,
+        0.173,
+        0.212
+      ]
+    }
+  },
+  "data_review": {
+    "cold_reader": [
+      "refused",
+      429
+    ],
+    "warm_reader_after_committed_stop": [
+      "refused",
+      429
+    ],
+    "network_dispatches_after_stop": 0,
+    "allow_historical_pre_stop_bytes": {
+      "id": "1"
+    },
+    "malformed_complete_json_fresh": [
+      "error",
+      "PublicHistoryError"
+    ],
+    "malformed_classified_as_available_receipt": false,
+    "malformed_complete_json_replay": [
+      "returned",
+      null
+    ],
+    "pre_refusal_cutoff_receipts_stops": [
+      1,
+      0
+    ],
+    "bodyless_429": [
+      "http_status",
+      "public_response_empty",
+      null
+    ]
+  },
+  "pricing_and_basketball": {
+    "candidate": "b45de2c1a6fa05dfa2dbe1bb35a5232064a232a4",
+    "prior_closed_reviews_and_depth_checks_passed": true,
+    "batches": {
+      "college-01": {
+        "markets": 212,
+        "originals": 13,
+        "payloads": 424,
+        "formal_entries": 0,
+        "fills": 0,
+        "digest": "4305dc0015014f287c750c88d7bc37030ebefe5791fae5e89b10220e286a7859",
+        "zero_sizes": 0
+      },
+      "college-02": {
+        "markets": 214,
+        "originals": 19,
+        "payloads": 428,
+        "formal_entries": 0,
+        "fills": 0,
+        "digest": "651e4054b02a0f322189f0dc2c521d900c49e1a083db6693582f71cdbf404c39",
+        "zero_sizes": 0
+      },
+      "college-03": {
+        "markets": 54,
+        "originals": 6,
+        "payloads": 108,
+        "formal_entries": 0,
+        "fills": 0,
+        "digest": "945ba4024978e1e3778b29d0a1c9837488ffb27a8d1d87b3706dd524ac6636e9",
+        "zero_sizes": 0
+      },
+      "pro": {
+        "markets": 70,
+        "originals": 6,
+        "payloads": 140,
+        "formal_entries": 0,
+        "fills": 1,
+        "digest": "3bf7d1c5815c014f37b6358ade54fc9c5b698eb48445df0063f46032b74d4a5f",
+        "zero_sizes": 0
+      }
+    },
+    "nba": {
+      "games": 382,
+      "teams": 30,
+      "eligible": 256,
+      "removed_neutral_targets": [
+        "401809837",
+        "401809838"
+      ],
+      "all_completed_still_in_team_history": true,
+      "fresh_matches_reading_stale_cache": true
+    },
+    "depth": {
+      "legacy": {
+        "best_ask": 0.2,
+        "book_evidence_total_shares_at_ask": "1.2",
+        "spread_report_total_shares_at_ask": 0.4,
+        "price_checks_failed": [
+          "less_than_one_share_at_best_ask"
+        ],
+        "scenario_present": false
+      },
+      "new_sufficient": {
+        "best_ask": 0.2,
+        "book_evidence_total_shares_at_ask": "1.2",
+        "spread_report_total_shares_at_ask": 1.2,
+        "price_checks_failed": [],
+        "scenario_present": true
+      },
+      "new_insufficient": {
+        "best_ask": 0.2,
+        "book_evidence_total_shares_at_ask": "0.20",
+        "spread_report_total_shares_at_ask": 0.2,
+        "price_checks_failed": [
+          "less_than_one_share_at_best_ask"
+        ],
+        "scenario_present": false
+      },
+      "unknown_method": "Unknown registered ask depth method"
+    },
+    "european_replay_status": "identical"
+  },
+  "registered_model_differences": {
+    "research_only": true,
+    "frozen_inputs_sha256": "5be4093d9c8f013d0ccd568cdfa685b423269f50e766c5183fa1ec154b69ddce",
+    "published_predictions_sha256": "cc9cc0813c26c0711805ede87e860783ee96c63bc5efede314174bb4fe1493c1",
+    "vtb_scope": {
+      "game_id": "1081887",
+      "prediction_time_utc": "2026-11-18T00:00:00+00:00",
+      "archive_finals": 1782,
+      "other_competitions": {
+        "vtb-supercup": 13,
+        "vtb-allstars": 1
+      },
+      "league_finals": 1768,
+      "eligible_finals": 1767,
+      "published": {
+        "home_win": 0.924579903894587,
+        "total": 170.64746147278444,
+        "margin": 21.958801663188808
+      },
+      "operational_replay": {
+        "home_win": 0.9171240385980096,
+        "total": 167.6389475112212,
+        "margin": 20.514942151543522
+      },
+      "registered_scope_replay": {
+        "home_win": 0.924579903894587,
+        "total": 170.64746147278447,
+        "margin": 21.958801663188808
+      }
+    },
+    "eurocup_rest": {
+      "game_id": "U2026_120",
+      "prediction_times_utc": [
+        "2026-11-16T00:00:00+00:00",
+        "2026-11-17T00:00:00+00:00"
+      ],
+      "known_finals_at_both_cutoffs": 1621,
+      "early_replay": {
+        "home_win": 0.6289784460397813,
+        "total": 163.19971829758865,
+        "margin": 6.665070145307355
+      },
+      "fixture_day_replay": {
+        "home_win": 0.6289784460397813,
+        "total": 163.48822104341014,
+        "margin": 6.665070145307355
+      },
+      "published_total": 163.48822104341014,
+      "frozen_minimum_rest_coefficient": 0.28850274582149954
+    }
+  },
+  "packaging": {
+    "commit": "4727a006a2cd05fc6685a2dffa99c55d2838420e",
+    "package_python": ">=3.12",
+    "lock_python": ">=3.12",
+    "resource_bytes": 84606,
+    "baseline_registration_sha256": "7b2ba16c66e7718012a02aaca7ff511ce237ae4249a876cd1d4278e05ded220c",
+    "kit_selects_resource": false,
+    "unselected_package_data": [
+      "src/polymarket_alpha_lab/papersim/fx63_admission_scopes.json"
+    ],
+    "wheel_contains_resource": true,
+    "wheel_requires_python": ">=3.12",
+    "kit_resource_load_error": "FileNotFoundError",
+    "kit_resource_load_exit": 1,
+    "release_checksum_entries": 5,
+    "checksum_file_lists_itself": false,
+    "checksum_file_sha256": "427e527a2e989a4ba77d1c9f1c0fde2826ff74fde6a42f7c15b9c38e4eff628e"
+  },
+  "replay_performance": {
+    "before": [
+      {
+        "cohort": "pro",
+        "seconds": 3.7128,
+        "registered_raw_reads": 146,
+        "unique_raws": 6,
+        "markets": 70,
+        "scenarios": 1,
+        "result_sha256": "3bf7d1c5815c014f37b6358ade54fc9c5b698eb48445df0063f46032b74d4a5f",
+        "input_manifest_sha256": "6ffc7670ca4c441a71aea871319674fdf88a41114e0d7a38a8f543165186188c"
+      },
+      {
+        "cohort": "college-01",
+        "seconds": 1.2615,
+        "registered_raw_reads": 225,
+        "unique_raws": 13,
+        "markets": 212,
+        "scenarios": 0,
+        "result_sha256": "4305dc0015014f287c750c88d7bc37030ebefe5791fae5e89b10220e286a7859",
+        "input_manifest_sha256": "8d3a1a2e241f4aaf45e5d8785672f051ad78cf91c2a1f6c8be9f8222b7ffe117"
+      }
+    ],
+    "after": [
+      {
+        "cohort": "pro",
+        "seconds": 0.2213,
+        "registered_raw_reads": 6,
+        "unique_raws": 6,
+        "markets": 70,
+        "scenarios": 1,
+        "result_sha256": "3bf7d1c5815c014f37b6358ade54fc9c5b698eb48445df0063f46032b74d4a5f",
+        "input_manifest_sha256": "6ffc7670ca4c441a71aea871319674fdf88a41114e0d7a38a8f543165186188c"
+      },
+      {
+        "cohort": "college-01",
+        "seconds": 0.2289,
+        "registered_raw_reads": 13,
+        "unique_raws": 13,
+        "markets": 212,
+        "scenarios": 0,
+        "result_sha256": "4305dc0015014f287c750c88d7bc37030ebefe5791fae5e89b10220e286a7859",
+        "input_manifest_sha256": "8d3a1a2e241f4aaf45e5d8785672f051ad78cf91c2a1f6c8be9f8222b7ffe117"
+      }
+    ]
+  },
+  "installed_notification_baseline": {
+    "source": "4727a006a2cd05fc6685a2dffa99c55d2838420e",
+    "script_count": 7,
+    "verified": true,
+    "suites": {
+      "baseline": {
+        "errors": 0,
+        "exit_code": 0,
+        "failed_tests": [],
+        "failures": 0,
+        "files": [
+          "tools/sports_paper_handoff/delivery_diagnostics/tests/test_delivery_diagnostics.py",
+          "tools/sports_paper_handoff/fixture_predictions/tests/test_ncaa_focus_inputs.py",
+          "tools/sports_paper_handoff/fixture_predictions/tests/test_notification_prediction_hooks.py",
+          "tools/sports_paper_handoff/focus_quote_expiry/tests/test_focus_quote_expiry.py"
+        ],
+        "passed": 71,
+        "skipped": 0,
+        "tests": 71
+      },
+      "candidate": {
+        "errors": 0,
+        "exit_code": 0,
+        "failed_tests": [],
+        "failures": 0,
+        "files": [
+          "tools/sports_paper_handoff/delivery_diagnostics/tests/test_delivery_diagnostics.py",
+          "tools/sports_paper_handoff/fixture_predictions/tests/test_ncaa_focus_inputs.py",
+          "tools/sports_paper_handoff/fixture_predictions/tests/test_notification_prediction_hooks.py",
+          "tools/sports_paper_handoff/focus_quote_expiry/tests/test_transport_margin.py"
+        ],
+        "passed": 66,
+        "skipped": 0,
+        "tests": 66
+      },
+      "historical": {
+        "errors": 0,
+        "exit_code": 0,
+        "failed_tests": [],
+        "failures": 0,
+        "files": [
+          "tools/sports_paper_handoff/fx57/tests/test_basketball_book_evidence.py",
+          "tools/sports_paper_handoff/fx57/tests/test_football_book_evidence.py",
+          "tools/sports_paper_handoff/fx57/tests/test_ledger_coverage.py",
+          "tools/sports_paper_handoff/fx57_deployed/tests/test_wire_archive.py",
+          "tools/sports_paper_handoff/fx57_retained/tests/test_quote_readers.py",
+          "tools/sports_paper_handoff/tests/test_basketball_prices.py",
+          "tools/sports_paper_handoff/tests/test_football_prices.py",
+          "tools/sports_paper_handoff/tests/test_sports_best_ask.py"
+        ],
+        "passed": 26,
+        "skipped": 0,
+        "tests": 26
+      }
+    }
+  },
+  "regression_cases": {
+    "published_fixture_at_cutoff": "tests/test_papersim_fixture_predictions.py::test_published_model_survives_later_scans_in_as_of_and_postgame_reports",
+    "repeated_publications": "tests/test_papersim_fixture_predictions.py::test_as_of_reports_preserve_provider_names_decision_and_repeated_publication_clocks",
+    "basketball_total_expiry": "tests/test_papersim_fixture_predictions.py::test_basketball_contract_expires_at_its_own_clock_in_historical_forecasts",
+    "provider_alias": "tests/test_papersim_prediction_market_reference.py::test_provider_game_id_added_after_first_scan_keeps_registered_market_and_handicap_identity",
+    "settlement_exit_status": "tests/test_sports_paper_settlement.py::test_scheduled_command_propagates_stage_failures_after_printing_all_reports",
+    "bodyless_refusal": "tests/test_sports_history_freeze.py::test_refusal_is_archived_before_restart_without_inventing_a_body",
+    "cross_process_stop": "tests/test_sports_history_freeze.py::test_idle_reader_and_price_fetch_observe_committed_route_marker",
+    "invalid_json_replay": "tests/test_sports_history_freeze.py::test_invalid_json_is_an_archived_gap_until_a_valid_receipt_exists",
+    "neutral_sites": "tests/test_sports_paper_basketball_study.py::test_incumbent_retest_excludes_neutral_targets_and_keeps_their_observed_history",
+    "registered_basketball_parity": "tests/test_sports_paper_basketball_study.py::test_european_parity_probe_reproduces_registered_forecasts_from_published_inputs",
+    "same_price_quantity": "tests/test_handicap_review.py::test_one_share_requires_a_fresh_pair_and_executable_size",
+    "verified_replay_cache": "tests/test_sports_handicap_quotes.py::test_batch_reuses_verified_evidence_and_rechecks_changed_digests"
+  },
+  "field_editable_before_pinned_switch": {
+    "label": "before-pinned-switch",
+    "read_utc": "2026-12-04T08:21:39.288140+00:00",
+    "exit_code": 0,
+    "mode": "existing predictions CLI, read-only, 24 hours",
+    "verified_source": "b45de2c1a6fa05dfa2dbe1bb35a5232064a232a4",
+    "module_sha256": "1d1a212c899454894d5a764071ff627f26d593eade60383d6070cbc60dd6de43",
+    "counts": {
+      "fixtures": 125,
+      "with_decision": 125,
+      "reference": 47,
+      "reference_with_probabilities": 39,
+      "reference_without_probabilities": 8,
+      "reference_market_only": 1,
+      "pending_persistence": 1
+    },
+    "as_of_utc": "2026-12-04T08:21:38.781340+00:00"
+  },
+  "general_platform_review": {
+    "commit": "b45de2c1a6fa05dfa2dbe1bb35a5232064a232a4",
+    "source_modules": 3039,
+    "top_level_modules_including_package_init": 2831,
+    "paper_modules": 193,
+    "managed_postgres_modules": 15,
+    "top_level_name_prefix_count": {
+      "research": 1170,
+      "market": 399,
+      "strategy": 360,
+      "paper": 253,
+      "team": 177,
+      "probability": 97,
+      "candidate": 71,
+      "supabase": 60,
+      "specialist": 35,
+      "action": 20,
+      "operator": 17,
+      "proposal": 16,
+      "phase": 14,
+      "source": 13,
+      "manual": 11,
+      "local": 9,
+      "cost": 9,
+      "forecast": 9,
+      "outcome": 8,
+      "crypto": 7,
+      "autonomous": 6,
+      "domain": 4,
+      "liquidity": 3,
+      "category": 3,
+      "sports": 3,
+      "calibration": 2,
+      "event": 2,
+      "edge": 2,
+      "nav": 2,
+      "post": 2,
+      "public": 2,
+      "exposure": 2,
+      "evidence": 2,
+      "prediction": 2,
+      "analytics": 2,
+      "llm": 2,
+      "commodities": 2,
+      "portfolio": 2,
+      "": 1,
+      "project": 1,
+      "settlement": 1,
+      "positions": 1,
+      "equity": 1,
+      "risk": 1,
+      "information": 1,
+      "politics": 1,
+      "normalize": 1,
+      "performance": 1,
+      "capacity": 1,
+      "cross": 1,
+      "cli": 1,
+      "archive": 1,
+      "json": 1,
+      "replay": 1,
+      "position": 1,
+      "pipeline": 1,
+      "book": 1,
+      "check": 1,
+      "journal": 1,
+      "macro": 1,
+      "api": 1,
+      "input": 1,
+      "scoring": 1,
+      "runner": 1,
+      "rejections": 1,
+      "polymarket": 1,
+      "fee": 1,
+      "concentration": 1,
+      "report": 1
+    },
+    "top_level_exact_stem_named_test_files": 2787,
+    "static_dependency_model": "All explicit Python imports at all AST nesting depths, resolves imported public package names. Edges within source; excludes dynamic imports, executable subprocess and external integrations. Runtime coverage is not inferred.",
+    "modules_in_static_closure_from_legacy_cli": 325,
+    "top_level_in_that_closure": 325,
+    "top_level_in_static_closure_from_all_papersim_modules": 16,
+    "legacy_cli_modules_in_that_papersim_closure": [],
+    "package_export_names": 369,
+    "unique_provider_modules": 76,
+    "export_objects_match_providers": true,
+    "retained_module_aliases": 134,
+    "retained_aliases_resolve": true,
+    "cli_subcommands_in_source_and_help": 77,
+    "all_subcommand_helps_exit_zero": true,
+    "all_subcommands_explicitly_named_in_cli_dispatch": true,
+    "discovery_groups": {
+      "readiness": 3,
+      "strategy-rollups": 4,
+      "manual-review": 3
+    },
+    "all_group_commands_resolve": true,
+    "every_discovery_category_matches_normal_cli": true,
+    "targeted_tests": {
+      "files": 13,
+      "passed": 170,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "deployment_rehearsal": {
+    "target": "b45de2c1a6fa05dfa2dbe1bb35a5232064a232a4",
+    "release_script_sha256": "550a8aef9ff5792ebe6dcdab684fb0c69a255839b7a30df1ea94248dc783c51c",
+    "transaction": [
+      "apply_three_selected",
+      "idempotent_apply",
+      "restore_originals",
+      "idempotent_original",
+      "automatic_restore_on_reload_error",
+      "continue_interrupted_switch",
+      "undo_interrupted_switch",
+      "preserve_unknown_override",
+      "existing_research_readiness_retained"
+    ],
+    "qualification": [
+      "offline_matched",
+      "offline_wrong_identity",
+      "offline_failed_or_incomplete",
+      "offline_wrong_scope",
+      "offline_counts",
+      "offline_junit_mismatch_denied",
+      "native_matched",
+      "native_wrong_identity",
+      "native_failed_or_incomplete",
+      "native_wrong_scope",
+      "native_counts",
+      "native_junit_mismatch_denied"
+    ],
+    "live_file_changes": 0,
+    "host_systemd_commands": 0,
+    "business_calls": 0
+  }
+}
