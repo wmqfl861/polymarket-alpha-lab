@@ -181,3 +181,70 @@ def test_irrelevant_round_and_invalid_league_and_duplicate_market_fixtures(reade
         reader.add("unregistered", [], AS_OF, AS_OF, league="fl1")
     with pytest.raises(ValueError, match="duplicate"):
         cal.calendar_evidence([FIXTURE, copy.copy(FIXTURE)], AS_OF, reader=reader)
+
+
+def direct_round_bundle():
+    source_path = "getmatchdata/pl/2026/14"
+    content = encoded([game()])
+    h = sha256(content).hexdigest()
+    clock = "2026-12-05T10:25:00Z"
+    origin = cal.Anchor("openligadb", "epl", *cal.OPENLIGADB, f"versions/{h}/{source_path}.json",
+                        cal.BASE_PUBLICATIONS[11], round_number=14)
+    linked = {"dataset_id": origin.dataset, "version": origin.version, "manifest_sha256": origin.manifest_sha256,
+              "sha256": h, "bytes": len(content), "path": origin.path, "batch_id": 11, "receipt_id": "registered",
+              "publisher_received_at": "2026-12-02T00:00:00Z", "source_published_at": None,
+              "published_at": origin.center_published_at}
+    body_receipt = {**linked, "dataset": origin.dataset, "center_published_at": origin.center_published_at,
+                    "http_received_at": None}
+    fields = {"source_family": "openligadb", "source_path": source_path, "upstream_revision": None,
+              "request_started_at": "2026-12-05T10:24:00Z", "publisher_received_at": clock, "sha256": h}
+    event_id = "pm861-http-observation-v1:" + sha256(json.dumps(fields, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    event = {**fields, "source_requested_at": fields["request_started_at"], "headers_received_at": clock,
+             "receipt_kind": "producer_direct_http_capture", "method": "GET", "sport": "football",
+             "season": "2026-27", "league": "epl", "source_url": "https://api.openligadb.de/" + source_path,
+             "http_status": 200, "bytes": len(content), "publisher_receipt_id": event_id, "existing_center_member": linked}
+    listing = {"dataset_id": cal.DIRECT_DATASET, "version": "delta-20261205-f00d00000001", "manifest_sha256": "e" * 64,
+               "batch_id": 200, "published_at": "2026-12-05T10:26:00Z"}
+    return origin, body_receipt, cal._records(content, origin), event, listing
+
+
+@pytest.mark.parametrize("broken", [
+    None, "source_host", "http_status", "request_order", "body", "count", "league", "publisher", "missing",
+])
+def test_subsequent_center_version_binds_source_http_and_body_or_blocks_older_version(monkeypatch, broken):
+    from collections import defaultdict
+
+    a, body, index, event, listing = direct_round_bundle()
+    old = (a, {**body, "http_received_at": "2026-12-02T01:00:00Z", "http_event_receipt_id": "previous"}, index)
+    catalog = defaultdict(list)
+    catalog[a.manifest_sha256].append({"dataset_id": a.dataset, "version": a.version, "batch_id": 11,
+                                      "manifest_sha256": a.manifest_sha256, "published_at": a.center_published_at})
+    catalog[listing["manifest_sha256"]].append(listing)
+    changes = {"source_host": {"source_url": "https://example.com/" + event["source_path"]},
+               "http_status": {"http_status": 429}, "request_order": {"headers_received_at": "2026-12-05T11:00:00Z"},
+               "body": {"bytes": event["bytes"] + 1}, "league": {"league": "elc"}}
+    doc = {"format": "pm861-source-observation-delta-v1", "event_schema": "pm861-direct-http-event-v1",
+           "source_family": "openligadb", "publisher": "unknown" if broken == "publisher" else "polymarket861",
+           "delta_events": 2 if broken == "count" else 1, "events": [{**event, **changes.get(broken, {})}]}
+    raw = encoded(doc)
+    file = {"path": "observations/openligadb/calendar-20261205T100000Z.json", "sha256": sha256(raw).hexdigest(), "bytes": len(raw)}
+
+    class Center:
+        def manifest(self, *pin, as_of):
+            assert pin == (cal.DIRECT_DATASET, listing["version"], listing["manifest_sha256"]) and as_of == AS_OF
+            return {"files": [] if broken == "missing" else [file]}
+
+        def read(self, manifest, members, as_of):
+            return {f["path"]: raw for f in members}
+
+    records = defaultdict(list, {("openligadb", "epl"): [(a, body, index), old]})
+    for _ in range(2):
+        cal._direct_events(Center(), listing, records, catalog, AS_OF, {"epl"})
+    series = records[("openligadb", "epl")]
+    result = cal._source_result(FIXTURE, series, cal.instant(AS_OF))
+    if broken:
+        assert result["state"] == "unchecked" and result["receipt"]["version"] == listing["version"]
+    else:
+        assert len(series) == 3 and result["state"] == "fresh"
+        assert result["receipt"]["http_event_receipt_id"] == event["publisher_receipt_id"]
+        assert result["receipt"]["http_evidence_batch_id"] == listing["batch_id"]
