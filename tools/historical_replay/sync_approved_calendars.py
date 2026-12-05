@@ -26,10 +26,10 @@ def fixtures_at(connection, now):
     rows = connection.execute("""
         SELECT id, revision, kickoff, info->>'league' AS league, info->>'home' AS home, info->>'away' AS away
           FROM football_notify.fixture
-         WHERE fixture_state='scheduled' AND first_seen<=%s AND kickoff>%s AND kickoff<=%s
+         WHERE fixture_state='scheduled' AND first_seen<=%s AND last_seen<=%s AND kickoff>%s AND kickoff<=%s
            AND coalesce(info->>'sport','football')='football' AND info->>'league'=ANY(%s)
          ORDER BY id
-        """, (now, now, now + timedelta(hours=72), sorted(COMPETITIONS))).fetchall()
+        """, (now, now, now, now + timedelta(hours=72), sorted(COMPETITIONS))).fetchall()
     return [{**r, "kickoff": _iso(r["kickoff"])} for r in rows if r["home"] and r["away"] and r["home"] != r["away"]]
 
 

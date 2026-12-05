@@ -56,6 +56,7 @@ def test_unverifiable_fresh_claim_cannot_qualify(failure):
     else:
         item["receipt"]["http_received_at"] = (NOW+timedelta(seconds=1)).isoformat()
     body = sync.document_for(FIXTURE, obs, NOW)
+    assert body["sources"]["openligadb"]["state"] == "unchecked"
     assert bound_snapshot(body, FIXTURE, NOW)["sources"]["openligadb"]["state"] == "unchecked"
 
 
@@ -70,6 +71,8 @@ def test_private_postgres_tips_do_not_regress_and_raw_receipts_survive_retries(d
             VALUES (%s,1,%s,'scheduled',%s,true,false,%s,%s)""",
             (FIXTURE["id"], TIP, jsonb(dict(FIXTURE, sport="football")), NOW, NOW))
         assert sync.fixtures_at(connection, NOW) == [FIXTURE]
+        connection.execute("UPDATE football_notify.fixture SET last_seen=%s WHERE id=%s", (later, FIXTURE["id"]))
+        assert sync.fixtures_at(connection, NOW) == []
         with connection.transaction():
             assert sync.publish(connection, FIXTURE, first) == "stored"
             assert sync.publish(connection, FIXTURE, sync.document_for(FIXTURE, observation(NOW), later)) == "same_receipt"
