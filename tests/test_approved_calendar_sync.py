@@ -43,6 +43,26 @@ def test_expiry_uses_original_http_clock_and_leaves_the_immutable_receipt_intact
     assert bound_snapshot(dict(body, home="Other"), FIXTURE, NOW) is None
 
 
+def test_openfootball_snapshot_expires_when_its_branch_observation_expires_first():
+    obs = observation(NOW)
+    item = obs["sources"]["openfootball"] = source(NOW)
+    for receipt in (item["receipt"], item["previous_receipt"]):
+        head = datetime.fromisoformat(receipt["http_received_at"]) - timedelta(minutes=24)
+        receipt.update(upstream_revision_verified_at=head.isoformat(), upstream_revision="a" * 40,
+                       upstream_head_path="observations/branch.json", upstream_head_sha256="b" * 64)
+    body = sync.document_for(FIXTURE, obs, NOW)
+    expiry = NOW + timedelta(minutes=1)
+    assert bound_snapshot(body, FIXTURE, expiry)["sources"]["openfootball"]["valid_until"] == expiry.isoformat()
+    expired = bound_snapshot(body, FIXTURE, expiry + timedelta(seconds=1))["sources"]["openfootball"]
+    assert expired["state"] == "historical" and expired["age_seconds"] == 61
+    assert expired["reasons"] == ["current_revision_evidence_expired"] and "valid_until" not in expired
+    assert body["sources"]["openfootball"]["state"] == "fresh"
+    item["previous_receipt"].pop("upstream_head_sha256")
+    assert sync.document_for(FIXTURE, obs, NOW)["sources"]["openfootball"]["state"] == "unchecked"
+    item["receipt"]["upstream_revision_verified_at"] = (NOW + timedelta(minutes=2)).isoformat()
+    assert sync.document_for(FIXTURE, obs, NOW)["sources"]["openfootball"]["state"] == "unchecked"
+
+
 @pytest.mark.parametrize("failure", ["duplicate_observation", "different_kickoff", "postponed", "future_receipt"])
 def test_unverifiable_fresh_claim_cannot_qualify(failure):
     obs = observation(NOW)

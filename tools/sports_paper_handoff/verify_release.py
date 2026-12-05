@@ -37,8 +37,10 @@ COLLEGE_PATCH = HERE / "league_coverage/ncaa-identity.patch"
 COLLEGE_CONTRACT_PATCH = HERE / "league_coverage/ncaa-contract-coverage.patch"
 CALENDAR_REPORT_PATCH = HERE / "league_coverage/approved-calendar-report.patch"
 CALENDAR_FOCUS_PATCH = HERE / "league_coverage/approved-calendar-focus.patch"
+REPORT_CLOCK_PATCH = HERE / "league_coverage/calendar-report-revision-clock.patch"
+FOCUS_CLOCK_PATCH = HERE / "league_coverage/calendar-focus-revision-clock.patch"
 CALENDAR_SNAPSHOT = REPO / "tools/historical_replay/calendar_snapshot.py"
-CALENDAR_READER_SHA = "30496b13f0c3a09b2989be02a65c9c5663fb51277702e0e46d95005682067111"
+CALENDAR_READER_SHA = "75ce03dedf021bb116ae67538eb0861f8422efafcb8f79b3f8d9f852df887003"
 DAILY = SPORTS / "football_daily.py"
 LOCAL_DELIVERY = SPORTS / "local_weixin_delivery.py"
 FORMAL_BOOK_PATCH = HERE / "league_coverage/formal-paired-books.patch"
@@ -51,7 +53,8 @@ FOCUS_FILES = (FOCUS_COMMON, *(SPORTS / name for name in ("focus_preference.py",
 PINS = {
     DAILY: ("39be679f5461c5da9a62c603591ac0ee677ff00e88e52cc2ff369fcaa6801231",
             "999e741b54d548c4e97031f8a8abf6f61dd0ab24b10d4c4c006935c9b48c6171",
-            "0bf52ca922bf8370259c6ecd825ecfbf86d9cf80c3b2fa8035caa04050662198"),
+            "0bf52ca922bf8370259c6ecd825ecfbf86d9cf80c3b2fa8035caa04050662198",
+            "f5bdcc1be47f0c722743d23df7261440c99c4293ceeea5cf718de7746bc1200f"),
     SPORTS / "local_weixin_delivery.py": ("15cc8838990cb7d3324f1f64e061a239b6c37a45d6e109a1b69b567018d5e049",
                                           "f61e1a5b343a71c10c9be17fa611c7409887849acc3f6c7867a82db1bc2b30cb"),
     SPORTS / "basketball_focus.py": ("cac67d9a32291ac6eadef41058fb4d4820fe66bb5f603cdc4b461cbdbe80a3b0",
@@ -66,7 +69,8 @@ PINS = {
                                   "268a6b4b5238c4dd64964ab5db3f39a853c8d8a1867bf7c931dbccd5415d4f52",
                                   "830f4b3e7e2984f7e9a3f698fcf127aa5dcc44f08dcd156f54df70b32897e14f",
                                   "4d5d8e0e8855268b7b26b3136e132f60e916b7b9ab7671bad7db26ed16f652e9",
-                                  "34543e069e4c68e1580138838d6e470c57328e03ff4db411b9d040cb676c5a7f"),
+                                  "34543e069e4c68e1580138838d6e470c57328e03ff4db411b9d040cb676c5a7f",
+                                  "1cd244b8d1aa432e683838aa9fd4a7016fbedd59132cba7231447596e8608915"),
     SPORTS / "focus_preference.py": ("9398b6dc4d17c410b3b4478b4a3c3adb3d56093e2c87d1a552309cdc608056ef",
                                     "812b8fbfa4a16861196e675f8f1fed5887494fbde9b97d6f5e36ff2ef8ab5856",
                                     "f7c5994b104212eee9c91f97eb8832fdc28d9731a9796eced0e34a2d4abec8db",
@@ -123,11 +127,16 @@ def staged_skills(tmp, skills):
     college_installed = installed[VENUE_READER] in PINS[VENUE_READER][5:]
     college_contracts_installed = installed[VENUE_READER] == PINS[VENUE_READER][-1]
     study_installed = installed[STUDY_READER] in PINS[STUDY_READER][4:]
-    calendar_report = installed[DAILY] == PINS[DAILY][-1]
-    calendar_focus = installed[STUDY_READER] == PINS[STUDY_READER][-1]
+    calendar_report = installed[DAILY] in PINS[DAILY][2:]
+    calendar_focus = installed[STUDY_READER] in PINS[STUDY_READER][5:]
+    report_clock = installed[DAILY] == PINS[DAILY][-1]
+    focus_clock = installed[STUDY_READER] == PINS[STUDY_READER][-1]
     if calendar_focus and not calendar_report:
         raise ValueError("partial recommendation quality installation: calendar reader missing")
-    calendar_changes = ((calendar_report, CALENDAR_REPORT_PATCH), (calendar_focus, CALENDAR_FOCUS_PATCH))
+    if focus_clock and not report_clock:
+        raise ValueError("focus calendar expiry requires the matching report reader")
+    calendar_changes = ((calendar_report, CALENDAR_REPORT_PATCH), (calendar_focus, CALENDAR_FOCUS_PATCH),
+                        (report_clock, REPORT_CLOCK_PATCH), (focus_clock, FOCUS_CLOCK_PATCH))
     versions = {min(PINS[name].index(installed[name]), 3) for name in LEAGUE_FILES}
     if len(versions) != 1:
         raise ValueError("partial recommendation quality installation")
@@ -433,7 +442,8 @@ def main(argv=None):
               "focus_display_patch_sha256": digest(DISPLAY_PATCH), "focus_diagnostics_patch_sha256": digest(DIAGNOSTICS_PATCH),
               "league_patch_sha256": {patch.name: digest(patch)
                                       for patch in (*LEAGUE_PATCHES, VENUE_PATCH, STUDY_PATCH, COLLEGE_PATCH, COLLEGE_CONTRACT_PATCH,
-                                                    FORMAL_BOOK_PATCH, WIRE_PATCH, CALENDAR_REPORT_PATCH, CALENDAR_FOCUS_PATCH)}}
+                                                    FORMAL_BOOK_PATCH, WIRE_PATCH, CALENDAR_REPORT_PATCH, CALENDAR_FOCUS_PATCH,
+                                                    REPORT_CLOCK_PATCH, FOCUS_CLOCK_PATCH)}}
     with TemporaryDirectory(prefix="sports-release-") as directory:
         tmp = Path(directory)
         version, manifest, staged = staged_skills(tmp, skills)

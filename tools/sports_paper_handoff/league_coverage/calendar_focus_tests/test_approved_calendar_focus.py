@@ -21,6 +21,7 @@ def test_existing_focus_inventory_uses_the_approved_calendar_only_for_qualified_
     row["approved_calendar"] = {"sha256": "d"*64}
     view = {"sha256": "d"*64, "sources": {"openligadb": {
         "state": state, "reasons": [] if state == "fresh" else ["expired_source_http_receipt"],
+        "valid_until": (observed + focus.model.MODEL_AGE).isoformat(),
         "receipt": {"sha256": "a"*64, "http_received_at": observed.isoformat(), "batch_id": 3}}}}
     def match(payload, wanted, tick):
         assert payload == row["approved_calendar"] and wanted is row and tick == NOW
@@ -45,6 +46,21 @@ def test_existing_focus_inventory_uses_the_approved_calendar_only_for_qualified_
         assert report["qualified_calendar"]["valid_until"] == focus.feed.utc_iso(observed + focus.model.MODEL_AGE)
     if not has_model:
         assert report["model_input_reason"] == "model_input_not_verified"
+
+
+def test_focus_caps_openfootball_at_verified_branch_expiry(monkeypatch):
+    row = fixture("epl")
+    row["approved_calendar"] = {}
+    expiry = NOW + timedelta(seconds=20)
+    source = {"state": "fresh", "reasons": [], "valid_until": expiry.isoformat(),
+              "receipt": {"http_received_at": NOW.isoformat(), "sha256": "a" * 64, "batch_id": 3}}
+    view = {"sha256": "d" * 64, "sources": {"openfootball": source}}
+    monkeypatch.setattr(football_daily, "_approved_calendar_module",
+                        lambda: SimpleNamespace(bound_snapshot=lambda *_: view))
+    assert focus._approved_calendar(row, NOW)[1]["valid_until"] == focus.feed.utc_iso(expiry)
+    assert focus._approved_calendar(row, expiry + timedelta(microseconds=1))[1] is None
+    source.pop("valid_until")
+    assert focus._approved_calendar(row, NOW)[1] is None
 
 
 def test_changed_calendar_on_price_recheck_excludes_the_candidate(monkeypatch):

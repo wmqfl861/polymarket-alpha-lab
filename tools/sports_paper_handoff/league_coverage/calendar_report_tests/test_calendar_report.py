@@ -101,6 +101,7 @@ def test_independent_calendar_current_while_primary_paused_and_team_inputs_missi
     output, db = display(monkeypatch, [market, historical], docs, OBSERVED)
     extra = [e["approved_calendar"] for e in output["fixtures"]]
     assert db.batches == db.season_reads == 1
+    assert all(supplement["assessment"] == "verified_calendar_model_inputs_missing" for supplement in extra)
     assert extra[0]["state"] == "fresh" and extra[0]["primary"]["status"] == "paused" and extra[0]["primary"]["http_status"] == 401
     assert extra[0]["model_inputs"] == {"state": "current_team_model_unavailable", "basis": "market_reference",
                                         "reason": "team_model_missing", "archive_reason_code": "archive_intervening_fixture",

@@ -37,12 +37,29 @@ def _http_clock(receipt, cutoff, *, openligadb_native_prior=False):
     return received
 
 
+def _revision_clock(receipt):
+    """Bind a retained OpenFootball branch observation to the later immutable body request."""
+    verified = _time(receipt.get("upstream_revision_verified_at"))
+    requested = _time(receipt.get("http_requested_at"))
+    received = _time(receipt.get("http_received_at"))
+    if (verified and requested and received and verified <= requested <= received
+            and received - verified <= MODEL_AGE
+            and isinstance(receipt.get("upstream_revision"), str)
+            and re.fullmatch(r"[a-f0-9]{40}", receipt["upstream_revision"])
+            and isinstance(receipt.get("upstream_head_path"), str) and receipt["upstream_head_path"]
+            and isinstance(receipt.get("upstream_head_sha256"), str)
+            and SHA256.fullmatch(receipt["upstream_head_sha256"])):
+        return verified
+    return None
+
+
 def _at_read(name, source, evaluated, now, kickoff):
     """Freshness may expire between the scheduled sync and the final recommendation check."""
     state = source.get("state")
     if state not in {"fresh", "historical", "unchecked"} or not isinstance(source.get("reasons"), list):
         return {"state": "unchecked", "reasons": ["invalid_source_assessment"]}
     result = dict(source)
+    result.pop("valid_until", None)
     clock = _http_clock(source.get("receipt"), evaluated)
     if clock:
         result["age_seconds"] = (now - clock).total_seconds()
@@ -58,6 +75,17 @@ def _at_read(name, source, evaluated, now, kickoff):
         result.update(state="historical", freshness="expired", reasons=["expired_source_http_receipt"])
     elif now >= kickoff:
         result.update(state="historical", reasons=["kickoff_reached"])
+    else:
+        expires = min(kickoff, clock + MODEL_AGE)
+        if name == "openfootball":
+            head = _revision_clock(source["receipt"])
+            if not head or not _revision_clock(source["previous_receipt"]):
+                return {**result, "state": "unchecked", "reasons": ["missing_current_revision_evidence"]}
+            if now - head > MODEL_AGE:
+                return {**result, "state": "historical", "freshness": "expired",
+                        "reasons": ["current_revision_evidence_expired"]}
+            expires = min(expires, head + MODEL_AGE)
+        result["valid_until"] = expires.isoformat()
     return result
 
 
@@ -190,6 +218,9 @@ def append_calendar_report(connection, report, now):
             states = {source["state"] for source in sources.values()}
             supplement.update(state=next((s for s in ("fresh", "historical") if s in states), "unchecked"),
                               sources=sources, snapshot_sha256=accepted["sha256"], evaluated_at=accepted["evaluated_at"])
+            if (primary["status"] == "paused" and supplement["state"] == "fresh"
+                    and supplement["model_inputs"]["state"] != "current_team_model"):
+                supplement["assessment"] = "verified_calendar_model_inputs_missing"
         supplements[key] = supplement
     displayed = []
     for entry in report["fixtures"]:

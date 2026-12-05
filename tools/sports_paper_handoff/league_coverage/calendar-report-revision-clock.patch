@@ -1,0 +1,11 @@
+--- a/scripts/football_daily.py
++++ b/scripts/football_daily.py
+@@ -529,7 +529,7 @@
+     from types import ModuleType
+     from polymarket_alpha_lab.papersim import fixture_predictions
+
+-    fingerprint = "30496b13f0c3a09b2989be02a65c9c5663fb51277702e0e46d95005682067111"
++    fingerprint = "75ce03dedf021bb116ae67538eb0861f8422efafcb8f79b3f8d9f852df887003"
+     field = Path.home() / ".local/share/polymarket-alpha-lab/calendar-evidence" / fingerprint / "calendar_snapshot.py"
+     source = Path(fixture_predictions.__file__).resolve().parents[3] / "tools/historical_replay/calendar_snapshot.py"
+     for path in (field, source):

@@ -1,0 +1,21 @@
+--- a/scripts/football_focus.py
++++ b/scripts/football_focus.py
+@@ -162,13 +162,14 @@
+         receipt = source.get("receipt") or {}
+         sources[name] = {"state": source["state"], "reasons": source["reasons"], "kickoff": source.get("kickoff_utc"),
+                          **{k: receipt.get(k) for k in ("sha256", "http_received_at", "batch_id")}}
+-        if source["state"] == "fresh":
+-            fresh.append((feed.stamp(receipt["http_received_at"]), name))
++        valid_until = feed.stamp(source.get("valid_until"))
++        if source["state"] == "fresh" and valid_until is not None and now <= valid_until:
++            fresh.append((valid_until, name))
+     if not fresh:
+         return sources, None
+-    observed, name = max(fresh)
++    valid_until, name = max(fresh)
+     return sources, {"source": name, "snapshot_sha256": view["sha256"], "body_sha256": sources[name]["sha256"],
+-                     "valid_until": feed.utc_iso(observed + model.MODEL_AGE)}
++                     "valid_until": feed.utc_iso(valid_until)}
+
+
+ def _inventory(connection, now, end, active):
