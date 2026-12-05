@@ -428,7 +428,10 @@ def schedule(skills, *, field=False, focus_field=False, scan_readback=None):
     result["basketball-scan_runs_verified_script"] = bool(binding)
     if field:
         result["basketball_scan_runs_tested_source"] = binding.get("source_matches_tested_commit", False)
-        result["formal_basketball_reader_installed"] = digest(skills / MARKET_ENTRY) == PINS[MARKET_ENTRY][-1]
+        reader = skills / MARKET_ENTRY
+        result["formal_basketball_reader_installed"] = (
+            reader.is_file() and digest(reader) == PINS[MARKET_ENTRY][-1]
+        )
     if focus_field:
         result["scheduled_focus_uses_verified_candidate"] = bool(binding.get("focus_route_verified")
                                                                  and binding.get("installed_focus_candidate"))

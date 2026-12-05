@@ -275,10 +275,10 @@ def _decision(row, forecast, review, official, now):
         if not forecast["probabilities"]:
             reason = forecast.get("reason_code") or forecast.get("reason")
         reason = reason or "research_only"
-    elif row["info"].get("sport", "football") == "football" and not row["info"].get("fixture_id"):
-        reason = "independent_fixture_missing"
     elif not forecast["probabilities"]:
         reason = forecast.get("reason_code") or forecast["reason"]
+    elif row["info"].get("sport", "football") == "football" and not row["info"].get("fixture_id"):
+        reason = "independent_fixture_missing"
     elif forecast["basis"] == "market_reference":
         reason = "market_reference_only"
     elif row["info"].get("league") in {"cbb", "cwbb"} or row["info"].get("model_status") == "research_only":

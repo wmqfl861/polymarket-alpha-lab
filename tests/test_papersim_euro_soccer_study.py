@@ -133,6 +133,40 @@ def test_command_masks_connection_details(monkeypatch, capsys):
     assert capsys.readouterr().err == "euro-soccer failed (RuntimeError)\n"
 
 
+def test_recorded_calendar_pause_is_reported_without_failing_timer(monkeypatch, capsys, tmp_path):
+    from contextlib import contextmanager
+
+    class Connection:
+        def close(self):
+            pass
+
+    class ScanStore:
+        def __init__(self, connection):
+            pass
+
+        @contextmanager
+        def scan_lock(self):
+            yield True
+
+    pause = {"category": "http_refused", "http_status": 401,
+             "failed_utc": "2026-12-05T06:42:22+00:00"}
+    monkeypatch.setattr(study, "connect_managed", lambda root: Connection())
+    monkeypatch.setattr(study, "StudyStore", ScanStore)
+    monkeypatch.setattr(study.sources, "LEAGUES", ("epl", "lal"))
+    monkeypatch.setattr(study, "_scan_managed_league", lambda root, league: {
+        "league": league, "calendar_failure": pause,
+        "gaps": ["current_calendar_unavailable", "fixed_window_source_unavailable"],
+    })
+
+    result = study._command("scan", tmp_path)
+
+    assert result == 0
+    report = __import__("json").loads(capsys.readouterr().out)
+    assert [row["league"] for row in report["leagues"]] == ["epl", "lal"]
+    assert all(row["calendar_failure"] == pause for row in report["leagues"])
+    assert all("current_calendar_unavailable" in row["gaps"] for row in report["leagues"])
+
+
 @pytest.mark.parametrize("minutes,slot", [(2881, None), (2880, "preview"), (31, "preview"), (30, "forward"),
                                          (21, "forward"), (20, None), (4, None), (3, "closing"),
                                          (1, "closing"), (0, None), (-1, None)])

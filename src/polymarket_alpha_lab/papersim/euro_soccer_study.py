@@ -231,7 +231,12 @@ def _command(action, repo_root, *, pause_id=None, basis=None):
                 reports = [job.result() for job in jobs]
     print(json.dumps({"model_version": MODEL_VERSION, "leagues": reports, "research_only": True,
                       "amount_cny": 0}, ensure_ascii=False, sort_keys=True))
-    return int(any("current_calendar_unavailable" in r["gaps"] for r in reports))
+    # A recorded upstream pause is an expected, visible degraded state. The
+    # per-league report carries the failure and affected window. Returning a
+    # non-zero code here incorrectly marks the whole timer failed and skips
+    # its ordinary post-scan work. Unexpected exceptions still fail closed in
+    # ``command`` above.
+    return 0
 
 
 def command(action, repo_root, **options):

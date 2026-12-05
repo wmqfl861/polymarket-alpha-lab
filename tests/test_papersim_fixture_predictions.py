@@ -91,6 +91,8 @@ def test_recommendation_uses_the_official_assessment_and_cannot_be_inferred_from
     row = fixture()
     forecast = {"probabilities": {"home": 0.8}, "basis": "team_model"}
     assert coverage._decision(row, forecast, None, None, NOW)["reason"] == "independent_fixture_missing"
+    missing_model = {"probabilities": {}, "basis": "unavailable", "reason": "team_model_inputs_missing"}
+    assert coverage._decision(row, missing_model, None, None, NOW)["reason"] == "team_model_inputs_missing"
     checked = {"reason": "thresholds_unmet", "outcome": "below_gate", "stage": "t30",
                "coverage": "evaluated", "reviewed": NOW}
     assert coverage._decision(row, forecast, checked, None, NOW)["reason"] == "thresholds_unmet"

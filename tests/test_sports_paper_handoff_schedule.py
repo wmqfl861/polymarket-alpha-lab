@@ -32,6 +32,7 @@ def test_code_preparation_and_field_activation_check_different_facts(tmp_path, m
     activated = verify_release.schedule(tmp_path, field=True)
     assert activated["basketball-scan_runs_verified_script"]
     assert not activated["basketball_scan_runs_tested_source"]
+    assert not activated["formal_basketball_reader_installed"]
 
 
 def test_scan_rejects_direct_invocation_and_unregistered_wrapper_bytes(tmp_path, monkeypatch):
