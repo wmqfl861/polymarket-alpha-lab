@@ -1,0 +1,111 @@
+--- a/scripts/basketball_focus.py
++++ b/scripts/basketball_focus.py
+@@ -373,32 +373,49 @@
+     return probability is not None and 0 < probability < 1
+
+
+-def _college_market(row, clock, deadline, issues=None):
++def _college_market(row, clock, deadline, issues=None, diagnostic=None):
++    def reject(reason):
++        if diagnostic is not None:
++            diagnostic["reason"] = reason
++        return None
++
+     info = row["info"]
+     slug = info.get("base_slug")
+     event_id = feed.numeric_id(info.get("root_event_id"))
+     if not event_id or not isinstance(slug, str) or not feed._SLUG.fullmatch(slug):
+         if issues is not None:
+             issues.add("fixture_market_identity_missing")
+-        return None
++        return reject("fixture_market_identity_missing")
+     source = f"{basketball.GAMMA}/markets/slug/{slug}"
+     raw, observed = basketball._get_safe(source, deadline, clock)
+     if not isinstance(raw, dict) or observed is None or observed >= row["kickoff"]:
+         if issues is not None:
+             issues.add("direct_market_metadata_unavailable")
+-        return None
++        if observed is None:
++            return reject("direct_market_lookup_failed")
++        if observed >= row["kickoff"]:
++            return reject("direct_market_response_after_cutoff")
++        if raw is None or raw == []:
++            return reject("direct_winner_market_absent_from_response")
++        return reject("direct_market_response_unverified")
++    if not raw:
++        return reject("direct_winner_market_absent_from_response")
+     exact = [event for event in feed.rows(raw.get("events"))
+              if feed.numeric_id(event.get("id")) == event_id and event.get("slug") == slug]
+     if len(exact) != 1:
+-        return None
++        return reject("direct_market_event_binding_unverified")
+     event = exact[0]
+     if (feed.stamp(event.get("startTime")) != row["kickoff"] or feed._gamma_state(event) != "scheduled"
+             or event.get("closed") is not False or event.get("active") is not True or event.get("archived") is True
+             or (info.get("game_id") and feed.numeric_id(event.get("gameId")) != info["game_id"])):
+-        return None
++        return reject("direct_market_event_identity_or_status_unverified")
+     contract = basketball._contract(info, raw, event_id, slug)
+-    if contract is None or contract.kind != "match_winner" or contract.scope != basketball.EXPLICIT_OT:
+-        return None
++    if contract is None:
++        return reject("winner_contract_unverified")
++    if contract.kind != "match_winner":
++        return reject("market_not_match_winner")
++    if contract.scope != basketball.EXPLICIT_OT:
++        return reject("winner_overtime_rule_unverified")
+     return contract
+
+
+@@ -545,6 +562,7 @@
+     rows = _fixtures(connection, now, min(end, now + timedelta(hours=24)), book_diagnostics)
+     coverage = (book_diagnostics or {}).get("league_coverage", {})
+     issues = {row["id"]: set() for row in rows}
++    college_checks = {row["id"]: {} for row in rows if "official_id" in row}
+
+     def report_issues():
+         if not coverage:
+@@ -560,6 +578,8 @@
+     input_counts = Counter(row["info"]["league"] for row in rows)
+     for code, stat in coverage.items():
+         stat["selected_for_cycle"] = input_counts[code]
++        if code in college.LEAGUES:
++            stat["winner_contracts"] = {"checked": 0, "verified": 0, "unavailable": 0, "unavailable_reasons": {}}
+         stat["model_inputs"] = (input_counts[code] + stat.get("awaiting_next_cycle", 0)
+                                 + stat.get("beyond_capacity_before_next_tick", 0))
+         if code in LEAGUES and stat["fresh"] > stat["model_inputs"]:
+@@ -585,7 +605,8 @@
+                 if _college_fixture(row, slates):
+                     slate = slates[(row["info"]["league"], college.season_day(row["kickoff"]))]
+                     row = row | {"source_url": slate[row["official_id"]][1]["url"]}
+-                    work.append((row, None, pool.submit(_college_market, row, clock, deadline, issues[row["id"]])))
++                    work.append((row, None, pool.submit(_college_market, row, clock, deadline,
++                                                       issues[row["id"]], college_checks[row["id"]])))
+             elif (verified := model_requests[row["id"]].result()) is not None:
+                 pair, context = verified
+                 if row["info"]["league"] in EURO_FOCUS:
+@@ -607,7 +628,23 @@
+         _ncaa_counts("independently_matched", (row for row, pair, job in work if pair is None))
+         selected = []
+         for row, pair, job in work:
+-            contracts = job.result()
++            try:
++                contracts = job.result()
++            except (AttributeError, IndexError, KeyError, OSError, TypeError, ValueError):
++                if pair is not None:
++                    raise
++                college_checks[row["id"]]["reason"] = "direct_market_response_unverified"
++                contracts = None
++            if pair is None and row["info"]["league"] in coverage:
++                checked = coverage[row["info"]["league"]]["winner_contracts"]
++                checked["checked"] += 1
++                if contracts:
++                    checked["verified"] += 1
++                else:
++                    checked["unavailable"] += 1
++                    reason = college_checks[row["id"]].get("reason", "winner_contract_unavailable")
++                    rejected = checked["unavailable_reasons"]
++                    rejected[reason] = rejected.get(reason, 0) + 1
+             if contracts:
+                 selected.extend((row, pair, market) for market in (contracts if pair else (contracts,)))
+         _ncaa_counts("verified_contract", (row for row, pair, market in selected if pair is None))

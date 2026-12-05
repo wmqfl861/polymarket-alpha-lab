@@ -34,6 +34,7 @@ VENUE_READER = SPORTS / "basketball_focus.py"
 STUDY_PATCH = HERE / "league_coverage/european-football-research.patch"
 STUDY_READER = SPORTS / "football_focus.py"
 COLLEGE_PATCH = HERE / "league_coverage/ncaa-identity.patch"
+COLLEGE_CONTRACT_PATCH = HERE / "league_coverage/ncaa-contract-coverage.patch"
 FORMAL_BOOK_PATCH = HERE / "league_coverage/formal-paired-books.patch"
 WIRE_PATCH = HERE / "league_coverage/formal-wire-members.patch"
 FOCUS_COMMON = SPORTS / "football_feed.py"
@@ -51,7 +52,8 @@ PINS = {
                                     "c1a64efff46ab5f2a708547012c3635b778b612e0680b1bb435a6400e1b5368e",
                                     "700e2f17fd9637034d746e22f4fcb654adaa96ac3304b058b7053f7a6044c7e3",
                                     "b5e5d44c7a6cef749ef08887f47e3a799c7b9d657733b82460f554b2882728cd",
-                                    "908c74935e64373c989b0a178473856b4256909e6d5bd89ff1e49b377ce1baa8"),
+                                    "908c74935e64373c989b0a178473856b4256909e6d5bd89ff1e49b377ce1baa8",
+                                    "2e4798e8ae294498d44e09bb55dcd6c95d8487127b53662a232cd2e5204364e9"),
     SPORTS / "football_focus.py": ("49cfe846ddb5a339e27ebee39d367f882d9ad1b50e94be4d742c470bd983ace1",
                                   "893320fb67483e1b87f3029bce3e3ddce8c3108c5056d09a2c3fc69b0050bcc2",
                                   "268a6b4b5238c4dd64964ab5db3f39a853c8d8a1867bf7c931dbccd5415d4f52",
@@ -83,8 +85,10 @@ BASELINE = ("fixture_predictions/tests", "focus_quote_expiry/tests/test_focus_qu
 CANDIDATE_COMMON = ("fixture_predictions/tests", "focus_quote_expiry/tests/test_transport_margin.py",
                     "delivery_diagnostics/tests", "market_discovery/tests", "recommendation_quality/tests",
                     "league_coverage/tests")
-CANDIDATE = (*CANDIDATE_COMMON, "league_coverage/wire_tests")
+CANDIDATE = (*CANDIDATE_COMMON, "league_coverage/wire_tests", "league_coverage/ncaa_contract_tests")
 FORMAL_7411 = (*CANDIDATE_COMMON, "league_coverage/formal_tests")
+# The archived suite must keep the exact reader revisions released with its pricing code.
+FORMAL_7411_REVISIONS = {MARKET_ENTRY: 2, FOCUS_COMMON: 1, PREFERENCE: 2, VENUE_READER: 5}
 
 
 def digest(path):
@@ -106,7 +110,8 @@ def staged_skills(tmp, skills):
     formal_books_installed = installed[MARKET_ENTRY] in PINS[MARKET_ENTRY][2:]
     wire_installed = {name: installed[name] == PINS[name][-1] for name in WIRE_FILES}
     venue_installed = installed[VENUE_READER] in PINS[VENUE_READER][4:]
-    college_installed = installed[VENUE_READER] == PINS[VENUE_READER][-1]
+    college_installed = installed[VENUE_READER] in PINS[VENUE_READER][5:]
+    college_contracts_installed = installed[VENUE_READER] == PINS[VENUE_READER][-1]
     study_installed = installed[STUDY_READER] == PINS[STUDY_READER][-1]
     versions = {min(PINS[name].index(installed[name]), 3) for name in LEAGUE_FILES}
     if len(versions) != 1:
@@ -134,6 +139,9 @@ def staged_skills(tmp, skills):
         (stage / SENDER).mkdir(parents=True)
         for name in PINS:
             shutil.copyfile(skills / name, stage / name)
+        if college_contracts_installed and label in {"baseline", "formal_7411"}:
+            subprocess.run(["git", "apply", "--no-index", "--whitespace=nowarn", "--reverse", COLLEGE_CONTRACT_PATCH],
+                           cwd=stage / SPORTS.parent, check=True, capture_output=True)
         def wire_transition(name, target):
             if wire_installed[name] != target:
                 target_file = name.relative_to(SPORTS.parent).as_posix()
@@ -151,13 +159,16 @@ def staged_skills(tmp, skills):
                 subprocess.run([*cmd, *([] if candidate else ["--reverse"]), patch], cwd=stage / subdir,
                                check=True, capture_output=True)
         if label in {"candidate", "focus"}:
+            if not college_contracts_installed:
+                subprocess.run(["git", "apply", "--no-index", "--whitespace=nowarn", COLLEGE_CONTRACT_PATCH],
+                               cwd=stage / SPORTS.parent, check=True, capture_output=True)
             for name in WIRE_FILES:
                 if label == "candidate" or name in FOCUS_FILES:
                     wire_transition(name, True)
         for name, hashes in PINS.items():
             target = hashes[-1] if candidate else hashes[0]
-            if label == "formal_7411" and name in WIRE_FILES:
-                target = hashes[-2]
+            if label == "formal_7411" and name in FORMAL_7411_REVISIONS:
+                target = hashes[FORMAL_7411_REVISIONS[name]]
             if label == "focus" and name not in FOCUS_FILES:
                 target = installed[name]
             if digest(stage / name) != target:
@@ -190,6 +201,8 @@ def staged_skills(tmp, skills):
         version += "+european-studies"
     if college_installed:
         version += "+college-identity"
+    if college_contracts_installed:
+        version += "+college-contract-coverage"
     if formal_books_installed:
         version += "+formal-paired-books"
     if wire_focus and not wire_installed[MARKET_ENTRY]:
@@ -237,6 +250,7 @@ def candidate_groups(staged, skills, tmp, pg, reference):
         scripts = staged[name] / SPORTS
         group = test_group(directories, [scripts, skills / SPORTS], staged[name], tmp, pg)
         group["pricing_script_sha256"] = {str(k): digest(staged[name] / k) for k in WIRE_FILES}
+        group["basketball_focus_sha256"] = digest(staged[name] / VENUE_READER)
         by_version[name] = group
     groups = list(by_version.values())
     totals = {key: sum(group.get(key, 0) for group in groups)
@@ -383,7 +397,7 @@ def main(argv=None):
               "market_patch_sha256": digest(MARKET_PATCH), "paired_patch_sha256": digest(PAIRED_PATCH),
               "focus_display_patch_sha256": digest(DISPLAY_PATCH), "focus_diagnostics_patch_sha256": digest(DIAGNOSTICS_PATCH),
               "league_patch_sha256": {patch.name: digest(patch)
-                                      for patch in (*LEAGUE_PATCHES, VENUE_PATCH, STUDY_PATCH, COLLEGE_PATCH,
+                                      for patch in (*LEAGUE_PATCHES, VENUE_PATCH, STUDY_PATCH, COLLEGE_PATCH, COLLEGE_CONTRACT_PATCH,
                                                     FORMAL_BOOK_PATCH, WIRE_PATCH)}}
     with TemporaryDirectory(prefix="sports-release-") as directory:
         tmp = Path(directory)
@@ -394,7 +408,8 @@ def main(argv=None):
         for file in corrected.iterdir():
             shutil.copyfile(file, reference / file.name)
         groups = {"historical": test_group(ARCHIVED, [reference], staged["baseline"], tmp, pg)}
-        for name, suite in (("baseline", BASELINE), ("focus", ("recommendation_quality/tests", "league_coverage/tests"))):
+        for name, suite in (("baseline", BASELINE), ("focus", ("recommendation_quality/tests", "league_coverage/tests",
+                                                               "league_coverage/ncaa_contract_tests"))):
             groups[name] = test_group(suite, [staged[name] / SPORTS, skills / SPORTS], staged[name], tmp, pg)
         groups["candidate"] = candidate_groups(staged, skills, tmp, pg, reference)
         covered = {file for group in groups.values() for file in group["files"]}

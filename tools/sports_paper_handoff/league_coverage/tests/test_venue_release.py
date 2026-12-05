@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+from shutil import copytree
 import subprocess
 
 from tools.sports_paper_handoff import verify_release as release
@@ -9,7 +10,8 @@ def test_withdrawn_coverage_installation_upgrades_and_rolls_back_without_mixing_
     skills = Path(os.environ.get("SPORTS_HANDOFF_TEST_SKILLS", Path.home() / ".codex/skills"))
     _, _, stages = release.staged_skills(tmp_path / "initial", skills)
     withdrawn = stages["candidate"]
-    for patch in (release.WIRE_PATCH, release.COLLEGE_PATCH, release.STUDY_PATCH, release.VENUE_PATCH):
+    for patch in (release.COLLEGE_CONTRACT_PATCH, release.WIRE_PATCH, release.COLLEGE_PATCH,
+                  release.STUDY_PATCH, release.VENUE_PATCH):
         subprocess.run(["git", "apply", "--no-index", "--whitespace=nowarn", "--reverse", patch],
                        cwd=withdrawn / release.SPORTS.parent, check=True, capture_output=True)
     label, _, rebuilt = release.staged_skills(tmp_path / "rebuilt", withdrawn)
@@ -25,20 +27,28 @@ def test_production_baed_and_withdrawn_7411_upgrade_and_rollback_to_exact_bytes(
     _, _, stages = release.staged_skills(tmp_path / "reference", skills)
     market = release.MARKET_ENTRY
     old = stages["formal_7411"]
+    assert release.digest(old / release.VENUE_READER) == release.PINS[release.VENUE_READER][5]
     for name in release.WIRE_FILES:
         assert release.digest(old / name) == release.PINS[name][-2]
-    for label in ("formal_7411", "candidate", "baed"):
+    previous = copytree(stages["candidate"], tmp_path / "previous_wire_release")
+    subprocess.run(["git", "apply", "--no-index", "--reverse", release.COLLEGE_CONTRACT_PATCH],
+                   cwd=previous / release.SPORTS.parent, check=True, capture_output=True)
+    for label, incoming in (("formal_7411", old), ("before_contract_coverage", previous),
+                            ("candidate", stages["candidate"]), ("baed", old)):
         if label == "baed":
             for patch in (release.FORMAL_BOOK_PATCH, release.STUDY_PATCH, release.COLLEGE_PATCH):
                 subprocess.run(["git", "apply", "--no-index", "--reverse", patch], cwd=old / release.SPORTS.parent,
                                check=True, capture_output=True)
             assert release.digest(old / market) == release.PINS[market][1]
-        incoming = old if label == "baed" else stages[label]
         version, _, rebuilt = release.staged_skills(tmp_path / label, incoming)
         if label == "candidate":
             assert version == "candidate"
+        elif label == "before_contract_coverage":
+            assert "formal-wire-members" in version and "college-contract-coverage" not in version
+            assert release.digest(incoming / release.VENUE_READER) == release.PINS[release.VENUE_READER][5]
         else:
             assert version != "candidate" and "formal-wire-members" not in version
+        assert release.digest(rebuilt["formal_7411"] / release.VENUE_READER) == release.PINS[release.VENUE_READER][5]
         for name, pins in release.PINS.items():
             assert release.digest(rebuilt["baseline"] / name) == pins[0]
             assert release.digest(rebuilt["candidate"] / name) == pins[-1]
