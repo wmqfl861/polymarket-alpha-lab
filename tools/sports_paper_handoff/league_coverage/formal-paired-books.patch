@@ -1,0 +1,102 @@
+--- a/scripts/basketball_feed.py
++++ b/scripts/basketball_feed.py
+@@ -19,6 +19,7 @@
+
+ import basketball_bbl as bbl
+ import basketball_models as models
++import focus_preference
+ import football_feed as common
+ import sports_paper_pricing as paper_pricing
+ from football_feed import clean_label, document_digest, number, numeric_id, record, rows, stamp, utc_iso
+@@ -1458,19 +1459,26 @@
+                          or (market.kind == "total" and info["league"] in {"bkbbl", "bkeurocup", "nba"})
+                          or (market.kind == "match_winner" and info["league"] == "nba"))][:24]
+     with ThreadPoolExecutor(max_workers=10) as pool:
+-        book_task = pool.submit(_books, kept, clock, deadline)
++        if paper_review:
++            book_task = pool.submit(focus_preference.read_paired_books, kept, clock, deadline, 60)
++        else:
++            book_task = pool.submit(_books, kept, clock, deadline)
+         direct = {market.id: pool.submit(_market_direct, market.id, clock, deadline) for market in reference_markets}
+         response = book_task.result()
+         direct = {key: task.result() for key, task in direct.items()}
+     current = clock()
+     if current >= effective_tip:
+         return _skip("at_or_after_kickoff")
+-    parsed = {option.token_id: _parsed_book(market, option, response.get(option.token_id, (None, None)))
+-              for market in kept for option in market.options}
+     discovered = {numeric_id(item["market_id"]): item for item in rows(info.get("basketball_contracts"))
+                   if _fresh_managed_contract(info, item, current)} if info["league"] in MANAGED_EURO_TOTALS else {}
+     signals, observations, candidates = [], [], []
++    found_book = False
+     for market in kept:
++        books = response.get(market.condition_id, {}) if paper_review else response
++        pair_verified = not paper_review or focus_preference.retained_pair(market, books)
++        parsed = {opt.token_id: _parsed_book(market, opt, books.get(opt.token_id, (None, None)))
++                  for opt in market.options} if pair_verified else {}
++        found_book = found_book or any(book is not None for book in parsed.values())
+         market_model = model
+         scope = _scope(info["league"], market.kind, market.line, market.team_side, model["model_version"]) if model else None
+         if comparison_model and paper_time:
+@@ -1478,6 +1486,10 @@
+             if ratings_scope in scopes:
+                 market_model, scope = comparison_model, ratings_scope
+         implied = _two_side_price(market, parsed)
++        if paper_review and implied and any(not book["displayed_book"]
++                or not book["at"] <= book["received"] <= current or current - book["at"] > common.BOOK_AGE
++                or book["received"] >= effective_tip for book in parsed.values()):
++            implied = {}
+         comparison = direct.get(market.id)
+         directly_verified = False
+         if comparison:
+@@ -1505,6 +1517,8 @@
+                 reasons.append("outside_paper_window")
+             if not implied:
+                 reasons.append("two_sided_price_unavailable")
++            if not pair_verified:
++                reasons.append("same_batch_pair_unverified")
+             if book is None:
+                 reasons.append("book_unavailable")
+             screened = (_candidate(info, market, option, book, market_model, news, current, cutoff, market.raw,
+@@ -1519,6 +1533,8 @@
+                 reasons.append("direct_contract_unverified")
+             observation = _observation(working, market, option, book, market_model, prediction, implied,
+                                        comparison[0] if directly_verified else market.raw, reasons, paper=paper_review)
++            if paper_review and implied:
++                observation.update(focus_preference.midpoint_evidence(parsed, option.token_id, implied[option.token_id]))
+             observation["direct_contract_verified"] = directly_verified
+             shadow = models.quote(comparison_model, market.kind, market.line, option.side) if comparison_model else None
+             if shadow is not None and market_model is not comparison_model:
+@@ -1532,12 +1548,13 @@
+             observations.append(observation)
+             if (paper_time and implied and scope in scopes and discovery_terms_verified and market.scope == EXPLICIT_OT and screened
+                     and screened[0].decision.passed and current < screened[3]):
+-                candidates.append((market, option, book, implied, market_model))
++                candidates.append((market, option, parsed, implied, market_model))
+     if candidates:
+         unique = {market.id: market for market, _, _, _, _ in candidates if market.id not in direct}
+         with ThreadPoolExecutor(max_workers=8) as pool:
+             direct.update(dict(zip(unique, pool.map(lambda key: _market_direct(key, clock, deadline), unique))))
+-        for market, option, book, implied, market_model in candidates:
++        for market, option, parsed, implied, market_model in candidates:
++            book = parsed[option.token_id]
+             raw, _ = direct[market.id]
+             verified = _contract(working, raw, market.event_id, market.event_slug)
+             if verified is None or verified.terms != market.terms:
+@@ -1549,6 +1566,7 @@
+             if not gate.decision.passed or clock() >= expiry:
+                 continue
+             signal = _observation(working, market, option, book, market_model, prediction, implied, raw, [], paper=True)
++            signal.update(focus_preference.midpoint_evidence(parsed, option.token_id, implied[option.token_id]))
+             signal.update({"price": gate.entry_price, "valid_until": utc_iso(expiry), "net_edge": gate.exec_edge,
+                            "conservative_probability": min(prediction["qs_variants"]),
+                            "direct_contract_verified": True,
+@@ -1572,7 +1590,7 @@
+             reason = "opening_pending" if now < opening else "late_review"
+         elif news and not news.concordant:
+             reason = news.blockers[0]
+-        elif all(book is None for book in parsed.values()):
++        elif not found_book:
+             reason = "books_unavailable"
+         else:
+             reason = "thresholds_unmet"

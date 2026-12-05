@@ -34,6 +34,7 @@ VENUE_READER = SPORTS / "basketball_focus.py"
 STUDY_PATCH = HERE / "league_coverage/european-football-research.patch"
 STUDY_READER = SPORTS / "football_focus.py"
 COLLEGE_PATCH = HERE / "league_coverage/ncaa-identity.patch"
+FORMAL_BOOK_PATCH = HERE / "league_coverage/formal-paired-books.patch"
 FOCUS_COMMON = SPORTS / "football_feed.py"
 LEAGUE_FILES = tuple(SPORTS / name for name in ("football_focus.py", "basketball_focus.py", "sports_focus.py"))
 FOCUS_FILES = (FOCUS_COMMON, *(SPORTS / name for name in ("focus_preference.py", "basketball_focus.py", "football_focus.py", "sports_focus.py")))
@@ -68,12 +69,13 @@ PINS = {
     RECEIPT_ENTRY: ("d1e842fb685ebb1f56c4624886aa859102a6f2436a7a72b89c20c534679f88ba",
                     "c1a559be3830e5fb6d460ddb5f90e24d43545cbb6efd1ad9752bd59a370351a0"),
     MARKET_ENTRY: ("ac1d098406aa5d1e6eeafe0b5a8ac0033b751324f6d220f501660289858d3e2c",
-                   "65b0302bafaf7d4c19fc2e4eec11e71764ef27738b603519b0198794317801da"),
+                   "65b0302bafaf7d4c19fc2e4eec11e71764ef27738b603519b0198794317801da",
+                   "090d6dec9ee91dd4ea5944ab26a9c7b0b05bc0684026dc4cb06db88c692ca3ed"),
 }
 ARCHIVED = ("tests", "fx57/tests", "fx57_deployed/tests", "fx57_retained/tests")
 BASELINE = ("fixture_predictions/tests", "focus_quote_expiry/tests/test_focus_quote_expiry.py", "delivery_diagnostics/tests")
 CANDIDATE = ("fixture_predictions/tests", "focus_quote_expiry/tests/test_transport_margin.py", "delivery_diagnostics/tests",
-             "market_discovery/tests", "recommendation_quality/tests", "league_coverage/tests")
+             "market_discovery/tests", "recommendation_quality/tests", "league_coverage/tests", "league_coverage/formal_tests")
 
 
 def digest(path):
@@ -91,7 +93,8 @@ def staged_skills(tmp, skills):
         raise ValueError("partial notification installation")
     margin_installed = versions.pop()
     receipt_installed = installed[RECEIPT_ENTRY] == PINS[RECEIPT_ENTRY][-1]
-    markets_installed = installed[MARKET_ENTRY] == PINS[MARKET_ENTRY][-1]
+    markets_installed = installed[MARKET_ENTRY] in PINS[MARKET_ENTRY][1:]
+    formal_books_installed = installed[MARKET_ENTRY] == PINS[MARKET_ENTRY][-1]
     venue_installed = installed[VENUE_READER] in PINS[VENUE_READER][4:]
     college_installed = installed[VENUE_READER] == PINS[VENUE_READER][-1]
     study_installed = installed[STUDY_READER] == PINS[STUDY_READER][-1]
@@ -99,12 +102,14 @@ def staged_skills(tmp, skills):
     if len(versions) != 1:
         raise ValueError("partial recommendation quality installation")
     focus_version = versions.pop()
+    if formal_books_installed and focus_version < 2:
+        raise ValueError("formal basketball pricing requires the paired focus reader")
     preference = SPORTS / "focus_preference.py"
     if (installed[FOCUS_COMMON] != PINS[FOCUS_COMMON][int(focus_version >= 2)]
             or installed[preference] != PINS[preference][min(focus_version, 2)]):
         raise ValueError("partial recommendation quality installation")
     changes = ((margin_installed, PATCH, SPORTS.parent), (receipt_installed, RECEIPT_PATCH, SENDER.parent),
-               (markets_installed, MARKET_PATCH, SPORTS.parent))
+               (markets_installed, MARKET_PATCH, SPORTS.parent), (formal_books_installed, FORMAL_BOOK_PATCH, SPORTS.parent))
     focus_changes = ((focus_version >= 1, PAIRED_PATCH, SPORTS.parent), (focus_version >= 1, DISPLAY_PATCH, SPORTS.parent),
                      (focus_version >= 2, DIAGNOSTICS_PATCH, SPORTS.parent),
                      *((focus_version >= 3, patch, SPORTS.parent) for patch in LEAGUE_PATCHES),
@@ -148,7 +153,9 @@ def staged_skills(tmp, skills):
         version += "+european-studies"
     if college_installed:
         version += "+college-identity"
-    if margin_installed and receipt_installed and markets_installed and study_installed and college_installed:
+    if formal_books_installed:
+        version += "+formal-paired-books"
+    if margin_installed and receipt_installed and formal_books_installed and study_installed and college_installed:
         version = "candidate"
     return version, {str(k): v for k, v in installed.items()}, staged
 
@@ -289,6 +296,7 @@ def schedule(skills, *, field=False, focus_field=False, scan_readback=None):
     result["basketball-scan_runs_verified_script"] = bool(binding)
     if field:
         result["basketball_scan_runs_tested_source"] = binding.get("source_matches_tested_commit", False)
+        result["formal_basketball_reader_installed"] = digest(skills / MARKET_ENTRY) == PINS[MARKET_ENTRY][-1]
     if focus_field:
         result["scheduled_focus_uses_verified_candidate"] = bool(binding.get("focus_route_verified")
                                                                  and binding.get("installed_focus_candidate"))
@@ -314,7 +322,7 @@ def main(argv=None):
               "market_patch_sha256": digest(MARKET_PATCH), "paired_patch_sha256": digest(PAIRED_PATCH),
               "focus_display_patch_sha256": digest(DISPLAY_PATCH), "focus_diagnostics_patch_sha256": digest(DIAGNOSTICS_PATCH),
               "league_patch_sha256": {patch.name: digest(patch)
-                                      for patch in (*LEAGUE_PATCHES, VENUE_PATCH, STUDY_PATCH, COLLEGE_PATCH)}}
+                                      for patch in (*LEAGUE_PATCHES, VENUE_PATCH, STUDY_PATCH, COLLEGE_PATCH, FORMAL_BOOK_PATCH)}}
     with TemporaryDirectory(prefix="sports-release-") as directory:
         tmp = Path(directory)
         version, manifest, staged = staged_skills(tmp, skills)
