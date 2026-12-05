@@ -1,0 +1,1024 @@
+{
+  "release": "baed80c3292f48760dd055073acad7976c280b2d",
+  "basketball_scan_checkout": "5664c29119fbfac101f486b53927e9d864b63815",
+  "preflight": {
+    "basketball_checkout": "5664c29119fbfac101f486b53927e9d864b63815",
+    "finished_utc": "2026-12-05T07:42:49.386204+00:00",
+    "groups": {
+      "baseline": {
+        "errors": 0,
+        "exit_code": 0,
+        "failures": 0,
+        "passed": 71,
+        "skipped": 0,
+        "tests": 71
+      },
+      "candidate": {
+        "errors": 0,
+        "exit_code": 0,
+        "failures": 0,
+        "passed": 195,
+        "skipped": 0,
+        "tests": 195
+      },
+      "focus": {
+        "errors": 0,
+        "exit_code": 0,
+        "failures": 0,
+        "passed": 117,
+        "skipped": 0,
+        "tests": 117
+      },
+      "historical": {
+        "errors": 0,
+        "exit_code": 0,
+        "failures": 0,
+        "passed": 26,
+        "skipped": 0,
+        "tests": 26
+      }
+    },
+    "schedule": {
+      "basketball-scan_runs_verified_script": true,
+      "basketball_timer_active": true,
+      "basketball_timer_triggers_scan": true,
+      "tick_runs_verified_script": true,
+      "timer_active": true,
+      "timer_triggers_tick": true,
+      "worker_runs_verified_script": true
+    },
+    "scripts": {
+      "basketball_focus.py": "c1a64efff46ab5f2a708547012c3635b778b612e0680b1bb435a6400e1b5368e",
+      "football_focus.py": "268a6b4b5238c4dd64964ab5db3f39a853c8d8a1867bf7c931dbccd5415d4f52",
+      "sports_focus.py": "2532029be4ebf1c95e70e896355b151749068830d0319feee2ad6197d91ec898"
+    },
+    "source_commit": "baed80c3292f48760dd055073acad7976c280b2d",
+    "started_utc": "2026-12-05T07:41:59.904625+00:00",
+    "uncovered_test_files": [],
+    "verified": true
+  },
+  "installed": {
+    "basketball_checkout": "5664c29119fbfac101f486b53927e9d864b63815",
+    "finished_utc": "2026-12-05T07:43:37.997181+00:00",
+    "groups": {
+      "baseline": {
+        "errors": 0,
+        "exit_code": 0,
+        "failures": 0,
+        "passed": 71,
+        "skipped": 0,
+        "tests": 71
+      },
+      "candidate": {
+        "errors": 0,
+        "exit_code": 0,
+        "failures": 0,
+        "passed": 195,
+        "skipped": 0,
+        "tests": 195
+      },
+      "focus": {
+        "errors": 0,
+        "exit_code": 0,
+        "failures": 0,
+        "passed": 117,
+        "skipped": 0,
+        "tests": 117
+      },
+      "historical": {
+        "errors": 0,
+        "exit_code": 0,
+        "failures": 0,
+        "passed": 26,
+        "skipped": 0,
+        "tests": 26
+      }
+    },
+    "schedule": {
+      "basketball-scan_runs_verified_script": true,
+      "basketball_timer_active": true,
+      "basketball_timer_triggers_scan": true,
+      "scheduled_focus_uses_verified_candidate": true,
+      "tick_runs_verified_script": true,
+      "timer_active": true,
+      "timer_triggers_tick": true,
+      "worker_runs_verified_script": true
+    },
+    "scripts": {
+      "basketball_focus.py": "b5e5d44c7a6cef749ef08887f47e3a799c7b9d657733b82460f554b2882728cd",
+      "football_focus.py": "830f4b3e7e2984f7e9a3f698fcf127aa5dcc44f08dcd156f54df70b32897e14f",
+      "sports_focus.py": "b29c43b526eb943c448b2faf92d707d6335653760aab9aaf548c44075578491e"
+    },
+    "source_commit": "baed80c3292f48760dd055073acad7976c280b2d",
+    "started_utc": "2026-12-05T07:42:50.039526+00:00",
+    "uncovered_test_files": [],
+    "verified": true
+  },
+  "first_scheduled_scan": {
+    "entries_verified_against_both_wire_books": 2,
+    "issues": {
+      "basketball": {
+        "complete_contracts": 44,
+        "coverage_issues": {
+          "independent_fixture_or_model_unverified": 4,
+          "model_input_unavailable": 32
+        },
+        "quote_rejections": {
+          "stale_quote": 3
+        },
+        "reason": "incomplete_league_inputs",
+        "requested_contracts": 44,
+        "usable_contracts": 41
+      },
+      "football": {
+        "complete_contracts": 0,
+        "coverage_issues": {
+          "calendar_source_paused": 39
+        },
+        "quote_rejections": {},
+        "reason": "incomplete_league_inputs",
+        "requested_contracts": 0,
+        "usable_contracts": 0
+      }
+    },
+    "league_coverage": {
+      "basketball": {
+        "bkaba": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkarg": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkaut": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkbbl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "registered_forward_model",
+          "selected_for_cycle": 0
+        },
+        "bkbel": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkblr": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkbsl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkbsn": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkbul": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkcba": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkcebl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkcl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "historical_model_without_registered_forward_inputs",
+          "selected_for_cycle": 0
+        },
+        "bkcro": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkcyp": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkcze": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkden": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkes2": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkest": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkeurocup": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "registered_forward_model",
+          "selected_for_cycle": 0
+        },
+        "bkfi2": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkfibaqaf": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkfibaqam": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkfibaqas": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkfibaqeu": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkfibaw": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkfin": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkfr1": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "historical_model_without_registered_forward_inputs",
+          "selected_for_cycle": 0
+        },
+        "bkfr2": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "historical_model_without_registered_forward_inputs",
+          "selected_for_cycle": 0
+        },
+        "bkgbr": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkgr1": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkgr2": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkhun": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkibl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkisrsl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkit2": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkjpn": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkkaz": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkkbl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkkls": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkkz2": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bklat": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkligarg": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkligend": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "historical_model_without_registered_forward_inputs",
+          "selected_for_cycle": 0
+        },
+        "bklkl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bklnbp": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkmex": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkmkd": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bknbb": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bknbl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkned": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bknor": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bknznbl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkplk": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkrus": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkseriea": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "historical_model_without_registered_forward_inputs",
+          "selected_for_cycle": 0
+        },
+        "bksvk": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bksvn": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkukr": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkvensl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkvtb": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "registered_forward_model",
+          "selected_for_cycle": 0
+        },
+        "cbb": {
+          "awaiting_next_cycle": 56,
+          "beyond_capacity_before_next_tick": 0,
+          "beyond_remaining_three_cycle_capacity": 0,
+          "beyond_remaining_two_cycle_capacity": 0,
+          "eligible_fixtures": 9,
+          "fresh": 120,
+          "independent_fixture_or_model_unverified": 2,
+          "independently_matched": 42,
+          "model_input_unavailable": 20,
+          "model_inputs": 100,
+          "priced_market_fixtures": 42,
+          "scheduled": 120,
+          "scope": "registered_forward_model",
+          "selected_for_cycle": 44
+        },
+        "cwbb": {
+          "awaiting_next_cycle": 9,
+          "beyond_capacity_before_next_tick": 0,
+          "beyond_remaining_three_cycle_capacity": 0,
+          "beyond_remaining_two_cycle_capacity": 0,
+          "eligible_fixtures": 0,
+          "fresh": 65,
+          "independent_fixture_or_model_unverified": 2,
+          "independently_matched": 42,
+          "model_input_unavailable": 12,
+          "model_inputs": 53,
+          "priced_market_fixtures": 0,
+          "scheduled": 65,
+          "scope": "registered_forward_model",
+          "selected_for_cycle": 44
+        },
+        "euroleague": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "registered_forward_model",
+          "selected_for_cycle": 0
+        },
+        "nba": {
+          "eligible_fixtures": 0,
+          "fresh": 2,
+          "independently_matched": 2,
+          "model_inputs": 2,
+          "priced_market_fixtures": 2,
+          "scheduled": 2,
+          "scope": "registered_forward_model",
+          "selected_for_cycle": 2
+        },
+        "nbasl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "wnba": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        }
+      },
+      "football": {
+        "aseanc": {
+          "archived_team_models": 0,
+          "focus_states": {},
+          "formal_scopes": 0,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 0,
+          "zero_stake_states": {}
+        },
+        "bra": {
+          "archived_team_models": 0,
+          "focus_states": {},
+          "formal_scopes": 0,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 0,
+          "zero_stake_states": {}
+        },
+        "bun": {
+          "archived_team_models": 6,
+          "calendar_source": {
+            "category": "http_refused",
+            "http_status": 401,
+            "pause_sha256": "99cd1655ad242372ce22a5fee6acd14930bba619281b6e36f604ba9e1068f994",
+            "since_utc": "2026-12-05T06:42:22.868144+00:00",
+            "status": "paused"
+          },
+          "focus_states": {
+            "calendar_source_paused": 6
+          },
+          "formal_scopes": 62,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 6,
+          "zero_stake_states": {
+            "calendar_source_paused": 6
+          }
+        },
+        "col2": {
+          "archived_team_models": 0,
+          "focus_states": {},
+          "formal_scopes": 0,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 0,
+          "zero_stake_states": {}
+        },
+        "elc": {
+          "archived_team_models": 10,
+          "calendar_source": {
+            "category": "http_refused",
+            "http_status": 401,
+            "pause_sha256": "99cd1655ad242372ce22a5fee6acd14930bba619281b6e36f604ba9e1068f994",
+            "since_utc": "2026-12-05T06:42:22.868144+00:00",
+            "status": "paused"
+          },
+          "focus_states": {
+            "calendar_source_paused": 10
+          },
+          "formal_scopes": 61,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 10,
+          "zero_stake_states": {
+            "calendar_source_paused": 10
+          }
+        },
+        "epl": {
+          "archived_team_models": 0,
+          "calendar_source": {
+            "category": "http_refused",
+            "http_status": 401,
+            "pause_sha256": "99cd1655ad242372ce22a5fee6acd14930bba619281b6e36f604ba9e1068f994",
+            "since_utc": "2026-12-05T06:42:22.868144+00:00",
+            "status": "paused"
+          },
+          "focus_states": {
+            "calendar_source_paused": 7
+          },
+          "formal_scopes": 62,
+          "fresh_team_models": 0,
+          "market_references": 2,
+          "scheduled": 7,
+          "zero_stake_states": {
+            "calendar_source_paused": 7
+          }
+        },
+        "ere": {
+          "archived_team_models": 4,
+          "calendar_source": {
+            "category": "http_refused",
+            "http_status": 401,
+            "pause_sha256": "99cd1655ad242372ce22a5fee6acd14930bba619281b6e36f604ba9e1068f994",
+            "since_utc": "2026-12-05T06:42:22.868144+00:00",
+            "status": "paused"
+          },
+          "focus_states": {
+            "calendar_source_paused": 4
+          },
+          "formal_scopes": 61,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 4,
+          "zero_stake_states": {
+            "calendar_source_paused": 4
+          }
+        },
+        "fl1": {
+          "archived_team_models": 5,
+          "calendar_source": {
+            "category": "http_refused",
+            "http_status": 401,
+            "pause_sha256": "99cd1655ad242372ce22a5fee6acd14930bba619281b6e36f604ba9e1068f994",
+            "since_utc": "2026-12-05T06:42:22.868144+00:00",
+            "status": "paused"
+          },
+          "focus_states": {
+            "calendar_source_paused": 5
+          },
+          "formal_scopes": 62,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 5,
+          "zero_stake_states": {
+            "calendar_source_paused": 5
+          }
+        },
+        "lal": {
+          "archived_team_models": 2,
+          "calendar_source": {
+            "category": "http_refused",
+            "http_status": 401,
+            "pause_sha256": "99cd1655ad242372ce22a5fee6acd14930bba619281b6e36f604ba9e1068f994",
+            "since_utc": "2026-12-05T06:42:22.868144+00:00",
+            "status": "paused"
+          },
+          "focus_states": {
+            "calendar_source_paused": 4
+          },
+          "formal_scopes": 62,
+          "fresh_team_models": 0,
+          "market_references": 1,
+          "scheduled": 4,
+          "zero_stake_states": {
+            "calendar_source_paused": 4
+          }
+        },
+        "sea": {
+          "archived_team_models": 3,
+          "calendar_source": {
+            "category": "http_refused",
+            "http_status": 401,
+            "pause_sha256": "99cd1655ad242372ce22a5fee6acd14930bba619281b6e36f604ba9e1068f994",
+            "since_utc": "2026-12-05T06:42:22.868144+00:00",
+            "status": "paused"
+          },
+          "focus_states": {
+            "calendar_source_paused": 3
+          },
+          "formal_scopes": 62,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 3,
+          "zero_stake_states": {
+            "calendar_source_paused": 3
+          }
+        },
+        "uru1": {
+          "archived_team_models": 0,
+          "focus_states": {},
+          "formal_scopes": 0,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 0,
+          "zero_stake_states": {}
+        },
+        "uzb1": {
+          "archived_team_models": 0,
+          "focus_states": {},
+          "formal_scopes": 0,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 0,
+          "zero_stake_states": {}
+        }
+      }
+    },
+    "natural_timer": true,
+    "new_focus_jobs": 1,
+    "owner_focus_state": "queued",
+    "platform_accepted_jobs_at_read": 0,
+    "process_exit": 0,
+    "scan_exited_utc": "2026-12-05T07:48:25.322501+00:00",
+    "scan_state": "complete",
+    "submitted_jobs_at_read": 0,
+    "timer_trigger_utc": "2026-12-05T07:48:00.700621+00:00"
+  },
+  "original_natural_receipt_sha256": "f2de968a142e18570b6b51f8ef5b41b7d76484753979c28f6f0941bda8899826",
+  "later_platform_confirmation": {
+    "jobs": 1,
+    "entries": 2,
+    "state": "accepted",
+    "confirmed_utc": "2026-12-05T07:48:54.531683Z"
+  }
+}
