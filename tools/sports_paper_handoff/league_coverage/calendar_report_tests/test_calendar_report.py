@@ -109,6 +109,50 @@ def test_independent_calendar_current_while_primary_paused_and_team_inputs_missi
     assert extra[1]["model_inputs"]["state"] == "archived_team_model" and extra[1]["snapshot_sha256"] == docs['historical']['sha256']
 
 
+def test_report_reads_bundesliga_only_with_the_registered_competition_and_valid_original_http_clocks(monkeypatch):
+    game = dict(entry("german"), league="bun")
+    doc = document(game)
+    module = daily._approved_calendar_module()
+    doc["source_policy"] = module.SOURCE_POLICY
+    source = doc["sources"]["openligadb"]
+    for key in ("receipt", "previous_receipt"):
+        source[key].update(source_competition={"league": "bun", "league_id": 4937, "shortcut": "bl1", "season": 2026},
+                           source_url="https://api.openligadb.de/getmatchdata/bl1/2026/13")
+    for at, state in ((OBSERVED, "fresh"), (OBSERVED+timedelta(minutes=26), "historical")):
+        doc["sha256"] = fixture_predictions._digest({k: v for k, v in doc.items() if k != "sha256"})
+        report, _ = display(monkeypatch, [game], {"german": doc}, at)
+        assert report["fixtures"][0]["approved_calendar"]["state"] == state
+    source["previous_receipt"]["source_url"] = "https://api.openligadb.de/getmatchdata/pl/2026"
+    doc["sha256"] = fixture_predictions._digest({k: v for k, v in doc.items() if k != "sha256"})
+    report, _ = display(monkeypatch, [game], {"german": doc}, OBSERVED)
+    checked = report["fixtures"][0]["approved_calendar"]["sources"]["openligadb"]
+    assert checked["state"] == "unchecked" and checked["reasons"] == ["source_competition_unverified"]
+
+
+def test_five_league_readout_preserves_its_own_calendar_and_model_even_if_the_operational_source_is_paused(monkeypatch):
+    english = entry("english")
+    independent = {"status": "active"}
+    portuguese = dict(entry("portuguese"), league="por",
+                      european_research={"calendar_source": independent, "status": "research_only"},
+                      forecast={"basis": "archived_european_research_baseline", "probabilities": {"home": .40}})
+    doc = document(portuguese)
+    module = daily._approved_calendar_module()
+    doc.update(source_policy=module.SOURCE_POLICY, sources={}, reason=module.NO_SOURCE)
+    doc["sha256"] = fixture_predictions._digest({k: v for k, v in doc.items() if k != "sha256"})
+    report, db = display(monkeypatch, [english, portuguese], {"portuguese": doc}, OBSERVED)
+    original, research = [entry["approved_calendar"] for entry in report["fixtures"]]
+    assert db.batches == 1 and not db.season_reads
+    assert original["primary"]["status"] == "paused" and original["reason"] == "snapshot_not_received"
+    assert research["primary"] == independent and research["state"] == "unchecked" and research["reason"] == module.NO_SOURCE
+    assert research["snapshot_sha256"] == doc["sha256"] and research["model_inputs"]["state"] == "archived_research_model"
+    assert research["model_inputs"]["report_only"] is True
+    uncovered = dict(entry("missing"), league="nor")
+    report, _ = display(monkeypatch, [uncovered], {}, OBSERVED)
+    missing = report["fixtures"][0]["approved_calendar"]
+    assert missing["primary"] == {"status": "unavailable", "reason": "european_calendar_status_unavailable"}
+    assert missing["reason"] == module.NO_SOURCE and missing["snapshot_state"] == "not_received"
+
+
 @pytest.mark.parametrize("seconds,state", [(1500, "fresh"), (1501, "historical")])
 def test_freshness_expires_at_original_http_receipt_despite_newer_local_publication(monkeypatch, seconds, state):
     game = entry("match")

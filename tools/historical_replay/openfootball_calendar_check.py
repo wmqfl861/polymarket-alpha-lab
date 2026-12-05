@@ -86,8 +86,8 @@ def calendar_rows(body, *, openligadb=False):
 
 def club_name(value):
     normalized = team_key(value.casefold().replace("f.c.", "fc")) if isinstance(value, str) else ""
-    # Published project alias in server-mirror/round32/raw/soccer_scan32.py.
-    return "racing santander" if normalized == "real racing club santander" else normalized
+    # The retained scan32/scan33 club tables register the short and long names for both clubs.
+    return {"real racing club santander": "racing santander", "tsg hoffenheim": "hoffenheim"}.get(normalized, normalized)
 
 
 def check_fixture(fixture, calendar, zone):

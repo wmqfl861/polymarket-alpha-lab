@@ -1,14 +1,48 @@
 """Bind a derived calendar receipt to one market fixture and its original observation clock."""
 
 import re
+from dataclasses import dataclass
 from datetime import timedelta
 
+from polymarket_alpha_lab.papersim.euro_soccer_sources import LEAGUES as EUROPEAN_STUDIES
 from polymarket_alpha_lab.papersim.fixture_predictions import _digest, _time
 from polymarket_alpha_lab.papersim.football_admission.calendar import COMPETITIONS, MODEL_AGE
 
 
 PREFIX = "sports/approved-calendar/v1/"
 SHA256 = re.compile(r"[0-9a-f]{64}")
+SOURCE_POLICY = "verified-calendar-competitions/v2"
+NO_SOURCE = "no_verified_calendar_source"
+OPENFOOTBALL_LEAGUES = frozenset(("epl", "lal", "sea", "bun", "fl1", "elc", "ere"))
+CALENDAR_LEAGUES = OPENFOOTBALL_LEAGUES | frozenset(EUROPEAN_STUDIES)
+
+
+@dataclass(frozen=True)
+class OpenLigaSeason:
+    shortcut: str
+    league_id: int
+    year: int
+    rounds: int
+
+    @property
+    def source_path(self):
+        return f"getmatchdata/{self.shortcut.lower()}/{self.year}"
+
+
+OPENLIGADB_SEASONS = {
+    "epl": OpenLigaSeason("pl", 5996, 2026, 38),
+    "bun": OpenLigaSeason("bl1", 4937, 2026, 34),
+    "ere": OpenLigaSeason("ERE", 6027, 2026, 34),
+}
+OPENLIGADB_LEAGUES = frozenset(OPENLIGADB_SEASONS)
+# Earlier receipts have no source policy marker. Their exact provider sets are frozen.
+LEGACY_OPENLIGADB_LEAGUES = frozenset(("epl",))
+
+
+def calendar_sources(league):
+    """Return providers with verified originals for this competition in this release."""
+    providers = ("openfootball",) if league in OPENFOOTBALL_LEAGUES else ()
+    return (*providers, "openligadb") if league in OPENLIGADB_LEAGUES else providers
 
 
 def _http_clock(receipt, cutoff, *, openligadb_native_prior=False):
@@ -53,7 +87,25 @@ def _revision_clock(receipt):
     return None
 
 
-def _at_read(name, source, evaluated, now, kickoff):
+def _openliga_competition(receipt, league):
+    season = OPENLIGADB_SEASONS[league]
+    expected = {"league": league, "league_id": season.league_id, "shortcut": season.shortcut, "season": season.year}
+    if "source_competition" in receipt or league not in LEGACY_OPENLIGADB_LEAGUES:
+        competition = receipt.get("source_competition")
+        if (competition != expected or type(competition["league_id"]) is not int
+                or type(competition["season"]) is not int):
+            return False
+    source_url = receipt.get("source_url")
+    if "source_url" not in receipt and league in LEGACY_OPENLIGADB_LEAGUES:
+        return True
+    if not isinstance(source_url, str):
+        return False
+    base = re.escape("https://api.openligadb.de/" + season.source_path)
+    match = re.fullmatch(base + r"(?:/([1-9][0-9]?))?/?", source_url)
+    return match is not None and (match[1] is None or int(match[1]) <= season.rounds)
+
+
+def _at_read(name, source, evaluated, now, kickoff, *, league):
     """Freshness may expire between the scheduled sync and the final recommendation check."""
     state = source.get("state")
     if state not in {"fresh", "historical", "unchecked"} or not isinstance(source.get("reasons"), list):
@@ -68,12 +120,15 @@ def _at_read(name, source, evaluated, now, kickoff):
         if clock and now - clock > MODEL_AGE and "expired_source_http_receipt" not in source["reasons"]:
             result["reasons"] = [*source["reasons"], "expired_source_http_receipt"]
         return result
-    prior = _http_clock(source.get("previous_receipt"), evaluated, openligadb_native_prior=name == "openligadb")
+    prior = _http_clock(source.get("previous_receipt"), evaluated,
+                        openligadb_native_prior=name == "openligadb" and league in LEGACY_OPENLIGADB_LEAGUES)
     if (not clock or not prior or prior >= clock or source["reasons"]
             or source.get("identity") != "same_home_away" or source.get("clock") != "exact"
             or _time(source.get("kickoff_utc")) != kickoff or source.get("unplayed") is not True
             or source.get("reschedule") not in {"unchanged", "changed"}):
         result.update(state="unchecked", reasons=["invalid_fresh_calendar_evidence"])
+    elif name == "openligadb" and not all(_openliga_competition(source[key], league) for key in ("receipt", "previous_receipt")):
+        result.update(state="unchecked", reasons=["source_competition_unverified"])
     elif not timedelta() <= now - clock <= MODEL_AGE:
         result.update(state="historical", freshness="expired", reasons=["expired_source_http_receipt"])
     elif now >= kickoff:
@@ -102,7 +157,7 @@ def bound_snapshot(payload, fixture, now):
         now = _time(now)
         league = info.get("league")
         if (not now or not evaluated or evaluated > now or not kickoff or evaluated >= kickoff
-                or league not in COMPETITIONS or info.get("sport", "football") != "football"
+                or league not in CALENDAR_LEAGUES or info.get("sport", "football") != "football"
                 or payload.get("fixture_id") != fixture.get("id", fixture.get("fixture_id"))
                 or not isinstance(payload.get("fixture_id"), str) or not payload["fixture_id"]
                 or type(fixture.get("revision")) is not int or type(payload.get("revision")) is not int
@@ -111,15 +166,40 @@ def bound_snapshot(payload, fixture, now):
                        for k in ("league", "home", "away")) or info["home"] == info["away"]
                 or payload.get("sha256") != _digest({k: v for k, v in payload.items() if k != "sha256"})):
             return None
-        permitted = {"openfootball", "openligadb"} if league == "epl" else {"openfootball"}
+        if "source_policy" not in payload and league in OPENFOOTBALL_LEAGUES:
+            permitted = {"openfootball", "openligadb"} if league in LEGACY_OPENLIGADB_LEAGUES else {"openfootball"}
+        elif payload.get("source_policy") == SOURCE_POLICY:
+            permitted = set(calendar_sources(league))
+        else:
+            return None
         sources = payload["sources"]
-        if not isinstance(sources, dict) or set(sources) != permitted:
+        if (not isinstance(sources, dict) or set(sources) != permitted
+                or not permitted and payload.get("reason") != NO_SOURCE):
             return None
         return {**payload, "read_as_of": now.isoformat(), "sources": {
-            name: _at_read(name, item, evaluated, now, kickoff) if isinstance(item, dict) else
+            name: _at_read(name, item, evaluated, now, kickoff, league=league) if isinstance(item, dict) else
             {"state": "unchecked", "reasons": ["invalid_source_assessment"]} for name, item in sources.items()}}
     except (AttributeError, KeyError, TypeError, ValueError, OverflowError):
         return None
+
+
+def calendar_summary(payload, fixture, now):
+    """Describe exactly what the registered market fixture can establish at this cutoff."""
+    result = {"report_only": True, "state": "unchecked", "sources": {}}
+    if payload is None:
+        league = fixture.get("info", fixture).get("league")
+        if league in CALENDAR_LEAGUES and not calendar_sources(league):
+            return {**result, "reason": NO_SOURCE, "snapshot_state": "not_received"}
+        return {**result, "reason": "snapshot_not_received"}
+    view = bound_snapshot(payload, fixture, now)
+    if view is None:
+        return {**result, "reason": "snapshot_unverified"}
+    states = {item["state"] for item in view["sources"].values()}
+    result.update(state=next((s for s in ("fresh", "historical") if s in states), "unchecked"),
+                  sources=view["sources"], snapshot_sha256=view["sha256"], evaluated_at=view["evaluated_at"])
+    if not view["sources"]:
+        result["reason"] = view["reason"]
+    return result
 
 
 def _primary_calendar_for_report(connection, now):
@@ -144,11 +224,13 @@ def _report_model_inputs(entry, original, seasons, now):
                 "reason": "current_team_model_unavailable", "archive_reason": "verified_at_original_cutoff"}
     if basis == "attached_team_model" and forecast.get("probabilities"):
         return {"state": "current_team_model", "basis": basis}
+    if basis == "archived_european_research_baseline" and forecast.get("probabilities"):
+        return {"state": "archived_research_model", "basis": basis, "report_only": True}
     result = {"state": "current_team_model_unavailable", "basis": basis,
               "reason": forecast.get("team_model_reason") or forecast.get("reason_code") or forecast.get("reason")}
     if forecast.get("archive_reason"):
         result["archive_reason"] = forecast["archive_reason"]
-    elif basis == "market_reference" and original and seasons:
+    elif basis == "market_reference" and original and seasons and entry["league"] not in EUROPEAN_STUDIES:
         # The ordinary report substitutes the market forecast for a missing team forecast.
         # Recover its archive diagnostic only from this fixture revision and the original local inputs.
         try:
@@ -164,7 +246,7 @@ def _report_model_inputs(entry, original, seasons, now):
 
 def append_calendar_report(connection, report, now):
     entries = [entry for entry in report.get("fixtures", ())
-               if entry.get("sport") == "football" and entry.get("league") in COMPETITIONS
+               if entry.get("sport") == "football" and entry.get("league") in CALENDAR_LEAGUES
                and entry.get("final_result", {}).get("state") not in {"cancelled", "postponed"}
                and (kickoff := _time(entry.get("kickoff"))) is not None and now < kickoff]
     if not entries:
@@ -184,9 +266,9 @@ def append_calendar_report(connection, report, now):
             """, {"ids": [e["fixture_id"] for e in entries], "revisions": [e["revision"] for e in entries],
                   "now": now})
         cached = {(row["id"], row["revision"]): row for row in rows}
-        primary = _primary_calendar_for_report(connection, now)
+        primary = _primary_calendar_for_report(connection, now) if any(e["league"] in COMPETITIONS for e in entries) else {}
         seasons = {}
-        if any(e["forecast"].get("basis") == "market_reference" and not e["forecast"].get("archive_reason")
+        if any(e["league"] in COMPETITIONS and e["forecast"].get("basis") == "market_reference" and not e["forecast"].get("archive_reason")
                for e in entries):
             row = connection.execute("SELECT payload->'seasons' AS seasons FROM football_notify.source_cache "
                                      "WHERE cache_key='feed/1'").fetchone()
@@ -203,26 +285,16 @@ def append_calendar_report(connection, report, now):
         original = row.get("info") or {}
         if row.get("kickoff") != kickoff or any(original.get(k) != entry[k] for k in ("league", "home", "away")):
             original = None
-        payload = row.get("payload")
-        accepted = None
-        if payload is not None:
-            try:
-                accepted = bound_snapshot(payload, fixture, now)
-            except (KeyError, TypeError, ValueError, OverflowError):
-                pass
-        supplement = {"report_only": True, "primary": primary, "sources": {},
-                      "model_inputs": _report_model_inputs(entry, original, seasons, now)}
-        if accepted is None:
-            supplement["state"] = "unchecked"
-            supplement["reason"] = "snapshot_not_received" if payload is None else "snapshot_unverified"
+        supplement = calendar_summary(row.get("payload"), fixture, now)
+        if entry["league"] in EUROPEAN_STUDIES:
+            research = entry.get("european_research") or {}
+            calendar = research.get("calendar_source") or {"status": "unavailable", "reason": "european_calendar_status_unavailable"}
         else:
-            sources = accepted["sources"]
-            states = {source["state"] for source in sources.values()}
-            supplement.update(state=next((s for s in ("fresh", "historical") if s in states), "unchecked"),
-                              sources=sources, snapshot_sha256=accepted["sha256"], evaluated_at=accepted["evaluated_at"])
-            if (primary["status"] == "paused" and supplement["state"] == "fresh"
-                    and supplement["model_inputs"]["state"] != "current_team_model"):
-                supplement["assessment"] = "verified_calendar_model_inputs_missing"
+            calendar = primary
+        supplement.update(primary=calendar, model_inputs=_report_model_inputs(entry, original, seasons, now))
+        if (entry["league"] in COMPETITIONS and calendar["status"] == "paused" and supplement["state"] == "fresh"
+                and supplement["model_inputs"]["state"] != "current_team_model"):
+            supplement["assessment"] = "verified_calendar_model_inputs_missing"
         supplements[key] = supplement
     displayed = []
     for entry in report["fixtures"]:

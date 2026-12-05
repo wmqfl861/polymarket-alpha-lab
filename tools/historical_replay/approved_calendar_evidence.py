@@ -1,4 +1,4 @@
-"""Read the approved seven-league football calendars at a decision cutoff."""
+"""Read approved football calendar evidence for each registered fixture at a decision cutoff."""
 
 import argparse
 from collections import defaultdict
@@ -12,6 +12,9 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from polymarket_alpha_lab.papersim.football_admission.calendar import MODEL_AGE
+from tools.historical_replay.calendar_snapshot import (
+    CALENDAR_LEAGUES, NO_SOURCE, OPENLIGADB_LEAGUES, OPENLIGADB_SEASONS, calendar_sources,
+)
 from tools.historical_replay.openfootball_calendar_check import (
     EPL_UTC_PATH, LEAGUES, OPENFOOTBALL, OPENLIGADB, calendar_rows, check_fixture, club_name, instant,
 )
@@ -24,7 +27,10 @@ BASE_PUBLICATIONS = {
     1: "2026-12-01T23:55:28.624857Z",
     9: "2026-12-02T00:06:39.270187Z",
     11: "2026-12-02T00:08:18.688464Z",
+    76: "2026-12-05T13:04:33.458615Z",
 }
+OPENLIGADB_ELEVEN_PIN = ("peer-openligadb-eleven-calendar", "delta-20261205-b8b90b3d0918",
+                        "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91")
 
 
 @dataclass(frozen=True)
@@ -38,14 +44,16 @@ class Anchor:
     center_published_at: str
     http_receipt_path: str | None = None
     round_number: int | None = None
+    batch_id: int | None = None
 
     def __post_init__(self):
-        if (self.league not in LEAGUES or self.source not in ("openfootball", "openligadb")
-                or (self.source == "openligadb" and self.league != "epl")
+        if (self.source not in calendar_sources(self.league)
                 or not SHA.fullmatch(self.manifest_sha256) or not self.dataset or not self.version
                 or not self.path or self.http_receipt_path == self.path
+                or (self.batch_id is not None and (type(self.batch_id) is not int or self.batch_id <= 0))
                 or (self.round_number is not None and (self.source != "openligadb"
-                    or type(self.round_number) is not int or not 1 <= self.round_number <= 38))):
+                    or type(self.round_number) is not int
+                    or not 1 <= self.round_number <= OPENLIGADB_SEASONS[self.league].rounds))):
             raise ValueError("unregistered_calendar_anchor")
         instant(self.center_published_at)
 
@@ -63,6 +71,21 @@ BASE = tuple(
         "b399fdeda69c03247944437f90dbe6407db03cb381d494230aebe8e8facca038",
         "f784231547ad20275cddfb2c37d2aeb0f115484a4533260208d2595041b43fa6",
     ))
+OPENLIGADB_ELEVEN_ANCHORS = tuple(
+    Anchor("openligadb", league, *OPENLIGADB_ELEVEN_PIN,
+           f"versions/{body}/{OPENLIGADB_SEASONS[league].source_path}.json", BASE_PUBLICATIONS[76],
+           http_receipt_path=f"receipts/{receipt_name}/{receipt}.json", batch_id=76)
+    for league, receipt_name, body, receipt in (
+        ("bun", "bun-20261203", "575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5",
+         "0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de"),
+        ("bun", "season-bun", "20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0",
+         "ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d"),
+        ("ere", "ere-20261203", "329f8ad7016fbdc38ebd3f8805de69048266f3c33a3d36dc50cc538b22eb1b6d",
+         "be0e58985c34f0d8296cf57144b7d70bd6798be7cc7c3ca834be9a0ccfc1d351"),
+        ("ere", "season-ere", "4802adf25979cc2134958d04b8c27a3abf7cc0a46610adad8af4fc2dc028aa6a",
+         "bb19058bbd9e6b03ba9e4b669def7643e8506084780275bf72b1ab48afd324b1"),
+    )
+)
 
 # The two independent source fetches in this release bind to the pre-existing round original.
 DELTA_PIN = ("peer-football-source-receipts-s2", "source-778449c9b1e1b7159e00",
@@ -97,7 +120,8 @@ def _source_url(anchor, url):
         return False
     if anchor.source == "openligadb":
         suffix = "" if anchor.round_number is None else f"/{anchor.round_number}"
-        return parts.netloc == "api.openligadb.de" and parts.path.rstrip("/") == "/getmatchdata/pl/2026" + suffix
+        path = OPENLIGADB_SEASONS[anchor.league].source_path
+        return parts.netloc == "api.openligadb.de" and parts.path.rstrip("/") == "/" + path + suffix
     path = LEAGUES[anchor.league][2]
     return ((parts.netloc == "openfootball.github.io" and parts.path == "/football.json/" + path)
             or (parts.netloc == "raw.githubusercontent.com" and re.fullmatch(
@@ -105,15 +129,36 @@ def _source_url(anchor, url):
                 + re.escape(path), parts.path) is not None))
 
 
+def _http_event_id(event):
+    keys = ("source_family", "source_path", "upstream_revision", "request_started_at", "publisher_received_at", "sha256")
+    body = json.dumps({k: event[k] for k in keys}, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
+    return "pm861-http-observation-v1:" + sha256(body).hexdigest()
+
+
 def _http_receipt(raw, anchor, member, center):
     event = json.loads(raw, object_pairs_hook=unique_keys)
-    requested, received = instant(event["requested_at"]), instant(event["received_at"])
-    if (not _source_url(anchor, event["url"]) or type(event["status"]) is not int or event["status"] != 200
-            or event["sha256"] != member["sha256"] or type(event["bytes"]) is not int
-            or event["bytes"] != member["bytes"] or not requested <= received <= center):
+    proof = {"http_status": 200, "http_receipt_sha256": sha256(raw).hexdigest()}
+    if "receipt_kind" in event:
+        requested, headers, received = (instant(event[k]) for k in ("source_requested_at", "headers_received_at", "publisher_received_at"))
+        url, size = event["source_url"], event["response_body_bytes"]
+        if (anchor.source != "openligadb" or
+                (event["receipt_kind"], event["source"], event["source_family"], event["method"], event["state"]) !=
+                ("producer_direct_http_capture", "openligadb", "openligadb", "GET", "ok") or event["upstream_revision"] is not None
+                or urlsplit(url).path != "/" + event["source_path"] or event["publisher_receipt_id"] != _http_event_id(event)
+                or instant(event["request_started_at"]) != requested or not requested <= headers <= received
+                or event["license"] != SOURCE_LICENSES[anchor.source] or "OpenLigaDB (www.openligadb.de)" not in event["attribution"]):
+            raise ValueError("invalid_direct_http_observation")
+        proof.update(http_headers_received_at=headers.isoformat(), http_event_receipt_id=event["publisher_receipt_id"],
+                     source_license=event["license"])
+    else:
+        requested, received = instant(event["requested_at"]), instant(event["received_at"])
+        url, size = event["url"], event["bytes"]
+    statuses = [event[key] for key in ("status", "http_status") if key in event]
+    if (not _source_url(anchor, url) or not statuses or any(type(s) is not int or s != 200 for s in statuses)
+            or event["sha256"] != member["sha256"] or type(size) is not int or size != member["bytes"]
+            or not requested <= received <= center):
         raise ValueError("invalid_source_http_receipt")
-    return {"http_received_at": received.isoformat(), "http_requested_at": requested.isoformat(),
-            "http_status": 200, "source_url": event["url"], "http_receipt_sha256": sha256(raw).hexdigest()}
+    return {**proof, "http_received_at": received.isoformat(), "http_requested_at": requested.isoformat(), "source_url": url}
 
 
 def _records(body, anchor):
@@ -125,7 +170,9 @@ def _records(body, anchor):
     index = defaultdict(list)
     for g in games:
         if oldb:
-            if (g.get("leagueShortcut") != "pl" or str(g.get("leagueSeason")) != "2026"
+            season = OPENLIGADB_SEASONS[anchor.league]
+            if (g.get("leagueShortcut") != season.shortcut or str(g.get("leagueSeason")) != str(season.year)
+                    or ((anchor.league != "epl" or "leagueId" in g) and g.get("leagueId") != season.league_id)
                     or type(g.get("matchID")) is not int or type(g.get("matchIsFinished")) is not bool):
                 raise ValueError("calendar_competition_or_status_invalid")
             row, = calendar_rows(json.dumps([g]), openligadb=True)
@@ -155,7 +202,8 @@ def _records(body, anchor):
 def _materialize(reader, listed, anchors, cutoff):
     pin = anchors[0].pin
     if (len(listed) != 1 or (listed[0]["dataset_id"], listed[0]["version"]) != pin[:2]
-            or isinstance(listed[0]["batch_id"], bool) or not isinstance(listed[0]["batch_id"], int)):
+            or type(listed[0]["batch_id"]) is not int or listed[0]["batch_id"] <= 0
+            or any(a.batch_id is not None and a.batch_id != listed[0]["batch_id"] for a in anchors)):
         raise ValueError("pinned_publication_unavailable")
     center = instant(listed[0]["published_at"])
     if any(center != instant(a.center_published_at) for a in anchors) or center > instant(cutoff):
@@ -188,6 +236,10 @@ def _materialize(reader, listed, anchors, cutoff):
                     raise ValueError("invalid_http_member")
                 receipt.update(_http_receipt(proof, a, original, center), http_receipt_path=a.http_receipt_path)
             records = _records(bodies[a.path], a)
+            if a.source == "openligadb" and a.league != "epl":
+                season = OPENLIGADB_SEASONS[a.league]
+                receipt["source_competition"] = {"league": a.league, "league_id": season.league_id,
+                                                  "shortcut": season.shortcut, "season": season.year}
         except (KeyError, TypeError, ValueError, OverflowError):
             results.append((a, receipt, None))
         else:
@@ -322,9 +374,7 @@ def _direct_original(event, listing, header, member, originals, catalog, reader,
     requested, headers, received = (instant(event[k]) for k in ("source_requested_at", "headers_received_at",
                                                                 "publisher_received_at"))
     center = instant(listing["published_at"])
-    id_keys = ("source_family", "source_path", "upstream_revision", "request_started_at", "publisher_received_at", "sha256")
-    id_bytes = json.dumps({k: event[k] for k in id_keys}, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
-    expected_id = "pm861-http-observation-v1:" + sha256(id_bytes).hexdigest()
+    expected_id = _http_event_id(event)
     sizes = [event[k] for k in ("bytes", "response_body_bytes") if k in event]
     if (index is None or (s, event["sport"], event["season"]) != (header, "football", "2026-27")
             or (event["receipt_kind"], event["method"], event["http_status"]) != ("producer_direct_http_capture", "GET", 200)
@@ -569,7 +619,7 @@ def calendar_evidence(fixtures, as_of, *, reader=None, anchors=()):
     if any(not isinstance(i, str) or not i for i in ids) or len(ids) != len(set(ids)):
         raise ValueError("duplicate_or_missing_registered_fixture")
     leagues = {f["league"] for f in fixtures}
-    if any(f.get("sport", "football") != "football" or f["league"] not in LEAGUES
+    if any(f.get("sport", "football") != "football" or f["league"] not in CALENDAR_LEAGUES
            or not all(club_name(f[k]) for k in ("home", "away"))
            or club_name(f["home"]) == club_name(f["away"]) for f in fixtures):
         raise ValueError("invalid_or_unregistered_market_fixture")
@@ -577,7 +627,7 @@ def calendar_evidence(fixtures, as_of, *, reader=None, anchors=()):
         instant(f["kickoff_beijing"])
     pins = defaultdict(list)
     extra = (a if isinstance(a, Anchor) else Anchor(**a) for a in anchors)
-    for a in dict.fromkeys((*BASE, *extra)):
+    for a in dict.fromkeys((*BASE, *OPENLIGADB_ELEVEN_ANCHORS, *extra)):
         if a.league in leagues and instant(a.center_published_at) <= cutoff:
             pins[a.pin].append(a)
     reader = reader or HistoryReader()
@@ -609,8 +659,10 @@ def calendar_evidence(fixtures, as_of, *, reader=None, anchors=()):
     for f in fixtures:
         league = f["league"]
         row = {k: f[k] for k in ("registered_fixture", "league", "home", "away", "kickoff_beijing")}
-        providers = ("openfootball", "openligadb") if league == "epl" else ("openfootball",)
+        providers = calendar_sources(league)
         row["sources"] = {s: _source_result(f, records[(s, league)], cutoff) for s in providers}
+        if not providers:
+            row["reason"] = NO_SOURCE
         rows.append(row)
     return {"as_of_utc": cutoff.isoformat(), "sources": dict(source_receipts), "fixtures": rows}
 
@@ -628,7 +680,7 @@ def main():
     scan = json.loads(raw, object_pairs_hook=unique_keys)
     if instant(scan["as_of_beijing"]) > instant(args.as_of):
         parser.error("market scan received after decision cutoff")
-    rows = [f for f in scan["fixtures"] if f.get("sport") == "football" and f["league"] in LEAGUES]
+    rows = [f for f in scan["fixtures"] if f.get("sport") == "football" and f["league"] in CALENDAR_LEAGUES]
     result = calendar_evidence(rows, args.as_of, anchors=json.loads(args.anchors.read_bytes()) if args.anchors else ())
     print(json.dumps({"market_sha256": args.market_sha256, **result}, sort_keys=True, ensure_ascii=False))
 

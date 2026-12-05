@@ -6,6 +6,7 @@ import json
 import pytest
 
 from tools.historical_replay import approved_calendar_evidence as cal
+from tools.historical_replay import calendar_snapshot
 
 
 AS_OF = "2026-12-05T10:30:00Z"
@@ -30,14 +31,14 @@ class Reader:
         self.reads = []
 
     def add(self, tag, original, received, published, *, source="openligadb", proof=True, event_changes=None,
-            league="epl", round_number=None):
+            league="epl", round_number=None, status_key="status"):
         digest = sha256(tag.encode()).hexdigest()
         path, receipt_path = "original.json", "receipt.json" if proof else None
         a = cal.Anchor(source, league, "public-fixtures", tag, digest, path, published, receipt_path, round_number)
         raw = encoded(original)
-        url = ("https://api.openligadb.de/getmatchdata/pl/2026" + (f"/{round_number}" if round_number else "")
+        url = ("https://api.openligadb.de/" + cal.OPENLIGADB_SEASONS[league].source_path + (f"/{round_number}" if round_number else "")
                if source == "openligadb" else "https://openfootball.github.io/football.json/2026-27/en.1.json")
-        event = {"url": url, "requested_at": received, "received_at": received, "status": 200,
+        event = {"url": url, "requested_at": received, "received_at": received, status_key: 200,
                  "bytes": len(raw), "sha256": sha256(raw).hexdigest(), **(event_changes or {})}
         values = {path: raw}
         if proof:
@@ -98,6 +99,82 @@ def test_identical_source_body_separate_actual_receipts_and_deduplicated_publica
     assert evidence["receipt"]["http_received_at"] != evidence["previous_receipt"]["http_received_at"]
     assert reader.reads.count(later) == 1 and evidence["age_seconds"] == 540
     assert evidence["kickoff_utc"] == "2026-12-05T12:30:00+00:00" and evidence["unplayed"] is True
+
+
+def test_approved_competitions_without_a_verified_original_do_not_affect_other_fixtures(reader, monkeypatch):
+    monkeypatch.setattr(calendar_snapshot, "OPENLIGADB_LEAGUES", frozenset({"epl"}))
+    first, later = versions(reader)
+    independent = {"por", "scop", "bel1", "nor", "tur"}
+    missing = [{**FIXTURE, "league": league, "registered_fixture": "gamma:" + league + ":test"}
+               for league in sorted(independent)]
+    assert cal.CALENDAR_LEAGUES == set(cal.LEAGUES) | independent
+    assert all("openfootball" not in cal.calendar_sources(league) for league in independent)
+    results = cal.calendar_evidence([FIXTURE, *missing], AS_OF, reader=reader, anchors=(first, later))
+    england, *other = results["fixtures"]
+    assert england["sources"]["openligadb"]["state"] == "fresh"
+    assert [row["league"] for row in other] == [row["league"] for row in missing]
+    assert all(row["sources"] == {} and row["reason"] == "no_verified_calendar_source" for row in other)
+    assert set(reader.reads) == {first, later}
+
+
+@pytest.mark.parametrize(("changes", "reason"), [
+    ({}, None), ({"leagueId": 5996}, "invalid_pinned_calendar"), ({"leagueSeason": 2025}, "invalid_pinned_calendar"),
+    ({"leagueShortcut": "pl"}, "invalid_pinned_calendar"), ({"matchIsFinished": True}, "unplayed_unverified"),
+    ({"matchID": 83259}, "reschedule_not_verified"),
+])
+def test_registered_bundesliga_receipts_bind_the_exact_league_status_and_match(reader, changes, reason):
+    # Fields from the retained Bundesliga season response 575235cc…; the second GET below is a test clock.
+    observed = {"matchID": 83258, "leagueId": 4937, "leagueShortcut": "bl1", "leagueSeason": 2026,
+                "group": {"groupOrderID": 12}, "team1": {"teamName": "SC Freiburg"},
+                "team2": {"teamName": "TSG Hoffenheim"}, "lastUpdateDateTime": "2026-11-20T12:05:20.56",
+                "matchDateTimeUTC": "2026-12-05T14:30:00Z", "matchIsFinished": False, "goals": [], "matchResults": []}
+    fixture = {**FIXTURE, "registered_fixture": "gamma:bun:90118402", "league": "bun", "home": "SC Freiburg",
+               "away": "TSG 1899 Hoffenheim", "kickoff_beijing": "2026-12-05T22:30:00+08:00"}
+    first = reader.add("previous", [observed], "2026-12-03T13:27:25.361009Z", "2026-12-05T10:00:00Z",
+                       league="bun", status_key="http_status", event_changes={"requested_at": "2026-12-03T13:27:21.957550Z"})
+    second = reader.add("next", [{**observed, **changes}], "2026-12-05T10:21:00Z", "2026-12-05T10:25:00Z", league="bun")
+    data, = cal.calendar_evidence([fixture], AS_OF, reader=reader, anchors=[first, second])["fixtures"]
+    result = data["sources"]["openligadb"]
+    if reason:
+        assert result["state"] != "fresh" and reason in result["reasons"]
+    else:
+        assert (result["state"], result["round"], result["reschedule"]) == ("fresh", 12, "unchanged")
+        for receipt in (result["receipt"], result["previous_receipt"]):
+            assert receipt["source_competition"] == {"league": "bun", "league_id": 4937, "shortcut": "bl1", "season": 2026}
+            assert receipt["source_url"] == "https://api.openligadb.de/getmatchdata/bl1/2026"
+            assert receipt["http_status"] == 200
+        assert result["previous_receipt"]["http_requested_at"] != result["previous_receipt"]["http_received_at"]
+    first_only, = cal.calendar_evidence([fixture], AS_OF, reader=reader, anchors=[first])["fixtures"]
+    assert set(first_only["sources"]["openligadb"]["reasons"]) == {"expired_source_http_receipt", "reschedule_not_verified"}
+
+
+def test_eredivisie_native_http_receipt_binds_the_official_route_clock_and_competition():
+    source_path = "getmatchdata/ere/2026"
+    sha = "4802adf25979cc2134958d04b8c27a3abf7cc0a46610adad8af4fc2dc028aa6a"
+    original = {"sha256": sha, "bytes": 353124}
+    anchor = cal.Anchor("openligadb", "ere", "test", "test", "a" * 64, "original", "2026-12-05T13:00:00Z", "http")
+    receipt = {"receipt_kind": "producer_direct_http_capture", "source": "openligadb", "source_family": "openligadb",
+               "method": "GET", "http_status": 200, "state": "ok", "source_path": source_path,
+               "source_url": "https://api.openligadb.de/" + source_path, "upstream_revision": None,
+               "source_requested_at": "2026-12-05T12:51:18.938956Z", "request_started_at": "2026-12-05T12:51:18.938956Z",
+               "headers_received_at": "2026-12-05T12:51:19.738410Z", "publisher_received_at": "2026-12-05T12:51:20.740725Z",
+               "response_body_bytes": 353124, "sha256": sha, "license": "ODbL-1.0",
+               "attribution": "Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0.",
+               "publisher_receipt_id": "pm861-http-observation-v1:c07ad939255f553693aae5bc71d2f3e5a3306250e9b8866f4dc7c3f5eb3126ae"}
+    cutoff = cal.instant(anchor.center_published_at)
+    checked = cal._http_receipt(encoded(receipt), anchor, original, cutoff)
+    assert checked["http_headers_received_at"] == "2026-12-05T12:51:19.738410+00:00"
+    assert checked["http_event_receipt_id"] == receipt["publisher_receipt_id"]
+    for changes in ({"source_url": "https://api.openligadb.de/getmatchdata/bl1/2026"}, {"response_body_bytes": 7},
+                    {"headers_received_at": "2026-12-05T12:51:20.8Z"}, {"status": 429}, {"license": "CC0-1.0"}):
+        with pytest.raises(ValueError):
+            cal._http_receipt(encoded({**receipt, **changes}), anchor, original, cutoff)
+    row = game(matchID=88944, leagueShortcut="ERE", leagueId=6027, group={"groupOrderID": 15},
+               team1={"teamName": "Willem II"}, team2={"teamName": "Feyenoord Rotterdam"}, matchDateTimeUTC="2026-12-05T15:30:00Z")
+    data = cal._records(encoded([row]), anchor)
+    assert data[(cal.club_name("Willem II Tilburg"), cal.club_name("Feyenoord Rotterdam"))][0][1:4] == (("openligadb", 88944), 15, True)
+    with pytest.raises(ValueError, match="calendar_competition"):
+        cal._records(encoded([{**row, "leagueId": 4937}]), anchor)
 
 
 def test_observed_change_requires_same_identity_explicit_utc_and_both_raw_http_events(reader):

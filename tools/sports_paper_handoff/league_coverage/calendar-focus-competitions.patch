@@ -1,0 +1,26 @@
+--- a/scripts/football_focus.py
++++ b/scripts/football_focus.py
+@@ -199,7 +199,12 @@
+         info = row["info"]
+         counts["scheduled"] += 1
+         if row["id"] in european_report["by_fixture"]:
+-            observation = european_report["by_fixture"][row["id"]]
++            from football_daily import _approved_calendar_module
++            module = _approved_calendar_module()
++            supplement = (module.calendar_summary(row.get("approved_calendar"), row, now) if module else
++                          {"state": "unchecked", "sources": {}, "report_only": True, "reason": "calendar_reader_unverified"})
++            observation = {**european_report["by_fixture"][row["id"]], "approved_calendar": supplement,
++                           "approved_calendar_sources": supplement["sources"]}
+             reports.append(observation)
+             if not observation.get("count_as_distinct_fixture", True):
+                 counts["scheduled"] -= 1
+@@ -268,7 +273,8 @@
+             ready.append(Fixture(row, admitted, report))
+     _research_observations(research_rows, {r["fixture_key"]: r for r in reports}, now)
+     for observation in european_report["archive_only"]:
+-        reports.append(observation)
++        reports.append({**observation, "approved_calendar": {"state": "unchecked", "sources": {},
++                        "report_only": True, "reason": "market_fixture_unbound"}})
+         counts["scheduled"] += 1
+         if not observation["reference_forecast"]["probabilities"]:
+             counts["no_model"] += 1

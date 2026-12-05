@@ -1,3 +1,4 @@
+from copy import deepcopy
 from datetime import UTC, datetime, timedelta
 
 import pytest
@@ -5,7 +6,7 @@ import pytest
 from polymarket_alpha_lab.papersim.sports_paper_portfolio_store import jsonb
 from tests.test_sports_paper_runtime_adoption import db as db, native as native
 from tools.historical_replay import sync_approved_calendars as sync
-from tools.historical_replay.calendar_snapshot import bound_snapshot
+from tools.historical_replay.calendar_snapshot import NO_SOURCE, SOURCE_POLICY, bound_snapshot, calendar_summary
 
 
 NOW = datetime(2026, 12, 5, 12, tzinfo=UTC)
@@ -29,6 +30,103 @@ def observation(at):
     return {"registered_fixture": FIXTURE["id"], "league": "epl", "home": "Home", "away": "Away",
             "kickoff_beijing": TIP.isoformat(), "sources": {
                 "openfootball": {"state": "historical", "reasons": ["missing_time"]}, "openligadb": source(at)}}
+
+
+def german_observation():
+    fixture = dict(FIXTURE, id="market-bun", league="bun", home="Bayern", away="Mainz")
+    obs = {**observation(NOW), "registered_fixture": fixture["id"], "league": "bun", "home": "Bayern", "away": "Mainz"}
+    for key in ("receipt", "previous_receipt"):
+        obs["sources"]["openligadb"][key].update(
+            source_competition={"league": "bun", "league_id": 4937, "shortcut": "bl1", "season": 2026},
+            source_url="https://api.openligadb.de/getmatchdata/bl1/2026")
+    return fixture, obs
+
+
+def rehash(document):
+    return {**document, "sha256": sync._digest({k: v for k, v in document.items() if k != "sha256"})}
+
+
+def test_calendar_policy_binds_the_provider_set_and_preserves_legacy_receipts():
+    fixture, observation = german_observation()
+    doc = sync.document_for(fixture, observation, NOW)
+    assert doc["source_policy"] == SOURCE_POLICY
+    assert calendar_summary(doc, fixture, NOW)["state"] == "fresh"
+    assert calendar_summary(doc, fixture, NOW + timedelta(minutes=26))["state"] == "historical"
+    old = deepcopy(doc)
+    del old["source_policy"]
+    assert bound_snapshot(rehash(old), fixture, NOW) is None
+    del old["sources"]["openligadb"]
+    assert bound_snapshot(rehash(old), fixture, NOW)["sources"] == old["sources"]
+    assert bound_snapshot(rehash({**old, "source_policy": SOURCE_POLICY}), fixture, NOW) is None
+    for marker in (None, 2, "unknown"):
+        assert bound_snapshot(rehash({**doc, "source_policy": marker}), fixture, NOW) is None
+    spain = dict(fixture, league="lal")
+    assert bound_snapshot(rehash(dict(doc, league="lal")), spain, NOW) is None
+    invalid = deepcopy(doc)
+    invalid["sources"]["unknown"] = invalid["sources"].pop("openligadb")
+    assert bound_snapshot(rehash(invalid), fixture, NOW) is None
+
+
+def test_dutch_calendar_needs_two_original_observations_and_matches_the_native_competition_case():
+    fx, obs = german_observation()
+    fx["league"] = obs["league"] = "ere"
+    original = obs["sources"]["openligadb"]
+    for key in ("receipt", "previous_receipt"):
+        original[key].update(source_competition={"league": "ere", "league_id": 6027, "shortcut": "ERE", "season": 2026},
+                             source_url="https://api.openligadb.de/getmatchdata/ere/2026/34")
+    def read():
+        return calendar_summary(sync.document_for(fx, obs, NOW), fx, NOW)["sources"]["openligadb"]
+    assert read()["state"] == "fresh"
+    original["previous_receipt"]["source_competition"]["shortcut"] = "ere"
+    assert read()["state"] == "unchecked"
+    del original["previous_receipt"]
+    original.update(reschedule="unverified", state="historical", reasons=["reschedule_not_verified"])
+    assert read()["state"] == "historical" and read()["reasons"] == ["reschedule_not_verified"]
+
+
+@pytest.mark.parametrize("key", ["receipt", "previous_receipt"])
+@pytest.mark.parametrize("defect", ["scope", "missing_scope", "url", "foreign_host", "round", "native_prior"])
+def test_wrong_competition_or_legacy_only_native_observation_cannot_verify_bundesliga(key, defect):
+    fixture, observation = german_observation()
+    doc = sync.document_for(fixture, observation, NOW)
+    receipt = doc["sources"]["openligadb"][key]
+    if defect == "scope":
+        receipt["source_competition"]["league_id"] = 5996
+    elif defect == "missing_scope":
+        del receipt["source_competition"]
+    elif defect == "native_prior":
+        receipt.update(http_status=None, http_evidence_batch_id=57,
+                       http_evidence_dataset="peer-football-source-receipts-s2",
+                       http_evidence_version="source-778449c9b1e1b7159e00",
+                       http_evidence_manifest_sha256="bc77ac2b9f08229691e2ad535a2f3558ef6be03a22564054ca527e34354cc1c6",
+                       http_receipt_sha256="cb0ec29a402159f247d9af9b89dee0e1c564761b3df8bece26588e53cbc7c911",
+                       http_event_receipt_id="pm861-openligadb-native-v1:" + "c"*64)
+    else:
+        receipt["source_url"] = {
+            "url": "https://api.openligadb.de/getmatchdata/pl/2026",
+            "round": "https://api.openligadb.de/getmatchdata/bl1/2026/35",
+            "foreign_host": "https://example.org/getmatchdata/bl1/2026",
+        }[defect]
+    item = bound_snapshot(rehash(doc), fixture, NOW)["sources"]["openligadb"]
+    assert item["state"] == "unchecked" and "valid_until" not in item
+
+
+@pytest.mark.parametrize("league", ["por", "scop", "bel1", "nor", "tur"])
+def test_independent_research_documents_have_an_explicit_missing_provider_and_cannot_claim_a_foreign_one(league):
+    fx = dict(FIXTURE, league=league)
+    obs = {**observation(NOW), "league": league, "sources": {}, "reason": NO_SOURCE}
+    doc = sync.document_for(fx, obs, NOW)
+    summary = calendar_summary(doc, fx, NOW)
+    assert summary["state"] == "unchecked" and summary["sources"] == {} and summary["reason"] == NO_SOURCE
+    assert summary["snapshot_sha256"] == doc["sha256"] and doc["source_policy"] == SOURCE_POLICY
+    missing = {k: v for k, v in doc.items() if k != "reason"}
+    assert bound_snapshot(rehash(missing), fx, NOW) is None
+    with pytest.raises(ValueError, match="different_sources"):
+        sync.document_for(fx, {k: v for k, v in obs.items() if k != "reason"}, NOW)
+    foreign = dict(doc, sources={"openligadb": source(NOW)})
+    assert bound_snapshot(rehash(foreign), fx, NOW) is None
+    assert calendar_summary(None, fx, NOW)["reason"] == NO_SOURCE
+    assert calendar_summary(None, fx, NOW)["snapshot_state"] == "not_received"
 
 
 def test_expiry_uses_original_http_clock_and_leaves_the_immutable_receipt_intact():
@@ -117,3 +215,28 @@ def test_private_postgres_tips_do_not_regress_and_raw_receipts_survive_retries(d
         connection.execute("UPDATE football_notify.fixture SET revision=2 WHERE id=%s", (FIXTURE["id"],))
         assert sync.publish(connection, FIXTURE, second) == "fixture_changed"
         assert sync._lookup(connection, tip) == second
+
+
+def test_scheduled_calendar_sync_counts_independent_fixtures_without_inventing_an_alternate_source(db):
+    connect, _ = db
+    class Reader:
+        catalog = {"entries": []}
+        def __init__(self, as_of):
+            assert sync._time(as_of) == NOW
+
+    with connect() as conn:
+        for key, league in (("r-portugal", "por"), ("r-belgium", "bel1"), ("other", "unknown")):
+            fx = dict(FIXTURE, id=key, league=league, sport="football")
+            conn.execute("""INSERT INTO football_notify.fixture
+                (id,revision,kickoff,fixture_state,info,watch,highlight,first_seen,last_seen)
+                VALUES (%s,1,%s,'scheduled',%s,true,false,%s,%s)""", (key, TIP, jsonb(fx), NOW, NOW))
+        with conn.transaction():
+            output = sync.synchronize(conn, NOW, reader_factory=Reader)
+            assert output["source_states"] == {NO_SOURCE: 2} and output["scheduled"] == 2 and output["complete"]
+            repeated = sync.synchronize(conn, NOW, reader_factory=Reader)
+            assert repeated["state"] == "same_publications_and_fixtures"
+        for key in ("r-portugal", "r-belgium"):
+            doc = sync._lookup(conn, sync.PREFIX + f"fixture/{key}/1")
+            assert doc["reason"] == NO_SOURCE and doc["sources"] == {} and doc["source_policy"] == SOURCE_POLICY
+            assert sync._lookup(conn, sync.PREFIX + "receipt/" + doc["sha256"]) == doc
+        assert sync._lookup(conn, sync.PREFIX + "fixture/other/1") is None

@@ -9,7 +9,6 @@ from pathlib import Path
 import sys
 
 from polymarket_alpha_lab.papersim.fixture_predictions import _digest, _iso, _time
-from polymarket_alpha_lab.papersim.football_admission.calendar import COMPETITIONS
 from polymarket_alpha_lab.papersim.sports_paper_portfolio_store import jsonb
 from polymarket_alpha_lab.papersim.store_psycopg import connect_sports_paper_peer
 from tools.historical_replay import approved_calendar_evidence as evidence
@@ -29,7 +28,7 @@ def fixtures_at(connection, now):
          WHERE fixture_state='scheduled' AND first_seen<=%s AND last_seen<=%s AND kickoff>%s AND kickoff<=%s
            AND coalesce(info->>'sport','football')='football' AND info->>'league'=ANY(%s)
          ORDER BY id
-        """, (now, now, now, now + timedelta(hours=72), sorted(COMPETITIONS))).fetchall()
+        """, (now, now, now, now + timedelta(hours=72), sorted(snapshots.CALENDAR_LEAGUES))).fetchall()
     return [{**r, "kickoff": _iso(r["kickoff"])} for r in rows if r["home"] and r["away"] and r["home"] != r["away"]]
 
 
@@ -93,12 +92,18 @@ def document_for(fixture, observation, now):
             any(fixture[k] != observation[k] for k in ("league", "home", "away")) or
             _time(fixture["kickoff"]) != _time(observation["kickoff_beijing"])):
         raise ValueError("approved_calendar_evaluator_returned_different_fixture")
+    expected = set(snapshots.calendar_sources(fixture["league"]))
+    if (fixture["league"] not in snapshots.CALENDAR_LEAGUES or set(observation["sources"]) != expected
+            or not expected and observation.get("reason") != snapshots.NO_SOURCE):
+        raise ValueError("approved_calendar_evaluator_returned_different_sources")
     sources = {}
     for name, row in observation["sources"].items():
-        checked = snapshots._at_read(name, row, now, now, _time(fixture["kickoff"]))
+        checked = snapshots._at_read(name, row, now, now, _time(fixture["kickoff"]), league=fixture["league"])
         sources[name] = {k: v for k, v in checked.items() if k != "age_seconds"}
     item = {k: fixture[k] for k in REBIND if k != "id"}
-    item.update(fixture_id=fixture["id"], evaluated_at=_iso(now), sources=sources)
+    item.update(fixture_id=fixture["id"], evaluated_at=_iso(now), source_policy=snapshots.SOURCE_POLICY, sources=sources)
+    if not expected:
+        item["reason"] = snapshots.NO_SOURCE
     return {**item, "sha256": _digest(item)}
 
 
@@ -132,6 +137,8 @@ def synchronize(connection, now, *, reader_factory=ListedReader):
         for fixture in fixtures:
             doc = document_for(fixture, observations[fixture["id"]], now)
             writes[publish(connection, fixture, doc)] += 1
+            if not doc["sources"]:
+                states[doc["reason"]] += 1
             for name, value in doc["sources"].items():
                 states[f"{name}/{value['state']}"] += 1
                 retry |= bool({"invalid_pinned_calendar", "invalid_source_assessment", "no_pinned_publication_at_cutoff"}

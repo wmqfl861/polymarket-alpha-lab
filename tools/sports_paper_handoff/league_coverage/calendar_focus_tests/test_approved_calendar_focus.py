@@ -63,6 +63,28 @@ def test_focus_caps_openfootball_at_verified_branch_expiry(monkeypatch):
     assert focus._approved_calendar(row, NOW)[1] is None
 
 
+def test_independent_calendar_and_missing_supplement_remain_visible_without_a_formal_candidate(monkeypatch):
+    row = fixture("por")
+    state = {"status": "active"}
+    base = {"fixture_key": row["id"], "league": "por", "status": "research_only", "calendar_source": state,
+            "reference_forecast": {"probabilities": {"home": .44}},
+            "research_observation": {"amount_cny": 0, "status": "sealed_research_window"}, "formal_recommendation": False}
+    standalone = {**base, "fixture_key": "calendar-only", "market_fixture_bound": False}
+    monkeypatch.setattr(focus.european, "read_references", lambda *_: {
+        "by_fixture": {row["id"]: base}, "archive_only": [standalone], "leagues": focus.european._league_summary()})
+    monkeypatch.setattr(focus, "CalendarAccess", lambda *_: pytest.fail("independent fixture used the seven-league source"))
+    monkeypatch.setattr(focus, "_research_observations", lambda *_: None)
+    db = MagicMock()
+    db.execute.return_value.fetchall.return_value = [row]
+    ready, reports, counts = focus._inventory(db, NOW, TIP, set())
+    assert ready == [] and len(reports) == counts["scheduled"] == 2
+    assert reports[0]["approved_calendar"]["reason"] == "no_verified_calendar_source"
+    assert reports[0]["approved_calendar"]["snapshot_state"] == "not_received"
+    assert reports[1]["approved_calendar"]["reason"] == "market_fixture_unbound"
+    assert all(report["calendar_source"] == state and report["formal_recommendation"] is False for report in reports)
+    assert "approved_calendar" not in base and "approved_calendar" not in standalone
+
+
 def test_changed_calendar_on_price_recheck_excludes_the_candidate(monkeypatch):
     row = fixture("epl")
     key = row["id"]
