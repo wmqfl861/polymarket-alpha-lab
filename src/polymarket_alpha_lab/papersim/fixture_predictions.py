@@ -6,6 +6,7 @@ from datetime import UTC, datetime, timedelta
 import hashlib
 import json
 
+from .euro_soccer_sources import LEAGUES as EURO_STUDY
 from .football_admission.calendar import COMPETITIONS as ACTIVE_FOOTBALL, MODEL_AGE
 from .football_evidence.database import is_hex
 from .football_evidence.research import COMPETITIONS as RESEARCH_FOOTBALL, FORECAST_AGE
@@ -83,6 +84,16 @@ def _forecast_at_cutoff(published, now):
     if not published:
         return _empty("fixture_updated_after_cutoff")
     forecast = published["forecast"]
+    if forecast.get("basis") == "archived_european_research_baseline":
+        from .euro_soccer_markets import capture_slot
+
+        tip = _time(published.get("kickoff"))
+        models = forecast.get("models") or []
+        if not tip or not models:
+            return _empty("european_study_observation_unavailable")
+        slot = capture_slot(tip, now)
+        expired = slot is None or any(model.get("slot") != slot for model in models)
+        return dict(forecast, report_only=True, expired=expired)
     if _time(published["recorded_at"]) == now:
         return forecast
     if forecast["basis"] == "market_reference":
@@ -236,7 +247,7 @@ def _scope(row):
     if info.get("sport") == "basketball":
         registered = league in RESEARCH_BASKETBALL or league in {"cbb", "cwbb"}
     else:
-        registered = league in ACTIVE_FOOTBALL or league in RESEARCH_FOOTBALL
+        registered = league in ACTIVE_FOOTBALL or league in RESEARCH_FOOTBALL or league in EURO_STUDY
     if registered or row["watch"] or info.get("highlight") or info.get("model") or info.get("research"):
         return "reference"
     return "discovery"
@@ -259,6 +270,11 @@ def _decision(row, forecast, review, official, now):
         reason = "no_recorded_pregame_decision"
     elif _scope(row) == "discovery":
         reason = "outside_registered_models"
+    elif row["info"].get("sport", "football") == "football" and row["info"].get("league") in EURO_STUDY:
+        reason = forecast.get("team_model_reason") if forecast["basis"] == "market_reference" else None
+        if not forecast["probabilities"]:
+            reason = forecast.get("reason_code") or forecast.get("reason")
+        reason = reason or "research_only"
     elif row["info"].get("sport", "football") == "football" and not row["info"].get("fixture_id"):
         reason = "independent_fixture_missing"
     elif not forecast["probabilities"]:
@@ -341,7 +357,7 @@ def _bound(row, document):
             and _time(document.get("kickoff")) == row["kickoff"])
 
 
-def _forecast(row, now, college, seasons, research_cache=None):
+def _forecast(row, now, college, seasons, research_cache=None, study=None):
     info = row["info"]
     if row["kickoff"] <= now:
         return _retained_forecast(row, college, now)
@@ -354,6 +370,14 @@ def _forecast(row, now, college, seasons, research_cache=None):
     if info.get("sport", "football") == "basketball":
         from .basketball_scan.prediction_report import basketball_predictions
         forecast = basketball_predictions(info, as_of=now, college_forecast=college.get(row["id"]))
+    elif info.get("league") in EURO_STUDY:
+        reference = (study or {}).get(row["id"])
+        if reference is None:
+            forecast = _empty("european_study_observation_unavailable")
+        else:
+            forecast = dict(reference["reference_forecast"], report_only=True)
+            if not forecast.get("probabilities"):
+                forecast["reason"] = reference["status"]
     else:
         from .football_scan.prediction_report import archived_football_prediction, cached_research_prediction, football_predictions
         forecast = football_predictions(info, as_of=now)
@@ -422,7 +446,8 @@ def _evaluate(connection, now, hours, past_hours, *, catch_up=False, include_res
         )
         college.update((r["fixture_key"], r) for r in frozen)
     seasons, research_cache = {}, {}
-    if any(_scope(f) == "reference" and f["info"].get("sport", "football") == "football" for f in future):
+    if any(_scope(f) == "reference" and f["info"].get("sport", "football") == "football"
+           and f["info"].get("league") not in EURO_STUDY for f in future):
         cache = connection.execute(
             "SELECT payload->'seasons' AS seasons FROM football_notify.source_cache WHERE cache_key='feed/1'"
         ).fetchone()
@@ -431,13 +456,20 @@ def _evaluate(connection, now, hours, past_hours, *, catch_up=False, include_res
         cached = connection.execute("SELECT payload FROM football_notify.source_cache WHERE cache_key='research/1'").fetchone()
         research_cache = cached["payload"] if cached else {}
 
+    study = {}
+    study_rows = [f for f in future if f["info"].get("sport", "football") == "football"
+                  and f["info"].get("league") in EURO_STUDY and f["last_seen"] <= now and f["id"] not in published]
+    if study_rows:
+        from .euro_soccer_prediction_reference import read_references
+        study = read_references(study_rows, now, now + timedelta(hours=hours))["by_fixture"]
+
     forecasts, past_missing = {}, []
     for row in fixtures:
         try:
             if row["kickoff"] > now and (row["last_seen"] > now or row["id"] in published):
                 forecast = _forecast_at_cutoff(published.get(row["id"]), now)
             else:
-                forecast = _forecast(row, now, college, seasons, research_cache)
+                forecast = _forecast(row, now, college, seasons, research_cache, study)
         except (ValueError, TypeError, KeyError, ArithmeticError) as error:
             # One malformed packet must remain visible without starving the other games.
             forecast = _empty("invalid_model_evidence")
@@ -469,10 +501,16 @@ def _evaluate(connection, now, hours, past_hours, *, catch_up=False, include_res
             "kickoff": _iso(row["kickoff"]), "scope": _scope(row), "forecast": forecast,
             "decision": _decision(row, forecast, reviews.get(key), positions.get(key), now),
         }
+        if key[0] in study:
+            reference = study[key[0]]
+            document["european_research"] = {name: reference[name] for name in
+                                              ("status", "calendar_source", "research_observation")}
         if key[0] in published and row["kickoff"] > now:
             for field in ("sport", "league", "home", "away", "scope"):
                 document[field] = previous[field]
             document["decision"] = _published_decision(row, previous, forecast, reviews.get(key), positions.get(key), now)
+            if "european_research" in previous:
+                document["european_research"] = previous["european_research"]
         if key in watches:
             document["zero_stake_watch"] = watches[key]
         if row["kickoff"] <= now and document["scope"] == "reference" and forecast["basis"] in ("unavailable", "market_reference"):

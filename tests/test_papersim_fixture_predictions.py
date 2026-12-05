@@ -1,5 +1,7 @@
 from datetime import UTC, datetime, timedelta
 
+import pytest
+
 from polymarket_alpha_lab.papersim import fixture_predictions as coverage
 from polymarket_alpha_lab.papersim.sports_paper_portfolio_store import jsonb
 from tests.test_sports_paper_runtime_adoption import db as db, native as native
@@ -14,6 +16,62 @@ def fixture(key="g1", *, minutes=45, watch=True):
             "last_seen": NOW - timedelta(minutes=1), "fixture_state": "scheduled", "watch": watch,
             "info": {"id": key, "sport": "football", "league": "epl", "root_event_id": "91", "state": "scheduled", "home": "H",
                      "away": "A", "kickoff": tip.isoformat()}, "saved": None}
+
+
+@pytest.mark.parametrize("league", ["por", "scop", "bel1", "nor", "tur"])
+def test_european_forward_studies_have_a_decision_even_without_a_sealed_prediction(league):
+    row = fixture(watch=False)
+    row["info"]["league"] = league
+    assert coverage._scope(row) == "reference"
+    status = "calendar_source_paused"
+    forecast = coverage._forecast(row, NOW, {}, {}, study={row["id"]: {
+        "status": status, "reference_forecast": {"basis": "unavailable", "probabilities": {}, "models": []}}})
+    assert forecast["probabilities"] == {} and forecast["report_only"]
+    assert coverage._decision(row, forecast, None, None, NOW) == {"status": "not_recommended", "reason": status}
+    row["info"]["league"] = "unregistered-competition"
+    assert coverage._scope(row) == "discovery"
+
+
+def test_european_report_reads_forward_studies_once_and_keeps_model_research_only(db, monkeypatch):
+    from polymarket_alpha_lab.papersim import euro_soccer_prediction_reference as study
+
+    connect, _ = db
+    games = [fixture("study1", watch=False), fixture("study2", watch=False)]
+    calls = []
+
+    def read(rows, as_of, end):
+        calls.append(([row["id"] for row in rows], as_of, end))
+        return {"by_fixture": {row["id"]: {
+            "status": "research_only", "calendar_source": {"status": "available"},
+            "reference_forecast": {"basis": "archived_team_model", "probabilities": {"over_2_5": .51}, "models": []},
+            "research_observation": {"status": "research_only", "amount_cny": 0}} for row in rows}}
+
+    monkeypatch.setattr(study, "read_references", read)
+    with connect() as connection:
+        for game in games:
+            game["info"]["league"] = "scop"
+            connection.execute("""INSERT INTO football_notify.fixture
+                (id,revision,kickoff,fixture_state,info,watch,highlight,first_seen,last_seen)
+                VALUES (%(id)s,%(revision)s,%(kickoff)s,%(fixture_state)s,%(info)s,false,false,%(first_seen)s,%(last_seen)s)""",
+                               {**game, "info": jsonb(game["info"])})
+        result = coverage.report(connection, NOW)
+        assert calls == [(["study1", "study2"], NOW, NOW + timedelta(hours=24))]
+        for game in result["fixtures"]:
+            assert game["scope"] == "reference"
+            assert game["forecast"]["probabilities"] == {"over_2_5": .51}
+            assert game["decision"] == {"status": "not_recommended", "reason": "research_only"}
+            assert game["european_research"]["research_observation"]["amount_cny"] == 0
+
+
+def test_archived_european_probability_keeps_its_original_forward_window_when_replayed():
+    tip = NOW + timedelta(minutes=25)
+    forecast = {"basis": "archived_european_research_baseline", "models": [{"slot": "forward"}],
+                "probabilities": {"over_2_5": .51}, "expired": False, "report_only": True}
+    published = {"kickoff": tip.isoformat(), "recorded_at": NOW.isoformat(), "forecast": forecast}
+    assert coverage._forecast_at_cutoff(published, tip - timedelta(minutes=20, microseconds=1))["expired"] is False
+    replay = coverage._forecast_at_cutoff(published, tip - timedelta(minutes=20))
+    assert replay["expired"] is True and replay["report_only"] is True
+    assert replay["probabilities"] == forecast["probabilities"]
 
 
 def market(row):
