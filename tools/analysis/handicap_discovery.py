@@ -4,6 +4,7 @@ from collections import Counter
 from polymarket_alpha_lab.papersim.adapters import polymarket as pm
 from polymarket_alpha_lab.papersim.basketball_study import public_data as common
 from polymarket_alpha_lab.papersim.football_evidence import public_data as football
+from polymarket_alpha_lab.papersim.sports_fixture_events import with_registered_root
 
 from .sports_handicap_quotes import handicap
 
@@ -17,18 +18,7 @@ def fixture_event_view(fixture, method):
         return fixture
     if method != ROOT_EVENT_METHOD:
         raise ValueError("unknown spread fixture event method")
-    if fixture.get("root_event_id") in (None, ""):
-        return fixture
-    root, base = common.numeric_id(fixture["root_event_id"]), fixture.get("base_slug")
-    if not root or root == "0" or not isinstance(base, str) or not base:
-        raise ValueError("invalid registered root event identity")
-    events = common.rows(fixture.get("events"))
-    matched = [ref for ref in events if common.numeric_id(ref.get("id")) == root or ref.get("slug") == base]
-    if any(common.numeric_id(ref.get("id")) != root or ref.get("slug") != base for ref in matched):
-        raise ValueError("conflicting registered root event identity")
-    if matched:
-        return fixture
-    return dict(fixture, events=[{"id": root, "slug": base}, *events])
+    return with_registered_root(fixture)
 
 
 def check_fixture_event(fixture, ref, event, *, legacy_selection=False):

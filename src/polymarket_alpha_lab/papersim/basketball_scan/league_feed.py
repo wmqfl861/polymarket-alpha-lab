@@ -220,6 +220,137 @@ def _independent(info, cache, now):
     return (matched | {"schedule_source": board["url"], "schedule_observed_at": board["observed_at"]}) if matched else None
 
 
+def _nba_total_targets(request, by_id, by_slug):
+    from urllib.parse import parse_qs, urlsplit
+
+    if request.get("method") != "GET" or request.get("body") is not None:
+        return set()
+    url = request.get("url", "")
+    if not isinstance(url, str) or not url.startswith(GAMMA + "/markets"):
+        return set()
+    parts = urlsplit(url)
+    if parts.fragment:
+        return set()
+    if not parts.query:
+        if parts.path.startswith("/markets/slug/"):
+            slug = parts.path.removeprefix("/markets/slug/")
+            return {by_slug[slug]} if slug in by_slug else set()
+        market_id = parts.path.removeprefix("/markets/")
+        return {market_id} if market_id in by_id else set()
+    if parts.path != "/markets":
+        return set()
+    try:
+        query = parse_qs(parts.query, keep_blank_values=True, max_num_fields=80, strict_parsing=True)
+    except ValueError:
+        return set()
+    if not query.keys() <= {"closed", "active", "limit", "slug", "id"} or ("id" in query) == ("slug" in query):
+        return set()
+    if "id" in query:
+        return by_id.keys() & query["id"]
+    return {by_slug[slug] for slug in query["slug"] if slug in by_slug}
+
+
+def _same_nba_total_event(info, market, raw):
+    from polymarket_alpha_lab.papersim.basketball_study.public_data import _gamma_state
+
+    if raw.get("gameId") is not None and numeric_id(raw["gameId"]) != numeric_id(info.get("game_id")):
+        return False
+    if "events" not in raw:
+        return True  # The retained market ID, slug, condition, tip, sides and terms must still match.
+    attached = [event for event in rows(raw["events"])
+                if numeric_id(event.get("id")) == market.event_id or event.get("slug") == market.event_slug]
+    if len(attached) != 1:
+        return False
+    event = attached[0]
+    if numeric_id(event.get("id")) != market.event_id or event.get("slug") != market.event_slug:
+        return False
+    if event.get("gameId") is not None and numeric_id(event["gameId"]) != numeric_id(info.get("game_id")):
+        return False
+    if event.get("startTime") is not None and stamp(event["startTime"]) != stamp(info["kickoff"]):
+        return False
+    return (event.get("active") is not False and event.get("closed") is not True and event.get("archived") is not True
+            and _gamma_state(event) == "scheduled")
+
+
+def _retained_nba_total_proofs(originals, pending, clock, deadline):
+    from polymarket_alpha_lab.papersim.sports_settlement.basketball import _MODEL_AGE
+
+    ids = Counter(market.id for _, market, _ in pending)
+    slugs = Counter(market.raw["slug"] for _, market, _ in pending)
+    by_id = {market.id: (info, market, doc) for info, market, doc in pending
+             if ids[market.id] == 1 and slugs[market.raw["slug"]] == 1}
+    by_slug = {market.raw["slug"]: key for key, (_, market, _) in by_id.items()}
+    end = clock()
+    latest = {}
+    for ref, receipt in originals.gamma_near(end - _MODEL_AGE, end + timedelta(microseconds=1)):
+        for key in _nba_total_targets(receipt["request"], by_id, by_slug):
+            observed = stamp(ref["received_at"])
+            if key not in latest or observed > latest[key][0]:
+                latest[key] = (observed, ref)
+            elif observed == latest[key][0]:
+                latest[key] = (observed, None)  # Conflicting or non-unique acquisition clock.
+    proofs = []
+    for key, (observed, ref) in latest.items():
+        if time.monotonic() >= deadline:
+            break
+        if ref is None:
+            continue
+        info, market, document = by_id[key]
+        receipt, payload = originals.response(ref)
+        if key not in _nba_total_targets(receipt["request"], by_id, by_slug):
+            continue
+        # The newest exact request governs, even if it returned no matching market or the terms changed.
+        if "?" in receipt["request"]["url"]:
+            candidates = rows(payload)
+        else:
+            candidates = [record(payload)]
+        matches = [raw for raw in candidates if numeric_id(raw.get("id")) == key or raw.get("slug") == market.raw["slug"]]
+        if len(matches) != 1 or not _same_nba_total_event(info, market, matches[0]):
+            continue
+        counterpart = _contract(info, matches[0], market.event_id, market.event_slug)
+        if counterpart is None or counterpart.terms != market.terms:
+            continue
+        proof = {"direct_contract_verified": True, "direct_contract_observed_at": utc_iso(observed),
+                 "direct_contract_body_sha256": ref["sha256"], "direct_contract_receipt_sha256": ref["receipt_sha256"],
+                 "fixture_key": info["id"], "kickoff": info["kickoff"]}
+        now = clock()
+        if now < stamp(info["kickoff"]) and _fresh_managed_contract(info, document | proof, now):
+            proofs.append((document, proof))
+    return proofs
+
+
+def _verify_nba_totals(pending, clock, deadline):
+    if not pending or time.monotonic() >= deadline:
+        return 0
+    from contextlib import closing
+    from os import environ
+    from pathlib import Path
+    try:
+        from polymarket_alpha_lab.papersim.sports_focus_archive import Originals
+        from polymarket_alpha_lab.papersim import store_psycopg as native
+    except ImportError:
+        return 0
+
+    root = environ.get("PAL_PREDICTION_STUDY_ROOT")
+    if not root:
+        if not environ.get("PAL_PG_DATABASE") or not environ.get("PAL_PG_ROLE"):
+            return 0
+        root = Path(environ.get("XDG_DATA_HOME", Path.home() / ".local/share")) / "polymarket-alpha-lab/euro-soccer"
+    root = Path(root)
+    if not root.is_absolute() or not (root / ".local/postgres/instance.json").is_file():
+        return 0
+    try:
+        with closing(native.connect_managed(root)) as study, study.transaction():
+            study.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+            study.execute("SET LOCAL statement_timeout='2s'")
+            verified = _retained_nba_total_proofs(Originals(study), pending, clock, deadline)
+    except (native.driver_error_type(), native.PapersimStoreError, ImportError, OSError, ValueError, TypeError, KeyError):
+        return 0
+    for document, proof in verified:
+        document.update(proof)
+    return len(verified)
+
+
 def discover(now: datetime, hours: int = 72, source_cache: dict | None = None, *, managed_scopes=()) -> tuple[list[dict], dict]:
     """Return every discoverable basketball game and bounded source diagnostics."""
     if now.utcoffset() is None or type(hours) is not int or not 1 <= hours <= 168:
@@ -287,15 +418,22 @@ def discover(now: datetime, hours: int = 72, source_cache: dict | None = None, *
         eligible = [item for item in fixtures if item["model_status"] == "paper_gate_passed"
                     or (item["league"] in managed_leagues and record(item.get("model")).get("model_version") == models.EURO_VERSION)]
         euro_contracts = []
+        nba_totals = []
         with ThreadPoolExecutor(max_workers=8) as pool:
             for info, market_info in zip(eligible, pool.map(lambda item: _fixture_markets(item, clock, deadline), eligible)):
                 _, _, markets, missing = market_info
                 info["basketball_contracts"] = []
+                has_total_model = info["league"] == "nba" and any(
+                    "total" in nba_families.get(record(info.get(key)).get("model_version"), ())
+                    for key in ("model", "nba_ratings_model"))
                 for market in markets:
                     if market.scope != EXPLICIT_OT:
                         continue
                     if info["league"] == "nba":
-                        info["basketball_contracts"].append(market.document())
+                        document = market.document()
+                        info["basketball_contracts"].append(document)
+                        if has_total_model and market.kind == "total" and market.team_side is None:
+                            nba_totals.append((info, market, document))
                     elif _scope(info["league"], market.kind, market.line, market.team_side, models.EURO_VERSION) in managed:
                         euro_contracts.append((info, market))
                 if missing:
@@ -309,6 +447,8 @@ def discover(now: datetime, hours: int = 72, source_cache: dict | None = None, *
                     continue
                 info["basketball_contracts"].append(market.document() | {"direct_contract_verified": True,
                     "direct_contract_observed_at": utc_iso(observed), "fixture_key": info["id"], "kickoff": info["kickoff"]})
+        if _verify_nba_totals(nba_totals, clock, deadline) < len(nba_totals):
+            errors.append("nba:direct_market_metadata_unverified")
         for info in eligible:
             if info["league"] in managed_leagues and approved_scopes(report, now=clock(), fixture=info, managed_scopes=managed):
                 info["model_status"] = info["reason"] = "paper_gate_passed"

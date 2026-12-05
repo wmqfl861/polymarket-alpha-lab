@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -23,6 +24,8 @@ SENDER = Path("hc-hermes-weixin/scripts")
 PATCH = HERE / "focus_quote_expiry/transport-margin.patch"
 RECEIPT_ENTRY = SENDER / "invoke_hermes.ps1"
 RECEIPT_PATCH = HERE / "delivery_diagnostics/owner-reply.patch"
+MARKET_ENTRY = SPORTS / "basketball_feed.py"
+MARKET_PATCH = HERE / "market_discovery/registered-markets.patch"
 PINS = {
     SPORTS / "football_daily.py": ("39be679f5461c5da9a62c603591ac0ee677ff00e88e52cc2ff369fcaa6801231",
                                    "999e741b54d548c4e97031f8a8abf6f61dd0ab24b10d4c4c006935c9b48c6171"),
@@ -34,10 +37,13 @@ PINS = {
     SENDER / "send_weixin.py": ("b5844fd5f441aaeb232d86c6275b573524f6e6072568d05086c9456a4682f0ba",),
     RECEIPT_ENTRY: ("d1e842fb685ebb1f56c4624886aa859102a6f2436a7a72b89c20c534679f88ba",
                     "c1a559be3830e5fb6d460ddb5f90e24d43545cbb6efd1ad9752bd59a370351a0"),
+    MARKET_ENTRY: ("ac1d098406aa5d1e6eeafe0b5a8ac0033b751324f6d220f501660289858d3e2c",
+                   "65b0302bafaf7d4c19fc2e4eec11e71764ef27738b603519b0198794317801da"),
 }
 ARCHIVED = ("tests", "fx57/tests", "fx57_deployed/tests", "fx57_retained/tests")
 BASELINE = ("fixture_predictions/tests", "focus_quote_expiry/tests/test_focus_quote_expiry.py", "delivery_diagnostics/tests")
-CANDIDATE = ("fixture_predictions/tests", "focus_quote_expiry/tests/test_transport_margin.py", "delivery_diagnostics/tests")
+CANDIDATE = ("fixture_predictions/tests", "focus_quote_expiry/tests/test_transport_margin.py", "delivery_diagnostics/tests",
+             "market_discovery/tests")
 
 
 def digest(path):
@@ -49,13 +55,15 @@ def staged_skills(tmp, skills):
     for name, hashes in PINS.items():
         if installed[name] not in hashes:
             raise ValueError(f"unrecognized script digest: {name}")
-    versions = {installed[name] == hashes[-1] for name, hashes in PINS.items()
-                if len(hashes) == 2 and name != RECEIPT_ENTRY}
+    versions = {installed[name] == PINS[name][-1]
+                for name in (SPORTS / "football_daily.py", SPORTS / "local_weixin_delivery.py")}
     if len(versions) != 1:
         raise ValueError("partial notification installation")
     margin_installed = versions.pop()
     receipt_installed = installed[RECEIPT_ENTRY] == PINS[RECEIPT_ENTRY][-1]
-    changes = ((margin_installed, PATCH, SPORTS.parent), (receipt_installed, RECEIPT_PATCH, SENDER.parent))
+    markets_installed = installed[MARKET_ENTRY] == PINS[MARKET_ENTRY][-1]
+    changes = ((margin_installed, PATCH, SPORTS.parent), (receipt_installed, RECEIPT_PATCH, SENDER.parent),
+               (markets_installed, MARKET_PATCH, SPORTS.parent))
     staged = {}
     for label, candidate in (("baseline", False), ("candidate", True)):
         stage = tmp / label
@@ -73,8 +81,11 @@ def staged_skills(tmp, skills):
                 raise ValueError(f"staged digest mismatch: {name}")
         staged[label] = stage
     releases = {(False, False): "baseline", (True, False): "transport-margin",
-                (False, True): "owner-reply-only", (True, True): "candidate"}
-    return releases[margin_installed, receipt_installed], {str(k): v for k, v in installed.items()}, staged
+                (False, True): "owner-reply-only", (True, True): "owner-reply"}
+    version = releases[margin_installed, receipt_installed]
+    if markets_installed:
+        version = "candidate" if margin_installed and receipt_installed else version + "+market-discovery"
+    return version, {str(k): v for k, v in installed.items()}, staged
 
 
 def test_group(directories, scripts, skills, tmp, pg):
@@ -103,7 +114,70 @@ def test_group(directories, scripts, skills, tmp, pg):
     return summary
 
 
-def schedule(skills):
+SCAN_WRAPPER_TEMPLATE = "e5bb4c320c58a8926c0fdc08fccb41105fb98d9526cc6bb3fdb74c9e65fb1676"
+SCAN_IMPORT_PROBE = """
+from pathlib import Path
+import sys
+checkout, scripts = map(Path, sys.argv[1:])
+sys.path[:0] = [str(checkout / 'src'), str(checkout), str(scripts)]
+from polymarket_alpha_lab.papersim.basketball_scan import __main__, league_feed, service
+import basketball_feed, basketball_focus, sports_focus
+core = checkout / 'src'
+if not all(Path(module.__file__).resolve().is_relative_to(core) for module in (__main__, league_feed, service)):
+    raise SystemExit(1)
+if not all(Path(module.__file__).resolve().parent == scripts for module in (basketball_feed, basketball_focus, sports_focus)):
+    raise SystemExit(1)
+if basketball_focus.basketball is not basketball_feed:
+    raise SystemExit(1)
+"""
+
+
+def scan_binding(exec_start, working_directory, skills):
+    """Verify the installed isolated wrapper, its Git guards and the import paths it actually uses."""
+    entries = re.findall(r"argv\[\]=([^;]+)", exec_start)
+    executables = re.findall(r"(?:\{|;)\s*path=([^;]+)", exec_start)
+    if len(entries) != 1 or len(executables) != 1:
+        raise ValueError("basketball_scan_exec_not_unique")
+    argv = shlex.split(entries[0])
+    interpreter = Path.home() / "polymarket-alpha-lab/.venv/bin/python"
+    if len(argv) != 4 or argv[:3] != [str(interpreter), "-I", "-B"] or executables[0].strip() != str(interpreter):
+        raise ValueError("basketball_scan_exec_changed")
+    checkout = Path(working_directory).resolve(strict=True)
+    wrapper = Path(argv[3])
+    scripts = (skills / SPORTS).resolve(strict=True)
+    if (not wrapper.is_absolute() or not wrapper.is_file()
+            or scripts != (Path.home() / ".codex/skills" / SPORTS).resolve(strict=True)):
+        raise ValueError("basketball_scan_paths_changed")
+
+    def git(directory, *args):
+        return subprocess.check_output(["/usr/bin/git", "--no-replace-objects", "-C", str(directory), *args],
+                                       env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"},
+                                       stdin=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=8).strip()
+
+    revision = git(checkout, "rev-parse", "HEAD").decode("ascii")
+    if not re.fullmatch(r"[0-9a-f]{40}", revision) or git(checkout, "rev-parse", "--show-toplevel") != os.fsencode(checkout):
+        raise ValueError("basketball_scan_checkout_not_exact")
+    wire = wrapper.read_bytes()
+    canonical = wire.replace(repr(revision).encode(), b"'@REVISION@'").replace(
+        repr(str(checkout)).encode(), b"'@CHECKOUT@'")
+    if sha256(canonical).hexdigest() != SCAN_WRAPPER_TEMPLATE:
+        raise ValueError("basketball_scan_wrapper_pin_mismatch")
+    git(checkout, "diff", "--quiet", revision, "--", "src", "tools", "docs/paper-sim/research", "docs/paper-sim/design/fx-50")
+    if git(checkout, "ls-files", "--others", "--exclude-standard", "--", "src", "tools"):
+        raise ValueError("basketball_scan_checkout_has_untracked_sources")
+    if digest(scripts / "football_store.py") != PINS[SPORTS / "football_store.py"][0]:
+        raise ValueError("basketball_scan_connector_pin_mismatch")
+    subprocess.run([str(interpreter), "-I", "-B", "-c", SCAN_IMPORT_PROBE, str(checkout), str(scripts)], cwd=checkout,
+                   env={"PATH": "/usr/bin:/bin", "LC_ALL": "C.UTF-8", "TZ": "UTC", "HOME": str(Path.home())},
+                   stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15, check=True)
+    tree = git(checkout, "rev-parse", "HEAD:src").decode("ascii")
+    clean_tested_source = (not git(REPO, "diff", "--name-only", "HEAD", "--", "src")
+                           and not git(REPO, "ls-files", "--others", "--exclude-standard", "--", "src"))
+    return {"checkout_commit": revision, "source_tree": tree, "wrapper_sha256": sha256(wire).hexdigest(),
+            "source_matches_tested_commit": bool(clean_tested_source and tree == git(REPO, "rev-parse", "HEAD:src").decode("ascii"))}
+
+
+def schedule(skills, *, field=False, scan_readback=None):
     def prop(unit, key):
         return subprocess.check_output(["systemctl", "--user", "show", unit, "-p", key, "--value"],
                                        stderr=subprocess.DEVNULL, text=True, timeout=5).strip()
@@ -111,13 +185,27 @@ def schedule(skills):
     timer = "pal-football-notify-tick.timer"
     tick = "pal-football-notify-tick.service"
     worker = "pal-football-notify-worker@urgent-1.service"
+    scan_timer = "pal-sports-paper-scan.timer"
+    scanner = "pal-sports-paper@basketball-scan.service"
     result = {"timer_active": prop(timer, "ActiveState") == "active", "timer_triggers_tick": tick in prop(timer, "Triggers").split()}
-    for unit, command in ((tick, "tick"), (worker, "worker")):
+    result["basketball_timer_active"] = prop(scan_timer, "ActiveState") == "active"
+    result["basketball_timer_triggers_scan"] = scanner in prop(scan_timer, "Triggers").split()
+    for unit, script, command in ((tick, "football_daily.py", "tick"), (worker, "football_daily.py", "worker")):
         argv = re.findall(r"argv\[\]=([^;]+)", prop(unit, "ExecStart"))
-        match = re.search(r"(?:^|\s)(/[^\s;]+/football_daily\.py)\s+" + command + r"(?:\s|$)", argv[0]) if len(argv) == 1 else None
+        pattern = r"(?:^|\s)(/[^\s;]+/" + re.escape(script) + r")\s+" + re.escape(command) + r"(?:\s|$)"
+        match = re.search(pattern, argv[0]) if len(argv) == 1 else None
         entry = Path(match[1]) if match else None
         result[f"{command}_runs_verified_script"] = bool(
-            entry and entry.is_file() and entry.samefile(skills / SPORTS / "football_daily.py"))
+            entry and entry.is_file() and entry.samefile(skills / SPORTS / script))
+    try:
+        binding = scan_binding(prop(scanner, "ExecStart"), prop(scanner, "WorkingDirectory"), skills)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        binding = {}
+    result["basketball-scan_runs_verified_script"] = bool(binding)
+    if field:
+        result["basketball_scan_runs_tested_source"] = binding.get("source_matches_tested_commit", False)
+    if scan_readback is not None:
+        scan_readback.update(binding)
     return result
 
 
@@ -131,7 +219,8 @@ def main(argv=None):
     skills, pg = args.skills_root.resolve(), args.pg_prefix.resolve()
     report = {"started_utc": datetime.now(UTC).isoformat(),
               "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip(),
-              "patch_sha256": digest(PATCH), "receipt_patch_sha256": digest(RECEIPT_PATCH)}
+              "patch_sha256": digest(PATCH), "receipt_patch_sha256": digest(RECEIPT_PATCH),
+              "market_patch_sha256": digest(MARKET_PATCH)}
     with TemporaryDirectory(prefix="sports-release-") as directory:
         tmp = Path(directory)
         version, manifest, staged = staged_skills(tmp, skills)
@@ -148,7 +237,8 @@ def main(argv=None):
         report.update(installed_release=version, installed_scripts=manifest, suites=groups,
                       uncovered_test_files=sorted(found - covered), candidate_scripts={str(k): v[-1] for k, v in PINS.items()})
     if args.inspect_schedule or args.field:
-        report["schedule"] = schedule(skills)
+        report["basketball_scan_binding"] = {}
+        report["schedule"] = schedule(skills, field=args.field, scan_readback=report["basketball_scan_binding"])
     passed = all(group["exit_code"] == 0 and group.get("passed") and group["tests"] == group["passed"] for group in groups.values())
     report["verified"] = bool(passed and not report["uncovered_test_files"] and all(report.get("schedule", {}).values())
                               and (not args.field or version == "candidate"))

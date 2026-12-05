@@ -1,0 +1,94 @@
+--- a/scripts/basketball_feed.py
++++ b/scripts/basketball_feed.py
+@@ -513,4 +513,13 @@
+
+
++def _verify_nba_totals(pending, clock, deadline):
++    """Use the archived proof reader of the application bound to this job."""
++    if not pending:
++        return 0
++    from polymarket_alpha_lab.papersim.basketball_scan import league_feed
++    verify = getattr(league_feed, "_verify_nba_totals", None)
++    return verify(pending, clock, deadline) if verify is not None else 0
++
++
+ def discover(now: datetime, hours: int = 72, source_cache: dict | None = None, *, managed_scopes=()) -> tuple[list[dict], dict]:
+     """Return every discoverable basketball game and bounded source diagnostics."""
+@@ -580,13 +589,20 @@
+                     or (item["league"] in managed_leagues and record(item.get("model")).get("model_version") == models.EURO_VERSION)]
+         euro_contracts = []
++        nba_totals = []
+         with ThreadPoolExecutor(max_workers=8) as pool:
+             for info, market_info in zip(eligible, pool.map(lambda item: _fixture_markets(item, clock, deadline), eligible)):
+                 _, _, markets, missing = market_info
+                 info["basketball_contracts"] = []
++                has_total_model = info["league"] == "nba" and any(
++                    "total" in nba_families.get(record(info.get(key)).get("model_version"), ())
++                    for key in ("model", "nba_ratings_model"))
+                 for market in markets:
+                     if market.scope != EXPLICIT_OT:
+                         continue
+                     if info["league"] == "nba":
+-                        info["basketball_contracts"].append(market.document())
++                        document = market.document()
++                        info["basketball_contracts"].append(document)
++                        if has_total_model and market.kind == "total" and market.team_side is None:
++                            nba_totals.append((info, market, document))
+                     elif _scope(info["league"], market.kind, market.line, market.team_side, models.EURO_VERSION) in managed:
+                         euro_contracts.append((info, market))
+@@ -602,4 +618,6 @@
+                 info["basketball_contracts"].append(market.document() | {"direct_contract_verified": True,
+                     "direct_contract_observed_at": utc_iso(observed), "fixture_key": info["id"], "kickoff": info["kickoff"]})
++        if _verify_nba_totals(nba_totals, clock, deadline) < len(nba_totals):
++            errors.append("nba:direct_market_metadata_unverified")
+         for info in eligible:
+             if info["league"] in managed_leagues and approved_scopes(report, now=clock(), fixture=info, managed_scopes=managed):
+@@ -807,6 +825,47 @@
+
+
++def with_registered_root(fixture):
++    root_id = fixture.get("root_event_id")
++    if root_id in (None, ""):
++        return fixture
++    root, base = numeric_id(root_id), fixture.get("base_slug")
++    if not root or root == "0" or not isinstance(base, str) or not base:
++        raise ValueError("invalid registered root event identity")
++    events = rows(fixture.get("events"))
++    matched = [ref for ref in events if numeric_id(ref.get("id")) == root or ref.get("slug") == base]
++    if any(numeric_id(ref.get("id")) != root or ref.get("slug") != base for ref in matched):
++        raise ValueError("conflicting registered root event identity")
++    if matched:
++        return fixture
++    return dict(fixture, events=[{"id": root, "slug": base}, *events])
++
++
++def basketball_market_references(fixture):
++    """Return the parent first; an add-on alone cannot establish the status of the game."""
++    info = with_registered_root(fixture)
++    base = info.get("base_slug")
++    if not isinstance(base, str) or not base:
++        return ()
++    slugs = (base, base + "-more-markets")
++    refs = {}
++    for ref in rows(info.get("events")):
++        slug = ref.get("slug")
++        if slug not in slugs:
++            continue
++        event_id = numeric_id(ref.get("id"))
++        if not event_id or event_id == "0" or refs.setdefault(slug, event_id) != event_id:
++            raise ValueError("ambiguous registered basketball market event")
++    if base not in refs:
++        return ()
++    if len(set(refs.values())) != len(refs):
++        raise ValueError("conflicting registered basketball market event aliases")
++    return tuple({"id": refs[slug], "slug": slug} for slug in slugs if slug in refs)
++
++
+ def _fixture_markets(info, clock, deadline):
+-    references = [ref for ref in rows(info.get("events")) if ref.get("slug") in {info["base_slug"], info["base_slug"] + "-more-markets"}]
++    try:
++        references = basketball_market_references(info)
++    except ValueError:
++        return "independent_fixture_missing", None, (), True
+     if not references:
+         return "independent_fixture_missing", None, (), True

@@ -5,6 +5,7 @@ import re
 import time
 from . import bbl, models, public_data as common
 from .. import sports_paper_pricing as paper_pricing
+from ..sports_fixture_events import basketball_market_references
 from ..basketball_study.research import (
     CONDITION_ID,
     ESPN,
@@ -142,7 +143,10 @@ def _gamma_event(info, ref, clock, deadline):
 
 
 def _fixture_markets(info, clock, deadline):
-    references = [ref for ref in rows(info.get("events")) if ref.get("slug") in {info["base_slug"], info["base_slug"] + "-more-markets"}]
+    try:
+        references = basketball_market_references(info)
+    except ValueError:
+        return "independent_fixture_missing", None, (), True
     if not references:
         return "independent_fixture_missing", None, (), True
     with ThreadPoolExecutor(max_workers=2) as pool:
