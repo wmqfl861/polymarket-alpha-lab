@@ -82,6 +82,40 @@ def test_openligadb_utc_is_independent_and_local_field_cannot_replace_it():
     assert check_fixture(FIXTURE, results, LONDON)["clock"] != "exact"
 
 
+TWENTE_MATCH = {
+    "leagueShortcut": "ERE", "leagueId": 6027, "leagueSeason": 2026, "matchID": 88950,
+    "team1": {"teamId": 8981, "teamName": "Go Ahead Eagles", "shortName": "GA Eagles"},
+    "team2": {"teamId": 8990, "teamName": "FC Twente Enschede", "shortName": "Twente"},
+    "matchIsFinished": False, "matchDateTimeUTC": "2026-12-06T13:30:00Z",
+}
+TWENTE_MARKET = {"league": "ere", "home": "Go Ahead Eagles", "away": "FC Twente",
+                 "kickoff_beijing": "2026-12-06T21:30:00+08:00"}
+AMSTERDAM = ZoneInfo("Europe/Amsterdam")
+
+
+def test_openligadb_registered_twente_team_matches_in_either_home_away_position():
+    calendar = calendar_rows(json.dumps([TWENTE_MATCH]), openligadb=True)
+    result = check_fixture(TWENTE_MARKET, calendar, AMSTERDAM)
+    assert (result["identity"], result["date"], result["clock"]) == ("same_home_away", "same_day", "exact")
+    assert check_fixture(TWENTE_MARKET, calendar * 2, AMSTERDAM)["identity"] == "ambiguous_pair"
+    switched = {**TWENTE_MATCH, "team1": TWENTE_MATCH["team2"], "team2": TWENTE_MATCH["team1"]}
+    calendar = calendar_rows(json.dumps([switched]), openligadb=True)
+    assert check_fixture(TWENTE_MARKET, calendar, AMSTERDAM)["identity"] == "reversed_pair"
+    home_market = {**TWENTE_MARKET, "home": "FC Twente", "away": "Go Ahead Eagles"}
+    assert check_fixture(home_market, calendar, AMSTERDAM)["clock"] == "exact"
+
+
+@pytest.mark.parametrize(("competition", "club"), [
+    ({"leagueShortcut": "OTHER"}, {}), ({"leagueId": 6028}, {}), ({"leagueSeason": 2025}, {}),
+    ({}, {"teamId": 8991}), ({}, {"teamId": "8990"}), ({}, {"shortName": "Enschede"}),
+    ({}, {"teamName": "Jong FC Twente Enschede"}), ({}, {"teamName": "FC Twente Enschede Women"}),
+])
+def test_openligadb_twente_alias_requires_registered_competition_id_and_names(competition, club):
+    row = {**TWENTE_MATCH, **competition, "team2": {**TWENTE_MATCH["team2"], **club}}
+    calendar = calendar_rows(json.dumps([row]), openligadb=True)
+    assert check_fixture(TWENTE_MARKET, calendar, AMSTERDAM)["identity"] == "unmatched_pair"
+
+
 def test_a_future_publication_cannot_enter_the_window():
     dataset, version, digest = OPENLIGADB
 

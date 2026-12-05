@@ -9,6 +9,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from polymarket_alpha_lab.papersim.football_admission.inputs import team_key
+from tools.historical_replay.calendar_snapshot import OPENLIGADB_SEASONS
 from tools.historical_replay.shared_history_reader import HistoryReader
 
 
@@ -65,6 +66,16 @@ def window_fixtures(scan):
     return start.isoformat(), end.isoformat(), rows
 
 
+def _openligadb_team_name(team, eredivisie):
+    # Round 39's Eredivisie registration maps Twente to the market's FC Twente.
+    # Both sealed 2026 calendars give this full name and short name to club 8990.
+    name = team["teamName"]
+    if (eredivisie and type(team.get("teamId")) is int and team["teamId"] == 8990
+            and name == "FC Twente Enschede" and team.get("shortName") == "Twente"):
+        return "FC Twente"
+    return name
+
+
 def calendar_rows(body, *, openligadb=False):
     raw = json.loads(body)
     if not openligadb:
@@ -73,6 +84,7 @@ def calendar_rows(body, *, openligadb=False):
             for row in raw["matches"]
         ]
     rows = []
+    season = OPENLIGADB_SEASONS["ere"]
     for row in raw:
         # OpenLigaDB's local timestamp alone cannot certify UTC.
         utc = row.get("matchDateTimeUTC")
@@ -80,7 +92,10 @@ def calendar_rows(body, *, openligadb=False):
         day = timestamp.date().isoformat() if timestamp else None
         clock = timestamp.timetz().isoformat() if timestamp else None
         status = "finished" if row["matchIsFinished"] else "not_finished"
-        rows.append((row["team1"]["teamName"], row["team2"]["teamName"], day, clock, status))
+        eredivisie = (row.get("leagueShortcut"), row.get("leagueId"), str(row.get("leagueSeason"))) == (
+            season.shortcut, season.league_id, str(season.year))
+        rows.append((_openligadb_team_name(row["team1"], eredivisie),
+                     _openligadb_team_name(row["team2"], eredivisie), day, clock, status))
     return rows
 
 

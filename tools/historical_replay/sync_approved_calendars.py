@@ -12,7 +12,7 @@ from polymarket_alpha_lab.papersim.fixture_predictions import _digest, _iso, _ti
 from polymarket_alpha_lab.papersim.sports_paper_portfolio_store import jsonb
 from polymarket_alpha_lab.papersim.store_psycopg import connect_sports_paper_peer
 from tools.historical_replay import approved_calendar_evidence as evidence
-from tools.historical_replay import calendar_snapshot as snapshots, openligadb_followups
+from tools.historical_replay import calendar_snapshot as snapshots, openfootball_calendar_check, openligadb_followups
 from tools.historical_replay.shared_history_reader import HistoryReader
 
 
@@ -120,7 +120,8 @@ def synchronize(connection, now, *, reader_factory=ListedReader):
         reader = reader_factory(as_of)
         catalog = sorted((r["dataset_id"], r["version"], r["manifest_sha256"], r["batch_id"], r["published_at"])
                          for r in reader.catalog["entries"])
-        version = [sha256(Path(m.__file__).read_bytes()).hexdigest() for m in (snapshots, evidence, openligadb_followups)]
+        version = [sha256(Path(m.__file__).read_bytes()).hexdigest()
+                   for m in (snapshots, evidence, openfootball_calendar_check, openligadb_followups)]
         key = _digest([catalog, fixtures, version])
         last = _lookup(connection, SYNC_KEY) or {}
         if key == last.get("input_sha256") and last.get("complete"):
