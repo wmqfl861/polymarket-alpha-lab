@@ -10,7 +10,8 @@ def test_withdrawn_coverage_installation_upgrades_and_rolls_back_without_mixing_
     skills = Path(os.environ.get("SPORTS_HANDOFF_TEST_SKILLS", Path.home() / ".codex/skills"))
     _, _, stages = release.staged_skills(tmp_path / "initial", skills)
     withdrawn = stages["candidate"]
-    for patch in (release.COLLEGE_CONTRACT_PATCH, release.WIRE_PATCH, release.COLLEGE_PATCH,
+    for patch in (release.CALENDAR_FOCUS_PATCH, release.CALENDAR_REPORT_PATCH, release.COLLEGE_CONTRACT_PATCH,
+                  release.WIRE_PATCH, release.COLLEGE_PATCH,
                   release.STUDY_PATCH, release.VENUE_PATCH):
         subprocess.run(["git", "apply", "--no-index", "--whitespace=nowarn", "--reverse", patch],
                        cwd=withdrawn / release.SPORTS.parent, check=True, capture_output=True)
@@ -30,10 +31,14 @@ def test_production_baed_and_withdrawn_7411_upgrade_and_rollback_to_exact_bytes(
     assert release.digest(old / release.VENUE_READER) == release.PINS[release.VENUE_READER][5]
     for name in release.WIRE_FILES:
         assert release.digest(old / name) == release.PINS[name][-2]
-    previous = copytree(stages["candidate"], tmp_path / "previous_wire_release")
+    before_calendar = copytree(stages["candidate"], tmp_path / "previous_ncaa_release")
+    for patch in (release.CALENDAR_FOCUS_PATCH, release.CALENDAR_REPORT_PATCH):
+        subprocess.run(["git", "apply", "--no-index", "--reverse", patch], cwd=before_calendar / release.SPORTS.parent,
+                       check=True, capture_output=True)
+    previous = copytree(before_calendar, tmp_path / "previous_wire_release")
     subprocess.run(["git", "apply", "--no-index", "--reverse", release.COLLEGE_CONTRACT_PATCH],
                    cwd=previous / release.SPORTS.parent, check=True, capture_output=True)
-    for label, incoming in (("formal_7411", old), ("before_contract_coverage", previous),
+    for label, incoming in (("formal_7411", old), ("before_contract_coverage", previous), ("before_calendar", before_calendar),
                             ("candidate", stages["candidate"]), ("baed", old)):
         if label == "baed":
             for patch in (release.FORMAL_BOOK_PATCH, release.STUDY_PATCH, release.COLLEGE_PATCH):
@@ -46,9 +51,13 @@ def test_production_baed_and_withdrawn_7411_upgrade_and_rollback_to_exact_bytes(
         elif label == "before_contract_coverage":
             assert "formal-wire-members" in version and "college-contract-coverage" not in version
             assert release.digest(incoming / release.VENUE_READER) == release.PINS[release.VENUE_READER][5]
+        elif label == "before_calendar":
+            assert "college-contract-coverage" in version and "approved-calendar" not in version
         else:
             assert version != "candidate" and "formal-wire-members" not in version
         assert release.digest(rebuilt["formal_7411"] / release.VENUE_READER) == release.PINS[release.VENUE_READER][5]
+        for name, version in ((release.STUDY_READER, 4), (release.DAILY, 1)):
+            assert release.digest(rebuilt["formal_7411"] / name) == release.PINS[name][version]
         for name, pins in release.PINS.items():
             assert release.digest(rebuilt["baseline"] / name) == pins[0]
             assert release.digest(rebuilt["candidate"] / name) == pins[-1]

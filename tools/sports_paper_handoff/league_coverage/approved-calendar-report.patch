@@ -1,0 +1,63 @@
+--- a/scripts/football_daily.py
++++ b/scripts/football_daily.py
+@@ -11,6 +11,7 @@
+ from concurrent.futures import ThreadPoolExecutor
+ from dataclasses import replace
+ from datetime import UTC, datetime, timedelta
++from functools import lru_cache
+ from time import monotonic
+ 
+ from psycopg import Error as DatabaseError, Rollback
+@@ -520,13 +521,51 @@
+         return {"state": "error", "reason": "market_reference_collection_failed", "error_type": type(error).__name__}
+ 
+ 
++@lru_cache(maxsize=1)
++def _approved_calendar_module():
++    """Load the same verified local reader from the field install or its tested checkout."""
++    from hashlib import sha256
++    from pathlib import Path
++    from types import ModuleType
++    from polymarket_alpha_lab.papersim import fixture_predictions
++
++    fingerprint = "30496b13f0c3a09b2989be02a65c9c5663fb51277702e0e46d95005682067111"
++    field = Path.home() / ".local/share/polymarket-alpha-lab/calendar-evidence" / fingerprint / "calendar_snapshot.py"
++    source = Path(fixture_predictions.__file__).resolve().parents[3] / "tools/historical_replay/calendar_snapshot.py"
++    for path in (field, source):
++        try:
++            wire = path.read_bytes()
++        except FileNotFoundError:
++            continue
++        except OSError:
++            return None
++        if sha256(wire).hexdigest() != fingerprint:
++            return None
++        module = ModuleType("_paper_approved_calendar_snapshot")
++        module.__file__ = str(path)
++        exec(compile(wire, str(path), "exec"), module.__dict__)
++        return module
++    return None
++
++
+ def read_predictions(connection, *, hours=24, past_hours=0):
+     try:
+         from polymarket_alpha_lab.papersim import fixture_predictions
+ 
+-        return fixture_predictions.report(connection, store.db_now(connection), hours=hours, past_hours=past_hours)
++        now = store.db_now(connection)
++        report = fixture_predictions.report(connection, now, hours=hours, past_hours=past_hours)
+     except Exception as error:
+         return {"state": "error", "reason": "prediction_report_failed", "error_type": type(error).__name__}
++    if not any(entry.get("sport") == "football" for entry in report.get("fixtures", ())):
++        return report
++    try:
++        module = _approved_calendar_module()
++        if module is None:
++            return {**report, "approved_calendar_status": {"state": "unavailable", "reason": "calendar_reader_unverified"}}
++        return module.append_calendar_report(connection, report, now)
++    except (DatabaseError, OSError, ImportError, AttributeError, TypeError, KeyError, ValueError, OverflowError) as error:
++        return {**report, "approved_calendar_status": {"state": "unavailable", "reason": "calendar_supplement_read_failed",
++                                                     "error_type": type(error).__name__}}
+ 
+ 
+ def plan_tick(connection):

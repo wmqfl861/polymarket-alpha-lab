@@ -12,6 +12,9 @@ def test_focus_release_rejects_partial_upgrades_and_can_run_with_either_market_d
     _, _, staged = release.staged_skills(tmp_path / "reference", skills)
     installed = tmp_path / "installed"
     copytree(staged["baseline"], installed)
+    # The current focus imports the calendar reader in the daily report. Install its paired transport scripts first.
+    for name in (release.DAILY, release.LOCAL_DELIVERY):
+        copyfile(staged["candidate"] / name, installed / name)
     for name in release.FOCUS_FILES:
         copyfile(staged["candidate"] / name, installed / name)
         if name != release.FOCUS_FILES[-1]:
@@ -27,3 +30,7 @@ def test_focus_release_rejects_partial_upgrades_and_can_run_with_either_market_d
         assert release.digest(builds["focus"] / market) == release.digest(source)
         for name in release.FOCUS_FILES:
             assert release.digest(builds["focus"] / name) == release.PINS[name][-1]
+    for name in (release.DAILY, release.LOCAL_DELIVERY):
+        copyfile(staged["baseline"] / name, installed / name)
+    with pytest.raises(ValueError, match="calendar reader missing"):
+        release.staged_skills(tmp_path / "missing_calendar_reader", installed)

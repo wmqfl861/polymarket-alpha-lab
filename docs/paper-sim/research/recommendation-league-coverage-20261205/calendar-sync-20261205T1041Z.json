@@ -1,0 +1,1 @@
+{"approved_calendar_sync":{"complete":true,"evaluated_at":"2026-12-05T10:41:11.456805+00:00","input_sha256":"5a4dcb4a1bbaf3dbae68261c65f0095a136a13b054b4fcf90474e24f52eb60ec","scheduled":63,"source_states":{"openfootball/historical":61,"openfootball/unchecked":2,"openligadb/historical":10},"state":"evaluated","writes":{"stored":63}}}

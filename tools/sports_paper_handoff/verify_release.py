@@ -35,6 +35,12 @@ STUDY_PATCH = HERE / "league_coverage/european-football-research.patch"
 STUDY_READER = SPORTS / "football_focus.py"
 COLLEGE_PATCH = HERE / "league_coverage/ncaa-identity.patch"
 COLLEGE_CONTRACT_PATCH = HERE / "league_coverage/ncaa-contract-coverage.patch"
+CALENDAR_REPORT_PATCH = HERE / "league_coverage/approved-calendar-report.patch"
+CALENDAR_FOCUS_PATCH = HERE / "league_coverage/approved-calendar-focus.patch"
+CALENDAR_SNAPSHOT = REPO / "tools/historical_replay/calendar_snapshot.py"
+CALENDAR_READER_SHA = "30496b13f0c3a09b2989be02a65c9c5663fb51277702e0e46d95005682067111"
+DAILY = SPORTS / "football_daily.py"
+LOCAL_DELIVERY = SPORTS / "local_weixin_delivery.py"
 FORMAL_BOOK_PATCH = HERE / "league_coverage/formal-paired-books.patch"
 WIRE_PATCH = HERE / "league_coverage/formal-wire-members.patch"
 FOCUS_COMMON = SPORTS / "football_feed.py"
@@ -43,8 +49,9 @@ WIRE_FILES = (MARKET_ENTRY, FOCUS_COMMON, PREFERENCE)
 LEAGUE_FILES = tuple(SPORTS / name for name in ("football_focus.py", "basketball_focus.py", "sports_focus.py"))
 FOCUS_FILES = (FOCUS_COMMON, *(SPORTS / name for name in ("focus_preference.py", "basketball_focus.py", "football_focus.py", "sports_focus.py")))
 PINS = {
-    SPORTS / "football_daily.py": ("39be679f5461c5da9a62c603591ac0ee677ff00e88e52cc2ff369fcaa6801231",
-                                   "999e741b54d548c4e97031f8a8abf6f61dd0ab24b10d4c4c006935c9b48c6171"),
+    DAILY: ("39be679f5461c5da9a62c603591ac0ee677ff00e88e52cc2ff369fcaa6801231",
+            "999e741b54d548c4e97031f8a8abf6f61dd0ab24b10d4c4c006935c9b48c6171",
+            "0bf52ca922bf8370259c6ecd825ecfbf86d9cf80c3b2fa8035caa04050662198"),
     SPORTS / "local_weixin_delivery.py": ("15cc8838990cb7d3324f1f64e061a239b6c37a45d6e109a1b69b567018d5e049",
                                           "f61e1a5b343a71c10c9be17fa611c7409887849acc3f6c7867a82db1bc2b30cb"),
     SPORTS / "basketball_focus.py": ("cac67d9a32291ac6eadef41058fb4d4820fe66bb5f603cdc4b461cbdbe80a3b0",
@@ -58,7 +65,8 @@ PINS = {
                                   "893320fb67483e1b87f3029bce3e3ddce8c3108c5056d09a2c3fc69b0050bcc2",
                                   "268a6b4b5238c4dd64964ab5db3f39a853c8d8a1867bf7c931dbccd5415d4f52",
                                   "830f4b3e7e2984f7e9a3f698fcf127aa5dcc44f08dcd156f54df70b32897e14f",
-                                  "4d5d8e0e8855268b7b26b3136e132f60e916b7b9ab7671bad7db26ed16f652e9"),
+                                  "4d5d8e0e8855268b7b26b3136e132f60e916b7b9ab7671bad7db26ed16f652e9",
+                                  "34543e069e4c68e1580138838d6e470c57328e03ff4db411b9d040cb676c5a7f"),
     SPORTS / "focus_preference.py": ("9398b6dc4d17c410b3b4478b4a3c3adb3d56093e2c87d1a552309cdc608056ef",
                                     "812b8fbfa4a16861196e675f8f1fed5887494fbde9b97d6f5e36ff2ef8ab5856",
                                     "f7c5994b104212eee9c91f97eb8832fdc28d9731a9796eced0e34a2d4abec8db",
@@ -85,10 +93,11 @@ BASELINE = ("fixture_predictions/tests", "focus_quote_expiry/tests/test_focus_qu
 CANDIDATE_COMMON = ("fixture_predictions/tests", "focus_quote_expiry/tests/test_transport_margin.py",
                     "delivery_diagnostics/tests", "market_discovery/tests", "recommendation_quality/tests",
                     "league_coverage/tests")
-CANDIDATE = (*CANDIDATE_COMMON, "league_coverage/wire_tests", "league_coverage/ncaa_contract_tests")
+CALENDAR_TESTS = ("league_coverage/calendar_report_tests", "league_coverage/calendar_focus_tests")
+CANDIDATE = (*CANDIDATE_COMMON, "league_coverage/wire_tests", "league_coverage/ncaa_contract_tests", *CALENDAR_TESTS)
 FORMAL_7411 = (*CANDIDATE_COMMON, "league_coverage/formal_tests")
 # The archived suite must keep the exact reader revisions released with its pricing code.
-FORMAL_7411_REVISIONS = {MARKET_ENTRY: 2, FOCUS_COMMON: 1, PREFERENCE: 2, VENUE_READER: 5}
+FORMAL_7411_REVISIONS = {MARKET_ENTRY: 2, FOCUS_COMMON: 1, PREFERENCE: 2, VENUE_READER: 5, STUDY_READER: 4, DAILY: 1}
 
 
 def digest(path):
@@ -96,12 +105,13 @@ def digest(path):
 
 
 def staged_skills(tmp, skills):
+    if digest(CALENDAR_SNAPSHOT) != CALENDAR_READER_SHA:
+        raise ValueError("approved calendar reader digest mismatch")
     installed = {name: digest(skills / name) for name in PINS}
     for name, hashes in PINS.items():
         if installed[name] not in hashes:
             raise ValueError(f"unrecognized script digest: {name}")
-    versions = {installed[name] == PINS[name][-1]
-                for name in (SPORTS / "football_daily.py", SPORTS / "local_weixin_delivery.py")}
+    versions = {installed[name] in PINS[name][1:] for name in (DAILY, LOCAL_DELIVERY)}
     if len(versions) != 1:
         raise ValueError("partial notification installation")
     margin_installed = versions.pop()
@@ -112,7 +122,12 @@ def staged_skills(tmp, skills):
     venue_installed = installed[VENUE_READER] in PINS[VENUE_READER][4:]
     college_installed = installed[VENUE_READER] in PINS[VENUE_READER][5:]
     college_contracts_installed = installed[VENUE_READER] == PINS[VENUE_READER][-1]
-    study_installed = installed[STUDY_READER] == PINS[STUDY_READER][-1]
+    study_installed = installed[STUDY_READER] in PINS[STUDY_READER][4:]
+    calendar_report = installed[DAILY] == PINS[DAILY][-1]
+    calendar_focus = installed[STUDY_READER] == PINS[STUDY_READER][-1]
+    if calendar_focus and not calendar_report:
+        raise ValueError("partial recommendation quality installation: calendar reader missing")
+    calendar_changes = ((calendar_report, CALENDAR_REPORT_PATCH), (calendar_focus, CALENDAR_FOCUS_PATCH))
     versions = {min(PINS[name].index(installed[name]), 3) for name in LEAGUE_FILES}
     if len(versions) != 1:
         raise ValueError("partial recommendation quality installation")
@@ -139,6 +154,12 @@ def staged_skills(tmp, skills):
         (stage / SENDER).mkdir(parents=True)
         for name in PINS:
             shutil.copyfile(skills / name, stage / name)
+        new_readers = label in {"candidate", "focus"}
+        if not new_readers:
+            for applied, patch in reversed(calendar_changes):
+                if applied:
+                    subprocess.run(["git", "apply", "--no-index", "--reverse", patch], cwd=stage / SPORTS.parent,
+                                   check=True, capture_output=True)
         if college_contracts_installed and label in {"baseline", "formal_7411"}:
             subprocess.run(["git", "apply", "--no-index", "--whitespace=nowarn", "--reverse", COLLEGE_CONTRACT_PATCH],
                            cwd=stage / SPORTS.parent, check=True, capture_output=True)
@@ -151,25 +172,30 @@ def staged_skills(tmp, skills):
         if label in {"baseline", "formal_7411"}:
             for name in WIRE_FILES:
                 wire_transition(name, False)
-        applicable = focus_changes if label == "focus" else (*changes, *focus_changes)
+        # The final focus reader imports the reporting script. Its transport-margin peer must match.
+        applicable = (changes[0], *focus_changes) if label == "focus" else (*changes, *focus_changes)
         candidate = label != "baseline"
         for applied, patch, subdir in (applicable if candidate else reversed(applicable)):
             if applied != candidate:
                 cmd = ["git", "apply", "--no-index", "--whitespace=nowarn"]
                 subprocess.run([*cmd, *([] if candidate else ["--reverse"]), patch], cwd=stage / subdir,
                                check=True, capture_output=True)
-        if label in {"candidate", "focus"}:
+        if new_readers:
             if not college_contracts_installed:
                 subprocess.run(["git", "apply", "--no-index", "--whitespace=nowarn", COLLEGE_CONTRACT_PATCH],
                                cwd=stage / SPORTS.parent, check=True, capture_output=True)
             for name in WIRE_FILES:
                 if label == "candidate" or name in FOCUS_FILES:
                     wire_transition(name, True)
+            for applied, patch in calendar_changes:
+                if not applied:
+                    subprocess.run(["git", "apply", "--no-index", patch], cwd=stage / SPORTS.parent,
+                                   check=True, capture_output=True)
         for name, hashes in PINS.items():
             target = hashes[-1] if candidate else hashes[0]
             if label == "formal_7411" and name in FORMAL_7411_REVISIONS:
                 target = hashes[FORMAL_7411_REVISIONS[name]]
-            if label == "focus" and name not in FOCUS_FILES:
+            if label == "focus" and name not in (*FOCUS_FILES, DAILY, LOCAL_DELIVERY):
                 target = installed[name]
             if digest(stage / name) != target:
                 raise ValueError(f"staged digest mismatch: {name}")
@@ -179,7 +205,7 @@ def staged_skills(tmp, skills):
     for patch in (COLLEGE_PATCH, STUDY_PATCH, FORMAL_BOOK_PATCH):
         subprocess.run(["git", "apply", "--no-index", "--whitespace=nowarn", "--reverse", patch],
                        cwd=rollback / SPORTS.parent, check=True, capture_output=True)
-    baed_versions = {MARKET_ENTRY: 1, FOCUS_COMMON: 1, PREFERENCE: 2, VENUE_READER: 4, STUDY_READER: 3}
+    baed_versions = {MARKET_ENTRY: 1, FOCUS_COMMON: 1, PREFERENCE: 2, VENUE_READER: 4, STUDY_READER: 3, DAILY: 1}
     for name, pins in PINS.items():
         if digest(rollback / name) != pins[baed_versions.get(name, -1)]:
             raise ValueError(f"rollback digest mismatch: {name}")
@@ -203,6 +229,10 @@ def staged_skills(tmp, skills):
         version += "+college-identity"
     if college_contracts_installed:
         version += "+college-contract-coverage"
+    if calendar_report:
+        version += "+approved-calendar-report"
+    if calendar_focus:
+        version += "+approved-calendar-focus"
     if formal_books_installed:
         version += "+formal-paired-books"
     if wire_focus and not wire_installed[MARKET_ENTRY]:
@@ -251,6 +281,7 @@ def candidate_groups(staged, skills, tmp, pg, reference):
         group = test_group(directories, [scripts, skills / SPORTS], staged[name], tmp, pg)
         group["pricing_script_sha256"] = {str(k): digest(staged[name] / k) for k in WIRE_FILES}
         group["basketball_focus_sha256"] = digest(staged[name] / VENUE_READER)
+        group["calendar_entry_sha256"] = {str(k): digest(staged[name] / k) for k in (DAILY, STUDY_READER)}
         by_version[name] = group
     groups = list(by_version.values())
     totals = {key: sum(group.get(key, 0) for group in groups)
@@ -270,7 +301,7 @@ import sys
 checkout, scripts, wrapper = map(Path, sys.argv[1:])
 sys.path[:0] = [str(checkout / 'src'), str(checkout), str(scripts)]
 from polymarket_alpha_lab.papersim.basketball_scan import __main__, league_feed, service
-import basketball_feed, basketball_focus, focus_preference, football_feed, football_focus, sports_focus
+import basketball_feed, basketball_focus, focus_preference, football_daily, football_feed, football_focus, sports_focus
 core = checkout / 'src'
 if not all(Path(module.__file__).resolve().is_relative_to(core) for module in (__main__, league_feed, service)):
     raise SystemExit(1)
@@ -280,6 +311,9 @@ if not all(Path(module.__file__).resolve().parent == scripts for module in adapt
 if (basketball_focus.basketball is not basketball_feed or basketball_focus.focus_preference is not focus_preference
         or football_focus.preference is not focus_preference or sports_focus.focus_rank is not focus_preference.focus_rank
         or focus_preference.feed is not football_feed or basketball_feed.common is not football_feed):
+    raise SystemExit(1)
+reader = getattr(football_daily, '_approved_calendar_module', None)
+if reader is not None and (Path(football_daily.__file__).resolve().parent != scripts or reader() is None):
     raise SystemExit(1)
 # Rehearse the actual scheduler wrapper and its two dynamic sport imports without opening any reader or transport.
 database = object()
@@ -340,7 +374,7 @@ def scan_binding(exec_start, working_directory, skills):
                            and not git(REPO, "ls-files", "--others", "--exclude-standard", "--", "src"))
     return {"checkout_commit": revision, "source_tree": tree, "wrapper_sha256": sha256(wire).hexdigest(),
             "focus_route_verified": True,
-            "installed_focus_candidate": all(digest(skills / name) == PINS[name][-1] for name in FOCUS_FILES),
+            "installed_focus_candidate": all(digest(skills / name) == PINS[name][-1] for name in (*FOCUS_FILES, DAILY)),
             "source_matches_tested_commit": bool(clean_tested_source and tree == git(REPO, "rev-parse", "HEAD:src").decode("ascii"))}
 
 
@@ -395,10 +429,11 @@ def main(argv=None):
               "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip(),
               "patch_sha256": digest(PATCH), "receipt_patch_sha256": digest(RECEIPT_PATCH),
               "market_patch_sha256": digest(MARKET_PATCH), "paired_patch_sha256": digest(PAIRED_PATCH),
+              "calendar_reader_sha256": digest(CALENDAR_SNAPSHOT),
               "focus_display_patch_sha256": digest(DISPLAY_PATCH), "focus_diagnostics_patch_sha256": digest(DIAGNOSTICS_PATCH),
               "league_patch_sha256": {patch.name: digest(patch)
                                       for patch in (*LEAGUE_PATCHES, VENUE_PATCH, STUDY_PATCH, COLLEGE_PATCH, COLLEGE_CONTRACT_PATCH,
-                                                    FORMAL_BOOK_PATCH, WIRE_PATCH)}}
+                                                    FORMAL_BOOK_PATCH, WIRE_PATCH, CALENDAR_REPORT_PATCH, CALENDAR_FOCUS_PATCH)}}
     with TemporaryDirectory(prefix="sports-release-") as directory:
         tmp = Path(directory)
         version, manifest, staged = staged_skills(tmp, skills)
@@ -409,7 +444,7 @@ def main(argv=None):
             shutil.copyfile(file, reference / file.name)
         groups = {"historical": test_group(ARCHIVED, [reference], staged["baseline"], tmp, pg)}
         for name, suite in (("baseline", BASELINE), ("focus", ("recommendation_quality/tests", "league_coverage/tests",
-                                                               "league_coverage/ncaa_contract_tests"))):
+                                                               "league_coverage/ncaa_contract_tests", *CALENDAR_TESTS))):
             groups[name] = test_group(suite, [staged[name] / SPORTS, skills / SPORTS], staged[name], tmp, pg)
         groups["candidate"] = candidate_groups(staged, skills, tmp, pg, reference)
         covered = {file for group in groups.values() for file in group["files"]}

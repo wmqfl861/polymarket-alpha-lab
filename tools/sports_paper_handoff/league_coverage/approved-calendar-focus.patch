@@ -1,0 +1,137 @@
+--- a/scripts/football_focus.py
++++ b/scripts/football_focus.py
+@@ -147,15 +147,41 @@
+                 report.update(status="zero_stake_store_unavailable")
+
+ 
++def _approved_calendar(row, now):
++    payload = row.get("approved_calendar")
++    if not isinstance(payload, dict):
++        return {}, None
++    from football_daily import _approved_calendar_module
++    module = _approved_calendar_module()
++    view = module.bound_snapshot(payload, row, now) if module else None
++    if not view:
++        return {}, None
++    sources = {}
++    fresh = []
++    for name, source in view["sources"].items():
++        receipt = source.get("receipt") or {}
++        sources[name] = {"state": source["state"], "reasons": source["reasons"], "kickoff": source.get("kickoff_utc"),
++                         **{k: receipt.get(k) for k in ("sha256", "http_received_at", "batch_id")}}
++        if source["state"] == "fresh":
++            fresh.append((feed.stamp(receipt["http_received_at"]), name))
++    if not fresh:
++        return sources, None
++    observed, name = max(fresh)
++    return sources, {"source": name, "snapshot_sha256": view["sha256"], "body_sha256": sources[name]["sha256"],
++                     "valid_until": feed.utc_iso(observed + model.MODEL_AGE)}
++
++
+ def _inventory(connection, now, end, active):
+     ready, reports, counts = [], [], Counter()
+     eligible_models = {(key[0], key[4]) for key in active}
+     rows = connection.execute(
+         """SELECT f.id,f.revision,f.kickoff,f.fixture_state,f.info,f.last_seen,f.missing_scans,
+-                  a.source_id AS registered_source_id, p.payload AS published,
++                  a.source_id AS registered_source_id, p.payload AS published, calendar.payload AS approved_calendar,
+                   EXISTS (SELECT 1 FROM football_notify.sports_portfolio_position p
+                           WHERE p.fixture_key=f.id AND p.restart_key=%s) AS entered
+            FROM football_notify.fixture f
++           LEFT JOIN football_notify.source_cache calendar
++             ON calendar.cache_key='sports/approved-calendar/v1/fixture/' || f.id || '/' || f.revision::text
+            LEFT JOIN football_notify.fixture_alias a ON a.source_id=f.info->>'id' AND a.fixture_key=f.id
+            LEFT JOIN football_notify.source_cache p ON p.cache_key=%s || 'current/' || f.id || '/' || f.revision::text
+            WHERE f.fixture_state='scheduled' AND f.kickoff>%s AND f.kickoff<=%s
+@@ -192,6 +218,11 @@
+             report["status"] = observation["status"] = "research_league_not_registered"
+             counts["no_model"] += 1
+             continue
++        calendar_replacement = None
++        if info["league"] in feed.MODELED_LEAGUES:
++            sources, calendar_replacement = _approved_calendar(row, now)
++            report["approved_calendar_sources"] = sources
++            report["calendar_source"] = {k: calendar[k] for k in ("status", "category", "http_status", "since_utc", "pause_sha256") if k in calendar}
+         if (row["missing_scans"] >= 2 or not timedelta(0) <= now - row["last_seen"] <= store.FIXTURE_FRESHNESS
+                 or feed.stamp(info.get("kickoff")) != row["kickoff"] or info.get("state") != "scheduled"):
+             report["status"] = "fixture_stale_or_changed"
+@@ -200,14 +231,16 @@
+         projections = tuple(p for p in feed._paper_projections(info, now)
+                             if store.is_hex(_projection_data(p).get("sha256")))
+         if info["league"] in feed.MODELED_LEAGUES and calendar.get("status") == "paused":
+-            report["status"] = "calendar_source_paused"
+-            report["calendar_source"] = {key: calendar[key] for key in ("status", "category", "http_status", "since_utc", "pause_sha256") if key in calendar}
+-            observation["status"] = "calendar_source_paused"
+-            continue
++            if calendar_replacement is None:
++                report["status"] = observation["status"] = "calendar_source_paused"
++                continue
++            report["qualified_calendar"] = calendar_replacement
+         if not projections:
+-            report["status"] = "model_unavailable"
++            report["status"] = "verified_calendar_model_inputs_missing" if calendar_replacement else "model_unavailable"
++            counts["no_model"] += 1
+             attached = football_predictions(info, as_of=now)
+             observation["status"] = attached.get("reason_code") or "current_model_unverified"
++            report["model_input_reason"] = observation["status"]
+             continue
+         counts["fresh_model"] += 1
+         report["model_versions"] = [_version(p) for p in projections]
+@@ -364,6 +397,9 @@
+     model_at = feed.stamp(model_data.get("observed_at"))
+     valid = min(fixture.kickoff, paired_at + feed.BOOK_AGE, lineup_at + feed.BOOK_AGE,
+                 model_at + model.MODEL_AGE, fixture.row["last_seen"] + store.FIXTURE_FRESHNESS)
++    calendar = fixture.report.get("qualified_calendar")
++    if calendar:
++        valid = min(valid, feed.stamp(calendar["valid_until"]))
+     if checked >= valid:
+         return None
+     selected_midpoint = pair[option.token_id]["midpoint"] / sum(book["midpoint"] for book in pair.values())
+@@ -375,6 +411,7 @@
+         "sport": "football", "league": feed.LEAGUE_NAMES.get(matched["league"], matched.get("league_name") or matched["league"]),
+         "league_code": matched["league"], "fixture_key": fixture.key, "revision": fixture.row["revision"],
+         "independent_identity": forward._foot_id(matched),
++        **({"approved_calendar": calendar} if calendar else {}),
+         "kickoff": fixture.kickoff, "home": matched["home"], "away": matched["away"], **display,
+         "direction": direction, "market_kind": market.kind, "market_label": MARKET_LABELS[market.kind],
+         "line": market.line, "team_side": market.team_side, "side": option.side, "outcome": option.outcome,
+@@ -399,10 +436,12 @@
+
+ def _read_current(connection, entries):
+     rows = connection.execute(
+-        """SELECT f.id,f.revision,f.kickoff,f.fixture_state,f.last_seen,f.missing_scans,f.info,
++        """SELECT f.id,f.revision,f.kickoff,f.fixture_state,f.last_seen,f.missing_scans,f.info,calendar.payload AS approved_calendar,
+                   EXISTS (SELECT 1 FROM football_notify.sports_portfolio_position p
+                           WHERE p.fixture_key=f.id AND p.restart_key=%s) AS entered
+-           FROM football_notify.fixture f WHERE f.id=ANY(%s)""",
++           FROM football_notify.fixture f LEFT JOIN football_notify.source_cache calendar
++             ON calendar.cache_key='sports/approved-calendar/v1/fixture/' || f.id || '/' || f.revision::text
++           WHERE f.id=ANY(%s)""",
+         (RESTART_KEY, sorted({entry["fixture_key"] for entry in entries})),
+     ).fetchall()
+     return {row["id"]: row for row in rows}
+@@ -445,6 +484,9 @@
+                 or forward._foot_id(row["info"]) != entry["independent_identity"]):
+             reports[key]["status"] = "expired_or_changed_on_recheck"
+             continue
++        if entry.get("approved_calendar") and _approved_calendar(row, checked)[1] != entry["approved_calendar"]:
++            reports[key]["status"] = "calendar_changed_on_recheck"
++            continue
+         if key not in models:
+             models[key] = {(_version(projection), _projection_data(projection)["sha256"])
+                            for projection in feed._paper_projections(row["info"], checked)}
+@@ -487,9 +529,13 @@
+                 item["archived_team_models"] += 1
+             else:
+                 item["fresh_team_models"] += 1
++        if "approved_calendar_sources" in row:
++            states = item.setdefault("approved_calendar_sources", {})
++            for name, evidence in row["approved_calendar_sources"].items():
++                states.setdefault(name, Counter())[evidence["state"]] += 1
+         if row.get("calendar_source"):
+             item["calendar_source"] = row["calendar_source"]
+-        if row["status"] in {"calendar_source_paused", "independent_fixture_missing", "model_unavailable", "fixture_stale_or_changed"}:
++        if row["status"] in {"calendar_source_paused", "independent_fixture_missing", "model_unavailable", "verified_calendar_model_inputs_missing", "fixture_stale_or_changed"}:
+             issues[row["status"]] += 1
+         if research_status in {"zero_stake_store_unavailable", "zero_stake_receipt_unverified"}:
+             issues[research_status] += 1
