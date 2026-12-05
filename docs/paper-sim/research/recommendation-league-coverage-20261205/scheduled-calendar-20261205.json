@@ -1,0 +1,1667 @@
+{
+  "basketball_ranking_reconstruction": {
+    "analysis": "read-only reconstruction from retained public books and pregame model inputs. The natural journal reported counts and persisted no candidate-level rejection row. Fee and side are from dated earlier evidence for the same condition and token.",
+    "as_of_utc": "2026-12-05T12:18:25.249481+00:00",
+    "candidates": [
+      {
+        "assumed_fee_source": "previous receipt for the same contract and side",
+        "away": "Richmond Spiders",
+        "below_existing_fifth_conservative_probability": true,
+        "book_received_at": "2026-12-05T12:18:24.888591+00:00",
+        "book_response_index": 6,
+        "book_response_sha256": "f30566460e66fc5ef9951fe7ca4097a973c79a6ac6e1de54ee011d6665aae6f9",
+        "condition_id": "0xc13e7055399034969a25c1655fc2434e5a000034652644f5c3d81ef9e39f225d",
+        "conservative_probability": "0.5576434918011602",
+        "contract_direction_binding_observed_at": "2026-12-05 00:08:20.180000+00:00",
+        "current_player_review": "NCAA routine always marks individual personnel unverified",
+        "direction": "Old Dominion Monarchs 胜",
+        "fee_rate": 0.05,
+        "fixture_key": "gamma:basketball:cbb:74096",
+        "historical_best_ask": 0.51,
+        "home": "Old Dominion Monarchs",
+        "kickoff": "2026-12-05T19:00:00+00:00",
+        "league": "cbb",
+        "market_id": "7217904",
+        "model_probability": 0.5876434918011603,
+        "opposite_book_response_index": 17,
+        "passed_replayed_ranking_eligibility": true,
+        "prior_has_accepted_receipt": false,
+        "prior_same_fixture": true,
+        "prior_starts_at": "2026-12-05T00:08:21.657869+00:00",
+        "prior_state": "unknown"
+      },
+      {
+        "assumed_fee_source": "previous receipt for the same contract and side",
+        "away": "Stony Brook Seawolves",
+        "below_existing_fifth_conservative_probability": true,
+        "book_received_at": "2026-12-05T12:18:24.891357+00:00",
+        "book_response_index": 8,
+        "book_response_sha256": "97ed0994ac8922aa91c92890923820886701ec69f0478c3d7582c077d3475f9a",
+        "condition_id": "0x8438543f452d9441a00f6cb87282b3aa762035f163da66f6195705bdfeaca95f",
+        "conservative_probability": "0.3846836158639293",
+        "contract_direction_binding_observed_at": "2026-12-05 00:08:20.154000+00:00",
+        "current_player_review": "NCAA routine always marks individual personnel unverified",
+        "direction": "Maine Black Bears 胜",
+        "fee_rate": 0.05,
+        "fixture_key": "gamma:basketball:cbb:77834",
+        "historical_best_ask": 0.33,
+        "home": "Maine Black Bears",
+        "kickoff": "2026-12-05T18:00:00+00:00",
+        "league": "cbb",
+        "market_id": "7218059",
+        "model_probability": 0.41468361586392927,
+        "opposite_book_response_index": 29,
+        "passed_replayed_ranking_eligibility": true,
+        "prior_has_accepted_receipt": false,
+        "prior_same_fixture": true,
+        "prior_starts_at": "2026-12-05T00:08:21.657869+00:00",
+        "prior_state": "unknown"
+      },
+      {
+        "assumed_fee_source": "previous receipt for the same contract and side",
+        "away": "Eastern Michigan Eagles",
+        "below_existing_fifth_conservative_probability": true,
+        "book_received_at": "2026-12-05T12:18:24.891357+00:00",
+        "book_response_index": 22,
+        "book_response_sha256": "97ed0994ac8922aa91c92890923820886701ec69f0478c3d7582c077d3475f9a",
+        "condition_id": "0x67c1f00d49cef9540b82cc2b7294890b2bdaf4fc8b2f4ca2104d08acc31883b8",
+        "conservative_probability": "0.5051414123271268",
+        "contract_direction_binding_observed_at": "2026-12-05 01:48:14.550000+00:00",
+        "current_player_review": "NCAA routine always marks individual personnel unverified",
+        "direction": "Ball State Cardinals 胜",
+        "fee_rate": 0.05,
+        "fixture_key": "gamma:basketball:cbb:74099",
+        "historical_best_ask": 0.42,
+        "home": "Ball State Cardinals",
+        "kickoff": "2026-12-05T18:00:00+00:00",
+        "league": "cbb",
+        "market_id": "7217907",
+        "model_probability": 0.5351414123271269,
+        "opposite_book_response_index": 45,
+        "passed_replayed_ranking_eligibility": true,
+        "prior_has_accepted_receipt": true,
+        "prior_same_fixture": true,
+        "prior_starts_at": "2026-12-05T01:48:21.382985+00:00",
+        "prior_state": "accepted"
+      },
+      {
+        "assumed_fee_source": "previous receipt for the same contract and side",
+        "away": "Celtics",
+        "below_existing_fifth_conservative_probability": true,
+        "book_received_at": "2026-12-05T12:18:24.891357+00:00",
+        "book_response_index": 33,
+        "book_response_sha256": "97ed0994ac8922aa91c92890923820886701ec69f0478c3d7582c077d3475f9a",
+        "condition_id": "0x2476e198ad79d4f8b6ce9c1ff6556ee50eb865a55dbe50fd102d9e39cd5d45fa",
+        "conservative_probability": "0.4785596380907423",
+        "contract_direction_binding_observed_at": "2026-12-05 06:18:58.811000+00:00",
+        "current_player_review": "NBA exact 12:18 injury-review payload was not retained, replay uses unverified status",
+        "direction": "Detroit Pistons 胜",
+        "fee_rate": 0.05,
+        "fixture_key": "gamma:basketball:nba:20025092",
+        "historical_best_ask": 0.35,
+        "home": "Pistons",
+        "kickoff": "2026-12-06T00:30:00+00:00",
+        "league": "nba",
+        "market_id": "7412595",
+        "model_probability": 0.49499188858934257,
+        "opposite_book_response_index": 55,
+        "passed_replayed_ranking_eligibility": true,
+        "prior_has_accepted_receipt": false,
+        "prior_same_fixture": false,
+        "prior_starts_at": null,
+        "prior_state": null
+      }
+    ],
+    "day_start_utc": "2026-12-05T08:00:00+08:00",
+    "existing_fifth_conservative_probability": "0.5920858870037637",
+    "natural_receipt_sha256": "5e95f908f70a666a752df76d25cc8fe59de369b0780fa9607ca5127239c59ba3",
+    "natural_same_batch_book_receipts": [
+      {
+        "members": 32,
+        "received_at": "2026-12-05T12:18:24.888591+00:00",
+        "sha256": "f30566460e66fc5ef9951fe7ca4097a973c79a6ac6e1de54ee011d6665aae6f9"
+      },
+      {
+        "members": 60,
+        "received_at": "2026-12-05T12:18:24.891357+00:00",
+        "sha256": "97ed0994ac8922aa91c92890923820886701ec69f0478c3d7582c077d3475f9a"
+      }
+    ],
+    "natural_scan": "pal-sports-paper-scan.timer",
+    "natural_scanned_eligibles_by_league": {
+      "cbb": 3,
+      "cwbb": 0,
+      "nba": 1
+    },
+    "natural_selected": 0,
+    "nba_evidence_limit": "Pistons winner had the archived historical pair, passed using the 12:18 model and lost to fifth place regardless of the unrecorded news. Aggregate count does not prove the identity of the one NBA finalist.",
+    "nba_old_contract_evidence_sha256": "903044d3910fea4e5e4a40804911bc2421a7af262d43800b1b27f2c53d3f96e2",
+    "prior_formal_positions_in_window": 0,
+    "prior_notice_fixture_counts": {
+      "accepted": 6,
+      "unknown": 5
+    },
+    "receipt_sha256": "d2f40c9237bbea757d97768119ea97715106c959e3b420448ff9b5b0f1eac4a7",
+    "replayed_new_selections": 0
+  },
+  "calendar_publications": [
+    {
+      "all_source_and_center_bytes_equal_for_both_readers": true,
+      "batch_id": 74,
+      "byte_count": 29042,
+      "dataset_id": "peer-calendar-refresh-source-receipts",
+      "file_count": 2,
+      "manifest_sha256": "332e9e8294490612d26a40be820288e5a11a50b339fb7b0466c6b3148627b057",
+      "ordinary_readers": [
+        "alpha",
+        "shared"
+      ],
+      "published_at": "2026-12-05T19:51:23.447521+08:00",
+      "readback_sha256": "6e16b512b015ab4a312d0752edde629fa5fbf20d2523a02ec8b9357d73d190ff",
+      "verified_utc": "2026-12-05T11:51:37.034605+00:00",
+      "version": "delta-20261205-second-observation-corrected-5b0bc771c796"
+    },
+    {
+      "all_source_and_center_bytes_equal_for_both_readers": true,
+      "batch_id": 75,
+      "byte_count": 28559,
+      "dataset_id": "peer-calendar-refresh-source-receipts",
+      "file_count": 2,
+      "manifest_sha256": "cf97dd0b7aca63d779bc3fc44763316359a55831bf45e90d7dbcad6d9290fa60",
+      "ordinary_readers": [
+        "alpha",
+        "shared"
+      ],
+      "published_at": "2026-12-05T20:09:50.114652+08:00",
+      "readback_sha256": "4f42ebdd8ea1f6b35d145d382f17ffad0095496d9ddc9a1c0340b5cfa651dac3",
+      "verified_utc": "2026-12-05T12:10:01.305101+00:00",
+      "version": "delta-20261205-c3b546465ce3"
+    }
+  ],
+  "calendar_qualification": {
+    "cutoffs": [
+      {
+        "applicable_batch": 74,
+        "as_of_utc": "2026-12-05T12:09:50.114651Z",
+        "openfootball_fresh": 0,
+        "openfootball_missing_current_revision": 39,
+        "openligadb_epl_fresh": 0,
+        "openligadb_epl_historical": 7,
+        "point": "one_microsecond_before_publication"
+      },
+      {
+        "applicable_batch": 75,
+        "as_of_utc": "2026-12-05T12:09:50.114652Z",
+        "openfootball_fresh": 0,
+        "openfootball_missing_current_revision": 39,
+        "openligadb_epl_fresh": 7,
+        "openligadb_epl_historical": 0,
+        "point": "first_center_visibility"
+      },
+      {
+        "applicable_batch": 75,
+        "as_of_utc": "2026-12-05T12:10:01.305101Z",
+        "openfootball_fresh": 0,
+        "openfootball_missing_current_revision": 39,
+        "openligadb_epl_fresh": 7,
+        "openligadb_epl_historical": 0,
+        "point": "ordinary_readback_completed"
+      },
+      {
+        "applicable_batch": 75,
+        "as_of_utc": "2026-12-05T12:20:37.036524Z",
+        "openfootball_fresh": 0,
+        "openfootball_missing_current_revision": 39,
+        "openligadb_epl_fresh": 7,
+        "openligadb_epl_historical": 0,
+        "point": "inclusive_25_minute_boundary"
+      },
+      {
+        "applicable_batch": 75,
+        "as_of_utc": "2026-12-05T12:20:37.036525Z",
+        "openfootball_fresh": 0,
+        "openfootball_missing_current_revision": 39,
+        "openligadb_epl_fresh": 0,
+        "openligadb_epl_historical": 7,
+        "point": "one_microsecond_after_expiry"
+      }
+    ],
+    "market_window": {
+      "end_utc_exclusive": "2026-12-06T06:13:00Z",
+      "epl_fixtures": 7,
+      "fixtures": 39,
+      "market_sha256": "611a4d863ebfb6b539da877294b817c6e4d430053a40ffd7279be3349d0bc567",
+      "start_utc": "2026-12-05T06:13:00Z"
+    },
+    "source_time": {
+      "eligible_from_center_visibility": "2026-12-05T12:09:50.114652Z",
+      "new_verified_http": "2026-12-05T11:55:37.036524Z",
+      "previous_verified_http": "2026-12-05T10:37:29.234170Z",
+      "valid_until_inclusive": "2026-12-05T12:20:37.036524Z",
+      "visible_eligible_seconds": 646.921872
+    },
+    "verification_method": "Independent offline cutoff replay from sealed source bytes, certified publication manifests and prior ordinary-readback receipts. Production synchronization is measured separately."
+  },
+  "field_report_after_expiry": {
+    "as_of": "2026-12-05T12:23:58.718453+00:00",
+    "epl": {
+      "calendar": {
+        "historical": 7
+      },
+      "evidence_batch": [
+        75
+      ],
+      "openfootball_http_freshness": {
+        "expired": 7
+      },
+      "openligadb": {
+        "expired": 7
+      },
+      "scheduled": 7,
+      "source_received_utc": [
+        "2026-12-05T11:55:37.036524+00:00"
+      ]
+    },
+    "stats": {
+      "decisions": {
+        "not_recommended": 443
+      },
+      "discovery_only": 200,
+      "final_result_states": {
+        "not_started": 443
+      },
+      "fixtures": 443,
+      "forecast_basis": {
+        "archived_team_model": 33,
+        "market_reference": 5,
+        "team_model": 155,
+        "unavailable": 250
+      },
+      "pending_persistence": 10,
+      "reference": 243,
+      "reference_market_only": 5,
+      "reference_with_partial_probabilities": 0,
+      "reference_with_probabilities": 193,
+      "reference_without_probabilities": 50,
+      "with_decision": 443,
+      "with_zero_stake_watch": 11
+    }
+  },
+  "field_report_during_eligibility": {
+    "as_of": "2026-12-05T12:12:01.846436+00:00",
+    "fixtures_csv_sha256": "99be852c0b8e034a8a844b0dde706306084724714888989dd07912d5fad30282",
+    "in_scope_leagues": {
+      "bun": {
+        "approved_calendars": {
+          "historical": 6
+        },
+        "decisions": {
+          "not_recommended": 6
+        },
+        "forecast_basis": {
+          "archived_team_model": 6
+        },
+        "scheduled": 6,
+        "sport": "football"
+      },
+      "cbb": {
+        "approved_calendars": {},
+        "decisions": {
+          "not_recommended": 120
+        },
+        "forecast_basis": {
+          "market_reference": 1,
+          "team_model": 100,
+          "unavailable": 19
+        },
+        "scheduled": 120,
+        "sport": "basketball"
+      },
+      "cwbb": {
+        "approved_calendars": {},
+        "decisions": {
+          "not_recommended": 65
+        },
+        "forecast_basis": {
+          "team_model": 53,
+          "unavailable": 12
+        },
+        "scheduled": 65,
+        "sport": "basketball"
+      },
+      "elc": {
+        "approved_calendars": {
+          "historical": 11
+        },
+        "decisions": {
+          "not_recommended": 11
+        },
+        "forecast_basis": {
+          "archived_team_model": 11
+        },
+        "scheduled": 11,
+        "sport": "football"
+      },
+      "epl": {
+        "approved_calendars": {
+          "fresh": 7
+        },
+        "decisions": {
+          "not_recommended": 7
+        },
+        "forecast_basis": {
+          "unavailable": 7
+        },
+        "scheduled": 7,
+        "sport": "football"
+      },
+      "ere": {
+        "approved_calendars": {
+          "historical": 5
+        },
+        "decisions": {
+          "not_recommended": 5
+        },
+        "forecast_basis": {
+          "archived_team_model": 5
+        },
+        "scheduled": 5,
+        "sport": "football"
+      },
+      "fl1": {
+        "approved_calendars": {
+          "historical": 5
+        },
+        "decisions": {
+          "not_recommended": 5
+        },
+        "forecast_basis": {
+          "archived_team_model": 5
+        },
+        "scheduled": 5,
+        "sport": "football"
+      },
+      "lal": {
+        "approved_calendars": {
+          "historical": 4
+        },
+        "decisions": {
+          "not_recommended": 4
+        },
+        "forecast_basis": {
+          "archived_team_model": 2,
+          "unavailable": 2
+        },
+        "scheduled": 4,
+        "sport": "football"
+      },
+      "nba": {
+        "approved_calendars": {},
+        "decisions": {
+          "not_recommended": 2
+        },
+        "forecast_basis": {
+          "team_model": 2
+        },
+        "scheduled": 2,
+        "sport": "basketball"
+      },
+      "nor": {
+        "approved_calendars": {},
+        "decisions": {
+          "not_recommended": 2
+        },
+        "forecast_basis": {
+          "unavailable": 2
+        },
+        "scheduled": 2,
+        "sport": "football"
+      },
+      "por": {
+        "approved_calendars": {},
+        "decisions": {
+          "not_recommended": 3
+        },
+        "forecast_basis": {
+          "market_reference": 1,
+          "unavailable": 2
+        },
+        "scheduled": 3,
+        "sport": "football"
+      },
+      "scop": {
+        "approved_calendars": {},
+        "decisions": {
+          "not_recommended": 5
+        },
+        "forecast_basis": {
+          "unavailable": 5
+        },
+        "scheduled": 5,
+        "sport": "football"
+      },
+      "sea": {
+        "approved_calendars": {
+          "historical": 4
+        },
+        "decisions": {
+          "not_recommended": 4
+        },
+        "forecast_basis": {
+          "archived_team_model": 4
+        },
+        "scheduled": 4,
+        "sport": "football"
+      },
+      "tur": {
+        "approved_calendars": {},
+        "decisions": {
+          "not_recommended": 3
+        },
+        "forecast_basis": {
+          "market_reference": 1,
+          "unavailable": 2
+        },
+        "scheduled": 3,
+        "sport": "football"
+      },
+      "uzb1": {
+        "approved_calendars": {},
+        "decisions": {
+          "not_recommended": 1
+        },
+        "forecast_basis": {
+          "unavailable": 1
+        },
+        "scheduled": 1,
+        "sport": "football"
+      }
+    },
+    "stats": {
+      "decisions": {
+        "not_recommended": 444
+      },
+      "discovery_only": 201,
+      "final_result_states": {
+        "not_started": 444
+      },
+      "fixtures": 444,
+      "forecast_basis": {
+        "archived_team_model": 33,
+        "market_reference": 3,
+        "team_model": 155,
+        "unavailable": 253
+      },
+      "pending_persistence": 7,
+      "reference": 243,
+      "reference_market_only": 3,
+      "reference_with_partial_probabilities": 0,
+      "reference_with_probabilities": 191,
+      "reference_without_probabilities": 52,
+      "with_decision": 444,
+      "with_zero_stake_watch": 11
+    }
+  },
+  "installed_release": {
+    "finished_utc": "2026-12-05T12:22:55.366223+00:00",
+    "reader_sha256": "e0f72a17345ed4e845d8bf6495210eaf29b72a1f99208aaa9c50a7279886fa3b",
+    "revision": "5f23c8658dcdd8a491b14a5a8a2a6492b8c37483",
+    "test_groups": {
+      "baseline": {
+        "errors": 0,
+        "exit_code": 0,
+        "failures": 0,
+        "passed": 71,
+        "skipped": 0,
+        "tests": 71
+      },
+      "candidate": {
+        "errors": 0,
+        "exit_code": 0,
+        "failures": 0,
+        "passed": 468,
+        "skipped": 0,
+        "tests": 468
+      },
+      "focus": {
+        "errors": 0,
+        "exit_code": 0,
+        "failures": 0,
+        "passed": 158,
+        "skipped": 0,
+        "tests": 158
+      },
+      "historical": {
+        "errors": 0,
+        "exit_code": 0,
+        "failures": 0,
+        "passed": 26,
+        "skipped": 0,
+        "tests": 26
+      }
+    },
+    "verified": true,
+    "verified_scheduled_entrypoints": {
+      "basketball-scan_runs_verified_script": true,
+      "basketball_scan_runs_tested_source": true,
+      "basketball_timer_active": true,
+      "basketball_timer_triggers_scan": true,
+      "formal_basketball_reader_installed": true,
+      "scheduled_focus_uses_verified_candidate": true,
+      "tick_runs_verified_script": true,
+      "timer_active": true,
+      "timer_triggers_tick": true,
+      "worker_runs_verified_script": true
+    }
+  },
+  "manual_football_sync": {
+    "complete": true,
+    "evaluated_at": "2026-12-05T12:10:58.734332+00:00",
+    "input_sha256": "9e6155611df448e6267e5be2688ada95924e7f41cc48543171657b89aaf6600a",
+    "scheduled": 63,
+    "source_states": {
+      "openfootball/historical": 61,
+      "openfootball/unchecked": 2,
+      "openligadb/fresh": 10
+    },
+    "state": "evaluated",
+    "writes": {
+      "stored": 63
+    }
+  },
+  "natural_focus_and_simulated_account": {
+    "confirmed_at_utc": "2026-12-05T12:18:55.088874+00:00",
+    "count_from_utc": "2026-12-05T12:18:00+00:00",
+    "coverage_as_of": "2026-12-05T12:18:25.249481+00:00",
+    "coverage_logged_utc": "2026-12-05T12:18:25.255847+00:00",
+    "current_cny_account": {
+      "entries": 11,
+      "last_opened_at": "2026-11-29T14:24:14.766957+00:00"
+    },
+    "formal_rounds_completed": [],
+    "league_coverage": {
+      "basketball": {
+        "bkaba": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkarg": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkaut": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkbbl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "registered_forward_model",
+          "selected_for_cycle": 0
+        },
+        "bkbel": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkblr": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkbsl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkbsn": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkbul": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkcba": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkcebl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkcl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "historical_model_without_registered_forward_inputs",
+          "selected_for_cycle": 0
+        },
+        "bkcro": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkcyp": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkcze": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkden": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkes2": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkest": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkeurocup": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "registered_forward_model",
+          "selected_for_cycle": 0
+        },
+        "bkfi2": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkfibaqaf": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkfibaqam": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkfibaqas": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkfibaqeu": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkfibaw": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkfin": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkfr1": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "historical_model_without_registered_forward_inputs",
+          "selected_for_cycle": 0
+        },
+        "bkfr2": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "historical_model_without_registered_forward_inputs",
+          "selected_for_cycle": 0
+        },
+        "bkgbr": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkgr1": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkgr2": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkhun": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkibl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkisrsl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkit2": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkjpn": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkkaz": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkkbl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkkls": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkkz2": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bklat": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkligarg": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkligend": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "historical_model_without_registered_forward_inputs",
+          "selected_for_cycle": 0
+        },
+        "bklkl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bklnbp": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkmex": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkmkd": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bknbb": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bknbl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkned": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bknor": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bknznbl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkplk": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkrus": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkseriea": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "historical_model_without_registered_forward_inputs",
+          "selected_for_cycle": 0
+        },
+        "bksvk": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bksvn": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkukr": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkvensl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "bkvtb": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "registered_forward_model",
+          "selected_for_cycle": 0
+        },
+        "cbb": {
+          "awaiting_next_cycle": 56,
+          "eligible_fixtures": 3,
+          "fresh": 120,
+          "independently_matched": 44,
+          "model_input_unavailable": 20,
+          "model_inputs": 100,
+          "priced_market_fixtures": 44,
+          "scheduled": 120,
+          "scope": "registered_forward_model",
+          "selected_for_cycle": 44,
+          "winner_contracts": {
+            "checked": 44,
+            "unavailable": 0,
+            "unavailable_reasons": {},
+            "verified": 44
+          }
+        },
+        "cwbb": {
+          "awaiting_next_cycle": 9,
+          "eligible_fixtures": 0,
+          "fresh": 65,
+          "independently_matched": 44,
+          "model_input_unavailable": 12,
+          "model_inputs": 53,
+          "priced_market_fixtures": 0,
+          "scheduled": 65,
+          "scope": "registered_forward_model",
+          "selected_for_cycle": 44,
+          "winner_contracts": {
+            "checked": 44,
+            "unavailable": 44,
+            "unavailable_reasons": {
+              "winner_contract_unverified": 44
+            },
+            "verified": 0
+          }
+        },
+        "euroleague": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "registered_forward_model",
+          "selected_for_cycle": 0
+        },
+        "nba": {
+          "eligible_fixtures": 1,
+          "fresh": 2,
+          "independently_matched": 2,
+          "model_inputs": 2,
+          "priced_market_fixtures": 2,
+          "scheduled": 2,
+          "scope": "registered_forward_model",
+          "selected_for_cycle": 2
+        },
+        "nbasl": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        },
+        "wnba": {
+          "eligible_fixtures": 0,
+          "fresh": 0,
+          "independently_matched": 0,
+          "model_inputs": 0,
+          "priced_market_fixtures": 0,
+          "scheduled": 0,
+          "scope": "market_discovery_only",
+          "selected_for_cycle": 0
+        }
+      },
+      "football": {
+        "aseanc": {
+          "archived_team_models": 0,
+          "focus_states": {},
+          "formal_scopes": 0,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 0,
+          "zero_stake_states": {}
+        },
+        "bel1": {
+          "archived_team_models": 0,
+          "focus_states": {},
+          "formal_scopes": 0,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 0,
+          "zero_stake_states": {}
+        },
+        "bra": {
+          "archived_team_models": 0,
+          "focus_states": {},
+          "formal_scopes": 0,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 0,
+          "zero_stake_states": {}
+        },
+        "bun": {
+          "approved_calendar_sources": {
+            "openfootball": {
+              "historical": 6
+            }
+          },
+          "archived_team_models": 6,
+          "focus_states": {
+            "calendar_source_paused": 6
+          },
+          "formal_scopes": 62,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 6,
+          "zero_stake_states": {
+            "calendar_source_paused": 6
+          }
+        },
+        "col2": {
+          "archived_team_models": 0,
+          "focus_states": {},
+          "formal_scopes": 0,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 0,
+          "zero_stake_states": {}
+        },
+        "elc": {
+          "approved_calendar_sources": {
+            "openfootball": {
+              "historical": 11
+            }
+          },
+          "archived_team_models": 11,
+          "focus_states": {
+            "calendar_source_paused": 11
+          },
+          "formal_scopes": 61,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 11,
+          "zero_stake_states": {
+            "calendar_source_paused": 11
+          }
+        },
+        "epl": {
+          "approved_calendar_sources": {
+            "openfootball": {
+              "historical": 7
+            },
+            "openligadb": {
+              "fresh": 7
+            }
+          },
+          "archived_team_models": 0,
+          "focus_states": {
+            "verified_calendar_model_inputs_missing": 7
+          },
+          "formal_scopes": 62,
+          "fresh_team_models": 0,
+          "market_references": 3,
+          "scheduled": 7,
+          "zero_stake_states": {
+            "team_model_missing": 7
+          }
+        },
+        "ere": {
+          "approved_calendar_sources": {
+            "openfootball": {
+              "historical": 5
+            }
+          },
+          "archived_team_models": 5,
+          "focus_states": {
+            "calendar_source_paused": 5
+          },
+          "formal_scopes": 61,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 5,
+          "zero_stake_states": {
+            "calendar_source_paused": 5
+          }
+        },
+        "fl1": {
+          "approved_calendar_sources": {
+            "openfootball": {
+              "historical": 5
+            }
+          },
+          "archived_team_models": 5,
+          "focus_states": {
+            "calendar_source_paused": 5
+          },
+          "formal_scopes": 62,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 5,
+          "zero_stake_states": {
+            "calendar_source_paused": 5
+          }
+        },
+        "lal": {
+          "approved_calendar_sources": {
+            "openfootball": {
+              "historical": 4
+            }
+          },
+          "archived_team_models": 2,
+          "focus_states": {
+            "calendar_source_paused": 4
+          },
+          "formal_scopes": 62,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 4,
+          "zero_stake_states": {
+            "calendar_source_paused": 4
+          }
+        },
+        "nor": {
+          "archived_team_models": 0,
+          "focus_states": {
+            "calendar_source_paused": 2
+          },
+          "formal_scopes": 0,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 2,
+          "zero_stake_states": {
+            "calendar_source_paused": 2
+          }
+        },
+        "por": {
+          "archived_team_models": 0,
+          "focus_states": {
+            "calendar_source_paused": 3
+          },
+          "formal_scopes": 0,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 3,
+          "zero_stake_states": {
+            "calendar_source_paused": 3
+          }
+        },
+        "scop": {
+          "archived_team_models": 0,
+          "focus_states": {
+            "calendar_source_paused": 5
+          },
+          "formal_scopes": 0,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 5,
+          "zero_stake_states": {
+            "calendar_source_paused": 5
+          }
+        },
+        "sea": {
+          "approved_calendar_sources": {
+            "openfootball": {
+              "historical": 4
+            }
+          },
+          "archived_team_models": 4,
+          "focus_states": {
+            "calendar_source_paused": 4
+          },
+          "formal_scopes": 62,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 4,
+          "zero_stake_states": {
+            "calendar_source_paused": 4
+          }
+        },
+        "tur": {
+          "archived_team_models": 0,
+          "focus_states": {
+            "calendar_source_paused": 3
+          },
+          "formal_scopes": 0,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 3,
+          "zero_stake_states": {
+            "calendar_source_paused": 3
+          }
+        },
+        "uru1": {
+          "archived_team_models": 0,
+          "focus_states": {},
+          "formal_scopes": 0,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 0,
+          "zero_stake_states": {}
+        },
+        "uzb1": {
+          "archived_team_models": 0,
+          "focus_states": {
+            "model_unavailable": 1
+          },
+          "formal_scopes": 0,
+          "fresh_team_models": 0,
+          "market_references": 0,
+          "scheduled": 1,
+          "zero_stake_states": {
+            "research_forecast_missing": 1
+          }
+        }
+      }
+    },
+    "natural_timer": "pal-sports-paper-scan.timer",
+    "new_cny_positions": 0,
+    "new_cny_positions_by_league_and_tier": [],
+    "new_cny_stake_fen": 0,
+    "new_highlight_fixtures_by_league_and_tier": [],
+    "new_highlight_jobs": 0,
+    "new_highlight_jobs_by_state": [],
+    "owner_focus": {
+      "source_errors": {
+        "basketball": {
+          "attempted_batches": 2,
+          "complete_contracts": 46,
+          "conflicting_contracts": 0,
+          "contracts_without_two_sided_liquidity": 0,
+          "coverage_issues": {
+            "model_input_unavailable": 32
+          },
+          "incomplete_batches": [],
+          "quote_rejections": {},
+          "reason": "incomplete_league_inputs",
+          "requested_batches": 2,
+          "requested_contracts": 46,
+          "usable_contracts": 46
+        },
+        "football": {
+          "attempted_batches": 0,
+          "complete_contracts": 0,
+          "conflicting_contracts": 0,
+          "contracts_without_two_sided_liquidity": 0,
+          "coverage_issues": {
+            "calendar_source_paused": 48,
+            "model_unavailable": 1,
+            "verified_calendar_model_inputs_missing": 7
+          },
+          "incomplete_batches": [],
+          "quote_rejections": {},
+          "reason": "incomplete_league_inputs",
+          "requested_batches": 0,
+          "requested_contracts": 0,
+          "usable_contracts": 0
+        }
+      },
+      "state": "source_incomplete"
+    },
+    "process": {
+      "ExecMainExitTimestamp": "Sat 2026-12-05 12:18:25 UTC",
+      "ExecMainStartTimestamp": "Sat 2026-12-05 12:18:00 UTC",
+      "ExecMainStatus": "0",
+      "Result": "success"
+    },
+    "same_service_invocation": true,
+    "scan_logged_utc": "2026-12-05T12:18:25.257107+00:00",
+    "scan_observed_at": "2026-12-05T12:18:10.487520+00:00",
+    "scan_state": "complete",
+    "service": "pal-sports-paper@basketball-scan.service",
+    "timer_last_trigger": "Sat 2026-12-05 12:18:00 UTC",
+    "timezone": "UTC"
+  },
+  "natural_football_sync": [
+    {
+      "exit_code": 1,
+      "recorded_at": "2026-12-05T11:01:16.185344+00:00",
+      "state": "shared_read_failed"
+    },
+    {
+      "input_sha256": "5a4dcb4a1bbaf3dbae68261c65f0095a136a13b054b4fcf90474e24f52eb60ec",
+      "recorded_at": "2026-12-05T11:11:17.406281+00:00",
+      "release": "22bc1ad68cb79b65272b25662756d03b48709802",
+      "scheduled": 63,
+      "script_sha256": "ac58d86d57edaaf08c1fb08ee8aa8836cad7da512b72d46575384b2681a581a5",
+      "state": "same_publications_and_fixtures"
+    },
+    {
+      "input_sha256": "5a4dcb4a1bbaf3dbae68261c65f0095a136a13b054b4fcf90474e24f52eb60ec",
+      "recorded_at": "2026-12-05T11:21:15.308402+00:00",
+      "release": "22bc1ad68cb79b65272b25662756d03b48709802",
+      "scheduled": 63,
+      "script_sha256": "ac58d86d57edaaf08c1fb08ee8aa8836cad7da512b72d46575384b2681a581a5",
+      "state": "same_publications_and_fixtures"
+    },
+    {
+      "input_sha256": "5a4dcb4a1bbaf3dbae68261c65f0095a136a13b054b4fcf90474e24f52eb60ec",
+      "recorded_at": "2026-12-05T11:31:15.890661+00:00",
+      "release": "22bc1ad68cb79b65272b25662756d03b48709802",
+      "scheduled": 63,
+      "script_sha256": "ac58d86d57edaaf08c1fb08ee8aa8836cad7da512b72d46575384b2681a581a5",
+      "state": "same_publications_and_fixtures"
+    },
+    {
+      "input_sha256": "5a4dcb4a1bbaf3dbae68261c65f0095a136a13b054b4fcf90474e24f52eb60ec",
+      "recorded_at": "2026-12-05T11:41:15.224765+00:00",
+      "release": "22bc1ad68cb79b65272b25662756d03b48709802",
+      "scheduled": 63,
+      "script_sha256": "ac58d86d57edaaf08c1fb08ee8aa8836cad7da512b72d46575384b2681a581a5",
+      "state": "same_publications_and_fixtures"
+    },
+    {
+      "input_sha256": "5a4dcb4a1bbaf3dbae68261c65f0095a136a13b054b4fcf90474e24f52eb60ec",
+      "recorded_at": "2026-12-05T11:51:14.588258+00:00",
+      "release": "22bc1ad68cb79b65272b25662756d03b48709802",
+      "scheduled": 63,
+      "script_sha256": "ac58d86d57edaaf08c1fb08ee8aa8836cad7da512b72d46575384b2681a581a5",
+      "state": "same_publications_and_fixtures"
+    },
+    {
+      "complete": false,
+      "evaluated_at": "2026-12-05T12:01:14.791078+00:00",
+      "input_sha256": "b25547083edd447e0c6e1ebb588743a271fd0cac7b22c499ec38a983adaef10f",
+      "recorded_at": "2026-12-05T12:01:56.340698+00:00",
+      "release": "22bc1ad68cb79b65272b25662756d03b48709802",
+      "scheduled": 63,
+      "script_sha256": "ac58d86d57edaaf08c1fb08ee8aa8836cad7da512b72d46575384b2681a581a5",
+      "source_states": {
+        "openfootball/unchecked": 63,
+        "openligadb/unchecked": 10
+      },
+      "state": "evaluated",
+      "writes": {
+        "stored": 63
+      }
+    },
+    {
+      "recorded_at": "2026-12-05T12:11:34.669514+00:00",
+      "release": "a3630e8252b91c47f3676806de923eb837e74261",
+      "script_sha256": "ac58d86d57edaaf08c1fb08ee8aa8836cad7da512b72d46575384b2681a581a5",
+      "state": "already_running"
+    },
+    {
+      "complete": true,
+      "evaluated_at": "2026-12-05T12:21:24.508839+00:00",
+      "input_sha256": "f72cca8f643aa98c508d66985a63ef63fa665bf479729147dbc66ecda3d3c3f5",
+      "recorded_at": "2026-12-05T12:22:27.983740+00:00",
+      "release": "5f23c8658dcdd8a491b14a5a8a2a6492b8c37483",
+      "scheduled": 63,
+      "script_sha256": "ac58d86d57edaaf08c1fb08ee8aa8836cad7da512b72d46575384b2681a581a5",
+      "source_states": {
+        "openfootball/historical": 61,
+        "openfootball/unchecked": 2,
+        "openligadb/historical": 10
+      },
+      "state": "evaluated",
+      "writes": {
+        "stored": 63
+      }
+    }
+  ],
+  "natural_prediction_persistence": [
+    {
+      "as_of": "2026-12-05T12:12:07.364967+00:00",
+      "fixtures": 937,
+      "pending_persistence": 0,
+      "state": "complete",
+      "with_decision": 937
+    },
+    {
+      "as_of": "2026-12-05T12:13:05.295415+00:00",
+      "fixtures": 937,
+      "pending_persistence": 0,
+      "state": "complete",
+      "with_decision": 937
+    }
+  ]
+}

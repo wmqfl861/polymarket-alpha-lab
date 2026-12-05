@@ -2,6 +2,8 @@
 
 > **当前主线是模拟盘（paper-sim）**。M1 工程出口已验收，M2 按 [蓝图 v4](docs/paper-sim/blueprint.md) 继续接线。V1 六个工作包中 WP-01 已完整验收，真实模型研究按 OD-A 处于未激活状态。当前交付状态和证据见 [DELIVERY_PLAN.md](DELIVERY_PLAN.md)。
 
+足球、篮球的逐场报告分别标明当前模型、历史模型、市场参考及缺数原因。足球备选赛历按来源实收时刻核验，每场的球队输入和盘口另行核对。[联赛推荐覆盖及定时运行记录](docs/paper-sim/research/recommendation-league-coverage-20261205/README.md)
+
 Polymarket Alpha Lab is a research-first project for finding, scoring, and validating Polymarket markets before any capital is committed.
 
 **Current delivery status:** [DELIVERY_PLAN.md](DELIVERY_PLAN.md) is the single

@@ -5493,3 +5493,5 @@ GitHub 于 14:58:49 UTC 收到登记 `3dd18a91`。两个联赛共有 183 场、3
 - 英超、英冠、西甲、意甲、德甲、法甲、荷甲 OpenFootball 备选赛历。机主原话「授权 OpenFootball 核验并接入合格场次」。
 
 两项开放赛历由既有采集方取得原件，Alpha 经共享库普通读口核对双方、明确开球时间、状态及改期记录。有效期从来源实际 HTTP 收件时刻起算。逐场模型沿用各自登记的输入、时间及准入条件。[推荐覆盖与现场读回](docs/paper-sim/research/recommendation-league-coverage-20261205/README.md)
+
+12 月 5 日 12:18 UTC 的既有合选定时器实际使用中心第 75 批，24 小时内的 7 场英超全部通过备选赛历核验，7 场仍缺当前球队模型。英超正文的 25 分钟有效期于 12:20:37 UTC 到期，12:23 的现场读回均已转为历史。两路来源的许可、实收、中心发行、程序验证和逐场结果已登记。[现场回执与全部 444 场逐场结果](docs/paper-sim/research/recommendation-league-coverage-20261205/README.md)
