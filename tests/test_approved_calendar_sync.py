@@ -55,12 +55,25 @@ def test_openfootball_snapshot_expires_when_its_branch_observation_expires_first
     assert bound_snapshot(body, FIXTURE, expiry)["sources"]["openfootball"]["valid_until"] == expiry.isoformat()
     expired = bound_snapshot(body, FIXTURE, expiry + timedelta(seconds=1))["sources"]["openfootball"]
     assert expired["state"] == "historical" and expired["age_seconds"] == 61
+    assert expired["freshness"] == "fresh"
     assert expired["reasons"] == ["current_revision_evidence_expired"] and "valid_until" not in expired
     assert body["sources"]["openfootball"]["state"] == "fresh"
     item["previous_receipt"].pop("upstream_head_sha256")
     assert sync.document_for(FIXTURE, obs, NOW)["sources"]["openfootball"]["state"] == "unchecked"
     item["receipt"]["upstream_revision_verified_at"] = (NOW + timedelta(minutes=2)).isoformat()
     assert sync.document_for(FIXTURE, obs, NOW)["sources"]["openfootball"]["state"] == "unchecked"
+
+
+def test_historical_calendar_preserves_its_reason_and_updates_http_age():
+    obs = observation(NOW)
+    item = obs["sources"]["openfootball"] = source(NOW)
+    item.update(state="historical", freshness="fresh", reasons=["missing_current_revision_evidence"])
+    body = sync.document_for(FIXTURE, obs, NOW)
+    later = bound_snapshot(body, FIXTURE, NOW + timedelta(minutes=30))["sources"]["openfootball"]
+    assert (later["state"], later["freshness"], later["age_seconds"]) == ("historical", "expired", 1800)
+    assert later["reasons"] == ["missing_current_revision_evidence", "expired_source_http_receipt"]
+    assert body["sources"]["openfootball"]["reasons"] == ["missing_current_revision_evidence"]
+    assert body["sources"]["openfootball"]["freshness"] == "fresh"
 
 
 @pytest.mark.parametrize("failure", ["duplicate_observation", "different_kickoff", "postponed", "future_receipt"])

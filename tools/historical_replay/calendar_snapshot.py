@@ -63,7 +63,10 @@ def _at_read(name, source, evaluated, now, kickoff):
     clock = _http_clock(source.get("receipt"), evaluated)
     if clock:
         result["age_seconds"] = (now - clock).total_seconds()
+        result["freshness"] = "fresh" if now - clock <= MODEL_AGE else "expired"
     if state != "fresh":
+        if clock and now - clock > MODEL_AGE and "expired_source_http_receipt" not in source["reasons"]:
+            result["reasons"] = [*source["reasons"], "expired_source_http_receipt"]
         return result
     prior = _http_clock(source.get("previous_receipt"), evaluated, openligadb_native_prior=name == "openligadb")
     if (not clock or not prior or prior >= clock or source["reasons"]
@@ -82,8 +85,7 @@ def _at_read(name, source, evaluated, now, kickoff):
             if not head or not _revision_clock(source["previous_receipt"]):
                 return {**result, "state": "unchecked", "reasons": ["missing_current_revision_evidence"]}
             if now - head > MODEL_AGE:
-                return {**result, "state": "historical", "freshness": "expired",
-                        "reasons": ["current_revision_evidence_expired"]}
+                return {**result, "state": "historical", "reasons": ["current_revision_evidence_expired"]}
             expires = min(expires, head + MODEL_AGE)
         result["valid_until"] = expires.isoformat()
     return result
