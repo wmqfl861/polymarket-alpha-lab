@@ -1,0 +1,138 @@
+{
+  "football_split_responses": [
+    {
+      "market": "7228837",
+      "opposite_candidates_within_8s": [
+        {
+          "delta_seconds": 1.593593,
+          "index": 22,
+          "received_utc": "2026-11-29T13:48:28.771610+00:00",
+          "sha256": "331a8bbc1c866b49c2cc494af70a28378150f6b742485e15596d25ffe549eca5"
+        }
+      ],
+      "original_index": 22,
+      "original_sha256": "21e0079486cad9f819a4b0095f2e86e4fd3c02613c8bc21247acabae52bfce4d",
+      "received_utc": "2026-11-29T13:48:27.178017+00:00"
+    },
+    {
+      "market": "7229344",
+      "opposite_candidates_within_8s": [
+        {
+          "delta_seconds": 2.326505,
+          "index": 12,
+          "received_utc": "2026-11-29T13:48:28.771610+00:00",
+          "sha256": "331a8bbc1c866b49c2cc494af70a28378150f6b742485e15596d25ffe549eca5"
+        }
+      ],
+      "original_index": 17,
+      "original_sha256": "aa6e405d5fac306ffb210b2344a2f2dfb595a2aa9c5fd821fe9353d35296726a",
+      "received_utc": "2026-11-29T13:48:26.445105+00:00"
+    },
+    {
+      "market": "7239338",
+      "opposite_candidates_within_8s": [
+        {
+          "delta_seconds": -4.739661,
+          "index": 0,
+          "received_utc": "2026-11-29T13:48:26.445105+00:00",
+          "sha256": "aa6e405d5fac306ffb210b2344a2f2dfb595a2aa9c5fd821fe9353d35296726a"
+        }
+      ],
+      "original_index": 18,
+      "original_sha256": "c6f20ff8c1e92dceb7e53cc913e6f3c6d11a604029caa3d11f0894ef58e0e3e9",
+      "received_utc": "2026-11-29T13:48:31.184766+00:00"
+    },
+    {
+      "market": "7267431",
+      "opposite_candidates_within_8s": [
+        {
+          "delta_seconds": 0.001731,
+          "index": 4,
+          "received_utc": "2026-11-30T00:08:19.146205+00:00",
+          "sha256": "af5c17bd73c1b5675f37af21af7c839ed9a2671ed703da1d02b2bd49bf2a6101"
+        }
+      ],
+      "original_index": 2,
+      "original_sha256": "eee897aae37b93159858a7977cde8610564d088c01fbf15a33a3952855f32435",
+      "received_utc": "2026-11-30T00:08:19.144474+00:00"
+    }
+  ],
+  "ncaa_basketball_tip_changes": [
+    {
+      "body_sha256": "4b1cbc84c0fae3b38cace81397b2b7c03c7796bf545484ab65f22f35e375a568",
+      "difference_minutes": 25.0,
+      "fixture_key": "gamma:basketball:cbb:73898",
+      "market_ids": [
+        "6998593"
+      ],
+      "neutral": true,
+      "observed_at": "2026-11-30T00:12:12.502438+00:00",
+      "official_id": "401909495",
+      "official_registration_at": "2026-11-23T00:10:33.913998+00:00",
+      "qualified": false,
+      "reason": "official_kickoff_differs_from_registered_revision",
+      "receipt_sha256": "d44892da54e7f40483f44a52b67325c5104055446719780308021b449d8debc0",
+      "registered_kickoff": "2026-11-24T22:30:00+00:00",
+      "same_two_official_teams": true,
+      "source_kickoff": "2026-11-24T22:55:00Z",
+      "source_state": "final"
+    },
+    {
+      "body_sha256": "ad0d982121daa74b8e70ca66980ff73f08a02e9402acc6513eaabcf4ad2a52b8",
+      "difference_minutes": 15.0,
+      "fixture_key": "gamma:basketball:cbb:79425",
+      "market_ids": [
+        "6998572"
+      ],
+      "neutral": true,
+      "observed_at": "2026-11-30T00:12:11.696788+00:00",
+      "official_id": "401929445",
+      "official_registration_at": "2026-11-23T00:10:33.815456+00:00",
+      "qualified": false,
+      "reason": "official_kickoff_differs_from_registered_revision",
+      "receipt_sha256": "3061bddd204ce7a0f48051a5fd018751588645972928e28c3601066fbd6e911d",
+      "registered_kickoff": "2026-11-23T20:30:00+00:00",
+      "same_two_official_teams": true,
+      "source_kickoff": "2026-11-23T20:45:00Z",
+      "source_state": "final"
+    },
+    {
+      "body_sha256": "ad0d982121daa74b8e70ca66980ff73f08a02e9402acc6513eaabcf4ad2a52b8",
+      "difference_minutes": 20.0,
+      "fixture_key": "gamma:basketball:cbb:79699",
+      "market_ids": [
+        "7244293"
+      ],
+      "neutral": true,
+      "observed_at": "2026-11-30T00:12:11.696788+00:00",
+      "official_id": "401921207",
+      "official_registration_at": "2026-11-23T00:07:52.846402+00:00",
+      "qualified": false,
+      "reason": "official_kickoff_differs_from_registered_revision",
+      "receipt_sha256": "3061bddd204ce7a0f48051a5fd018751588645972928e28c3601066fbd6e911d",
+      "registered_kickoff": "2026-11-23T20:00:00+00:00",
+      "same_two_official_teams": true,
+      "source_kickoff": "2026-11-23T20:20:00Z",
+      "source_state": "final"
+    },
+    {
+      "body_sha256": "ad0d982121daa74b8e70ca66980ff73f08a02e9402acc6513eaabcf4ad2a52b8",
+      "difference_minutes": 30.0,
+      "fixture_key": "gamma:basketball:cbb:79700",
+      "market_ids": [
+        "7278796"
+      ],
+      "neutral": true,
+      "observed_at": "2026-11-30T00:12:11.696788+00:00",
+      "official_id": "401921210",
+      "official_registration_at": "2026-11-23T04:15:34.689170+00:00",
+      "qualified": false,
+      "reason": "official_kickoff_differs_from_registered_revision",
+      "receipt_sha256": "3061bddd204ce7a0f48051a5fd018751588645972928e28c3601066fbd6e911d",
+      "registered_kickoff": "2026-11-23T22:30:00+00:00",
+      "same_two_official_teams": true,
+      "source_kickoff": "2026-11-23T23:00:00Z",
+      "source_state": "final"
+    }
+  ]
+}

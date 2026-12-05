@@ -1,0 +1,163 @@
+--- a/scripts/focus_preference.py
++++ b/scripts/focus_preference.py
+@@ -1,4 +1,5 @@
+ """Choose zero-stake owner highlights using probability and pregame player evidence."""
+
++from concurrent.futures import ThreadPoolExecutor
+ from decimal import Decimal
+
+@@ -9,4 +10,62 @@
+
+ LONGSHOT_DECIMAL_ODDS = Decimal("3")
++
++
++def read_paired_books(markets, clock, deadline, token_limit):
++    """Keep both sides of each binary condition in one archived public request."""
++    identities, conflicts = {}, set()
++    for market in markets:
++        tokens = tuple(sorted(option.token_id for option in market.options))
++        if len(tokens) != 2 or tokens[0] == tokens[1]:
++            conflicts.add(market.condition_id)
++        elif identities.setdefault(market.condition_id, tokens) != tokens:
++            conflicts.add(market.condition_id)
++    pairs = [(condition, tokens) for condition, tokens in sorted(identities.items()) if condition not in conflicts]
++    if not pairs:
++        return {}
++    per_request = token_limit // 2
++    chunks = [pairs[i:i + per_request] for i in range(0, len(pairs), per_request)]
++
++    def fetch(chunk):
++        tokens = list(dict.fromkeys(token for _, pair in chunk for token in pair))
++        received = feed._book_batch(tokens, clock, deadline)
++        return {condition: {token: received[token] for token in pair} for condition, pair in chunk
++                if all(token in received for token in pair)}
++
++    with ThreadPoolExecutor(max_workers=4) as pool:
++        return {condition: pair for batch in pool.map(fetch, chunks) for condition, pair in batch.items()}
++
++
++def retained_pair(market, books):
++    """Bind both contract tokens to different members of the same archived array and acquisition."""
++    if len(market.options) != 2 or market.options[0].token_id == market.options[1].token_id:
++        return False
++    references = []
++    for option in market.options:
++        raw, received = books.get(option.token_id, (None, None))
++        if (type(raw) is not feed.paper_book_archive.RetainedBook or not received
++                or raw.get("market") != market.condition_id or raw.get("asset_id") != option.token_id):
++            return False
++        ref = raw.response_reference
++        digest, index = ref.get("book_response_sha256"), ref.get("book_response_index")
++        if not store.is_hex(digest) or type(index) is not int or index < 0:
++            return False
++        references.append((digest, received, index))
++    left, right = references
++    return left[:2] == right[:2] and left[2] != right[2]
++
++
++def complementary_prices(books):
++    epsilon = feed.gates.GATE_EPSILON
++    return (sum(book["bid"] for book in books.values()) <= 1 + epsilon
++            and sum(book["ask"] for book in books.values()) >= 1 - epsilon)
++
++
++def midpoint_evidence(books, selected_token, probability):
++    """Record the complementary member alongside the selected book's existing wire reference."""
++    opposite_token, opposite = next((token, book) for token, book in books.items() if token != selected_token)
++    return {"market_probability": probability, "market_probability_basis": "same_batch_midpoint",
++            "opposite_book_token_id": opposite_token,
++            "opposite_book_response_index": opposite["displayed_book"]["book_response_index"]}
+
+
+--- a/scripts/basketball_focus.py
++++ b/scripts/basketball_focus.py
+@@ -239,5 +239,5 @@
+ def _evaluate(row, pair, market, raw_books, now, news=None):
+     tip, info = row["kickoff"], row["info"]
+-    if not now < tip:
++    if not now < tip or not focus_preference.retained_pair(market, raw_books):
+         return None
+     fee = feed._fee_rate(market.raw)
+@@ -249,5 +249,5 @@
+         return None
+     implied = basketball._two_side_price(market, books)
+-    if not implied:
++    if not implied or not focus_preference.complementary_prices(books):
+         return None
+     prices = {token: paper_pricing.best_ask(book["asks"]) for token, book in books.items()}
+@@ -300,5 +300,5 @@
+                       "model_version": version, "model_observed_at": model_at, "probability": centres[version],
+                       "conservative_probability": worst,
+-                      "model_probabilities": centres, "market_probability": implied[token],
++                      "model_probabilities": centres, **focus_preference.midpoint_evidence(books, token, implied[token]),
+                       "price": price, "price_basis": paper_pricing.PRICE_BASIS, "fee_rate": fee, "fee_per_share": total_cost - price,
+                       "quoted_at": books[token]["at"], "valid_until": min(tip, min(book["at"] for book in books.values()) + BOOK_AGE),
+@@ -365,5 +365,5 @@
+         checks = {market.id: pool.submit(basketball._market_direct, market.id, clock, deadline)
+                   for _, pair, market in selected if pair}
+-        book_request = pool.submit(basketball._books, [market for _, _, market in selected], clock, deadline)
++        book_request = pool.submit(focus_preference.read_paired_books, [m for _, _, m in selected], clock, deadline, 60)
+         books = book_request.result()
+         direct = {market_id: request.result() for market_id, request in checks.items()}
+@@ -377,5 +377,5 @@
+                 continue
+             market = verified
+-        observation = _evaluate(row, pair, market, books, clock(), player_contexts.get(row["id"]))
++        observation = _evaluate(row, pair, market, books.get(market.condition_id, {}), clock(), player_contexts.get(row["id"]))
+         if observation:
+             observations.append(observation)
+--- a/scripts/football_focus.py
++++ b/scripts/football_focus.py
+@@ -108,4 +108,6 @@
+
+ def _paired_books(market, books, checked, kickoff):
++    if not preference.retained_pair(market, books):
++        return None
+     pair = {}
+     for option in market.options:
+@@ -122,7 +124,5 @@
+     if len(pair) != 2:
+         return None
+-    eps = feed.gates.GATE_EPSILON
+-    if (sum(book["bid"] for book in pair.values()) > 1 + eps
+-            or sum(book["ask"] for book in pair.values()) < 1 - eps):
++    if not preference.complementary_prices(pair):
+         return None
+     return pair
+@@ -231,4 +231,5 @@
+     if checked >= valid:
+         return None
++    selected_midpoint = pair[option.token_id]["midpoint"] / sum(book["midpoint"] for book in pair.values())
+     terms = {"market_id": market.id, "condition_id": market.condition_id, "line": market.line,
+              "options": [(item.outcome, item.token_id) for item in market.options], "fee_rate": fee,
+@@ -244,4 +245,5 @@
+         "market_id": market.id, "token_id": option.token_id, "condition_id": market.condition_id,
+         "model_version": _version(projection), "probability": quote["model_median"],
++        **preference.midpoint_evidence(pair, option.token_id, selected_midpoint),
+         **pair[option.token_id].get("displayed_book", {}),
+         "conservative_probability": min(quote["qs_variants"]),
+@@ -334,5 +336,5 @@
+     active = admission.active_scopes(connection)
+     ready, reports, counts = _inventory(connection, now, end, active)
+-    market_tasks, book_tokens = {}, set()
++    market_tasks = {}
+
+     def listings(fixture):
+@@ -357,7 +359,7 @@
+                 continue
+             market_tasks[fixture.key] = eligible
+-            book_tokens.update(option.token_id for market, _ in eligible for option in market.options)
+-
+-    books = forward._books(sorted(book_tokens), clock, deadline) if book_tokens and time.monotonic() < deadline else {}
++
++    markets = (market for eligible in market_tasks.values() for market, _ in eligible)
++    books = preference.read_paired_books(markets, clock, deadline, feed._BATCH_SIZE) if time.monotonic() < deadline else {}
+     checked = clock()
+     potential = {}
+@@ -366,5 +368,5 @@
+         if not eligible:
+             continue
+-        pairs = {market.id: _paired_books(market, books, checked, fixture.kickoff) for market, _ in eligible}
++        pairs = {market.id: _paired_books(market, books.get(market.condition_id, {}), checked, fixture.kickoff) for market, _ in eligible}
+         failure_counts, shortlisted = Counter(), []
+         for market, projection in eligible:

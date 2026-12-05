@@ -1,0 +1,27 @@
+--- a/scripts/sports_focus.py
++++ b/scripts/sports_focus.py
+@@ -103,4 +103,9 @@
+             first_pick = item["direction"], value.odds
+         probability = portfolio._decimal(item["probability"])
++        market_note = ""
++        if item.get("market_probability_basis") == "same_batch_midpoint":
++            market = feed.number(item.get("market_probability"))
++            if market is not None and 0 < market < 1:
++                market_note = f"｜盘口参考 {market:.1%}"
+         tier = shortlist.CONFIDENCE_LABELS[value.tier]
+         home = _text(item.get("home_display") or item["home"], 65)
+@@ -117,5 +122,5 @@
+         lines.append(f"{number}. {tip}｜{_text(item['league'], 35)}\n{home} 对 {away}\n"
+                      f"{_text(kind, 45)}｜{shortlist.short_direction(item['direction'], 90)}\n"
+-                     f"参考赔率 {value.odds:.2f}倍｜模型概率 {probability:.1%}｜保本胜率 {value.break_even_probability:.1%}\n"
++                     f"参考赔率 {value.odds:.2f}倍｜模型概率 {probability:.1%}{market_note}｜保本胜率 {value.break_even_probability:.1%}\n"
+                      f"预期净回报 {value.expected_roi:+.1%}｜保守 {value.conservative_roi:+.1%}｜价值档 {tier}｜模拟 ¥0.00{lineup_note}")
+         review = item.get("player_news_review")
+@@ -249,5 +254,6 @@
+                            "probability", "price", "price_basis", "fee_rate", "quoted_at", "edge", "worst_net_edge", "worst_edge",
+                            "conservative_probability", "break_even_probability", "expected_roi", "conservative_roi", "value_tier",
+-                           "market_probability", "depth_near2c_usd", "valid_until", "reason", "market_url", "url",
++                           "opposite_book_token_id", "opposite_book_response_index",
++                           "market_probability", "market_probability_basis", "depth_near2c_usd", "valid_until", "reason", "market_url", "url",
+                            "official_source", "official_id", "contract_digest", "condition_side", "independent_fixture_url",
+                            "team_side", "side", "player_news_review",

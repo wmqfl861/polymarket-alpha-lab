@@ -1,0 +1,1560 @@
+{
+  "as_of": "2026-12-05T03:30:00+00:00",
+  "cohorts": {
+    "all_submitted": {
+      "previous": {
+        "coverage": 0.9130434782608695,
+        "excluded_submissions": {
+          "duplicate": 15
+        },
+        "graded": 42,
+        "groups": {
+          "league": {
+            "NBA": {
+              "coverage": 1.0,
+              "graded": 9,
+              "hit_rate": 0.7777777777777778,
+              "losses": 2,
+              "model": {
+                "brier": 0.08166257797061854,
+                "hit_rate": 0.7777777777777778,
+                "mean_probability": 0.6472123952782687,
+                "n": 9
+              },
+              "outcomes": {
+                "lost": 2,
+                "won": 7
+              },
+              "picks": 9,
+              "wilson_95": [
+                0.452588969106989,
+                0.9367748928821532
+              ],
+              "wins": 7
+            },
+            "NCAA 男篮": {
+              "coverage": 0.8333333333333334,
+              "graded": 20,
+              "hit_rate": 0.3,
+              "losses": 14,
+              "model": {
+                "brier": 0.24455659334353155,
+                "hit_rate": 0.3,
+                "mean_probability": 0.5383592188957541,
+                "n": 20
+              },
+              "outcomes": {
+                "lost": 14,
+                "unresolved": 4,
+                "won": 6
+              },
+              "picks": 24,
+              "wilson_95": [
+                0.1454772448676043,
+                0.5189728183535234
+              ],
+              "wins": 6
+            },
+            "德甲": {
+              "coverage": 1.0,
+              "graded": 2,
+              "hit_rate": 1.0,
+              "losses": 0,
+              "model": {
+                "brier": 0.301726312560013,
+                "hit_rate": 1.0,
+                "mean_probability": 0.4788943212703103,
+                "n": 2
+              },
+              "outcomes": {
+                "won": 2
+              },
+              "picks": 2,
+              "wilson_95": [
+                0.3423802275066532,
+                1.0
+              ],
+              "wins": 2
+            },
+            "意甲": {
+              "coverage": 1.0,
+              "graded": 1,
+              "hit_rate": 1.0,
+              "losses": 0,
+              "model": {
+                "brier": 0.2862945343530851,
+                "hit_rate": 1.0,
+                "mean_probability": 0.4649350185696273,
+                "n": 1
+              },
+              "outcomes": {
+                "won": 1
+              },
+              "picks": 1,
+              "wilson_95": [
+                0.20654931437723745,
+                1.0
+              ],
+              "wins": 1
+            },
+            "法甲": {
+              "coverage": 1.0,
+              "graded": 2,
+              "hit_rate": 0.5,
+              "losses": 1,
+              "model": {
+                "brier": 0.08613696008123878,
+                "hit_rate": 0.5,
+                "mean_probability": 0.40321915738322295,
+                "n": 2
+              },
+              "outcomes": {
+                "lost": 1,
+                "won": 1
+              },
+              "picks": 2,
+              "wilson_95": [
+                0.09453120573423074,
+                0.9054687942657693
+              ],
+              "wins": 1
+            },
+            "英超": {
+              "coverage": 1.0,
+              "graded": 4,
+              "hit_rate": 0.5,
+              "losses": 2,
+              "model": {
+                "brier": 0.2072959265159151,
+                "hit_rate": 0.5,
+                "mean_probability": 0.3199160520801972,
+                "n": 4
+              },
+              "outcomes": {
+                "lost": 2,
+                "won": 2
+              },
+              "picks": 4,
+              "wilson_95": [
+                0.15003898915214958,
+                0.8499610108478504
+              ],
+              "wins": 2
+            },
+            "荷甲": {
+              "coverage": 1.0,
+              "graded": 3,
+              "hit_rate": 0.0,
+              "losses": 3,
+              "model": {
+                "brier": 0.13967898117421854,
+                "hit_rate": 0.0,
+                "mean_probability": 0.3652581635206666,
+                "n": 3
+              },
+              "outcomes": {
+                "lost": 3
+              },
+              "picks": 3,
+              "wilson_95": [
+                0.0,
+                0.5614970317550454
+              ],
+              "wins": 0
+            },
+            "西甲": {
+              "coverage": 1.0,
+              "graded": 1,
+              "hit_rate": 1.0,
+              "losses": 0,
+              "model": {
+                "brier": 0.549598562377958,
+                "hit_rate": 1.0,
+                "mean_probability": 0.25865084988383646,
+                "n": 1
+              },
+              "outcomes": {
+                "won": 1
+              },
+              "picks": 1,
+              "wilson_95": [
+                0.20654931437723745,
+                1.0
+              ],
+              "wins": 1
+            }
+          },
+          "market_kind": {
+            "btts": {
+              "coverage": 1.0,
+              "graded": 1,
+              "hit_rate": 1.0,
+              "losses": 0,
+              "model": {
+                "brier": 0.12068371749151499,
+                "hit_rate": 1.0,
+                "mean_probability": 0.6526043789977845,
+                "n": 1
+              },
+              "outcomes": {
+                "won": 1
+              },
+              "picks": 1,
+              "wilson_95": [
+                0.20654931437723745,
+                1.0
+              ],
+              "wins": 1
+            },
+            "match_winner": {
+              "coverage": 0.8857142857142857,
+              "graded": 31,
+              "hit_rate": 0.4838709677419355,
+              "losses": 16,
+              "model": {
+                "brier": 0.19523089105166788,
+                "hit_rate": 0.4838709677419355,
+                "mean_probability": 0.5704250109879656,
+                "n": 31
+              },
+              "outcomes": {
+                "lost": 16,
+                "unresolved": 4,
+                "won": 15
+              },
+              "picks": 35,
+              "wilson_95": [
+                0.3197025156241731,
+                0.6515960455197118
+              ],
+              "wins": 15
+            },
+            "team_total": {
+              "coverage": 1.0,
+              "graded": 7,
+              "hit_rate": 0.2857142857142857,
+              "losses": 5,
+              "model": {
+                "brier": 0.21620891094614408,
+                "hit_rate": 0.2857142857142857,
+                "mean_probability": 0.2877101124480955,
+                "n": 7
+              },
+              "outcomes": {
+                "lost": 5,
+                "won": 2
+              },
+              "picks": 7,
+              "wilson_95": [
+                0.08221892400405678,
+                0.6410655481673806
+              ],
+              "wins": 2
+            },
+            "total": {
+              "coverage": 1.0,
+              "graded": 3,
+              "hit_rate": 0.6666666666666666,
+              "losses": 1,
+              "model": {
+                "brier": 0.2665438811632772,
+                "hit_rate": 0.6666666666666666,
+                "mean_probability": 0.36853231776714407,
+                "n": 3
+              },
+              "outcomes": {
+                "lost": 1,
+                "won": 2
+              },
+              "picks": 3,
+              "wilson_95": [
+                0.20765960080204782,
+                0.9385080552796038
+              ],
+              "wins": 2
+            }
+          },
+          "sport": {
+            "basketball": {
+              "coverage": 0.8787878787878788,
+              "graded": 29,
+              "hit_rate": 0.4482758620689655,
+              "losses": 16,
+              "model": {
+                "brier": 0.19400327822779992,
+                "hit_rate": 0.4482758620689655,
+                "mean_probability": 0.5721412391523966,
+                "n": 29
+              },
+              "outcomes": {
+                "lost": 16,
+                "unresolved": 4,
+                "won": 13
+              },
+              "picks": 33,
+              "wilson_95": [
+                0.28413168023037205,
+                0.6245203678902908
+              ],
+              "wins": 13
+            },
+            "football": {
+              "coverage": 1.0,
+              "graded": 13,
+              "hit_rate": 0.5384615384615384,
+              "losses": 6,
+              "model": {
+                "brier": 0.21998771473845097,
+                "hit_rate": 0.5384615384615384,
+                "mean_probability": 0.37409627112640914,
+                "n": 13
+              },
+              "outcomes": {
+                "lost": 6,
+                "won": 7
+              },
+              "picks": 13,
+              "wilson_95": [
+                0.29143795714506004,
+                0.7679393219046169
+              ],
+              "wins": 7
+            }
+          }
+        },
+        "hit_rate": 0.47619047619047616,
+        "losses": 22,
+        "market_comparison": {
+          "missing": {
+            "market": {
+              "brier": null,
+              "hit_rate": null,
+              "mean_probability": null,
+              "n": 0
+            },
+            "model": {
+              "brier": null,
+              "hit_rate": null,
+              "mean_probability": null,
+              "n": 0
+            },
+            "picks": 46,
+            "selected_direction": {
+              "missing": {
+                "coverage": 0.9130434782608695,
+                "graded": 42,
+                "hit_rate": 0.47619047619047616,
+                "losses": 22,
+                "one_share": {
+                  "binary_outcome_theoretical": {
+                    "mean_per_share": 0.07330166666666667,
+                    "n": 12,
+                    "sum_per_one_share_each": 0.8796200000000001
+                  },
+                  "corroborated_payout": {
+                    "mean_per_share": -0.22858,
+                    "n": 1,
+                    "sum_per_one_share_each": -0.22858
+                  },
+                  "missing_cost": 34
+                },
+                "outcomes": {
+                  "lost": 22,
+                  "unresolved": 4,
+                  "won": 20
+                },
+                "picks": 46,
+                "wilson_95": [
+                  0.3335960123070546,
+                  0.6227753586865501
+                ],
+                "wins": 20
+              }
+            }
+          }
+        },
+        "mature_at_least_24h": {
+          "coverage": 0.9130434782608695,
+          "graded": 42,
+          "hit_rate": 0.47619047619047616,
+          "losses": 22,
+          "outcomes": {
+            "lost": 22,
+            "unresolved": 4,
+            "won": 20
+          },
+          "picks": 46,
+          "wilson_95": [
+            0.3335960123070546,
+            0.6227753586865501
+          ],
+          "wins": 20
+        },
+        "model": {
+          "brier": 0.2020460800049062,
+          "hit_rate": 0.47619047619047616,
+          "mean_probability": 0.5108416061919718,
+          "n": 42
+        },
+        "one_share": {
+          "binary_outcome_theoretical": {
+            "mean_per_share": 0.07330166666666667,
+            "n": 12,
+            "sum_per_one_share_each": 0.8796200000000001
+          },
+          "corroborated_payout": {
+            "mean_per_share": -0.22858,
+            "n": 1,
+            "sum_per_one_share_each": -0.22858
+          },
+          "missing_cost": 34
+        },
+        "outcomes": {
+          "lost": 22,
+          "unresolved": 4,
+          "won": 20
+        },
+        "picks": 46,
+        "wilson_95": [
+          0.3335960123070546,
+          0.6227753586865501
+        ],
+        "wins": 20
+      },
+      "recent": {
+        "coverage": 0.8108108108108109,
+        "excluded_submissions": {},
+        "graded": 30,
+        "groups": {
+          "league": {
+            "NBA": {
+              "coverage": 1.0,
+              "graded": 13,
+              "hit_rate": 0.38461538461538464,
+              "losses": 8,
+              "model": {
+                "brier": 0.2657688113837693,
+                "hit_rate": 0.38461538461538464,
+                "mean_probability": 0.6080824129613224,
+                "n": 13
+              },
+              "outcomes": {
+                "lost": 8,
+                "won": 5
+              },
+              "picks": 13,
+              "wilson_95": [
+                0.17709707797762575,
+                0.644771084873343
+              ],
+              "wins": 5
+            },
+            "NCAA 男篮": {
+              "coverage": 0.6111111111111112,
+              "graded": 11,
+              "hit_rate": 0.45454545454545453,
+              "losses": 6,
+              "model": {
+                "brier": 0.23913909527726904,
+                "hit_rate": 0.45454545454545453,
+                "mean_probability": 0.5999591124545145,
+                "n": 11
+              },
+              "outcomes": {
+                "lost": 6,
+                "unplayed": 7,
+                "won": 5
+              },
+              "picks": 18,
+              "wilson_95": [
+                0.21271271622459764,
+                0.719908462590678
+              ],
+              "wins": 5
+            },
+            "意甲": {
+              "coverage": 1.0,
+              "graded": 2,
+              "hit_rate": 0.0,
+              "losses": 2,
+              "model": {
+                "brier": 0.32861651521220925,
+                "hit_rate": 0.0,
+                "mean_probability": 0.5512942514184889,
+                "n": 2
+              },
+              "outcomes": {
+                "lost": 2
+              },
+              "picks": 2,
+              "wilson_95": [
+                0.0,
+                0.6576197724933468
+              ],
+              "wins": 0
+            },
+            "英超": {
+              "coverage": 1.0,
+              "graded": 3,
+              "hit_rate": 0.3333333333333333,
+              "losses": 2,
+              "model": {
+                "brier": 0.30902745725667574,
+                "hit_rate": 0.3333333333333333,
+                "mean_probability": 0.3010211838941648,
+                "n": 3
+              },
+              "outcomes": {
+                "lost": 2,
+                "won": 1
+              },
+              "picks": 3,
+              "wilson_95": [
+                0.06149194472039632,
+                0.7923403991979523
+              ],
+              "wins": 1
+            },
+            "西甲": {
+              "coverage": 1.0,
+              "graded": 1,
+              "hit_rate": 0.0,
+              "losses": 1,
+              "model": {
+                "brier": 0.12463481585427742,
+                "hit_rate": 0.0,
+                "mean_probability": 0.3530365644721201,
+                "n": 1
+              },
+              "outcomes": {
+                "lost": 1
+              },
+              "picks": 1,
+              "wilson_95": [
+                0.0,
+                0.7934506856227626
+              ],
+              "wins": 0
+            }
+          },
+          "market_kind": {
+            "match_winner": {
+              "coverage": 0.7878787878787878,
+              "graded": 26,
+              "hit_rate": 0.38461538461538464,
+              "losses": 16,
+              "model": {
+                "brier": 0.24405799810819057,
+                "hit_rate": 0.38461538461538464,
+                "mean_probability": 0.5855556328699786,
+                "n": 26
+              },
+              "outcomes": {
+                "lost": 16,
+                "unplayed": 7,
+                "won": 10
+              },
+              "picks": 33,
+              "wilson_95": [
+                0.224285944357128,
+                0.5746514991488448
+              ],
+              "wins": 10
+            },
+            "team_total": {
+              "coverage": 1.0,
+              "graded": 4,
+              "hit_rate": 0.25,
+              "losses": 3,
+              "model": {
+                "brier": 0.36224171581868214,
+                "hit_rate": 0.25,
+                "mean_probability": 0.4097159424672499,
+                "n": 4
+              },
+              "outcomes": {
+                "lost": 3,
+                "won": 1
+              },
+              "picks": 4,
+              "wilson_95": [
+                0.0455872608097006,
+                0.699358157417598
+              ],
+              "wins": 1
+            }
+          },
+          "sport": {
+            "basketball": {
+              "coverage": 0.7741935483870968,
+              "graded": 24,
+              "hit_rate": 0.4166666666666667,
+              "losses": 14,
+              "model": {
+                "brier": 0.2535635248349567,
+                "hit_rate": 0.4166666666666667,
+                "mean_probability": 0.6043592335623688,
+                "n": 24
+              },
+              "outcomes": {
+                "lost": 14,
+                "unplayed": 7,
+                "won": 10
+              },
+              "picks": 31,
+              "wilson_95": [
+                0.24467602609811764,
+                0.6116533413477123
+              ],
+              "wins": 10
+            },
+            "football": {
+              "coverage": 1.0,
+              "graded": 6,
+              "hit_rate": 0.16666666666666666,
+              "losses": 5,
+              "model": {
+                "brier": 0.28482503634145384,
+                "hit_rate": 0.16666666666666666,
+                "mean_probability": 0.3931147698319321,
+                "n": 6
+              },
+              "outcomes": {
+                "lost": 5,
+                "won": 1
+              },
+              "picks": 6,
+              "wilson_95": [
+                0.030053369748306635,
+                0.5635028221864702
+              ],
+              "wins": 1
+            }
+          }
+        },
+        "hit_rate": 0.36666666666666664,
+        "losses": 19,
+        "market_comparison": {
+          "missing": {
+            "market": {
+              "brier": null,
+              "hit_rate": null,
+              "mean_probability": null,
+              "n": 0
+            },
+            "model": {
+              "brier": null,
+              "hit_rate": null,
+              "mean_probability": null,
+              "n": 0
+            },
+            "picks": 6,
+            "selected_direction": {
+              "missing": {
+                "coverage": 1.0,
+                "graded": 6,
+                "hit_rate": 0.16666666666666666,
+                "losses": 5,
+                "one_share": {
+                  "binary_outcome_theoretical": {
+                    "mean_per_share": -0.13575500000000001,
+                    "n": 6,
+                    "sum_per_one_share_each": -0.8145300000000001
+                  },
+                  "corroborated_payout": {
+                    "mean_per_share": null,
+                    "n": 0,
+                    "sum_per_one_share_each": null
+                  },
+                  "missing_cost": 0
+                },
+                "outcomes": {
+                  "lost": 5,
+                  "won": 1
+                },
+                "picks": 6,
+                "wilson_95": [
+                  0.030053369748306635,
+                  0.5635028221864702
+                ],
+                "wins": 1
+              }
+            }
+          },
+          "paired_midpoints": {
+            "market": {
+              "brier": 0.21853854166666667,
+              "hit_rate": 0.4166666666666667,
+              "mean_probability": 0.48895833333333333,
+              "n": 24
+            },
+            "model": {
+              "brier": 0.2535635248349567,
+              "hit_rate": 0.4166666666666667,
+              "mean_probability": 0.6043592335623688,
+              "n": 24
+            },
+            "picks": 31,
+            "selected_direction": {
+              "agrees": {
+                "coverage": 0.7333333333333333,
+                "graded": 11,
+                "hit_rate": 0.45454545454545453,
+                "losses": 6,
+                "one_share": {
+                  "binary_outcome_theoretical": {
+                    "mean_per_share": -0.1805,
+                    "n": 11,
+                    "sum_per_one_share_each": -1.9855
+                  },
+                  "corroborated_payout": {
+                    "mean_per_share": 0.12104624999999997,
+                    "n": 4,
+                    "sum_per_one_share_each": 0.48418499999999987
+                  },
+                  "missing_cost": 0
+                },
+                "outcomes": {
+                  "lost": 6,
+                  "unplayed": 4,
+                  "won": 5
+                },
+                "picks": 15,
+                "wilson_95": [
+                  0.21271271622459764,
+                  0.719908462590678
+                ],
+                "wins": 5
+              },
+              "opposes": {
+                "coverage": 0.8,
+                "graded": 12,
+                "hit_rate": 0.3333333333333333,
+                "losses": 8,
+                "one_share": {
+                  "binary_outcome_theoretical": {
+                    "mean_per_share": -0.05471083333333334,
+                    "n": 12,
+                    "sum_per_one_share_each": -0.6565300000000001
+                  },
+                  "corroborated_payout": {
+                    "mean_per_share": -0.025917000000000013,
+                    "n": 5,
+                    "sum_per_one_share_each": -0.12958500000000006
+                  },
+                  "missing_cost": 0
+                },
+                "outcomes": {
+                  "lost": 8,
+                  "unplayed": 3,
+                  "won": 4
+                },
+                "picks": 15,
+                "wilson_95": [
+                  0.1381200910912132,
+                  0.6093779111272004
+                ],
+                "wins": 4
+              },
+              "tie": {
+                "coverage": 1.0,
+                "graded": 1,
+                "hit_rate": 1.0,
+                "losses": 0,
+                "one_share": {
+                  "binary_outcome_theoretical": {
+                    "mean_per_share": 0.47750499999999996,
+                    "n": 1,
+                    "sum_per_one_share_each": 0.47750499999999996
+                  },
+                  "corroborated_payout": {
+                    "mean_per_share": null,
+                    "n": 0,
+                    "sum_per_one_share_each": null
+                  },
+                  "missing_cost": 0
+                },
+                "outcomes": {
+                  "won": 1
+                },
+                "picks": 1,
+                "wilson_95": [
+                  0.20654931437723745,
+                  1.0
+                ],
+                "wins": 1
+              }
+            }
+          }
+        },
+        "mature_at_least_24h": {
+          "coverage": 1.0,
+          "graded": 24,
+          "hit_rate": 0.375,
+          "losses": 15,
+          "outcomes": {
+            "lost": 15,
+            "won": 9
+          },
+          "picks": 24,
+          "wilson_95": [
+            0.21159367559548778,
+            0.5729003755732571
+          ],
+          "wins": 9
+        },
+        "model": {
+          "brier": 0.2598158271362561,
+          "hit_rate": 0.36666666666666664,
+          "mean_probability": 0.5621103408162813,
+          "n": 30
+        },
+        "one_share": {
+          "binary_outcome_theoretical": {
+            "mean_per_share": -0.09930183333333334,
+            "n": 30,
+            "sum_per_one_share_each": -2.9790550000000002
+          },
+          "corroborated_payout": {
+            "mean_per_share": 0.03939999999999998,
+            "n": 9,
+            "sum_per_one_share_each": 0.3545999999999998
+          },
+          "missing_cost": 0
+        },
+        "outcomes": {
+          "lost": 19,
+          "unplayed": 7,
+          "won": 11
+        },
+        "picks": 37,
+        "wilson_95": [
+          0.21873920806100713,
+          0.5448643634520512
+        ],
+        "wins": 11
+      }
+    },
+    "platform_accepted": {
+      "previous": {
+        "coverage": 0.896551724137931,
+        "excluded_submissions": {
+          "duplicate": 2
+        },
+        "graded": 26,
+        "groups": {
+          "league": {
+            "NBA": {
+              "coverage": 1.0,
+              "graded": 6,
+              "hit_rate": 0.8333333333333334,
+              "losses": 1,
+              "model": {
+                "brier": 0.07194632094203797,
+                "hit_rate": 0.8333333333333334,
+                "mean_probability": 0.6996020423851186,
+                "n": 6
+              },
+              "outcomes": {
+                "lost": 1,
+                "won": 5
+              },
+              "picks": 6,
+              "wilson_95": [
+                0.4364971778135299,
+                0.9699466302516934
+              ],
+              "wins": 5
+            },
+            "NCAA 男篮": {
+              "coverage": 0.8125,
+              "graded": 13,
+              "hit_rate": 0.23076923076923078,
+              "losses": 10,
+              "model": {
+                "brier": 0.2812756313391037,
+                "hit_rate": 0.23076923076923078,
+                "mean_probability": 0.5087225260499764,
+                "n": 13
+              },
+              "outcomes": {
+                "lost": 10,
+                "unresolved": 3,
+                "won": 3
+              },
+              "picks": 16,
+              "wilson_95": [
+                0.08179528718498563,
+                0.5025637594672749
+              ],
+              "wins": 3
+            },
+            "德甲": {
+              "coverage": 1.0,
+              "graded": 1,
+              "hit_rate": 1.0,
+              "losses": 0,
+              "model": {
+                "brier": 0.482768907628511,
+                "hit_rate": 1.0,
+                "mean_probability": 0.3051842635428361,
+                "n": 1
+              },
+              "outcomes": {
+                "won": 1
+              },
+              "picks": 1,
+              "wilson_95": [
+                0.20654931437723745,
+                1.0
+              ],
+              "wins": 1
+            },
+            "意甲": {
+              "coverage": 1.0,
+              "graded": 1,
+              "hit_rate": 1.0,
+              "losses": 0,
+              "model": {
+                "brier": 0.2862945343530851,
+                "hit_rate": 1.0,
+                "mean_probability": 0.4649350185696273,
+                "n": 1
+              },
+              "outcomes": {
+                "won": 1
+              },
+              "picks": 1,
+              "wilson_95": [
+                0.20654931437723745,
+                1.0
+              ],
+              "wins": 1
+            },
+            "英超": {
+              "coverage": 1.0,
+              "graded": 4,
+              "hit_rate": 0.5,
+              "losses": 2,
+              "model": {
+                "brier": 0.2072959265159151,
+                "hit_rate": 0.5,
+                "mean_probability": 0.3199160520801972,
+                "n": 4
+              },
+              "outcomes": {
+                "lost": 2,
+                "won": 2
+              },
+              "picks": 4,
+              "wilson_95": [
+                0.15003898915214958,
+                0.8499610108478504
+              ],
+              "wins": 2
+            },
+            "荷甲": {
+              "coverage": 1.0,
+              "graded": 1,
+              "hit_rate": 0.0,
+              "losses": 1,
+              "model": {
+                "brier": 0.15754504989748286,
+                "hit_rate": 0.0,
+                "mean_probability": 0.39691945013753466,
+                "n": 1
+              },
+              "outcomes": {
+                "lost": 1
+              },
+              "picks": 1,
+              "wilson_95": [
+                0.0,
+                0.7934506856227626
+              ],
+              "wins": 0
+            }
+          },
+          "market_kind": {
+            "match_winner": {
+              "coverage": 0.8695652173913043,
+              "graded": 20,
+              "hit_rate": 0.45,
+              "losses": 11,
+              "model": {
+                "brier": 0.21872778337068305,
+                "hit_rate": 0.45,
+                "mean_probability": 0.5637970055765016,
+                "n": 20
+              },
+              "outcomes": {
+                "lost": 11,
+                "unresolved": 3,
+                "won": 9
+              },
+              "picks": 23,
+              "wilson_95": [
+                0.25819785825562425,
+                0.6579146575496576
+              ],
+              "wins": 9
+            },
+            "team_total": {
+              "coverage": 1.0,
+              "graded": 4,
+              "hit_rate": 0.25,
+              "losses": 3,
+              "model": {
+                "brier": 0.18390709679792885,
+                "hit_rate": 0.25,
+                "mean_probability": 0.28315317770022913,
+                "n": 4
+              },
+              "outcomes": {
+                "lost": 3,
+                "won": 1
+              },
+              "picks": 4,
+              "wilson_95": [
+                0.0455872608097006,
+                0.699358157417598
+              ],
+              "wins": 1
+            },
+            "total": {
+              "coverage": 1.0,
+              "graded": 2,
+              "hit_rate": 1.0,
+              "losses": 0,
+              "model": {
+                "brier": 0.36693463819896943,
+                "hit_rate": 1.0,
+                "mean_probability": 0.4245776056001216,
+                "n": 2
+              },
+              "outcomes": {
+                "won": 2
+              },
+              "picks": 2,
+              "wilson_95": [
+                0.3423802275066532,
+                1.0
+              ],
+              "wins": 2
+            }
+          },
+          "sport": {
+            "basketball": {
+              "coverage": 0.8636363636363636,
+              "graded": 19,
+              "hit_rate": 0.42105263157894735,
+              "losses": 11,
+              "model": {
+                "brier": 0.21517163858213562,
+                "hit_rate": 0.42105263157894735,
+                "mean_probability": 0.5690002680505476,
+                "n": 19
+              },
+              "outcomes": {
+                "lost": 11,
+                "unresolved": 3,
+                "won": 8
+              },
+              "picks": 22,
+              "wilson_95": [
+                0.23141891282454247,
+                0.6372409646574495
+              ],
+              "wins": 8
+            },
+            "football": {
+              "coverage": 1.0,
+              "graded": 7,
+              "hit_rate": 0.5714285714285714,
+              "losses": 3,
+              "model": {
+                "brier": 0.25082745684896274,
+                "hit_rate": 0.5714285714285714,
+                "mean_probability": 0.3495289915101124,
+                "n": 7
+              },
+              "outcomes": {
+                "lost": 3,
+                "won": 4
+              },
+              "picks": 7,
+              "wilson_95": [
+                0.25045836452765724,
+                0.8417801447485302
+              ],
+              "wins": 4
+            }
+          }
+        },
+        "hit_rate": 0.46153846153846156,
+        "losses": 14,
+        "market_comparison": {
+          "missing": {
+            "market": {
+              "brier": null,
+              "hit_rate": null,
+              "mean_probability": null,
+              "n": 0
+            },
+            "model": {
+              "brier": null,
+              "hit_rate": null,
+              "mean_probability": null,
+              "n": 0
+            },
+            "picks": 29,
+            "selected_direction": {
+              "missing": {
+                "coverage": 0.896551724137931,
+                "graded": 26,
+                "hit_rate": 0.46153846153846156,
+                "losses": 14,
+                "one_share": {
+                  "binary_outcome_theoretical": {
+                    "mean_per_share": 0.07043125,
+                    "n": 4,
+                    "sum_per_one_share_each": 0.281725
+                  },
+                  "corroborated_payout": {
+                    "mean_per_share": null,
+                    "n": 0,
+                    "sum_per_one_share_each": null
+                  },
+                  "missing_cost": 25
+                },
+                "outcomes": {
+                  "lost": 14,
+                  "unresolved": 3,
+                  "won": 12
+                },
+                "picks": 29,
+                "wilson_95": [
+                  0.28755853530391223,
+                  0.6454206125314121
+                ],
+                "wins": 12
+              }
+            }
+          }
+        },
+        "mature_at_least_24h": {
+          "coverage": 0.896551724137931,
+          "graded": 26,
+          "hit_rate": 0.46153846153846156,
+          "losses": 14,
+          "outcomes": {
+            "lost": 14,
+            "unresolved": 3,
+            "won": 12
+          },
+          "picks": 29,
+          "wilson_95": [
+            0.28755853530391223,
+            0.6454206125314121
+          ],
+          "wins": 12
+        },
+        "model": {
+          "brier": 0.22477128196166601,
+          "hit_rate": 0.46153846153846156,
+          "mean_probability": 0.5099118474435074,
+          "n": 26
+        },
+        "one_share": {
+          "binary_outcome_theoretical": {
+            "mean_per_share": 0.07043125,
+            "n": 4,
+            "sum_per_one_share_each": 0.281725
+          },
+          "corroborated_payout": {
+            "mean_per_share": null,
+            "n": 0,
+            "sum_per_one_share_each": null
+          },
+          "missing_cost": 25
+        },
+        "outcomes": {
+          "lost": 14,
+          "unresolved": 3,
+          "won": 12
+        },
+        "picks": 29,
+        "wilson_95": [
+          0.28755853530391223,
+          0.6454206125314121
+        ],
+        "wins": 12
+      },
+      "recent": {
+        "coverage": 0.8947368421052632,
+        "excluded_submissions": {},
+        "graded": 17,
+        "groups": {
+          "league": {
+            "NBA": {
+              "coverage": 1.0,
+              "graded": 9,
+              "hit_rate": 0.3333333333333333,
+              "losses": 6,
+              "model": {
+                "brier": 0.28260016641022667,
+                "hit_rate": 0.3333333333333333,
+                "mean_probability": 0.5918340027558346,
+                "n": 9
+              },
+              "outcomes": {
+                "lost": 6,
+                "won": 3
+              },
+              "picks": 9,
+              "wilson_95": [
+                0.12058381838691101,
+                0.6457978644196037
+              ],
+              "wins": 3
+            },
+            "NCAA 男篮": {
+              "coverage": 0.6666666666666666,
+              "graded": 4,
+              "hit_rate": 0.25,
+              "losses": 3,
+              "model": {
+                "brier": 0.2423672730977562,
+                "hit_rate": 0.25,
+                "mean_probability": 0.6069954579835346,
+                "n": 4
+              },
+              "outcomes": {
+                "lost": 3,
+                "unplayed": 2,
+                "won": 1
+              },
+              "picks": 6,
+              "wilson_95": [
+                0.0455872608097006,
+                0.699358157417598
+              ],
+              "wins": 1
+            },
+            "意甲": {
+              "coverage": 1.0,
+              "graded": 2,
+              "hit_rate": 0.0,
+              "losses": 2,
+              "model": {
+                "brier": 0.32861651521220925,
+                "hit_rate": 0.0,
+                "mean_probability": 0.5512942514184889,
+                "n": 2
+              },
+              "outcomes": {
+                "lost": 2
+              },
+              "picks": 2,
+              "wilson_95": [
+                0.0,
+                0.6576197724933468
+              ],
+              "wins": 0
+            },
+            "英超": {
+              "coverage": 1.0,
+              "graded": 2,
+              "hit_rate": 0.5,
+              "losses": 1,
+              "model": {
+                "brier": 0.4062202130472886,
+                "hit_rate": 0.5,
+                "mean_probability": 0.28223769319550773,
+                "n": 2
+              },
+              "outcomes": {
+                "lost": 1,
+                "won": 1
+              },
+              "picks": 2,
+              "wilson_95": [
+                0.09453120573423074,
+                0.9054687942657693
+              ],
+              "wins": 1
+            }
+          },
+          "market_kind": {
+            "match_winner": {
+              "coverage": 0.875,
+              "graded": 14,
+              "hit_rate": 0.2857142857142857,
+              "losses": 10,
+              "model": {
+                "brier": 0.26130085708440065,
+                "hit_rate": 0.2857142857142857,
+                "mean_probability": 0.5811231814691259,
+                "n": 14
+              },
+              "outcomes": {
+                "lost": 10,
+                "unplayed": 2,
+                "won": 4
+              },
+              "picks": 16,
+              "wilson_95": [
+                0.11721378644576921,
+                0.5464908432989318
+              ],
+              "wins": 4
+            },
+            "team_total": {
+              "coverage": 1.0,
+              "graded": 3,
+              "hit_rate": 0.3333333333333333,
+              "losses": 2,
+              "model": {
+                "brier": 0.4414440158068171,
+                "hit_rate": 0.3333333333333333,
+                "mean_probability": 0.4286090684656265,
+                "n": 3
+              },
+              "outcomes": {
+                "lost": 2,
+                "won": 1
+              },
+              "picks": 3,
+              "wilson_95": [
+                0.06149194472039632,
+                0.7923403991979523
+              ],
+              "wins": 1
+            }
+          },
+          "sport": {
+            "basketball": {
+              "coverage": 0.8666666666666667,
+              "graded": 13,
+              "hit_rate": 0.3076923076923077,
+              "losses": 9,
+              "model": {
+                "brier": 0.2702208146217742,
+                "hit_rate": 0.3076923076923077,
+                "mean_probability": 0.5964990659028192,
+                "n": 13
+              },
+              "outcomes": {
+                "lost": 9,
+                "unplayed": 2,
+                "won": 4
+              },
+              "picks": 15,
+              "wilson_95": [
+                0.12680703655710515,
+                0.5763065681945096
+              ],
+              "wins": 4
+            },
+            "football": {
+              "coverage": 1.0,
+              "graded": 4,
+              "hit_rate": 0.25,
+              "losses": 3,
+              "model": {
+                "brier": 0.36741836412974893,
+                "hit_rate": 0.25,
+                "mean_probability": 0.4167659723069983,
+                "n": 4
+              },
+              "outcomes": {
+                "lost": 3,
+                "won": 1
+              },
+              "picks": 4,
+              "wilson_95": [
+                0.0455872608097006,
+                0.699358157417598
+              ],
+              "wins": 1
+            }
+          }
+        },
+        "hit_rate": 0.29411764705882354,
+        "losses": 12,
+        "market_comparison": {
+          "missing": {
+            "market": {
+              "brier": null,
+              "hit_rate": null,
+              "mean_probability": null,
+              "n": 0
+            },
+            "model": {
+              "brier": null,
+              "hit_rate": null,
+              "mean_probability": null,
+              "n": 0
+            },
+            "picks": 4,
+            "selected_direction": {
+              "missing": {
+                "coverage": 1.0,
+                "graded": 4,
+                "hit_rate": 0.25,
+                "losses": 3,
+                "one_share": {
+                  "binary_outcome_theoretical": {
+                    "mean_per_share": -0.07653875000000002,
+                    "n": 4,
+                    "sum_per_one_share_each": -0.30615500000000007
+                  },
+                  "corroborated_payout": {
+                    "mean_per_share": null,
+                    "n": 0,
+                    "sum_per_one_share_each": null
+                  },
+                  "missing_cost": 0
+                },
+                "outcomes": {
+                  "lost": 3,
+                  "won": 1
+                },
+                "picks": 4,
+                "wilson_95": [
+                  0.0455872608097006,
+                  0.699358157417598
+                ],
+                "wins": 1
+              }
+            }
+          },
+          "paired_midpoints": {
+            "market": {
+              "brier": 0.21139999999999998,
+              "hit_rate": 0.3076923076923077,
+              "mean_probability": 0.4776923076923077,
+              "n": 13
+            },
+            "model": {
+              "brier": 0.2702208146217742,
+              "hit_rate": 0.3076923076923077,
+              "mean_probability": 0.5964990659028192,
+              "n": 13
+            },
+            "picks": 15,
+            "selected_direction": {
+              "agrees": {
+                "coverage": 1.0,
+                "graded": 5,
+                "hit_rate": 0.4,
+                "losses": 3,
+                "one_share": {
+                  "binary_outcome_theoretical": {
+                    "mean_per_share": -0.292587,
+                    "n": 5,
+                    "sum_per_one_share_each": -1.4629349999999999
+                  },
+                  "corroborated_payout": {
+                    "mean_per_share": 0.26992000000000005,
+                    "n": 1,
+                    "sum_per_one_share_each": 0.26992000000000005
+                  },
+                  "missing_cost": 0
+                },
+                "outcomes": {
+                  "lost": 3,
+                  "won": 2
+                },
+                "picks": 5,
+                "wilson_95": [
+                  0.11762077423264794,
+                  0.769275718723987
+                ],
+                "wins": 2
+              },
+              "opposes": {
+                "coverage": 0.8,
+                "graded": 8,
+                "hit_rate": 0.25,
+                "losses": 6,
+                "one_share": {
+                  "binary_outcome_theoretical": {
+                    "mean_per_share": -0.119898125,
+                    "n": 8,
+                    "sum_per_one_share_each": -0.959185
+                  },
+                  "corroborated_payout": {
+                    "mean_per_share": -0.3968075,
+                    "n": 2,
+                    "sum_per_one_share_each": -0.793615
+                  },
+                  "missing_cost": 0
+                },
+                "outcomes": {
+                  "lost": 6,
+                  "unplayed": 2,
+                  "won": 2
+                },
+                "picks": 10,
+                "wilson_95": [
+                  0.07147921275210906,
+                  0.5907245696898311
+                ],
+                "wins": 2
+              }
+            }
+          }
+        },
+        "mature_at_least_24h": {
+          "coverage": 1.0,
+          "graded": 14,
+          "hit_rate": 0.2857142857142857,
+          "losses": 10,
+          "outcomes": {
+            "lost": 10,
+            "won": 4
+          },
+          "picks": 14,
+          "wilson_95": [
+            0.11721378644576921,
+            0.5464908432989318
+          ],
+          "wins": 4
+        },
+        "model": {
+          "brier": 0.2930908262707095,
+          "hit_rate": 0.29411764705882354,
+          "mean_probability": 0.5542089262332144,
+          "n": 17
+        },
+        "one_share": {
+          "binary_outcome_theoretical": {
+            "mean_per_share": -0.16048676470588236,
+            "n": 17,
+            "sum_per_one_share_each": -2.728275
+          },
+          "corroborated_payout": {
+            "mean_per_share": -0.17456499999999997,
+            "n": 3,
+            "sum_per_one_share_each": -0.5236949999999999
+          },
+          "missing_cost": 0
+        },
+        "outcomes": {
+          "lost": 12,
+          "unplayed": 2,
+          "won": 5
+        },
+        "picks": 19,
+        "wilson_95": [
+          0.1327998961029523,
+          0.5313311006653983
+        ],
+        "wins": 5
+      }
+    }
+  },
+  "middle": "2026-11-28T03:30:00+00:00",
+  "start": "2026-11-21T03:30:00+00:00"
+}

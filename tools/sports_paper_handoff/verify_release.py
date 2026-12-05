@@ -25,12 +25,22 @@ RECEIPT_ENTRY = SENDER / "invoke_hermes.ps1"
 RECEIPT_PATCH = HERE / "delivery_diagnostics/owner-reply.patch"
 MARKET_ENTRY = SPORTS / "basketball_feed.py"
 MARKET_PATCH = HERE / "market_discovery/registered-markets.patch"
+PAIRED_PATCH = HERE / "recommendation_quality/paired-focus-books.patch"
+DISPLAY_PATCH = HERE / "recommendation_quality/market-probability-display.patch"
+FOCUS_FILES = tuple(SPORTS / name for name in ("focus_preference.py", "basketball_focus.py", "football_focus.py", "sports_focus.py"))
 PINS = {
     SPORTS / "football_daily.py": ("39be679f5461c5da9a62c603591ac0ee677ff00e88e52cc2ff369fcaa6801231",
                                    "999e741b54d548c4e97031f8a8abf6f61dd0ab24b10d4c4c006935c9b48c6171"),
     SPORTS / "local_weixin_delivery.py": ("15cc8838990cb7d3324f1f64e061a239b6c37a45d6e109a1b69b567018d5e049",
                                           "f61e1a5b343a71c10c9be17fa611c7409887849acc3f6c7867a82db1bc2b30cb"),
-    SPORTS / "basketball_focus.py": ("cac67d9a32291ac6eadef41058fb4d4820fe66bb5f603cdc4b461cbdbe80a3b0",),
+    SPORTS / "basketball_focus.py": ("cac67d9a32291ac6eadef41058fb4d4820fe66bb5f603cdc4b461cbdbe80a3b0",
+                                    "2b6b38e94d3c409ea923c09b064eb950e001dd8b6651a70d09cbb02007e92a58"),
+    SPORTS / "football_focus.py": ("49cfe846ddb5a339e27ebee39d367f882d9ad1b50e94be4d742c470bd983ace1",
+                                  "893320fb67483e1b87f3029bce3e3ddce8c3108c5056d09a2c3fc69b0050bcc2"),
+    SPORTS / "focus_preference.py": ("9398b6dc4d17c410b3b4478b4a3c3adb3d56093e2c87d1a552309cdc608056ef",
+                                    "812b8fbfa4a16861196e675f8f1fed5887494fbde9b97d6f5e36ff2ef8ab5856"),
+    SPORTS / "sports_focus.py": ("a91d9bada3f5e905b6075f90e75943530f1b4a890393b9a78d4063a79ef457e3",
+                                "601d2ff59f77490d27cbfa154473f437941553a996ddca658fdb57f821e2e290"),
     SPORTS / "football_store.py": ("334a55b6129ade18725a9f5c2a0e2956caa76fd936c0e23a3bdf7a623ec5465e",),
     SPORTS / "weixin_delivery.py": ("8edf943951d480520f840b0cf238fdf7dc5eab346268f96104010a4ea1f7ddb9",),
     SENDER / "send_weixin.py": ("b5844fd5f441aaeb232d86c6275b573524f6e6072568d05086c9456a4682f0ba",),
@@ -42,7 +52,7 @@ PINS = {
 ARCHIVED = ("tests", "fx57/tests", "fx57_deployed/tests", "fx57_retained/tests")
 BASELINE = ("fixture_predictions/tests", "focus_quote_expiry/tests/test_focus_quote_expiry.py", "delivery_diagnostics/tests")
 CANDIDATE = ("fixture_predictions/tests", "focus_quote_expiry/tests/test_transport_margin.py", "delivery_diagnostics/tests",
-             "market_discovery/tests")
+             "market_discovery/tests", "recommendation_quality/tests")
 
 
 def digest(path):
@@ -61,29 +71,43 @@ def staged_skills(tmp, skills):
     margin_installed = versions.pop()
     receipt_installed = installed[RECEIPT_ENTRY] == PINS[RECEIPT_ENTRY][-1]
     markets_installed = installed[MARKET_ENTRY] == PINS[MARKET_ENTRY][-1]
+    focus_versions = {installed[name] == PINS[name][-1] for name in FOCUS_FILES}
+    if len(focus_versions) != 1:
+        raise ValueError("partial recommendation quality installation")
+    focus_installed = focus_versions.pop()
     changes = ((margin_installed, PATCH, SPORTS.parent), (receipt_installed, RECEIPT_PATCH, SENDER.parent),
                (markets_installed, MARKET_PATCH, SPORTS.parent))
+    focus_changes = ((focus_installed, PAIRED_PATCH, SPORTS.parent), (focus_installed, DISPLAY_PATCH, SPORTS.parent))
     staged = {}
-    for label, candidate in (("baseline", False), ("candidate", True)):
+    for label in ("baseline", "candidate", "focus"):
         stage = tmp / label
         (stage / SPORTS).mkdir(parents=True)
         (stage / SENDER).mkdir(parents=True)
         for name in PINS:
             shutil.copyfile(skills / name, stage / name)
-        for applied, patch, subdir in changes:
+        applicable = focus_changes if label == "focus" else (*changes, *focus_changes)
+        candidate = label != "baseline"
+        for applied, patch, subdir in applicable:
             if applied != candidate:
                 cmd = ["git", "apply", "--no-index", "--whitespace=nowarn"]
                 subprocess.run([*cmd, *([] if candidate else ["--reverse"]), patch], cwd=stage / subdir,
                                check=True, capture_output=True)
         for name, hashes in PINS.items():
-            if digest(stage / name) != hashes[-1 if candidate else 0]:
+            target = hashes[-1] if candidate else hashes[0]
+            if label == "focus" and name not in FOCUS_FILES:
+                target = installed[name]
+            if digest(stage / name) != target:
                 raise ValueError(f"staged digest mismatch: {name}")
         staged[label] = stage
     releases = {(False, False): "baseline", (True, False): "transport-margin",
                 (False, True): "owner-reply-only", (True, True): "owner-reply"}
     version = releases[margin_installed, receipt_installed]
     if markets_installed:
-        version = "candidate" if margin_installed and receipt_installed else version + "+market-discovery"
+        version += "+market-discovery"
+    if focus_installed:
+        version += "+recommendation-quality"
+    if margin_installed and receipt_installed and markets_installed and focus_installed:
+        version = "candidate"
     return version, {str(k): v for k, v in installed.items()}, staged
 
 
@@ -115,19 +139,37 @@ def test_group(directories, scripts, skills, tmp, pg):
 
 SCAN_WRAPPER_TEMPLATE = "e5bb4c320c58a8926c0fdc08fccb41105fb98d9526cc6bb3fdb74c9e65fb1676"
 SCAN_IMPORT_PROBE = """
+from contextlib import nullcontext
 from pathlib import Path
+from unittest.mock import patch
+import runpy
 import sys
-checkout, scripts = map(Path, sys.argv[1:])
+checkout, scripts, wrapper = map(Path, sys.argv[1:])
 sys.path[:0] = [str(checkout / 'src'), str(checkout), str(scripts)]
 from polymarket_alpha_lab.papersim.basketball_scan import __main__, league_feed, service
-import basketball_feed, basketball_focus, sports_focus
+import basketball_feed, basketball_focus, focus_preference, football_focus, sports_focus
 core = checkout / 'src'
 if not all(Path(module.__file__).resolve().is_relative_to(core) for module in (__main__, league_feed, service)):
     raise SystemExit(1)
-if not all(Path(module.__file__).resolve().parent == scripts for module in (basketball_feed, basketball_focus, sports_focus)):
+adapters = (basketball_feed, basketball_focus, focus_preference, football_focus, sports_focus)
+if not all(Path(module.__file__).resolve().parent == scripts for module in adapters):
     raise SystemExit(1)
-if basketball_focus.basketball is not basketball_feed:
+if (basketball_focus.basketball is not basketball_feed or basketball_focus.focus_preference is not focus_preference
+        or football_focus.preference is not focus_preference or sports_focus.focus_rank is not focus_preference.focus_rank):
     raise SystemExit(1)
+# Rehearse the actual scheduler wrapper and its two dynamic sport imports without opening any reader or transport.
+database = object()
+run_local = runpy.run_path(str(wrapper))['run_local']
+with patch.object(service, 'scan', return_value={'state': 'complete'}), patch.object(sports_focus, 'publish',
+        return_value={'state': 'preview'}) as publish:
+    assert run_local(database)['owner_focus']['state'] == 'preview'
+    publish.assert_called_once_with(database)
+for name, adapter in (('basketball', basketball_focus), ('football', football_focus)):
+    with patch.object(sports_focus.store, 'connect', return_value=nullcontext(database)) as connect, patch.object(
+            adapter, 'candidates', return_value=[name]) as candidates:
+        assert sports_focus._source(name, 1, 2) == [name]
+        candidates.assert_called_once_with(database, 1, 2)
+        connect.assert_called_once_with(read_only=True)
 """
 
 
@@ -166,17 +208,19 @@ def scan_binding(exec_start, working_directory, skills):
         raise ValueError("basketball_scan_checkout_has_untracked_sources")
     if digest(scripts / "football_store.py") != PINS[SPORTS / "football_store.py"][0]:
         raise ValueError("basketball_scan_connector_pin_mismatch")
-    subprocess.run([str(interpreter), "-I", "-B", "-c", SCAN_IMPORT_PROBE, str(checkout), str(scripts)], cwd=checkout,
+    subprocess.run([str(interpreter), "-I", "-B", "-c", SCAN_IMPORT_PROBE, str(checkout), str(scripts), str(wrapper)], cwd=checkout,
                    env={"PATH": "/usr/bin:/bin", "LC_ALL": "C.UTF-8", "TZ": "UTC", "HOME": str(Path.home())},
                    stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15, check=True)
     tree = git(checkout, "rev-parse", "HEAD:src").decode("ascii")
     clean_tested_source = (not git(REPO, "diff", "--name-only", "HEAD", "--", "src")
                            and not git(REPO, "ls-files", "--others", "--exclude-standard", "--", "src"))
     return {"checkout_commit": revision, "source_tree": tree, "wrapper_sha256": sha256(wire).hexdigest(),
+            "focus_route_verified": True,
+            "installed_focus_candidate": all(digest(skills / name) == PINS[name][-1] for name in FOCUS_FILES),
             "source_matches_tested_commit": bool(clean_tested_source and tree == git(REPO, "rev-parse", "HEAD:src").decode("ascii"))}
 
 
-def schedule(skills, *, field=False, scan_readback=None):
+def schedule(skills, *, field=False, focus_field=False, scan_readback=None):
     def prop(unit, key):
         return subprocess.check_output(["systemctl", "--user", "show", unit, "-p", key, "--value"],
                                        stderr=subprocess.DEVNULL, text=True, timeout=5).strip()
@@ -203,6 +247,9 @@ def schedule(skills, *, field=False, scan_readback=None):
     result["basketball-scan_runs_verified_script"] = bool(binding)
     if field:
         result["basketball_scan_runs_tested_source"] = binding.get("source_matches_tested_commit", False)
+    if focus_field:
+        result["scheduled_focus_uses_verified_candidate"] = bool(binding.get("focus_route_verified")
+                                                                 and binding.get("installed_focus_candidate"))
     if scan_readback is not None:
         scan_readback.update(binding)
     return result
@@ -214,6 +261,7 @@ def main(argv=None):
     arg.add_argument("--pg-prefix", type=Path, required=True, help="native PG18 installation used by disposable fixtures")
     arg.add_argument("--inspect-schedule", action="store_true", help="require the effective timer and worker to use the verified scripts")
     arg.add_argument("--field", action="store_true", help="also require an active timer bound to the installed candidate")
+    arg.add_argument("--focus-field", action="store_true", help="require the scheduled owner focus to use all four verified highlight scripts")
     args = arg.parse_args(argv)
     from tools.sports_paper_handoff.fx48.basketball_study.verify_native import restore_reference
 
@@ -221,7 +269,8 @@ def main(argv=None):
     report = {"started_utc": datetime.now(UTC).isoformat(),
               "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip(),
               "patch_sha256": digest(PATCH), "receipt_patch_sha256": digest(RECEIPT_PATCH),
-              "market_patch_sha256": digest(MARKET_PATCH)}
+              "market_patch_sha256": digest(MARKET_PATCH), "paired_patch_sha256": digest(PAIRED_PATCH),
+              "focus_display_patch_sha256": digest(DISPLAY_PATCH)}
     with TemporaryDirectory(prefix="sports-release-") as directory:
         tmp = Path(directory)
         version, manifest, staged = staged_skills(tmp, skills)
@@ -231,15 +280,16 @@ def main(argv=None):
         for file in corrected.iterdir():
             shutil.copyfile(file, reference / file.name)
         groups = {"historical": test_group(ARCHIVED, [reference], staged["baseline"], tmp, pg)}
-        for name, suite in (("baseline", BASELINE), ("candidate", CANDIDATE)):
+        for name, suite in (("baseline", BASELINE), ("candidate", CANDIDATE), ("focus", ("recommendation_quality/tests",))):
             groups[name] = test_group(suite, [staged[name] / SPORTS, skills / SPORTS], staged[name], tmp, pg)
         covered = {file for group in groups.values() for file in group["files"]}
         found = {str(path.relative_to(REPO)) for path in HERE.rglob("test_*.py")}
         report.update(installed_release=version, installed_scripts=manifest, suites=groups,
                       uncovered_test_files=sorted(found - covered), candidate_scripts={str(k): v[-1] for k, v in PINS.items()})
-    if args.inspect_schedule or args.field:
+    if args.inspect_schedule or args.field or args.focus_field:
         report["basketball_scan_binding"] = {}
-        report["schedule"] = schedule(skills, field=args.field, scan_readback=report["basketball_scan_binding"])
+        report["schedule"] = schedule(skills, field=args.field, focus_field=args.focus_field or args.field,
+                                      scan_readback=report["basketball_scan_binding"])
     passed = all(group["exit_code"] == 0 and group.get("passed") and group["tests"] == group["passed"] for group in groups.values())
     report["verified"] = bool(passed and not report["uncovered_test_files"] and all(report.get("schedule", {}).values())
                               and (not args.field or version == "candidate"))
