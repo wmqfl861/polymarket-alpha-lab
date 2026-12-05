@@ -16,8 +16,13 @@ import time
 
 ORIGINAL = "1c6b02d9dfd7220c8ec09fdd4bee5a89dc14ef8ca2a7a496d3c9a04861948e11"
 CANDIDATE = "d1e842fb685ebb1f56c4624886aa859102a6f2436a7a72b89c20c534679f88ba"
+ADAPTER_RECEIPTS = "c1a559be3830e5fb6d460ddb5f90e24d43545cbb6efd1ad9752bd59a370351a0"
 SYNTHETIC = "synthetic-fixture"
 MESSAGE_ID = "回执-test"
+OWNER_SESSION_ERROR = (
+    "Weixin send failed: iLink sendmessage session not ready: ret=-2 errcode=None errmsg=unknown error"
+    " — the user must send the bot a message first (or re-pair)"
+)
 CASES = {
     "valid": ("ACCEPTED", None),
     "late": ("UNKNOWN", "remote_receipt_late"),
@@ -33,6 +38,46 @@ CASES = {
     "manual_missing_id": ("UNKNOWN", None),
     "refused": ("REPORTED_FAILURE", None),
     "reply_required": ("OWNER_REPLY_REQUIRED", None),
+}
+
+
+def error_only(message, exit_code, expected):
+    return {"error": message}, exit_code, expected
+
+
+ADAPTER_CASES = {
+    "adapter_owner_ret": error_only(OWNER_SESSION_ERROR, 1, "OWNER_REPLY_REQUIRED"),
+    "adapter_owner_errcode": error_only(
+        OWNER_SESSION_ERROR.replace("ret=-2 errcode=None errmsg=unknown error", "ret=0 errcode=-2 errmsg=prepare failed"),
+        1, "OWNER_REPLY_REQUIRED",
+    ),
+    "adapter_unrelated_error": error_only("Weixin send failed: temporarily unavailable", 1, "REPORTED_FAILURE"),
+    "adapter_similar_code": error_only(OWNER_SESSION_ERROR.replace("ret=-2", "ret=-20"), 1, "REPORTED_FAILURE"),
+    "adapter_missing_instruction": error_only(OWNER_SESSION_ERROR.split(" — ")[0], 1, "REPORTED_FAILURE"),
+    "adapter_instruction_only": error_only(OWNER_SESSION_ERROR.split(" — ")[1], 1, "REPORTED_FAILURE"),
+    "adapter_unrelated_reason": error_only(
+        OWNER_SESSION_ERROR.replace("errmsg=unknown error", "errmsg=account disabled"), 1, "REPORTED_FAILURE",
+    ),
+    "adapter_error_exit_zero": error_only(OWNER_SESSION_ERROR, 0, "UNKNOWN"),
+    "adapter_error_exit_two": error_only(OWNER_SESSION_ERROR, 2, "UNKNOWN"),
+    "adapter_blank_error": error_only("  ", 1, "UNKNOWN"),
+    "adapter_structured_error": error_only({"message": OWNER_SESSION_ERROR}, 1, "UNKNOWN"),
+    "adapter_uppercase_error": ({"ERROR": OWNER_SESSION_ERROR}, 1, "UNKNOWN"),
+    "adapter_wrapped_owner_error": ([{"error": OWNER_SESSION_ERROR}], 1, "UNKNOWN"),
+    "adapter_wrapped_success": (
+        [dict(success=True, platform="weixin", chat_id=SYNTHETIC, message_id=MESSAGE_ID)], 0, "UNKNOWN",
+    ),
+    "adapter_conflicting_identity": ({"error": OWNER_SESSION_ERROR, "message_id": MESSAGE_ID}, 1, "UNKNOWN"),
+    "adapter_partial_success": ({"error": OWNER_SESSION_ERROR, "platform": "weixin"}, 1, "UNKNOWN"),
+    "adapter_success_with_error": (
+        dict(success=True, platform="weixin", chat_id=SYNTHETIC, message_id=MESSAGE_ID, error=OWNER_SESSION_ERROR),
+        0, "UNKNOWN",
+    ),
+    "adapter_success_with_null_error": (
+        dict(success=True, platform="weixin", chat_id=SYNTHETIC, message_id=MESSAGE_ID, error=None), 0, "UNKNOWN",
+    ),
+    "adapter_native_false": ({"success": False, "error": "synthetic refusal"}, 1, "REPORTED_FAILURE"),
+    "adapter_native_false_owner": ({"success": False, "error": "OWNER_REPLY_REQUIRED"}, 1, "OWNER_REPLY_REQUIRED"),
 }
 
 
@@ -61,6 +106,10 @@ def native_fixture():
         return 0
     if case == "empty_output":
         return 0
+    if case in ADAPTER_CASES:
+        receipt, exit_code, _ = ADAPTER_CASES[case]
+        print(json.dumps(receipt, ensure_ascii=False))
+        return exit_code
     receipt = dict(success=True, platform="weixin", chat_id=SYNTHETIC, message_id=MESSAGE_ID)
     if case in ("refused", "reply_required"):
         receipt = dict(success=False, error="OWNER_REPLY_REQUIRED" if case == "reply_required" else "synthetic refusal")
@@ -75,7 +124,11 @@ def native_fixture():
 
 
 def verify_case(case, source, pwsh, has_diagnostics):
-    expected, reason = CASES[case]
+    if case in ADAPTER_CASES:
+        _, _, expected = ADAPTER_CASES[case]
+        reason = "remote_receipt_fields_invalid" if expected == "UNKNOWN" else None
+    else:
+        expected, reason = CASES[case]
     with tempfile.TemporaryDirectory(prefix="receipt-check-") as directory:
         root = Path(directory)
         fake = root / "hermes.exe"
@@ -126,13 +179,16 @@ def main():
     args = parser.parse_args()
     raw = args.entry.read_bytes()
     digest = sha256(raw).hexdigest()
-    assert digest in {ORIGINAL, CANDIDATE}, "unrecognized entry-point digest"
+    assert digest in {ORIGINAL, CANDIDATE, ADAPTER_RECEIPTS}, "unrecognized entry-point digest"
     source = raw.decode("utf-8-sig")
+    cases = list(CASES)
+    if digest == ADAPTER_RECEIPTS:
+        cases.extend(ADAPTER_CASES)
     with ThreadPoolExecutor(max_workers=3) as pool:
-        tasks = [pool.submit(verify_case, case, source, args.pwsh.resolve(), digest == CANDIDATE) for case in CASES]
+        tasks = [pool.submit(verify_case, case, source, args.pwsh.resolve(), digest != ORIGINAL) for case in cases]
         for result in tasks:
             result.result()
-    print(f"{len(CASES)} synthetic cases passed, including one injected confirmation fault")
+    print(f"{len(cases)} synthetic cases passed, including one injected confirmation fault")
 
 
 if __name__ == "__main__":

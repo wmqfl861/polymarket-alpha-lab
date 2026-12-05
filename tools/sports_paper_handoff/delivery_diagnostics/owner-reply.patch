@@ -1,0 +1,41 @@
+--- a/scripts/invoke_hermes.ps1
++++ b/scripts/invoke_hermes.ps1
+@@ -16,4 +16,18 @@
+ function Get-ReceiptStatus($Receipt, [int]$ExitCode, [string]$OwnerId, [string]$OwnerDigest) {
+     $script:unknownReason = 'remote_receipt_fields_invalid'
++    if ($Receipt -isnot [PSCustomObject]) { return 'UNKNOWN' }
++    if ($null -eq $Receipt.PSObject.Properties['success']) {
++        # The standalone Hermes CLI emits a single error string and exits 1 on a refused send.
++        $fields = @($Receipt.PSObject.Properties.Name)
++        if ($ExitCode -ne 1 -or $fields.Count -ne 1 -or $fields[0] -cne 'error' -or
++            $Receipt.error -isnot [string] -or [string]::IsNullOrWhiteSpace($Receipt.error)) {
++            return 'UNKNOWN'
++        }
++        $sessionCode = '(?:ret=-2 errcode=(?:None|-?\d+)|ret=(?:None|-?\d+) errcode=-2)'
++        $sessionError = '\AWeixin send failed: iLink sendmessage session not ready: ' + $sessionCode +
++            ' errmsg=(?:unknown error|prepare failed) \u2014 the user must send the bot a message first \(or re-pair\)\z'
++        if ($Receipt.error -cmatch $sessionError) { return 'OWNER_REPLY_REQUIRED' }
++        return 'REPORTED_FAILURE'
++    }
+     if ($Receipt.success -isnot [bool]) { return 'UNKNOWN' }
+     if (-not $Receipt.success) {
+@@ -25,4 +39,5 @@
+         return 'REPORTED_FAILURE'
+     }
++    if ($null -ne $Receipt.PSObject.Properties['error']) { return 'UNKNOWN' }
+     if ($ExitCode -ne 0) {
+         $script:unknownReason = 'remote_native_exit_nonzero'
+@@ -117,6 +132,12 @@
+         $stderr.GetAwaiter().GetResult() | Out-Null
+         $script:unknownReason = 'remote_receipt_unreadable'
+-        $nativeReceipt = ConvertFrom-Json -InputObject $stdout.GetAwaiter().GetResult()
++        $nativeText = $stdout.GetAwaiter().GetResult()
++        $nativeReceipt = ConvertFrom-Json -InputObject $nativeText
+         if ($null -eq $nativeReceipt) { return 'UNKNOWN' }
++        # Windows PowerShell can unwrap a one-item array during JSON conversion.
++        if (-not $nativeText.TrimStart().StartsWith('{', [System.StringComparison]::Ordinal)) {
++            $script:unknownReason = 'remote_receipt_fields_invalid'
++            return 'UNKNOWN'
++        }
+         $result = Get-ReceiptStatus $nativeReceipt $child.ExitCode $ownerId $Packet.owner_digest
+         if ($result -eq 'ACCEPTED' -and $Packet.attempt_key) {

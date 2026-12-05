@@ -21,6 +21,8 @@ REPO = HERE.parents[1]
 SPORTS = Path("paper-football-weixin/scripts")
 SENDER = Path("hc-hermes-weixin/scripts")
 PATCH = HERE / "focus_quote_expiry/transport-margin.patch"
+RECEIPT_ENTRY = SENDER / "invoke_hermes.ps1"
+RECEIPT_PATCH = HERE / "delivery_diagnostics/owner-reply.patch"
 PINS = {
     SPORTS / "football_daily.py": ("39be679f5461c5da9a62c603591ac0ee677ff00e88e52cc2ff369fcaa6801231",
                                    "999e741b54d548c4e97031f8a8abf6f61dd0ab24b10d4c4c006935c9b48c6171"),
@@ -30,7 +32,8 @@ PINS = {
     SPORTS / "football_store.py": ("334a55b6129ade18725a9f5c2a0e2956caa76fd936c0e23a3bdf7a623ec5465e",),
     SPORTS / "weixin_delivery.py": ("8edf943951d480520f840b0cf238fdf7dc5eab346268f96104010a4ea1f7ddb9",),
     SENDER / "send_weixin.py": ("b5844fd5f441aaeb232d86c6275b573524f6e6072568d05086c9456a4682f0ba",),
-    SENDER / "invoke_hermes.ps1": ("d1e842fb685ebb1f56c4624886aa859102a6f2436a7a72b89c20c534679f88ba",),
+    RECEIPT_ENTRY: ("d1e842fb685ebb1f56c4624886aa859102a6f2436a7a72b89c20c534679f88ba",
+                    "c1a559be3830e5fb6d460ddb5f90e24d43545cbb6efd1ad9752bd59a370351a0"),
 }
 ARCHIVED = ("tests", "fx57/tests", "fx57_deployed/tests", "fx57_retained/tests")
 BASELINE = ("fixture_predictions/tests", "focus_quote_expiry/tests/test_focus_quote_expiry.py", "delivery_diagnostics/tests")
@@ -46,10 +49,13 @@ def staged_skills(tmp, skills):
     for name, hashes in PINS.items():
         if installed[name] not in hashes:
             raise ValueError(f"unrecognized script digest: {name}")
-    versions = {installed[name] == hashes[-1] for name, hashes in PINS.items() if len(hashes) == 2}
+    versions = {installed[name] == hashes[-1] for name, hashes in PINS.items()
+                if len(hashes) == 2 and name != RECEIPT_ENTRY}
     if len(versions) != 1:
         raise ValueError("partial notification installation")
-    candidate_installed = versions.pop()
+    margin_installed = versions.pop()
+    receipt_installed = installed[RECEIPT_ENTRY] == PINS[RECEIPT_ENTRY][-1]
+    changes = ((margin_installed, PATCH, SPORTS.parent), (receipt_installed, RECEIPT_PATCH, SENDER.parent))
     staged = {}
     for label, candidate in (("baseline", False), ("candidate", True)):
         stage = tmp / label
@@ -57,15 +63,18 @@ def staged_skills(tmp, skills):
         (stage / SENDER).mkdir(parents=True)
         for name in PINS:
             shutil.copyfile(skills / name, stage / name)
-        if candidate_installed != candidate:
-            cmd = ["git", "apply", "--no-index", "--whitespace=nowarn"]
-            subprocess.run([*cmd, *([] if candidate else ["--reverse"]), PATCH], cwd=stage / SPORTS.parent,
-                           check=True, capture_output=True)
+        for applied, patch, subdir in changes:
+            if applied != candidate:
+                cmd = ["git", "apply", "--no-index", "--whitespace=nowarn"]
+                subprocess.run([*cmd, *([] if candidate else ["--reverse"]), patch], cwd=stage / subdir,
+                               check=True, capture_output=True)
         for name, hashes in PINS.items():
             if digest(stage / name) != hashes[-1 if candidate else 0]:
                 raise ValueError(f"staged digest mismatch: {name}")
         staged[label] = stage
-    return ("candidate" if candidate_installed else "baseline"), {str(k): v for k, v in installed.items()}, staged
+    releases = {(False, False): "baseline", (True, False): "transport-margin",
+                (False, True): "owner-reply-only", (True, True): "candidate"}
+    return releases[margin_installed, receipt_installed], {str(k): v for k, v in installed.items()}, staged
 
 
 def test_group(directories, scripts, skills, tmp, pg):
@@ -122,7 +131,7 @@ def main(argv=None):
     skills, pg = args.skills_root.resolve(), args.pg_prefix.resolve()
     report = {"started_utc": datetime.now(UTC).isoformat(),
               "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip(),
-              "patch_sha256": digest(PATCH)}
+              "patch_sha256": digest(PATCH), "receipt_patch_sha256": digest(RECEIPT_PATCH)}
     with TemporaryDirectory(prefix="sports-release-") as directory:
         tmp = Path(directory)
         version, manifest, staged = staged_skills(tmp, skills)
