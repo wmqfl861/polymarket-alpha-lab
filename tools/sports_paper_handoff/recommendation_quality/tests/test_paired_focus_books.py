@@ -182,7 +182,7 @@ def test_inconsistent_contract_token_sets_are_never_requested(monkeypatch):
 
     monkeypatch.setattr(focus_preference.feed, "_book_batch", fetch)
     result = focus_preference.read_paired_books(
-        [reversed_good, good, conflicting, changed, incomplete, original, single], lambda: NOW, 1, 60)
+        [reversed_good, good, conflicting, changed, incomplete, original, single], lambda: NOW, float("inf"), 60)
     assert attempts == [{"101", "202"}] and set(result) == {good.condition_id}
 
 
@@ -204,12 +204,15 @@ def test_basketball_candidates_requires_a_complete_batch_through_direct_verifica
     monkeypatch.setattr(basketball_focus, "_nba_fixture", lambda *_: (pair, None))
     monkeypatch.setattr(basketball_focus, "_nba_markets", lambda *_: (market,))
     monkeypatch.setattr(basketball_feed, "_market_direct", lambda *_: (raw, NOW))
-    monkeypatch.setattr(focus_preference.feed, "_book_batch", lambda tokens, *_: observed)
+    monkeypatch.setattr(focus_preference.feed, "_public", lambda *_: ([raw for raw, _ in observed.values()], NOW))
     monkeypatch.setattr(focus_preference.feed, "_book_single", lambda *args: pytest.fail("unexpected additional acquisition"))
-    actual = basketball_focus.candidates(None, NOW, TIP)
+    diagnostics = {}
+    actual = basketball_focus.candidates(None, NOW, TIP, book_diagnostics=diagnostics)
     if missing_opposite:
         assert actual == []
+        assert diagnostics["incomplete_batches"][0]["errors"] == ["missing_book_members"]
     else:
+        assert diagnostics["incomplete_batches"] == []
         assert len(actual) == 1 and actual[0]["token_id"] == home
         assert actual[0]["market_probability"] == pytest.approx(.55)
         assert sports_focus.pick(actual, NOW, TIP, set()) == actual
@@ -243,7 +246,7 @@ def test_football_scan_reaches_price_gates_ranking_and_revision_recheck_from_the
     monkeypatch.setattr(football_focus, "_read_current", lambda *_: {row["id"]: row})
     monkeypatch.setattr(feed, "_paper_projections", lambda *_: [projection])
     monkeypatch.setattr(football_focus.forward, "_markets", lambda *_: ([market], True))
-    monkeypatch.setattr(feed, "_book_batch", lambda tokens, *_: observed)
+    monkeypatch.setattr(feed, "_public", lambda *_: ([raw for raw, _ in observed.values()], NOW))
     monkeypatch.setattr(feed, "_book_single", lambda *args: pytest.fail("unexpected additional acquisition"))
     monkeypatch.setattr(feed, "_verify_live_contract", lambda *_: raw)
     monkeypatch.setattr(football_focus.players, "read_match", lambda *_: (None, None))
@@ -254,8 +257,10 @@ def test_football_scan_reaches_price_gates_ranking_and_revision_recheck_from_the
     if missing_opposite:
         assert actual["paired_contracts"] == 0 and actual["candidates"] == []
         assert report["status"] == "paired_book_unavailable"
+        assert actual["book_diagnostics"]["incomplete_batches"][0]["errors"] == ["missing_book_members"]
     else:
         assert actual["paired_contracts"] == 1 and report["status"] == "focus_candidate"
+        assert actual["book_diagnostics"]["incomplete_batches"] == []
         selected, = actual["candidates"]
         assert selected["token_id"] == "101" and selected["market_probability"] == pytest.approx(.55)
         assert sports_focus.pick([selected], NOW, TIP, set()) == [selected]

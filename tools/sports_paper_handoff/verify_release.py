@@ -27,20 +27,28 @@ MARKET_ENTRY = SPORTS / "basketball_feed.py"
 MARKET_PATCH = HERE / "market_discovery/registered-markets.patch"
 PAIRED_PATCH = HERE / "recommendation_quality/paired-focus-books.patch"
 DISPLAY_PATCH = HERE / "recommendation_quality/market-probability-display.patch"
-FOCUS_FILES = tuple(SPORTS / name for name in ("focus_preference.py", "basketball_focus.py", "football_focus.py", "sports_focus.py"))
+DIAGNOSTICS_PATCH = HERE / "recommendation_quality/focus-book-diagnostics.patch"
+FOCUS_COMMON = SPORTS / "football_feed.py"
+FOCUS_FILES = (FOCUS_COMMON, *(SPORTS / name for name in ("focus_preference.py", "basketball_focus.py", "football_focus.py", "sports_focus.py")))
 PINS = {
     SPORTS / "football_daily.py": ("39be679f5461c5da9a62c603591ac0ee677ff00e88e52cc2ff369fcaa6801231",
                                    "999e741b54d548c4e97031f8a8abf6f61dd0ab24b10d4c4c006935c9b48c6171"),
     SPORTS / "local_weixin_delivery.py": ("15cc8838990cb7d3324f1f64e061a239b6c37a45d6e109a1b69b567018d5e049",
                                           "f61e1a5b343a71c10c9be17fa611c7409887849acc3f6c7867a82db1bc2b30cb"),
     SPORTS / "basketball_focus.py": ("cac67d9a32291ac6eadef41058fb4d4820fe66bb5f603cdc4b461cbdbe80a3b0",
-                                    "2b6b38e94d3c409ea923c09b064eb950e001dd8b6651a70d09cbb02007e92a58"),
+                                    "2b6b38e94d3c409ea923c09b064eb950e001dd8b6651a70d09cbb02007e92a58",
+                                    "c1a64efff46ab5f2a708547012c3635b778b612e0680b1bb435a6400e1b5368e"),
     SPORTS / "football_focus.py": ("49cfe846ddb5a339e27ebee39d367f882d9ad1b50e94be4d742c470bd983ace1",
-                                  "893320fb67483e1b87f3029bce3e3ddce8c3108c5056d09a2c3fc69b0050bcc2"),
+                                  "893320fb67483e1b87f3029bce3e3ddce8c3108c5056d09a2c3fc69b0050bcc2",
+                                  "268a6b4b5238c4dd64964ab5db3f39a853c8d8a1867bf7c931dbccd5415d4f52"),
     SPORTS / "focus_preference.py": ("9398b6dc4d17c410b3b4478b4a3c3adb3d56093e2c87d1a552309cdc608056ef",
-                                    "812b8fbfa4a16861196e675f8f1fed5887494fbde9b97d6f5e36ff2ef8ab5856"),
+                                    "812b8fbfa4a16861196e675f8f1fed5887494fbde9b97d6f5e36ff2ef8ab5856",
+                                    "f7c5994b104212eee9c91f97eb8832fdc28d9731a9796eced0e34a2d4abec8db"),
     SPORTS / "sports_focus.py": ("a91d9bada3f5e905b6075f90e75943530f1b4a890393b9a78d4063a79ef457e3",
-                                "601d2ff59f77490d27cbfa154473f437941553a996ddca658fdb57f821e2e290"),
+                                "601d2ff59f77490d27cbfa154473f437941553a996ddca658fdb57f821e2e290",
+                                "2532029be4ebf1c95e70e896355b151749068830d0319feee2ad6197d91ec898"),
+    FOCUS_COMMON: ("d1e6e71c0218e35dd2a6f6703339c5154d147e27cb49ac920566b2679ef177cb",
+                   "8578f6c82b66bf2ab63724005e4360e1468f083929cdb5a1c5640276749bc9ec"),
     SPORTS / "football_store.py": ("334a55b6129ade18725a9f5c2a0e2956caa76fd936c0e23a3bdf7a623ec5465e",),
     SPORTS / "weixin_delivery.py": ("8edf943951d480520f840b0cf238fdf7dc5eab346268f96104010a4ea1f7ddb9",),
     SENDER / "send_weixin.py": ("b5844fd5f441aaeb232d86c6275b573524f6e6072568d05086c9456a4682f0ba",),
@@ -71,13 +79,16 @@ def staged_skills(tmp, skills):
     margin_installed = versions.pop()
     receipt_installed = installed[RECEIPT_ENTRY] == PINS[RECEIPT_ENTRY][-1]
     markets_installed = installed[MARKET_ENTRY] == PINS[MARKET_ENTRY][-1]
-    focus_versions = {installed[name] == PINS[name][-1] for name in FOCUS_FILES}
-    if len(focus_versions) != 1:
+    versions = {PINS[name].index(installed[name]) for name in FOCUS_FILES if name != FOCUS_COMMON}
+    if len(versions) != 1:
         raise ValueError("partial recommendation quality installation")
-    focus_installed = focus_versions.pop()
+    focus_version = versions.pop()
+    if (installed[FOCUS_COMMON] == PINS[FOCUS_COMMON][-1]) != (focus_version == 2):
+        raise ValueError("partial recommendation quality installation")
     changes = ((margin_installed, PATCH, SPORTS.parent), (receipt_installed, RECEIPT_PATCH, SENDER.parent),
                (markets_installed, MARKET_PATCH, SPORTS.parent))
-    focus_changes = ((focus_installed, PAIRED_PATCH, SPORTS.parent), (focus_installed, DISPLAY_PATCH, SPORTS.parent))
+    focus_changes = ((focus_version >= 1, PAIRED_PATCH, SPORTS.parent), (focus_version >= 1, DISPLAY_PATCH, SPORTS.parent),
+                     (focus_version == 2, DIAGNOSTICS_PATCH, SPORTS.parent))
     staged = {}
     for label in ("baseline", "candidate", "focus"):
         stage = tmp / label
@@ -87,7 +98,7 @@ def staged_skills(tmp, skills):
             shutil.copyfile(skills / name, stage / name)
         applicable = focus_changes if label == "focus" else (*changes, *focus_changes)
         candidate = label != "baseline"
-        for applied, patch, subdir in applicable:
+        for applied, patch, subdir in (applicable if candidate else reversed(applicable)):
             if applied != candidate:
                 cmd = ["git", "apply", "--no-index", "--whitespace=nowarn"]
                 subprocess.run([*cmd, *([] if candidate else ["--reverse"]), patch], cwd=stage / subdir,
@@ -104,9 +115,11 @@ def staged_skills(tmp, skills):
     version = releases[margin_installed, receipt_installed]
     if markets_installed:
         version += "+market-discovery"
-    if focus_installed:
+    if focus_version:
         version += "+recommendation-quality"
-    if margin_installed and receipt_installed and markets_installed and focus_installed:
+    if focus_version == 2:
+        version += "+book-diagnostics"
+    if margin_installed and receipt_installed and markets_installed and focus_version == 2:
         version = "candidate"
     return version, {str(k): v for k, v in installed.items()}, staged
 
@@ -261,7 +274,7 @@ def main(argv=None):
     arg.add_argument("--pg-prefix", type=Path, required=True, help="native PG18 installation used by disposable fixtures")
     arg.add_argument("--inspect-schedule", action="store_true", help="require the effective timer and worker to use the verified scripts")
     arg.add_argument("--field", action="store_true", help="also require an active timer bound to the installed candidate")
-    arg.add_argument("--focus-field", action="store_true", help="require the scheduled owner focus to use all four verified highlight scripts")
+    arg.add_argument("--focus-field", action="store_true", help="require the scheduled owner focus to use its verified readers and pricing diagnostics")
     args = arg.parse_args(argv)
     from tools.sports_paper_handoff.fx48.basketball_study.verify_native import restore_reference
 
@@ -270,7 +283,7 @@ def main(argv=None):
               "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip(),
               "patch_sha256": digest(PATCH), "receipt_patch_sha256": digest(RECEIPT_PATCH),
               "market_patch_sha256": digest(MARKET_PATCH), "paired_patch_sha256": digest(PAIRED_PATCH),
-              "focus_display_patch_sha256": digest(DISPLAY_PATCH)}
+              "focus_display_patch_sha256": digest(DISPLAY_PATCH), "focus_diagnostics_patch_sha256": digest(DIAGNOSTICS_PATCH)}
     with TemporaryDirectory(prefix="sports-release-") as directory:
         tmp = Path(directory)
         version, manifest, staged = staged_skills(tmp, skills)

@@ -1,0 +1,303 @@
+--- a/scripts/basketball_focus.py
++++ b/scripts/basketball_focus.py
+@@ -323,7 +323,7 @@
+     return list(chosen.values())
+
+
+-def candidates(connection, now, end):
++def candidates(connection, now, end, *, book_diagnostics=None):
+     """Read existing fixture revisions and public books without creating a position."""
+     if now.utcoffset() is None or end.utcoffset() is None or end <= now:
+         raise ValueError("basketball focus requires an aware, future window")
+@@ -364,7 +364,8 @@
+         # Match direct metadata to the originating event for NBA. NCAA already uses the direct slug endpoint.
+         checks = {market.id: pool.submit(basketball._market_direct, market.id, clock, deadline)
+                   for _, pair, market in selected if pair}
+-        book_request = pool.submit(focus_preference.read_paired_books, [m for _, _, m in selected], clock, deadline, 60)
++        book_request = pool.submit(focus_preference.read_paired_books, [m for _, _, m in selected], clock, deadline, 60,
++                                   diagnostics=book_diagnostics, max_age=BOOK_AGE, implied_price=basketball._two_side_price)
+         books = book_request.result()
+         direct = {market_id: request.result() for market_id, request in checks.items()}
+     observations = []
+--- a/scripts/focus_preference.py
++++ b/scripts/focus_preference.py
+@@ -1,7 +1,9 @@
+ """Choose zero-stake owner highlights using probability and pregame player evidence."""
+
++from collections import Counter
+ from concurrent.futures import ThreadPoolExecutor
+ from decimal import Decimal
++import time
+
+ import football_feed as feed
+ import football_store as store
+@@ -11,29 +13,87 @@
+ LONGSHOT_DECIMAL_ODDS = Decimal("3")
+
+
+-def read_paired_books(markets, clock, deadline, token_limit):
++def _unusable_quotes(quotes, checked, max_age):
++    for book in quotes.values():
++        if not book["received"] or not book["at"] <= book["received"] <= checked:
++            return "invalid_quote_clock"
++        if checked - book["at"] > max_age:
++            return "stale_quote"
++        if book["bid"] is None or book["ask"] is None:
++            return "no_two_sided_liquidity"
++        if not 0 < book["bid"] < book["ask"] < 1:
++            return "crossed_or_invalid_quote"
++    if not complementary_prices(quotes):
++        return "noncomplementary_quotes"
++    return None
++
++
++def read_paired_books(markets, clock, deadline, token_limit, *, diagnostics=None, max_age=feed.BOOK_AGE,
++                      implied_price=None):
+     """Keep both sides of each binary condition in one archived public request."""
+     identities, conflicts = {}, set()
++    contracts = {}
+     for market in markets:
++        contracts[market.condition_id] = market
+         tokens = tuple(sorted(option.token_id for option in market.options))
+         if len(tokens) != 2 or tokens[0] == tokens[1]:
+             conflicts.add(market.condition_id)
+         elif identities.setdefault(market.condition_id, tokens) != tokens:
+             conflicts.add(market.condition_id)
+     pairs = [(condition, tokens) for condition, tokens in sorted(identities.items()) if condition not in conflicts]
+-    if not pairs:
+-        return {}
+     per_request = token_limit // 2
+     chunks = [pairs[i:i + per_request] for i in range(0, len(pairs), per_request)]
+
+     def fetch(chunk):
+         tokens = list(dict.fromkeys(token for _, pair in chunk for token in pair))
+-        received = feed._book_batch(tokens, clock, deadline)
+-        return {condition: {token: received[token] for token in pair} for condition, pair in chunk
+-                if all(token in received for token in pair)}
+-
++        note = {}
++        if time.monotonic() >= deadline:
++            note["errors"] = ["book_deadline_exhausted"]
++            received = {}
++        elif diagnostics is None:
++            received = feed._book_batch(tokens, clock, deadline)
++        else:
++            received = feed._book_batch(tokens, clock, deadline, diagnostics=note)
++        found = {}
++        for condition, pair in chunk:
++            if all(token in received for token in pair):
++                matched = {token: received[token] for token in pair}
++                if all(raw.get("market") == condition for raw, _ in matched.values()):
++                    found[condition] = matched
++                else:
++                    note.setdefault("errors", []).append("book_condition_mismatch")
++        return found, note
++
++    found, problems = {}, []
++    available_quotes = {}
++    attempted = 0
+     with ThreadPoolExecutor(max_workers=4) as pool:
+-        return {condition: pair for batch in pool.map(fetch, chunks) for condition, pair in batch.items()}
++        for index, (chunk, (complete, note)) in enumerate(zip(chunks, pool.map(fetch, chunks), strict=True), 1):
++            found.update(complete)
++            if diagnostics is not None:
++                attempted += "book_deadline_exhausted" not in note.get("errors", ())
++                quotes = note.get("quotes", {})
++                available_quotes.update({key: {token: quotes[token] for token in pair} for key, pair in complete.items()
++                                         if all(token in quotes for token in pair)})
++            if diagnostics is not None and (note.get("errors") or len(complete) != len(chunk)):
++                problems.append({"batch": index, "contracts": len(chunk), "complete": len(complete),
++                                 "request_sha256": feed.document_digest([list(tokens) for _, tokens in chunk]),
++                                 "errors": sorted(set(note.get("errors") or ["missing_book_members"]))})
++    if diagnostics is not None:
++        checked = clock()
++        rejected = Counter()
++        for key, quotes in available_quotes.items():
++            reason = _unusable_quotes(quotes, checked, max_age)
++            if not reason and implied_price is not None and not implied_price(contracts[key], quotes):
++                reason = "invalid_midpoint_normalization"
++            if reason:
++                rejected[reason] += 1
++        without_liquidity = rejected.pop("no_two_sided_liquidity", 0)
++        diagnostics.update(requested_contracts=len(pairs), complete_contracts=len(found), requested_batches=len(chunks),
++                           attempted_batches=attempted, conflicting_contracts=len(conflicts), quote_rejections=dict(rejected),
++                           usable_contracts=len(available_quotes) - sum(rejected.values()) - without_liquidity,
++                           contracts_without_two_sided_liquidity=without_liquidity, incomplete_batches=problems)
++    return found
+
+
+ def retained_pair(market, books):
+--- a/scripts/football_feed.py
++++ b/scripts/football_feed.py
+@@ -873,13 +873,22 @@
+         return build_opener(ProxyHandler({}), pm._NoRedirect()).open(request, timeout=timeout_seconds)
+
+
+-def _book_batch(tokens, clock, deadline):
++def _book_batch(tokens, clock, deadline, *, diagnostics=None):
+     try:
+         data, fetched = _public(pm.CLOB_BASE_URL + "/books", public_budget(deadline), clock, _BooksRequest(tuple(tokens)))
+-    except Exception:
++    except Exception as error:
++        if diagnostics is not None:
++            reason = str(error)
++            if reason not in pm.PUBLIC_READ_REASONS:
++                reason = "public_timeout" if isinstance(error, TimeoutError) else "book_request_failed"
++            diagnostics["errors"] = [reason]
+         return {}
+     requested = set(tokens)
+     received, duplicate = {}, set()
++    errors = set()
++    if diagnostics is not None and (not isinstance(data, list) or not fetched
++                                    or any(not isinstance(item, dict) for item in data)):
++        errors.add("unexpected_book_response")
+     for item in rows(data):
+         token = item.get("asset_id")
+         if isinstance(token, str) and token in requested:
+@@ -887,6 +896,29 @@
+                 duplicate.add(token)
+             else:
+                 received[token] = item, fetched
++        elif diagnostics is not None:
++            errors.add("unexpected_book_member")
++    if diagnostics is not None:
++        if duplicate:
++            errors.add("duplicate_book_member")
++        quotes = {}
++        for token, (raw, _) in list(received.items()):
++            try:
++                parsed = pm._parse_order_book(token, dict(raw))
++            except (TypeError, ValueError, OverflowError, pm._MarketRejected):
++                parsed = None
++            if not isinstance(raw.get("market"), str) or parsed is None or parsed.book_observed_at is None:
++                errors.add("malformed_book_member")
++                del received[token]
++            else:
++                bid, ask = (next((level.price for level in side if level.size > 0), None)
++                            for side in (parsed.bids, parsed.asks))
++                quotes[token] = {"bid": bid, "ask": ask, "at": parsed.book_observed_at, "received": fetched,
++                                 "midpoint": (bid + ask) / 2 if bid is not None and ask is not None else None}
++        if received.keys() != requested:
++            errors.add("missing_book_members")
++        diagnostics["errors"] = sorted(errors)
++        diagnostics["quotes"] = quotes
+     return {key: value for key, value in received.items() if key not in duplicate}
+
+
+--- a/scripts/football_focus.py
++++ b/scripts/football_focus.py
+@@ -325,7 +325,7 @@
+     return chosen
+
+
+-def scan(connection, now, end):
++def scan(connection, now, end, *, book_diagnostics=None):
+     """Evaluate every fresh football projection in the window, with a shared HTTP deadline."""
+     if (not isinstance(now, datetime) or not isinstance(end, datetime) or now.utcoffset() is None
+             or end.utcoffset() is None or end <= now):
+@@ -360,7 +360,9 @@
+             market_tasks[fixture.key] = eligible
+
+     markets = (market for eligible in market_tasks.values() for market, _ in eligible)
+-    books = preference.read_paired_books(markets, clock, deadline, feed._BATCH_SIZE) if time.monotonic() < deadline else {}
++    if book_diagnostics is None:
++        book_diagnostics = {}
++    books = preference.read_paired_books(markets, clock, deadline, feed._BATCH_SIZE, diagnostics=book_diagnostics)
+     checked = clock()
+     potential = {}
+     for fixture in ready:
+@@ -426,17 +428,20 @@
+                 else:
+                     fixture.report["status"] = "expired_or_changed_on_recheck"
+     result = _still_current(entries, connection, clock, {row["fixture_key"]: row for row in reports})
++    listing_issues = Counter(row["status"] for row in reports if row["status"] in {"http_budget_exhausted", "market_listing_incomplete"})
++    if listing_issues:
++        book_diagnostics["listing_issues"] = dict(listing_issues)
+     return {"as_of": clock(), "window_start": now, "window_end": end, "scheduled_fixtures": counts["scheduled"],
+             "fresh_model_fixtures": counts["fresh_model"], "fixtures_without_a_model": counts["no_model"],
+             "http_budget_seconds": MAX_SCAN_SECONDS, "fixtures_checked": len(market_tasks),
+-            "eligible_contracts": sum(row.get("eligible_markets", 0) for row in reports),
++            "eligible_contracts": sum(row.get("eligible_markets", 0) for row in reports), "book_diagnostics": book_diagnostics,
+             "paired_contracts": sum(row.get("paired_books", 0) for row in reports),
+             "status_counts": dict(Counter(row["status"] for row in reports)), "fixtures": reports, "candidates": result}
+
+
+-def candidates(connection, now, end):
++def candidates(connection, now, end, *, book_diagnostics=None):
+     """Return at most one executable zero-stake observation per fixture."""
+-    return scan(connection, now, end)["candidates"]
++    return scan(connection, now, end, book_diagnostics=book_diagnostics)["candidates"]
+
+
+ def main():
+--- a/scripts/sports_focus.py
++++ b/scripts/sports_focus.py
+@@ -18,13 +18,15 @@
+ REFERENCE_LIFE = timedelta(minutes=10)
+
+
+-def _source(sport, now, end):
++def _source(sport, now, end, *, book_diagnostics=None):
+     if sport == "football":
+         from football_focus import candidates
+     else:
+         from basketball_focus import candidates
+     with store.connect(read_only=True) as db:
+-        return candidates(db, now, end)
++        if book_diagnostics is None:
++            return candidates(db, now, end)
++        return candidates(db, now, end, book_diagnostics=book_diagnostics)
+
+
+ def _text(value, limit):
+@@ -147,13 +149,19 @@
+ def build(db, now, *, already_notified=(), earlier_highlights=(), handoff_margin=timedelta(0), prior_longshots=()):
+     end = now + timedelta(hours=24)
+     errors, rows = {}, []
++    books = {sport: {} for sport in ("football", "basketball")}
+     with ThreadPoolExecutor(max_workers=2) as pool:
+-        jobs = {sport: pool.submit(_source, sport, now, end) for sport in ("football", "basketball")}
++        jobs = {sport: pool.submit(_source, sport, now, end, book_diagnostics=report) for sport, report in books.items()}
+         for sport, task in jobs.items():
+             try:
+                 rows.extend(task.result())
+             except Exception as exc:
+                 errors[sport] = type(exc).__name__
++            else:
++                if books[sport].get("incomplete_batches") or books[sport].get("listing_issues"):
++                    errors[sport] = {"reason": "incomplete_order_books", **books[sport]}
++                elif books[sport].get("quote_rejections") or books[sport].get("conflicting_contracts"):
++                    errors[sport] = {"reason": "unusable_order_books", **books[sport]}
+     current = store.db_now(db)
+     booked = set()
+     if portfolio._installed(db):
+@@ -175,7 +183,7 @@
+     while body and len(body) > MAX_BODY_CHARS:
+         entries.pop()
+         body = render(entries)
+-    return {"window_start": now, "window_end": end, "as_of": current, "source_errors": errors,
++    return {"window_start": now, "window_end": end, "as_of": current, "source_errors": errors, "book_coverage": books,
+             "entries": entries, "body": body, "booked_fixtures": len(booked)}
+
+
+@@ -235,7 +243,19 @@
+                         handoff_margin=store.MIN_HANDOFF if correction else timedelta(0), prior_longshots=prior_longshots)
+         entries = summary["entries"]
+         if preview or not entries:
+-            return {"state": "preview" if preview else "no_focus", **summary}
++            state = "no_focus"
++            coverage = summary["book_coverage"].values()
++            requested = sum(x.get("requested_contracts", 0) for x in coverage)
++            issues = summary["source_errors"].values()
++            if any(not isinstance(issue, dict) or issue.get("reason") != "unusable_order_books" for issue in issues):
++                state = "source_incomplete"
++            elif issues and not any(x.get("usable_contracts", 0) for x in coverage):
++                state = "no_usable_order_books"
++            elif not requested:
++                state = "no_contracts_to_price"
++            elif requested == sum(x.get("contracts_without_two_sided_liquidity", 0) for x in coverage):
++                state = "no_two_sided_liquidity"
++            return {"state": "preview" if preview else state, **summary}
+         cutoff = min(min(item["kickoff"], item["quoted_at"] + REFERENCE_LIFE) for item in entries)
+         if correction:
+             # As with ordinary zero-stake notes, delivery is bounded by the
