@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 
 from polymarket_alpha_lab.papersim.football_admission.calendar import MODEL_AGE
 from tools.historical_replay.openfootball_calendar_check import (
-    EPL_UTC_PATH, LEAGUES, OPENLIGADB, calendar_rows, check_fixture, club_name, instant,
+    EPL_UTC_PATH, LEAGUES, OPENFOOTBALL, OPENLIGADB, calendar_rows, check_fixture, club_name, instant,
 )
 from tools.historical_replay.shared_history_reader import HistoryReader
 from tools.historical_replay.shared_openfootball_consumer import unique_keys
@@ -74,6 +74,21 @@ DIRECT_DATASET = "peer-calendar-refresh-source-receipts"
 DIRECT_FIRST = {"dataset_id": DIRECT_DATASET, "version": "delta-20261205-e9438b75eba1",
                 "manifest_sha256": "e33fa8f1c97d7ef096ba8cdba189272412496bba0957453de34649167def1639",
                 "batch_id": 73, "published_at": "2026-12-05T10:21:37.694045Z"}
+DIRECT_SECOND = {"dataset_id": DIRECT_DATASET, "version": "delta-20261205-second-observation-corrected-5b0bc771c796",
+                 "manifest_sha256": "332e9e8294490612d26a40be820288e5a11a50b339fb7b0466c6b3148627b057",
+                 "batch_id": 74, "published_at": "2026-12-05T11:51:23.447521Z"}
+DIRECT_VERSION = re.compile(r"delta-([0-9]{8})-(?:(?:second|third)-observation(?:-corrected)?-)?[0-9a-f]{12}")
+DIRECT_MEMBER = re.compile(r"observations/(openligadb|openfootball)/calendar(?:-recheck)?-"
+                           r"([0-9]{8})T([0-9]{4}(?:[0-9]{2})?)Z(-corrected)?\.json")
+LICENSE_FILE_SHA = "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673"
+NOTICE_SHA = "a40f9fb7ebd6af4a7d8c5b39f4cb4c86c797d58f5588398cf56ad16c84863cf9"
+SOURCE_LICENSES = {"openfootball": "CC0-1.0", "openligadb": "ODbL-1.0"}
+SOURCE_URLS = {"openfootball": "https://github.com/openfootball/football.json", "openligadb": "https://www.openligadb.de/"}
+# The erroneous observation index was retained by the publisher. Only its licence reference was corrected.
+CORRECTED_MEMBER_SHA = "5b0bc771c79643cf57be4587a3d73f8638482c234c1549175a507fabce8d7209"
+SUPERSEDED_MEMBER_SHA = "e5182dedb0b038c2d470ec0c7b270548a8769fb714398dfd635b3c7429d2d18e"
+ORIGINAL_PRODUCER_MANIFEST = "2a31043d54ad0cc04f55e7c08b27d3cda7c3b066d6a1c8211857dbb86bc9ba22"
+CORRECTED_PRODUCER_MANIFEST = "2b745a2746a6b4ea130352a4ba7f5aaac17d305b29c949cacdfaa396f2e9765c"
 
 
 def _source_url(anchor, url):
@@ -225,12 +240,70 @@ def _round_observations(reader, rows, catalog, as_of):
                           "http_evidence_center_published_at": DELTA_TIME}, None)]
 
 
-def _direct_original(event, listing, header, member, originals, catalog, reader, cutoff):
+def _rights(doc, source):
+    license_name = SOURCE_LICENSES[source]
+    attribution = doc.get("attribution")
+    original = doc.get("license_evidence")
+    basis = doc.get("license_basis")
+    if (doc.get("license") != license_name or not isinstance(attribution, str)
+            or SOURCE_URLS[source] not in attribution or (original is None) == (basis is None)):
+        raise ValueError("invalid_calendar_license")
+    if original is not None:
+        if source == "openfootball":
+            valid = (original["exchange_existing_license"] == "evidence/LICENSE.md"
+                     and original["license_sha256"] == LICENSE_FILE_SHA)
+        else:
+            valid = ((original["dataset_id"], original["version"], original["manifest_sha256"]) == OPENLIGADB
+                     and original["batch_id"] == 11 and original["member_path"] == "_provenance/NOTICE.txt"
+                     and original["notice_sha256"] == NOTICE_SHA)
+    else:
+        expected = OPENFOOTBALL if source == "openfootball" else OPENLIGADB
+        valid = (basis["source_license"] == license_name and basis["reference_dataset_id"] == expected[0]
+                 and basis["reference_manifest_sha256"] == expected[2]
+                 and basis["reference_batch_id"] == (1 if source == "openfootball" else 11))
+        if source == "openfootball":
+            valid = (valid and re.fullmatch(r"[a-f0-9]{40}", basis["upstream_revision"])
+                     and all(e["upstream_revision"] == basis["upstream_revision"] for e in doc["events"]))
+        else:
+            valid = (valid and basis["source_license_notice_path"] == "_provenance/NOTICE.txt"
+                     and basis["source_license_notice_sha256"] == NOTICE_SHA)
+    if not valid:
+        raise ValueError("unverified_calendar_license_basis")
+
+
+def _head_observation(doc, manifest, reader, cutoff):
+    """Only a retained default-branch response can prove which immutable revision was current."""
+    evidence = doc.get("version_evidence")
+    if evidence is None:
+        return None
+    if ((evidence["repository"], evidence["method"], evidence["http_status"], evidence["public_query"]) !=
+            ("openfootball/football.json", "GET", 200, "https://api.github.com/repos/openfootball/football.json/commits?per_page=1")
+            or not re.fullmatch(r"[a-f0-9]{40}", evidence["revision"])
+            or not SHA.fullmatch(evidence["response_body_sha256"])):
+        raise ValueError("invalid_openfootball_head_reference")
+    members = [m for m in manifest["files"] if (m["sha256"], m["bytes"]) ==
+               (evidence["response_body_sha256"], evidence["response_body_bytes"])]
+    if not members:
+        return None
+    member, = members
+    raw = reader.read(manifest, [member], as_of=cutoff)[member["path"]]
+    if sha256(raw).hexdigest() != member["sha256"] or len(raw) != member["bytes"]:
+        raise ValueError("invalid_openfootball_head_original")
+    entry, = json.loads(raw, object_pairs_hook=unique_keys)
+    requested, received = (instant(evidence[k]) for k in ("request_started_at", "response_body_received_at"))
+    if not (entry["sha"] == evidence["revision"] and requested <= received <= instant(cutoff)):
+        raise ValueError("openfootball_head_observation_mismatch")
+    return entry["sha"], received, member["path"], member["sha256"]
+
+
+def _direct_original(event, listing, header, member, originals, catalog, reader, cutoff, head=None):
     s, league, path = (event[k] for k in ("source_family", "league", "source_path"))
     linked = event["existing_center_member"]
     pin = (linked["dataset_id"], linked["version"], linked["manifest_sha256"])
     release, = catalog[pin[-1]]
-    if (release["dataset_id"], release["version"]) != pin[:2] or linked["batch_id"] != release["batch_id"]:
+    expected_dataset = OPENLIGADB[0] if s == "openligadb" else LEAGUES[league][1][0]
+    if ((release["dataset_id"], release["version"]) != pin[:2] or linked["batch_id"] != release["batch_id"]
+            or pin[0] != expected_dataset or event.get("source", s) != s):
         raise ValueError("linked_publication_mismatch")
     if s == "openligadb":
         match = re.fullmatch(r"getmatchdata/pl/2026(?:/([1-9]|[1-2][0-9]|3[0-8]))?", path)
@@ -252,6 +325,7 @@ def _direct_original(event, listing, header, member, originals, catalog, reader,
     id_keys = ("source_family", "source_path", "upstream_revision", "request_started_at", "publisher_received_at", "sha256")
     id_bytes = json.dumps({k: event[k] for k in id_keys}, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
     expected_id = "pm861-http-observation-v1:" + sha256(id_bytes).hexdigest()
+    sizes = [event[k] for k in ("bytes", "response_body_bytes") if k in event]
     if (index is None or (s, event["sport"], event["season"]) != (header, "football", "2026-27")
             or (event["receipt_kind"], event["method"], event["http_status"]) != ("producer_direct_http_capture", "GET", 200)
             or event["publisher_receipt_id"] != expected_id or not _source_url(anchor, event["source_url"])
@@ -259,8 +333,8 @@ def _direct_original(event, listing, header, member, originals, catalog, reader,
             or requested != instant(event["request_started_at"]) or not requested <= headers <= received <= center
             or instant(release["published_at"]) != instant(linked["published_at"]) or instant(release["published_at"]) > center
             or linked["receipt_id"] != original["receipt_id"] or event["sha256"] != linked["sha256"]
-            or linked["sha256"] != original["sha256"] or type(event["bytes"]) is not int
-            or event["bytes"] != linked["bytes"] or linked["bytes"] != original["bytes"]):
+            or linked["sha256"] != original["sha256"] or not sizes or type(linked["bytes"]) is not int
+            or any(type(n) is not int or n != linked["bytes"] for n in sizes) or linked["bytes"] != original["bytes"]):
         raise ValueError("invalid_direct_http_observation")
     for k in ("publisher_received_at", "source_published_at"):
         left, right = linked[k], original[k]
@@ -271,7 +345,13 @@ def _direct_original(event, listing, header, member, originals, catalog, reader,
                "http_receipt_sha256": member["sha256"], "http_receipt_path": member["path"],
                "http_event_receipt_id": expected_id, "http_evidence_dataset": listing["dataset_id"],
                "http_evidence_version": listing["version"], "http_evidence_manifest_sha256": listing["manifest_sha256"],
-               "http_evidence_batch_id": listing["batch_id"], "http_evidence_center_published_at": center.isoformat()}
+               "http_evidence_batch_id": listing["batch_id"], "http_evidence_center_published_at": center.isoformat(),
+               "source_license": SOURCE_LICENSES[s]}
+    if s == "openfootball":
+        receipt["upstream_revision"] = event["upstream_revision"]
+        if head and head[0] == event["upstream_revision"] and head[1] <= requested:
+            receipt.update(upstream_revision_verified_at=head[1].isoformat(), upstream_head_path=head[2],
+                           upstream_head_sha256=head[3])
     return anchor, receipt, index
 
 
@@ -280,13 +360,23 @@ def _direct_events(reader, listing, records, catalog, cutoff, leagues):
     bodies = {}
     by_provider = {}
     try:
-        if (not re.fullmatch(r"delta-[0-9]{8}-[0-9a-f]{12}", pin[1]) or not SHA.fullmatch(pin[2])
+        version = DIRECT_VERSION.fullmatch(pin[1])
+        if (pin[0] != DIRECT_DATASET or not version or not SHA.fullmatch(pin[2])
+                or type(listing["batch_id"]) is not int or listing["batch_id"] <= 0
                 or len(catalog[pin[-1]]) != 1 or instant(listing["published_at"]) > instant(cutoff)):
             raise ValueError("invalid_calendar_refresh_listing")
+        for fixed in (DIRECT_FIRST, DIRECT_SECOND):
+            if (fixed["version"] == pin[1] or fixed["manifest_sha256"] == pin[-1] or fixed["batch_id"] == listing["batch_id"]):
+                if (pin != (fixed["dataset_id"], fixed["version"], fixed["manifest_sha256"])
+                        or listing["batch_id"] != fixed["batch_id"]
+                        or instant(listing["published_at"]) != instant(fixed["published_at"])):
+                    raise ValueError("changed_fixed_calendar_release")
+        datetime.strptime(version[1], "%Y%m%d")
         manifest = reader.manifest(*pin, as_of=cutoff)
         for member in manifest["files"]:
-            matched = re.fullmatch(r"observations/(openligadb|openfootball)/calendar-[0-9]{8}T[0-9]{6}Z\.json", member["path"])
+            matched = DIRECT_MEMBER.fullmatch(member["path"])
             if matched:
+                datetime.strptime(matched[2] + matched[3], "%Y%m%d%H%M" if len(matched[3]) == 4 else "%Y%m%d%H%M%S")
                 if matched[1] in by_provider:
                     raise ValueError("ambiguous_source_receipt_path")
                 by_provider[matched[1]] = member
@@ -307,10 +397,33 @@ def _direct_events(reader, listing, records, catalog, cutoff, leagues):
             events = doc["events"]
             if ((doc["format"], doc["event_schema"], doc["source_family"], doc["publisher"]) !=
                     ("pm861-source-observation-delta-v1", "pm861-direct-http-event-v1", source, "polymarket861")
-                    or doc["delta_events"] != len(events) or {e["league"] for e in events} != expected
+                    or type(doc["delta_events"]) is not int or doc["delta_events"] != len(events)
+                    or {e["league"] for e in events} != expected
                     or len(events) != len(expected)):
                 raise ValueError("incomplete_direct_source_calendar_release")
-            additions = [_direct_original(e, listing, source, member, originals, catalog, reader, cutoff)
+            _rights(doc, source)
+            corrected = member["path"].endswith("-corrected.json")
+            if corrected or "correction" in doc:
+                fix = doc["correction"]
+                chain = manifest["index_correction"]
+                if (not corrected or source != "openligadb" or member["sha256"] != CORRECTED_MEMBER_SHA
+                        or fix["format"] != "pm861-observation-index-correction-v1"
+                        or type(fix["source_requests_added"]) is not int or fix["source_requests_added"] != 0
+                        or fix["source_event_fields_changed"] is not False
+                        or fix["accepted_reference_manifest_sha256"] != OPENLIGADB[2]
+                        or fix["supersedes"]["index_sha256"] != SUPERSEDED_MEMBER_SHA
+                        or fix["supersedes"]["index_source_path"] != member["path"].removesuffix("-corrected.json") + ".json"
+                        or fix["supersedes"]["original_manifest_sha256"] != ORIGINAL_PRODUCER_MANIFEST
+                        or manifest["producer_manifests"] != {"openfootball": ORIGINAL_PRODUCER_MANIFEST,
+                                                            "openligadb_correction": CORRECTED_PRODUCER_MANIFEST}
+                        or chain["original_index_is_withheld_from_center_publication"] is not True
+                        or chain["corrected_openligadb_index_sha256"] != member["sha256"]
+                        or chain["original_openligadb_index_sha256"] != SUPERSEDED_MEMBER_SHA
+                        or chain["original_second_observation_manifest_sha256"] != ORIGINAL_PRODUCER_MANIFEST
+                        or chain["correction_manifest_sha256"] != CORRECTED_PRODUCER_MANIFEST):
+                    raise ValueError("invalid_calendar_index_correction")
+            head = _head_observation(doc, manifest, reader, cutoff) if source == "openfootball" else None
+            additions = [_direct_original(e, listing, source, member, originals, catalog, reader, cutoff, head)
                          for e in events if e["league"] in leagues]
         except (KeyError, TypeError, ValueError, RuntimeError, OverflowError):
             additions = []
@@ -324,9 +437,14 @@ def _direct_events(reader, listing, records, catalog, cutoff, leagues):
             series = records[(a.source, a.league)]
             event_id = receipt.get("http_event_receipt_id")
             if event_id:
-                duplicates = [r for _, r, _ in series if r.get("http_event_receipt_id") == event_id]
-                if duplicates and all((r["http_received_at"], r["sha256"]) == (receipt["http_received_at"], receipt["sha256"])
-                                      for r in duplicates):
+                duplicates = [r for _, r, _ in series if r.get("http_event_receipt_id") == event_id or
+                              (r.get("source_url"), r.get("http_requested_at"), r.get("http_received_at")) ==
+                              (receipt["source_url"], receipt["http_requested_at"], receipt["http_received_at"])]
+                if duplicates:
+                    fields = ("sha256", "bytes", "http_requested_at", "http_headers_received_at", "http_received_at", "source_url")
+                    if all(all(r.get(k) == receipt.get(k) for k in fields) for r in duplicates):
+                        continue
+                    series.append((a, receipt, None))
                     continue
             series.append((a, receipt, index))
 
@@ -410,6 +528,13 @@ def _source_result(fixture, records, as_of):
         freshness = "fresh" if 0 <= age <= MODEL_AGE.total_seconds() else "expired"
     else:
         age, freshness = None, "unverified"
+    openfootball = records[0][0].source == "openfootball"
+    if openfootball:
+        head_at = receipt.get("upstream_revision_verified_at")
+        if not head_at:
+            reasons.append("missing_current_revision_evidence")
+        elif not timedelta(0) <= as_of - instant(head_at) <= MODEL_AGE:
+            reasons.append("current_revision_evidence_expired")
     if freshness != "fresh":
         reasons.append("expired_source_http_receipt" if freshness == "expired" else "no_verified_source_http_receipt")
     prior = None
@@ -421,7 +546,10 @@ def _source_result(fixture, records, as_of):
             previous = older[-1]
             conflict = any(observed(v) == observed(previous) and v["receipt"].get("sha256") != previous["receipt"].get("sha256")
                            for v in older)
-            if (not conflict and not previous.get("issue") and previous["fixture_key"] == current["fixture_key"]
+            current_heads = all(r.get("upstream_revision_verified_at") and
+                                timedelta(0) <= instant(r["http_received_at"]) - instant(r["upstream_revision_verified_at"]) <= MODEL_AGE
+                                for r in (previous["receipt"], receipt)) if openfootball else True
+            if (not conflict and current_heads and not previous.get("issue") and previous["fixture_key"] == current["fixture_key"]
                     and previous["kickoff_utc"] and previous["unplayed"] is True
                     and (len(current["fixture_key"]) == 2 or current["round"])):
                 prior = previous["receipt"]
@@ -471,8 +599,9 @@ def calendar_evidence(fixtures, as_of, *, reader=None, anchors=()):
         england = records[("openligadb", "epl")]
         england.extend(_round_observations(reader, england, catalog, as_of))
     releases = [row for values in catalog.values() for row in values if row["dataset_id"] == DIRECT_DATASET]
-    if cutoff >= instant(DIRECT_FIRST["published_at"]) and DIRECT_FIRST["manifest_sha256"] not in catalog:
-        releases.append(DIRECT_FIRST)
+    for pinned in (DIRECT_FIRST, DIRECT_SECOND):
+        if cutoff >= instant(pinned["published_at"]) and pinned["manifest_sha256"] not in catalog:
+            releases.append(pinned)
     for listing in sorted(releases, key=lambda row: instant(row["published_at"])):
         _direct_events(reader, listing, records, catalog, as_of, leagues)
     source_receipts = {":".join(scope): [item[1] for item in values] for scope, values in records.items()}

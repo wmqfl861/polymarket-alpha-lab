@@ -1,3 +1,4 @@
+from collections import defaultdict
 import copy
 from hashlib import sha256
 import json
@@ -70,6 +71,7 @@ def reader(monkeypatch):
     monkeypatch.setattr(cal, "BASE", ())
     monkeypatch.setattr(cal, "DELTA_TIME", "2030-01-01T00:00:00Z")
     monkeypatch.setattr(cal, "DIRECT_FIRST", {**cal.DIRECT_FIRST, "published_at": "2030-01-01T00:00:00Z"})
+    monkeypatch.setattr(cal, "DIRECT_SECOND", {**cal.DIRECT_SECOND, "published_at": "2030-01-01T00:00:00Z"})
     return Reader()
 
 
@@ -212,8 +214,6 @@ def direct_round_bundle():
     None, "source_host", "http_status", "request_order", "body", "count", "league", "publisher", "missing",
 ])
 def test_subsequent_center_version_binds_source_http_and_body_or_blocks_older_version(monkeypatch, broken):
-    from collections import defaultdict
-
     a, body, index, event, listing = direct_round_bundle()
     old = (a, {**body, "http_received_at": "2026-12-02T01:00:00Z", "http_event_receipt_id": "previous"}, index)
     catalog = defaultdict(list)
@@ -225,6 +225,10 @@ def test_subsequent_center_version_binds_source_http_and_body_or_blocks_older_ve
                "body": {"bytes": event["bytes"] + 1}, "league": {"league": "elc"}}
     doc = {"format": "pm861-source-observation-delta-v1", "event_schema": "pm861-direct-http-event-v1",
            "source_family": "openligadb", "publisher": "unknown" if broken == "publisher" else "polymarket861",
+           "license": "ODbL-1.0", "attribution": "OpenLigaDB community contributors, https://www.openligadb.de/",
+           "license_evidence": {"dataset_id": cal.OPENLIGADB[0], "version": cal.OPENLIGADB[1],
+                                "manifest_sha256": cal.OPENLIGADB[2], "batch_id": 11,
+                                "member_path": "_provenance/NOTICE.txt", "notice_sha256": cal.NOTICE_SHA},
            "delta_events": 2 if broken == "count" else 1, "events": [{**event, **changes.get(broken, {})}]}
     raw = encoded(doc)
     file = {"path": "observations/openligadb/calendar-20261205T100000Z.json", "sha256": sha256(raw).hexdigest(), "bytes": len(raw)}
@@ -248,3 +252,158 @@ def test_subsequent_center_version_binds_source_http_and_body_or_blocks_older_ve
         assert len(series) == 3 and result["state"] == "fresh"
         assert result["receipt"]["http_event_receipt_id"] == event["publisher_receipt_id"]
         assert result["receipt"]["http_evidence_batch_id"] == listing["batch_id"]
+
+
+def recheck_event(event, **changes):
+    event = {**event, **changes}
+    keys = ("source_family", "source_path", "upstream_revision", "request_started_at", "publisher_received_at", "sha256")
+    identity = json.dumps({k: event[k] for k in keys}, sort_keys=True, separators=(",", ":")).encode()
+    event["publisher_receipt_id"] = "pm861-http-observation-v1:" + sha256(identity).hexdigest()
+    return event
+
+
+def recheck_objects():
+    a, body, index, event, listing = direct_round_bundle()
+    event["response_body_bytes"] = event.pop("bytes")
+    event = recheck_event(event, source="openligadb", request_started_at="2026-12-05T18:24:00+08:00",
+                          publisher_received_at="2026-12-05T10:25:00.000000Z")
+    rights = {"source_license": "ODbL-1.0", "reference_batch_id": 11, "reference_dataset_id": cal.OPENLIGADB[0],
+              "reference_manifest_sha256": cal.OPENLIGADB[2], "source_license_notice_path": "_provenance/NOTICE.txt",
+              "source_license_notice_sha256": cal.NOTICE_SHA}
+    doc = {"license": "ODbL-1.0", "license_basis": rights, "attribution": "OpenLigaDB contributors https://www.openligadb.de/",
+           "publisher": "polymarket861", "source_family": "openligadb", "format": "pm861-source-observation-delta-v1",
+           "event_schema": "pm861-direct-http-event-v1", "delta_events": 1, "events": [event]}
+    old = (a, {**body, "http_received_at": "2026-12-02T01:00:00Z", "http_event_receipt_id": "earlier"}, index)
+    records = defaultdict(list, {("openligadb", "epl"): [(a, body, index), old]})
+    catalog = defaultdict(list, {a.manifest_sha256: [{"dataset_id": a.dataset, "version": a.version, "batch_id": 11,
+                               "manifest_sha256": a.manifest_sha256, "published_at": a.center_published_at}]})
+    listing["version"] = "delta-20261205-second-observation-corrected-a123456789ab"
+    return doc, listing, records, catalog
+
+
+class SealedCalendarIndex:
+    def __init__(self, path, doc):
+        self.raw = encoded(doc)
+        self.member = {"path": path, "bytes": len(self.raw), "sha256": sha256(self.raw).hexdigest()}
+        self.files = [self.member]
+        self.metadata = {}
+
+    def manifest(self, *pin, as_of):
+        return {"files": self.files, **self.metadata}
+
+    def read(self, manifest, members, as_of):
+        return {m["path"]: self.raw for m in members}
+
+
+def consume_recheck(center, listing, records, catalog):
+    catalog[listing["manifest_sha256"]] = [listing]
+    cal._direct_events(center, listing, records, catalog, AS_OF, {"epl"})
+    return cal._source_result(FIXTURE, records["openligadb", "epl"], cal.instant(AS_OF))
+
+
+@pytest.mark.parametrize("bad", [None, "bad_rights_pin", "bad_notice", "bad_license", "bad_source", "bool_size",
+                                  "size_alias_conflict", "duplicate_member", "bad_time", "changed_events",
+                                  "wrong_predecessor", "wrong_correction_manifest"])
+def test_second_observation_corrected_member_provenance_and_immutable_events(monkeypatch, bad):
+    doc, listing, records, catalog = recheck_objects()
+    rights = doc["license_basis"]
+    old_sha = cal.SUPERSEDED_MEMBER_SHA
+    source_path = "observations/openligadb/calendar-recheck-20261205T1034Z.json"
+    doc["correction"] = {"format": "pm861-observation-index-correction-v1", "source_requests_added": 0,
+                         "source_event_fields_changed": False, "accepted_reference_manifest_sha256": cal.OPENLIGADB[2],
+                         "supersedes": {"index_sha256": old_sha, "index_source_path": source_path,
+                                        "original_manifest_sha256": cal.ORIGINAL_PRODUCER_MANIFEST}}
+    if bad == "bad_rights_pin":
+        rights["reference_manifest_sha256"] = "77782a4113a8d07c864593a22f6655c55c"
+    elif bad == "bad_notice":
+        rights["source_license_notice_sha256"] = "0" * 64
+    elif bad == "bad_license":
+        doc["license"] = "CC0-1.0"
+    elif bad == "bad_source":
+        doc["events"][0]["source"] = "openfootball"
+    elif bad == "size_alias_conflict":
+        doc["events"][0]["bytes"] = doc["events"][0]["response_body_bytes"] + 1
+    elif bad == "bool_size":
+        doc["events"][0]["response_body_bytes"] = True
+    elif bad == "changed_events":
+        doc["correction"]["source_event_fields_changed"] = True
+    elif bad == "wrong_predecessor":
+        doc["correction"]["supersedes"]["index_sha256"] = "a" * 64
+    center = SealedCalendarIndex(source_path.removesuffix(".json") + "-corrected.json", doc)
+    monkeypatch.setattr(cal, "CORRECTED_MEMBER_SHA", center.member["sha256"])
+    center.metadata = {"producer_manifests": {"openfootball": cal.ORIGINAL_PRODUCER_MANIFEST,
+                                              "openligadb_correction": cal.CORRECTED_PRODUCER_MANIFEST},
+                       "index_correction": {"original_index_is_withheld_from_center_publication": True,
+                                            "corrected_openligadb_index_sha256": center.member["sha256"],
+                                            "original_openligadb_index_sha256": old_sha,
+                                            "original_second_observation_manifest_sha256": cal.ORIGINAL_PRODUCER_MANIFEST,
+                                            "correction_manifest_sha256": cal.CORRECTED_PRODUCER_MANIFEST}}
+    if bad == "wrong_correction_manifest":
+        center.metadata["index_correction"]["correction_manifest_sha256"] = "0" * 64
+    if bad == "duplicate_member":
+        center.files.append(center.member.copy())
+    if bad == "bad_time":
+        center.member["path"] = center.member["path"].replace("1034Z", "2461Z")
+    result = consume_recheck(center, listing, records, catalog)
+    if bad:
+        assert result["state"] == "unchecked" and "invalid_pinned_calendar" in result["reasons"]
+    else:
+        assert result["state"] == "fresh" and result["reschedule"] == "unchanged"
+        assert result["receipt"]["source_license"] == "ODbL-1.0"
+        assert result["receipt"]["http_received_at"] == "2026-12-05T10:25:00+00:00"
+        assert result["receipt"]["http_requested_at"] == "2026-12-05T10:24:00+00:00"
+
+
+def test_republication_with_aliases_does_not_count_a_second_http_observation():
+    doc, listing, records, catalog = recheck_objects()
+    path = "observations/openligadb/calendar-recheck-20261205T102500Z.json"
+    listing["version"] = "delta-20261205-c123456789ab"
+    event = doc["events"][0]
+    event["bytes"] = event["response_body_bytes"]
+    result = consume_recheck(SealedCalendarIndex(path, doc), listing, records, catalog)
+    assert result["state"] == "fresh" and len(records["openligadb", "epl"]) == 3
+    release = {**listing, "batch_id": 201, "version": "delta-20261205-third-observation-d123456789ab",
+               "manifest_sha256": "d" * 64}
+    result = consume_recheck(SealedCalendarIndex(path, doc), release, records, catalog)
+    assert len(records["openligadb", "epl"]) == 3 and result["receipt"]["http_evidence_batch_id"] == 200
+    event["headers_received_at"] = "2026-12-05T10:24:15Z"
+    result = consume_recheck(SealedCalendarIndex(path, doc), release, records, catalog)
+    assert result["state"] == "unchecked" and "invalid_pinned_calendar" in result["reasons"]
+
+
+def test_immutable_openfootball_season_body_needs_contemporaneous_verified_current_revision(reader):
+    revision = "e0819dc1af0f2e38c95e7c402529725d16316b71"
+    season = {"matches": [{"date": "2026-12-05", "time": "12:30Z", "status": "scheduled",
+                           "team1": "Chelsea", "team2": "Liverpool", "round": "Matchday 14"}]}
+    url = f"https://raw.githubusercontent.com/openfootball/football.json/{revision}/2026-27/en.1.json"
+    originals = []
+    for tag, minute in (("first", "15"), ("again", "23")):
+        stamp = "2026-12-05T10:" + minute + ":00Z"
+        a = reader.add(tag, season, stamp, stamp, source="openfootball", event_changes={"url": url})
+        catalog = reader.request("list", AS_OF)["entries"]
+        listing = [row for row in catalog if row["version"] == tag]
+        item, = cal._materialize(reader, listing, [a], AS_OF)
+        originals.append(item)
+    result = cal._source_result(FIXTURE, originals, cal.instant(AS_OF))
+    assert result["identity"] == "same_home_away" and result["clock"] == "exact" and result["unplayed"] is True
+    assert (result["state"], result["freshness"], result["reschedule"]) == ("historical", "fresh", "unverified")
+    assert "missing_current_revision_evidence" in result["reasons"]
+    head_raw = [{"sha": revision}]
+    center = SealedCalendarIndex("source-observations/openfootball/head.json", head_raw)
+    head = {"repository": "openfootball/football.json", "method": "GET", "http_status": 200,
+            "public_query": "https://api.github.com/repos/openfootball/football.json/commits?per_page=1",
+            "response_body_received_at": "2026-12-05T10:14:55Z", "request_started_at": "2026-12-05T10:14:50Z",
+            "response_body_sha256": center.member["sha256"], "response_body_bytes": len(center.raw), "revision": revision}
+    doc = {"version_evidence": head}
+    assert cal._head_observation(doc, {"files": []}, center, AS_OF) is None
+    for i, (a, receipt, index) in enumerate(originals):
+        rev, observed, path, digest = cal._head_observation(doc, {"files": [center.member]}, center, AS_OF)
+        originals[i] = (a, {**receipt, "upstream_revision": rev, "upstream_revision_verified_at": observed.isoformat(),
+                            "upstream_head_path": path, "upstream_head_sha256": digest}, index)
+        head.update(response_body_received_at="2026-12-05T10:22:57Z", request_started_at="2026-12-05T10:22:50Z")
+    result = cal._source_result(FIXTURE, originals, cal.instant(AS_OF))
+    assert result["state"] == "fresh" and result["reschedule"] == "unchanged"
+    result = cal._source_result(FIXTURE, originals, cal.instant("2026-12-05T10:47:58Z"))
+    assert result["freshness"] == "fresh" and "current_revision_evidence_expired" in result["reasons"]
+    with pytest.raises(ValueError, match="head_observation_mismatch"):
+        cal._head_observation({"version_evidence": {**head, "revision": "b" * 40}}, {"files": [center.member]}, center, AS_OF)
