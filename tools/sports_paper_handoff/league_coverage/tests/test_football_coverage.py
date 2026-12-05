@@ -10,6 +10,12 @@ from tests import test_sports_research_fill as originals
 NOW, TIP = originals.NOW, originals.TIP
 
 
+@pytest.fixture(autouse=True)
+def research_archive(monkeypatch):
+    monkeypatch.setattr(focus.european, "read_references", lambda *_: {
+        "by_fixture": {}, "archive_only": [], "leagues": focus.european._league_summary()})
+
+
 def fixture(league):
     base = originals.scenario("epl")[0]["info"]
     info = {**base, "id": f"game-{league}", "league": league}
@@ -42,7 +48,7 @@ def test_pause_and_missing_research_are_visible_for_all_registered_leagues(monke
     monkeypatch.setattr(focus.admission, "active_scopes", lambda _: scopes)
     report = focus.scan(db, NOW, TIP)
     coverage = report["book_diagnostics"]["league_coverage"]
-    assert set(coverage) == set(focus.feed.MODELED_LEAGUES) | set(focus.research.COMPETITIONS)
+    assert set(coverage) == set(focus.feed.MODELED_LEAGUES) | set(focus.research.COMPETITIONS) | set(focus.european.LEAGUES)
     assert report["scheduled_fixtures"] == 4 and not report["candidates"]
     assert next(r for r in report["fixtures"] if r["league"] == "xy")["status"] == "research_league_not_registered"
     assert all(r["league"] != "xx" for r in report["fixtures"])
@@ -55,6 +61,34 @@ def test_pause_and_missing_research_are_visible_for_all_registered_leagues(monke
     epl_report = next(r for r in report["fixtures"] if r["league"] == "epl")
     assert epl_report["reference_forecast"]["probabilities"] == {"home": .65}
     assert epl_report["reference_forecast"]["report_only"] is True
+
+
+def test_european_archive_is_report_only_and_market_aliases_count_once(monkeypatch):
+    row, alias = fixture("por"), fixture("por")
+    alias["id"] = "other-por-market"
+    db = MagicMock()
+    db.execute.return_value.fetchall.return_value = [row, alias]
+    seen = []
+    def archived(rows, clock, end):
+        seen.append((len(rows), clock, end))
+        base = dict(league="por", status="independent_fixture_ambiguous",
+                    reference_forecast={"probabilities": {}, "report_only": True},
+                    research_observation={"status": "independent_fixture_ambiguous", "amount_cny": 0})
+        old = dict(league="nor", fixture_key="archive-only", status="research_only",
+                   reference_forecast={"basis": "archived_european_research_baseline", "probabilities": {"home": .39},
+                                       "report_only": True}, research_observation={"status": "sealed_research_window"})
+        return {"by_fixture": {r["id"]: dict(base, fixture_key=r["id"], count_as_distinct_fixture=i==0)
+                               for i, r in enumerate(rows)}, "archive_only": [old],
+                "leagues": focus.european._league_summary()}
+    monkeypatch.setattr(focus.european, "read_references", archived)
+    monkeypatch.setattr(focus.admission, "active_scopes", lambda _: frozenset())
+    report = focus.scan(db, NOW, TIP)
+    assert seen == [(2, NOW, TIP)] and len(report["fixtures"]) == 3
+    assert report["scheduled_fixtures"] == 2 and report["fixtures_without_a_model"] == 1
+    assert report["fixtures_checked"] == 0 and not report["candidates"]
+    coverage = report["book_diagnostics"]["league_coverage"]
+    assert coverage["por"]["scheduled"] == coverage["nor"]["scheduled"] == 1
+    assert coverage["nor"]["archived_team_models"] == 1 and coverage["nor"]["formal_scopes"] == 0
 
 
 @pytest.mark.parametrize("invalid", ["sha", "fixture", "future"])

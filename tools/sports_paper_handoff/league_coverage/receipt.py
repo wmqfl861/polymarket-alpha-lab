@@ -1,6 +1,9 @@
 """Check per-league counters emitted by one scheduled recommendation scan."""
 
-FOOTBALL = frozenset("epl elc lal bun sea fl1 ere aseanc bra col2 uru1 uzb1".split())
+from polymarket_alpha_lab.papersim.euro_soccer_sources import LEAGUES as EUROPEAN_STUDIES
+
+
+FOOTBALL = frozenset("epl elc lal bun sea fl1 ere aseanc bra col2 uru1 uzb1".split()).union(EUROPEAN_STUDIES)
 BASKETBALL = frozenset("nba cbb cwbb euroleague bkeurocup bkbbl bkvtb bkligend bkfr1 bkfr2 bkseriea bkcl".split())
 
 

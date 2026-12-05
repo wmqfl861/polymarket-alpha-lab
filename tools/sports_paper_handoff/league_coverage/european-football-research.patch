@@ -1,0 +1,67 @@
+--- a/scripts/football_focus.py
++++ b/scripts/football_focus.py
+@@ -15,6 +15,7 @@
+ import time
+
+ from polymarket_alpha_lab.papersim import fixture_predictions
++from polymarket_alpha_lab.papersim import euro_soccer_prediction_reference as european
+ from polymarket_alpha_lab.papersim.football_scan.calendar_access import CalendarAccess
+ from polymarket_alpha_lab.papersim.football_scan.database import CalendarEvents
+ from polymarket_alpha_lab.papersim.football_scan.prediction_report import football_predictions
+@@ -166,9 +167,18 @@
+     calendar = CalendarAccess(CalendarEvents(connection)).status() if any(
+         row["info"].get("league") in feed.MODELED_LEAGUES for row in rows) else {}
+     research_rows = []
++    european_report = european.read_references(rows, now, end)
+     for row in rows:
+         info = row["info"]
+         counts["scheduled"] += 1
++        if row["id"] in european_report["by_fixture"]:
++            observation = european_report["by_fixture"][row["id"]]
++            reports.append(observation)
++            if not observation.get("count_as_distinct_fixture", True):
++                counts["scheduled"] -= 1
++            elif not observation["reference_forecast"]["probabilities"]:
++                counts["no_model"] += 1
++            continue
+         if info.get("league") not in registered and not info.get("research"):
+             counts["no_model"] += 1
+             continue
+@@ -223,6 +233,12 @@
+         else:
+             ready.append(Fixture(row, admitted, report))
+     _research_observations(research_rows, {r["fixture_key"]: r for r in reports}, now)
++    for observation in european_report["archive_only"]:
++        reports.append(observation)
++        counts["scheduled"] += 1
++        if not observation["reference_forecast"]["probabilities"]:
++            counts["no_model"] += 1
++    counts["european_research_leagues"] = european_report["leagues"]
+     return ready, reports, counts
+
+
+@@ -449,12 +465,14 @@
+     coverage = {league: {"scheduled": 0, "fresh_team_models": 0, "archived_team_models": 0,
+                          "market_references": 0, "formal_scopes": sum(s[0] == league for s in active),
+                          "focus_states": Counter(), "zero_stake_states": Counter()}
+-                for league in sorted(feed.MODELED_LEAGUES.keys() | research.COMPETITIONS.keys())}
++                for league in sorted(feed.MODELED_LEAGUES.keys() | research.COMPETITIONS.keys() | european.LEAGUES.keys())}
+     issues = Counter()
+     for row in reports:
+         league = row.get("league")
+         if league not in coverage:
+             continue
++        if not row.get("count_as_distinct_fixture", True):
++            continue
+         item = coverage[league]
+         item["scheduled"] += 1
+         item["focus_states"][row["status"]] += 1
+@@ -585,6 +603,8 @@
+     if listing_issues:
+         book_diagnostics["listing_issues"] = dict(listing_issues)
+     _league_coverage(reports, active, book_diagnostics)
++    for league, evidence in counts.get("european_research_leagues", {}).items():
++        book_diagnostics["league_coverage"][league].update(evidence)
+     return {"as_of": clock(), "window_start": now, "window_end": end, "scheduled_fixtures": counts["scheduled"],
+             "fresh_model_fixtures": counts["fresh_model"], "fixtures_without_a_model": counts["no_model"],
+             "http_budget_seconds": MAX_SCAN_SECONDS, "fixtures_checked": len(market_tasks),

@@ -1,0 +1,11 @@
+--- a/scripts/basketball_focus.py
++++ b/scripts/basketball_focus.py
+@@ -14,7 +14,7 @@
+ from polymarket_alpha_lab.papersim import gates
+
+ import basketball_college as college
+-import basketball_college_forward as college_source
++from polymarket_alpha_lab.papersim.sports_settlement import college_forward as college_source
+ import basketball_feed as basketball
+ import basketball_models as models
+ import basketball_player_news as player_news
