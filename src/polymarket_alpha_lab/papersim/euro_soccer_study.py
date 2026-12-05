@@ -16,7 +16,7 @@ from . import euro_soccer_sources as sources
 from .euro_soccer_markets import HORIZON, capture_slot
 from .euro_soccer_model import MODEL_VERSION, forecast, parse_prematch_news
 from .euro_soccer_outcomes import score_outcome
-from .euro_soccer_store import CalendarUnavailable, StudyStore
+from .euro_soccer_store import CALENDAR_PAUSE_CATEGORIES, CalendarUnavailable, StudyStore
 from .store_psycopg import connect_managed
 
 
@@ -157,7 +157,7 @@ def scan_league(store, league, *, clock=utc_now, current=None):
         except CalendarUnavailable as exc:
             report["previous_calendar_failure"] = exc.record
             report["gaps"].append("previous_calendar_unavailable")
-            if exc.record.get("category") in {"http_refused", "html_instead_of_calendar"}:
+            if exc.record.get("category") in CALENDAR_PAUSE_CATEGORIES:
                 return report
     calendar = previous + current
     if due_now:
@@ -231,12 +231,11 @@ def _command(action, repo_root, *, pause_id=None, basis=None):
                 reports = [job.result() for job in jobs]
     print(json.dumps({"model_version": MODEL_VERSION, "leagues": reports, "research_only": True,
                       "amount_cny": 0}, ensure_ascii=False, sort_keys=True))
-    # A recorded upstream pause is an expected, visible degraded state. The
-    # per-league report carries the failure and affected window. Returning a
-    # non-zero code here incorrectly marks the whole timer failed and skips
-    # its ordinary post-scan work. Unexpected exceptions still fail closed in
-    # ``command`` above.
-    return 0
+    return int(any(
+        "current_calendar_unavailable" in report["gaps"]
+        and report.get("calendar_failure", {}).get("category") not in CALENDAR_PAUSE_CATEGORIES
+        for report in reports
+    ))
 
 
 def command(action, repo_root, **options):

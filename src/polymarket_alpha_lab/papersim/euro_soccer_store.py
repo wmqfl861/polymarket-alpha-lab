@@ -29,6 +29,7 @@ _DOCUMENT = "euro_soccer_study_document_v1"
 _SOURCE_PREFIX = _NAMESPACE + "/documents/"
 _SCAN_LOCK = _NAMESPACE + "/scan"
 _CALENDAR_PAUSE = "calendar-source/fotmob/paused"
+CALENDAR_PAUSE_CATEGORIES = frozenset(("http_refused", "html_instead_of_calendar"))
 _FOTMOB_LEAGUES = {str(spec.fotmob_id): league for league, spec in sources.LEAGUES.items()}
 _GAMMA_PARAMS = frozenset(("tag_id", "sports_market_types", "closed", "active", "limit", "order",
                            "ascending", "end_date_min", "end_date_max", "offset"))
@@ -367,7 +368,7 @@ class StudyStore:
             record = {"league": league, "season": season, "category": error.category,
                       "http_status": error.http_status, "failed_utc": at.isoformat(),
                       "consecutive_failures": attempt + 1, "retry_after_utc": None}
-            if error.category in {"http_refused", "html_instead_of_calendar"}:
+            if error.category in CALENDAR_PAUSE_CATEGORIES:
                 record = self.save(pause_key, record)
             else:
                 record["retry_after_utc"] = (at + timedelta(minutes=minutes)).isoformat()

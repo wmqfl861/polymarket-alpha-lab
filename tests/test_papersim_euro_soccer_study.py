@@ -1,5 +1,7 @@
 """Whole-window replay with an empty market and a corrected fixture calendar."""
 
+import json
+from contextlib import nullcontext
 from dataclasses import replace
 from datetime import datetime, timedelta, UTC
 from types import SimpleNamespace
@@ -133,38 +135,43 @@ def test_command_masks_connection_details(monkeypatch, capsys):
     assert capsys.readouterr().err == "euro-soccer failed (RuntimeError)\n"
 
 
-def test_recorded_calendar_pause_is_reported_without_failing_timer(monkeypatch, capsys, tmp_path):
-    from contextlib import contextmanager
+@pytest.mark.parametrize(("second_failure", "expected_exit"), [
+    (None, 0),
+    ({"category": "html_instead_of_calendar", "http_status": 200}, 0),
+    ({"category": "connection_error", "http_status": None}, 1),
+    ({"category": "invalid_response", "http_status": None}, 1),
+    ({"category": "http_error", "http_status": 503}, 1),
+])
+def test_scan_exit_distinguishes_recorded_pauses_from_transient_failures(monkeypatch, capsys, tmp_path,
+                                                                        second_failure, expected_exit):
+    pause = {"category": "http_refused", "http_status": 401, "failed_utc": "2026-12-05T06:42:22+00:00"}
+    failures = {"por": pause, "scop": second_failure, "bel1": None}
 
-    class Connection:
-        def close(self):
-            pass
-
-    class ScanStore:
+    class ScanStore(Store):
         def __init__(self, connection):
-            pass
+            super().__init__()
 
-        @contextmanager
         def scan_lock(self):
-            yield True
+            return nullcontext(True)
 
-    pause = {"category": "http_refused", "http_status": 401,
-             "failed_utc": "2026-12-05T06:42:22+00:00"}
-    monkeypatch.setattr(study, "connect_managed", lambda root: Connection())
+        def fetch_calendar(self, league, season, ttl):
+            if failures[league] is not None:
+                raise study.CalendarUnavailable(failures[league])
+            return SimpleNamespace(payload=())
+
+    monkeypatch.setattr(study, "connect_managed", lambda root: SimpleNamespace(close=lambda: None))
     monkeypatch.setattr(study, "StudyStore", ScanStore)
-    monkeypatch.setattr(study.sources, "LEAGUES", ("epl", "lal"))
-    monkeypatch.setattr(study, "_scan_managed_league", lambda root, league: {
-        "league": league, "calendar_failure": pause,
-        "gaps": ["current_calendar_unavailable", "fixed_window_source_unavailable"],
-    })
+    monkeypatch.setattr(study.sources, "LEAGUES", tuple(failures))
+    monkeypatch.setattr(study.euro_soccer_capture, "capture_league", lambda *args, **kwargs: {})
 
-    result = study._command("scan", tmp_path)
-
-    assert result == 0
-    report = __import__("json").loads(capsys.readouterr().out)
-    assert [row["league"] for row in report["leagues"]] == ["epl", "lal"]
-    assert all(row["calendar_failure"] == pause for row in report["leagues"])
-    assert all("current_calendar_unavailable" in row["gaps"] for row in report["leagues"])
+    assert study.command("scan", tmp_path) == expected_exit
+    reports = json.loads(capsys.readouterr().out)["leagues"]
+    assert [report["league"] for report in reports] == list(failures)
+    for report in reports:
+        failure = failures[report["league"]]
+        assert report.get("calendar_failure") == failure
+        expected_gaps = ["current_calendar_unavailable", "fixed_window_source_unavailable"] if failure else []
+        assert report["gaps"] == expected_gaps
 
 
 @pytest.mark.parametrize("minutes,slot", [(2881, None), (2880, "preview"), (31, "preview"), (30, "forward"),
