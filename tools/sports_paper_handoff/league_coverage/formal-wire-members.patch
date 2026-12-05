@@ -1,0 +1,164 @@
+--- a/scripts/basketball_feed.py
++++ b/scripts/basketball_feed.py
+@@ -6,10 +6,12 @@
+ from concurrent.futures import ThreadPoolExecutor
+ from dataclasses import dataclass
+ from datetime import UTC, date, datetime, timedelta
++from hashlib import sha256
+ import json
+ import math
+ import re
+ import time
++from threading import Lock
+ import unicodedata
+ from urllib.parse import urlencode, urlsplit
+ from urllib.request import ProxyHandler, Request, build_opener
+@@ -1274,6 +1276,73 @@
+     return response
+
+
++def _formal_books(markets, clock, deadline):
++    """Bind the quote to the just-completed public POST and one bulk read of the retained originals."""
++    retained = {}
++    guard = Lock()
++    def acquired(url, tokens, received, raw):
++        if (url == common.pm.CLOB_BASE_URL + "/books" and type(raw) is bytes and isinstance(received, datetime)
++                and received.utcoffset() is not None and len(tokens) == len(set(tokens))):
++            key = sha256(raw).hexdigest(), received
++            with guard:
++                retained.setdefault(key, []).append((frozenset(tokens), raw))
++
++    pairs = focus_preference.read_paired_books(markets, clock, deadline, 60, on_retained_batch=acquired)
++    if not pairs or not retained:
++        return {}
++    digest_set = {digest for digest, received in retained}
++    try:
++        with common.paper_book_archive.football_store.connect(read_only=True) as db, db.transaction():
++            saved = db.execute("SELECT response_sha256,raw_body,first_received_at "
++                               "FROM football_notify.paper_book_response WHERE response_sha256=ANY(%s)",
++                               (sorted(digest_set),)).fetchall()
++    except Exception:
++        return {}
++    originals = {}
++    for row in saved:
++        try:
++            digest, raw, first = row["response_sha256"], bytes(row["raw_body"]), row["first_received_at"]
++            if sha256(raw).hexdigest() != digest or not isinstance(first, datetime) or first.utcoffset() is None:
++                continue
++            members = common.pm._decode_json(raw)
++            if isinstance(members, list) and all(type(m) is dict and isinstance(m.get("asset_id"), str) for m in members):
++                counts = Counter(m["asset_id"] for m in members)
++                originals[digest] = first, raw, members, counts
++        except (ValueError, TypeError, KeyError, common.pm._PublicReadError):
++            continue
++    valid = {}
++    for market in markets:
++        side_books = pairs.get(market.condition_id, {})
++        if not focus_preference.retained_pair(market, side_books):
++            continue
++        first_side, received = side_books[market.options[0].token_id]
++        digest = first_side.response_reference["book_response_sha256"]
++        acquisition = retained.get((digest, received), [])
++        if len(acquisition) != 1 or digest not in originals:
++            continue
++        requested, fetched = acquisition[0]
++        first, raw, members, counts = originals[digest]
++        if first > received or raw != fetched or not counts.keys() <= requested:
++            continue
++        verified = {}
++        for option in market.options:
++            quote, _ = side_books[option.token_id]
++            i = quote.response_reference["book_response_index"]
++            if not (0 <= i < len(members) and counts[option.token_id] == 1
++                    and members[i].get("asset_id") == option.token_id and members[i].get("market") == market.condition_id):
++                break
++            try:
++                if document_digest(members[i]) != document_digest(dict(quote)):
++                    break
++            except (TypeError, ValueError):
++                break
++            # Use decoded database bytes for the final pricing step.
++            verified[option.token_id] = common.paper_book_archive.RetainedBook(members[i], digest, i), received
++        if len(verified) == 2:
++            valid[market.condition_id] = verified
++    return valid
++
++
+ def _parsed_book(market, option, observed):
+     raw, received = observed
+     if not isinstance(raw, dict) or raw.get("asset_id") != option.token_id or raw.get("market") != market.condition_id or not received:
+@@ -1460,7 +1529,7 @@
+                          or (market.kind == "match_winner" and info["league"] == "nba"))][:24]
+     with ThreadPoolExecutor(max_workers=10) as pool:
+         if paper_review:
+-            book_task = pool.submit(focus_preference.read_paired_books, kept, clock, deadline, 60)
++            book_task = pool.submit(_formal_books, kept, clock, deadline)
+         else:
+             book_task = pool.submit(_books, kept, clock, deadline)
+         direct = {market.id: pool.submit(_market_direct, market.id, clock, deadline) for market in reference_markets}
+@@ -1567,6 +1636,7 @@
+                 continue
+             signal = _observation(working, market, option, book, market_model, prediction, implied, raw, [], paper=True)
+             signal.update(focus_preference.midpoint_evidence(parsed, option.token_id, implied[option.token_id]))
++            signal["book_response_source"] = "public_clob_post_books"
+             signal.update({"price": gate.entry_price, "valid_until": utc_iso(expiry), "net_edge": gate.exec_edge,
+                            "conservative_probability": min(prediction["qs_variants"]),
+                            "direct_contract_verified": True,
+--- a/scripts/focus_preference.py
++++ b/scripts/focus_preference.py
+@@ -29,7 +29,7 @@
+
+
+ def read_paired_books(markets, clock, deadline, token_limit, *, diagnostics=None, max_age=feed.BOOK_AGE,
+-                      implied_price=None):
++                      implied_price=None, on_retained_batch=None):
+     """Keep both sides of each binary condition in one archived public request."""
+     identities, conflicts = {}, set()
+     contracts = {}
+@@ -50,10 +50,11 @@
+         if time.monotonic() >= deadline:
+             note["errors"] = ["book_deadline_exhausted"]
+             received = {}
+-        elif diagnostics is None:
+-            received = feed._book_batch(tokens, clock, deadline)
+         else:
+-            received = feed._book_batch(tokens, clock, deadline, diagnostics=note)
++            options = {"diagnostics": note} if diagnostics is not None else {}
++            if on_retained_batch:
++                options["on_retained_batch"] = on_retained_batch
++            received = feed._book_batch(tokens, clock, deadline, **options)
+         found = {}
+         for condition, pair in chunk:
+             if all(token in received for token in pair):
+--- a/scripts/football_feed.py
++++ b/scripts/football_feed.py
+@@ -157,10 +157,13 @@
+                           deadline_monotonic=deadline, request_timeout_seconds=7)
+
+
+-def _public(url, budget, clock, opener=None):
++def _public(url, budget, clock, opener=None, *, on_retained_batch=None):
+     raw, fetched = pm._fetch_bytes(url, opener=opener or pm.BoundedPublicOpener(), budget=budget, now_utc=clock)
+     if url == pm.CLOB_BASE_URL + "/books" or url.startswith(pm.CLOB_BOOK_URL + "?"):
+-        return paper_book_archive.retain(raw, fetched, pm._decode_json), fetched
++        retained = paper_book_archive.retain(raw, fetched, pm._decode_json)
++        if on_retained_batch and url == pm.CLOB_BASE_URL + "/books" and type(opener) is _BooksRequest:
++            on_retained_batch(url, opener.tokens, fetched, bytes(raw))
++        return retained, fetched
+     return pm._decode_json(raw), fetched
+
+
+@@ -873,9 +876,11 @@
+         return build_opener(ProxyHandler({}), pm._NoRedirect()).open(request, timeout=timeout_seconds)
+
+
+-def _book_batch(tokens, clock, deadline, *, diagnostics=None):
++def _book_batch(tokens, clock, deadline, *, diagnostics=None, on_retained_batch=None):
+     try:
+-        data, fetched = _public(pm.CLOB_BASE_URL + "/books", public_budget(deadline), clock, _BooksRequest(tuple(tokens)))
++        callback = {"on_retained_batch": on_retained_batch} if on_retained_batch else {}
++        data, fetched = _public(pm.CLOB_BASE_URL + "/books", public_budget(deadline), clock,
++                                _BooksRequest(tuple(tokens)), **callback)
+     except Exception as error:
+         if diagnostics is not None:
+             reason = str(error)
