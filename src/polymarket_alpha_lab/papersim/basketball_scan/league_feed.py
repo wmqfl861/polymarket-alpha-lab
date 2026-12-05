@@ -325,12 +325,6 @@ def _verify_nba_totals(pending, clock, deadline):
     from contextlib import closing
     from os import environ
     from pathlib import Path
-    try:
-        from polymarket_alpha_lab.papersim.sports_focus_archive import Originals
-        from polymarket_alpha_lab.papersim import store_psycopg as native
-    except ImportError:
-        return 0
-
     root = environ.get("PAL_PREDICTION_STUDY_ROOT")
     if not root:
         if not environ.get("PAL_PG_DATABASE") or not environ.get("PAL_PG_ROLE"):
@@ -340,11 +334,18 @@ def _verify_nba_totals(pending, clock, deadline):
     if not root.is_absolute() or not (root / ".local/postgres/instance.json").is_file():
         return 0
     try:
+        from polymarket_alpha_lab.papersim.sports_focus_archive import Originals
+        from polymarket_alpha_lab.papersim import store_psycopg as native
+
+        driver_error = native.driver_error_type()
+    except ImportError:
+        return 0
+    try:
         with closing(native.connect_managed(root)) as study, study.transaction():
             study.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
             study.execute("SET LOCAL statement_timeout='2s'")
             verified = _retained_nba_total_proofs(Originals(study), pending, clock, deadline)
-    except (native.driver_error_type(), native.PapersimStoreError, ImportError, OSError, ValueError, TypeError, KeyError):
+    except (driver_error, native.PapersimStoreError, ImportError, OSError, ValueError, TypeError, KeyError):
         return 0
     for document, proof in verified:
         document.update(proof)

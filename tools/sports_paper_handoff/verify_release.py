@@ -13,7 +13,6 @@ import sys
 from tempfile import TemporaryDirectory
 import xml.etree.ElementTree as ET
 
-from tools.sports_paper_handoff.fx48.basketball_study.verify_native import restore_reference
 from tools.sports_paper_handoff.fx57_retained.restore import restore
 
 
@@ -216,6 +215,8 @@ def main(argv=None):
     arg.add_argument("--inspect-schedule", action="store_true", help="require the effective timer and worker to use the verified scripts")
     arg.add_argument("--field", action="store_true", help="also require an active timer bound to the installed candidate")
     args = arg.parse_args(argv)
+    from tools.sports_paper_handoff.fx48.basketball_study.verify_native import restore_reference
+
     skills, pg = args.skills_root.resolve(), args.pg_prefix.resolve()
     report = {"started_utc": datetime.now(UTC).isoformat(),
               "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip(),

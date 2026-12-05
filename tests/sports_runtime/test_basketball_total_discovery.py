@@ -1,3 +1,4 @@
+import sys
 from contextlib import nullcontext
 from datetime import timedelta
 from hashlib import sha256
@@ -59,10 +60,14 @@ class Archive:
         return SimpleNamespace(fetchall=lambda: [row for row in self.receipts if args[1] <= row[2] < args[2]])
 
 
+class ArchiveUnavailable(Exception):
+    pass
+
+
 @pytest.mark.parametrize("scenario", ["admitted", "single", "exact_id", "winner_only", "missing", "unbound", "general_list",
                                       "changed", "wrong_event", "game_id", "tip", "cancelled", "ended", "closed",
                                       "archived", "inactive", "duplicate", "conflicting_parent", "stale", "future", "damaged_body",
-                                      "damaged_receipt", "latest_conflict", "same_clock"])
+                                      "damaged_receipt", "latest_conflict", "same_clock", "driver_unavailable", "archive_unavailable"])
 def test_discovery_reports_only_nba_total_lines_with_matching_sealed_originals(monkeypatch, tmp_path, scenario):
     market = total(220)
     slug = market["slug"]
@@ -116,19 +121,51 @@ def test_discovery_reports_only_nba_total_lines_with_matching_sealed_originals(m
     if scenario != "unbound":
         marker.touch()
     monkeypatch.setenv("PAL_PREDICTION_STUDY_ROOT", str(tmp_path))
-    monkeypatch.setattr(store_psycopg, "connect_managed", lambda _: data)
+    if scenario == "driver_unavailable":
+        monkeypatch.setitem(sys.modules, "psycopg", None)
+    else:
+        monkeypatch.setattr(store_psycopg, "driver_error_type", lambda: ArchiveUnavailable)
+
+    def connect(_):
+        if scenario == "driver_unavailable":
+            pytest.fail("Missing native driver must be detected before opening the archive")
+        if scenario == "archive_unavailable":
+            raise ArchiveUnavailable
+        return data
+
+    fixtures = [dict(sample.FIXTURE)]
+    officials = {fixtures[0]["id"]: sample.OFFICIAL}
+    if scenario == "driver_unavailable":
+        other = sample.FIXTURE | {"id": "gamma:basketball:nba:20024158", "game_id": "20024158", "home": "Celtics",
+                                  "away": "Bulls", "home_abbr": "bos", "away_abbr": "chi", "events": [],
+                                  "base_slug": "nba-chi-bos-2026-11-22"}
+        fixtures.append(other)
+        officials[other["id"]] = sample.OFFICIAL | {"id": "401910030", "home_id": "2", "away_id": "4",
+                                                   "home_code": "BOS", "away_code": "CHI"}
+
+    def forecast(info, official, *_):
+        sample_model = sample._model(NOW)
+        values = {key: sample_model[key] for key in ("variant_names", "distributions", "expected_total", "expected_margin")}
+        return league_feed.models.model_document(info, official, sample_model["model_version"], values, NOW - timedelta(minutes=2))
+
+    monkeypatch.setattr(store_psycopg, "connect_managed", connect)
     monkeypatch.setattr(snapshots, "read_snapshot", lambda conn, key: {"content": conn.raw[key]})
     monkeypatch.setattr(league_feed, "_collect_events", lambda *args: ({}, {}, {}, {}))
-    monkeypatch.setattr(league_feed, "_identities", lambda *args: ([dict(sample.FIXTURE)], 0))
+    monkeypatch.setattr(league_feed, "_identities", lambda *args: (fixtures, 0))
     monkeypatch.setattr(league_feed, "_cache_boards", lambda *args: [])
     monkeypatch.setattr(league_feed, "_nba_games", lambda *args: [])
-    monkeypatch.setattr(league_feed, "_independent", lambda *args: sample.OFFICIAL)
-    monkeypatch.setattr(league_feed.models, "forecast", lambda *args: sample._model(NOW))
+    monkeypatch.setattr(league_feed, "_independent", lambda info, *_: officials[info["id"]])
+    monkeypatch.setattr(league_feed.models, "forecast", forecast)
     monkeypatch.setattr(basketball, "_gamma_event", lambda *args: origin)
     monkeypatch.setattr(league_feed, "_get_safe", lambda *args: pytest.fail("Unexpected live Gamma request"))
 
-    (fixture,), stats = league_feed.discover(NOW, source_cache={"research_report": report})
-    assert bool(data.reads) == (scenario not in {"unbound", "winner_only"})
+    result, stats = league_feed.discover(NOW, source_cache={"research_report": report})
+    fixture = result[0]
+    if scenario == "driver_unavailable":
+        assert stats["modeled"] == 2
+        sibling = prediction_report.basketball_predictions(result[1], as_of=NOW + timedelta(seconds=1))
+        assert sibling["probabilities"] and not sibling["models"][0]["totals"]
+    assert bool(data.reads) == (scenario not in {"unbound", "winner_only", "driver_unavailable", "archive_unavailable"})
     assert len(fixture["basketball_contracts"]) == 2
     projection = prediction_report.basketball_predictions(fixture, as_of=NOW + timedelta(seconds=1))
     assert projection["probabilities"]
