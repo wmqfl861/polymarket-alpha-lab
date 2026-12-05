@@ -1,0 +1,2885 @@
+{
+  "data_as_of": "2026-12-05",
+  "owner_request_sha256": "96834e057bb4f7bdb117168017c6f55b89873451c49ee0e3ab70e922910fa1b9",
+  "producer_original_manifest": "0a3ab9e9fe79eb8085f59fc89d5bcdbde6dc0b8e80a06798a1ccd62a39622a4d",
+  "package_bytes": 1448591,
+  "center": {
+    "audience": "shared",
+    "batch_id": 76,
+    "byte_count": 1448591,
+    "center_member_checks": true,
+    "dataset_id": "peer-openligadb-eleven-calendar",
+    "file_count": 11,
+    "first_publication_original_bytes_staged": 1448591,
+    "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+    "ordinary_readers": [
+      "alpha",
+      "shared"
+    ],
+    "pinned_members": [
+      {
+        "bytes": 12900,
+        "path": "versions/3a4cb799d15ae48bece8bfc241356d20d029a147338096dae60169e5a3095c29/getavailableleagues/2026.json",
+        "publisher_received_at": "2026-12-05T12:48:37.138852Z",
+        "receipt_id": "pm861-http-observation-v1:cf8b828b12b9f83a7d130e8112e39bd52940f01c228d4c625529092497c0d5d5",
+        "sha256": "3a4cb799d15ae48bece8bfc241356d20d029a147338096dae60169e5a3095c29",
+        "source_published_at": null,
+        "supersedes_receipt_id": null
+      },
+      {
+        "bytes": 1523,
+        "path": "receipts/catalog-2026/5b32cc673548a677575a084887d00e7693931e943d5c5460ceb81f1457118648.json",
+        "publisher_received_at": null,
+        "receipt_id": "exchange-item/v1/5d903726f6f5c08fda349a940a17a72edd2f38853c3669299a0a967087f23dea",
+        "sha256": "5b32cc673548a677575a084887d00e7693931e943d5c5460ceb81f1457118648",
+        "source_published_at": null,
+        "supersedes_receipt_id": null
+      },
+      {
+        "bytes": 378906,
+        "path": "versions/575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5/getmatchdata/bl1/2026.json",
+        "publisher_received_at": "2026-12-03T13:27:25.361009Z",
+        "receipt_id": "1e4003e9f676d91f84f00002d0de40707262508b06c8382d35b628218efc721e",
+        "sha256": "575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5",
+        "source_published_at": null,
+        "supersedes_receipt_id": null
+      },
+      {
+        "bytes": 306,
+        "path": "receipts/bun-20261203/0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de.json",
+        "publisher_received_at": null,
+        "receipt_id": "exchange-item/v1/f3f766e29a7a5ad8b1cd9d5ca5a21776e02460f5052d0b3df7ddcda284dfe63e",
+        "sha256": "0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de",
+        "source_published_at": null,
+        "supersedes_receipt_id": null
+      },
+      {
+        "bytes": 379523,
+        "path": "versions/20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0/getmatchdata/bl1/2026.json",
+        "publisher_received_at": "2026-12-05T12:50:20.939526Z",
+        "receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+        "sha256": "20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0",
+        "source_published_at": null,
+        "supersedes_receipt_id": "1e4003e9f676d91f84f00002d0de40707262508b06c8382d35b628218efc721e"
+      },
+      {
+        "bytes": 1520,
+        "path": "receipts/season-bun/ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d.json",
+        "publisher_received_at": null,
+        "receipt_id": "exchange-item/v1/f9e35deb3b093970dbf3ef953e2f6df93246f4e99dc583c421a21aec09220051",
+        "sha256": "ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d",
+        "source_published_at": null,
+        "supersedes_receipt_id": null
+      },
+      {
+        "bytes": 292202,
+        "path": "versions/329f8ad7016fbdc38ebd3f8805de69048266f3c33a3d36dc50cc538b22eb1b6d/getmatchdata/ere/2026.json",
+        "publisher_received_at": "2026-12-03T13:27:24.256166Z",
+        "receipt_id": "83fe025cdf4bc2908c94822b3e69067132385bd88625d9819a8bd4a931afec51",
+        "sha256": "329f8ad7016fbdc38ebd3f8805de69048266f3c33a3d36dc50cc538b22eb1b6d",
+        "source_published_at": null,
+        "supersedes_receipt_id": null
+      },
+      {
+        "bytes": 306,
+        "path": "receipts/ere-20261203/be0e58985c34f0d8296cf57144b7d70bd6798be7cc7c3ca834be9a0ccfc1d351.json",
+        "publisher_received_at": null,
+        "receipt_id": "exchange-item/v1/09b7d90374319d691e3fb4a139ab754d7b7c537d24135c80ea340a38b487f98e",
+        "sha256": "be0e58985c34f0d8296cf57144b7d70bd6798be7cc7c3ca834be9a0ccfc1d351",
+        "source_published_at": null,
+        "supersedes_receipt_id": null
+      },
+      {
+        "bytes": 353124,
+        "path": "versions/4802adf25979cc2134958d04b8c27a3abf7cc0a46610adad8af4fc2dc028aa6a/getmatchdata/ere/2026.json",
+        "publisher_received_at": "2026-12-05T12:51:20.740725Z",
+        "receipt_id": "pm861-http-observation-v1:c07ad939255f553693aae5bc71d2f3e5a3306250e9b8866f4dc7c3f5eb3126ae",
+        "sha256": "4802adf25979cc2134958d04b8c27a3abf7cc0a46610adad8af4fc2dc028aa6a",
+        "source_published_at": null,
+        "supersedes_receipt_id": "83fe025cdf4bc2908c94822b3e69067132385bd88625d9819a8bd4a931afec51"
+      },
+      {
+        "bytes": 1520,
+        "path": "receipts/season-ere/bb19058bbd9e6b03ba9e4b669def7643e8506084780275bf72b1ab48afd324b1.json",
+        "publisher_received_at": null,
+        "receipt_id": "exchange-item/v1/76fe0a91b91968cb0c30211fe86149c0882a6dec2f4ee4bb7f07976f7a986f70",
+        "sha256": "bb19058bbd9e6b03ba9e4b669def7643e8506084780275bf72b1ab48afd324b1",
+        "source_published_at": null,
+        "supersedes_receipt_id": null
+      },
+      {
+        "bytes": 26761,
+        "path": "indexes/2026/openligadb-eleven-pregame.json",
+        "publisher_received_at": null,
+        "receipt_id": "exchange-item/v1/3597c97d91e11ad3359b74fee58e0a5b7a2993dfe97ad7ef27e5518cf8379369",
+        "sha256": "259be40a000c0af1ab33d4f21cfa39c66e9e61e5933fb0bded5e9c9b45f1a013",
+        "source_published_at": null,
+        "supersedes_receipt_id": null
+      }
+    ],
+    "producer_manifest_sha256": "0a3ab9e9fe79eb8085f59fc89d5bcdbde6dc0b8e80a06798a1ccd62a39622a4d",
+    "published_at": "2026-12-05T21:04:33.458615+08:00",
+    "publisher": "polymarket861",
+    "version": "delta-20261205-b8b90b3d0918"
+  },
+  "ordinary_readers_completed_utc": "2026-12-05T13:04:53.400168+00:00",
+  "producer_ordinary_readback": {
+    "verified_utc": "2026-12-05T13:12:28.156164Z",
+    "differing_members": 0,
+    "differing_bytes": 0,
+    "receipt_sha256": "4d6a954151af15f0cecb616ffc2c3b6a741727daf21bc3feff9b27e9915cc93f"
+  },
+  "openligadb_directory": {
+    "basis": "producer_direct_http_capture",
+    "body": {
+      "bytes": 12900,
+      "path": "versions/3a4cb799d15ae48bece8bfc241356d20d029a147338096dae60169e5a3095c29/getavailableleagues/2026.json",
+      "sha256": "3a4cb799d15ae48bece8bfc241356d20d029a147338096dae60169e5a3095c29"
+    },
+    "headers_received_at": "2026-12-05T12:48:37.138536Z",
+    "http_status": 200,
+    "publisher_receipt_id": "pm861-http-observation-v1:cf8b828b12b9f83a7d130e8112e39bd52940f01c228d4c625529092497c0d5d5",
+    "publisher_received_at": "2026-12-05T12:48:37.138852Z",
+    "receipt_record": {
+      "bytes": 1523,
+      "path": "receipts/catalog-2026/5b32cc673548a677575a084887d00e7693931e943d5c5460ceb81f1457118648.json",
+      "sha256": "5b32cc673548a677575a084887d00e7693931e943d5c5460ceb81f1457118648"
+    },
+    "request_started_at": "2026-12-05T12:48:36.250938Z",
+    "source_published_at": null,
+    "source_url": "https://api.openligadb.de/getavailableleagues/2026",
+    "supersedes_receipt_id": null
+  },
+  "league_matrix_in_0613_utc_fixed_window": {
+    "bel": {
+      "directory_id": null,
+      "directory_query_year": 2026,
+      "matchdata_gets_this_run": 0,
+      "name": "比甲",
+      "registered_market_targets": 0,
+      "season": "2026/27",
+      "status": "no_unambiguous_matching_competition_in_returned_official_directory",
+      "verified_target_fixtures": 0
+    },
+    "bun": {
+      "directory_id": 4937,
+      "directory_query_year": 2026,
+      "matchdata_gets_this_run": 1,
+      "name": "德甲",
+      "registered_market_targets": 6,
+      "season": "2026/27",
+      "status": "eligible_pregame_calendar_rows",
+      "verified_target_fixtures": 6
+    },
+    "elc": {
+      "directory_id": null,
+      "directory_query_year": 2026,
+      "matchdata_gets_this_run": 0,
+      "name": "英冠",
+      "registered_market_targets": 10,
+      "season": "2026/27",
+      "status": "no_unambiguous_matching_competition_in_returned_official_directory",
+      "verified_target_fixtures": 0
+    },
+    "ere": {
+      "directory_id": 6027,
+      "directory_query_year": 2026,
+      "matchdata_gets_this_run": 1,
+      "name": "荷甲",
+      "registered_market_targets": 4,
+      "season": "2026/27",
+      "status": "eligible_pregame_calendar_rows",
+      "verified_target_fixtures": 4
+    },
+    "fl1": {
+      "directory_id": null,
+      "directory_query_year": 2026,
+      "matchdata_gets_this_run": 0,
+      "name": "法甲",
+      "registered_market_targets": 5,
+      "season": "2026/27",
+      "status": "no_unambiguous_matching_competition_in_returned_official_directory",
+      "verified_target_fixtures": 0
+    },
+    "lal": {
+      "directory_id": null,
+      "directory_query_year": 2026,
+      "matchdata_gets_this_run": 0,
+      "name": "西甲",
+      "registered_market_targets": 4,
+      "season": "2026/27",
+      "status": "no_unambiguous_matching_competition_in_returned_official_directory",
+      "verified_target_fixtures": 0
+    },
+    "nor": {
+      "directory_id": null,
+      "directory_query_year": 2026,
+      "matchdata_gets_this_run": 0,
+      "name": "挪超",
+      "registered_market_targets": 0,
+      "season": "2026",
+      "status": "no_unambiguous_matching_competition_in_returned_official_directory",
+      "verified_target_fixtures": 0
+    },
+    "por": {
+      "directory_id": null,
+      "directory_query_year": 2026,
+      "matchdata_gets_this_run": 0,
+      "name": "葡超",
+      "registered_market_targets": 0,
+      "season": "2026/27",
+      "status": "no_unambiguous_matching_competition_in_returned_official_directory",
+      "verified_target_fixtures": 0
+    },
+    "sco": {
+      "directory_id": null,
+      "directory_query_year": 2026,
+      "matchdata_gets_this_run": 0,
+      "name": "苏超",
+      "registered_market_targets": 0,
+      "season": "2026/27",
+      "status": "no_unambiguous_matching_competition_in_returned_official_directory",
+      "verified_target_fixtures": 0
+    },
+    "sea": {
+      "directory_id": null,
+      "directory_query_year": 2026,
+      "matchdata_gets_this_run": 0,
+      "name": "意甲",
+      "registered_market_targets": 3,
+      "season": "2026/27",
+      "status": "no_unambiguous_matching_competition_in_returned_official_directory",
+      "verified_target_fixtures": 0
+    },
+    "tur": {
+      "directory_id": null,
+      "directory_query_year": 2026,
+      "matchdata_gets_this_run": 0,
+      "name": "土超",
+      "registered_market_targets": 0,
+      "season": "2026/27",
+      "status": "no_unambiguous_matching_competition_in_returned_official_directory",
+      "verified_target_fixtures": 0
+    }
+  },
+  "new_requests": 3,
+  "source_refusals": 0,
+  "retries": 0,
+  "center_time_fixed_market_window": {
+    "cutoff": "2026-12-05T13:04:33.458615Z",
+    "fixtures": [
+      {
+        "age_seconds": 852.519089,
+        "away": "Borussia Mönchengladbach",
+        "clock": "exact",
+        "home": "Bayer 04 Leverkusen",
+        "identity": "same_home_away",
+        "kickoff_utc": "2026-12-05T14:30:00+00:00",
+        "league": "bun",
+        "previous_receipt": {
+          "batch_id": 76,
+          "bytes": 378906,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_receipt_path": "receipts/bun-20261203/0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de.json",
+          "http_receipt_sha256": "0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de",
+          "http_received_at": "2026-12-03T13:27:25.361009+00:00",
+          "http_requested_at": "2026-12-03T13:27:21.957550+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-03T13:27:25.361009Z",
+          "receipt_id": "1e4003e9f676d91f84f00002d0de40707262508b06c8382d35b628218efc721e",
+          "sha256": "575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "reasons": [],
+        "receipt": {
+          "batch_id": 76,
+          "bytes": 379523,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_event_receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "http_headers_received_at": "2026-12-05T12:50:19.739421+00:00",
+          "http_receipt_path": "receipts/season-bun/ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d.json",
+          "http_receipt_sha256": "ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d",
+          "http_received_at": "2026-12-05T12:50:20.939526+00:00",
+          "http_requested_at": "2026-12-05T12:50:19.151132+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-05T12:50:20.939526Z",
+          "receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "sha256": "20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_license": "ODbL-1.0",
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "registered_fixture": "gamma:bun:90118401",
+        "reschedule": "unchanged",
+        "round": 12,
+        "state": "fresh",
+        "unplayed": true
+      },
+      {
+        "age_seconds": 852.519089,
+        "away": "TSG 1899 Hoffenheim",
+        "clock": "exact",
+        "home": "SC Freiburg",
+        "identity": "same_home_away",
+        "kickoff_utc": "2026-12-05T14:30:00+00:00",
+        "league": "bun",
+        "previous_receipt": {
+          "batch_id": 76,
+          "bytes": 378906,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_receipt_path": "receipts/bun-20261203/0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de.json",
+          "http_receipt_sha256": "0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de",
+          "http_received_at": "2026-12-03T13:27:25.361009+00:00",
+          "http_requested_at": "2026-12-03T13:27:21.957550+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-03T13:27:25.361009Z",
+          "receipt_id": "1e4003e9f676d91f84f00002d0de40707262508b06c8382d35b628218efc721e",
+          "sha256": "575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "reasons": [],
+        "receipt": {
+          "batch_id": 76,
+          "bytes": 379523,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_event_receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "http_headers_received_at": "2026-12-05T12:50:19.739421+00:00",
+          "http_receipt_path": "receipts/season-bun/ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d.json",
+          "http_receipt_sha256": "ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d",
+          "http_received_at": "2026-12-05T12:50:20.939526+00:00",
+          "http_requested_at": "2026-12-05T12:50:19.151132+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-05T12:50:20.939526Z",
+          "receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "sha256": "20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_license": "ODbL-1.0",
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "registered_fixture": "gamma:bun:90118402",
+        "reschedule": "unchanged",
+        "round": 12,
+        "state": "fresh",
+        "unplayed": true
+      },
+      {
+        "age_seconds": 852.519089,
+        "away": "1. FC Köln",
+        "clock": "exact",
+        "home": "FC Augsburg",
+        "identity": "same_home_away",
+        "kickoff_utc": "2026-12-05T14:30:00+00:00",
+        "league": "bun",
+        "previous_receipt": {
+          "batch_id": 76,
+          "bytes": 378906,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_receipt_path": "receipts/bun-20261203/0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de.json",
+          "http_receipt_sha256": "0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de",
+          "http_received_at": "2026-12-03T13:27:25.361009+00:00",
+          "http_requested_at": "2026-12-03T13:27:21.957550+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-03T13:27:25.361009Z",
+          "receipt_id": "1e4003e9f676d91f84f00002d0de40707262508b06c8382d35b628218efc721e",
+          "sha256": "575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "reasons": [],
+        "receipt": {
+          "batch_id": 76,
+          "bytes": 379523,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_event_receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "http_headers_received_at": "2026-12-05T12:50:19.739421+00:00",
+          "http_receipt_path": "receipts/season-bun/ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d.json",
+          "http_receipt_sha256": "ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d",
+          "http_received_at": "2026-12-05T12:50:20.939526+00:00",
+          "http_requested_at": "2026-12-05T12:50:19.151132+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-05T12:50:20.939526Z",
+          "receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "sha256": "20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_license": "ODbL-1.0",
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "registered_fixture": "gamma:bun:90118403",
+        "reschedule": "unchanged",
+        "round": 12,
+        "state": "fresh",
+        "unplayed": true
+      },
+      {
+        "age_seconds": 852.519089,
+        "away": "Hamburger SV",
+        "clock": "exact",
+        "home": "1. FC Union Berlin",
+        "identity": "same_home_away",
+        "kickoff_utc": "2026-12-05T14:30:00+00:00",
+        "league": "bun",
+        "previous_receipt": {
+          "batch_id": 76,
+          "bytes": 378906,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_receipt_path": "receipts/bun-20261203/0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de.json",
+          "http_receipt_sha256": "0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de",
+          "http_received_at": "2026-12-03T13:27:25.361009+00:00",
+          "http_requested_at": "2026-12-03T13:27:21.957550+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-03T13:27:25.361009Z",
+          "receipt_id": "1e4003e9f676d91f84f00002d0de40707262508b06c8382d35b628218efc721e",
+          "sha256": "575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "reasons": [],
+        "receipt": {
+          "batch_id": 76,
+          "bytes": 379523,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_event_receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "http_headers_received_at": "2026-12-05T12:50:19.739421+00:00",
+          "http_receipt_path": "receipts/season-bun/ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d.json",
+          "http_receipt_sha256": "ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d",
+          "http_received_at": "2026-12-05T12:50:20.939526+00:00",
+          "http_requested_at": "2026-12-05T12:50:19.151132+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-05T12:50:20.939526Z",
+          "receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "sha256": "20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_license": "ODbL-1.0",
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "registered_fixture": "gamma:bun:90118404",
+        "reschedule": "unchanged",
+        "round": 12,
+        "state": "fresh",
+        "unplayed": true
+      },
+      {
+        "age_seconds": 852.519089,
+        "away": "1. FSV Mainz 05",
+        "clock": "exact",
+        "home": "RB Leipzig",
+        "identity": "same_home_away",
+        "kickoff_utc": "2026-12-05T14:30:00+00:00",
+        "league": "bun",
+        "previous_receipt": {
+          "batch_id": 76,
+          "bytes": 378906,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_receipt_path": "receipts/bun-20261203/0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de.json",
+          "http_receipt_sha256": "0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de",
+          "http_received_at": "2026-12-03T13:27:25.361009+00:00",
+          "http_requested_at": "2026-12-03T13:27:21.957550+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-03T13:27:25.361009Z",
+          "receipt_id": "1e4003e9f676d91f84f00002d0de40707262508b06c8382d35b628218efc721e",
+          "sha256": "575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "reasons": [],
+        "receipt": {
+          "batch_id": 76,
+          "bytes": 379523,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_event_receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "http_headers_received_at": "2026-12-05T12:50:19.739421+00:00",
+          "http_receipt_path": "receipts/season-bun/ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d.json",
+          "http_receipt_sha256": "ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d",
+          "http_received_at": "2026-12-05T12:50:20.939526+00:00",
+          "http_requested_at": "2026-12-05T12:50:19.151132+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-05T12:50:20.939526Z",
+          "receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "sha256": "20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_license": "ODbL-1.0",
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "registered_fixture": "gamma:bun:90118405",
+        "reschedule": "unchanged",
+        "round": 12,
+        "state": "fresh",
+        "unplayed": true
+      },
+      {
+        "age_seconds": 792.71789,
+        "away": "Feyenoord Rotterdam",
+        "clock": "exact",
+        "home": "Willem II Tilburg",
+        "identity": "same_home_away",
+        "kickoff_utc": "2026-12-05T15:30:00+00:00",
+        "league": "ere",
+        "previous_receipt": {
+          "batch_id": 76,
+          "bytes": 292202,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_receipt_path": "receipts/ere-20261203/be0e58985c34f0d8296cf57144b7d70bd6798be7cc7c3ca834be9a0ccfc1d351.json",
+          "http_receipt_sha256": "be0e58985c34f0d8296cf57144b7d70bd6798be7cc7c3ca834be9a0ccfc1d351",
+          "http_received_at": "2026-12-03T13:27:24.256166+00:00",
+          "http_requested_at": "2026-12-03T13:27:21.959235+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/329f8ad7016fbdc38ebd3f8805de69048266f3c33a3d36dc50cc538b22eb1b6d/getmatchdata/ere/2026.json",
+          "publisher_received_at": "2026-12-03T13:27:24.256166Z",
+          "receipt_id": "83fe025cdf4bc2908c94822b3e69067132385bd88625d9819a8bd4a931afec51",
+          "sha256": "329f8ad7016fbdc38ebd3f8805de69048266f3c33a3d36dc50cc538b22eb1b6d",
+          "source_competition": {
+            "league": "ere",
+            "league_id": 6027,
+            "season": 2026,
+            "shortcut": "ERE"
+          },
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "reasons": [],
+        "receipt": {
+          "batch_id": 76,
+          "bytes": 353124,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_event_receipt_id": "pm861-http-observation-v1:c07ad939255f553693aae5bc71d2f3e5a3306250e9b8866f4dc7c3f5eb3126ae",
+          "http_headers_received_at": "2026-12-05T12:51:19.738410+00:00",
+          "http_receipt_path": "receipts/season-ere/bb19058bbd9e6b03ba9e4b669def7643e8506084780275bf72b1ab48afd324b1.json",
+          "http_receipt_sha256": "bb19058bbd9e6b03ba9e4b669def7643e8506084780275bf72b1ab48afd324b1",
+          "http_received_at": "2026-12-05T12:51:20.740725+00:00",
+          "http_requested_at": "2026-12-05T12:51:18.938956+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/4802adf25979cc2134958d04b8c27a3abf7cc0a46610adad8af4fc2dc028aa6a/getmatchdata/ere/2026.json",
+          "publisher_received_at": "2026-12-05T12:51:20.740725Z",
+          "receipt_id": "pm861-http-observation-v1:c07ad939255f553693aae5bc71d2f3e5a3306250e9b8866f4dc7c3f5eb3126ae",
+          "sha256": "4802adf25979cc2134958d04b8c27a3abf7cc0a46610adad8af4fc2dc028aa6a",
+          "source_competition": {
+            "league": "ere",
+            "league_id": 6027,
+            "season": 2026,
+            "shortcut": "ERE"
+          },
+          "source_license": "ODbL-1.0",
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "registered_fixture": "gamma:ere:90111660",
+        "reschedule": "unchanged",
+        "round": 15,
+        "state": "fresh",
+        "unplayed": true
+      },
+      {
+        "age_seconds": 852.519089,
+        "away": "SV Werder Bremen",
+        "clock": "exact",
+        "home": "Eintracht Frankfurt",
+        "identity": "same_home_away",
+        "kickoff_utc": "2026-12-05T17:30:00+00:00",
+        "league": "bun",
+        "previous_receipt": {
+          "batch_id": 76,
+          "bytes": 378906,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_receipt_path": "receipts/bun-20261203/0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de.json",
+          "http_receipt_sha256": "0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de",
+          "http_received_at": "2026-12-03T13:27:25.361009+00:00",
+          "http_requested_at": "2026-12-03T13:27:21.957550+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-03T13:27:25.361009Z",
+          "receipt_id": "1e4003e9f676d91f84f00002d0de40707262508b06c8382d35b628218efc721e",
+          "sha256": "575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "reasons": [],
+        "receipt": {
+          "batch_id": 76,
+          "bytes": 379523,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_event_receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "http_headers_received_at": "2026-12-05T12:50:19.739421+00:00",
+          "http_receipt_path": "receipts/season-bun/ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d.json",
+          "http_receipt_sha256": "ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d",
+          "http_received_at": "2026-12-05T12:50:20.939526+00:00",
+          "http_requested_at": "2026-12-05T12:50:19.151132+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-05T12:50:20.939526Z",
+          "receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "sha256": "20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_license": "ODbL-1.0",
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "registered_fixture": "gamma:bun:90118398",
+        "reschedule": "unchanged",
+        "round": 12,
+        "state": "fresh",
+        "unplayed": true
+      },
+      {
+        "age_seconds": 792.71789,
+        "away": "NEC",
+        "clock": "exact",
+        "home": "Sparta Rotterdam",
+        "identity": "same_home_away",
+        "kickoff_utc": "2026-12-05T17:45:00+00:00",
+        "league": "ere",
+        "previous_receipt": {
+          "batch_id": 76,
+          "bytes": 292202,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_receipt_path": "receipts/ere-20261203/be0e58985c34f0d8296cf57144b7d70bd6798be7cc7c3ca834be9a0ccfc1d351.json",
+          "http_receipt_sha256": "be0e58985c34f0d8296cf57144b7d70bd6798be7cc7c3ca834be9a0ccfc1d351",
+          "http_received_at": "2026-12-03T13:27:24.256166+00:00",
+          "http_requested_at": "2026-12-03T13:27:21.959235+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/329f8ad7016fbdc38ebd3f8805de69048266f3c33a3d36dc50cc538b22eb1b6d/getmatchdata/ere/2026.json",
+          "publisher_received_at": "2026-12-03T13:27:24.256166Z",
+          "receipt_id": "83fe025cdf4bc2908c94822b3e69067132385bd88625d9819a8bd4a931afec51",
+          "sha256": "329f8ad7016fbdc38ebd3f8805de69048266f3c33a3d36dc50cc538b22eb1b6d",
+          "source_competition": {
+            "league": "ere",
+            "league_id": 6027,
+            "season": 2026,
+            "shortcut": "ERE"
+          },
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "reasons": [],
+        "receipt": {
+          "batch_id": 76,
+          "bytes": 353124,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_event_receipt_id": "pm861-http-observation-v1:c07ad939255f553693aae5bc71d2f3e5a3306250e9b8866f4dc7c3f5eb3126ae",
+          "http_headers_received_at": "2026-12-05T12:51:19.738410+00:00",
+          "http_receipt_path": "receipts/season-ere/bb19058bbd9e6b03ba9e4b669def7643e8506084780275bf72b1ab48afd324b1.json",
+          "http_receipt_sha256": "bb19058bbd9e6b03ba9e4b669def7643e8506084780275bf72b1ab48afd324b1",
+          "http_received_at": "2026-12-05T12:51:20.740725+00:00",
+          "http_requested_at": "2026-12-05T12:51:18.938956+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/4802adf25979cc2134958d04b8c27a3abf7cc0a46610adad8af4fc2dc028aa6a/getmatchdata/ere/2026.json",
+          "publisher_received_at": "2026-12-05T12:51:20.740725Z",
+          "receipt_id": "pm861-http-observation-v1:c07ad939255f553693aae5bc71d2f3e5a3306250e9b8866f4dc7c3f5eb3126ae",
+          "sha256": "4802adf25979cc2134958d04b8c27a3abf7cc0a46610adad8af4fc2dc028aa6a",
+          "source_competition": {
+            "league": "ere",
+            "league_id": 6027,
+            "season": 2026,
+            "shortcut": "ERE"
+          },
+          "source_license": "ODbL-1.0",
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "registered_fixture": "gamma:ere:90111661",
+        "reschedule": "unchanged",
+        "round": 15,
+        "state": "fresh",
+        "unplayed": true
+      },
+      {
+        "age_seconds": 792.71789,
+        "away": "PSV",
+        "clock": "exact",
+        "home": "AZ",
+        "identity": "same_home_away",
+        "kickoff_utc": "2026-12-05T19:00:00+00:00",
+        "league": "ere",
+        "previous_receipt": {
+          "batch_id": 76,
+          "bytes": 292202,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_receipt_path": "receipts/ere-20261203/be0e58985c34f0d8296cf57144b7d70bd6798be7cc7c3ca834be9a0ccfc1d351.json",
+          "http_receipt_sha256": "be0e58985c34f0d8296cf57144b7d70bd6798be7cc7c3ca834be9a0ccfc1d351",
+          "http_received_at": "2026-12-03T13:27:24.256166+00:00",
+          "http_requested_at": "2026-12-03T13:27:21.959235+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/329f8ad7016fbdc38ebd3f8805de69048266f3c33a3d36dc50cc538b22eb1b6d/getmatchdata/ere/2026.json",
+          "publisher_received_at": "2026-12-03T13:27:24.256166Z",
+          "receipt_id": "83fe025cdf4bc2908c94822b3e69067132385bd88625d9819a8bd4a931afec51",
+          "sha256": "329f8ad7016fbdc38ebd3f8805de69048266f3c33a3d36dc50cc538b22eb1b6d",
+          "source_competition": {
+            "league": "ere",
+            "league_id": 6027,
+            "season": 2026,
+            "shortcut": "ERE"
+          },
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "reasons": [],
+        "receipt": {
+          "batch_id": 76,
+          "bytes": 353124,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_event_receipt_id": "pm861-http-observation-v1:c07ad939255f553693aae5bc71d2f3e5a3306250e9b8866f4dc7c3f5eb3126ae",
+          "http_headers_received_at": "2026-12-05T12:51:19.738410+00:00",
+          "http_receipt_path": "receipts/season-ere/bb19058bbd9e6b03ba9e4b669def7643e8506084780275bf72b1ab48afd324b1.json",
+          "http_receipt_sha256": "bb19058bbd9e6b03ba9e4b669def7643e8506084780275bf72b1ab48afd324b1",
+          "http_received_at": "2026-12-05T12:51:20.740725+00:00",
+          "http_requested_at": "2026-12-05T12:51:18.938956+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/4802adf25979cc2134958d04b8c27a3abf7cc0a46610adad8af4fc2dc028aa6a/getmatchdata/ere/2026.json",
+          "publisher_received_at": "2026-12-05T12:51:20.740725Z",
+          "receipt_id": "pm861-http-observation-v1:c07ad939255f553693aae5bc71d2f3e5a3306250e9b8866f4dc7c3f5eb3126ae",
+          "sha256": "4802adf25979cc2134958d04b8c27a3abf7cc0a46610adad8af4fc2dc028aa6a",
+          "source_competition": {
+            "league": "ere",
+            "league_id": 6027,
+            "season": 2026,
+            "shortcut": "ERE"
+          },
+          "source_license": "ODbL-1.0",
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "registered_fixture": "gamma:ere:90111657",
+        "reschedule": "unchanged",
+        "round": 15,
+        "state": "fresh",
+        "unplayed": true
+      },
+      {
+        "age_seconds": 792.71789,
+        "away": "PEC Zwolle",
+        "clock": "exact",
+        "home": "Fortuna Sittard",
+        "identity": "same_home_away",
+        "kickoff_utc": "2026-12-05T20:00:00+00:00",
+        "league": "ere",
+        "previous_receipt": {
+          "batch_id": 76,
+          "bytes": 292202,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_receipt_path": "receipts/ere-20261203/be0e58985c34f0d8296cf57144b7d70bd6798be7cc7c3ca834be9a0ccfc1d351.json",
+          "http_receipt_sha256": "be0e58985c34f0d8296cf57144b7d70bd6798be7cc7c3ca834be9a0ccfc1d351",
+          "http_received_at": "2026-12-03T13:27:24.256166+00:00",
+          "http_requested_at": "2026-12-03T13:27:21.959235+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/329f8ad7016fbdc38ebd3f8805de69048266f3c33a3d36dc50cc538b22eb1b6d/getmatchdata/ere/2026.json",
+          "publisher_received_at": "2026-12-03T13:27:24.256166Z",
+          "receipt_id": "83fe025cdf4bc2908c94822b3e69067132385bd88625d9819a8bd4a931afec51",
+          "sha256": "329f8ad7016fbdc38ebd3f8805de69048266f3c33a3d36dc50cc538b22eb1b6d",
+          "source_competition": {
+            "league": "ere",
+            "league_id": 6027,
+            "season": 2026,
+            "shortcut": "ERE"
+          },
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "reasons": [],
+        "receipt": {
+          "batch_id": 76,
+          "bytes": 353124,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_event_receipt_id": "pm861-http-observation-v1:c07ad939255f553693aae5bc71d2f3e5a3306250e9b8866f4dc7c3f5eb3126ae",
+          "http_headers_received_at": "2026-12-05T12:51:19.738410+00:00",
+          "http_receipt_path": "receipts/season-ere/bb19058bbd9e6b03ba9e4b669def7643e8506084780275bf72b1ab48afd324b1.json",
+          "http_receipt_sha256": "bb19058bbd9e6b03ba9e4b669def7643e8506084780275bf72b1ab48afd324b1",
+          "http_received_at": "2026-12-05T12:51:20.740725+00:00",
+          "http_requested_at": "2026-12-05T12:51:18.938956+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/4802adf25979cc2134958d04b8c27a3abf7cc0a46610adad8af4fc2dc028aa6a/getmatchdata/ere/2026.json",
+          "publisher_received_at": "2026-12-05T12:51:20.740725Z",
+          "receipt_id": "pm861-http-observation-v1:c07ad939255f553693aae5bc71d2f3e5a3306250e9b8866f4dc7c3f5eb3126ae",
+          "sha256": "4802adf25979cc2134958d04b8c27a3abf7cc0a46610adad8af4fc2dc028aa6a",
+          "source_competition": {
+            "league": "ere",
+            "league_id": 6027,
+            "season": 2026,
+            "shortcut": "ERE"
+          },
+          "source_license": "ODbL-1.0",
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "registered_fixture": "gamma:ere:90111662",
+        "reschedule": "unchanged",
+        "round": 15,
+        "state": "fresh",
+        "unplayed": true
+      }
+    ],
+    "market_sha256": "611a4d863ebfb6b539da877294b817c6e4d430053a40ffd7279be3349d0bc567",
+    "pins": [
+      "peer-openligadb-eleven-calendar",
+      "delta-20261205-b8b90b3d0918",
+      "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91"
+    ],
+    "public_batch_id": 76
+  },
+  "field_roster_in_later_window": {
+    "as_of": "2026-12-05T13:13:21.539338+00:00",
+    "field_report_entries": 438,
+    "fixtures": [
+      {
+        "age_seconds": 1380.599812,
+        "away": "Borussia Mönchengladbach",
+        "clock": "exact",
+        "home": "Bayer 04 Leverkusen",
+        "identity": "same_home_away",
+        "kickoff_utc": "2026-12-05T14:30:00+00:00",
+        "league": "bun",
+        "previous_receipt": {
+          "batch_id": 76,
+          "bytes": 378906,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_receipt_path": "receipts/bun-20261203/0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de.json",
+          "http_receipt_sha256": "0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de",
+          "http_received_at": "2026-12-03T13:27:25.361009+00:00",
+          "http_requested_at": "2026-12-03T13:27:21.957550+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-03T13:27:25.361009Z",
+          "receipt_id": "1e4003e9f676d91f84f00002d0de40707262508b06c8382d35b628218efc721e",
+          "sha256": "575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "reasons": [],
+        "receipt": {
+          "batch_id": 76,
+          "bytes": 379523,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_event_receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "http_headers_received_at": "2026-12-05T12:50:19.739421+00:00",
+          "http_receipt_path": "receipts/season-bun/ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d.json",
+          "http_receipt_sha256": "ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d",
+          "http_received_at": "2026-12-05T12:50:20.939526+00:00",
+          "http_requested_at": "2026-12-05T12:50:19.151132+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-05T12:50:20.939526Z",
+          "receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "sha256": "20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_license": "ODbL-1.0",
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "registered_fixture": "gamma:bun:90118401",
+        "reschedule": "unchanged",
+        "round": 12,
+        "state": "fresh",
+        "unplayed": true
+      },
+      {
+        "age_seconds": 1380.599812,
+        "away": "TSG 1899 Hoffenheim",
+        "clock": "exact",
+        "home": "SC Freiburg",
+        "identity": "same_home_away",
+        "kickoff_utc": "2026-12-05T14:30:00+00:00",
+        "league": "bun",
+        "previous_receipt": {
+          "batch_id": 76,
+          "bytes": 378906,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_receipt_path": "receipts/bun-20261203/0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de.json",
+          "http_receipt_sha256": "0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de",
+          "http_received_at": "2026-12-03T13:27:25.361009+00:00",
+          "http_requested_at": "2026-12-03T13:27:21.957550+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-03T13:27:25.361009Z",
+          "receipt_id": "1e4003e9f676d91f84f00002d0de40707262508b06c8382d35b628218efc721e",
+          "sha256": "575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "reasons": [],
+        "receipt": {
+          "batch_id": 76,
+          "bytes": 379523,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_event_receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "http_headers_received_at": "2026-12-05T12:50:19.739421+00:00",
+          "http_receipt_path": "receipts/season-bun/ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d.json",
+          "http_receipt_sha256": "ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d",
+          "http_received_at": "2026-12-05T12:50:20.939526+00:00",
+          "http_requested_at": "2026-12-05T12:50:19.151132+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-05T12:50:20.939526Z",
+          "receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "sha256": "20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_license": "ODbL-1.0",
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "registered_fixture": "gamma:bun:90118402",
+        "reschedule": "unchanged",
+        "round": 12,
+        "state": "fresh",
+        "unplayed": true
+      },
+      {
+        "age_seconds": 1380.599812,
+        "away": "1. FC Köln",
+        "clock": "exact",
+        "home": "FC Augsburg",
+        "identity": "same_home_away",
+        "kickoff_utc": "2026-12-05T14:30:00+00:00",
+        "league": "bun",
+        "previous_receipt": {
+          "batch_id": 76,
+          "bytes": 378906,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_receipt_path": "receipts/bun-20261203/0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de.json",
+          "http_receipt_sha256": "0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de",
+          "http_received_at": "2026-12-03T13:27:25.361009+00:00",
+          "http_requested_at": "2026-12-03T13:27:21.957550+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-03T13:27:25.361009Z",
+          "receipt_id": "1e4003e9f676d91f84f00002d0de40707262508b06c8382d35b628218efc721e",
+          "sha256": "575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "reasons": [],
+        "receipt": {
+          "batch_id": 76,
+          "bytes": 379523,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_event_receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "http_headers_received_at": "2026-12-05T12:50:19.739421+00:00",
+          "http_receipt_path": "receipts/season-bun/ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d.json",
+          "http_receipt_sha256": "ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d",
+          "http_received_at": "2026-12-05T12:50:20.939526+00:00",
+          "http_requested_at": "2026-12-05T12:50:19.151132+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-05T12:50:20.939526Z",
+          "receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "sha256": "20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_license": "ODbL-1.0",
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "registered_fixture": "gamma:bun:90118403",
+        "reschedule": "unchanged",
+        "round": 12,
+        "state": "fresh",
+        "unplayed": true
+      },
+      {
+        "age_seconds": 1380.599812,
+        "away": "Hamburger SV",
+        "clock": "exact",
+        "home": "1. FC Union Berlin",
+        "identity": "same_home_away",
+        "kickoff_utc": "2026-12-05T14:30:00+00:00",
+        "league": "bun",
+        "previous_receipt": {
+          "batch_id": 76,
+          "bytes": 378906,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_receipt_path": "receipts/bun-20261203/0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de.json",
+          "http_receipt_sha256": "0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de",
+          "http_received_at": "2026-12-03T13:27:25.361009+00:00",
+          "http_requested_at": "2026-12-03T13:27:21.957550+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-03T13:27:25.361009Z",
+          "receipt_id": "1e4003e9f676d91f84f00002d0de40707262508b06c8382d35b628218efc721e",
+          "sha256": "575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "reasons": [],
+        "receipt": {
+          "batch_id": 76,
+          "bytes": 379523,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_event_receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "http_headers_received_at": "2026-12-05T12:50:19.739421+00:00",
+          "http_receipt_path": "receipts/season-bun/ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d.json",
+          "http_receipt_sha256": "ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d",
+          "http_received_at": "2026-12-05T12:50:20.939526+00:00",
+          "http_requested_at": "2026-12-05T12:50:19.151132+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-05T12:50:20.939526Z",
+          "receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "sha256": "20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_license": "ODbL-1.0",
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "registered_fixture": "gamma:bun:90118404",
+        "reschedule": "unchanged",
+        "round": 12,
+        "state": "fresh",
+        "unplayed": true
+      },
+      {
+        "age_seconds": 1380.599812,
+        "away": "1. FSV Mainz 05",
+        "clock": "exact",
+        "home": "RB Leipzig",
+        "identity": "same_home_away",
+        "kickoff_utc": "2026-12-05T14:30:00+00:00",
+        "league": "bun",
+        "previous_receipt": {
+          "batch_id": 76,
+          "bytes": 378906,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_receipt_path": "receipts/bun-20261203/0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de.json",
+          "http_receipt_sha256": "0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de",
+          "http_received_at": "2026-12-03T13:27:25.361009+00:00",
+          "http_requested_at": "2026-12-03T13:27:21.957550+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-03T13:27:25.361009Z",
+          "receipt_id": "1e4003e9f676d91f84f00002d0de40707262508b06c8382d35b628218efc721e",
+          "sha256": "575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "reasons": [],
+        "receipt": {
+          "batch_id": 76,
+          "bytes": 379523,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_event_receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "http_headers_received_at": "2026-12-05T12:50:19.739421+00:00",
+          "http_receipt_path": "receipts/season-bun/ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d.json",
+          "http_receipt_sha256": "ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d",
+          "http_received_at": "2026-12-05T12:50:20.939526+00:00",
+          "http_requested_at": "2026-12-05T12:50:19.151132+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-05T12:50:20.939526Z",
+          "receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "sha256": "20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_license": "ODbL-1.0",
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "registered_fixture": "gamma:bun:90118405",
+        "reschedule": "unchanged",
+        "round": 12,
+        "state": "fresh",
+        "unplayed": true
+      },
+      {
+        "age_seconds": 1320.798613,
+        "away": "Feyenoord Rotterdam",
+        "clock": "exact",
+        "home": "Willem II Tilburg",
+        "identity": "same_home_away",
+        "kickoff_utc": "2026-12-05T15:30:00+00:00",
+        "league": "ere",
+        "previous_receipt": {
+          "batch_id": 76,
+          "bytes": 292202,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_receipt_path": "receipts/ere-20261203/be0e58985c34f0d8296cf57144b7d70bd6798be7cc7c3ca834be9a0ccfc1d351.json",
+          "http_receipt_sha256": "be0e58985c34f0d8296cf57144b7d70bd6798be7cc7c3ca834be9a0ccfc1d351",
+          "http_received_at": "2026-12-03T13:27:24.256166+00:00",
+          "http_requested_at": "2026-12-03T13:27:21.959235+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/329f8ad7016fbdc38ebd3f8805de69048266f3c33a3d36dc50cc538b22eb1b6d/getmatchdata/ere/2026.json",
+          "publisher_received_at": "2026-12-03T13:27:24.256166Z",
+          "receipt_id": "83fe025cdf4bc2908c94822b3e69067132385bd88625d9819a8bd4a931afec51",
+          "sha256": "329f8ad7016fbdc38ebd3f8805de69048266f3c33a3d36dc50cc538b22eb1b6d",
+          "source_competition": {
+            "league": "ere",
+            "league_id": 6027,
+            "season": 2026,
+            "shortcut": "ERE"
+          },
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "reasons": [],
+        "receipt": {
+          "batch_id": 76,
+          "bytes": 353124,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_event_receipt_id": "pm861-http-observation-v1:c07ad939255f553693aae5bc71d2f3e5a3306250e9b8866f4dc7c3f5eb3126ae",
+          "http_headers_received_at": "2026-12-05T12:51:19.738410+00:00",
+          "http_receipt_path": "receipts/season-ere/bb19058bbd9e6b03ba9e4b669def7643e8506084780275bf72b1ab48afd324b1.json",
+          "http_receipt_sha256": "bb19058bbd9e6b03ba9e4b669def7643e8506084780275bf72b1ab48afd324b1",
+          "http_received_at": "2026-12-05T12:51:20.740725+00:00",
+          "http_requested_at": "2026-12-05T12:51:18.938956+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/4802adf25979cc2134958d04b8c27a3abf7cc0a46610adad8af4fc2dc028aa6a/getmatchdata/ere/2026.json",
+          "publisher_received_at": "2026-12-05T12:51:20.740725Z",
+          "receipt_id": "pm861-http-observation-v1:c07ad939255f553693aae5bc71d2f3e5a3306250e9b8866f4dc7c3f5eb3126ae",
+          "sha256": "4802adf25979cc2134958d04b8c27a3abf7cc0a46610adad8af4fc2dc028aa6a",
+          "source_competition": {
+            "league": "ere",
+            "league_id": 6027,
+            "season": 2026,
+            "shortcut": "ERE"
+          },
+          "source_license": "ODbL-1.0",
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "registered_fixture": "gamma:ere:90111660",
+        "reschedule": "unchanged",
+        "round": 15,
+        "state": "fresh",
+        "unplayed": true
+      },
+      {
+        "age_seconds": 1380.599812,
+        "away": "SV Werder Bremen",
+        "clock": "exact",
+        "home": "Eintracht Frankfurt",
+        "identity": "same_home_away",
+        "kickoff_utc": "2026-12-05T17:30:00+00:00",
+        "league": "bun",
+        "previous_receipt": {
+          "batch_id": 76,
+          "bytes": 378906,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_receipt_path": "receipts/bun-20261203/0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de.json",
+          "http_receipt_sha256": "0b959053c7156086414ec820d6f340e7bfdace66d7cbb034e7b0ce47bbee68de",
+          "http_received_at": "2026-12-03T13:27:25.361009+00:00",
+          "http_requested_at": "2026-12-03T13:27:21.957550+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-03T13:27:25.361009Z",
+          "receipt_id": "1e4003e9f676d91f84f00002d0de40707262508b06c8382d35b628218efc721e",
+          "sha256": "575235cc723f236fcd76674cad337084da7651fff8cc2728b0a101d4a851b7a5",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "reasons": [],
+        "receipt": {
+          "batch_id": 76,
+          "bytes": 379523,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_event_receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "http_headers_received_at": "2026-12-05T12:50:19.739421+00:00",
+          "http_receipt_path": "receipts/season-bun/ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d.json",
+          "http_receipt_sha256": "ca9036595a814fcfd43f3fce86fca7e9d537c3a484488f85252a1a1f42fc3d9d",
+          "http_received_at": "2026-12-05T12:50:20.939526+00:00",
+          "http_requested_at": "2026-12-05T12:50:19.151132+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0/getmatchdata/bl1/2026.json",
+          "publisher_received_at": "2026-12-05T12:50:20.939526Z",
+          "receipt_id": "pm861-http-observation-v1:9801c82ffc20bb922d2bbc9dea39216afa7be62f63b4c9cdb1be6e66b3c4e891",
+          "sha256": "20e1e09366f7ca6d5474ba96c04137c3489b6ec7da126e854c217cc99e5c91e0",
+          "source_competition": {
+            "league": "bun",
+            "league_id": 4937,
+            "season": 2026,
+            "shortcut": "bl1"
+          },
+          "source_license": "ODbL-1.0",
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "registered_fixture": "gamma:bun:90118398",
+        "reschedule": "unchanged",
+        "round": 12,
+        "state": "fresh",
+        "unplayed": true
+      },
+      {
+        "age_seconds": 1320.798613,
+        "away": "NEC",
+        "clock": "exact",
+        "home": "Sparta Rotterdam",
+        "identity": "same_home_away",
+        "kickoff_utc": "2026-12-05T17:45:00+00:00",
+        "league": "ere",
+        "previous_receipt": {
+          "batch_id": 76,
+          "bytes": 292202,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_receipt_path": "receipts/ere-20261203/be0e58985c34f0d8296cf57144b7d70bd6798be7cc7c3ca834be9a0ccfc1d351.json",
+          "http_receipt_sha256": "be0e58985c34f0d8296cf57144b7d70bd6798be7cc7c3ca834be9a0ccfc1d351",
+          "http_received_at": "2026-12-03T13:27:24.256166+00:00",
+          "http_requested_at": "2026-12-03T13:27:21.959235+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/329f8ad7016fbdc38ebd3f8805de69048266f3c33a3d36dc50cc538b22eb1b6d/getmatchdata/ere/2026.json",
+          "publisher_received_at": "2026-12-03T13:27:24.256166Z",
+          "receipt_id": "83fe025cdf4bc2908c94822b3e69067132385bd88625d9819a8bd4a931afec51",
+          "sha256": "329f8ad7016fbdc38ebd3f8805de69048266f3c33a3d36dc50cc538b22eb1b6d",
+          "source_competition": {
+            "league": "ere",
+            "league_id": 6027,
+            "season": 2026,
+            "shortcut": "ERE"
+          },
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "reasons": [],
+        "receipt": {
+          "batch_id": 76,
+          "bytes": 353124,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_event_receipt_id": "pm861-http-observation-v1:c07ad939255f553693aae5bc71d2f3e5a3306250e9b8866f4dc7c3f5eb3126ae",
+          "http_headers_received_at": "2026-12-05T12:51:19.738410+00:00",
+          "http_receipt_path": "receipts/season-ere/bb19058bbd9e6b03ba9e4b669def7643e8506084780275bf72b1ab48afd324b1.json",
+          "http_receipt_sha256": "bb19058bbd9e6b03ba9e4b669def7643e8506084780275bf72b1ab48afd324b1",
+          "http_received_at": "2026-12-05T12:51:20.740725+00:00",
+          "http_requested_at": "2026-12-05T12:51:18.938956+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/4802adf25979cc2134958d04b8c27a3abf7cc0a46610adad8af4fc2dc028aa6a/getmatchdata/ere/2026.json",
+          "publisher_received_at": "2026-12-05T12:51:20.740725Z",
+          "receipt_id": "pm861-http-observation-v1:c07ad939255f553693aae5bc71d2f3e5a3306250e9b8866f4dc7c3f5eb3126ae",
+          "sha256": "4802adf25979cc2134958d04b8c27a3abf7cc0a46610adad8af4fc2dc028aa6a",
+          "source_competition": {
+            "league": "ere",
+            "league_id": 6027,
+            "season": 2026,
+            "shortcut": "ERE"
+          },
+          "source_license": "ODbL-1.0",
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "registered_fixture": "gamma:ere:90111661",
+        "reschedule": "unchanged",
+        "round": 15,
+        "state": "fresh",
+        "unplayed": true
+      },
+      {
+        "age_seconds": 1320.798613,
+        "away": "PSV",
+        "clock": "exact",
+        "home": "AZ",
+        "identity": "same_home_away",
+        "kickoff_utc": "2026-12-05T19:00:00+00:00",
+        "league": "ere",
+        "previous_receipt": {
+          "batch_id": 76,
+          "bytes": 292202,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_receipt_path": "receipts/ere-20261203/be0e58985c34f0d8296cf57144b7d70bd6798be7cc7c3ca834be9a0ccfc1d351.json",
+          "http_receipt_sha256": "be0e58985c34f0d8296cf57144b7d70bd6798be7cc7c3ca834be9a0ccfc1d351",
+          "http_received_at": "2026-12-03T13:27:24.256166+00:00",
+          "http_requested_at": "2026-12-03T13:27:21.959235+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/329f8ad7016fbdc38ebd3f8805de69048266f3c33a3d36dc50cc538b22eb1b6d/getmatchdata/ere/2026.json",
+          "publisher_received_at": "2026-12-03T13:27:24.256166Z",
+          "receipt_id": "83fe025cdf4bc2908c94822b3e69067132385bd88625d9819a8bd4a931afec51",
+          "sha256": "329f8ad7016fbdc38ebd3f8805de69048266f3c33a3d36dc50cc538b22eb1b6d",
+          "source_competition": {
+            "league": "ere",
+            "league_id": 6027,
+            "season": 2026,
+            "shortcut": "ERE"
+          },
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "reasons": [],
+        "receipt": {
+          "batch_id": 76,
+          "bytes": 353124,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_event_receipt_id": "pm861-http-observation-v1:c07ad939255f553693aae5bc71d2f3e5a3306250e9b8866f4dc7c3f5eb3126ae",
+          "http_headers_received_at": "2026-12-05T12:51:19.738410+00:00",
+          "http_receipt_path": "receipts/season-ere/bb19058bbd9e6b03ba9e4b669def7643e8506084780275bf72b1ab48afd324b1.json",
+          "http_receipt_sha256": "bb19058bbd9e6b03ba9e4b669def7643e8506084780275bf72b1ab48afd324b1",
+          "http_received_at": "2026-12-05T12:51:20.740725+00:00",
+          "http_requested_at": "2026-12-05T12:51:18.938956+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/4802adf25979cc2134958d04b8c27a3abf7cc0a46610adad8af4fc2dc028aa6a/getmatchdata/ere/2026.json",
+          "publisher_received_at": "2026-12-05T12:51:20.740725Z",
+          "receipt_id": "pm861-http-observation-v1:c07ad939255f553693aae5bc71d2f3e5a3306250e9b8866f4dc7c3f5eb3126ae",
+          "sha256": "4802adf25979cc2134958d04b8c27a3abf7cc0a46610adad8af4fc2dc028aa6a",
+          "source_competition": {
+            "league": "ere",
+            "league_id": 6027,
+            "season": 2026,
+            "shortcut": "ERE"
+          },
+          "source_license": "ODbL-1.0",
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "registered_fixture": "gamma:ere:90111657",
+        "reschedule": "unchanged",
+        "round": 15,
+        "state": "fresh",
+        "unplayed": true
+      },
+      {
+        "age_seconds": 1320.798613,
+        "away": "PEC Zwolle",
+        "clock": "exact",
+        "home": "Fortuna Sittard",
+        "identity": "same_home_away",
+        "kickoff_utc": "2026-12-05T20:00:00+00:00",
+        "league": "ere",
+        "previous_receipt": {
+          "batch_id": 76,
+          "bytes": 292202,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_receipt_path": "receipts/ere-20261203/be0e58985c34f0d8296cf57144b7d70bd6798be7cc7c3ca834be9a0ccfc1d351.json",
+          "http_receipt_sha256": "be0e58985c34f0d8296cf57144b7d70bd6798be7cc7c3ca834be9a0ccfc1d351",
+          "http_received_at": "2026-12-03T13:27:24.256166+00:00",
+          "http_requested_at": "2026-12-03T13:27:21.959235+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/329f8ad7016fbdc38ebd3f8805de69048266f3c33a3d36dc50cc538b22eb1b6d/getmatchdata/ere/2026.json",
+          "publisher_received_at": "2026-12-03T13:27:24.256166Z",
+          "receipt_id": "83fe025cdf4bc2908c94822b3e69067132385bd88625d9819a8bd4a931afec51",
+          "sha256": "329f8ad7016fbdc38ebd3f8805de69048266f3c33a3d36dc50cc538b22eb1b6d",
+          "source_competition": {
+            "league": "ere",
+            "league_id": 6027,
+            "season": 2026,
+            "shortcut": "ERE"
+          },
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "reasons": [],
+        "receipt": {
+          "batch_id": 76,
+          "bytes": 353124,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_event_receipt_id": "pm861-http-observation-v1:c07ad939255f553693aae5bc71d2f3e5a3306250e9b8866f4dc7c3f5eb3126ae",
+          "http_headers_received_at": "2026-12-05T12:51:19.738410+00:00",
+          "http_receipt_path": "receipts/season-ere/bb19058bbd9e6b03ba9e4b669def7643e8506084780275bf72b1ab48afd324b1.json",
+          "http_receipt_sha256": "bb19058bbd9e6b03ba9e4b669def7643e8506084780275bf72b1ab48afd324b1",
+          "http_received_at": "2026-12-05T12:51:20.740725+00:00",
+          "http_requested_at": "2026-12-05T12:51:18.938956+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/4802adf25979cc2134958d04b8c27a3abf7cc0a46610adad8af4fc2dc028aa6a/getmatchdata/ere/2026.json",
+          "publisher_received_at": "2026-12-05T12:51:20.740725Z",
+          "receipt_id": "pm861-http-observation-v1:c07ad939255f553693aae5bc71d2f3e5a3306250e9b8866f4dc7c3f5eb3126ae",
+          "sha256": "4802adf25979cc2134958d04b8c27a3abf7cc0a46610adad8af4fc2dc028aa6a",
+          "source_competition": {
+            "league": "ere",
+            "league_id": 6027,
+            "season": 2026,
+            "shortcut": "ERE"
+          },
+          "source_license": "ODbL-1.0",
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "registered_fixture": "gamma:ere:90111662",
+        "reschedule": "unchanged",
+        "round": 15,
+        "state": "fresh",
+        "unplayed": true
+      },
+      {
+        "age_seconds": 1320.798613,
+        "away": "SC Cambuur-Leeuwarden",
+        "clock": "exact",
+        "home": "SC Heerenveen",
+        "identity": "same_home_away",
+        "kickoff_utc": "2026-12-06T11:15:00+00:00",
+        "league": "ere",
+        "previous_receipt": {
+          "batch_id": 76,
+          "bytes": 292202,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_receipt_path": "receipts/ere-20261203/be0e58985c34f0d8296cf57144b7d70bd6798be7cc7c3ca834be9a0ccfc1d351.json",
+          "http_receipt_sha256": "be0e58985c34f0d8296cf57144b7d70bd6798be7cc7c3ca834be9a0ccfc1d351",
+          "http_received_at": "2026-12-03T13:27:24.256166+00:00",
+          "http_requested_at": "2026-12-03T13:27:21.959235+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/329f8ad7016fbdc38ebd3f8805de69048266f3c33a3d36dc50cc538b22eb1b6d/getmatchdata/ere/2026.json",
+          "publisher_received_at": "2026-12-03T13:27:24.256166Z",
+          "receipt_id": "83fe025cdf4bc2908c94822b3e69067132385bd88625d9819a8bd4a931afec51",
+          "sha256": "329f8ad7016fbdc38ebd3f8805de69048266f3c33a3d36dc50cc538b22eb1b6d",
+          "source_competition": {
+            "league": "ere",
+            "league_id": 6027,
+            "season": 2026,
+            "shortcut": "ERE"
+          },
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "reasons": [],
+        "receipt": {
+          "batch_id": 76,
+          "bytes": 353124,
+          "center_published_at": "2026-12-05T13:04:33.458615+00:00",
+          "dataset": "peer-openligadb-eleven-calendar",
+          "http_event_receipt_id": "pm861-http-observation-v1:c07ad939255f553693aae5bc71d2f3e5a3306250e9b8866f4dc7c3f5eb3126ae",
+          "http_headers_received_at": "2026-12-05T12:51:19.738410+00:00",
+          "http_receipt_path": "receipts/season-ere/bb19058bbd9e6b03ba9e4b669def7643e8506084780275bf72b1ab48afd324b1.json",
+          "http_receipt_sha256": "bb19058bbd9e6b03ba9e4b669def7643e8506084780275bf72b1ab48afd324b1",
+          "http_received_at": "2026-12-05T12:51:20.740725+00:00",
+          "http_requested_at": "2026-12-05T12:51:18.938956+00:00",
+          "http_status": 200,
+          "manifest_sha256": "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91",
+          "path": "versions/4802adf25979cc2134958d04b8c27a3abf7cc0a46610adad8af4fc2dc028aa6a/getmatchdata/ere/2026.json",
+          "publisher_received_at": "2026-12-05T12:51:20.740725Z",
+          "receipt_id": "pm861-http-observation-v1:c07ad939255f553693aae5bc71d2f3e5a3306250e9b8866f4dc7c3f5eb3126ae",
+          "sha256": "4802adf25979cc2134958d04b8c27a3abf7cc0a46610adad8af4fc2dc028aa6a",
+          "source_competition": {
+            "league": "ere",
+            "league_id": 6027,
+            "season": 2026,
+            "shortcut": "ERE"
+          },
+          "source_license": "ODbL-1.0",
+          "source_published_at": null,
+          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
+          "version": "delta-20261205-b8b90b3d0918"
+        },
+        "registered_fixture": "gamma:ere:90111658",
+        "reschedule": "unchanged",
+        "round": 15,
+        "state": "fresh",
+        "unplayed": true
+      }
+    ],
+    "market_report_sha256": "6b3a004d21839cf8eeede353d43d9e15bf0a7ca6f627782fecbf60ce4fa6056c"
+  },
+  "field_release": "81a13949f054355074db0a8cf19465226e5dc957",
+  "first_upgrade_validation": {
+    "baseline": {
+      "passed": 71,
+      "failures": 0,
+      "errors": 0,
+      "failed_tests": []
+    },
+    "candidate": {
+      "passed": 467,
+      "failures": 4,
+      "errors": 0,
+      "failed_tests": [
+        "test_withdrawn_coverage_installation_upgrades_and_rolls_back_without_mixing_generations",
+        "test_production_baed_and_withdrawn_7411_upgrade_and_rollback_to_exact_bytes",
+        "test_withdrawn_coverage_installation_upgrades_and_rolls_back_without_mixing_generations",
+        "test_production_baed_and_withdrawn_7411_upgrade_and_rollback_to_exact_bytes"
+      ]
+    },
+    "focus": {
+      "passed": 159,
+      "failures": 2,
+      "errors": 0,
+      "failed_tests": [
+        "test_withdrawn_coverage_installation_upgrades_and_rolls_back_without_mixing_generations",
+        "test_production_baed_and_withdrawn_7411_upgrade_and_rollback_to_exact_bytes"
+      ]
+    },
+    "historical": {
+      "passed": 26,
+      "failures": 0,
+      "errors": 0,
+      "failed_tests": []
+    }
+  },
+  "installed_acceptance": {
+    "started_utc": "2026-12-05T13:16:06.661503+00:00",
+    "finished_utc": "2026-12-05T13:17:12.797635+00:00",
+    "verified": true,
+    "reader_sha256": "a66927d834ee64453bf7e2466956294c18cfb48531765b5a76abfeb3d6ff1fd6",
+    "suites": {
+      "baseline": {
+        "tests": 71,
+        "passed": 71,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "exit_code": 0
+      },
+      "candidate": {
+        "tests": 471,
+        "passed": 471,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "exit_code": 0
+      },
+      "focus": {
+        "tests": 161,
+        "passed": 161,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "exit_code": 0
+      },
+      "historical": {
+        "tests": 26,
+        "passed": 26,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "exit_code": 0
+      }
+    },
+    "schedule": {
+      "basketball-scan_runs_verified_script": true,
+      "basketball_scan_runs_tested_source": true,
+      "basketball_timer_active": true,
+      "basketball_timer_triggers_scan": true,
+      "formal_basketball_reader_installed": true,
+      "scheduled_focus_uses_verified_candidate": true,
+      "tick_runs_verified_script": true,
+      "timer_active": true,
+      "timer_triggers_tick": true,
+      "worker_runs_verified_script": true
+    }
+  },
+  "field_sync": {
+    "approved_calendar_sync": {
+      "complete": true,
+      "evaluated_at": "2026-12-05T13:16:07.282679+00:00",
+      "input_sha256": "2717c1537ecb4baa5b891d2284a66e0cab1e8c3234e5c7606470ed9bc469e183",
+      "scheduled": 84,
+      "source_states": {
+        "no_verified_calendar_source": 27,
+        "openfootball/historical": 55,
+        "openfootball/unchecked": 2,
+        "openligadb/fresh": 6,
+        "openligadb/historical": 16,
+        "openligadb/unchecked": 3
+      },
+      "state": "evaluated",
+      "writes": {
+        "stored": 84
+      }
+    }
+  },
+  "field_predictions": {
+    "as_of": "2026-12-05T13:18:53.666911+00:00",
+    "stats": {
+      "fixtures": 440,
+      "with_decision": 440,
+      "reference": 240,
+      "reference_with_probabilities": 196,
+      "reference_market_only": 12,
+      "reference_with_partial_probabilities": 0,
+      "reference_without_probabilities": 44,
+      "with_zero_stake_watch": 11,
+      "discovery_only": 200,
+      "decisions": {
+        "not_recommended": 440
+      },
+      "forecast_basis": {
+        "unavailable": 244,
+        "archived_team_model": 29,
+        "market_reference": 12,
+        "team_model": 155
+      },
+      "pending_persistence": 5,
+      "final_result_states": {
+        "not_started": 440
+      }
+    },
+    "football": [
+      {
+        "league": "sea",
+        "home": "AC Monza",
+        "away": "Como 1907",
+        "kickoff": "2026-12-05T14:00:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "bun",
+        "home": "Bayer 04 Leverkusen",
+        "away": "Borussia Mönchengladbach",
+        "kickoff": "2026-12-05T14:30:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "bun",
+        "home": "SC Freiburg",
+        "away": "TSG 1899 Hoffenheim",
+        "kickoff": "2026-12-05T14:30:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "bun",
+        "home": "FC Augsburg",
+        "away": "1. FC Köln",
+        "kickoff": "2026-12-05T14:30:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "bun",
+        "home": "1. FC Union Berlin",
+        "away": "Hamburger SV",
+        "kickoff": "2026-12-05T14:30:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "bun",
+        "home": "RB Leipzig",
+        "away": "1. FSV Mainz 05",
+        "kickoff": "2026-12-05T14:30:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "elc",
+        "home": "Wolverhampton Wanderers FC",
+        "away": "Southampton FC",
+        "kickoff": "2026-12-05T15:00:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "elc",
+        "home": "Stoke City FC",
+        "away": "Queens Park Rangers FC",
+        "kickoff": "2026-12-05T15:00:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "elc",
+        "home": "Norwich City FC",
+        "away": "Wrexham AFC",
+        "kickoff": "2026-12-05T15:00:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "elc",
+        "home": "Cardiff City FC",
+        "away": "Lincoln City FC",
+        "kickoff": "2026-12-05T15:00:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "elc",
+        "home": "Portsmouth FC",
+        "away": "West Bromwich Albion FC",
+        "kickoff": "2026-12-05T15:00:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "elc",
+        "home": "Charlton Athletic FC",
+        "away": "Birmingham City FC",
+        "kickoff": "2026-12-05T15:00:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "epl",
+        "home": "Aston Villa FC",
+        "away": "Crystal Palace FC",
+        "kickoff": "2026-12-05T15:00:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "current_team_model_unavailable",
+          "basis": "unavailable",
+          "reason": "team_model_missing",
+          "archive_reason": "归档赛历中两队另有已到开球时间的比赛，结果或 xG 尚未核实。"
+        }
+      },
+      {
+        "league": "epl",
+        "home": "Manchester United FC",
+        "away": "Coventry City FC",
+        "kickoff": "2026-12-05T15:00:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "current_team_model_unavailable",
+          "basis": "unavailable",
+          "reason": "team_model_missing",
+          "archive_reason": "归档赛历中两队另有已到开球时间的比赛，结果或 xG 尚未核实。"
+        }
+      },
+      {
+        "league": "epl",
+        "home": "Leeds United FC",
+        "away": "Ipswich Town FC",
+        "kickoff": "2026-12-05T15:00:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "current_team_model_unavailable",
+          "basis": "unavailable",
+          "reason": "team_model_missing",
+          "archive_reason": "归档赛历中两队另有已到开球时间的比赛，结果或 xG 尚未核实。"
+        }
+      },
+      {
+        "league": "epl",
+        "home": "AFC Bournemouth",
+        "away": "Hull City AFC",
+        "kickoff": "2026-12-05T15:00:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "current_team_model_unavailable",
+          "basis": "unavailable",
+          "reason": "team_model_missing",
+          "archive_reason": "归档赛历中两队另有已到开球时间的比赛，结果或 xG 尚未核实。"
+        }
+      },
+      {
+        "league": "nor",
+        "home": "Aalesunds FK",
+        "away": "FK Bodø/Glimt",
+        "kickoff": "2026-12-05T15:00:00+00:00",
+        "state": "unchecked",
+        "reason": "no_verified_calendar_source",
+        "model_inputs": {
+          "state": "current_team_model_unavailable",
+          "basis": "unavailable",
+          "reason": "calendar_source_paused"
+        }
+      },
+      {
+        "league": "scop",
+        "home": "Aberdeen FC",
+        "away": "Dundee United FC",
+        "kickoff": "2026-12-05T15:00:00+00:00",
+        "state": "unchecked",
+        "reason": "no_verified_calendar_source",
+        "model_inputs": {
+          "state": "current_team_model_unavailable",
+          "basis": "unavailable",
+          "reason": "calendar_source_paused"
+        }
+      },
+      {
+        "league": "scop",
+        "home": "Motherwell FC",
+        "away": "Kilmarnock FC",
+        "kickoff": "2026-12-05T15:00:00+00:00",
+        "state": "unchecked",
+        "reason": "no_verified_calendar_source",
+        "model_inputs": {
+          "state": "current_team_model_unavailable",
+          "basis": "unavailable",
+          "reason": "calendar_source_paused"
+        }
+      },
+      {
+        "league": "scop",
+        "home": "Celtic FC",
+        "away": "St Johnstone FC",
+        "kickoff": "2026-12-05T15:00:00+00:00",
+        "state": "unchecked",
+        "reason": "no_verified_calendar_source",
+        "model_inputs": {
+          "state": "current_team_model_unavailable",
+          "basis": "market_reference",
+          "reason": "calendar_source_paused"
+        }
+      },
+      {
+        "league": "scop",
+        "home": "Dundee FC",
+        "away": "Falkirk FC",
+        "kickoff": "2026-12-05T15:00:00+00:00",
+        "state": "unchecked",
+        "reason": "no_verified_calendar_source",
+        "model_inputs": {
+          "state": "current_team_model_unavailable",
+          "basis": "market_reference",
+          "reason": "calendar_source_paused"
+        }
+      },
+      {
+        "league": "lal",
+        "home": "Rayo Vallecano de Madrid",
+        "away": "Levante UD",
+        "kickoff": "2026-12-05T15:15:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "ere",
+        "home": "Willem II Tilburg",
+        "away": "Feyenoord Rotterdam",
+        "kickoff": "2026-12-05T15:30:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "por",
+        "home": "CD Nacional",
+        "away": "Sport Lisboa e Benfica",
+        "kickoff": "2026-12-05T15:30:00+00:00",
+        "state": "unchecked",
+        "reason": "no_verified_calendar_source",
+        "model_inputs": {
+          "state": "current_team_model_unavailable",
+          "basis": "market_reference",
+          "reason": "calendar_source_paused"
+        }
+      },
+      {
+        "league": "tur",
+        "home": "Rams Başakşehir FK",
+        "away": "Fenerbahçe SK",
+        "kickoff": "2026-12-05T16:00:00+00:00",
+        "state": "unchecked",
+        "reason": "no_verified_calendar_source",
+        "model_inputs": {
+          "state": "current_team_model_unavailable",
+          "basis": "market_reference",
+          "reason": "calendar_source_paused"
+        }
+      },
+      {
+        "league": "fl1",
+        "home": "Lille OSC",
+        "away": "AJ Auxerre",
+        "kickoff": "2026-12-05T16:15:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "nor",
+        "home": "Vålerenga Fotball",
+        "away": "Rosenborg BK",
+        "kickoff": "2026-12-05T17:00:00+00:00",
+        "state": "unchecked",
+        "reason": "no_verified_calendar_source",
+        "model_inputs": {
+          "state": "current_team_model_unavailable",
+          "basis": "market_reference",
+          "reason": "calendar_source_paused"
+        }
+      },
+      {
+        "league": "sea",
+        "home": "Frosinone Calcio",
+        "away": "FC Internazionale Milano",
+        "kickoff": "2026-12-05T17:00:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "bun",
+        "home": "Eintracht Frankfurt",
+        "away": "SV Werder Bremen",
+        "kickoff": "2026-12-05T17:30:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "epl",
+        "home": "Nottingham Forest FC",
+        "away": "Brighton & Hove Albion FC",
+        "kickoff": "2026-12-05T17:30:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "current_team_model_unavailable",
+          "basis": "unavailable",
+          "reason": "team_model_missing",
+          "archive_reason": "归档赛历中两队另有已到开球时间的比赛，结果或 xG 尚未核实。"
+        }
+      },
+      {
+        "league": "lal",
+        "home": "Villarreal CF",
+        "away": "Real Sociedad de Fútbol",
+        "kickoff": "2026-12-05T17:30:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "current_team_model_unavailable",
+          "basis": "unavailable",
+          "reason": "team_model_missing",
+          "archive_reason": "归档赛历中两队另有已到开球时间的比赛，结果或 xG 尚未核实。"
+        }
+      },
+      {
+        "league": "scop",
+        "home": "St Mirren FC",
+        "away": "Heart of Midlothian FC",
+        "kickoff": "2026-12-05T17:30:00+00:00",
+        "state": "unchecked",
+        "reason": "no_verified_calendar_source",
+        "model_inputs": {
+          "state": "current_team_model_unavailable",
+          "basis": "market_reference",
+          "reason": "calendar_source_paused"
+        }
+      },
+      {
+        "league": "ere",
+        "home": "Sparta Rotterdam",
+        "away": "NEC",
+        "kickoff": "2026-12-05T17:45:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "por",
+        "home": "CD Santa Clara",
+        "away": "FC Porto",
+        "kickoff": "2026-12-05T18:00:00+00:00",
+        "state": "unchecked",
+        "reason": "no_verified_calendar_source",
+        "model_inputs": {
+          "state": "current_team_model_unavailable",
+          "basis": "market_reference",
+          "reason": "calendar_source_paused"
+        }
+      },
+      {
+        "league": "ere",
+        "home": "AZ",
+        "away": "PSV",
+        "kickoff": "2026-12-05T19:00:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "fl1",
+        "home": "AS Monaco FC",
+        "away": "Angers SCO",
+        "kickoff": "2026-12-05T19:45:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "fl1",
+        "home": "Racing Club de Lens",
+        "away": "Le Havre AC",
+        "kickoff": "2026-12-05T19:45:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "fl1",
+        "home": "RC Strasbourg Alsace",
+        "away": "FC Lorient",
+        "kickoff": "2026-12-05T19:45:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "fl1",
+        "home": "Paris FC",
+        "away": "Le Mans FC",
+        "kickoff": "2026-12-05T19:45:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "sea",
+        "home": "SSC Napoli",
+        "away": "US Lecce",
+        "kickoff": "2026-12-05T19:45:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "epl",
+        "home": "Brentford FC",
+        "away": "Manchester City FC",
+        "kickoff": "2026-12-05T20:00:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "current_team_model_unavailable",
+          "basis": "unavailable",
+          "reason": "team_model_missing",
+          "archive_reason": "归档赛历中两队另有已到开球时间的比赛，结果或 xG 尚未核实。"
+        }
+      },
+      {
+        "league": "ere",
+        "home": "Fortuna Sittard",
+        "away": "PEC Zwolle",
+        "kickoff": "2026-12-05T20:00:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "lal",
+        "home": "FC Barcelona",
+        "away": "RC Celta de Vigo",
+        "kickoff": "2026-12-05T20:00:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "current_team_model_unavailable",
+          "basis": "unavailable",
+          "reason": "team_model_missing",
+          "archive_reason": "归档赛历中两队另有已到开球时间的比赛，结果或 xG 尚未核实。"
+        }
+      },
+      {
+        "league": "por",
+        "home": "SC Braga",
+        "away": "FC Arouca",
+        "kickoff": "2026-12-05T20:30:00+00:00",
+        "state": "unchecked",
+        "reason": "no_verified_calendar_source",
+        "model_inputs": {
+          "state": "current_team_model_unavailable",
+          "basis": "market_reference",
+          "reason": "calendar_source_paused"
+        }
+      },
+      {
+        "league": "tur",
+        "home": "Erzurumspor FK",
+        "away": "Kocaelispor",
+        "kickoff": "2026-12-06T10:30:00+00:00",
+        "state": "unchecked",
+        "reason": "no_verified_calendar_source",
+        "model_inputs": {
+          "state": "current_team_model_unavailable",
+          "basis": "market_reference",
+          "reason": "calendar_source_paused"
+        }
+      },
+      {
+        "league": "ere",
+        "home": "SC Heerenveen",
+        "away": "SC Cambuur-Leeuwarden",
+        "kickoff": "2026-12-06T11:15:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "sea",
+        "home": "Genoa CFC",
+        "away": "Torino FC",
+        "kickoff": "2026-12-06T11:30:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "elc",
+        "home": "Burnley FC",
+        "away": "Preston North End FC",
+        "kickoff": "2026-12-06T12:00:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "lal",
+        "home": "CA Osasuna",
+        "away": "Elche CF",
+        "kickoff": "2026-12-06T13:00:00+00:00",
+        "state": "historical",
+        "reason": null,
+        "model_inputs": {
+          "state": "archived_team_model",
+          "basis": "archived_team_model",
+          "reason": "current_team_model_unavailable",
+          "archive_reason": "verified_at_original_cutoff"
+        }
+      },
+      {
+        "league": "tur",
+        "home": "Beşiktaş JK",
+        "away": "Samsunspor",
+        "kickoff": "2026-12-06T13:00:00+00:00",
+        "state": "unchecked",
+        "reason": "no_verified_calendar_source",
+        "model_inputs": {
+          "state": "current_team_model_unavailable",
+          "basis": "market_reference",
+          "reason": "calendar_source_paused"
+        }
+      },
+      {
+        "league": "tur",
+        "home": "Gençlerbirliği SK",
+        "away": "Eyüpspor",
+        "kickoff": "2026-12-06T13:00:00+00:00",
+        "state": "unchecked",
+        "reason": "no_verified_calendar_source",
+        "model_inputs": {
+          "state": "current_team_model_unavailable",
+          "basis": "unavailable",
+          "reason": "calendar_source_paused"
+        }
+      }
+    ]
+  },
+  "natural_focus": {
+    "logged_at": "2026-12-05T13:18:25.245205+00:00",
+    "football": {
+      "bun": {
+        "approved_calendar_sources": {
+          "openfootball": {
+            "historical": 6
+          },
+          "openligadb": {
+            "historical": 6
+          }
+        },
+        "archived_team_models": 6,
+        "calendar_source": {
+          "category": "http_refused",
+          "http_status": 401,
+          "pause_sha256": "361348a7ecb5275cefa699a60fb7b27f55a4c3e9c7f9d6409e1e1c76d1df409c",
+          "since_utc": "2026-12-05T12:39:20.116557+00:00",
+          "status": "paused"
+        },
+        "focus_states": {
+          "calendar_source_paused": 6
+        },
+        "formal_scopes": 62,
+        "fresh_team_models": 0,
+        "market_references": 0,
+        "scheduled": 6,
+        "zero_stake_states": {
+          "calendar_source_paused": 6
+        }
+      },
+      "elc": {
+        "approved_calendar_sources": {
+          "openfootball": {
+            "historical": 7
+          }
+        },
+        "archived_team_models": 7,
+        "calendar_source": {
+          "category": "http_refused",
+          "http_status": 401,
+          "pause_sha256": "361348a7ecb5275cefa699a60fb7b27f55a4c3e9c7f9d6409e1e1c76d1df409c",
+          "since_utc": "2026-12-05T12:39:20.116557+00:00",
+          "status": "paused"
+        },
+        "focus_states": {
+          "calendar_source_paused": 7
+        },
+        "formal_scopes": 61,
+        "fresh_team_models": 0,
+        "market_references": 0,
+        "scheduled": 7,
+        "zero_stake_states": {
+          "calendar_source_paused": 7
+        }
+      },
+      "epl": {
+        "approved_calendar_sources": {
+          "openfootball": {
+            "historical": 6
+          },
+          "openligadb": {
+            "historical": 6
+          }
+        },
+        "archived_team_models": 0,
+        "calendar_source": {
+          "category": "http_refused",
+          "http_status": 401,
+          "pause_sha256": "361348a7ecb5275cefa699a60fb7b27f55a4c3e9c7f9d6409e1e1c76d1df409c",
+          "since_utc": "2026-12-05T12:39:20.116557+00:00",
+          "status": "paused"
+        },
+        "focus_states": {
+          "calendar_source_paused": 6
+        },
+        "formal_scopes": 62,
+        "fresh_team_models": 0,
+        "market_references": 0,
+        "scheduled": 6,
+        "zero_stake_states": {
+          "calendar_source_paused": 6
+        }
+      },
+      "ere": {
+        "approved_calendar_sources": {
+          "openfootball": {
+            "historical": 5
+          },
+          "openligadb": {
+            "historical": 5
+          }
+        },
+        "archived_team_models": 5,
+        "calendar_source": {
+          "category": "http_refused",
+          "http_status": 401,
+          "pause_sha256": "361348a7ecb5275cefa699a60fb7b27f55a4c3e9c7f9d6409e1e1c76d1df409c",
+          "since_utc": "2026-12-05T12:39:20.116557+00:00",
+          "status": "paused"
+        },
+        "focus_states": {
+          "calendar_source_paused": 5
+        },
+        "formal_scopes": 61,
+        "fresh_team_models": 0,
+        "market_references": 0,
+        "scheduled": 5,
+        "zero_stake_states": {
+          "calendar_source_paused": 5
+        }
+      },
+      "fl1": {
+        "approved_calendar_sources": {
+          "openfootball": {
+            "historical": 5
+          }
+        },
+        "archived_team_models": 5,
+        "calendar_source": {
+          "category": "http_refused",
+          "http_status": 401,
+          "pause_sha256": "361348a7ecb5275cefa699a60fb7b27f55a4c3e9c7f9d6409e1e1c76d1df409c",
+          "since_utc": "2026-12-05T12:39:20.116557+00:00",
+          "status": "paused"
+        },
+        "focus_states": {
+          "calendar_source_paused": 5
+        },
+        "formal_scopes": 62,
+        "fresh_team_models": 0,
+        "market_references": 0,
+        "scheduled": 5,
+        "zero_stake_states": {
+          "calendar_source_paused": 5
+        }
+      },
+      "lal": {
+        "approved_calendar_sources": {
+          "openfootball": {
+            "historical": 4
+          }
+        },
+        "archived_team_models": 2,
+        "calendar_source": {
+          "category": "http_refused",
+          "http_status": 401,
+          "pause_sha256": "361348a7ecb5275cefa699a60fb7b27f55a4c3e9c7f9d6409e1e1c76d1df409c",
+          "since_utc": "2026-12-05T12:39:20.116557+00:00",
+          "status": "paused"
+        },
+        "focus_states": {
+          "calendar_source_paused": 4
+        },
+        "formal_scopes": 62,
+        "fresh_team_models": 0,
+        "market_references": 0,
+        "scheduled": 4,
+        "zero_stake_states": {
+          "calendar_source_paused": 4
+        }
+      },
+      "nor": {
+        "ambiguous_market_rows": 0,
+        "approved_calendar_sources": {},
+        "archived_team_models": 0,
+        "calendar_fixtures": 2,
+        "calendar_receipt": {
+          "receipt_sha256": "286c8aa300e315e200cdf892887ddb2fda0ccd3b1e89f582946047bf1c34363b",
+          "received_at": "2026-12-01T09:05:12.052088+00:00",
+          "sha256": "29622634ccc6521a526901712c971710e70dc2df175329d910b016cae2e1f9fd"
+        },
+        "calendar_source": {
+          "category": "http_refused",
+          "http_status": 401,
+          "sha256": "c1c77bddf03982a92cdb86b470ea1b07d8a98eb92ee685c388d974254d1b8ade",
+          "since_utc": "2026-12-01T15:00:09.998840+00:00",
+          "status": "paused"
+        },
+        "focus_states": {
+          "calendar_source_paused": 2
+        },
+        "formal_scopes": 0,
+        "fresh_team_models": 0,
+        "market_fixture_bindings": 2,
+        "market_fixture_rows": 2,
+        "market_references": 0,
+        "model_version": "euro-soccer-venue-lineups-20261128-v1",
+        "observed_fixtures": 0,
+        "research_only": true,
+        "scheduled": 2,
+        "zero_stake_states": {
+          "calendar_source_paused": 2
+        }
+      },
+      "por": {
+        "ambiguous_market_rows": 0,
+        "approved_calendar_sources": {},
+        "archived_team_models": 0,
+        "calendar_fixtures": 3,
+        "calendar_receipt": {
+          "receipt_sha256": "442282a3d7b3d2d456d1818ae000b3f47547aee24260eead75e1b64a31fe32df",
+          "received_at": "2026-12-01T09:04:11.170846+00:00",
+          "sha256": "94aa156631097d574de59e69aa86e0dd1f8f2ea659fabec3bae9426c08b88dcb"
+        },
+        "calendar_source": {
+          "category": "http_refused",
+          "http_status": 401,
+          "sha256": "c1c77bddf03982a92cdb86b470ea1b07d8a98eb92ee685c388d974254d1b8ade",
+          "since_utc": "2026-12-01T15:00:09.998840+00:00",
+          "status": "paused"
+        },
+        "focus_states": {
+          "calendar_source_paused": 3
+        },
+        "formal_scopes": 0,
+        "fresh_team_models": 0,
+        "market_fixture_bindings": 3,
+        "market_fixture_rows": 3,
+        "market_references": 0,
+        "model_version": "euro-soccer-venue-lineups-20261128-v1",
+        "observed_fixtures": 0,
+        "research_only": true,
+        "scheduled": 3,
+        "zero_stake_states": {
+          "calendar_source_paused": 3
+        }
+      },
+      "scop": {
+        "ambiguous_market_rows": 0,
+        "approved_calendar_sources": {},
+        "archived_team_models": 0,
+        "calendar_fixtures": 5,
+        "calendar_receipt": {
+          "receipt_sha256": "7c4e540341f4896ce3d215a014d589119e5511440a13ecc632365c04f31f7e30",
+          "received_at": "2026-12-01T09:06:10.858547+00:00",
+          "sha256": "6dab84a3529f47fa1182066f8f776607c1193da19af592e689da8bba3356fe27"
+        },
+        "calendar_source": {
+          "category": "http_refused",
+          "http_status": 401,
+          "sha256": "c1c77bddf03982a92cdb86b470ea1b07d8a98eb92ee685c388d974254d1b8ade",
+          "since_utc": "2026-12-01T15:00:09.998840+00:00",
+          "status": "paused"
+        },
+        "focus_states": {
+          "calendar_source_paused": 5
+        },
+        "formal_scopes": 0,
+        "fresh_team_models": 0,
+        "market_fixture_bindings": 5,
+        "market_fixture_rows": 5,
+        "market_references": 0,
+        "model_version": "euro-soccer-venue-lineups-20261128-v1",
+        "observed_fixtures": 0,
+        "research_only": true,
+        "scheduled": 5,
+        "zero_stake_states": {
+          "calendar_source_paused": 5
+        }
+      },
+      "sea": {
+        "approved_calendar_sources": {
+          "openfootball": {
+            "historical": 4
+          }
+        },
+        "archived_team_models": 4,
+        "calendar_source": {
+          "category": "http_refused",
+          "http_status": 401,
+          "pause_sha256": "361348a7ecb5275cefa699a60fb7b27f55a4c3e9c7f9d6409e1e1c76d1df409c",
+          "since_utc": "2026-12-05T12:39:20.116557+00:00",
+          "status": "paused"
+        },
+        "focus_states": {
+          "calendar_source_paused": 4
+        },
+        "formal_scopes": 62,
+        "fresh_team_models": 0,
+        "market_references": 0,
+        "scheduled": 4,
+        "zero_stake_states": {
+          "calendar_source_paused": 4
+        }
+      },
+      "tur": {
+        "ambiguous_market_rows": 0,
+        "approved_calendar_sources": {},
+        "archived_team_models": 0,
+        "calendar_fixtures": 4,
+        "calendar_receipt": {
+          "receipt_sha256": "5acd706ee5074079e56bc06df9ba5d8ab7d310bd4129833e3646199e581969a2",
+          "received_at": "2026-12-01T09:03:12.419851+00:00",
+          "sha256": "0b3b1e6dbfcc14d34a3ef33e271e8c5689b0b908b7d9b9d1dbf40b2bd1b6adfe"
+        },
+        "calendar_source": {
+          "category": "http_refused",
+          "http_status": 401,
+          "sha256": "c1c77bddf03982a92cdb86b470ea1b07d8a98eb92ee685c388d974254d1b8ade",
+          "since_utc": "2026-12-01T15:00:09.998840+00:00",
+          "status": "paused"
+        },
+        "focus_states": {
+          "calendar_source_paused": 4
+        },
+        "formal_scopes": 0,
+        "fresh_team_models": 0,
+        "market_fixture_bindings": 4,
+        "market_fixture_rows": 4,
+        "market_references": 0,
+        "model_version": "euro-soccer-venue-lineups-20261128-v1",
+        "observed_fixtures": 0,
+        "research_only": true,
+        "scheduled": 4,
+        "zero_stake_states": {
+          "calendar_source_paused": 4
+        }
+      },
+      "uzb1": {
+        "archived_team_models": 0,
+        "focus_states": {
+          "model_unavailable": 1
+        },
+        "formal_scopes": 0,
+        "fresh_team_models": 0,
+        "market_references": 0,
+        "scheduled": 1,
+        "zero_stake_states": {
+          "research_forecast_missing": 1
+        }
+      }
+    }
+  }
+}
