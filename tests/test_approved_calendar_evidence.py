@@ -2,6 +2,7 @@ from collections import defaultdict
 import copy
 from hashlib import sha256
 import json
+from threading import Barrier
 
 import pytest
 
@@ -99,6 +100,24 @@ def test_identical_source_body_separate_actual_receipts_and_deduplicated_publica
     assert evidence["receipt"]["http_received_at"] != evidence["previous_receipt"]["http_received_at"]
     assert reader.reads.count(later) == 1 and evidence["age_seconds"] == 540
     assert evidence["kickoff_utc"] == "2026-12-05T12:30:00+00:00" and evidence["unplayed"] is True
+
+
+@pytest.mark.parametrize("break_latest_receipt", [False, True])
+def test_independent_center_versions_load_concurrently_with_the_same_cutoff_and_result(reader, break_latest_receipt):
+    first, later = versions(reader, event_changes={"status": 429} if break_latest_receipt else None)
+    serial = cal.calendar_evidence([FIXTURE], AS_OF, reader=reader, anchors=[later, first])
+    simultaneous_manifests = Barrier(2, timeout=5)
+
+    class OrdinaryReader(Reader, cal.HistoryReader):
+        def manifest(self, *pin, as_of):
+            assert as_of == AS_OF
+            simultaneous_manifests.wait()
+            return super().manifest(*pin, as_of=as_of)
+
+    ordinary = OrdinaryReader()
+    ordinary.releases = reader.releases
+    assert cal.calendar_evidence([FIXTURE], AS_OF, reader=ordinary, anchors=[later, first]) == serial
+    assert sorted(a.version for a in ordinary.reads) == ["first", "next"]
 
 
 def test_approved_competitions_without_a_verified_original_do_not_affect_other_fixtures(reader, monkeypatch):

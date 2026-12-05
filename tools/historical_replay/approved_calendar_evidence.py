@@ -2,6 +2,7 @@
 
 import argparse
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from hashlib import sha256
@@ -12,6 +13,7 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from polymarket_alpha_lab.papersim.football_admission.calendar import MODEL_AGE
+from tools.historical_replay import openligadb_followups
 from tools.historical_replay.calendar_snapshot import (
     CALENDAR_LEAGUES, NO_SOURCE, OPENLIGADB_ELEVEN_PIN, OPENLIGADB_ELEVEN_PUBLISHED_AT, OPENLIGADB_LEAGUES,
     OPENLIGADB_SEASONS, calendar_sources,
@@ -634,14 +636,22 @@ def calendar_evidence(fixtures, as_of, *, reader=None, anchors=()):
     if pins:
         for row in reader.request("list", as_of=as_of)["entries"]:
             catalog[row["manifest_sha256"]].append(row)
-    records = defaultdict(list)
-    for pin, targets in pins.items():
+    def load_pin(targets):
         try:
-            loaded = _materialize(reader, catalog[pin[-1]], targets, as_of)
+            return _materialize(reader, catalog.get(targets[0].manifest_sha256, ()), targets, as_of)
         except (KeyError, TypeError, ValueError, RuntimeError, OverflowError):
-            loaded = [(a, {"dataset": a.dataset, "version": a.version, "manifest_sha256": a.manifest_sha256,
-                            "path": a.path, "center_published_at": a.center_published_at,
-                            "http_received_at": None, "publisher_received_at": None}, None) for a in targets]
+            return [(a, {"dataset": a.dataset, "version": a.version, "manifest_sha256": a.manifest_sha256,
+                         "path": a.path, "center_published_at": a.center_published_at,
+                         "http_received_at": None, "publisher_received_at": None}, None) for a in targets]
+
+    # The ordinary reader opens an independent read-only session per call. Preserve original release order.
+    if isinstance(reader, HistoryReader) and len(pins) > 1:
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            groups = list(pool.map(load_pin, pins.values()))
+    else:
+        groups = map(load_pin, pins.values())
+    records = defaultdict(list)
+    for loaded in groups:
         for item in loaded:
             records[(item[0].source, item[0].league)].append(item)
     if "epl" in leagues and cutoff >= instant(DELTA_TIME):
@@ -653,6 +663,7 @@ def calendar_evidence(fixtures, as_of, *, reader=None, anchors=()):
             releases.append(pinned)
     for listing in sorted(releases, key=lambda row: instant(row["published_at"])):
         _direct_events(reader, listing, records, catalog, as_of, leagues)
+    openligadb_followups.extend(reader, catalog, records, as_of, leagues)
     source_receipts = {":".join(scope): [item[1] for item in values] for scope, values in records.items()}
     rows = []
     for f in fixtures:
