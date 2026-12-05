@@ -70,8 +70,10 @@ def main(argv):
         _report("insufficient_time_after_scan")
         return 0
     child = subprocess.Popen([sys.executable, "-I", "-B", __file__, "sync", revision],
-                             env={"PATH": "/usr/bin:/bin", "LC_ALL": "C.UTF-8", "TZ": "UTC",
-                                  "HOME": str(Path.home()), "PYTHONDONTWRITEBYTECODE": "1"},
+                             env={"PATH": "/home/ubuntu/.local/bin:/usr/local/bin:/usr/bin:/bin",
+                                  "LC_ALL": "C.UTF-8", "TZ": "UTC", "HOME": str(Path.home()),
+                                  "XDG_RUNTIME_DIR": f"/run/user/{os.geteuid()}",
+                                  "PYTHONDONTWRITEBYTECODE": "1"},
                              start_new_session=True, stdin=subprocess.DEVNULL,
                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
     try:
