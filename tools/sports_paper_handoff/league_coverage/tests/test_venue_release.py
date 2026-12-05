@@ -10,7 +10,8 @@ def test_withdrawn_coverage_installation_upgrades_and_rolls_back_without_mixing_
     skills = Path(os.environ.get("SPORTS_HANDOFF_TEST_SKILLS", Path.home() / ".codex/skills"))
     _, _, stages = release.staged_skills(tmp_path / "initial", skills)
     withdrawn = stages["candidate"]
-    for patch in (release.REPORT_AGE_PATCH, release.FOCUS_CLOCK_PATCH, release.REPORT_CLOCK_PATCH,
+    for patch in (release.FOCUS_COMPETITION_PATCH, release.REPORT_COMPETITION_PATCH,
+                  release.REPORT_AGE_PATCH, release.FOCUS_CLOCK_PATCH, release.REPORT_CLOCK_PATCH,
                   release.CALENDAR_FOCUS_PATCH, release.CALENDAR_REPORT_PATCH, release.COLLEGE_CONTRACT_PATCH,
                   release.WIRE_PATCH, release.COLLEGE_PATCH,
                   release.STUDY_PATCH, release.VENUE_PATCH):
@@ -32,7 +33,11 @@ def test_production_baed_and_withdrawn_7411_upgrade_and_rollback_to_exact_bytes(
     assert release.digest(old / release.VENUE_READER) == release.PINS[release.VENUE_READER][5]
     for name in release.WIRE_FILES:
         assert release.digest(old / name) == release.PINS[name][-2]
-    before_age = copytree(stages["candidate"], tmp_path / "clock_only_release")
+    before_competitions = copytree(stages["candidate"], tmp_path / "body_age_release")
+    for patch in (release.FOCUS_COMPETITION_PATCH, release.REPORT_COMPETITION_PATCH):
+        subprocess.run(["git", "apply", "--no-index", "--reverse", patch], cwd=before_competitions / release.SPORTS.parent,
+                       check=True, capture_output=True)
+    before_age = copytree(before_competitions, tmp_path / "clock_only_release")
     subprocess.run(["git", "apply", "--no-index", "--reverse", release.REPORT_AGE_PATCH],
                    cwd=before_age / release.SPORTS.parent, check=True, capture_output=True)
     before_clocks = copytree(before_age, tmp_path / "previous_calendar_release")
@@ -48,6 +53,7 @@ def test_production_baed_and_withdrawn_7411_upgrade_and_rollback_to_exact_bytes(
                    cwd=previous / release.SPORTS.parent, check=True, capture_output=True)
     for label, incoming in (("formal_7411", old), ("before_contract_coverage", previous), ("before_calendar", before_calendar),
                             ("before_clocks", before_clocks), ("before_age", before_age),
+                            ("before_competitions", before_competitions),
                             ("candidate", stages["candidate"]), ("baed", old)):
         if label == "baed":
             for patch in (release.FORMAL_BOOK_PATCH, release.STUDY_PATCH, release.COLLEGE_PATCH):
@@ -68,7 +74,11 @@ def test_production_baed_and_withdrawn_7411_upgrade_and_rollback_to_exact_bytes(
             assert release.digest(incoming / release.STUDY_READER) == release.PINS[release.STUDY_READER][5]
         elif label == "before_age":
             assert version != "candidate"
+            assert release.digest(incoming / release.DAILY) == release.PINS[release.DAILY][3]
+        elif label == "before_competitions":
+            assert version != "candidate" and "calendar-competitions" not in version
             assert release.digest(incoming / release.DAILY) == release.PINS[release.DAILY][-2]
+            assert release.digest(incoming / release.STUDY_READER) == release.PINS[release.STUDY_READER][-2]
         else:
             assert version != "candidate" and "formal-wire-members" not in version
         assert release.digest(rebuilt["formal_7411"] / release.VENUE_READER) == release.PINS[release.VENUE_READER][5]

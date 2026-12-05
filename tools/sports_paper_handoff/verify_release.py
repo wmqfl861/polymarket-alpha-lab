@@ -43,7 +43,7 @@ REPORT_AGE_PATCH = HERE / "league_coverage/calendar-report-body-age.patch"
 REPORT_COMPETITION_PATCH = HERE / "league_coverage/calendar-report-competitions.patch"
 FOCUS_COMPETITION_PATCH = HERE / "league_coverage/calendar-focus-competitions.patch"
 CALENDAR_SNAPSHOT = REPO / "tools/historical_replay/calendar_snapshot.py"
-CALENDAR_READER_SHA = "db97a7f943331c6663cbfaac0e626b85c751e8168d5584b865ec54dd83bc62ac"
+CALENDAR_READER_SHA = "a66927d834ee64453bf7e2466956294c18cfb48531765b5a76abfeb3d6ff1fd6"
 DAILY = SPORTS / "football_daily.py"
 LOCAL_DELIVERY = SPORTS / "local_weixin_delivery.py"
 FORMAL_BOOK_PATCH = HERE / "league_coverage/formal-paired-books.patch"
@@ -59,7 +59,7 @@ PINS = {
             "0bf52ca922bf8370259c6ecd825ecfbf86d9cf80c3b2fa8035caa04050662198",
             "f5bdcc1be47f0c722743d23df7261440c99c4293ceeea5cf718de7746bc1200f",
             "f14a65c1e169452596b57abfefb69c63776a5ea6e95fcac51b9d8e711e3babf8",
-            "dc3cbda1ab0bdd9f8bba6bdd3cc435d7dacf4850a52c4ff387ab5bd8b5cbcb08"),
+            "e88511329a528a851f6ebfaa9648eed0a74a48051258ad5b1e423361244b8117"),
     SPORTS / "local_weixin_delivery.py": ("15cc8838990cb7d3324f1f64e061a239b6c37a45d6e109a1b69b567018d5e049",
                                           "f61e1a5b343a71c10c9be17fa611c7409887849acc3f6c7867a82db1bc2b30cb"),
     SPORTS / "basketball_focus.py": ("cac67d9a32291ac6eadef41058fb4d4820fe66bb5f603cdc4b461cbdbe80a3b0",

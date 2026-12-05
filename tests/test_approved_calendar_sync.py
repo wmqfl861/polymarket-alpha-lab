@@ -6,7 +6,9 @@ import pytest
 from polymarket_alpha_lab.papersim.sports_paper_portfolio_store import jsonb
 from tests.test_sports_paper_runtime_adoption import db as db, native as native
 from tools.historical_replay import sync_approved_calendars as sync
-from tools.historical_replay.calendar_snapshot import NO_SOURCE, SOURCE_POLICY, bound_snapshot, calendar_summary
+from tools.historical_replay.calendar_snapshot import (
+    NO_SOURCE, OPENLIGADB_ELEVEN_PIN, OPENLIGADB_ELEVEN_PUBLISHED_AT, SOURCE_POLICY, bound_snapshot, calendar_summary,
+)
 
 
 NOW = datetime(2026, 12, 5, 12, tzinfo=UTC)
@@ -36,7 +38,8 @@ def german_observation():
     fixture = dict(FIXTURE, id="market-bun", league="bun", home="Bayern", away="Mainz")
     obs = {**observation(NOW), "registered_fixture": fixture["id"], "league": "bun", "home": "Bayern", "away": "Mainz"}
     for key in ("receipt", "previous_receipt"):
-        obs["sources"]["openligadb"][key].update(
+        item = obs["sources"]["openligadb"][key]
+        item.update(dataset=OPENLIGADB_ELEVEN_PIN[0], path=f"versions/{item['sha256']}/getmatchdata/bl1/2026.json",
             source_competition={"league": "bun", "league_id": 4937, "shortcut": "bl1", "season": 2026},
             source_url="https://api.openligadb.de/getmatchdata/bl1/2026")
     return fixture, obs
@@ -72,7 +75,9 @@ def test_dutch_calendar_needs_two_original_observations_and_matches_the_native_c
     fx["league"] = obs["league"] = "ere"
     original = obs["sources"]["openligadb"]
     for key in ("receipt", "previous_receipt"):
-        original[key].update(source_competition={"league": "ere", "league_id": 6027, "shortcut": "ERE", "season": 2026},
+        item = original[key]
+        item.update(path=f"versions/{item['sha256']}/getmatchdata/ere/2026/34.json",
+                    source_competition={"league": "ere", "league_id": 6027, "shortcut": "ERE", "season": 2026},
                              source_url="https://api.openligadb.de/getmatchdata/ere/2026/34")
     def read():
         return calendar_summary(sync.document_for(fx, obs, NOW), fx, NOW)["sources"]["openligadb"]
@@ -85,7 +90,8 @@ def test_dutch_calendar_needs_two_original_observations_and_matches_the_native_c
 
 
 @pytest.mark.parametrize("key", ["receipt", "previous_receipt"])
-@pytest.mark.parametrize("defect", ["scope", "missing_scope", "url", "foreign_host", "round", "native_prior"])
+@pytest.mark.parametrize("defect", ["scope", "missing_scope", "url", "foreign_host", "round", "native_prior",
+                                     "dataset", "path", "batch", "manifest"])
 def test_wrong_competition_or_legacy_only_native_observation_cannot_verify_bundesliga(key, defect):
     fixture, observation = german_observation()
     doc = sync.document_for(fixture, observation, NOW)
@@ -94,6 +100,14 @@ def test_wrong_competition_or_legacy_only_native_observation_cannot_verify_bunde
         receipt["source_competition"]["league_id"] = 5996
     elif defect == "missing_scope":
         del receipt["source_competition"]
+    elif defect == "dataset":
+        receipt["dataset"] = "peer-openligadb-epl"
+    elif defect == "path":
+        receipt["path"] = f"versions/{receipt['sha256']}/getmatchdata/pl/2026.json"
+    elif defect == "batch":
+        receipt["batch_id"] = 76
+    elif defect == "manifest":
+        receipt["manifest_sha256"] = OPENLIGADB_ELEVEN_PIN[2]
     elif defect == "native_prior":
         receipt.update(http_status=None, http_evidence_batch_id=57,
                        http_evidence_dataset="peer-football-source-receipts-s2",
@@ -109,6 +123,27 @@ def test_wrong_competition_or_legacy_only_native_observation_cannot_verify_bunde
         }[defect]
     item = bound_snapshot(rehash(doc), fixture, NOW)["sources"]["openligadb"]
     assert item["state"] == "unchecked" and "valid_until" not in item
+
+
+def test_the_first_multi_league_release_binds_its_publication_time_and_keeps_later_releases_extensible():
+    fx, obs = german_observation()
+    published = sync._time(OPENLIGADB_ELEVEN_PUBLISHED_AT)
+    fx["kickoff"] = obs["kickoff_beijing"] = (published+timedelta(hours=3)).isoformat()
+    original = obs["sources"]["openligadb"]
+    original["kickoff_utc"] = fx["kickoff"]
+    for key, at in (("receipt", published - timedelta(minutes=4)), ("previous_receipt", published-timedelta(days=1))):
+        item = original[key]
+        item.update(version=OPENLIGADB_ELEVEN_PIN[1], manifest_sha256=OPENLIGADB_ELEVEN_PIN[2], batch_id=76,
+                    center_published_at=OPENLIGADB_ELEVEN_PUBLISHED_AT,
+                    http_requested_at=(at-timedelta(seconds=1)).isoformat(), http_received_at=at.isoformat())
+    def state():
+        return calendar_summary(sync.document_for(fx, obs, published), fx, published)["sources"]["openligadb"]["state"]
+    assert state() == "fresh"
+    original["receipt"]["center_published_at"] = (published-timedelta(seconds=1)).isoformat()
+    assert state() == "unchecked"
+    original["receipt"].update(version="later-original", manifest_sha256="f"*64, batch_id=77,
+                               center_published_at=published.isoformat())
+    assert state() == "fresh"
 
 
 @pytest.mark.parametrize("league", ["por", "scop", "bel1", "nor", "tur"])

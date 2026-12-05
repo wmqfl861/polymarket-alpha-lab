@@ -116,8 +116,10 @@ def test_report_reads_bundesliga_only_with_the_registered_competition_and_valid_
     doc["source_policy"] = module.SOURCE_POLICY
     source = doc["sources"]["openligadb"]
     for key in ("receipt", "previous_receipt"):
-        source[key].update(source_competition={"league": "bun", "league_id": 4937, "shortcut": "bl1", "season": 2026},
-                           source_url="https://api.openligadb.de/getmatchdata/bl1/2026/13")
+        item = source[key]
+        item.update(dataset=module.OPENLIGADB_ELEVEN_PIN[0], path=f"versions/{item['sha256']}/getmatchdata/bl1/2026/13.json",
+                    source_competition={"league": "bun", "league_id": 4937, "shortcut": "bl1", "season": 2026},
+                    source_url="https://api.openligadb.de/getmatchdata/bl1/2026/13")
     for at, state in ((OBSERVED, "fresh"), (OBSERVED+timedelta(minutes=26), "historical")):
         doc["sha256"] = fixture_predictions._digest({k: v for k, v in doc.items() if k != "sha256"})
         report, _ = display(monkeypatch, [game], {"german": doc}, at)

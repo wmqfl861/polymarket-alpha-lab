@@ -35,6 +35,9 @@ OPENLIGADB_SEASONS = {
     "ere": OpenLigaSeason("ERE", 6027, 2026, 34),
 }
 OPENLIGADB_LEAGUES = frozenset(OPENLIGADB_SEASONS)
+OPENLIGADB_ELEVEN_PIN = ("peer-openligadb-eleven-calendar", "delta-20261205-b8b90b3d0918",
+                        "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91")
+OPENLIGADB_ELEVEN_PUBLISHED_AT = "2026-12-05T13:04:33.458615Z"
 # Earlier receipts have no source policy marker. Their exact provider sets are frozen.
 LEGACY_OPENLIGADB_LEAGUES = frozenset(("epl",))
 
@@ -102,7 +105,19 @@ def _openliga_competition(receipt, league):
         return False
     base = re.escape("https://api.openligadb.de/" + season.source_path)
     match = re.fullmatch(base + r"(?:/([1-9][0-9]?))?/?", source_url)
-    return match is not None and (match[1] is None or int(match[1]) <= season.rounds)
+    if match is None or match[1] is not None and int(match[1]) > season.rounds:
+        return False
+    if league in LEGACY_OPENLIGADB_LEAGUES:
+        return True
+    source_path = season.source_path + ("/" + match[1] if match[1] else "")
+    pin = receipt["dataset"], receipt["version"], receipt["manifest_sha256"]
+    if pin[0] != OPENLIGADB_ELEVEN_PIN[0] or receipt["path"] != f"versions/{receipt['sha256']}/{source_path}.json":
+        return False
+    # New releases from this publisher are verified against their own original manifest by the writer.
+    if pin[1] == OPENLIGADB_ELEVEN_PIN[1] or pin[2] == OPENLIGADB_ELEVEN_PIN[2] or receipt["batch_id"] == 76:
+        return (pin == OPENLIGADB_ELEVEN_PIN and receipt["batch_id"] == 76
+                and _time(receipt["center_published_at"]) == _time(OPENLIGADB_ELEVEN_PUBLISHED_AT))
+    return True
 
 
 def _at_read(name, source, evaluated, now, kickoff, *, league):

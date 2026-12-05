@@ -13,7 +13,8 @@ from zoneinfo import ZoneInfo
 
 from polymarket_alpha_lab.papersim.football_admission.calendar import MODEL_AGE
 from tools.historical_replay.calendar_snapshot import (
-    CALENDAR_LEAGUES, NO_SOURCE, OPENLIGADB_LEAGUES, OPENLIGADB_SEASONS, calendar_sources,
+    CALENDAR_LEAGUES, NO_SOURCE, OPENLIGADB_ELEVEN_PIN, OPENLIGADB_ELEVEN_PUBLISHED_AT, OPENLIGADB_LEAGUES,
+    OPENLIGADB_SEASONS, calendar_sources,
 )
 from tools.historical_replay.openfootball_calendar_check import (
     EPL_UTC_PATH, LEAGUES, OPENFOOTBALL, OPENLIGADB, calendar_rows, check_fixture, club_name, instant,
@@ -27,10 +28,8 @@ BASE_PUBLICATIONS = {
     1: "2026-12-01T23:55:28.624857Z",
     9: "2026-12-02T00:06:39.270187Z",
     11: "2026-12-02T00:08:18.688464Z",
-    76: "2026-12-05T13:04:33.458615Z",
+    76: OPENLIGADB_ELEVEN_PUBLISHED_AT,
 }
-OPENLIGADB_ELEVEN_PIN = ("peer-openligadb-eleven-calendar", "delta-20261205-b8b90b3d0918",
-                        "d44fcb260a6d3436bad17d0bb61b17b0fb961ee7539d62bf88e409783ba9aa91")
 
 
 @dataclass(frozen=True)
