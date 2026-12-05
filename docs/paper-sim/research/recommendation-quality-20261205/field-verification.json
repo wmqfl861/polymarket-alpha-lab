@@ -1,0 +1,137 @@
+{
+  "focus_commit": "5351e3e62727fdc2fcbda9fa4d81e846cbb2083d",
+  "scanner_checkout_at_verification": "c038f7c1991bb842ca052d8a1d680bfdd7cc5921",
+  "registration_commit": "825ad13be8a94501031ec26aa9f7811932e4d1f5",
+  "installation_started_utc": "2026-12-05T05:14:56.689381+00:00",
+  "installed_by_utc": "2026-12-05T05:14:56.710532+00:00",
+  "preinstallation": {
+    "started_utc": "2026-12-05T05:14:09.606827+00:00",
+    "finished_utc": "2026-12-05T05:14:56.520696+00:00",
+    "groups": {
+      "baseline": {
+        "errors": 0,
+        "exit_code": 0,
+        "failures": 0,
+        "passed": 71,
+        "skipped": 0,
+        "tests": 71
+      },
+      "candidate": {
+        "errors": 0,
+        "exit_code": 0,
+        "failures": 0,
+        "passed": 127,
+        "skipped": 0,
+        "tests": 127
+      },
+      "focus": {
+        "errors": 0,
+        "exit_code": 0,
+        "failures": 0,
+        "passed": 49,
+        "skipped": 0,
+        "tests": 49
+      },
+      "historical": {
+        "errors": 0,
+        "exit_code": 0,
+        "failures": 0,
+        "passed": 26,
+        "skipped": 0,
+        "tests": 26
+      }
+    },
+    "verified": true
+  },
+  "field": {
+    "started_utc": "2026-12-05T05:14:57.390234+00:00",
+    "finished_utc": "2026-12-05T05:15:47.687393+00:00",
+    "groups": {
+      "baseline": {
+        "errors": 0,
+        "exit_code": 0,
+        "failures": 0,
+        "passed": 71,
+        "skipped": 0,
+        "tests": 71
+      },
+      "candidate": {
+        "errors": 0,
+        "exit_code": 0,
+        "failures": 0,
+        "passed": 127,
+        "skipped": 0,
+        "tests": 127
+      },
+      "focus": {
+        "errors": 0,
+        "exit_code": 0,
+        "failures": 0,
+        "passed": 49,
+        "skipped": 0,
+        "tests": 49
+      },
+      "historical": {
+        "errors": 0,
+        "exit_code": 0,
+        "failures": 0,
+        "passed": 26,
+        "skipped": 0,
+        "tests": 26
+      }
+    },
+    "schedule": {
+      "basketball-scan_runs_verified_script": true,
+      "basketball_timer_active": true,
+      "basketball_timer_triggers_scan": true,
+      "scheduled_focus_uses_verified_candidate": true,
+      "tick_runs_verified_script": true,
+      "timer_active": true,
+      "timer_triggers_tick": true,
+      "worker_runs_verified_script": true
+    },
+    "installed_sha256": {
+      "basketball_focus.py": "c1a64efff46ab5f2a708547012c3635b778b612e0680b1bb435a6400e1b5368e",
+      "focus_preference.py": "f7c5994b104212eee9c91f97eb8832fdc28d9731a9796eced0e34a2d4abec8db",
+      "football_feed.py": "8578f6c82b66bf2ab63724005e4360e1468f083929cdb5a1c5640276749bc9ec",
+      "football_focus.py": "268a6b4b5238c4dd64964ab5db3f39a853c8d8a1867bf7c931dbccd5415d4f52",
+      "sports_focus.py": "2532029be4ebf1c95e70e896355b151749068830d0319feee2ad6197d91ec898"
+    },
+    "uncovered_test_files": [],
+    "verified": true
+  },
+  "natural_scan": {
+    "entries_verified_against_both_wire_books": 0,
+    "fixtures": 358,
+    "focus_source_issues": {
+      "basketball": {
+        "attempted_batches": 2,
+        "batch_reasons": [],
+        "complete_contracts": 44,
+        "conflicting_contracts": 0,
+        "contracts_without_two_sided_liquidity": 0,
+        "incomplete_batches": 0,
+        "quote_rejections": {
+          "stale_quote": 1
+        },
+        "reason": "unusable_order_books",
+        "requested_batches": 2,
+        "requested_contracts": 44,
+        "usable_contracts": 43
+      }
+    },
+    "matched": 13,
+    "modeled": 13,
+    "natural_timer": true,
+    "new_focus_jobs": 0,
+    "owner_focus_source_errors": 0,
+    "owner_focus_state": "no_focus",
+    "platform_accepted_jobs_at_read": 0,
+    "process_exit": 0,
+    "readback_utc": "2026-12-05T05:18:29.299123+00:00",
+    "rejected": 0,
+    "scan_state": "complete",
+    "submitted_jobs_at_read": 0,
+    "timer_trigger_utc": "2026-12-05T05:18:00.700660+00:00"
+  }
+}
