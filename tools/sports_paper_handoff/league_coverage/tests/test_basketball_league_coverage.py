@@ -1,10 +1,14 @@
 from datetime import timedelta
+import json
+import tarfile
 from types import SimpleNamespace
 
 import pytest
 
 import basketball_focus as focus
 import sports_focus
+from polymarket_alpha_lab.papersim.basketball_scan import models as registered
+from polymarket_alpha_lab.papersim.basketball_study.models import ARCHIVE
 from tools.sports_paper_handoff.recommendation_quality.tests.test_paired_focus_books import NOW, TIP, batch, book
 from tools.sports_paper_handoff.tests.test_basketball_prices import _market_fixture
 
@@ -24,22 +28,20 @@ def fixture(league, probabilities=(.67, .68)):
     return {"id": info["id"], "info": info, "revision": 3, "kickoff": TIP}, raw
 
 
-def repo_or_installed(league):
-    if league in focus.basketball.INDEPENDENT_LEAGUES:
-        return focus.basketball
-    from polymarket_alpha_lab.papersim.sports_settlement import basketball
-    return basketball
-
-
 def prove_official(monkeypatch, row):
-    provider = repo_or_installed(row["info"]["league"])
-    official = row["info"]["basketball_official"] | {"schedule_source": "https://example.org/basketball/3059",
-                                                     "schedule_observed_at": NOW.isoformat()}
-    monkeypatch.setattr(provider, "_official_summary", lambda *args: (official, None))
+    saved = row["info"]["basketball_official"]
+    official = saved | {"schedule_source": "https://example.org/basketball/3059",
+                                                     "schedule_observed_at": NOW.isoformat(),
+                                                     "venue_field": "isNeutralVenue", "venue_field_value": saved["neutral"],
+                                                     "home_names": [row["info"]["home"]], "away_names": [row["info"]["away"]],
+                                                     "venue_record_sha256": "a" * 64}
+    row["euro_replay_inputs"] = {"model_at": NOW.isoformat(), "cache": {}}
+    monkeypatch.setattr(focus, "_euro_current", lambda *args: official)
+    monkeypatch.setattr(registered, "forecast", lambda *args: row["info"]["model"])
     return official
 
 
-@pytest.mark.parametrize("league", sorted(focus.models.EURO_LEAGUES))
+@pytest.mark.parametrize("league", sorted(set(focus.models.EURO_LEAGUES) & focus.basketball.INDEPENDENT_LEAGUES))
 def test_each_registered_european_model_with_exact_proof_reaches_the_normal_zero_stake_shortlist(monkeypatch, league):
     row, raw = fixture(league)
     evidence = prove_official(monkeypatch, row)
@@ -62,6 +64,7 @@ def test_each_registered_european_model_with_exact_proof_reaches_the_normal_zero
     assert len(result["model_probabilities"]) == 2 and result["official_source"] == evidence["schedule_source"]
     assert result["amount_cny"] == 0 and result["research_only"] is True
     assert result["price"] == .56 and result["market_probability"] == pytest.approx(.55)
+    assert result["venue_proof"]["venue_replay_sha256"] == row["info"]["model"]["sha256"]
 
 
 @pytest.mark.parametrize("issue", ["stale_model", "wrong_game_id", "post_tip", "unmatched_provider", "changed_venue"])
@@ -79,7 +82,7 @@ def test_europe_fails_closed_when_fixture_or_forecast_cannot_be_proved(monkeypat
     elif issue == "changed_venue":
         evidence["neutral"] = True
     else:
-        monkeypatch.setattr(focus.basketball, "_official_summary", lambda *args: (None, None))
+        monkeypatch.setattr(focus, "_euro_current", lambda *args: None)
     assert focus._euro_fixture(row, lambda: NOW, float("inf")) is None
 
 
@@ -89,6 +92,80 @@ def test_european_registered_model_accepts_the_same_confirmed_neutral_venue(monk
     prove_official(monkeypatch, row)
     pair, official = focus._euro_fixture(row, lambda: NOW, float("inf"))
     assert pair == (row["info"]["model"],) and official["neutral"] is True
+
+
+@pytest.fixture(scope="module")
+def sealed_eurocup_game():
+    with tarfile.open(ARCHIVE / "europe-basketball/frozen_inputs.tar.gz") as archive:
+        games = json.load(archive.extractfile("U2026.json"))["data"]
+    return next(game for game in games if game["identifier"] == "U2026_144")
+
+
+@pytest.mark.parametrize("change, expected", [
+    ("original", None), ("matching_neutral", None), ("missing_venue", "official_venue_unverified"),
+    ("venue_string", "official_venue_unverified"), ("venue_changed", "europe_model_venue_replay_mismatch"),
+    ("different_batch", "europe_model_input_batch_unavailable"),
+    ("changed_probability", "europe_model_venue_replay_mismatch"), ("swapped", "official_fixture_unverified"),
+    ("missed_deadline", "europe_model_verification_timed_out")])
+def test_original_eurocup_record_and_full_production_model_venue_replay(monkeypatch, sealed_eurocup_game, change, expected):
+    raw = sealed_eurocup_game.copy()
+    if change == "matching_neutral":
+        raw["isNeutralVenue"] = True
+    game = focus.models.eurocl_fixture(raw)
+    row, _ = fixture("bkeurocup")
+    row["info"].update(kickoff=game["kickoff"], basketball_official=game,
+                       home=game["home_names"][0], away=game["away_names"][0])
+    row["kickoff"] = focus.feed.stamp(game["kickoff"])
+    now = row["kickoff"] - timedelta(hours=1)
+    model = registered.forecast(row["info"], game, {}, now)
+    assert model["variant_names"] == ["baseline", "registered-candidate"] and len(model["distributions"]) == 2
+    row["info"]["model"] = model
+    row["euro_replay_inputs"] = {"model_at": now.isoformat(), "cache": {}}
+    if change == "missing_venue":
+        del raw["isNeutralVenue"]
+    elif change == "venue_string":
+        raw["isNeutralVenue"] = "false"
+    elif change == "venue_changed":
+        raw["isNeutralVenue"] = True
+        row["info"]["basketball_official"] = focus.models.eurocl_fixture(raw)
+    elif change == "different_batch":
+        row["euro_replay_inputs"]["model_at"] = (now + timedelta(seconds=1)).isoformat()
+    elif change == "swapped":
+        row["info"]["home"], row["info"]["away"] = row["info"]["away"], row["info"]["home"]
+    elif change == "changed_probability":
+        model["moneyline"][0] += .005
+        model["sha256"] = focus.feed.document_digest({k: v for k, v in model.items() if k != "sha256"})
+    opened = []
+    def public(url, *args):
+        opened.append(url)
+        return raw, now
+    monkeypatch.setattr(focus.basketball, "_get_safe", public)
+    issues = set()
+    matched = focus._euro_fixture(row, lambda: now, 0 if change == "missed_deadline" else float("inf"), issues)
+    assert opened == [focus.basketball._eurocup_game_url(game)] and issues == ({expected} if expected else set())
+    if expected:
+        assert matched is None
+    else:
+        assert matched[0] == (model,) and matched[1]["venue_record_sha256"] == focus.feed.document_digest(raw)
+        assert matched[1]["venue_replay_sha256"] == model["sha256"]
+        assert matched[1]["neutral"] is (change == "matching_neutral")
+        if change == "original":
+            assert model["moneyline"] == pytest.approx((.670835323909811, .6944518984779994))
+
+
+@pytest.mark.parametrize("host, expected", [(None, None), (0, None), (False, None), (19, None),
+                                            (51, False), (123, True)])
+def test_vtb_host_field_distinguishes_confirmed_home_neutral_and_unknown(host, expected):
+    _, venue = focus._euro_venue("bkvtb", {"hostingTeamId": host}, {"home_id": "51", "away_id": "19"})
+    assert venue is expected
+
+
+@pytest.mark.parametrize("league", sorted(set(focus.models.EURO_LEAGUES) - focus.basketball.INDEPENDENT_LEAGUES))
+def test_historical_only_european_leagues_report_unconfirmed_inputs_without_inventing_a_provider(league):
+    row, _ = fixture(league)
+    reasons = set()
+    assert focus._euro_fixture(row, lambda: NOW, float("inf"), reasons) is None
+    assert reasons == {"official_fixture_unverified"}
 
 
 @pytest.mark.parametrize("issue", ["only_one_side", "different_batch", "model_disagreement"])

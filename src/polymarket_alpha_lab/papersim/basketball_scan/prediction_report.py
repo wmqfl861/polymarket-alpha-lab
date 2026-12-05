@@ -5,6 +5,7 @@ from datetime import UTC, date, datetime, time, timedelta
 from hashlib import sha256
 from math import isfinite
 
+from .. import basketball_league_calendars
 from ..basketball_study import models
 from ..basketball_study.public_data import number, record, rows, stamp, utc_iso
 from ..sports_settlement import basketball, college, database
@@ -104,6 +105,16 @@ def basketball_predictions(info, *, as_of, college_forecast=None):
     if (official.get("state") != "scheduled" or _instant(official.get("kickoff")) != tip
             or not all(official.get(key) for key in ("provider", "id", "home_id", "away_id"))
             or official["home_id"] == official["away_id"]):
+        if league in basketball_league_calendars.READERS and league not in basketball.INDEPENDENT_LEAGUES:
+            gap = _unavailable("independent_fixture_missing")
+            gap["evidence"] = {
+                "registered_calendar_provider": basketball_league_calendars.PROVIDERS[league],
+                "required_model_inputs": ["verified_fixture_and_teams", "verified_home_or_neutral_venue",
+                                          "pregame_history_bound_to_same_teams"],
+            }
+            if info.get("reason") in {"independent_provider_unavailable", "independent_fixture_missing"}:
+                gap["evidence"]["scan_reason"] = info["reason"]
+            return gap
         return _unavailable(info.get("reason") if info.get("reason") in
                             {"independent_provider_unavailable", "independent_fixture_missing"}
                             else "independent_fixture_missing")

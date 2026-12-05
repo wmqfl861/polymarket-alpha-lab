@@ -66,6 +66,23 @@ def test_euro_candidate_and_pregame_time_and_digest_validation():
     assert report.basketball_predictions(info, as_of=NOW)["probabilities"] == {}
 
 
+@pytest.mark.parametrize(("league", "provider"), [
+    ("bkligend", "acb"), ("bkseriea", "legabasket"), ("bkfr1", "chorale-roanne"),
+    ("bkfr2", "stade-rochelais"), ("bkcl", "fiba-bcl"),
+])
+def test_registered_european_calendar_is_reported_when_model_fixture_is_unverified(league, provider):
+    info = fixture(league) | {"reason": "independent_provider_unavailable"}
+    result = report.basketball_predictions(info, as_of=NOW)
+    assert result["probabilities"] == {} and result["models"] == []
+    assert result["reason"] == "independent_fixture_missing"
+    assert result["evidence"] == {
+        "registered_calendar_provider": provider,
+        "required_model_inputs": ["verified_fixture_and_teams", "verified_home_or_neutral_venue",
+                                  "pregame_history_bound_to_same_teams"],
+        "scan_reason": "independent_provider_unavailable",
+    }
+
+
 def test_college_requires_exact_fixture_and_recent_ratings_without_substituting_market_odds():
     info = fixture("cwbb")
     frozen = {"model_version": college.VERSION, "fixture_key": info["id"], "league": "cwbb", "kickoff": TIP,

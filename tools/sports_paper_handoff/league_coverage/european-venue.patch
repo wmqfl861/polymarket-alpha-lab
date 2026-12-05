@@ -1,0 +1,173 @@
+--- a/scripts/basketball_focus.py
++++ b/scripts/basketball_focus.py
+@@ -189,6 +189,18 @@
+           AND info ? 'basketball_official' AND info ? 'model' ORDER BY kickoff,id
+         """, (sorted(EURO_FOCUS), *args)).fetchall()
+     regional = [r for r in euro if r["info"].get("league") in EURO_FOCUS]
++    if regional:
++        # Discovery saves the model, its input cache and its scan receipt in one transaction.
++        # Read just the European inputs, once; no database handles enter the worker threads.
++        inputs = connection.execute("""
++            SELECT s.payload->>'window_start' AS model_at,
++                   jsonb_build_object('boards',c.payload->'boards','europe_finals',c.payload->'europe_finals',
++                                      'bbl_training',c.payload->'bbl_training') AS cache
++            FROM source_cache c JOIN source_cache s ON s.cache_key='basketball/scan'
++            WHERE c.cache_key='basketball/1' AND age(c.xmin)>=age(s.xmin)
++              AND s.payload->>'state' IN ('complete','partial')
++            """).fetchone()
++        regional = [row | {"euro_replay_inputs": inputs} for row in regional]
+     if not connection.execute("SELECT to_regclass('football_notify.college_basketball_forecast') AS ready").fetchone()["ready"]:
+         return nba + regional
+     try:
+@@ -250,26 +262,104 @@
+     return (baseline, updated), player_news.nba_availability(info, official, raw, fetch_recent)
+
+
+-def _euro_fixture(row, clock, deadline):
+-    info = row["info"]
+-    evidence = basketball
+-    if info["league"] not in basketball.INDEPENDENT_LEAGUES:
+-        from polymarket_alpha_lab.papersim.sports_settlement import basketball as evidence
+-    saved = feed.record(info.get("basketball_official"))
+-    official, _ = evidence._official_summary(info, saved, clock, deadline)
+-    checked = clock()
+-    if (not official or official.get("state") != "scheduled" or type(saved.get("neutral")) is not bool
+-            or official.get("neutral") is not saved["neutral"]
+-            or feed.stamp(official.get("kickoff")) != row["kickoff"] or checked >= row["kickoff"]):
+-        return None
+-    source = official.get("schedule_source")
+-    acquired = feed.stamp(official.get("schedule_observed_at"))
+-    if not source or acquired is None or acquired > checked:
++def _euro_venue(league, raw, game):
++    if league != "bkvtb":
++        value = raw.get("isNeutralVenue")
++        return ("isNeutralVenue", value) if type(value) is bool else (None, None)
++    host = feed.numeric_id(raw.get("hostingTeamId"))
++    if not host or host.startswith("0") or host == game["away_id"]:
++        # An unknown venue or the visiting team's own arena cannot support the normal home advantage.
++        return None, None
++    return "hostingTeamId", host != game["home_id"]
++
++
++def _euro_current(league, saved, clock, deadline):
++    """Keep the original venue field from the same registered request used for the fixture check."""
++    year = saved.get("season_year")
++    if league not in basketball.INDEPENDENT_LEAGUES or type(year) is not int:
++        return None
++    if league == "bkbbl":
++        key = feed.numeric_id(saved.get("id"))
++        if not key or saved.get("provider") != basketball.bbl.PROVIDER:
++            return None
++        url = f"{basketball.bbl.ORIGIN}/spiele/{key}"
++        page, observed, _ = basketball.bbl._page(url, clock, deadline)
++        raw = feed.record(feed.record(page).get("initialGameData"))
++        game = basketball.bbl._game(raw, basketball.bbl._navigation(feed.record(page)))
++    elif league == "bkeurocup":
++        url = basketball._eurocup_game_url(saved)
++        if not url:
++            return None
++        data, observed = basketball._get_safe(url, deadline, clock)
++        raw = feed.record(data)
++        game = models.eurocl_fixture(raw)
++    else:
++        if league == "euroleague":
++            url = f"{basketball.EUROLEAGUE}/E/seasons/E{year}/games"
++            parser = models.eurocl_fixture
++        elif league == "bkvtb":
++            url = f"{basketball.VTB}/{year + 1}/matches?limit=1000"
++            parser = models.vtb_fixture
++        else:
++            return None
++        data, observed = basketball._get_safe(url, deadline, clock)
++        payload = feed.record(data)
++        rows = payload.get("data")
++        total = payload.get("total", feed.record(payload.get("meta")).get("count"))
++        if not isinstance(rows, list) or type(total) is not int or len(rows) != total:
++            return None
++        key = "matchId" if league == "bkvtb" else "identifier"
++        matches = [item for item in feed.rows(rows) if str(item.get(key)) == saved.get("id")]
++        if len(matches) != 1:
++            return None
++        raw = matches[0]
++        game = parser(raw)
++    if (not game or not observed or game.get("season_year") != year
++            or basketball._official_id(game) != basketball._official_id(saved)):
+         return None
+-    verified = evidence._verified_model(info, official, checked)
+-    if not verified or verified["model_version"] != models.EURO_VERSION:
++    field, neutral = _euro_venue(league, raw, game)
++    return game | {"neutral": neutral, "schedule_source": url, "schedule_observed_at": feed.utc_iso(observed),
++                   "venue_field": field, "venue_field_value": raw.get(field), "venue_record_sha256": feed.document_digest(raw)}
++
++
++def _euro_fixture(row, clock, deadline, issues=None):
++    from polymarket_alpha_lab.papersim.basketball_scan import models as registered
++
++    def reject(reason):
++        if issues is not None:
++            issues.add(reason)
+         return None
+-    return (verified,), official
++
++    info = row["info"]
++    saved = feed.record(info.get("basketball_official"))
++    try:
++        official = _euro_current(info["league"], saved, clock, deadline)
++        checked = clock()
++        acquired = feed.stamp((official or {}).get("schedule_observed_at"))
++        if (not official or official.get("state") != "scheduled" or not acquired or acquired > checked
++                or not official.get("schedule_source") or feed.stamp(official.get("kickoff")) != row["kickoff"]
++                or checked >= row["kickoff"] or not basketball._match(info, [official])):
++            return reject("official_fixture_unverified")
++        if (not official.get("venue_field") or type(saved.get("neutral")) is not bool
++                or official.get("neutral") is not saved["neutral"]):
++            return reject("official_venue_unverified")
++        verified = basketball._verified_model(info, official, checked)
++        if not verified or verified["model_version"] != models.EURO_VERSION:
++            return reject("europe_model_identity_or_freshness_unverified")
++        inputs = row.get("euro_replay_inputs") or {}
++        model_at = feed.stamp(verified["observed_at"])
++        if feed.stamp(inputs.get("model_at")) != model_at or not isinstance(inputs.get("cache"), dict):
++            return reject("europe_model_input_batch_unavailable")
++        if monotonic() >= deadline:
++            return reject("europe_model_verification_timed_out")
++        replay = registered.forecast(info, official, inputs["cache"], model_at)
++        if monotonic() >= deadline or clock() >= row["kickoff"]:
++            return reject("europe_model_verification_timed_out")
++        if replay != verified:
++            return reject("europe_model_venue_replay_mismatch")
++        return (verified,), official | {"venue_replay_sha256": verified["sha256"]}
++    except (OSError, KeyError, TypeError, ValueError, ArithmeticError):
++        return reject("europe_model_or_official_input_unavailable")
+
+
+ def _college_fixture(row, boards):
+@@ -484,7 +574,7 @@
+     with ThreadPoolExecutor(max_workers=12) as pool:
+         board_requests = {key: pool.submit(college_source.board, *key, clock, deadline) for key in board_keys}
+         recent = _recent_boxes(clock, deadline)
+-        model_requests = {row["id"]: (pool.submit(_euro_fixture, row, clock, deadline) if row["info"]["league"] in EURO_FOCUS
++        model_requests = {row["id"]: (pool.submit(_euro_fixture, row, clock, deadline, issues[row["id"]]) if row["info"]["league"] in EURO_FOCUS
+                           else pool.submit(_nba_fixture, row, clock, deadline, recent)) for row in rows if "official_id" not in row}
+         boards = {key: request.result() for key, request in board_requests.items()}
+         slates = {key: college_source._event_day(boards, *key)[0] for key in college_days}
+@@ -499,7 +589,9 @@
+             elif (verified := model_requests[row["id"]].result()) is not None:
+                 pair, context = verified
+                 if row["info"]["league"] in EURO_FOCUS:
+-                    row = row | {"source_url": context["schedule_source"]}
++                    row = row | {"source_url": context["schedule_source"], "venue_proof": {
++                        key: context[key] for key in ("neutral", "venue_field", "venue_field_value", "venue_record_sha256",
++                                                      "schedule_observed_at", "venue_replay_sha256")}}
+                 else:
+                     player_contexts[row["id"]] = context
+                 work.append((row, pair, pool.submit(_nba_markets, row, pair, clock, deadline, issues[row["id"]])))
+@@ -545,6 +637,8 @@
+             seen_books.setdefault(row["info"]["league"], set()).add(row["id"])
+         observation = _evaluate(row, pair, market, batch, clock(), player_contexts.get(row["id"]))
+         if observation:
++            if "venue_proof" in row:
++                observation["venue_proof"] = row["venue_proof"]
+             observations.append(observation)
+     report_issues()
+     _ncaa_counts("priced_direction_passed", observations)

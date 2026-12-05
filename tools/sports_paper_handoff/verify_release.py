@@ -29,6 +29,8 @@ PAIRED_PATCH = HERE / "recommendation_quality/paired-focus-books.patch"
 DISPLAY_PATCH = HERE / "recommendation_quality/market-probability-display.patch"
 DIAGNOSTICS_PATCH = HERE / "recommendation_quality/focus-book-diagnostics.patch"
 LEAGUE_PATCHES = tuple(HERE / "league_coverage" / name for name in ("football.patch", "basketball.patch", "coverage.patch"))
+VENUE_PATCH = HERE / "league_coverage/european-venue.patch"
+VENUE_READER = SPORTS / "basketball_focus.py"
 FOCUS_COMMON = SPORTS / "football_feed.py"
 LEAGUE_FILES = tuple(SPORTS / name for name in ("football_focus.py", "basketball_focus.py", "sports_focus.py"))
 FOCUS_FILES = (FOCUS_COMMON, *(SPORTS / name for name in ("focus_preference.py", "basketball_focus.py", "football_focus.py", "sports_focus.py")))
@@ -40,7 +42,8 @@ PINS = {
     SPORTS / "basketball_focus.py": ("cac67d9a32291ac6eadef41058fb4d4820fe66bb5f603cdc4b461cbdbe80a3b0",
                                     "2b6b38e94d3c409ea923c09b064eb950e001dd8b6651a70d09cbb02007e92a58",
                                     "c1a64efff46ab5f2a708547012c3635b778b612e0680b1bb435a6400e1b5368e",
-                                    "700e2f17fd9637034d746e22f4fcb654adaa96ac3304b058b7053f7a6044c7e3"),
+                                    "700e2f17fd9637034d746e22f4fcb654adaa96ac3304b058b7053f7a6044c7e3",
+                                    "b5e5d44c7a6cef749ef08887f47e3a799c7b9d657733b82460f554b2882728cd"),
     SPORTS / "football_focus.py": ("49cfe846ddb5a339e27ebee39d367f882d9ad1b50e94be4d742c470bd983ace1",
                                   "893320fb67483e1b87f3029bce3e3ddce8c3108c5056d09a2c3fc69b0050bcc2",
                                   "268a6b4b5238c4dd64964ab5db3f39a853c8d8a1867bf7c931dbccd5415d4f52",
@@ -84,7 +87,8 @@ def staged_skills(tmp, skills):
     margin_installed = versions.pop()
     receipt_installed = installed[RECEIPT_ENTRY] == PINS[RECEIPT_ENTRY][-1]
     markets_installed = installed[MARKET_ENTRY] == PINS[MARKET_ENTRY][-1]
-    versions = {PINS[name].index(installed[name]) for name in LEAGUE_FILES}
+    venue_installed = installed[VENUE_READER] == PINS[VENUE_READER][-1]
+    versions = {min(PINS[name].index(installed[name]), 3) for name in LEAGUE_FILES}
     if len(versions) != 1:
         raise ValueError("partial recommendation quality installation")
     focus_version = versions.pop()
@@ -96,7 +100,8 @@ def staged_skills(tmp, skills):
                (markets_installed, MARKET_PATCH, SPORTS.parent))
     focus_changes = ((focus_version >= 1, PAIRED_PATCH, SPORTS.parent), (focus_version >= 1, DISPLAY_PATCH, SPORTS.parent),
                      (focus_version >= 2, DIAGNOSTICS_PATCH, SPORTS.parent),
-                     *((focus_version >= 3, patch, SPORTS.parent) for patch in LEAGUE_PATCHES))
+                     *((focus_version >= 3, patch, SPORTS.parent) for patch in LEAGUE_PATCHES),
+                     (venue_installed, VENUE_PATCH, SPORTS.parent))
     staged = {}
     for label in ("baseline", "candidate", "focus"):
         stage = tmp / label
@@ -129,7 +134,9 @@ def staged_skills(tmp, skills):
         version += "+book-diagnostics"
     if focus_version >= 3:
         version += "+league-coverage"
-    if margin_installed and receipt_installed and markets_installed and focus_version == 3:
+    if venue_installed:
+        version += "+verified-venue"
+    if margin_installed and receipt_installed and markets_installed and venue_installed:
         version = "candidate"
     return version, {str(k): v for k, v in installed.items()}, staged
 
@@ -294,7 +301,7 @@ def main(argv=None):
               "patch_sha256": digest(PATCH), "receipt_patch_sha256": digest(RECEIPT_PATCH),
               "market_patch_sha256": digest(MARKET_PATCH), "paired_patch_sha256": digest(PAIRED_PATCH),
               "focus_display_patch_sha256": digest(DISPLAY_PATCH), "focus_diagnostics_patch_sha256": digest(DIAGNOSTICS_PATCH),
-              "league_patch_sha256": {patch.name: digest(patch) for patch in LEAGUE_PATCHES}}
+              "league_patch_sha256": {patch.name: digest(patch) for patch in (*LEAGUE_PATCHES, VENUE_PATCH)}}
     with TemporaryDirectory(prefix="sports-release-") as directory:
         tmp = Path(directory)
         version, manifest, staged = staged_skills(tmp, skills)
