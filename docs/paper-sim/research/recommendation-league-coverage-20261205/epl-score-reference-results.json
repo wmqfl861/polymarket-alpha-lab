@@ -1,0 +1,2444 @@
+{
+  "as_of_utc": "2026-12-05T12:45:00+00:00",
+  "calculated_at_utc": "2026-12-05T12:54:08.347066+00:00",
+  "protocol_commit": "1f388f3d57f576d247814eb1198de169aa4f9cdb",
+  "input_fixture_list_sha256": "99be852c0b8e034a8a844b0dde706306084724714888989dd07912d5fad30282",
+  "model": "published EPL opponent-adjusted score research",
+  "winner_order": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "total_order": [
+    "over_2_5",
+    "under_2_5"
+  ],
+  "amount_cny": 0,
+  "eligible_for_recommendation": false,
+  "training_by_season": {
+    "2425": 380,
+    "2526": 380,
+    "2627": 128
+  },
+  "training_count": 888,
+  "last_training_kickoff": "2026-12-02T20:15:00+00:00",
+  "league_baseline": {
+    "over_2_5": [
+      0.528507223370437,
+      0.471492776629563
+    ],
+    "winner": [
+      0.43648893408059314,
+      0.2505815480309733,
+      0.3129295178884336
+    ]
+  },
+  "fixtures": [
+    {
+      "home": "Chelsea FC",
+      "away": "Liverpool FC",
+      "kickoff": "2026-12-05T12:30:00+00:00",
+      "match_id": 86662,
+      "status": "outside_registered_lead"
+    },
+    {
+      "home": "Aston Villa FC",
+      "away": "Crystal Palace FC",
+      "kickoff": "2026-12-05T15:00:00+00:00",
+      "match_id": 86660,
+      "status": "score_only_research",
+      "team": {
+        "over_2_5": [
+          0.5758355329153455,
+          0.4241644670846545
+        ],
+        "winner": [
+          0.5676181219115995,
+          0.2211887852257756,
+          0.21119309286262486
+        ]
+      }
+    },
+    {
+      "home": "Manchester United FC",
+      "away": "Coventry City FC",
+      "kickoff": "2026-12-05T15:00:00+00:00",
+      "match_id": 86665,
+      "status": "score_only_research",
+      "team": {
+        "over_2_5": [
+          0.6423327248155113,
+          0.3576672751844887
+        ],
+        "winner": [
+          0.5504286358225411,
+          0.21354228765413227,
+          0.23602907652332664
+        ]
+      }
+    },
+    {
+      "home": "Leeds United FC",
+      "away": "Ipswich Town FC",
+      "kickoff": "2026-12-05T15:00:00+00:00",
+      "match_id": 86664,
+      "status": "score_only_research",
+      "team": {
+        "over_2_5": [
+          0.5731798683415507,
+          0.42682013165844934
+        ],
+        "winner": [
+          0.6306676165840345,
+          0.2053362496895007,
+          0.16399613372646482
+        ]
+      }
+    },
+    {
+      "home": "AFC Bournemouth",
+      "away": "Hull City AFC",
+      "kickoff": "2026-12-05T15:00:00+00:00",
+      "match_id": 86659,
+      "status": "team_history_unverified",
+      "missing_ids": [
+        86558
+      ]
+    },
+    {
+      "home": "Nottingham Forest FC",
+      "away": "Brighton & Hove Albion FC",
+      "kickoff": "2026-12-05T17:30:00+00:00",
+      "match_id": 86667,
+      "status": "score_only_research",
+      "team": {
+        "over_2_5": [
+          0.47178116446605156,
+          0.5282188355339484
+        ],
+        "winner": [
+          0.33615546290853043,
+          0.26554864318069793,
+          0.3982958939107717
+        ]
+      }
+    },
+    {
+      "home": "Brentford FC",
+      "away": "Manchester City FC",
+      "kickoff": "2026-12-05T20:00:00+00:00",
+      "match_id": 86661,
+      "status": "team_history_unverified",
+      "missing_ids": [
+        86558
+      ]
+    }
+  ],
+  "unresolved_eligible_history": [
+    {
+      "id": 86558,
+      "home": "bournemouth",
+      "away": "brentford",
+      "issues": [],
+      "observed_scores": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    }
+  ],
+  "current_season_training": [
+    {
+      "home": "arsenal",
+      "away": "coventry",
+      "season": "2627",
+      "kickoff": "2026-08-21T19:00:00+00:00",
+      "score": [
+        3,
+        0
+      ],
+      "id": 86528,
+      "members": [
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2",
+        "d74132581d5154cb9f878d2103f5809de5b8fe21f5ba6e75521a0cbdd39b953a"
+      ]
+    },
+    {
+      "home": "hull",
+      "away": "manchester united",
+      "season": "2627",
+      "kickoff": "2026-08-22T11:30:00+00:00",
+      "score": [
+        2,
+        0
+      ],
+      "id": 86529,
+      "members": [
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2",
+        "d74132581d5154cb9f878d2103f5809de5b8fe21f5ba6e75521a0cbdd39b953a"
+      ]
+    },
+    {
+      "home": "everton",
+      "away": "crystal palace",
+      "season": "2627",
+      "kickoff": "2026-08-22T14:00:00+00:00",
+      "score": [
+        2,
+        0
+      ],
+      "id": 86530,
+      "members": [
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2",
+        "d74132581d5154cb9f878d2103f5809de5b8fe21f5ba6e75521a0cbdd39b953a"
+      ]
+    },
+    {
+      "home": "ipswich",
+      "away": "sunderland",
+      "season": "2627",
+      "kickoff": "2026-08-22T14:00:00+00:00",
+      "score": [
+        2,
+        1
+      ],
+      "id": 86531,
+      "members": [
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2",
+        "d74132581d5154cb9f878d2103f5809de5b8fe21f5ba6e75521a0cbdd39b953a"
+      ]
+    },
+    {
+      "home": "nottingham forest",
+      "away": "leeds",
+      "season": "2627",
+      "kickoff": "2026-08-22T14:00:00+00:00",
+      "score": [
+        0,
+        1
+      ],
+      "id": 86532,
+      "members": [
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2",
+        "d74132581d5154cb9f878d2103f5809de5b8fe21f5ba6e75521a0cbdd39b953a"
+      ]
+    },
+    {
+      "home": "brentford",
+      "away": "tottenham",
+      "season": "2627",
+      "kickoff": "2026-08-22T16:30:00+00:00",
+      "score": [
+        3,
+        0
+      ],
+      "id": 86533,
+      "members": [
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2",
+        "d74132581d5154cb9f878d2103f5809de5b8fe21f5ba6e75521a0cbdd39b953a"
+      ]
+    },
+    {
+      "home": "brighton",
+      "away": "aston villa",
+      "season": "2627",
+      "kickoff": "2026-08-23T13:00:00+00:00",
+      "score": [
+        4,
+        0
+      ],
+      "id": 86534,
+      "members": [
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2",
+        "d74132581d5154cb9f878d2103f5809de5b8fe21f5ba6e75521a0cbdd39b953a"
+      ]
+    },
+    {
+      "home": "manchester city",
+      "away": "bournemouth",
+      "season": "2627",
+      "kickoff": "2026-08-23T13:00:00+00:00",
+      "score": [
+        2,
+        1
+      ],
+      "id": 86535,
+      "members": [
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2",
+        "d74132581d5154cb9f878d2103f5809de5b8fe21f5ba6e75521a0cbdd39b953a"
+      ]
+    },
+    {
+      "home": "newcastle",
+      "away": "liverpool",
+      "season": "2627",
+      "kickoff": "2026-08-23T15:30:00+00:00",
+      "score": [
+        2,
+        2
+      ],
+      "id": 86536,
+      "members": [
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2",
+        "d74132581d5154cb9f878d2103f5809de5b8fe21f5ba6e75521a0cbdd39b953a"
+      ]
+    },
+    {
+      "home": "fulham",
+      "away": "chelsea",
+      "season": "2627",
+      "kickoff": "2026-08-24T19:00:00+00:00",
+      "score": [
+        2,
+        3
+      ],
+      "id": 86537,
+      "members": [
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2",
+        "d74132581d5154cb9f878d2103f5809de5b8fe21f5ba6e75521a0cbdd39b953a"
+      ]
+    },
+    {
+      "home": "crystal palace",
+      "away": "manchester city",
+      "season": "2627",
+      "kickoff": "2026-08-28T19:00:00+00:00",
+      "score": [
+        1,
+        4
+      ],
+      "id": 86538,
+      "members": [
+        "07e46ec50cf6a652bbcfe0ff3ce4c0e30d674f387321b065d5b64c6009b8248a",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "liverpool",
+      "away": "nottingham forest",
+      "season": "2627",
+      "kickoff": "2026-08-29T11:30:00+00:00",
+      "score": [
+        2,
+        2
+      ],
+      "id": 86539,
+      "members": [
+        "07e46ec50cf6a652bbcfe0ff3ce4c0e30d674f387321b065d5b64c6009b8248a",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "bournemouth",
+      "away": "everton",
+      "season": "2627",
+      "kickoff": "2026-08-29T14:00:00+00:00",
+      "score": [
+        1,
+        1
+      ],
+      "id": 86540,
+      "members": [
+        "07e46ec50cf6a652bbcfe0ff3ce4c0e30d674f387321b065d5b64c6009b8248a",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "coventry",
+      "away": "hull",
+      "season": "2627",
+      "kickoff": "2026-08-29T14:00:00+00:00",
+      "score": [
+        0,
+        1
+      ],
+      "id": 86541,
+      "members": [
+        "07e46ec50cf6a652bbcfe0ff3ce4c0e30d674f387321b065d5b64c6009b8248a",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "tottenham",
+      "away": "newcastle",
+      "season": "2627",
+      "kickoff": "2026-08-29T16:30:00+00:00",
+      "score": [
+        0,
+        2
+      ],
+      "id": 86542,
+      "members": [
+        "07e46ec50cf6a652bbcfe0ff3ce4c0e30d674f387321b065d5b64c6009b8248a",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "chelsea",
+      "away": "brighton",
+      "season": "2627",
+      "kickoff": "2026-08-30T13:00:00+00:00",
+      "score": [
+        4,
+        3
+      ],
+      "id": 86543,
+      "members": [
+        "07e46ec50cf6a652bbcfe0ff3ce4c0e30d674f387321b065d5b64c6009b8248a",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "leeds",
+      "away": "brentford",
+      "season": "2627",
+      "kickoff": "2026-08-30T13:00:00+00:00",
+      "score": [
+        1,
+        1
+      ],
+      "id": 86544,
+      "members": [
+        "07e46ec50cf6a652bbcfe0ff3ce4c0e30d674f387321b065d5b64c6009b8248a",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "sunderland",
+      "away": "fulham",
+      "season": "2627",
+      "kickoff": "2026-08-30T13:00:00+00:00",
+      "score": [
+        1,
+        0
+      ],
+      "id": 86545,
+      "members": [
+        "07e46ec50cf6a652bbcfe0ff3ce4c0e30d674f387321b065d5b64c6009b8248a",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "manchester united",
+      "away": "ipswich",
+      "season": "2627",
+      "kickoff": "2026-08-30T15:30:00+00:00",
+      "score": [
+        5,
+        2
+      ],
+      "id": 86546,
+      "members": [
+        "07e46ec50cf6a652bbcfe0ff3ce4c0e30d674f387321b065d5b64c6009b8248a",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "aston villa",
+      "away": "arsenal",
+      "season": "2627",
+      "kickoff": "2026-08-31T19:00:00+00:00",
+      "score": [
+        0,
+        1
+      ],
+      "id": 86547,
+      "members": [
+        "07e46ec50cf6a652bbcfe0ff3ce4c0e30d674f387321b065d5b64c6009b8248a",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "ipswich",
+      "away": "liverpool",
+      "season": "2627",
+      "kickoff": "2026-09-04T19:00:00+00:00",
+      "score": [
+        0,
+        2
+      ],
+      "id": 86548,
+      "members": [
+        "3f50ee36162696a03573e7186ced3c1e589c41078b95f981016999fc410a0979",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "newcastle",
+      "away": "bournemouth",
+      "season": "2627",
+      "kickoff": "2026-09-05T11:30:00+00:00",
+      "score": [
+        2,
+        2
+      ],
+      "id": 86549,
+      "members": [
+        "3f50ee36162696a03573e7186ced3c1e589c41078b95f981016999fc410a0979",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "brentford",
+      "away": "sunderland",
+      "season": "2627",
+      "kickoff": "2026-09-05T14:00:00+00:00",
+      "score": [
+        1,
+        1
+      ],
+      "id": 86550,
+      "members": [
+        "3f50ee36162696a03573e7186ced3c1e589c41078b95f981016999fc410a0979",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "brighton",
+      "away": "leeds",
+      "season": "2627",
+      "kickoff": "2026-09-05T14:00:00+00:00",
+      "score": [
+        1,
+        1
+      ],
+      "id": 86551,
+      "members": [
+        "3f50ee36162696a03573e7186ced3c1e589c41078b95f981016999fc410a0979",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "fulham",
+      "away": "crystal palace",
+      "season": "2627",
+      "kickoff": "2026-09-05T14:00:00+00:00",
+      "score": [
+        2,
+        3
+      ],
+      "id": 86552,
+      "members": [
+        "3f50ee36162696a03573e7186ced3c1e589c41078b95f981016999fc410a0979",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "manchester city",
+      "away": "coventry",
+      "season": "2627",
+      "kickoff": "2026-09-05T14:00:00+00:00",
+      "score": [
+        1,
+        0
+      ],
+      "id": 86553,
+      "members": [
+        "3f50ee36162696a03573e7186ced3c1e589c41078b95f981016999fc410a0979",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "nottingham forest",
+      "away": "tottenham",
+      "season": "2627",
+      "kickoff": "2026-09-05T14:00:00+00:00",
+      "score": [
+        0,
+        0
+      ],
+      "id": 86554,
+      "members": [
+        "3f50ee36162696a03573e7186ced3c1e589c41078b95f981016999fc410a0979",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "hull",
+      "away": "aston villa",
+      "season": "2627",
+      "kickoff": "2026-09-05T16:30:00+00:00",
+      "score": [
+        0,
+        0
+      ],
+      "id": 86555,
+      "members": [
+        "3f50ee36162696a03573e7186ced3c1e589c41078b95f981016999fc410a0979",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "everton",
+      "away": "manchester united",
+      "season": "2627",
+      "kickoff": "2026-09-06T13:00:00+00:00",
+      "score": [
+        2,
+        2
+      ],
+      "id": 86556,
+      "members": [
+        "3f50ee36162696a03573e7186ced3c1e589c41078b95f981016999fc410a0979",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "arsenal",
+      "away": "chelsea",
+      "season": "2627",
+      "kickoff": "2026-09-06T15:30:00+00:00",
+      "score": [
+        2,
+        1
+      ],
+      "id": 86557,
+      "members": [
+        "3f50ee36162696a03573e7186ced3c1e589c41078b95f981016999fc410a0979",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "aston villa",
+      "away": "nottingham forest",
+      "season": "2627",
+      "kickoff": "2026-09-12T14:00:00+00:00",
+      "score": [
+        1,
+        2
+      ],
+      "id": 86559,
+      "members": [
+        "07dc651931b6790a0d3ed92d4a06548028ace8eceba256c863c87424228c5b65",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "chelsea",
+      "away": "hull",
+      "season": "2627",
+      "kickoff": "2026-09-12T14:00:00+00:00",
+      "score": [
+        2,
+        2
+      ],
+      "id": 86560,
+      "members": [
+        "07dc651931b6790a0d3ed92d4a06548028ace8eceba256c863c87424228c5b65",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "crystal palace",
+      "away": "ipswich",
+      "season": "2627",
+      "kickoff": "2026-09-12T14:00:00+00:00",
+      "score": [
+        2,
+        3
+      ],
+      "id": 86561,
+      "members": [
+        "07dc651931b6790a0d3ed92d4a06548028ace8eceba256c863c87424228c5b65",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "liverpool",
+      "away": "fulham",
+      "season": "2627",
+      "kickoff": "2026-09-12T14:00:00+00:00",
+      "score": [
+        0,
+        0
+      ],
+      "id": 86562,
+      "members": [
+        "07dc651931b6790a0d3ed92d4a06548028ace8eceba256c863c87424228c5b65",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "tottenham",
+      "away": "everton",
+      "season": "2627",
+      "kickoff": "2026-09-12T16:30:00+00:00",
+      "score": [
+        0,
+        0
+      ],
+      "id": 86563,
+      "members": [
+        "07dc651931b6790a0d3ed92d4a06548028ace8eceba256c863c87424228c5b65",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "sunderland",
+      "away": "arsenal",
+      "season": "2627",
+      "kickoff": "2026-09-12T19:00:00+00:00",
+      "score": [
+        0,
+        2
+      ],
+      "id": 86564,
+      "members": [
+        "07dc651931b6790a0d3ed92d4a06548028ace8eceba256c863c87424228c5b65",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "coventry",
+      "away": "brighton",
+      "season": "2627",
+      "kickoff": "2026-09-13T13:00:00+00:00",
+      "score": [
+        0,
+        5
+      ],
+      "id": 86565,
+      "members": [
+        "07dc651931b6790a0d3ed92d4a06548028ace8eceba256c863c87424228c5b65",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "manchester united",
+      "away": "manchester city",
+      "season": "2627",
+      "kickoff": "2026-09-13T15:30:00+00:00",
+      "score": [
+        0,
+        1
+      ],
+      "id": 86566,
+      "members": [
+        "07dc651931b6790a0d3ed92d4a06548028ace8eceba256c863c87424228c5b65",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "leeds",
+      "away": "newcastle",
+      "season": "2627",
+      "kickoff": "2026-09-14T19:00:00+00:00",
+      "score": [
+        4,
+        1
+      ],
+      "id": 86567,
+      "members": [
+        "07dc651931b6790a0d3ed92d4a06548028ace8eceba256c863c87424228c5b65",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "brentford",
+      "away": "chelsea",
+      "season": "2627",
+      "kickoff": "2026-09-18T19:00:00+00:00",
+      "score": [
+        3,
+        0
+      ],
+      "id": 86568,
+      "members": [
+        "461005acd1be5fad102772171870b04ceeb21dd9c51cdb558be358886688c7e7",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "tottenham",
+      "away": "aston villa",
+      "season": "2627",
+      "kickoff": "2026-09-19T11:30:00+00:00",
+      "score": [
+        2,
+        3
+      ],
+      "id": 86569,
+      "members": [
+        "461005acd1be5fad102772171870b04ceeb21dd9c51cdb558be358886688c7e7",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "brighton",
+      "away": "arsenal",
+      "season": "2627",
+      "kickoff": "2026-09-19T14:00:00+00:00",
+      "score": [
+        3,
+        0
+      ],
+      "id": 86570,
+      "members": [
+        "461005acd1be5fad102772171870b04ceeb21dd9c51cdb558be358886688c7e7",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "everton",
+      "away": "ipswich",
+      "season": "2627",
+      "kickoff": "2026-09-19T14:00:00+00:00",
+      "score": [
+        1,
+        0
+      ],
+      "id": 86571,
+      "members": [
+        "461005acd1be5fad102772171870b04ceeb21dd9c51cdb558be358886688c7e7",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "leeds",
+      "away": "crystal palace",
+      "season": "2627",
+      "kickoff": "2026-09-20T13:00:00+00:00",
+      "score": [
+        0,
+        0
+      ],
+      "id": 86572,
+      "members": [
+        "461005acd1be5fad102772171870b04ceeb21dd9c51cdb558be358886688c7e7",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "manchester city",
+      "away": "sunderland",
+      "season": "2627",
+      "kickoff": "2026-09-20T13:00:00+00:00",
+      "score": [
+        5,
+        3
+      ],
+      "id": 86573,
+      "members": [
+        "461005acd1be5fad102772171870b04ceeb21dd9c51cdb558be358886688c7e7",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "newcastle",
+      "away": "hull",
+      "season": "2627",
+      "kickoff": "2026-09-19T14:00:00+00:00",
+      "score": [
+        2,
+        1
+      ],
+      "id": 86574,
+      "members": [
+        "461005acd1be5fad102772171870b04ceeb21dd9c51cdb558be358886688c7e7",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "nottingham forest",
+      "away": "coventry",
+      "season": "2627",
+      "kickoff": "2026-09-19T16:30:00+00:00",
+      "score": [
+        0,
+        1
+      ],
+      "id": 86575,
+      "members": [
+        "461005acd1be5fad102772171870b04ceeb21dd9c51cdb558be358886688c7e7",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "bournemouth",
+      "away": "liverpool",
+      "season": "2627",
+      "kickoff": "2026-09-20T13:00:00+00:00",
+      "score": [
+        0,
+        1
+      ],
+      "id": 86576,
+      "members": [
+        "461005acd1be5fad102772171870b04ceeb21dd9c51cdb558be358886688c7e7",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "fulham",
+      "away": "manchester united",
+      "season": "2627",
+      "kickoff": "2026-09-20T15:30:00+00:00",
+      "score": [
+        1,
+        1
+      ],
+      "id": 86577,
+      "members": [
+        "461005acd1be5fad102772171870b04ceeb21dd9c51cdb558be358886688c7e7",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+        "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      ]
+    },
+    {
+      "home": "arsenal",
+      "away": "leeds",
+      "season": "2627",
+      "kickoff": "2026-10-10T11:30:00+00:00",
+      "score": [
+        2,
+        1
+      ],
+      "id": 86578,
+      "members": [
+        "854b246204291e3913e3b1fda7b323d44f89f07adaec8fa76b5a2b41de8e8c71",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "aston villa",
+      "away": "brentford",
+      "season": "2627",
+      "kickoff": "2026-10-10T14:00:00+00:00",
+      "score": [
+        2,
+        2
+      ],
+      "id": 86579,
+      "members": [
+        "854b246204291e3913e3b1fda7b323d44f89f07adaec8fa76b5a2b41de8e8c71",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "chelsea",
+      "away": "bournemouth",
+      "season": "2627",
+      "kickoff": "2026-10-10T14:00:00+00:00",
+      "score": [
+        5,
+        1
+      ],
+      "id": 86580,
+      "members": [
+        "854b246204291e3913e3b1fda7b323d44f89f07adaec8fa76b5a2b41de8e8c71",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "ipswich",
+      "away": "fulham",
+      "season": "2627",
+      "kickoff": "2026-10-10T14:00:00+00:00",
+      "score": [
+        2,
+        1
+      ],
+      "id": 86581,
+      "members": [
+        "854b246204291e3913e3b1fda7b323d44f89f07adaec8fa76b5a2b41de8e8c71",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "sunderland",
+      "away": "brighton",
+      "season": "2627",
+      "kickoff": "2026-10-10T14:00:00+00:00",
+      "score": [
+        0,
+        2
+      ],
+      "id": 86582,
+      "members": [
+        "854b246204291e3913e3b1fda7b323d44f89f07adaec8fa76b5a2b41de8e8c71",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "manchester united",
+      "away": "tottenham",
+      "season": "2627",
+      "kickoff": "2026-10-10T16:30:00+00:00",
+      "score": [
+        1,
+        1
+      ],
+      "id": 86583,
+      "members": [
+        "854b246204291e3913e3b1fda7b323d44f89f07adaec8fa76b5a2b41de8e8c71",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "crystal palace",
+      "away": "nottingham forest",
+      "season": "2627",
+      "kickoff": "2026-10-11T13:00:00+00:00",
+      "score": [
+        3,
+        1
+      ],
+      "id": 86584,
+      "members": [
+        "854b246204291e3913e3b1fda7b323d44f89f07adaec8fa76b5a2b41de8e8c71",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "hull",
+      "away": "everton",
+      "season": "2627",
+      "kickoff": "2026-10-11T13:00:00+00:00",
+      "score": [
+        2,
+        2
+      ],
+      "id": 86585,
+      "members": [
+        "854b246204291e3913e3b1fda7b323d44f89f07adaec8fa76b5a2b41de8e8c71",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "liverpool",
+      "away": "manchester city",
+      "season": "2627",
+      "kickoff": "2026-10-11T15:30:00+00:00",
+      "score": [
+        0,
+        3
+      ],
+      "id": 86586,
+      "members": [
+        "854b246204291e3913e3b1fda7b323d44f89f07adaec8fa76b5a2b41de8e8c71",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "coventry",
+      "away": "newcastle",
+      "season": "2627",
+      "kickoff": "2026-10-12T19:00:00+00:00",
+      "score": [
+        4,
+        1
+      ],
+      "id": 86587,
+      "members": [
+        "854b246204291e3913e3b1fda7b323d44f89f07adaec8fa76b5a2b41de8e8c71",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "everton",
+      "away": "chelsea",
+      "season": "2627",
+      "kickoff": "2026-10-17T11:30:00+00:00",
+      "score": [
+        0,
+        2
+      ],
+      "id": 86588,
+      "members": [
+        "5ca06f8e9e35b272f23cad124d808231bf9a45b5e874dcb8a9fb9edde95eaa18",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "brentford",
+      "away": "liverpool",
+      "season": "2627",
+      "kickoff": "2026-10-17T14:00:00+00:00",
+      "score": [
+        1,
+        2
+      ],
+      "id": 86589,
+      "members": [
+        "5ca06f8e9e35b272f23cad124d808231bf9a45b5e874dcb8a9fb9edde95eaa18",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "fulham",
+      "away": "hull",
+      "season": "2627",
+      "kickoff": "2026-10-17T14:00:00+00:00",
+      "score": [
+        1,
+        0
+      ],
+      "id": 86590,
+      "members": [
+        "5ca06f8e9e35b272f23cad124d808231bf9a45b5e874dcb8a9fb9edde95eaa18",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "manchester city",
+      "away": "ipswich",
+      "season": "2627",
+      "kickoff": "2026-10-17T14:00:00+00:00",
+      "score": [
+        3,
+        2
+      ],
+      "id": 86591,
+      "members": [
+        "5ca06f8e9e35b272f23cad124d808231bf9a45b5e874dcb8a9fb9edde95eaa18",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "newcastle",
+      "away": "aston villa",
+      "season": "2627",
+      "kickoff": "2026-10-17T16:30:00+00:00",
+      "score": [
+        0,
+        1
+      ],
+      "id": 86592,
+      "members": [
+        "5ca06f8e9e35b272f23cad124d808231bf9a45b5e874dcb8a9fb9edde95eaa18",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "bournemouth",
+      "away": "sunderland",
+      "season": "2627",
+      "kickoff": "2026-10-18T13:00:00+00:00",
+      "score": [
+        2,
+        0
+      ],
+      "id": 86593,
+      "members": [
+        "5ca06f8e9e35b272f23cad124d808231bf9a45b5e874dcb8a9fb9edde95eaa18",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "brighton",
+      "away": "crystal palace",
+      "season": "2627",
+      "kickoff": "2026-10-18T13:00:00+00:00",
+      "score": [
+        5,
+        0
+      ],
+      "id": 86594,
+      "members": [
+        "5ca06f8e9e35b272f23cad124d808231bf9a45b5e874dcb8a9fb9edde95eaa18",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "leeds",
+      "away": "manchester united",
+      "season": "2627",
+      "kickoff": "2026-10-18T13:00:00+00:00",
+      "score": [
+        1,
+        1
+      ],
+      "id": 86595,
+      "members": [
+        "5ca06f8e9e35b272f23cad124d808231bf9a45b5e874dcb8a9fb9edde95eaa18",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "nottingham forest",
+      "away": "arsenal",
+      "season": "2627",
+      "kickoff": "2026-10-18T15:30:00+00:00",
+      "score": [
+        0,
+        1
+      ],
+      "id": 86596,
+      "members": [
+        "5ca06f8e9e35b272f23cad124d808231bf9a45b5e874dcb8a9fb9edde95eaa18",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "tottenham",
+      "away": "coventry",
+      "season": "2627",
+      "kickoff": "2026-10-19T19:00:00+00:00",
+      "score": [
+        3,
+        1
+      ],
+      "id": 86597,
+      "members": [
+        "5ca06f8e9e35b272f23cad124d808231bf9a45b5e874dcb8a9fb9edde95eaa18",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "ipswich",
+      "away": "nottingham forest",
+      "season": "2627",
+      "kickoff": "2026-10-23T19:00:00+00:00",
+      "score": [
+        1,
+        1
+      ],
+      "id": 86598,
+      "members": [
+        "6480d70442340b7ba299241059b06d61a3aabb30b58cc5c435b342a8e580374d",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "aston villa",
+      "away": "manchester city",
+      "season": "2627",
+      "kickoff": "2026-10-24T11:30:00+00:00",
+      "score": [
+        2,
+        1
+      ],
+      "id": 86599,
+      "members": [
+        "6480d70442340b7ba299241059b06d61a3aabb30b58cc5c435b342a8e580374d",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "arsenal",
+      "away": "everton",
+      "season": "2627",
+      "kickoff": "2026-10-24T14:00:00+00:00",
+      "score": [
+        2,
+        0
+      ],
+      "id": 86600,
+      "members": [
+        "6480d70442340b7ba299241059b06d61a3aabb30b58cc5c435b342a8e580374d",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "coventry",
+      "away": "fulham",
+      "season": "2627",
+      "kickoff": "2026-10-24T14:00:00+00:00",
+      "score": [
+        0,
+        1
+      ],
+      "id": 86601,
+      "members": [
+        "6480d70442340b7ba299241059b06d61a3aabb30b58cc5c435b342a8e580374d",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "liverpool",
+      "away": "brighton",
+      "season": "2627",
+      "kickoff": "2026-10-25T14:00:00+00:00",
+      "score": [
+        2,
+        0
+      ],
+      "id": 86602,
+      "members": [
+        "6480d70442340b7ba299241059b06d61a3aabb30b58cc5c435b342a8e580374d",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "chelsea",
+      "away": "tottenham",
+      "season": "2627",
+      "kickoff": "2026-10-24T16:30:00+00:00",
+      "score": [
+        0,
+        2
+      ],
+      "id": 86603,
+      "members": [
+        "6480d70442340b7ba299241059b06d61a3aabb30b58cc5c435b342a8e580374d",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "crystal palace",
+      "away": "newcastle",
+      "season": "2627",
+      "kickoff": "2026-10-25T14:00:00+00:00",
+      "score": [
+        0,
+        2
+      ],
+      "id": 86604,
+      "members": [
+        "6480d70442340b7ba299241059b06d61a3aabb30b58cc5c435b342a8e580374d",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "hull",
+      "away": "brentford",
+      "season": "2627",
+      "kickoff": "2026-10-25T14:00:00+00:00",
+      "score": [
+        1,
+        1
+      ],
+      "id": 86605,
+      "members": [
+        "6480d70442340b7ba299241059b06d61a3aabb30b58cc5c435b342a8e580374d",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "manchester united",
+      "away": "bournemouth",
+      "season": "2627",
+      "kickoff": "2026-10-25T14:00:00+00:00",
+      "score": [
+        0,
+        3
+      ],
+      "id": 86606,
+      "members": [
+        "6480d70442340b7ba299241059b06d61a3aabb30b58cc5c435b342a8e580374d",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "sunderland",
+      "away": "leeds",
+      "season": "2627",
+      "kickoff": "2026-10-25T16:30:00+00:00",
+      "score": [
+        0,
+        0
+      ],
+      "id": 86607,
+      "members": [
+        "6480d70442340b7ba299241059b06d61a3aabb30b58cc5c435b342a8e580374d",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "chelsea",
+      "away": "manchester united",
+      "season": "2627",
+      "kickoff": "2026-10-31T12:30:00+00:00",
+      "score": [
+        2,
+        0
+      ],
+      "id": 86608,
+      "members": [
+        "01ff032e044ab656dff5f9d8a5300fa83f61717a24e709f984fd3c27a6a3fd14",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "bournemouth",
+      "away": "leeds",
+      "season": "2627",
+      "kickoff": "2026-10-31T15:00:00+00:00",
+      "score": [
+        2,
+        0
+      ],
+      "id": 86609,
+      "members": [
+        "01ff032e044ab656dff5f9d8a5300fa83f61717a24e709f984fd3c27a6a3fd14",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "brentford",
+      "away": "nottingham forest",
+      "season": "2627",
+      "kickoff": "2026-10-31T15:00:00+00:00",
+      "score": [
+        2,
+        0
+      ],
+      "id": 86610,
+      "members": [
+        "01ff032e044ab656dff5f9d8a5300fa83f61717a24e709f984fd3c27a6a3fd14",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "coventry",
+      "away": "sunderland",
+      "season": "2627",
+      "kickoff": "2026-10-31T15:00:00+00:00",
+      "score": [
+        3,
+        1
+      ],
+      "id": 86611,
+      "members": [
+        "01ff032e044ab656dff5f9d8a5300fa83f61717a24e709f984fd3c27a6a3fd14",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "hull",
+      "away": "ipswich",
+      "season": "2627",
+      "kickoff": "2026-10-31T15:00:00+00:00",
+      "score": [
+        2,
+        2
+      ],
+      "id": 86612,
+      "members": [
+        "01ff032e044ab656dff5f9d8a5300fa83f61717a24e709f984fd3c27a6a3fd14",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "manchester city",
+      "away": "brighton",
+      "season": "2627",
+      "kickoff": "2026-10-31T15:00:00+00:00",
+      "score": [
+        0,
+        1
+      ],
+      "id": 86613,
+      "members": [
+        "01ff032e044ab656dff5f9d8a5300fa83f61717a24e709f984fd3c27a6a3fd14",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "tottenham",
+      "away": "crystal palace",
+      "season": "2627",
+      "kickoff": "2026-10-31T17:30:00+00:00",
+      "score": [
+        2,
+        0
+      ],
+      "id": 86614,
+      "members": [
+        "01ff032e044ab656dff5f9d8a5300fa83f61717a24e709f984fd3c27a6a3fd14",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "aston villa",
+      "away": "fulham",
+      "season": "2627",
+      "kickoff": "2026-10-31T20:00:00+00:00",
+      "score": [
+        1,
+        1
+      ],
+      "id": 86615,
+      "members": [
+        "01ff032e044ab656dff5f9d8a5300fa83f61717a24e709f984fd3c27a6a3fd14",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "liverpool",
+      "away": "arsenal",
+      "season": "2627",
+      "kickoff": "2026-11-01T16:30:00+00:00",
+      "score": [
+        0,
+        1
+      ],
+      "id": 86616,
+      "members": [
+        "01ff032e044ab656dff5f9d8a5300fa83f61717a24e709f984fd3c27a6a3fd14",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "newcastle",
+      "away": "everton",
+      "season": "2627",
+      "kickoff": "2026-11-02T20:00:00+00:00",
+      "score": [
+        0,
+        1
+      ],
+      "id": 86617,
+      "members": [
+        "01ff032e044ab656dff5f9d8a5300fa83f61717a24e709f984fd3c27a6a3fd14",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "arsenal",
+      "away": "hull",
+      "season": "2627",
+      "kickoff": "2026-11-07T15:00:00+00:00",
+      "score": [
+        1,
+        0
+      ],
+      "id": 86618,
+      "members": [
+        "22e0efa469eeca3505293152333956ffb475dcfb1d59128af2dcbe2a37420a3a",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "brighton",
+      "away": "brentford",
+      "season": "2627",
+      "kickoff": "2026-11-08T14:00:00+00:00",
+      "score": [
+        2,
+        0
+      ],
+      "id": 86619,
+      "members": [
+        "22e0efa469eeca3505293152333956ffb475dcfb1d59128af2dcbe2a37420a3a",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "crystal palace",
+      "away": "liverpool",
+      "season": "2627",
+      "kickoff": "2026-11-08T14:00:00+00:00",
+      "score": [
+        1,
+        3
+      ],
+      "id": 86620,
+      "members": [
+        "22e0efa469eeca3505293152333956ffb475dcfb1d59128af2dcbe2a37420a3a",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "everton",
+      "away": "coventry",
+      "season": "2627",
+      "kickoff": "2026-11-06T20:00:00+00:00",
+      "score": [
+        3,
+        1
+      ],
+      "id": 86621,
+      "members": [
+        "22e0efa469eeca3505293152333956ffb475dcfb1d59128af2dcbe2a37420a3a",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "fulham",
+      "away": "newcastle",
+      "season": "2627",
+      "kickoff": "2026-11-07T15:00:00+00:00",
+      "score": [
+        1,
+        1
+      ],
+      "id": 86622,
+      "members": [
+        "22e0efa469eeca3505293152333956ffb475dcfb1d59128af2dcbe2a37420a3a",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "ipswich",
+      "away": "bournemouth",
+      "season": "2627",
+      "kickoff": "2026-11-08T14:00:00+00:00",
+      "score": [
+        1,
+        2
+      ],
+      "id": 86623,
+      "members": [
+        "22e0efa469eeca3505293152333956ffb475dcfb1d59128af2dcbe2a37420a3a",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "leeds",
+      "away": "tottenham",
+      "season": "2627",
+      "kickoff": "2026-11-07T12:30:00+00:00",
+      "score": [
+        1,
+        0
+      ],
+      "id": 86624,
+      "members": [
+        "22e0efa469eeca3505293152333956ffb475dcfb1d59128af2dcbe2a37420a3a",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "manchester united",
+      "away": "aston villa",
+      "season": "2627",
+      "kickoff": "2026-11-08T16:30:00+00:00",
+      "score": [
+        4,
+        4
+      ],
+      "id": 86625,
+      "members": [
+        "22e0efa469eeca3505293152333956ffb475dcfb1d59128af2dcbe2a37420a3a",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "nottingham forest",
+      "away": "manchester city",
+      "season": "2627",
+      "kickoff": "2026-11-07T17:30:00+00:00",
+      "score": [
+        3,
+        1
+      ],
+      "id": 86626,
+      "members": [
+        "22e0efa469eeca3505293152333956ffb475dcfb1d59128af2dcbe2a37420a3a",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "sunderland",
+      "away": "chelsea",
+      "season": "2627",
+      "kickoff": "2026-11-08T14:00:00+00:00",
+      "score": [
+        1,
+        0
+      ],
+      "id": 86627,
+      "members": [
+        "22e0efa469eeca3505293152333956ffb475dcfb1d59128af2dcbe2a37420a3a",
+        "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1"
+      ]
+    },
+    {
+      "home": "bournemouth",
+      "away": "nottingham forest",
+      "season": "2627",
+      "kickoff": "2026-11-21T15:00:00+00:00",
+      "score": [
+        2,
+        0
+      ],
+      "id": 86628,
+      "members": [
+        "6953a59ad5d2e975b14424702ea665f72286f0f231f7f2de86d645a13153ed38"
+      ]
+    },
+    {
+      "home": "aston villa",
+      "away": "sunderland",
+      "season": "2627",
+      "kickoff": "2026-11-21T15:00:00+00:00",
+      "score": [
+        0,
+        0
+      ],
+      "id": 86629,
+      "members": [
+        "6953a59ad5d2e975b14424702ea665f72286f0f231f7f2de86d645a13153ed38"
+      ]
+    },
+    {
+      "home": "brentford",
+      "away": "everton",
+      "season": "2627",
+      "kickoff": "2026-11-23T20:00:00+00:00",
+      "score": [
+        4,
+        0
+      ],
+      "id": 86630,
+      "members": [
+        "6953a59ad5d2e975b14424702ea665f72286f0f231f7f2de86d645a13153ed38"
+      ]
+    },
+    {
+      "home": "chelsea",
+      "away": "leeds",
+      "season": "2627",
+      "kickoff": "2026-11-21T15:00:00+00:00",
+      "score": [
+        1,
+        4
+      ],
+      "id": 86631,
+      "members": [
+        "6953a59ad5d2e975b14424702ea665f72286f0f231f7f2de86d645a13153ed38"
+      ]
+    },
+    {
+      "home": "coventry",
+      "away": "crystal palace",
+      "season": "2627",
+      "kickoff": "2026-11-21T15:00:00+00:00",
+      "score": [
+        3,
+        2
+      ],
+      "id": 86632,
+      "members": [
+        "6953a59ad5d2e975b14424702ea665f72286f0f231f7f2de86d645a13153ed38"
+      ]
+    },
+    {
+      "home": "hull",
+      "away": "brighton",
+      "season": "2627",
+      "kickoff": "2026-11-22T14:00:00+00:00",
+      "score": [
+        2,
+        0
+      ],
+      "id": 86633,
+      "members": [
+        "6953a59ad5d2e975b14424702ea665f72286f0f231f7f2de86d645a13153ed38"
+      ]
+    },
+    {
+      "home": "liverpool",
+      "away": "manchester united",
+      "season": "2627",
+      "kickoff": "2026-11-22T16:30:00+00:00",
+      "score": [
+        4,
+        0
+      ],
+      "id": 86634,
+      "members": [
+        "6953a59ad5d2e975b14424702ea665f72286f0f231f7f2de86d645a13153ed38"
+      ]
+    },
+    {
+      "home": "manchester city",
+      "away": "fulham",
+      "season": "2627",
+      "kickoff": "2026-11-21T12:30:00+00:00",
+      "score": [
+        1,
+        1
+      ],
+      "id": 86635,
+      "members": [
+        "6953a59ad5d2e975b14424702ea665f72286f0f231f7f2de86d645a13153ed38"
+      ]
+    },
+    {
+      "home": "newcastle",
+      "away": "arsenal",
+      "season": "2627",
+      "kickoff": "2026-11-21T17:30:00+00:00",
+      "score": [
+        2,
+        2
+      ],
+      "id": 86636,
+      "members": [
+        "6953a59ad5d2e975b14424702ea665f72286f0f231f7f2de86d645a13153ed38"
+      ]
+    },
+    {
+      "home": "tottenham",
+      "away": "ipswich",
+      "season": "2627",
+      "kickoff": "2026-11-21T15:00:00+00:00",
+      "score": [
+        2,
+        0
+      ],
+      "id": 86637,
+      "members": [
+        "6953a59ad5d2e975b14424702ea665f72286f0f231f7f2de86d645a13153ed38"
+      ]
+    },
+    {
+      "home": "arsenal",
+      "away": "manchester city",
+      "season": "2627",
+      "kickoff": "2026-11-29T16:30:00+00:00",
+      "score": [
+        2,
+        2
+      ],
+      "id": 86639,
+      "members": [
+        "ba58ef131a6f8db7f6f7e2a08ee62c0b04ac83123404218d8c4840a0eeeee7f4"
+      ]
+    },
+    {
+      "home": "brighton",
+      "away": "newcastle",
+      "season": "2627",
+      "kickoff": "2026-11-29T14:05:00+00:00",
+      "score": [
+        0,
+        1
+      ],
+      "id": 86640,
+      "members": [
+        "ba58ef131a6f8db7f6f7e2a08ee62c0b04ac83123404218d8c4840a0eeeee7f4"
+      ]
+    },
+    {
+      "home": "crystal palace",
+      "away": "hull",
+      "season": "2627",
+      "kickoff": "2026-11-29T14:05:00+00:00",
+      "score": [
+        2,
+        3
+      ],
+      "id": 86641,
+      "members": [
+        "ba58ef131a6f8db7f6f7e2a08ee62c0b04ac83123404218d8c4840a0eeeee7f4"
+      ]
+    },
+    {
+      "home": "everton",
+      "away": "liverpool",
+      "season": "2627",
+      "kickoff": "2026-11-29T12:00:00+00:00",
+      "score": [
+        1,
+        1
+      ],
+      "id": 86642,
+      "members": [
+        "ba58ef131a6f8db7f6f7e2a08ee62c0b04ac83123404218d8c4840a0eeeee7f4"
+      ]
+    },
+    {
+      "home": "fulham",
+      "away": "bournemouth",
+      "season": "2627",
+      "kickoff": "2026-11-29T14:05:00+00:00",
+      "score": [
+        1,
+        2
+      ],
+      "id": 86643,
+      "members": [
+        "ba58ef131a6f8db7f6f7e2a08ee62c0b04ac83123404218d8c4840a0eeeee7f4"
+      ]
+    },
+    {
+      "home": "ipswich",
+      "away": "aston villa",
+      "season": "2627",
+      "kickoff": "2026-11-28T17:30:00+00:00",
+      "score": [
+        2,
+        2
+      ],
+      "id": 86644,
+      "members": [
+        "ba58ef131a6f8db7f6f7e2a08ee62c0b04ac83123404218d8c4840a0eeeee7f4"
+      ]
+    },
+    {
+      "home": "leeds",
+      "away": "coventry",
+      "season": "2627",
+      "kickoff": "2026-11-28T15:00:00+00:00",
+      "score": [
+        3,
+        0
+      ],
+      "id": 86645,
+      "members": [
+        "1849cf4a9cadb8d4c2097ea49f145d7e48fe3fb3116a5545613b500ce011afac",
+        "ba58ef131a6f8db7f6f7e2a08ee62c0b04ac83123404218d8c4840a0eeeee7f4"
+      ]
+    },
+    {
+      "home": "manchester united",
+      "away": "brentford",
+      "season": "2627",
+      "kickoff": "2026-11-28T15:00:00+00:00",
+      "score": [
+        0,
+        4
+      ],
+      "id": 86646,
+      "members": [
+        "1849cf4a9cadb8d4c2097ea49f145d7e48fe3fb3116a5545613b500ce011afac",
+        "58a94fbf4fd70a90ae8119b8146884d7fa2aa6b21d27e562934eaccc14fbb6a4",
+        "780a796b9c553fc711e085f90f3e1275352d1e927cc5877f05084b9d7eea434d",
+        "ba58ef131a6f8db7f6f7e2a08ee62c0b04ac83123404218d8c4840a0eeeee7f4"
+      ]
+    },
+    {
+      "home": "nottingham forest",
+      "away": "chelsea",
+      "season": "2627",
+      "kickoff": "2026-11-27T20:00:00+00:00",
+      "score": [
+        3,
+        2
+      ],
+      "id": 86647,
+      "members": [
+        "1849cf4a9cadb8d4c2097ea49f145d7e48fe3fb3116a5545613b500ce011afac",
+        "ba58ef131a6f8db7f6f7e2a08ee62c0b04ac83123404218d8c4840a0eeeee7f4"
+      ]
+    },
+    {
+      "home": "sunderland",
+      "away": "tottenham",
+      "season": "2627",
+      "kickoff": "2026-11-29T14:05:00+00:00",
+      "score": [
+        0,
+        2
+      ],
+      "id": 86648,
+      "members": [
+        "ba58ef131a6f8db7f6f7e2a08ee62c0b04ac83123404218d8c4840a0eeeee7f4"
+      ]
+    },
+    {
+      "home": "bournemouth",
+      "away": "brighton",
+      "season": "2627",
+      "kickoff": "2026-12-02T20:15:00+00:00",
+      "score": [
+        0,
+        0
+      ],
+      "id": 86649,
+      "members": [
+        "4ee409e90f723af56d220101c285857354a2c4f383ea75c1a654063e3d44f86f"
+      ]
+    },
+    {
+      "home": "aston villa",
+      "away": "everton",
+      "season": "2627",
+      "kickoff": "2026-12-02T20:15:00+00:00",
+      "score": [
+        2,
+        1
+      ],
+      "id": 86650,
+      "members": [
+        "4ee409e90f723af56d220101c285857354a2c4f383ea75c1a654063e3d44f86f"
+      ]
+    },
+    {
+      "home": "brentford",
+      "away": "arsenal",
+      "season": "2627",
+      "kickoff": "2026-12-02T20:15:00+00:00",
+      "score": [
+        1,
+        1
+      ],
+      "id": 86651,
+      "members": [
+        "4ee409e90f723af56d220101c285857354a2c4f383ea75c1a654063e3d44f86f"
+      ]
+    },
+    {
+      "home": "chelsea",
+      "away": "crystal palace",
+      "season": "2627",
+      "kickoff": "2026-12-02T19:30:00+00:00",
+      "score": [
+        2,
+        1
+      ],
+      "id": 86652,
+      "members": [
+        "4ee409e90f723af56d220101c285857354a2c4f383ea75c1a654063e3d44f86f"
+      ]
+    },
+    {
+      "home": "coventry",
+      "away": "ipswich",
+      "season": "2627",
+      "kickoff": "2026-12-01T20:00:00+00:00",
+      "score": [
+        2,
+        0
+      ],
+      "id": 86653,
+      "members": [
+        "4ee409e90f723af56d220101c285857354a2c4f383ea75c1a654063e3d44f86f"
+      ]
+    },
+    {
+      "home": "hull",
+      "away": "nottingham forest",
+      "season": "2627",
+      "kickoff": "2026-12-02T19:30:00+00:00",
+      "score": [
+        1,
+        1
+      ],
+      "id": 86654,
+      "members": [
+        "4ee409e90f723af56d220101c285857354a2c4f383ea75c1a654063e3d44f86f"
+      ]
+    },
+    {
+      "home": "liverpool",
+      "away": "sunderland",
+      "season": "2627",
+      "kickoff": "2026-12-02T19:30:00+00:00",
+      "score": [
+        2,
+        1
+      ],
+      "id": 86655,
+      "members": [
+        "4ee409e90f723af56d220101c285857354a2c4f383ea75c1a654063e3d44f86f"
+      ]
+    },
+    {
+      "home": "manchester city",
+      "away": "leeds",
+      "season": "2627",
+      "kickoff": "2026-12-02T19:30:00+00:00",
+      "score": [
+        2,
+        0
+      ],
+      "id": 86656,
+      "members": [
+        "4ee409e90f723af56d220101c285857354a2c4f383ea75c1a654063e3d44f86f"
+      ]
+    },
+    {
+      "home": "newcastle",
+      "away": "manchester united",
+      "season": "2627",
+      "kickoff": "2026-12-02T20:15:00+00:00",
+      "score": [
+        2,
+        1
+      ],
+      "id": 86657,
+      "members": [
+        "4ee409e90f723af56d220101c285857354a2c4f383ea75c1a654063e3d44f86f"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "dataset": "alpha-football-data-history",
+      "version": "20261201T234000Z-r2",
+      "manifest_sha256": "5ac3385f9bac11584eae72a71b1a2c9e23aa22cb8e69d19457282da1ea8e8a46",
+      "batch": 3,
+      "center_published_at": "2026-12-01T23:57:02.451585+00:00",
+      "members": [
+        {
+          "bytes": 197110,
+          "path": "mmz4281/2425/E0.csv/425327110a35bc9aec968f3476a439742e2093b878b0a3916a10a3c7fd22a0b8.csv",
+          "publisher_received_at": "2026-12-01T09:21:46.521693+00:00",
+          "receipt_id": "research/425327110a35bc9aec968f3476a439742e2093b878b0a3916a10a3c7fd22a0b8",
+          "sha256": "d0c8ce4a96d886cf60cf101f570f4a3893844226f91c7bd769eb568c49edbfa4",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 203438,
+          "path": "mmz4281/2526/E0.csv/163f3e0974bebc1f672cd62750f1650cbd2a43e6f32519cc5d5ef9507a99b0a2.csv",
+          "publisher_received_at": "2026-12-01T09:21:46.550041+00:00",
+          "receipt_id": "research/163f3e0974bebc1f672cd62750f1650cbd2a43e6f32519cc5d5ef9507a99b0a2",
+          "sha256": "3e3a8352f9ada6789c508d6ca184424421fed56a30400904a4a327c583407e62",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        }
+      ]
+    },
+    {
+      "dataset": "peer-openligadb-epl",
+      "version": "source-00576d64d99491634fdd",
+      "manifest_sha256": "77782a4113a8d07c864593a22f6653c918233a18554bdfdeb3e89005e155c55c",
+      "batch": 11,
+      "center_published_at": "2026-12-02T00:08:18.688464+00:00",
+      "members": [
+        {
+          "bytes": 1003464,
+          "path": "versions/b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1/getmatchdata/pl/2026.json",
+          "publisher_received_at": "2026-11-25T11:31:40.221782Z",
+          "receipt_id": "pm861-openligadb-native-v1:4d8dfe8d5660593251cc003111c843f167ab32e4642442002e65b5bb7c867661",
+          "sha256": "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 33887,
+          "path": "versions/d74132581d5154cb9f878d2103f5809de5b8fe21f5ba6e75521a0cbdd39b953a/getmatchdata/pl/2026/1.json",
+          "publisher_received_at": "2026-11-25T12:03:57.859104Z",
+          "receipt_id": "pm861-openligadb-native-v1:7f2c0034db1eeb64e70bf37b9c05f6096ca4be1d48cc1c71dc67c14042ef449b",
+          "sha256": "d74132581d5154cb9f878d2103f5809de5b8fe21f5ba6e75521a0cbdd39b953a",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 35297,
+          "path": "versions/22e0efa469eeca3505293152333956ffb475dcfb1d59128af2dcbe2a37420a3a/getmatchdata/pl/2026/10.json",
+          "publisher_received_at": "2026-11-25T11:31:48.053757Z",
+          "receipt_id": "pm861-openligadb-native-v1:4da77e702ff4ac8abf28392745f0f2ff13d74b38046885b5ce0d44b4933295f9",
+          "sha256": "22e0efa469eeca3505293152333956ffb475dcfb1d59128af2dcbe2a37420a3a",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 35619,
+          "path": "versions/6953a59ad5d2e975b14424702ea665f72286f0f231f7f2de86d645a13153ed38/getmatchdata/pl/2026/11.json",
+          "publisher_received_at": "2026-11-29T20:48:16.275043Z",
+          "receipt_id": "pm861-openligadb-native-v1:5724553583c4d9c7529d08b5a59eb2cd0710aec7134d67341aa228a773d5a963",
+          "sha256": "6953a59ad5d2e975b14424702ea665f72286f0f231f7f2de86d645a13153ed38",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 23818,
+          "path": "versions/b4eafcf5c8c4285acdd4590b1e013a4de6100f7e74f914569d160a49294ce208/getmatchdata/pl/2026/11.json",
+          "publisher_received_at": "2026-11-25T11:31:46.857766Z",
+          "receipt_id": "pm861-openligadb-native-v1:8d302fa85c7c5f11ae0d877b77415cbc01789de6b1480e86dda6c14bb09a1327",
+          "sha256": "b4eafcf5c8c4285acdd4590b1e013a4de6100f7e74f914569d160a49294ce208",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 23820,
+          "path": "versions/0158a38b8a6610df8ab830ad25d21b7ec38d7cde53c688c22a543619957f047a/getmatchdata/pl/2026/12.json",
+          "publisher_received_at": "2026-11-26T11:38:20.300009Z",
+          "receipt_id": "pm861-openligadb-native-v1:92f0f22091aa03c10de707a523591d06205d927cae1a63f5cc54f351ffcee2bb",
+          "sha256": "0158a38b8a6610df8ab830ad25d21b7ec38d7cde53c688c22a543619957f047a",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 29208,
+          "path": "versions/1849cf4a9cadb8d4c2097ea49f145d7e48fe3fb3116a5545613b500ce011afac/getmatchdata/pl/2026/12.json",
+          "publisher_received_at": "2026-11-29T18:45:39.170183Z",
+          "receipt_id": "pm861-openligadb-native-v1:2c05d9fa72c399b5b5d03251e9f1ba50ef5c008a836eed22655bb454c89de98e",
+          "sha256": "1849cf4a9cadb8d4c2097ea49f145d7e48fe3fb3116a5545613b500ce011afac",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 23820,
+          "path": "versions/26cf91fb97fa8a9dcbad58a254f6529ae370e7ca6e9c33ff08b725495220317b/getmatchdata/pl/2026/12.json",
+          "publisher_received_at": "2026-11-27T08:16:53.651892Z",
+          "receipt_id": "pm861-openligadb-native-v1:4d1985371bd6478c7cb45dd8c7e04eb7bd15019a5c984479077f87a9e0a93c89",
+          "sha256": "26cf91fb97fa8a9dcbad58a254f6529ae370e7ca6e9c33ff08b725495220317b",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 25206,
+          "path": "versions/3cb4d72cd47875bc04241c616b8cb9cf4e803b0ef615a0a535970b92325e7afd/getmatchdata/pl/2026/12.json",
+          "publisher_received_at": "2026-11-27T22:25:46.743009Z",
+          "receipt_id": "pm861-openligadb-native-v1:c207b4a4045c96fc9ef8a835f9defe29adb0a3ae5b873d9d4f4cbbae3b7f3949",
+          "sha256": "3cb4d72cd47875bc04241c616b8cb9cf4e803b0ef615a0a535970b92325e7afd",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 26456,
+          "path": "versions/58a94fbf4fd70a90ae8119b8146884d7fa2aa6b21d27e562934eaccc14fbb6a4/getmatchdata/pl/2026/12.json",
+          "publisher_received_at": "2026-11-28T19:00:41.582508Z",
+          "receipt_id": "pm861-openligadb-native-v1:f18f684b401e8c4f9ec4f1fab9b61a61104d0b0a26337b0668bbbe92726a1419",
+          "sha256": "58a94fbf4fd70a90ae8119b8146884d7fa2aa6b21d27e562934eaccc14fbb6a4",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 25012,
+          "path": "versions/5d6ccb47beaa0fc7471ac96763ba04a24c5c31a10e3ca91d4477d06014d7afd3/getmatchdata/pl/2026/12.json",
+          "publisher_received_at": "2026-11-27T21:46:28.329179Z",
+          "receipt_id": "pm861-openligadb-native-v1:a6c5e08965de4d6fe9101f8b4d6b69bf8227b75de4107225a8d88e5b294ab4a4",
+          "sha256": "5d6ccb47beaa0fc7471ac96763ba04a24c5c31a10e3ca91d4477d06014d7afd3",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 26448,
+          "path": "versions/780a796b9c553fc711e085f90f3e1275352d1e927cc5877f05084b9d7eea434d/getmatchdata/pl/2026/12.json",
+          "publisher_received_at": "2026-11-28T20:42:44.270838Z",
+          "receipt_id": "pm861-openligadb-native-v1:2d4be99a1e763a599145ed4820794a043b8fd8f52c7ebf628c20d66d69607aa0",
+          "sha256": "780a796b9c553fc711e085f90f3e1275352d1e927cc5877f05084b9d7eea434d",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 26247,
+          "path": "versions/a1bee37b6ba133ca5f338def0f17d2345813c23467845ece48e8de562310294a/getmatchdata/pl/2026/12.json",
+          "publisher_received_at": "2026-11-28T19:52:45.461828Z",
+          "receipt_id": "pm861-openligadb-native-v1:6d68deabbd2fff2401d3dc855ebcf7532f4395d92d793e181d7ad7aad1a81c12",
+          "sha256": "a1bee37b6ba133ca5f338def0f17d2345813c23467845ece48e8de562310294a",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 25206,
+          "path": "versions/adaad838103a394e2218d72d6dc3e0f63cacccf5f10e5a077de1d6ec91fe2da5/getmatchdata/pl/2026/12.json",
+          "publisher_received_at": "2026-11-28T11:23:27.457228Z",
+          "receipt_id": "pm861-openligadb-native-v1:2541299933623dcc2de50a558417f8c005893784429e411a4aff35fb705fb02c",
+          "sha256": "adaad838103a394e2218d72d6dc3e0f63cacccf5f10e5a077de1d6ec91fe2da5",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 36144,
+          "path": "versions/ba58ef131a6f8db7f6f7e2a08ee62c0b04ac83123404218d8c4840a0eeeee7f4/getmatchdata/pl/2026/12.json",
+          "publisher_received_at": "2026-11-29T19:46:39.304095Z",
+          "receipt_id": "pm861-openligadb-native-v1:84dd59a8e39b835795c6a399c3fe186c34ce201c641d85211a3735fae3e8e877",
+          "sha256": "ba58ef131a6f8db7f6f7e2a08ee62c0b04ac83123404218d8c4840a0eeeee7f4",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 23820,
+          "path": "versions/f8422de2850556d00de931d9641b5a8b6fe0d0447cceeff6f77e9b2f1bbff904/getmatchdata/pl/2026/12.json",
+          "publisher_received_at": "2026-11-25T11:31:50.361447Z",
+          "receipt_id": "pm861-openligadb-native-v1:8c9f54d60adf33cd00037d942375922cd069a01edc8e931370deaa6104dd14b9",
+          "sha256": "f8422de2850556d00de931d9641b5a8b6fe0d0447cceeff6f77e9b2f1bbff904",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 23819,
+          "path": "versions/f630650eb89e330ddf3369eac5c1db56486052ab9322370f234ea9c1259ec794/getmatchdata/pl/2026/13.json",
+          "publisher_received_at": "2026-11-25T11:33:35.418778Z",
+          "receipt_id": "pm861-openligadb-native-v1:db82b34fdc9d79d464c7e87fb913f0371f56cddc4b5f432fa986675609d09f1f",
+          "sha256": "f630650eb89e330ddf3369eac5c1db56486052ab9322370f234ea9c1259ec794",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 23819,
+          "path": "versions/b399fdeda69c03247944437f90dbe6407db03cb381d494230aebe8e8facca038/getmatchdata/pl/2026/14.json",
+          "publisher_received_at": "2026-11-30T03:59:51.392671Z",
+          "receipt_id": "pm861-openligadb-native-v1:1c31472a977590850761e130f5548f4116460735023f8f5abb9b3aadbda7866e",
+          "sha256": "b399fdeda69c03247944437f90dbe6407db03cb381d494230aebe8e8facca038",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 23819,
+          "path": "versions/f784231547ad20275cddfb2c37d2aeb0f115484a4533260208d2595041b43fa6/getmatchdata/pl/2026/14.json",
+          "publisher_received_at": "2026-11-28T12:54:09.674039Z",
+          "receipt_id": "pm861-openligadb-native-v1:71036444883c1ea9212efd01f4737ac23bd65fede573c95c3c150ac8d6e14678",
+          "sha256": "f784231547ad20275cddfb2c37d2aeb0f115484a4533260208d2595041b43fa6",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 34043,
+          "path": "versions/07e46ec50cf6a652bbcfe0ff3ce4c0e30d674f387321b065d5b64c6009b8248a/getmatchdata/pl/2026/2.json",
+          "publisher_received_at": "2026-11-25T12:03:55.988257Z",
+          "receipt_id": "pm861-openligadb-native-v1:063558be2b75f4ec660c839b79b2c92ea5cd4a45632cb84bcb0a4636f9afa3e5",
+          "sha256": "07e46ec50cf6a652bbcfe0ff3ce4c0e30d674f387321b065d5b64c6009b8248a",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 32251,
+          "path": "versions/3f50ee36162696a03573e7186ced3c1e589c41078b95f981016999fc410a0979/getmatchdata/pl/2026/3.json",
+          "publisher_received_at": "2026-11-25T11:48:47.489674Z",
+          "receipt_id": "pm861-openligadb-native-v1:b7f0bebea6ba81962f9a2cffcde88d412c4b4d00dba8b2663e09b79e7f7542dc",
+          "sha256": "3f50ee36162696a03573e7186ced3c1e589c41078b95f981016999fc410a0979",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 33033,
+          "path": "versions/07dc651931b6790a0d3ed92d4a06548028ace8eceba256c863c87424228c5b65/getmatchdata/pl/2026/4.json",
+          "publisher_received_at": "2026-11-25T11:48:45.712490Z",
+          "receipt_id": "pm861-openligadb-native-v1:9bf06de2e1deab57cbdb83654ea6e3b4eab0be91fdb4c11565642da924adb4eb",
+          "sha256": "07dc651931b6790a0d3ed92d4a06548028ace8eceba256c863c87424228c5b65",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 33028,
+          "path": "versions/461005acd1be5fad102772171870b04ceeb21dd9c51cdb558be358886688c7e7/getmatchdata/pl/2026/5.json",
+          "publisher_received_at": "2026-11-25T11:48:41.177242Z",
+          "receipt_id": "pm861-openligadb-native-v1:9b22707ddee56eec68b419fe29e31fd40a5d763b00372dc3c09624353e6cdd74",
+          "sha256": "461005acd1be5fad102772171870b04ceeb21dd9c51cdb558be358886688c7e7",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 35193,
+          "path": "versions/854b246204291e3913e3b1fda7b323d44f89f07adaec8fa76b5a2b41de8e8c71/getmatchdata/pl/2026/6.json",
+          "publisher_received_at": "2026-11-25T11:33:29.582646Z",
+          "receipt_id": "pm861-openligadb-native-v1:406bd2acc6c67fc38bda9f85c4b2072da0c17ae06458e2a687f6e2bdb6897db3",
+          "sha256": "854b246204291e3913e3b1fda7b323d44f89f07adaec8fa76b5a2b41de8e8c71",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 33637,
+          "path": "versions/5ca06f8e9e35b272f23cad124d808231bf9a45b5e874dcb8a9fb9edde95eaa18/getmatchdata/pl/2026/7.json",
+          "publisher_received_at": "2026-11-25T11:33:26.415901Z",
+          "receipt_id": "pm861-openligadb-native-v1:4843de3d551fc3a6650b7df8b4d490060e3a05dca0b7f8db8812df864a437220",
+          "sha256": "5ca06f8e9e35b272f23cad124d808231bf9a45b5e874dcb8a9fb9edde95eaa18",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 32962,
+          "path": "versions/6480d70442340b7ba299241059b06d61a3aabb30b58cc5c435b342a8e580374d/getmatchdata/pl/2026/8.json",
+          "publisher_received_at": "2026-11-25T11:33:24.773380Z",
+          "receipt_id": "pm861-openligadb-native-v1:880d0e2498ac30165bba9f529d0406c4fff43ad3ada8f58c8bb6a5c52f8d7874",
+          "sha256": "6480d70442340b7ba299241059b06d61a3aabb30b58cc5c435b342a8e580374d",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        },
+        {
+          "bytes": 33257,
+          "path": "versions/01ff032e044ab656dff5f9d8a5300fa83f61717a24e709f984fd3c27a6a3fd14/getmatchdata/pl/2026/9.json",
+          "publisher_received_at": "2026-11-25T11:31:49.230125Z",
+          "receipt_id": "pm861-openligadb-native-v1:1dd7588117f18d9afa893354ce249afe61dd7bb72d158f713fe38a475095f968",
+          "sha256": "01ff032e044ab656dff5f9d8a5300fa83f61717a24e709f984fd3c27a6a3fd14",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        }
+      ]
+    },
+    {
+      "dataset": "peer-openfootball-history",
+      "version": "git-e6744429ee39-65dabb82a8e4",
+      "manifest_sha256": "8e9877b48ca004697f21c466478f446d79560a8f775ea011bdf3c829c471deed",
+      "batch": 1,
+      "center_published_at": "2026-12-01T23:55:28.624857+00:00",
+      "members": [
+        {
+          "bytes": 55359,
+          "path": "2026-27/en.1.json",
+          "publisher_received_at": "2026-11-25T11:30:51.060606Z",
+          "receipt_id": "pm861:source-observation:sha256:7d341127eb7c7cffd2b9e18a56d053a189c3dce7f19a717bdbd639cc4799243f",
+          "sha256": "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        }
+      ]
+    },
+    {
+      "dataset": "peer-results-refresh-football-15",
+      "version": "delta-20261203-c7f374ec7ea6",
+      "manifest_sha256": "9357f5e158ac6dbe322aa094a7e24ec23283d2b2ce35a4635004f8789a72fbd5",
+      "batch": 65,
+      "center_published_at": "2026-12-03T14:08:13.081377+00:00",
+      "members": [
+        {
+          "bytes": 5053,
+          "path": "football/en/2026-27/regulation-delta.json",
+          "publisher_received_at": null,
+          "receipt_id": "exchange-item/v1/c2101da7bbfde626d8d9c7a240b0459a6a19502e83e1ed3596146adac5abff8d",
+          "sha256": "4ee409e90f723af56d220101c285857354a2c4f383ea75c1a654063e3d44f86f",
+          "source_published_at": null,
+          "supersedes_receipt_id": null
+        }
+      ]
+    }
+  ],
+  "score_delta_attribution": {
+    "611eda6860bb9264c97dddf8f1e09297e967d5381a586c2f2268e3f6c58f46f9": {
+      "content_utf8_sha256": "79ffb5ca6d45b73a787ce4563abc3cb7485a59636f94f470e7ac596c8f0529bb",
+      "http_requested_at": "2026-12-03T13:29:30.160589Z",
+      "http_response_bytes": 424905,
+      "http_response_sha256": "17616fa7f6729d2e22d56f0733558196dec9bbee7e773005e4d43d9e9d3bc4e1",
+      "license": "CC-BY-SA-4.0",
+      "permalink": "https://es.wikipedia.org/w/index.php?oldid=176573071",
+      "provider": "Spanish Wikipedia contributors",
+      "publisher_received_at": "2026-12-03T13:29:32.053893Z",
+      "request_url": "https://es.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=ids%7Ctimestamp%7Ccontent&rvslots=main&titles=Premier+League+2026-27%7CPro+League+2026-27%7CPrimera+Divisi%C3%B3n+de+Espa%C3%B1a+2026-27&redirects=1&maxlag=5&format=json&formatversion=2",
+      "revision": 176573071,
+      "source_family": "wikimedia-score-facts",
+      "source_published_at": "2026-12-03T00:47:11Z",
+      "title": "Premier League 2026-27"
+    }
+  },
+  "correction_manifest_checked": {
+    "manifest_sha256": "ca89c1e9ba49c372e41ae17a18196c04c2f8313c8bb9074f322e5d347e666263",
+    "paths_checked": [
+      "football/bel1/2026-27/dated-club-results.json",
+      "football/bel1/2026-27/dated-regular-additions.json",
+      "football/bel1/2026-27/score-observations-es-undated.json",
+      "football/bel1/2026-27/score-observations-undated.json",
+      "football/den/2026-27/dated-regular-additions.json",
+      "football/den/2026-27/score-observations-undated.json",
+      "football/den/2026-27/withdrawal-batch-65.json",
+      "football/fr/2026-27/dated-regular-additions.json"
+    ]
+  }
+}

@@ -1,0 +1,393 @@
+{
+  "audit_sha256": "19dd375c8324f3caeed92ad562c111b13609974b217a8f61e4b8f4d0ce778a2a",
+  "provider_catalog_acquisitions_utc": [
+    "2026-12-05T12:41:13.710044+00:00",
+    "2026-12-05T12:42:09.658486+00:00",
+    "2026-12-05T12:44:20.364151+00:00",
+    "2026-12-05T12:44:20.694903+00:00",
+    "2026-12-05T12:44:20.947311+00:00",
+    "2026-12-05T12:46:23.402423+00:00",
+    "2026-12-05T12:46:25.705974+00:00"
+  ],
+  "nine_fixtures": [
+    {
+      "archived_espn_summary_available": false,
+      "archived_espn_team_xg": "no_original",
+      "away": "Ipswich Town",
+      "elevenfooty_release_after_match": false,
+      "espn_raw_sha256": null,
+      "home": "Coventry City",
+      "kickoff_utc": "2026-12-01T20:00:00Z",
+      "operating_full_match_team_xg": null,
+      "operating_match_id": "5795539",
+      "qualified_source_count": 0,
+      "registered_understat_complete_team_xg": false,
+      "score_center_batch": 65,
+      "score_member_sha256": "4ee409e90f723af56d220101c285857354a2c4f383ea75c1a654063e3d44f86f",
+      "score_source_receipt_sha256": "611eda6860bb9264c97dddf8f1e09297e967d5381a586c2f2268e3f6c58f46f9",
+      "statsbomb_open_season_available": false,
+      "verified_score": [
+        2,
+        0
+      ],
+      "xg_mind_github_matching_rows": 0,
+      "xg_mind_v1_matching_rows": 0
+    },
+    {
+      "archived_espn_summary_available": true,
+      "archived_espn_team_xg": "absent_from_original",
+      "away": "Crystal Palace",
+      "elevenfooty_release_after_match": false,
+      "espn_raw_sha256": "1abfbbd4bdc8676bbacfb030041f81b7dddbc164b59770d6482929a2073ee679",
+      "home": "Chelsea",
+      "kickoff_utc": "2026-12-02T19:30:00Z",
+      "operating_full_match_team_xg": null,
+      "operating_match_id": "5795538",
+      "qualified_source_count": 0,
+      "registered_understat_complete_team_xg": false,
+      "score_center_batch": 65,
+      "score_member_sha256": "4ee409e90f723af56d220101c285857354a2c4f383ea75c1a654063e3d44f86f",
+      "score_source_receipt_sha256": "611eda6860bb9264c97dddf8f1e09297e967d5381a586c2f2268e3f6c58f46f9",
+      "statsbomb_open_season_available": false,
+      "verified_score": [
+        2,
+        1
+      ],
+      "xg_mind_github_matching_rows": 0,
+      "xg_mind_v1_matching_rows": 0
+    },
+    {
+      "archived_espn_summary_available": true,
+      "archived_espn_team_xg": "absent_from_original",
+      "away": "Nottingham Forest",
+      "elevenfooty_release_after_match": false,
+      "espn_raw_sha256": "66a012b2ee26625d1ca218b0f7e901c8137781319c868ab87011d9dbd54a6745",
+      "home": "Hull City",
+      "kickoff_utc": "2026-12-02T19:30:00Z",
+      "operating_full_match_team_xg": null,
+      "operating_match_id": "5795540",
+      "qualified_source_count": 0,
+      "registered_understat_complete_team_xg": false,
+      "score_center_batch": 65,
+      "score_member_sha256": "4ee409e90f723af56d220101c285857354a2c4f383ea75c1a654063e3d44f86f",
+      "score_source_receipt_sha256": "611eda6860bb9264c97dddf8f1e09297e967d5381a586c2f2268e3f6c58f46f9",
+      "statsbomb_open_season_available": false,
+      "verified_score": [
+        1,
+        1
+      ],
+      "xg_mind_github_matching_rows": 0,
+      "xg_mind_v1_matching_rows": 0
+    },
+    {
+      "archived_espn_summary_available": true,
+      "archived_espn_team_xg": "absent_from_original",
+      "away": "Sunderland",
+      "elevenfooty_release_after_match": false,
+      "espn_raw_sha256": "d5a07e3dd9c3e375d4ac19d0475c36c33a2fa8f34d7b7822f436f387f97ed4b9",
+      "home": "Liverpool",
+      "kickoff_utc": "2026-12-02T19:30:00Z",
+      "operating_full_match_team_xg": null,
+      "operating_match_id": "5795541",
+      "qualified_source_count": 0,
+      "registered_understat_complete_team_xg": false,
+      "score_center_batch": 65,
+      "score_member_sha256": "4ee409e90f723af56d220101c285857354a2c4f383ea75c1a654063e3d44f86f",
+      "score_source_receipt_sha256": "611eda6860bb9264c97dddf8f1e09297e967d5381a586c2f2268e3f6c58f46f9",
+      "statsbomb_open_season_available": false,
+      "verified_score": [
+        2,
+        1
+      ],
+      "xg_mind_github_matching_rows": 0,
+      "xg_mind_v1_matching_rows": 0
+    },
+    {
+      "archived_espn_summary_available": true,
+      "archived_espn_team_xg": "absent_from_original",
+      "away": "Leeds United",
+      "elevenfooty_release_after_match": false,
+      "espn_raw_sha256": "f77c4cc887629e86cdee01da422ac0ad174856f6fedefb44d4acbdc8d9d1e21a",
+      "home": "Manchester City",
+      "kickoff_utc": "2026-12-02T19:30:00Z",
+      "operating_full_match_team_xg": null,
+      "operating_match_id": "5795542",
+      "qualified_source_count": 0,
+      "registered_understat_complete_team_xg": false,
+      "score_center_batch": 65,
+      "score_member_sha256": "4ee409e90f723af56d220101c285857354a2c4f383ea75c1a654063e3d44f86f",
+      "score_source_receipt_sha256": "611eda6860bb9264c97dddf8f1e09297e967d5381a586c2f2268e3f6c58f46f9",
+      "statsbomb_open_season_available": false,
+      "verified_score": [
+        2,
+        0
+      ],
+      "xg_mind_github_matching_rows": 0,
+      "xg_mind_v1_matching_rows": 0
+    },
+    {
+      "archived_espn_summary_available": true,
+      "archived_espn_team_xg": "absent_from_original",
+      "away": "Brighton & Hove Albion",
+      "elevenfooty_release_after_match": false,
+      "espn_raw_sha256": "718a98505a92be9ebd84a4444851807333417e96dd032238247f5ece81406018",
+      "home": "AFC Bournemouth",
+      "kickoff_utc": "2026-12-02T20:15:00Z",
+      "operating_full_match_team_xg": null,
+      "operating_match_id": "5795535",
+      "qualified_source_count": 0,
+      "registered_understat_complete_team_xg": false,
+      "score_center_batch": 65,
+      "score_member_sha256": "4ee409e90f723af56d220101c285857354a2c4f383ea75c1a654063e3d44f86f",
+      "score_source_receipt_sha256": "611eda6860bb9264c97dddf8f1e09297e967d5381a586c2f2268e3f6c58f46f9",
+      "statsbomb_open_season_available": false,
+      "verified_score": [
+        0,
+        0
+      ],
+      "xg_mind_github_matching_rows": 0,
+      "xg_mind_v1_matching_rows": 0
+    },
+    {
+      "archived_espn_summary_available": true,
+      "archived_espn_team_xg": "absent_from_original",
+      "away": "Everton",
+      "elevenfooty_release_after_match": false,
+      "espn_raw_sha256": "c3d11bcf483caf1126798991e9c766d4ee974eeb7eeb097243b77ffc38ed7336",
+      "home": "Aston Villa",
+      "kickoff_utc": "2026-12-02T20:15:00Z",
+      "operating_full_match_team_xg": null,
+      "operating_match_id": "5795536",
+      "qualified_source_count": 0,
+      "registered_understat_complete_team_xg": false,
+      "score_center_batch": 65,
+      "score_member_sha256": "4ee409e90f723af56d220101c285857354a2c4f383ea75c1a654063e3d44f86f",
+      "score_source_receipt_sha256": "611eda6860bb9264c97dddf8f1e09297e967d5381a586c2f2268e3f6c58f46f9",
+      "statsbomb_open_season_available": false,
+      "verified_score": [
+        2,
+        1
+      ],
+      "xg_mind_github_matching_rows": 0,
+      "xg_mind_v1_matching_rows": 0
+    },
+    {
+      "archived_espn_summary_available": true,
+      "archived_espn_team_xg": "absent_from_original",
+      "away": "Arsenal",
+      "elevenfooty_release_after_match": false,
+      "espn_raw_sha256": "ac7bd440502120fc60f80ce659c0e126da62afcd59bb78db793207b675530ad8",
+      "home": "Brentford",
+      "kickoff_utc": "2026-12-02T20:15:00Z",
+      "operating_full_match_team_xg": null,
+      "operating_match_id": "5795537",
+      "qualified_source_count": 0,
+      "registered_understat_complete_team_xg": false,
+      "score_center_batch": 65,
+      "score_member_sha256": "4ee409e90f723af56d220101c285857354a2c4f383ea75c1a654063e3d44f86f",
+      "score_source_receipt_sha256": "611eda6860bb9264c97dddf8f1e09297e967d5381a586c2f2268e3f6c58f46f9",
+      "statsbomb_open_season_available": false,
+      "verified_score": [
+        1,
+        1
+      ],
+      "xg_mind_github_matching_rows": 0,
+      "xg_mind_v1_matching_rows": 0
+    },
+    {
+      "archived_espn_summary_available": true,
+      "archived_espn_team_xg": "absent_from_original",
+      "away": "Manchester United",
+      "elevenfooty_release_after_match": false,
+      "espn_raw_sha256": "059ac0d8d9440889ce0a3f1240be9c1610391a19f255a24d36e181a48e28aece",
+      "home": "Newcastle United",
+      "kickoff_utc": "2026-12-02T20:15:00Z",
+      "operating_full_match_team_xg": null,
+      "operating_match_id": "5795543",
+      "qualified_source_count": 0,
+      "registered_understat_complete_team_xg": false,
+      "score_center_batch": 65,
+      "score_member_sha256": "4ee409e90f723af56d220101c285857354a2c4f383ea75c1a654063e3d44f86f",
+      "score_source_receipt_sha256": "611eda6860bb9264c97dddf8f1e09297e967d5381a586c2f2268e3f6c58f46f9",
+      "statsbomb_open_season_available": false,
+      "verified_score": [
+        2,
+        1
+      ],
+      "xg_mind_github_matching_rows": 0,
+      "xg_mind_v1_matching_rows": 0
+    }
+  ],
+  "xg_mind": {
+    "doi_url": "https://doi.org/10.7910/DVN/IJ84J8",
+    "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_receipt": {
+      "bytes": 6080,
+      "read_utc": "2026-12-05T12:45:26.159629+00:00",
+      "sha256": "93a551c5e865732ba25fead1cf9997b4c0858055dc714fa75b51845d11bcc698",
+      "status": 200,
+      "url": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/IJ84J8"
+    },
+    "github_csv": {
+      "all_rows": 4000,
+      "epl_match_date_max": "2026-11-28",
+      "epl_match_date_min": "2025-12-06",
+      "epl_rows": 353,
+      "epl_rows_with_paired_xg": 353,
+      "release_bytes_receipt": {
+        "bytes": 571386,
+        "read_utc": "2026-12-05T12:46:23.402423+00:00",
+        "sha256": "d7fa4511be44c17b00bcd2e88eff8740a3da6f4f036c0b9053d4c8ebc954dc90",
+        "status": 200,
+        "url": "https://raw.githubusercontent.com/ddzyx/xgmind-football-xg-dataset/main/data/european_football_xg_matches.csv"
+      },
+      "team_xg_fields": [
+        "xg_home",
+        "xg_away"
+      ],
+      "time_precision": "date_only"
+    },
+    "harvard_csv": {
+      "all_rows": 4000,
+      "epl_match_date_max": "2026-11-23",
+      "epl_match_date_min": "2025-11-30",
+      "epl_rows": 363,
+      "epl_rows_with_paired_xg": 363,
+      "release_bytes_receipt": {
+        "bytes": 571287,
+        "provider_checksum_verified": true,
+        "read_utc": "2026-12-05T12:46:25.705974+00:00",
+        "sha256": "893cb4f8b9faaaa482043d0cc2b9aee663dea387d82f83e1d6e47885c0cd3036",
+        "status": 200,
+        "url": "https://dataverse.harvard.edu/api/access/datafile/14488427"
+      },
+      "team_xg_fields": [
+        "xg_home",
+        "xg_away"
+      ],
+      "time_precision": "date_only"
+    },
+    "qualified_target_matches": 0
+  },
+  "compatibility": {
+    "matched_unique_fixtures": 114,
+    "n_team_observations": 228,
+    "mean_absolute_xg_difference": 0.216513,
+    "median_absolute_xg_difference": 0.160885,
+    "max_absolute_xg_difference": 1.11662,
+    "cutoff_precision": "XG Mind has only match date and no individual acquisition or revision time. A same-date/score match here supports an exploratory comparison only."
+  },
+  "fotmob_single_authorized_request": {
+    "actual_requests": 1,
+    "http_status": 401,
+    "category": "http_refused",
+    "league": "bun"
+  },
+  "openligadb": {
+    "original": {
+      "season_rows": 380,
+      "sha256": "b8b95a74468c081c2b9c6779b8c0aeb05d5c4c4d191c456b610bb2a9441a73b1",
+      "xg_field": false
+    },
+    "rights": "OpenLigaDB states ODbL for the public database. Its EPL season archive supplies UTC schedule and scores; it has no team xG field.",
+    "url": "https://www.openligadb.de/"
+  },
+  "openfootball": {
+    "original": {
+      "season_rows": 380,
+      "sha256": "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2",
+      "xg_field": false
+    },
+    "rights": "OpenFootball publishes its football.json as public domain / CC0. Its season archive has no team xG field.",
+    "url": "https://github.com/openfootball/football.json"
+  },
+  "espn": {
+    "available_xg_identity": "individual shot and save category leaders only",
+    "epl_target_archived_summaries": 8,
+    "epl_team_xg_pairs": 0,
+    "rights": "Historical owner authorization covered scores for EPL/La Liga. The provider terms require permission for automated extraction; the project did not supply that permission for new team xG. Existing summaries were inspected under their existing scope.",
+    "url": "https://disneytermsofuse.com/english/"
+  },
+  "understat": {
+    "epl_archive_parts": 16,
+    "epl_target_matches": 0,
+    "last_match_with_two_team_xg": "2026-10-31 20:00:00",
+    "project_scope": "Project historical-source registration and retained season originals. A check of the historical 2020 endpoint on Dec 1 returned 26,719 bytes that parsed as no league payload; no December 5 request to any Understat endpoint. Current season independently untested live."
+  },
+  "other_sources": {
+    "statsbomb_open_data": {
+      "listed_epl_seasons": [
+        "2015/2016",
+        "2003/2004"
+      ],
+      "published_release_for_targets": false,
+      "rights": "Selected files are offered for public research and genuine interest; StatsBomb asks for attribution and its logo on shared research.",
+      "seasons_receipt": {
+        "bytes": 34887,
+        "read_utc": "2026-12-05T12:41:13.710044+00:00",
+        "sha256": "e6cd42f5d8956d6aa30fb917ce8d4c3b3df1879a93f02f8feba820930a6971fa",
+        "status": 200,
+        "url": "https://raw.githubusercontent.com/statsbomb/open-data/master/data/competitions.json"
+      },
+      "terms_receipt": {
+        "bytes": 1753,
+        "read_utc": "2026-12-05T12:41:13.672814+00:00",
+        "sha256": "98a757466c4d931dba4b6c4290c55c2fe74e4550d7455bbe05fd884dc831aff3",
+        "status": 200,
+        "url": "https://raw.githubusercontent.com/statsbomb/open-data/master/README.md"
+      }
+    },
+    "11footy": {
+      "license_receipt": {
+        "bytes": 489,
+        "read_utc": "2026-12-05T12:41:13.398844+00:00",
+        "sha256": "f7e332b846f819ec04f365555f7077ae1d2bb7dc6161d8d2c307d0bf34b355d9",
+        "status": 200,
+        "url": "https://raw.githubusercontent.com/fm-devlab/11footy-dataset/main/LICENSE"
+      },
+      "list_receipt": {
+        "bytes": 81282,
+        "read_utc": "2026-12-05T12:42:09.658486+00:00",
+        "sha256": "613f7a14177bbd5d5fda7f71e8f250532e67ea4857e2f82e421ff1f718b58059",
+        "status": 200,
+        "url": "https://api.github.com/repos/fm-devlab/11footy-dataset/releases?per_page=100"
+      },
+      "published": "2026-11-11T00:13:37Z",
+      "published_release_for_targets": false,
+      "release_count": 1,
+      "rights": "CC BY-NC 4.0. Personal noncommercial research with appropriate 11footy attribution and indication of modifications; model of shot probability is its own. A soccer season file published before Dec. 1 cannot contain observed shots for the nine subsequent matches. No target score inferred from absence.",
+      "rights_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "schema_receipt": {
+        "bytes": 17334,
+        "read_utc": "2026-12-05T12:41:13.371596+00:00",
+        "sha256": "37448e8829818f62a37666e8f43b720f6bfe770fcf81ae6e6eb7f3b89da3d78e",
+        "status": 200,
+        "url": "https://raw.githubusercontent.com/fm-devlab/11footy-dataset/main/README.md"
+      },
+      "tag": "11footy-2026-11-10"
+    },
+    "xg_stat": {
+      "epl_target_acquisitions": 0,
+      "index_sha256": "7565249d0dcbffb7e85c66c9da1d8e18db1766d231e8cd6c51d9962b994030e5",
+      "indexed_provider_pages": [
+        "https://www.xgstat.com/terms",
+        "https://www.xgstat.com/ai"
+      ],
+      "mcp_document_direct_receipt": {
+        "bytes": 0,
+        "read_utc": "2026-12-05T12:44:20.439274+00:00",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 429,
+        "url": "https://www.xgstat.com/ai"
+      },
+      "rights": "Official policy text in the search index reserves statistics to platform use, prohibits automated extraction of website data; the supported MCP requires sign-in. Direct checks of the two public documentation URLs returned 429; acquisition stopped, no match pages or data API read. The search index identified a Brentford–Arsenal page only; no value from it is accepted as source evidence.",
+      "terms_direct_receipt": {
+        "bytes": 0,
+        "read_utc": "2026-12-05T12:44:20.364151+00:00",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 429,
+        "url": "https://www.xgstat.com/terms"
+      }
+    }
+  }
+}
