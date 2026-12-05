@@ -1,0 +1,39 @@
+--- a/scripts/sports_focus.py
++++ b/scripts/sports_focus.py
+@@ -7,4 +7,5 @@
+ from datetime import datetime, timedelta
+ import json
++import sys
+
+ import football_feed as feed
+@@ -159,8 +160,15 @@
+                 errors[sport] = type(exc).__name__
+             else:
+-                if books[sport].get("incomplete_batches") or books[sport].get("listing_issues"):
+-                    errors[sport] = {"reason": "incomplete_order_books", **books[sport]}
+-                elif books[sport].get("quote_rejections") or books[sport].get("conflicting_contracts"):
+-                    errors[sport] = {"reason": "unusable_order_books", **books[sport]}
++                coverage = books[sport]
++                if coverage.get("incomplete_batches") or coverage.get("listing_issues"):
++                    reason = "incomplete_order_books"
++                elif coverage.get("coverage_issues"):
++                    reason = "incomplete_league_inputs"
++                elif coverage.get("quote_rejections") or coverage.get("conflicting_contracts"):
++                    reason = "unusable_order_books"
++                else:
++                    continue
++                errors[sport] = {"reason": reason, **{key: value for key, value in coverage.items()
++                                                       if key != "league_coverage"}}
+     current = store.db_now(db)
+     booked = set()
+@@ -243,4 +251,10 @@
+                         handoff_margin=store.MIN_HANDOFF if correction else timedelta(0), prior_longshots=prior_longshots)
+         entries = summary["entries"]
++        if not preview:
++            leagues = {sport: report["league_coverage"] for sport, report in summary["book_coverage"].items()
++                       if "league_coverage" in report}
++            if leagues:
++                print(json.dumps({"league_recommendation_coverage": leagues,
++                                  "as_of": summary["as_of"].isoformat()}, ensure_ascii=True), file=sys.stderr)
+         if preview or not entries:
+             state = "no_focus"

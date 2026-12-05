@@ -28,7 +28,9 @@ MARKET_PATCH = HERE / "market_discovery/registered-markets.patch"
 PAIRED_PATCH = HERE / "recommendation_quality/paired-focus-books.patch"
 DISPLAY_PATCH = HERE / "recommendation_quality/market-probability-display.patch"
 DIAGNOSTICS_PATCH = HERE / "recommendation_quality/focus-book-diagnostics.patch"
+LEAGUE_PATCHES = tuple(HERE / "league_coverage" / name for name in ("football.patch", "basketball.patch", "coverage.patch"))
 FOCUS_COMMON = SPORTS / "football_feed.py"
+LEAGUE_FILES = tuple(SPORTS / name for name in ("football_focus.py", "basketball_focus.py", "sports_focus.py"))
 FOCUS_FILES = (FOCUS_COMMON, *(SPORTS / name for name in ("focus_preference.py", "basketball_focus.py", "football_focus.py", "sports_focus.py")))
 PINS = {
     SPORTS / "football_daily.py": ("39be679f5461c5da9a62c603591ac0ee677ff00e88e52cc2ff369fcaa6801231",
@@ -37,16 +39,19 @@ PINS = {
                                           "f61e1a5b343a71c10c9be17fa611c7409887849acc3f6c7867a82db1bc2b30cb"),
     SPORTS / "basketball_focus.py": ("cac67d9a32291ac6eadef41058fb4d4820fe66bb5f603cdc4b461cbdbe80a3b0",
                                     "2b6b38e94d3c409ea923c09b064eb950e001dd8b6651a70d09cbb02007e92a58",
-                                    "c1a64efff46ab5f2a708547012c3635b778b612e0680b1bb435a6400e1b5368e"),
+                                    "c1a64efff46ab5f2a708547012c3635b778b612e0680b1bb435a6400e1b5368e",
+                                    "700e2f17fd9637034d746e22f4fcb654adaa96ac3304b058b7053f7a6044c7e3"),
     SPORTS / "football_focus.py": ("49cfe846ddb5a339e27ebee39d367f882d9ad1b50e94be4d742c470bd983ace1",
                                   "893320fb67483e1b87f3029bce3e3ddce8c3108c5056d09a2c3fc69b0050bcc2",
-                                  "268a6b4b5238c4dd64964ab5db3f39a853c8d8a1867bf7c931dbccd5415d4f52"),
+                                  "268a6b4b5238c4dd64964ab5db3f39a853c8d8a1867bf7c931dbccd5415d4f52",
+                                  "830f4b3e7e2984f7e9a3f698fcf127aa5dcc44f08dcd156f54df70b32897e14f"),
     SPORTS / "focus_preference.py": ("9398b6dc4d17c410b3b4478b4a3c3adb3d56093e2c87d1a552309cdc608056ef",
                                     "812b8fbfa4a16861196e675f8f1fed5887494fbde9b97d6f5e36ff2ef8ab5856",
                                     "f7c5994b104212eee9c91f97eb8832fdc28d9731a9796eced0e34a2d4abec8db"),
     SPORTS / "sports_focus.py": ("a91d9bada3f5e905b6075f90e75943530f1b4a890393b9a78d4063a79ef457e3",
                                 "601d2ff59f77490d27cbfa154473f437941553a996ddca658fdb57f821e2e290",
-                                "2532029be4ebf1c95e70e896355b151749068830d0319feee2ad6197d91ec898"),
+                                "2532029be4ebf1c95e70e896355b151749068830d0319feee2ad6197d91ec898",
+                                "b29c43b526eb943c448b2faf92d707d6335653760aab9aaf548c44075578491e"),
     FOCUS_COMMON: ("d1e6e71c0218e35dd2a6f6703339c5154d147e27cb49ac920566b2679ef177cb",
                    "8578f6c82b66bf2ab63724005e4360e1468f083929cdb5a1c5640276749bc9ec"),
     SPORTS / "football_store.py": ("334a55b6129ade18725a9f5c2a0e2956caa76fd936c0e23a3bdf7a623ec5465e",),
@@ -60,7 +65,7 @@ PINS = {
 ARCHIVED = ("tests", "fx57/tests", "fx57_deployed/tests", "fx57_retained/tests")
 BASELINE = ("fixture_predictions/tests", "focus_quote_expiry/tests/test_focus_quote_expiry.py", "delivery_diagnostics/tests")
 CANDIDATE = ("fixture_predictions/tests", "focus_quote_expiry/tests/test_transport_margin.py", "delivery_diagnostics/tests",
-             "market_discovery/tests", "recommendation_quality/tests")
+             "market_discovery/tests", "recommendation_quality/tests", "league_coverage/tests")
 
 
 def digest(path):
@@ -79,16 +84,19 @@ def staged_skills(tmp, skills):
     margin_installed = versions.pop()
     receipt_installed = installed[RECEIPT_ENTRY] == PINS[RECEIPT_ENTRY][-1]
     markets_installed = installed[MARKET_ENTRY] == PINS[MARKET_ENTRY][-1]
-    versions = {PINS[name].index(installed[name]) for name in FOCUS_FILES if name != FOCUS_COMMON}
+    versions = {PINS[name].index(installed[name]) for name in LEAGUE_FILES}
     if len(versions) != 1:
         raise ValueError("partial recommendation quality installation")
     focus_version = versions.pop()
-    if (installed[FOCUS_COMMON] == PINS[FOCUS_COMMON][-1]) != (focus_version == 2):
+    preference = SPORTS / "focus_preference.py"
+    if (installed[FOCUS_COMMON] != PINS[FOCUS_COMMON][int(focus_version >= 2)]
+            or installed[preference] != PINS[preference][min(focus_version, 2)]):
         raise ValueError("partial recommendation quality installation")
     changes = ((margin_installed, PATCH, SPORTS.parent), (receipt_installed, RECEIPT_PATCH, SENDER.parent),
                (markets_installed, MARKET_PATCH, SPORTS.parent))
     focus_changes = ((focus_version >= 1, PAIRED_PATCH, SPORTS.parent), (focus_version >= 1, DISPLAY_PATCH, SPORTS.parent),
-                     (focus_version == 2, DIAGNOSTICS_PATCH, SPORTS.parent))
+                     (focus_version >= 2, DIAGNOSTICS_PATCH, SPORTS.parent),
+                     *((focus_version >= 3, patch, SPORTS.parent) for patch in LEAGUE_PATCHES))
     staged = {}
     for label in ("baseline", "candidate", "focus"):
         stage = tmp / label
@@ -117,9 +125,11 @@ def staged_skills(tmp, skills):
         version += "+market-discovery"
     if focus_version:
         version += "+recommendation-quality"
-    if focus_version == 2:
+    if focus_version >= 2:
         version += "+book-diagnostics"
-    if margin_installed and receipt_installed and markets_installed and focus_version == 2:
+    if focus_version >= 3:
+        version += "+league-coverage"
+    if margin_installed and receipt_installed and markets_installed and focus_version == 3:
         version = "candidate"
     return version, {str(k): v for k, v in installed.items()}, staged
 
@@ -283,7 +293,8 @@ def main(argv=None):
               "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip(),
               "patch_sha256": digest(PATCH), "receipt_patch_sha256": digest(RECEIPT_PATCH),
               "market_patch_sha256": digest(MARKET_PATCH), "paired_patch_sha256": digest(PAIRED_PATCH),
-              "focus_display_patch_sha256": digest(DISPLAY_PATCH), "focus_diagnostics_patch_sha256": digest(DIAGNOSTICS_PATCH)}
+              "focus_display_patch_sha256": digest(DISPLAY_PATCH), "focus_diagnostics_patch_sha256": digest(DIAGNOSTICS_PATCH),
+              "league_patch_sha256": {patch.name: digest(patch) for patch in LEAGUE_PATCHES}}
     with TemporaryDirectory(prefix="sports-release-") as directory:
         tmp = Path(directory)
         version, manifest, staged = staged_skills(tmp, skills)
@@ -293,7 +304,8 @@ def main(argv=None):
         for file in corrected.iterdir():
             shutil.copyfile(file, reference / file.name)
         groups = {"historical": test_group(ARCHIVED, [reference], staged["baseline"], tmp, pg)}
-        for name, suite in (("baseline", BASELINE), ("candidate", CANDIDATE), ("focus", ("recommendation_quality/tests",))):
+        for name, suite in (("baseline", BASELINE), ("candidate", CANDIDATE),
+                            ("focus", ("recommendation_quality/tests", "league_coverage/tests"))):
             groups[name] = test_group(suite, [staged[name] / SPORTS, skills / SPORTS], staged[name], tmp, pg)
         covered = {file for group in groups.values() for file in group["files"]}
         found = {str(path.relative_to(REPO)) for path in HERE.rglob("test_*.py")}

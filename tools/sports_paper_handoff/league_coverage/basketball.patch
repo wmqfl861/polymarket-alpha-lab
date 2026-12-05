@@ -1,0 +1,403 @@
+--- a/scripts/basketball_focus.py
++++ b/scripts/basketball_focus.py
+@@ -2,8 +2,9 @@
+
+ from __future__ import annotations
+
++from collections import Counter
+ from concurrent.futures import Future, ThreadPoolExecutor
+-from datetime import date, timedelta
++from datetime import date, datetime, timedelta
+ import json
+ import subprocess
+ import sys
+@@ -23,7 +24,9 @@
+ import sports_paper_pricing as paper_pricing
+
+
+-LEAGUES = {"nba": "NBA", "cbb": "NCAA 男篮", "cwbb": "NCAA 女篮"}
++EURO_FOCUS = frozenset(models.EURO_LEAGUES)
++LEAGUES = {**{code: basketball.LEAGUES[code] for code in EURO_FOCUS},
++           "nba": "NBA", "cbb": "NCAA 男篮", "cwbb": "NCAA 女篮"}
+ TEAM_DISPLAY = {
+     "nba": {"Minnesota Timberwolves": "森林狼", "Brooklyn Nets": "篮网"},
+     "cbb": {"Utah Valley Wolverines": "犹他谷大学", "UT Martin Skyhawks": "田纳西大学马丁分校",
+@@ -73,13 +76,10 @@
+     if not isinstance(result, dict) or result.get("state") != "complete" or not isinstance(result.get("forecasts"), dict):
+         raise ValueError("invalid_college_projection_response")
+     selected = []
+-    counts = dict.fromkeys(college.LEAGUES, 0)
+     for row in fixtures:
+-        league = row["info"]["league"]
+         model = result["forecasts"].get(row["id"])
+         if (not isinstance(model, dict) or model.get("model_version") != college.VERSION
+-                or model.get("revision") != row["revision"] or feed.stamp(model.get("kickoff")) != row["kickoff"]
+-                or counts[league] >= COLLEGE_FIXTURES_PER_LEAGUE):
++                or model.get("revision") != row["revision"] or feed.stamp(model.get("kickoff")) != row["kickoff"]):
+             continue
+         observed = feed.stamp(model.get("model_observed_at"))
+         if observed is None or observed > now or observed >= row["kickoff"]:
+@@ -91,12 +91,90 @@
+         except (KeyError, TypeError, ValueError):
+             continue
+         selected.append(row | fields | {"model_observed_at": observed, "ratings_through": through})
+-        counts[league] += 1
+     return selected
+
+
+-def _fixtures(connection, now, end):
++def _college_window(rows, now, coverage):
++    # The existing scan timer runs at UTC :08, :18, etc. Retries within the same
++    # timer interval see the same cohort and never write selection state.
++    slot = (int(now.timestamp()) - 8 * 60) // (10 * 60)
++    next_tick = datetime.fromtimestamp((slot + 1) * 600 + 480, tz=now.tzinfo)
++    chosen = []
++    grouped = {league: [] for league in college.LEAGUES}
++    for row in rows:
++        grouped[row["info"]["league"]].append(row)
++    for league in sorted(college.LEAGUES):
++        games = sorted(grouped[league], key=lambda r: (r["kickoff"], r["id"]))
++        limit = COLLEGE_FIXTURES_PER_LEAGUE
++        due = sum(row["kickoff"] <= next_tick for row in games)
++        near = sum(row["kickoff"] <= next_tick + timedelta(minutes=10) for row in games)
++        within_three = sum(row["kickoff"] <= next_tick + timedelta(minutes=20) for row in games)
++        last_chance_excess = max(0, due - limit)
++        if league in coverage:
++            coverage[league]["model_inputs"] = len(games)
++            coverage[league]["awaiting_next_cycle"] = max(0, len(games) - limit) - last_chance_excess
++            coverage[league]["beyond_capacity_before_next_tick"] = last_chance_excess
++            coverage[league]["beyond_remaining_two_cycle_capacity"] = max(last_chance_excess, near - 2 * limit)
++            coverage[league]["beyond_remaining_three_cycle_capacity"] = max(last_chance_excess, near - 2 * limit,
++                                                                             within_three - 3 * limit)
++        if len(games) <= limit:
++            chosen.extend(games)
++            continue
++        if near > limit or within_three > 2 * limit:
++            # Assign earlier tips first within each deadline. Reserve later slots
++            # before selecting the surplus here so the same 44 do not fill all three.
++            this_tick = games[:min(due, limit)]
++            following = games[due:near]
++            third = games[near:within_three]
++            third_reserved = limit + max(0, limit - len(following))
++            needed = this_tick + following[limit:] + third[third_reserved:]
++            spare = following[:limit] + third[:third_reserved]
++            chosen.extend((needed + spare)[:limit])
++            continue
++        priority = max(1, near)
++        chosen.extend(games[:priority])
++        available = limit - priority
++        if available:
++            later = games[priority:]
++            offset = slot * available % len(later)
++            chosen.extend((later + later)[offset:offset + available])
++    return sorted(chosen, key=lambda row: (row["kickoff"], row["info"]["league"], row["id"]))
++
++
++def _coverage(connection, now, end, diagnostic):
++    recent = connection.execute("""
++        SELECT info->>'league' AS league, count(DISTINCT id) AS scheduled,
++               count(DISTINCT id) FILTER (WHERE last_seen BETWEEN %s AND %s AND missing_scans<2) AS fresh
++        FROM fixture WHERE info->>'sport'='basketball' AND fixture_state='scheduled' AND kickoff>%s AND kickoff<=%s
++        GROUP BY info->>'league'
++        """, (now - store.FIXTURE_FRESHNESS, now, now, end)).fetchall()
++    registry = connection.execute("""
++        SELECT payload->'registry'->'entries' AS leagues FROM source_cache WHERE cache_key='basketball/1'
++        """).fetchone()
++    scopes = dict.fromkeys(set(basketball.LEAGUES) | set(feed.record((registry or {}).get("leagues"))), (0, 0))
++    scopes.update({row["league"]: (row["scheduled"], row["fresh"]) for row in recent if row["league"]})
++    coverage = {}
++    gaps = Counter()
++    for league, (scheduled, fresh) in sorted(scopes.items()):
++        if league in college.LEAGUES or league in basketball.INDEPENDENT_LEAGUES:
++            scope = "registered_forward_model"
++            if scheduled > fresh:
++                gaps["stale_fixture"] += scheduled - fresh
++        elif league in models.EURO_LEAGUES:
++            scope = "historical_model_without_registered_forward_inputs"
++        else:
++            scope = "market_discovery_only"
++        coverage[league] = {"scope": scope, "scheduled": scheduled, "fresh": fresh, "model_inputs": 0,
++                            "independently_matched": 0, "priced_market_fixtures": 0, "eligible_fixtures": 0}
++        if league in models.EURO_LEAGUES and league not in basketball.INDEPENDENT_LEAGUES and scheduled > fresh:
++            gaps["stale_fixture"] += scheduled - fresh
++    diagnostic.update(league_coverage=coverage, coverage_issues=gaps)
++
++
++def _fixtures(connection, now, end, book_diagnostics=None):
+     args = (now, end, now - store.FIXTURE_FRESHNESS, now)
++    if book_diagnostics is not None:
++        _coverage(connection, now, end, book_diagnostics)
+     nba = connection.execute("""
+         SELECT id,revision,info,kickoff FROM fixture
+         WHERE info->>'sport'='basketball' AND info->>'league'='nba' AND fixture_state='scheduled'
+@@ -104,8 +182,15 @@
+           AND info ? 'model' AND info ? 'nba_ratings_model'
+         ORDER BY kickoff,id LIMIT %s
+         """, (*args, NBA_FIXTURES)).fetchall()
++    euro = connection.execute("""
++        SELECT id,revision,info,kickoff FROM fixture
++        WHERE info->>'sport'='basketball' AND info->>'league'=ANY(%s) AND fixture_state='scheduled'
++          AND kickoff>%s AND kickoff<=%s AND last_seen BETWEEN %s AND %s AND missing_scans<2
++          AND info ? 'basketball_official' AND info ? 'model' ORDER BY kickoff,id
++        """, (sorted(EURO_FOCUS), *args)).fetchall()
++    regional = [r for r in euro if r["info"].get("league") in EURO_FOCUS]
+     if not connection.execute("SELECT to_regclass('football_notify.college_basketball_forecast') AS ready").fetchone()["ready"]:
+-        return nba
++        return nba + regional
+     try:
+         college_rows = _current_college_rows(connection, args, now)
+     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
+@@ -114,15 +199,13 @@
+         _ncaa_counts("current_reader_unavailable_frozen_inputs", college_rows)
+     else:
+         _ncaa_counts("current_model_inputs", college_rows)
+-    return nba + college_rows
++    return nba + _college_window(college_rows, now, (book_diagnostics or {}).get("league_coverage", {})) + regional
+
+
+ def _frozen_college_rows(connection, args, now):
+     return connection.execute("""
+-        WITH ranked AS (
+             SELECT f.id, f.revision, f.info, f.kickoff, p.official_id, p.home_id, p.away_id, p.neutral,
+-                   p.home_probability, p.ratings_through, p.observed_at AS model_observed_at, p.source_url,
+-                   row_number() OVER (PARTITION BY p.league ORDER BY f.kickoff,f.id) AS rank
++                   p.home_probability, p.ratings_through, p.observed_at AS model_observed_at, p.source_url
+             FROM fixture f JOIN college_basketball_forecast p
+               ON (f.id,f.revision,f.kickoff)=(p.fixture_key,p.revision,p.kickoff)
+                  AND f.info->>'league'=p.league
+@@ -131,10 +214,9 @@
+               AND f.last_seen BETWEEN %s AND %s AND f.missing_scans<2
+               AND p.observed_at<=%s AND p.observed_at<p.kickoff AND p.result IS NULL
+               AND p.ratings_through BETWEEN %s AND %s
+-        ) SELECT * FROM ranked WHERE rank<=%s ORDER BY kickoff,id
++            ORDER BY f.kickoff,f.id
+         """, (college.VERSION, list(college.LEAGUES), *args, now,
+-              college.season_day(now) - timedelta(days=3), college.season_day(now) - timedelta(days=2),
+-              COLLEGE_FIXTURES_PER_LEAGUE)).fetchall()
++              college.season_day(now) - timedelta(days=3), college.season_day(now) - timedelta(days=2))).fetchall()
+
+
+ def _recent_boxes(clock, deadline):
+@@ -168,6 +250,28 @@
+     return (baseline, updated), player_news.nba_availability(info, official, raw, fetch_recent)
+
+
++def _euro_fixture(row, clock, deadline):
++    info = row["info"]
++    evidence = basketball
++    if info["league"] not in basketball.INDEPENDENT_LEAGUES:
++        from polymarket_alpha_lab.papersim.sports_settlement import basketball as evidence
++    saved = feed.record(info.get("basketball_official"))
++    official, _ = evidence._official_summary(info, saved, clock, deadline)
++    checked = clock()
++    if (not official or official.get("state") != "scheduled" or type(saved.get("neutral")) is not bool
++            or official.get("neutral") is not saved["neutral"]
++            or feed.stamp(official.get("kickoff")) != row["kickoff"] or checked >= row["kickoff"]):
++        return None
++    source = official.get("schedule_source")
++    acquired = feed.stamp(official.get("schedule_observed_at"))
++    if not source or acquired is None or acquired > checked:
++        return None
++    verified = evidence._verified_model(info, official, checked)
++    if not verified or verified["model_version"] != models.EURO_VERSION:
++        return None
++    return (verified,), official
++
++
+ def _college_fixture(row, boards):
+     info, tip = row["info"], row["kickoff"]
+     slate = boards.get((info["league"], college.season_day(tip)), {})
+@@ -179,15 +283,19 @@
+     return probability is not None and 0 < probability < 1
+
+
+-def _college_market(row, clock, deadline):
++def _college_market(row, clock, deadline, issues=None):
+     info = row["info"]
+     slug = info.get("base_slug")
+     event_id = feed.numeric_id(info.get("root_event_id"))
+     if not event_id or not isinstance(slug, str) or not feed._SLUG.fullmatch(slug):
++        if issues is not None:
++            issues.add("fixture_market_identity_missing")
+         return None
+     source = f"{basketball.GAMMA}/markets/slug/{slug}"
+     raw, observed = basketball._get_safe(source, deadline, clock)
+     if not isinstance(raw, dict) or observed is None or observed >= row["kickoff"]:
++        if issues is not None:
++            issues.add("direct_market_metadata_unavailable")
+         return None
+     exact = [event for event in feed.rows(raw.get("events"))
+              if feed.numeric_id(event.get("id")) == event_id and event.get("slug") == slug]
+@@ -204,12 +312,17 @@
+     return contract
+
+
+-def _nba_markets(row, pair, clock, deadline):
++def _nba_markets(row, pair, clock, deadline, issues=None):
+     info = row["info"]
+-    state, _, contracts, _ = basketball._fixture_markets(info, clock, deadline)
++    state, _, contracts, partial = basketball._fixture_markets(info, clock, deadline)
++    if partial and issues is not None:
++        issues.add("market_listing_incomplete")
+     if state != "scheduled" or row["kickoff"] <= clock():
+         return ()
+-    strict = [market for market in contracts if market.scope == basketball.EXPLICIT_OT and market.kind in {"match_winner", "total"}]
++    kinds = {"match_winner", "total"} if info["league"] in {"nba", *basketball.MANAGED_EURO_TOTALS} else {"match_winner"}
++    strict = [market for market in contracts if market.scope == basketball.EXPLICIT_OT and market.kind in kinds
++              and (info["league"] not in EURO_FOCUS or market.kind != "total" or
++                   (feed.number(market.line) is not None and market.line > 0 and market.line % 1 == 0.5))]
+     return basketball._ordered_markets(strict, pair[-1])[:NBA_MARKETS_PER_FIXTURE]
+
+
+@@ -218,6 +331,12 @@
+         forecast = [models.quote(model, market.kind, market.line, option.side) for model in pair]
+         if not all(forecast):
+             return None
++        if row["info"]["league"] in EURO_FOCUS:
++            probabilities = forecast[0]["qs_variants"]
++            if len(pair) != 1 or len(probabilities) != 2 or pair[0]["variant_names"] != ["baseline", "registered-candidate"]:
++                return None
++            return (models.EURO_VERSION, {models.EURO_VERSION + ":baseline": probabilities[0],
++                    models.EURO_VERSION: probabilities[1]}, min(probabilities), feed.stamp(pair[0]["observed_at"]))
+         centres = {model["model_version"]: quote["model_median"] for model, quote in zip(pair, forecast)}
+         worst = min(value for quote in forecast for value in quote["qs_variants"])
+         return models.NBA_RATINGS_VERSION, centres, worst, feed.stamp(pair[-1]["observed_at"])
+@@ -266,6 +385,11 @@
+         if forecast is None:
+             continue
+         version, centres, worst, model_at = forecast
++        if info["league"] in EURO_FOCUS:
++            pricing = paper_pricing.evaluate_candidate({"model_median": centres[version],
++                "qs_variants": list(centres.values())}, books[token]["asks"], fee_rate=fee, news=None)
++            if pricing is None or any(key != "news_concordant" for key in pricing.decision.failed):
++                continue
+         gap = min(centres.values()) - implied[token]
+         if (model_at is None or model_at > now or gap <= 0
+                 or (not pair and gap > COLLEGE_MAX_MARKET_GAP)):
+@@ -278,7 +402,7 @@
+             continue
+         reason = {"nba": "两版同向，历史验证市场领先，观察0元",
+                   "cbb": "男篮历史回放市场领先，当前费后有差，观察0元",
+-                  "cwbb": "女篮严格市场样本不足，当前费后有差，观察0元"}[info["league"]]
++                  "cwbb": "女篮严格市场样本不足，当前费后有差，观察0元"}.get(info["league"], "已登记的欧洲基线与候选模型同向，观察0元")
+         winner = market.kind == "match_winner"
+         direction = option.label
+         if winner:
+@@ -296,7 +420,7 @@
+                       "market_id": market.id, "token_id": token, "condition_id": market.condition_id,
+                       "condition_side": option.side, "contract_digest": market.terms,
+                       "official_id": official.get("id") if pair else row.get("official_id"),
+-                      "official_source": official.get("schedule_source") if pair else row.get("source_url"),
++                      "official_source": row.get("source_url") or official.get("schedule_source"),
+                       "model_version": version, "model_observed_at": model_at, "probability": centres[version],
+                       "conservative_probability": worst,
+                       "model_probabilities": centres, **focus_preference.midpoint_evidence(books, token, implied[token]),
+@@ -328,7 +452,30 @@
+     if now.utcoffset() is None or end.utcoffset() is None or end <= now:
+         raise ValueError("basketball focus requires an aware, future window")
+     clock = feed._clock(now)
+-    rows = _fixtures(connection, now, min(end, now + timedelta(hours=24)))
++    rows = _fixtures(connection, now, min(end, now + timedelta(hours=24)), book_diagnostics)
++    coverage = (book_diagnostics or {}).get("league_coverage", {})
++    issues = {row["id"]: set() for row in rows}
++
++    def report_issues():
++        if not coverage:
++            return
++        by_league = {code: Counter() for code in coverage}
++        for row in rows:
++            by_league[row["info"]["league"]].update(issues[row["id"]])
++        for code, found in by_league.items():
++            if found:
++                coverage[code]["input_issues"] = dict(found)
++                book_diagnostics["coverage_issues"].update(found)
++
++    input_counts = Counter(row["info"]["league"] for row in rows)
++    for code, stat in coverage.items():
++        stat["selected_for_cycle"] = input_counts[code]
++        stat["model_inputs"] = (input_counts[code] + stat.get("awaiting_next_cycle", 0)
++                                + stat.get("beyond_capacity_before_next_tick", 0))
++        if code in LEAGUES and stat["fresh"] > stat["model_inputs"]:
++            issue = "registered_forward_model_inputs_missing" if code in EURO_FOCUS else "model_input_unavailable"
++            stat[issue] = stat["fresh"] - stat["model_inputs"]
++            book_diagnostics["coverage_issues"][issue] += stat[issue]
+     if not rows:
+         return []
+     deadline = monotonic() + PUBLIC_SECONDS
+@@ -337,8 +484,8 @@
+     with ThreadPoolExecutor(max_workers=12) as pool:
+         board_requests = {key: pool.submit(college_source.board, *key, clock, deadline) for key in board_keys}
+         recent = _recent_boxes(clock, deadline)
+-        nba_requests = {row["id"]: pool.submit(_nba_fixture, row, clock, deadline, recent)
+-                        for row in rows if "official_id" not in row}
++        model_requests = {row["id"]: (pool.submit(_euro_fixture, row, clock, deadline) if row["info"]["league"] in EURO_FOCUS
++                          else pool.submit(_nba_fixture, row, clock, deadline, recent)) for row in rows if "official_id" not in row}
+         boards = {key: request.result() for key, request in board_requests.items()}
+         slates = {key: college_source._event_day(boards, *key)[0] for key in college_days}
+         work = []
+@@ -348,10 +495,23 @@
+                 if _college_fixture(row, slates):
+                     slate = slates[(row["info"]["league"], college.season_day(row["kickoff"]))]
+                     row = row | {"source_url": slate[row["official_id"]][1]["url"]}
+-                    work.append((row, None, pool.submit(_college_market, row, clock, deadline)))
+-            elif (verified := nba_requests[row["id"]].result()) is not None:
+-                pair, player_contexts[row["id"]] = verified
+-                work.append((row, pair, pool.submit(_nba_markets, row, pair, clock, deadline)))
++                    work.append((row, None, pool.submit(_college_market, row, clock, deadline, issues[row["id"]])))
++            elif (verified := model_requests[row["id"]].result()) is not None:
++                pair, context = verified
++                if row["info"]["league"] in EURO_FOCUS:
++                    row = row | {"source_url": context["schedule_source"]}
++                else:
++                    player_contexts[row["id"]] = context
++                work.append((row, pair, pool.submit(_nba_markets, row, pair, clock, deadline, issues[row["id"]])))
++        matched = Counter(row["info"]["league"] for row, pair, request in work)
++        for code, stat in coverage.items():
++            stat["independently_matched"] = matched[code]
++            if code in EURO_FOCUS and matched[code]:
++                stat["scope"] = "registered_forward_model"
++            if stat["selected_for_cycle"] > matched[code]:
++                lost = stat["selected_for_cycle"] - matched[code]
++                stat["independent_fixture_or_model_unverified"] = lost
++                book_diagnostics["coverage_issues"]["independent_fixture_or_model_unverified"] += lost
+         _ncaa_counts("independently_matched", (row for row, pair, job in work if pair is None))
+         selected = []
+         for row, pair, job in work:
+@@ -360,6 +520,7 @@
+                 selected.extend((row, pair, market) for market in (contracts if pair else (contracts,)))
+         _ncaa_counts("verified_contract", (row for row, pair, market in selected if pair is None))
+         if not selected:
++            report_issues()
+             return []
+         # Match direct metadata to the originating event for NBA. NCAA already uses the direct slug endpoint.
+         checks = {market.id: pool.submit(basketball._market_direct, market.id, clock, deadline)
+@@ -369,18 +530,28 @@
+         books = book_request.result()
+         direct = {market_id: request.result() for market_id, request in checks.items()}
+     observations = []
++    seen_books = {}
+     for row, pair, market in selected:
+         if pair:
+             raw, observed = direct[market.id]
+             verified = basketball._contract(row["info"], raw, market.event_id, market.event_slug)
+             if (verified is None or observed is None or observed >= row["kickoff"] or verified.terms != market.terms
+                     or feed._fee_rate(raw) != feed._fee_rate(market.raw)):
++                issues[row["id"]].add("direct_market_metadata_unverified")
+                 continue
+             market = verified
+-        observation = _evaluate(row, pair, market, books.get(market.condition_id, {}), clock(), player_contexts.get(row["id"]))
++        batch = books.get(market.condition_id, {})
++        if batch and focus_preference.retained_pair(market, batch):
++            seen_books.setdefault(row["info"]["league"], set()).add(row["id"])
++        observation = _evaluate(row, pair, market, batch, clock(), player_contexts.get(row["id"]))
+         if observation:
+             observations.append(observation)
++    report_issues()
+     _ncaa_counts("priced_direction_passed", observations)
+     preferred = _preferred_by_fixture(observations, clock())
++    counts = Counter(row["league_code"] for row in preferred)
++    for code, stat in coverage.items():
++        stat["priced_market_fixtures"] = len(seen_books.get(code, ()))
++        stat["eligible_fixtures"] = counts[code]
+     _ncaa_counts("eligible_for_ranking", preferred)
+     return preferred

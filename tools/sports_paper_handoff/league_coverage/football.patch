@@ -1,0 +1,237 @@
+--- a/scripts/football_focus.py
++++ b/scripts/football_focus.py
+@@ -5,16 +5,26 @@
+ import argparse
+ from collections import Counter
+ from concurrent.futures import ThreadPoolExecutor
++from contextlib import closing
+ from dataclasses import dataclass
+ from datetime import UTC, datetime, timedelta
++from functools import lru_cache
+ import json
++import os
++from pathlib import Path
+ import time
+
++from polymarket_alpha_lab.papersim import fixture_predictions
++from polymarket_alpha_lab.papersim.football_scan.calendar_access import CalendarAccess
++from polymarket_alpha_lab.papersim.football_scan.database import CalendarEvents
++from polymarket_alpha_lab.papersim.football_scan.prediction_report import football_predictions
++
+ import football_admission as admission
+ import football_feed as feed
+ import football_focus_players as players
+ import football_forward as forward
+ import football_model as model
++import football_research as research
+ import football_shortlist as shortlist
+ import football_store as store
+ import sports_paper_pricing as paper_pricing
+@@ -61,39 +71,148 @@
+     return admission.scope_key(fixture.info["league"], market.kind, market.line, market.team_side, version)
+
+
++def _reference(row, now):
++    """Keep the original forecast clock and distinguish previously published models from current inputs."""
++    doc = row.get("published") or {}
++    filed = feed.stamp(doc.get("recorded_at"))
++    if (not filed or filed > now or filed >= row["kickoff"] or not fixture_predictions._bound(row, doc)
++            or doc.get("league") != row["info"]["league"] or doc.get("sport") != "football"
++            or doc.get("home") != row["info"].get("home") or doc.get("away") != row["info"].get("away")
++            or doc.get("sha256") != fixture_predictions._digest({k: v for k, v in doc.items() if k not in {"sha256", "recorded_at"}})):
++        return {"basis": "unavailable", "reason": "no_verified_published_forecast"}
++    forecast = fixture_predictions._forecast_at_cutoff(doc, now)
++    if not forecast.get("probabilities"):
++        return {"basis": "unavailable", "reason": forecast.get("reason_code") or forecast.get("reason") or "no_published_probability"}
++    return {"basis": forecast["basis"], "probabilities": forecast["probabilities"], "recorded_at": doc["recorded_at"],
++            "receipt_sha256": doc["sha256"], "report_only": True, "models": [
++                {k: m[k] for k in ("model_version", "observed_at", "sha256", "basis") if k in m}
++                for m in forecast.get("models", [])]}
++
++
++def _research_observations(rows, reports, now):
++    """Use only previously acquired winner-contract bytes under the registered one-share rules."""
++    if not rows:
++        return
++    from polymarket_alpha_lab.papersim import operating_sports_capture as capture
++    from polymarket_alpha_lab.papersim.store_psycopg import connect_managed
++    from tools.analysis import sports_research_positions as positions, sports_research_scan as scanner
++    from tools.analysis.sports_research_fill import evaluate_market
++
++    # This is the existing operating market-window archive, also used by college_prediction_gaps.
++    xdg = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share"))
++    root = Path(os.environ.get("PAL_PREDICTION_STUDY_ROOT") or xdg / "polymarket-alpha-lab" / "euro-soccer")
++    try:
++        if not root.is_absolute():
++            raise ValueError("unverified study root")
++        with closing(connect_managed(root)) as db, db.transaction():
++            db.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
++            originals = capture.MarketStore(db)
++            refs = list(positions.recent_windows(originals, now))
++            read = lru_cache(maxsize=32)(lambda digest: positions.read_response(originals, digest))
++            for row in rows:
++                report = reports[row["id"]]["research_observation"]
++                try:
++                    fixture, forecast, gap = scanner.prepare(row, None, now)
++                    if gap:
++                        report.update(status=gap)
++                        continue
++                    details = []
++                    for ref in scanner._targets(refs, row, read):
++                        if ref.get("gap"):
++                            details.append({"status": "blocked", "reasons": [ref["gap"]]})
++                            continue
++                        event, books = read(ref["event_receipt"]), read(ref["book_receipt"])
++                        market = {**event, "event": event["payload"], "market_id": ref["market_id"]}
++                        result = evaluate_market(fixture, market, books, forecast, as_of=now)
++                        details.append({"market_id": ref["market_id"], "event_receipt": ref["event_receipt"],
++                                        "book_receipt": ref["book_receipt"], "status": result["status"],
++                                        "reasons": result["reasons"], "sides": result["sides"],
++                                        "valid_until": (result.get("entry") or {}).get("valid_until")})
++                    if not details:
++                        status = "registered_winner_book_missing"
++                    elif any(item["status"] == "eligible" for item in details):
++                        status = "eligible_zero_stake_observation"
++                    elif any(item.get("sides") for item in details):
++                        status = "zero_stake_gates_failed"
++                    else:
++                        status = "zero_stake_evidence_incomplete"
++                    report.update(status=status, evaluated_at=feed.utc_iso(now), contracts=details)
++                except (KeyError, TypeError, ValueError):
++                    report.update(status="zero_stake_receipt_unverified")
++    except Exception:
++        for row in rows:
++            report = reports[row["id"]]["research_observation"]
++            if report["status"] == "awaiting_registered_winner_books":
++                report.update(status="zero_stake_store_unavailable")
++
++
+ def _inventory(connection, now, end, active):
+     ready, reports, counts = [], [], Counter()
+     eligible_models = {(key[0], key[4]) for key in active}
+     rows = connection.execute(
+-        """SELECT f.id,f.revision,f.kickoff,f.info,f.last_seen,f.missing_scans,
++        """SELECT f.id,f.revision,f.kickoff,f.fixture_state,f.info,f.last_seen,f.missing_scans,
++                  a.source_id AS registered_source_id, p.payload AS published,
+                   EXISTS (SELECT 1 FROM football_notify.sports_portfolio_position p
+                           WHERE p.fixture_key=f.id AND p.restart_key=%s) AS entered
+            FROM football_notify.fixture f
++           LEFT JOIN football_notify.fixture_alias a ON a.source_id=f.info->>'id' AND a.fixture_key=f.id
++           LEFT JOIN football_notify.source_cache p ON p.cache_key=%s || 'current/' || f.id || '/' || f.revision::text
+            WHERE f.fixture_state='scheduled' AND f.kickoff>%s AND f.kickoff<=%s
+                  AND coalesce(f.info->>'sport','football')='football'
+            ORDER BY f.kickoff,f.id""",
+-        (RESTART_KEY, now, end),
++        (RESTART_KEY, fixture_predictions.PREFIX, now, end),
+     ).fetchall()
++    registered = feed.MODELED_LEAGUES.keys() | research.COMPETITIONS.keys()
++    calendar = CalendarAccess(CalendarEvents(connection)).status() if any(
++        row["info"].get("league") in feed.MODELED_LEAGUES for row in rows) else {}
++    research_rows = []
+     for row in rows:
+         info = row["info"]
+         counts["scheduled"] += 1
+-        if info.get("league") not in feed.MODELED_LEAGUES and not info.get("research"):
++        if info.get("league") not in registered and not info.get("research"):
+             counts["no_model"] += 1
+             continue
+         report = {"fixture_key": row["id"], "kickoff": row["kickoff"], "league": info["league"],
+                   "home": info.get("home"), "away": info.get("away")}
++        report["reference_forecast"] = _reference(row, now)
++        observation = {"status": "current_model_missing", "amount_cny": 0}
++        report["research_observation"] = observation
+         reports.append(report)
++        if info["league"] not in registered:
++            report["status"] = observation["status"] = "research_league_not_registered"
++            counts["no_model"] += 1
++            continue
+         if (row["missing_scans"] >= 2 or not timedelta(0) <= now - row["last_seen"] <= store.FIXTURE_FRESHNESS
+                 or feed.stamp(info.get("kickoff")) != row["kickoff"] or info.get("state") != "scheduled"):
+             report["status"] = "fixture_stale_or_changed"
++            observation["status"] = report["status"]
+             continue
+         projections = tuple(p for p in feed._paper_projections(info, now)
+                             if store.is_hex(_projection_data(p).get("sha256")))
++        if info["league"] in feed.MODELED_LEAGUES and calendar.get("status") == "paused":
++            report["status"] = "calendar_source_paused"
++            report["calendar_source"] = {key: calendar[key] for key in ("status", "category", "http_status", "since_utc", "pause_sha256") if key in calendar}
++            observation["status"] = "calendar_source_paused"
++            continue
+         if not projections:
+             report["status"] = "model_unavailable"
++            attached = football_predictions(info, as_of=now)
++            observation["status"] = attached.get("reason_code") or "current_model_unverified"
+             continue
+         counts["fresh_model"] += 1
+         report["model_versions"] = [_version(p) for p in projections]
++        current = football_predictions(info, as_of=now)
++        if current.get("probabilities"):
++            report["reference_forecast"] = {"basis": current["basis"], "probabilities": current["probabilities"],
++                                            "models": [{k:m[k] for k in ("model_version", "observed_at", "sha256")}
++                                                       for m in current["models"]], "report_only": False}
++        if not all(forward._foot_id(info)):
++            observation["status"] = "independent_fixture_missing"
++        elif not current.get("probabilities"):
++            observation["status"] = current.get("reason_code") or "current_model_unverified"
++        else:
++            observation["status"] = "awaiting_registered_winner_books"
++            research_rows.append(row)
+         admitted = tuple(p for p in projections if (info["league"], _version(p)) in eligible_models)
+         if not admitted:
+             report["status"] = "scope_not_admitted"
+@@ -103,6 +222,7 @@
+             report["status"] = "formal_position_exists"
+         else:
+             ready.append(Fixture(row, admitted, report))
++    _research_observations(research_rows, {r["fixture_key"]: r for r in reports}, now)
+     return ready, reports, counts
+
+
+@@ -325,6 +445,39 @@
+     return chosen
+
+
++def _league_coverage(reports, active, diagnostics):
++    coverage = {league: {"scheduled": 0, "fresh_team_models": 0, "archived_team_models": 0,
++                         "market_references": 0, "formal_scopes": sum(s[0] == league for s in active),
++                         "focus_states": Counter(), "zero_stake_states": Counter()}
++                for league in sorted(feed.MODELED_LEAGUES.keys() | research.COMPETITIONS.keys())}
++    issues = Counter()
++    for row in reports:
++        league = row.get("league")
++        if league not in coverage:
++            continue
++        item = coverage[league]
++        item["scheduled"] += 1
++        item["focus_states"][row["status"]] += 1
++        research_status = row.get("research_observation", {}).get("status")
++        if research_status:
++            item["zero_stake_states"][research_status] += 1
++        forecast = row.get("reference_forecast", {})
++        if forecast.get("probabilities"):
++            if forecast["basis"] == "market_reference":
++                item["market_references"] += 1
++            elif forecast.get("report_only"):
++                item["archived_team_models"] += 1
++            else:
++                item["fresh_team_models"] += 1
++        if row.get("calendar_source"):
++            item["calendar_source"] = row["calendar_source"]
++        if row["status"] in {"calendar_source_paused", "independent_fixture_missing", "model_unavailable", "fixture_stale_or_changed"}:
++            issues[row["status"]] += 1
++        if research_status in {"zero_stake_store_unavailable", "zero_stake_receipt_unverified"}:
++            issues[research_status] += 1
++    diagnostics.update(league_coverage=coverage, coverage_issues=dict(issues))
++
++
+ def scan(connection, now, end, *, book_diagnostics=None):
+     """Evaluate every fresh football projection in the window, with a shared HTTP deadline."""
+     if (not isinstance(now, datetime) or not isinstance(end, datetime) or now.utcoffset() is None
+@@ -431,6 +584,7 @@
+     listing_issues = Counter(row["status"] for row in reports if row["status"] in {"http_budget_exhausted", "market_listing_incomplete"})
+     if listing_issues:
+         book_diagnostics["listing_issues"] = dict(listing_issues)
++    _league_coverage(reports, active, book_diagnostics)
+     return {"as_of": clock(), "window_start": now, "window_end": end, "scheduled_fixtures": counts["scheduled"],
+             "fresh_model_fixtures": counts["fresh_model"], "fixtures_without_a_model": counts["no_model"],
+             "http_budget_seconds": MAX_SCAN_SECONDS, "fixtures_checked": len(market_tasks),
