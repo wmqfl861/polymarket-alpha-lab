@@ -29,6 +29,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 "polymarket_alpha_lab.papersim" = ["fx63_admission_scopes.json"]
+"polymarket_alpha_lab.papersim.sports_settlement" = ["college_team_identities.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

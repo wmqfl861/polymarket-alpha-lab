@@ -43,7 +43,7 @@ def _registered_caller(connection):
 _INTERNAL_APOSTROPHE = re.compile(r"(?<=[^\W\d_])['’ʻʼ](?=[^\W\d_])")
 
 
-def _score_fixture(info, games, tip, states):
+def _score_fixture(info, games, tip, states, *, as_of=None):
     local = dict(info)
     for side in ("home", "away"):
         for field in (side, side + "_alias", side + "_abbr"):
@@ -61,7 +61,7 @@ def _score_fixture(info, games, tip, states):
                 dict.fromkeys([*labels, *(_INTERNAL_APOSTROPHE.sub("", label) for label in labels)])
             )
         matches[game_id] = (game | names, board)
-    return college_forward._matching_fixture(local, matches, tip, states=states)
+    return college_forward._matching_fixture(local, matches, tip, states=states, as_of=as_of)
 
 
 def scores(originals, fixtures, now, registered=None, errors=None):
@@ -116,7 +116,7 @@ def scores(originals, fixtures, now, registered=None, errors=None):
             return None
         if official_id is not None:
             games = {official_id: games[official_id]} if official_id in games else {}
-        game = _score_fixture(info, games, tip, states)
+        game = _score_fixture(info, games, tip, states, as_of=until)
         if game:
             return game, receipts[games[game["id"]][1]["url"]]
         return None
@@ -143,6 +143,7 @@ def scores(originals, fixtures, now, registered=None, errors=None):
                                 "final_receipt_sha256": ref["receipt_sha256"],
                                 "final_observed_at": utc_iso(_instant(ref["received_at"])),
                                 "neutral": final["neutral"],
+                                **_identity_times(final=final),
                             },
                         )
                     )
@@ -176,10 +177,16 @@ def scores(originals, fixtures, now, registered=None, errors=None):
                     "final_receipt_sha256": final_receipt["receipt_sha256"],
                     "final_observed_at": utc_iso(_instant(final_receipt["received_at"])),
                     "neutral": final["neutral"],
+                    **_identity_times(pregame=pregame, final=final),
                 },
             )
         )
     return matched
+
+
+def _identity_times(**games):
+    return {stage + "_team_identity_observed_at": game["team_identity_observed_at"]
+            for stage, game in games.items() if "team_identity_observed_at" in game}
 
 
 def retained(connection, fixtures, now, registered, errors=None):

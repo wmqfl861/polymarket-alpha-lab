@@ -50,7 +50,7 @@ def _diagnose(fixture, as_of, event_days, references, ratings, through):
     info, tip = fixture["info"], fixture["kickoff"]
     league, day = info["league"], college.season_day(tip)
     games = event_days[league, day]
-    match = college_forward._matching_fixture(info, games, tip)
+    match = college_forward._matching_fixture(info, games, tip, as_of=as_of)
     refs = [references[league, d] for d in (day - timedelta(days=1), day) if (league, d) in references]
     evidence = {"scoreboards": refs, "ratings_through": through.isoformat()}
     row = {"fixture_key": fixture["id"], "revision": fixture["revision"], "league": league, "kickoff": tip.isoformat(),
@@ -62,6 +62,9 @@ def _diagnose(fixture, as_of, event_days, references, ratings, through):
     evidence["official_id"] = match["id"]
     evidence["official_home_id"] = match["home_id"]
     evidence["official_away_id"] = match["away_id"]
+    identity_observed = _instant(match.get("team_identity_observed_at"))
+    if identity_observed:
+        evidence["team_identity_observed_at"] = match["team_identity_observed_at"]
     if league not in ratings:
         return row | {"reason": "history_gap"}
     states, observed = ratings[league]
@@ -72,6 +75,8 @@ def _diagnose(fixture, as_of, event_days, references, ratings, through):
         return row | {"reason": "team_history_sparse"}
     board = games[match["id"]][1]
     observed = max(observed, board["observed_at"])
+    if identity_observed:
+        observed = max(observed, identity_observed)
     return row | {"official_id": match["id"], "home_id": home, "away_id": away, "neutral": match["neutral"],
                   "source": "registered_model_sealed_scoreboard", "source_url": board["url"], "observed_at": observed.isoformat(),
                   "ratings_through": through.isoformat(),

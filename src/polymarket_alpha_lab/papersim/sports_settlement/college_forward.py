@@ -1,12 +1,15 @@
 """Registered college basketball price-window collection."""
 from __future__ import annotations
+import json
 import time
 from . import basketball, college as model, database as store, public_data as feed
 from ..basketball_study.cache import cached
 from ..sports_paper_portfolio_store import jsonb as Jsonb
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
+from functools import cache
+from importlib.resources import files
 
 
 def board(league, day, clock, deadline):
@@ -113,15 +116,58 @@ def _reverse(game):
                    for a, b in (("home", "away"), ("away", "home"))}
 
 
-def _matching_fixture(info, games, tip, *, states=("scheduled",)):
+@cache
+def _team_identities():
+    """Each ID pair has pregame Gamma and ESPN receipts against two distinct opponents."""
+    raw = files(__package__).joinpath("college_team_identities.json").read_text(encoding="utf-8")
+    return {(row["league"], row["gamma_id"]): (
+        row["gamma_name"], row["espn_id"], row["espn_name"],
+        max(datetime.fromisoformat(fixture["received_through"]) for fixture in row["fixtures"]),
+    ) for row in json.loads(raw)}
+
+
+def _match_teams(info, game, board, tip, as_of):
+    league = info["league"]
+    observed = (board or {}).get("observed_at")
+    aliases = {}
+    used = []
+    if league in model.LEAGUES and isinstance(observed, datetime) and observed.utcoffset() is not None:
+        # An older schedule and later team-ID evidence can both be known at the decision time.
+        cutoff = as_of if as_of is not None else observed
+        if observed > cutoff:
+            return None
+        for side in ("home", "away"):
+            identity = _team_identities().get((league, info.get(side + "_id")))
+            if identity is None:
+                continue
+            gamma_name, espn_id, espn_name, known_at = identity
+            if known_at > cutoff or known_at >= tip:
+                continue
+            names = game[side + "_names"]
+            if (game.get("provider") != f"espn:{model.LEAGUES[league][0]}-college-basketball"
+                    or info.get(side) != gamma_name or game.get(side + "_id") != espn_id or espn_name not in names):
+                return None
+            if not basketball._fixture_side_aliases(info, side) & basketball._aliases(names, league):
+                aliases[side + "_names"] = [*names, gamma_name]
+                used.append(known_at)
+    # The existing two-sided check also rejects labels that could describe either team.
+    if basketball._match(info, [game | aliases], kickoff=tip) is None:
+        return None
+    return game | {"team_identity_observed_at": feed.utc_iso(max(used))} if used else game
+
+
+def _matching_fixture(info, games, tip, *, states=("scheduled",), as_of=None):
     choices = []
-    for game, _ in games.values():
+    for game, board in games.values():
         if game["state"] not in states or feed.stamp(game["kickoff"]) != tip:
             continue
         # Neutral-site tournaments can designate opposite home teams. Preserve
         # the market's team order for both probability and final-score grading.
         orientations = (game, _reverse(game)) if game["neutral"] else (game,)
-        choices.extend(option for option in orientations if basketball._match(info, [option], kickoff=tip))
+        for option in orientations:
+            matched = _match_teams(info, option, board, tip, as_of)
+            if matched is not None:
+                choices.append(matched)
     return choices[0] if len(choices) == 1 else None
 
 

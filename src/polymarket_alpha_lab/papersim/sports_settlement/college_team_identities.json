@@ -1,0 +1,332 @@
+[
+  {
+    "league": "cbb",
+    "gamma_id": "182046",
+    "gamma_name": "Central Connecticut State Blue Devils",
+    "espn_id": "2115",
+    "espn_name": "Central Connecticut Blue Devils",
+    "fixtures": [
+      {
+        "gamma_event": "1392228",
+        "gamma_opponent": "181984",
+        "espn_event": "401924764",
+        "espn_opponent": "2217",
+        "kickoff": "2026-11-29T19:00:00+00:00",
+        "received_through": "2026-11-29T18:57:13.092939+00:00",
+        "gamma_body": "402492f3e04b8f4b24fde004dcdbf89be2228d8e2aa3a2163a3931071e7e4185",
+        "gamma_receipt": "98ec7dae33da1bd43e75271f4259c6b898cd6f4e140b2debb2bf376bbecb706b",
+        "espn_body": "7f39d869aa446c68c9846234a5ead04c902be4a4ffd7d58713f97b66b41f1763",
+        "espn_receipt": "5179c5a3a54dac6c8a52e44119323c3b09ee3baf82015e51b956a27a16654771"
+      },
+      {
+        "gamma_event": "1384476",
+        "gamma_opponent": "182072",
+        "espn_event": "401921245",
+        "espn_opponent": "2426",
+        "kickoff": "2026-11-28T19:00:00+00:00",
+        "received_through": "2026-11-28T18:57:22.164139+00:00",
+        "gamma_body": "4e6a3b12cafb7aabcaba16421fc67b117f1d2f9691fc4e8ec79c0c0e5590710c",
+        "gamma_receipt": "9614c8e04676f08fbcebb99334d61b03c5b9276bd155a34705780dd2162d1d58",
+        "espn_body": "478daa9a053851adaf9be5606402cfec64ddad0e17838d5f63056ea98446e0a5",
+        "espn_receipt": "db94f5a6bb96d521c7793d65e6cd3b8222a3b46dd3ae3f7968706b8e039736c8"
+      }
+    ]
+  },
+  {
+    "league": "cbb",
+    "gamma_id": "182159",
+    "gamma_name": "Grand Canyon Antelopes",
+    "espn_id": "2253",
+    "espn_name": "Grand Canyon Lopes",
+    "fixtures": [
+      {
+        "gamma_event": "1414381",
+        "gamma_opponent": "181927",
+        "espn_event": "401911401",
+        "espn_opponent": "197",
+        "kickoff": "2026-12-03T01:00:00+00:00",
+        "received_through": "2026-12-03T00:57:11.967359+00:00",
+        "gamma_body": "002fee1a020027aeb91dcf1b5ba0a46ba4da9b88e76f4f7ccb2a6af458b3df61",
+        "gamma_receipt": "1261ddff733849a90d0b8adf02dc25951259fbde75ea64435cc1b8a5fc58262a",
+        "espn_body": "b7bc3672a424214e76684ec0d53373842e02e3f593eee9c336b11f7561d669a7",
+        "espn_receipt": "9fc1b2901cf407277fce5d166586d3a73faf10faa2fa3db017abfa0385d4e929"
+      },
+      {
+        "gamma_event": "1392207",
+        "gamma_opponent": "182108",
+        "espn_event": "401911348",
+        "espn_opponent": "2916",
+        "kickoff": "2026-11-30T01:00:00+00:00",
+        "received_through": "2026-11-30T00:57:11.647473+00:00",
+        "gamma_body": "6d432f79602c3ddcbda1bec63e11db989e0dd939edf4b40a8d17d49619cf2dc7",
+        "gamma_receipt": "0d246b2bcad3309cc790472e9464b1bb85fda4f2e5994e7539aaf0c7f51a5d5b",
+        "espn_body": "8db8d469c81b4d912098e90d8b164cf62fe1ec76e4b0d199dd3638f3eb7fa23d",
+        "espn_receipt": "677424e3da94d27280a4b2228c9813ff0b9b9b22071818458ad34ccc81558467"
+      }
+    ]
+  },
+  {
+    "league": "cbb",
+    "gamma_id": "181830",
+    "gamma_name": "Massachusetts-Lowell River Hawks",
+    "espn_id": "2349",
+    "espn_name": "UMass Lowell River Hawks",
+    "fixtures": [
+      {
+        "gamma_event": "1414392",
+        "gamma_opponent": "181876",
+        "espn_event": "401909518",
+        "espn_opponent": "46",
+        "kickoff": "2026-12-02T23:30:00+00:00",
+        "received_through": "2026-12-02T23:27:11.415061+00:00",
+        "gamma_body": "b7826e645e0869986c037427a908a9a3a673e5ed6dd7dfdf59e27cec4b7141b7",
+        "gamma_receipt": "33ad4a3d0711d243b88d57820d51136a8ba1e94e77d150fa46cca1673b650a17",
+        "espn_body": "ba614bdac1b406d28166cf5eeffab837f941700f5d489def5922a19c504b553f",
+        "espn_receipt": "cab95901ba2a07e80445ef5eaa2dc31a34467be8fedc0287bb63f0fc8fa3bcd5"
+      },
+      {
+        "gamma_event": "1392221",
+        "gamma_opponent": "181900",
+        "espn_event": "401921415",
+        "espn_opponent": "2515",
+        "kickoff": "2026-11-29T18:00:00+00:00",
+        "received_through": "2026-11-29T17:57:12.812819+00:00",
+        "gamma_body": "3237d24454fe35408f70fd65b2fe52f7a32a6ef661e6c8e58c3408e7421967b4",
+        "gamma_receipt": "78689e0978d2be116d3fcadd755ef8c6940a68e13458c3695e8f84fd68a4d67d",
+        "espn_body": "953a2e114cbaa6816efd9ea7ec18d5bf2edc285f73abd7ecca550263193ebe87",
+        "espn_receipt": "9cd40a40d7e2eaffae53c9ba0a895434093ff592456c5f393b7a23d584d61a34"
+      }
+    ]
+  },
+  {
+    "league": "cbb",
+    "gamma_id": "182506",
+    "gamma_name": "Merrimack College Warriors",
+    "espn_id": "2771",
+    "espn_name": "Merrimack Warriors",
+    "fixtures": [
+      {
+        "gamma_event": "1429342",
+        "gamma_opponent": "181982",
+        "espn_event": "401924812",
+        "espn_opponent": "2561",
+        "kickoff": "2026-12-05T00:00:00+00:00",
+        "received_through": "2026-12-04T23:57:12.805592+00:00",
+        "gamma_body": "3a8c27a2966612cdb7a43d689946d9caec953448e66b3136aa72c17aaa2c7ce6",
+        "gamma_receipt": "e8df9b7f1f7c7a551b61526b63ee9dac90ef84cdec911b08ef37c5997a4555de",
+        "espn_body": "29d04b15dd0dbfe2f9e8b90acae56fac0269c7ac0b09fc3b2074d1e71001ff88",
+        "espn_receipt": "3199b3aacae1c05fe5aa3f9237da0aaa94c4cc0d408d57b09fe11592cc9dda79"
+      },
+      {
+        "gamma_event": "1392214",
+        "gamma_opponent": "182075",
+        "espn_event": "401920776",
+        "espn_opponent": "2142",
+        "kickoff": "2026-11-29T17:00:00+00:00",
+        "received_through": "2026-11-29T16:57:11.321125+00:00",
+        "gamma_body": "e4ce327ebfda016eef9dd9f09dd618e18fc7e5cba62b3e2037650d1acb258855",
+        "gamma_receipt": "98f5d10601b5f97072d08a7a74672c87de6f2ed68c1c01e083e5d50ef663e33f",
+        "espn_body": "cd2519d0aa9217cad31bb6c374061a03ba41a92d8f13c3ab8dd98d6c0123ed1d",
+        "espn_receipt": "87d8b50f891f8d2d1d48072fa098db111c62ee2b21717e81f5c3550c5bf58468"
+      }
+    ]
+  },
+  {
+    "league": "cwbb",
+    "gamma_id": "180925",
+    "gamma_name": "Detroit Titans",
+    "espn_id": "2174",
+    "espn_name": "Detroit Mercy Titans",
+    "fixtures": [
+      {
+        "gamma_event": "1422244",
+        "gamma_opponent": "180922",
+        "espn_event": "401919086",
+        "espn_opponent": "2750",
+        "kickoff": "2026-12-04T00:00:00+00:00",
+        "received_through": "2026-12-03T23:57:16.204545+00:00",
+        "gamma_body": "ad3a0980a8bd26aff68fd027cb2816bf10e46e7e00f4d81538e29686854a7e5b",
+        "gamma_receipt": "b28f6221ec7d1c4f50d745a56e6ff58e34d60b0defa28fe6b10c75b48c9e4a3b",
+        "espn_body": "53d2f49b6057b4c70f8dba5a18b38d0c089f6030379fac7d9467718c55751370",
+        "espn_receipt": "77c9e1ef0dcd944c08d625af54bb062aeda7865a3bb1d5907cd6d4cda43d3eea"
+      },
+      {
+        "gamma_event": "1384594",
+        "gamma_opponent": "180983",
+        "espn_event": "401919677",
+        "espn_opponent": "2181",
+        "kickoff": "2026-11-28T20:00:00+00:00",
+        "received_through": "2026-11-28T19:57:15.707906+00:00",
+        "gamma_body": "a7e82ada42cd21089aef0a139e90db972e8cdaac56216154b5c2bd6699d9ebc5",
+        "gamma_receipt": "68a82d73543374a5d7f07d3d8c97fc0193f3c56421fb33c6d58ee0e7e53c91c4",
+        "espn_body": "b982b9f74be9c411c5251daf91e1d31ef4101655047303273919b939864e5a3d",
+        "espn_receipt": "eebde142019eb4248b0584d5d911688c64eca583ebcf3b4ab1fb97983e9b681a"
+      }
+    ]
+  },
+  {
+    "league": "cwbb",
+    "gamma_id": "180805",
+    "gamma_name": "North Carolina State Wolfpack",
+    "espn_id": "152",
+    "espn_name": "NC State Wolfpack",
+    "fixtures": [
+      {
+        "gamma_event": "1414491",
+        "gamma_opponent": "181046",
+        "espn_event": "401913740",
+        "espn_opponent": "145",
+        "kickoff": "2026-12-03T00:15:00+00:00",
+        "received_through": "2026-12-03T00:12:10.727488+00:00",
+        "gamma_body": "09e525906ea761672130657ce392af7358992b963c8f54284822ba67a6ea5e3d",
+        "gamma_receipt": "7c431a0bb741b56a8734bd108566041f89c33367bc691b1b1bfadb697ad7065e",
+        "espn_body": "f6eee5092c160d0d324c86d3ae089a49b5627c64fdce5fd7377f9ea19bd8a4ac",
+        "espn_receipt": "9f15225544e242c21f55d6dec7773eddf68bab2abf7b9d2407ba446cd334c7c7"
+      },
+      {
+        "gamma_event": "1384553",
+        "gamma_opponent": "181041",
+        "espn_event": "401912972",
+        "espn_opponent": "99",
+        "kickoff": "2026-11-28T21:30:00+00:00",
+        "received_through": "2026-11-28T21:27:14.241748+00:00",
+        "gamma_body": "0420c9d31ad6e6c550e50d6b309d619eaf269edf24c9385d7ff754abc481bc44",
+        "gamma_receipt": "20d4fb179aadb991a232b09102be289d66547294943750ad81a932fe5bf03303",
+        "espn_body": "653ddfaab491e9281343239cd5daca6bd57908769f81a65c80ab6660fa51b11a",
+        "espn_receipt": "ca79177e2bfc20a958ea2576d2f9f4829c1bee083e649462c34513ad9c679f90"
+      }
+    ]
+  },
+  {
+    "league": "cwbb",
+    "gamma_id": "180873",
+    "gamma_name": "Penn State Nittany Lions",
+    "espn_id": "213",
+    "espn_name": "Penn State Lady Lions",
+    "fixtures": [
+      {
+        "gamma_event": "1414524",
+        "gamma_opponent": "180898",
+        "espn_event": "401918679",
+        "espn_opponent": "256",
+        "kickoff": "2026-12-02T23:00:00+00:00",
+        "received_through": "2026-12-02T22:57:12.930978+00:00",
+        "gamma_body": "6fa29632b596418984bcf17168dd1f0aa1f14c0edd732fd204529d9b90576882",
+        "gamma_receipt": "fae8f1f388ec8e2dd3883e620498fa5d16c2661496c3ca1e56f78af90a7c1159",
+        "espn_body": "9be5f5da60b881d57e70b7be5d99fa4a5794ce500d71b622ec0c7d83990c66c2",
+        "espn_receipt": "e08c449194cd9c248e3f83b9b80244cec8b4ea9205951f36774c95efb902be50"
+      },
+      {
+        "gamma_event": "1471167",
+        "gamma_opponent": "180783",
+        "espn_event": "401921213",
+        "espn_opponent": "58",
+        "kickoff": "2026-11-28T22:30:00+00:00",
+        "received_through": "2026-11-28T22:27:12.608946+00:00",
+        "gamma_body": "1af1fb120d585f001f8a5672fa55b92c3e4078797fdab4f4661a2bd9e07f3cb1",
+        "gamma_receipt": "5259d8a6e1fed2772b06416444d03d195e3d9e77dc5ebaaa01a4335c8ab04644",
+        "espn_body": "4f6402d20348122b4ad1f9c193ebf70a8122c08ff3b2da844f536df49a545c04",
+        "espn_receipt": "ed0864e2dbc8dcd76f21ddfca8cb368097cd963963b63b4eeef04919bff9994d"
+      }
+    ]
+  },
+  {
+    "league": "cwbb",
+    "gamma_id": "180915",
+    "gamma_name": "Southern Miss Golden Eagles",
+    "espn_id": "2572",
+    "espn_name": "Southern Miss Lady Eagles",
+    "fixtures": [
+      {
+        "gamma_event": "1414517",
+        "gamma_opponent": "181376",
+        "espn_event": "401927518",
+        "espn_opponent": "2695",
+        "kickoff": "2026-12-02T23:00:00+00:00",
+        "received_through": "2026-12-02T22:57:12.101028+00:00",
+        "gamma_body": "19712196f2233824549af39d7e5133ba68ef5d77fe4863e0f4e10f29aceb9232",
+        "gamma_receipt": "d93bc6f4a06e8fcd839288b72d8471528269b988eab80416049cc1d225ec60c2",
+        "espn_body": "9be5f5da60b881d57e70b7be5d99fa4a5794ce500d71b622ec0c7d83990c66c2",
+        "espn_receipt": "e08c449194cd9c248e3f83b9b80244cec8b4ea9205951f36774c95efb902be50"
+      },
+      {
+        "gamma_event": "1470347",
+        "gamma_opponent": "180791",
+        "espn_event": "401930116",
+        "espn_opponent": "2378",
+        "kickoff": "2026-11-28T18:30:00+00:00",
+        "received_through": "2026-11-28T18:27:14.014104+00:00",
+        "gamma_body": "9f27f341174e4584081c1844b415c3b1de0f7490fc12b8ec70edefd870a528c5",
+        "gamma_receipt": "0ad3f8d1a081448dbf1d8334cb64d50f0b898cd01c147b6cc4053d51963bc951",
+        "espn_body": "c0c8c091be4f16abab149611ccc68375402af8b2ca94c81fd960486453669f32",
+        "espn_receipt": "8f9fd9743ae38c4e205465e22471b0e3b6c873deeacb105104ea7da1e69c83ee"
+      }
+    ]
+  },
+  {
+    "league": "cwbb",
+    "gamma_id": "181063",
+    "gamma_name": "Stephen F. Austin Lumberjacks",
+    "espn_id": "2617",
+    "espn_name": "Stephen F. Austin Ladyjacks",
+    "fixtures": [
+      {
+        "gamma_event": "1429399",
+        "gamma_opponent": "181088",
+        "espn_event": "401918788",
+        "espn_opponent": "2437",
+        "kickoff": "2026-12-05T00:30:00+00:00",
+        "received_through": "2026-12-05T00:27:12.268961+00:00",
+        "gamma_body": "85b3867b4191c9b4d7346e59e04fd6d2272ea797570e9ce4bcb08f17e6a91c04",
+        "gamma_receipt": "5ad827f96f1f3bc9cc1651394fb423b12e43e1019df1ad007a1a55071e077a05",
+        "espn_body": "65720d3c9a75d9cec20f7bd563ab0a3b3a7cf9a9282246efddc62d060db31414",
+        "espn_receipt": "e2da438707e34d8426bb039feadd2a32addd9ab2ebf44a12cc1f73cb8ad60604"
+      },
+      {
+        "gamma_event": "1414539",
+        "gamma_opponent": "181073",
+        "espn_event": "401922833",
+        "espn_opponent": "2466",
+        "kickoff": "2026-12-03T00:30:00+00:00",
+        "received_through": "2026-12-03T00:27:11.361450+00:00",
+        "gamma_body": "739fa7ba329d3cb47ae23b5ad01c2f1bf4183ed4fbd618640865ab13299d1447",
+        "gamma_receipt": "5a58ae17c6692486a4fa3599d44faac0e9682e3bdc92cae29f7f0c5292f85724",
+        "espn_body": "e8953044d1b5ccfa3d2994594a690814d05758bd10f4e1601c51122813048d28",
+        "espn_receipt": "97e9a73a8b0bb2b3ebe3aba0ec40278dc1b09417d974712d1881d06fd283a837"
+      }
+    ]
+  },
+  {
+    "league": "cwbb",
+    "gamma_id": "180916",
+    "gamma_name": "Western Kentucky Hilltoppers",
+    "espn_id": "98",
+    "espn_name": "Western Kentucky Lady Toppers",
+    "fixtures": [
+      {
+        "gamma_event": "1414511",
+        "gamma_opponent": "180862",
+        "espn_event": "401929016",
+        "espn_opponent": "2097",
+        "kickoff": "2026-12-02T23:00:00+00:00",
+        "received_through": "2026-12-02T22:57:10.906018+00:00",
+        "gamma_body": "0e92e116b15d450e66bba27bcbb36ce9e6faff2455ca16ae086fc0e56f41da2c",
+        "gamma_receipt": "913c0d90b10dee53bfa3ecb0017c57a998edb4cdf909fcafd06b7fe06f265202",
+        "espn_body": "9be5f5da60b881d57e70b7be5d99fa4a5794ce500d71b622ec0c7d83990c66c2",
+        "espn_receipt": "e08c449194cd9c248e3f83b9b80244cec8b4ea9205951f36774c95efb902be50"
+      },
+      {
+        "gamma_event": "1384611",
+        "gamma_opponent": "181008",
+        "espn_event": "401927960",
+        "espn_opponent": "2413",
+        "kickoff": "2026-11-28T17:00:00+00:00",
+        "received_through": "2026-11-28T16:57:18.712689+00:00",
+        "gamma_body": "d1878e3212b674319f8f69d49ff4e95c590ab7bdaa56bd8c220380ace1c0af84",
+        "gamma_receipt": "ced916d50ecb0565973fdec36987d7a22a9c725c4e10702d03856a956a0e8502",
+        "espn_body": "3720af180a983fee48e72affaabf5e7f36fa9fbb41b505cc5812a83fac248eb9",
+        "espn_receipt": "b9150275d9e8a68da84a6ed577f90ed6a33249e859be1c90efed6370bb227783"
+      }
+    ]
+  }
+]

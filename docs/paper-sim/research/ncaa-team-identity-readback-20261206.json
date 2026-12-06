@@ -1,0 +1,221 @@
+{
+  "scope": "Registered NCAA model recomputation over the next 24 hours of the current sports fixture inventory. Archived ESPN and Gamma data only. Each row before and after uses the same fixture revision, archived scoreboards and ratings cutoff.",
+  "cutoff": "2026-12-06T00:01:02.931775+00:00",
+  "hours": 24,
+  "fixtures": 142,
+  "before": {
+    "cbb": {
+      "forecast": 46,
+      "scheduled_team_time_identity_unverified": 7,
+      "team_history_sparse": 5
+    },
+    "cwbb": {
+      "forecast": 66,
+      "scheduled_team_time_identity_unverified": 15,
+      "team_history_sparse": 3
+    }
+  },
+  "after": {
+    "cbb": {
+      "forecast": 49,
+      "scheduled_team_time_identity_unverified": 4,
+      "team_history_sparse": 5
+    },
+    "cwbb": {
+      "forecast": 72,
+      "scheduled_team_time_identity_unverified": 9,
+      "team_history_sparse": 3
+    }
+  },
+  "changed": [
+    {
+      "league": "cbb",
+      "home": "Grand Canyon Antelopes",
+      "away": "Santa Clara Broncos",
+      "kickoff": "2026-12-06T01:00:00+00:00",
+      "previously_missing": true,
+      "old": "scheduled_team_time_identity_unverified",
+      "new": "forecast",
+      "official_id": "401911350",
+      "raw_home_probability": 0.5131903155611162,
+      "scoreboards": [
+        {
+          "body": "b2e0c9d53a7d6955bd5a2d8bc0bdc68d5ab27978f5b8fc86a85c2b53441f4211",
+          "receipt": "c5ed50129bfbb25efdeee63aa2456467072fd799f1cc789d9fa369a6a66b29e0"
+        },
+        {
+          "body": "0c77bb4ff29a4dec6b3539bb299137f40bd167b193e03da6849feb4cfa6f4978",
+          "receipt": "f6cc816a09b3a6d2935a08289e7a3182ddbaf5051580ecf9e61287228280ab60"
+        }
+      ]
+    },
+    {
+      "league": "cbb",
+      "home": "Merrimack College Warriors",
+      "away": "Fairfield Stags",
+      "kickoff": "2026-12-06T18:00:00+00:00",
+      "previously_missing": true,
+      "old": "scheduled_team_time_identity_unverified",
+      "new": "forecast",
+      "official_id": "401924766",
+      "raw_home_probability": 0.5484627483722837,
+      "scoreboards": [
+        {
+          "body": "0c77bb4ff29a4dec6b3539bb299137f40bd167b193e03da6849feb4cfa6f4978",
+          "receipt": "f6cc816a09b3a6d2935a08289e7a3182ddbaf5051580ecf9e61287228280ab60"
+        },
+        {
+          "body": "aafddd942550931e95e1248aecf591f3dec6540454e2f5283457eac18bde8f4d",
+          "receipt": "d8189827665805347345c90db4256ac7794ba8a0a77f9513877a2ebcc07f0a31"
+        }
+      ]
+    },
+    {
+      "league": "cwbb",
+      "home": "Northern Kentucky Norse",
+      "away": "Detroit Titans",
+      "kickoff": "2026-12-06T18:00:00+00:00",
+      "previously_missing": true,
+      "old": "scheduled_team_time_identity_unverified",
+      "new": "forecast",
+      "official_id": "401919093",
+      "raw_home_probability": 0.6161214904502762,
+      "scoreboards": [
+        {
+          "body": "95cc79c56e6bed12cc912da09d18345bbf6b46c9e84b51eb21dd87288c5916a5",
+          "receipt": "59095b4bdff192bcf4ae1c17227bbc57ad237dd76dbc791056195f152631a475"
+        },
+        {
+          "body": "d318e6216a48c614abe579b9de46d9b5215a56f088bb1b58d88457f79b0266bb",
+          "receipt": "6edb24e81b97f52025d4d4e34977036e2a7f4d6afc9832b54513d39d56842bae"
+        }
+      ]
+    },
+    {
+      "league": "cwbb",
+      "home": "Kansas State Wildcats",
+      "away": "Stephen F. Austin Lumberjacks",
+      "kickoff": "2026-12-06T20:00:00+00:00",
+      "previously_missing": true,
+      "old": "scheduled_team_time_identity_unverified",
+      "new": "forecast",
+      "official_id": "401906990",
+      "raw_home_probability": 0.6351356336261866,
+      "scoreboards": [
+        {
+          "body": "95cc79c56e6bed12cc912da09d18345bbf6b46c9e84b51eb21dd87288c5916a5",
+          "receipt": "59095b4bdff192bcf4ae1c17227bbc57ad237dd76dbc791056195f152631a475"
+        },
+        {
+          "body": "d318e6216a48c614abe579b9de46d9b5215a56f088bb1b58d88457f79b0266bb",
+          "receipt": "6edb24e81b97f52025d4d4e34977036e2a7f4d6afc9832b54513d39d56842bae"
+        }
+      ]
+    },
+    {
+      "league": "cwbb",
+      "home": "UAB Blazers",
+      "away": "Southern Miss Golden Eagles",
+      "kickoff": "2026-12-06T20:00:00+00:00",
+      "previously_missing": true,
+      "old": "scheduled_team_time_identity_unverified",
+      "new": "forecast",
+      "official_id": "401926082",
+      "raw_home_probability": 0.4149311540348082,
+      "scoreboards": [
+        {
+          "body": "95cc79c56e6bed12cc912da09d18345bbf6b46c9e84b51eb21dd87288c5916a5",
+          "receipt": "59095b4bdff192bcf4ae1c17227bbc57ad237dd76dbc791056195f152631a475"
+        },
+        {
+          "body": "d318e6216a48c614abe579b9de46d9b5215a56f088bb1b58d88457f79b0266bb",
+          "receipt": "6edb24e81b97f52025d4d4e34977036e2a7f4d6afc9832b54513d39d56842bae"
+        }
+      ]
+    },
+    {
+      "league": "cwbb",
+      "home": "Evansville Purple Aces",
+      "away": "Western Kentucky Hilltoppers",
+      "kickoff": "2026-12-06T20:00:00+00:00",
+      "previously_missing": true,
+      "old": "scheduled_team_time_identity_unverified",
+      "new": "forecast",
+      "official_id": "401919686",
+      "raw_home_probability": 0.3678091898476367,
+      "scoreboards": [
+        {
+          "body": "95cc79c56e6bed12cc912da09d18345bbf6b46c9e84b51eb21dd87288c5916a5",
+          "receipt": "59095b4bdff192bcf4ae1c17227bbc57ad237dd76dbc791056195f152631a475"
+        },
+        {
+          "body": "d318e6216a48c614abe579b9de46d9b5215a56f088bb1b58d88457f79b0266bb",
+          "receipt": "6edb24e81b97f52025d4d4e34977036e2a7f4d6afc9832b54513d39d56842bae"
+        }
+      ]
+    },
+    {
+      "league": "cbb",
+      "home": "Brown Bears",
+      "away": "Central Connecticut State Blue Devils",
+      "kickoff": "2026-12-06T20:30:00+00:00",
+      "previously_missing": true,
+      "old": "scheduled_team_time_identity_unverified",
+      "new": "forecast",
+      "official_id": "401911315",
+      "raw_home_probability": 0.34116263678707187,
+      "scoreboards": [
+        {
+          "body": "0c77bb4ff29a4dec6b3539bb299137f40bd167b193e03da6849feb4cfa6f4978",
+          "receipt": "f6cc816a09b3a6d2935a08289e7a3182ddbaf5051580ecf9e61287228280ab60"
+        },
+        {
+          "body": "aafddd942550931e95e1248aecf591f3dec6540454e2f5283457eac18bde8f4d",
+          "receipt": "d8189827665805347345c90db4256ac7794ba8a0a77f9513877a2ebcc07f0a31"
+        }
+      ]
+    },
+    {
+      "league": "cwbb",
+      "home": "Michigan State Spartans",
+      "away": "Penn State Nittany Lions",
+      "kickoff": "2026-12-06T21:00:00+00:00",
+      "previously_missing": true,
+      "old": "scheduled_team_time_identity_unverified",
+      "new": "forecast",
+      "official_id": "401921853",
+      "raw_home_probability": 0.8796668081206088,
+      "scoreboards": [
+        {
+          "body": "95cc79c56e6bed12cc912da09d18345bbf6b46c9e84b51eb21dd87288c5916a5",
+          "receipt": "59095b4bdff192bcf4ae1c17227bbc57ad237dd76dbc791056195f152631a475"
+        },
+        {
+          "body": "d318e6216a48c614abe579b9de46d9b5215a56f088bb1b58d88457f79b0266bb",
+          "receipt": "6edb24e81b97f52025d4d4e34977036e2a7f4d6afc9832b54513d39d56842bae"
+        }
+      ]
+    },
+    {
+      "league": "cwbb",
+      "home": "North Carolina State Wolfpack",
+      "away": "Davidson Wildcats",
+      "kickoff": "2026-12-06T23:00:00+00:00",
+      "previously_missing": true,
+      "old": "scheduled_team_time_identity_unverified",
+      "new": "forecast",
+      "official_id": "401913741",
+      "raw_home_probability": 0.7323539304210392,
+      "scoreboards": [
+        {
+          "body": "95cc79c56e6bed12cc912da09d18345bbf6b46c9e84b51eb21dd87288c5916a5",
+          "receipt": "59095b4bdff192bcf4ae1c17227bbc57ad237dd76dbc791056195f152631a475"
+        },
+        {
+          "body": "d318e6216a48c614abe579b9de46d9b5215a56f088bb1b58d88457f79b0266bb",
+          "receipt": "6edb24e81b97f52025d4d4e34977036e2a7f4d6afc9832b54513d39d56842bae"
+        }
+      ]
+    }
+  ]
+}
