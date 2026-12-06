@@ -49,7 +49,8 @@ def export(report, stream):
                      "最近已过期概率",
                      "零元重点方向", "平台回执", "比赛编号", "修订", "完赛状态", "主队终场得分", "客队终场得分",
                      "赛果依据", "赛果取证时间（北京）", "赛果补记时间（北京）", "赛果来源缺项", "研究赛果跟踪",
-                     "比分研究发布时间（北京）", "比分研究缺哪场赛果"])
+                     "比分研究发布时间（北京）", "比分研究缺哪场赛果", "联赛代码", "重点盘口", "重点含费十进制赔率",
+                     "重点报价（北京）", "重点报价截止（北京）", "重点报价状态"])
     for row in report["fixtures"]:
         forecast, decision = row["forecast"], row["decision"]
         probabilities = forecast["probabilities"]
@@ -76,7 +77,7 @@ def export(report, stream):
                                score.get("reason"),
                                forecast.get("research_archive_reason"), forecast.get("archive_reason")] if c)
         writer.writerow([beijing(report["as_of"]), beijing(row["kickoff"]), {"football": "足球", "basketball": "篮球"}[row["sport"]],
-                         row["league"], row["home"], row["away"], "参考或建模" if row["scope"] == "reference" else "仅发现赛程",
+                         row.get("league_name") or row["league"], row["home"], row["away"], "参考或建模" if row["scope"] == "reference" else "仅发现赛程",
                          BASIS.get(forecast["basis"], forecast["basis"]) + ("（仅部分方向）" if forecast.get("partial") else ""),
                          *(f"{100 * probabilities[k]:.2f}" if k in probabilities else ""
                            for k in ("home", "draw", "away", "over_2_5", "under_2_5")),
@@ -96,7 +97,10 @@ def export(report, stream):
                              [final.get("reason"), *(issue["reason"] for issue in final.get("source_issues", []))]
                              if reason)), tracking.get("description", ""), beijing(score.get("published_at")),
                          "；".join(f"{g['home']} – {g['away']}（{'、'.join(label(r) for r in g['reasons'])}）"
-                                  for g in score.get("missing", []))])
+                                  for g in score.get("missing", [])), row["league"], watch.get("market_label", ""),
+                         f"{watch['decimal_odds_with_fee']:.3f}" if "decimal_odds_with_fee" in watch else "",
+                         beijing(watch.get("quoted_at")), beijing(watch.get("valid_until")),
+                         {"current": "有效", "expired": "已过期", "unverified": "时刻未核实"}.get(watch.get("quote_state"), "")])
 
 
 if __name__ == "__main__":

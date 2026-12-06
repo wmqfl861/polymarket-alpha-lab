@@ -122,6 +122,27 @@ def test_recommendation_uses_the_official_assessment_and_cannot_be_inferred_from
     assert coverage._decision(dict(row, fixture_state="cancelled"), forecast, checked, issued, NOW)["status"] == "previously_recommended"
 
 
+def test_accepted_focus_quote_expires_at_its_own_deadline_and_keeps_original_fee_odds():
+    from unittest.mock import MagicMock
+
+    row = fixture(minutes=75)
+    end = NOW + timedelta(minutes=1)
+    receipt = {"fixture_key": row["id"], "revision": "1", "direction": "Home",
+               "kickoff": row["kickoff"].isoformat(), "market_label": "全场胜负", "entry_price": .40,
+               "fee_rate": .05, "quoted_at": NOW.isoformat(), "valid_until": end.isoformat(), "starts_at": NOW,
+               "confirmed_at": NOW, "submitted_at": NOW, "platform_state": "accepted"}
+    conn = MagicMock()
+    conn.execute.return_value = [receipt]
+    watch = coverage._research_watches(conn, [row], NOW)[(row["id"], 1)]
+    assert watch["platform_state"] == "accepted"
+    assert watch["decimal_odds_with_fee"] == pytest.approx(1 / .412)
+    assert coverage._watch_quote_state(watch, row, NOW) == "current"
+    assert coverage._watch_quote_state(watch, row, end) == "expired"
+    assert coverage._watch_quote_state(watch, dict(row, fixture_state="cancelled"), NOW) == "expired"
+    assert coverage._watch_quote_state(dict(watch, valid_until=None), row, NOW) == "unverified"
+    assert not coverage._research_watches(conn, [dict(row, kickoff=end)], NOW)
+
+
 def test_score_research_preserves_independent_market_and_formal_status(monkeypatch):
     from polymarket_alpha_lab.papersim import epl_score_reference
 

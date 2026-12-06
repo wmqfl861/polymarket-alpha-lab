@@ -222,12 +222,15 @@ def _decisions(connection, fixtures, now):
 
 def _research_watches(connection, fixtures, now):
     # A zero-stake watch has its own receipt and expiry, independent of the paper recommendation.
+    from .sports_paper_portfolio import decimal_odds
+
     rows = connection.execute(
         """
         SELECT DISTINCT ON (e->>'fixture_key', e->>'revision') e->>'fixture_key' AS fixture_key,
                e->>'revision' AS revision, e->>'direction' AS direction, e->>'quoted_at' AS quoted_at,
                e->>'valid_until' AS valid_until, j.starts_at, a.state AS platform_state, a.submitted_at,
-               a.confirmed_at AS confirmed_at
+               a.confirmed_at AS confirmed_at, e->>'kickoff' AS kickoff, e->>'market_label' AS market_label,
+               e->'price' AS entry_price, e->'fee_rate' AS fee_rate
           FROM football_notify.job j
           CROSS JOIN LATERAL jsonb_array_elements(j.detail->'evidence') e
           LEFT JOIN football_notify.attempt a ON a.key=j.attempt_key
@@ -239,15 +242,27 @@ def _research_watches(connection, fixtures, now):
         """, (now, [f["id"] for f in fixtures], now),
     )
     result = {}
+    by_revision = {(f["id"], f["revision"]): f for f in fixtures}
     for r in rows:
+        key = (r["fixture_key"], int(r["revision"]))
+        fixture = by_revision.get(key)
+        if not fixture or _time(r["kickoff"]) != fixture["kickoff"]:
+            continue
         confirmed = r["confirmed_at"] if r["confirmed_at"] and r["confirmed_at"] <= now else None
         submitted = bool(r["submitted_at"] and r["submitted_at"] <= now)
-        result[(r["fixture_key"], int(r["revision"]))] = {
+        watch = {
             "direction": r["direction"], "quoted_at": r["quoted_at"], "valid_until": r["valid_until"],
             "recorded_at": _iso(r["starts_at"]), "platform_confirmed_at": _iso(confirmed) if confirmed else None,
             "platform_state": "accepted" if confirmed and r["platform_state"] == "accepted" else
                               ("unconfirmed" if submitted else "no_submission_at_cutoff"),
         }
+        if r["market_label"]:
+            watch["market_label"] = r["market_label"]
+        try:
+            watch["decimal_odds_with_fee"] = float(decimal_odds(r["entry_price"], r["fee_rate"]))
+        except ValueError:
+            pass
+        result[key] = watch
     return result
 
 
@@ -261,6 +276,15 @@ def _scope(row):
     if registered or row["watch"] or info.get("highlight") or info.get("model") or info.get("research"):
         return "reference"
     return "discovery"
+
+
+def _watch_quote_state(watch, fixture, now):
+    quoted, expires = _time(watch.get("quoted_at")), _time(watch.get("valid_until"))
+    if not quoted or not expires or not quoted <= now or not quoted < expires <= fixture["kickoff"]:
+        return "unverified"
+    if now >= expires or fixture["last_seen"] <= now and fixture["fixture_state"] != "scheduled":
+        return "expired"
+    return "current"
 
 
 def _decision(row, forecast, review, official, now):
@@ -585,6 +609,10 @@ def _evaluate(connection, now, hours, past_hours, *, catch_up=False, include_res
         upcoming = upcoming_status(connection, future, now)
         for row, document in zip(fixtures, result, strict=True):
             key = (row["id"], row["revision"])
+            if row["last_seen"] <= now and row["info"].get("league_name"):
+                document["league_name"] = row["info"]["league_name"]
+            if watch := document.get("zero_stake_watch"):
+                document["zero_stake_watch"] = dict(watch, quote_state=_watch_quote_state(watch, row, now))
             if row["id"] in inactive:
                 final = {"state": row["fixture_state"]}
             elif row["kickoff"] > now:
@@ -605,6 +633,9 @@ def report(connection, now, *, hours=24, past_hours=0):
             connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
         entries = _evaluate(connection, now, hours, past_hours, include_results=True)
     stats = _summarize(entries)
+    watches = [entry["zero_stake_watch"] for entry in entries if "zero_stake_watch" in entry]
+    stats["with_current_accepted_zero_stake_watch"] = sum(watch.get("quote_state") == "current"
+                                                           and watch["platform_state"] == "accepted" for watch in watches)
     stats["final_result_states"] = dict(Counter(entry["final_result"]["state"] for entry in entries))
     return {"as_of": _iso(now), "stats": stats, "fixtures": entries}
 
