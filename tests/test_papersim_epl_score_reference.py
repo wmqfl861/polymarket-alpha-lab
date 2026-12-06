@@ -198,3 +198,22 @@ def test_private_current_csv_needs_bound_receipt_exact_kickoff_and_real_center_p
     manifest["files"].remove(envelope)
     with pytest.raises(ValueError, match="missing_football_data_source_receipt"):
         sources._football_data_scores(reader, [listing], NOW, pairs, fixtures, [])
+
+
+def test_ordinary_reads_are_reused_only_for_the_identical_request_and_scan(monkeypatch):
+    calls = []
+
+    def request(reader, operation, **fields):
+        calls.append((operation, fields))
+        return len(calls)
+
+    monkeypatch.setattr(sync.sources.HistoryReader, "request", request)
+    reader = sync.sources.ScanHistoryReader()
+    args = {"dataset_id": "scores", "version": "first", "paths": ["scores.csv"], "as_of": NOW.isoformat()}
+    assert reader.request("read", **args) == reader.request("read", **args) == 1
+    assert reader.request("read", **{**args, "version": "second"}) == 2
+    assert reader.request("read", **{**args, "paths": ["receipt.json"]}) == 3
+    assert reader.request("read", **{**args, "as_of": TIP.isoformat()}) == 4
+    assert reader.request("list", as_of=NOW.isoformat()) == 5
+    assert reader.request("list", as_of=NOW.isoformat()) == 5
+    assert sync.sources.ScanHistoryReader().request("list", as_of=NOW.isoformat()) == 6

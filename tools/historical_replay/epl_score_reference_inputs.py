@@ -3,16 +3,31 @@
 from collections import Counter
 from datetime import datetime
 from email.utils import parsedate_to_datetime
+from functools import lru_cache
 import json
 import re
 
 from polymarket_alpha_lab.papersim.epl_score_reference import digest, utc
 from tools.historical_replay import approved_calendar_evidence, epl_score_reference_dec05 as original
 from tools.historical_replay import epl_scores
+from tools.historical_replay.shared_history_reader import HistoryReader
 
 
 FOOTBALL_DATA_PATH = "mmz4281/2627/E0.csv"
 FOOTBALL_DATA_URL = "https://football-data.co.uk/" + FOOTBALL_DATA_PATH
+
+
+class ScanHistoryReader(HistoryReader):
+    """Reuse identical ordinary reads within this scan, including their exact cutoff."""
+
+    def __init__(self, command=None):
+        super().__init__(command)
+        self._response = lru_cache(maxsize=64)(super().request)
+
+    def request(self, operation, **fields):
+        if "paths" in fields:
+            fields["paths"] = tuple(fields["paths"])
+        return self._response(operation, **fields)
 
 
 def _apply_current_csv(raw, member, pairs, fixtures, received, cutoff):

@@ -11,7 +11,6 @@ from polymarket_alpha_lab.papersim.sports_paper_portfolio_store import jsonb
 from tools.historical_replay import epl_score_reference_inputs as sources, epl_scores
 from tools.historical_replay.epl_score_reference_dec05 import pair
 from tools.historical_replay.football_opponent_ratings import league_ratings
-from tools.historical_replay.shared_history_reader import HistoryReader
 
 
 def _db_now(connection):
@@ -101,7 +100,7 @@ def _store(connection, fixture, cutoff, prepared, proof, calculation=None):
     return prepared["status"]
 
 
-def synchronize(connection, now, *, reader_factory=HistoryReader, current_model_reader=None):
+def synchronize(connection, now, *, reader_factory=sources.ScanHistoryReader, current_model_reader=None):
     """Use the existing football connection and leave the scheduler's transaction ownership intact."""
     cutoff = reference.utc(now)
     if cutoff < reference.REGISTERED_AT:
