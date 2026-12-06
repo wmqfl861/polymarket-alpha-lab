@@ -394,7 +394,9 @@ def _forecast(row, now, college, seasons, research_cache=None, study=None):
             else:
                 forecast = dict(forecast, research_archive_reason=rebuilt["reason"])
     if not forecast["probabilities"] and (market := _market(row, now)):
-        return dict(market, team_model_reason=forecast.get("reason_code") or forecast["reason"])
+        # The market has its own provenance. Keep the separate evidence for the missing team forecast.
+        archive_reasons = {key: forecast[key] for key in ("archive_reason", "research_archive_reason") if key in forecast}
+        return {**market, "team_model_reason": forecast.get("reason_code") or forecast["reason"], **archive_reasons}
     return {"basis": "team_model" if forecast["probabilities"] else "unavailable", **forecast}
 
 

@@ -87,6 +87,25 @@ def market(row):
             "probabilities": {"home": 0.45, "draw": 0.25, "away": 0.3}}
 
 
+@pytest.mark.parametrize("league", ["epl", "uru1"])
+def test_market_reference_keeps_the_football_archive_failure(league):
+    row = fixture()
+    row["info"]["league"] = league
+    seasons = {"epl:2026": {}}
+    research = {"version": 1}
+    missing = coverage._forecast(row, NOW, {}, seasons, research)
+    assert not missing["probabilities"]
+    quoted_row = dict(row, market_reference=market(row), market_wire_sha256="d" * 64)
+    quoted = coverage._forecast(quoted_row, NOW, {}, seasons, research)
+    assert quoted["basis"] == "market_reference"
+    assert quoted["probabilities"] == quoted_row["market_reference"]["probabilities"]
+    assert quoted["team_model_reason"] == missing["reason_code"]
+    assert quoted["archive_reason"] == missing["archive_reason"]
+    if league == "uru1":
+        assert quoted["research_archive_reason"] == missing["research_archive_reason"]
+    assert coverage._decision(row, quoted, None, None, NOW)["status"] == "not_recommended"
+
+
 def test_recommendation_uses_the_official_assessment_and_cannot_be_inferred_from_a_forecast():
     row = fixture()
     forecast = {"probabilities": {"home": 0.8}, "basis": "team_model"}
