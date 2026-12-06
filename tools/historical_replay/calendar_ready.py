@@ -87,6 +87,7 @@ def verify_body(raw, league, path):
         if number is not None:
             _check_fields(game["group"], {"groupOrderID": number})
         ids.add(match)
+    return games
 
 
 def _event(event, ready, body):

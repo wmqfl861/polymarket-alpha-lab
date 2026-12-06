@@ -9,10 +9,12 @@ from pathlib import Path
 import sys
 
 from polymarket_alpha_lab.papersim.fixture_predictions import _digest, _iso, _time
+from polymarket_alpha_lab.papersim import approved_domestic_model
 from polymarket_alpha_lab.papersim.sports_paper_portfolio_store import jsonb
 from polymarket_alpha_lab.papersim.store_psycopg import connect_sports_paper_peer
 from tools.historical_replay import approved_calendar_evidence as evidence
 from tools.historical_replay import calendar_ready, calendar_snapshot as snapshots, openfootball_calendar_check, openligadb_followups
+from tools.historical_replay import openligadb_model_inputs
 from tools.historical_replay.shared_history_reader import HistoryReader
 
 
@@ -57,9 +59,9 @@ def _pointer(connection, key, document):
         """, (key, jsonb(document)))
 
 
-def publish(connection, fixture, document):
+def publish(connection, fixture, document, *, prefix=PREFIX, validate=snapshots.bound_snapshot):
     """Run under the sync lock in the operator's transaction; keep every superseded receipt."""
-    if snapshots.bound_snapshot(document, fixture, document["evaluated_at"]) is None:
+    if validate(document, fixture, document["evaluated_at"]) is None:
         raise ValueError("approved_calendar_fixture_binding_invalid")
     current = connection.execute("""
         SELECT revision, kickoff, fixture_state, info->>'league' AS league, info->>'home' AS home,
@@ -68,17 +70,17 @@ def publish(connection, fixture, document):
     if (not current or current["fixture_state"] != "scheduled" or _time(fixture["kickoff"]) != current["kickoff"]
             or any(fixture[k] != current[k] for k in ("revision", "league", "home", "away"))):
         return "fixture_changed"
-    tip = f"{PREFIX}fixture/{fixture['id']}/{fixture['revision']}"
+    tip = f"{prefix}fixture/{fixture['id']}/{fixture['revision']}"
     previous = _lookup(connection, tip)
     if previous:
         if _time(previous["evaluated_at"]) > _time(document["evaluated_at"]):
             return "newer_already_stored"
         if all(previous.get(k) == v for k, v in document.items() if k not in ("evaluated_at", "sha256")):
             if (_digest({k: v for k, v in previous.items() if k != "sha256"}) != previous.get("sha256")
-                    or _lookup(connection, PREFIX + "receipt/" + previous["sha256"]) != previous):
+                    or _lookup(connection, prefix + "receipt/" + previous["sha256"]) != previous):
                 raise ValueError("approved_calendar_existing_receipt_mismatch")
             return "same_receipt"
-    immutable = PREFIX + "receipt/" + document["sha256"]
+    immutable = prefix + "receipt/" + document["sha256"]
     connection.execute("""INSERT INTO football_notify.source_cache(cache_key,payload) VALUES(%s,%s)
                           ON CONFLICT(cache_key) DO NOTHING""", (immutable, jsonb(document)))
     if _lookup(connection, immutable) != document:
@@ -121,10 +123,12 @@ def synchronize(connection, now, *, reader_factory=ListedReader):
         catalog = sorted((r["dataset_id"], r["version"], r["manifest_sha256"], r["batch_id"], r["published_at"])
                          for r in reader.catalog["entries"])
         version = [sha256(Path(m.__file__).read_bytes()).hexdigest()
-                   for m in (snapshots, evidence, openfootball_calendar_check, openligadb_followups, calendar_ready)]
+                   for m in (snapshots, evidence, openfootball_calendar_check, openligadb_followups, calendar_ready,
+                             openligadb_model_inputs, approved_domestic_model)]
         key = _digest([catalog, fixtures, version])
         last = _lookup(connection, SYNC_KEY) or {}
-        if key == last.get("input_sha256") and last.get("complete"):
+        recheck = _time(last.get("model_input_recheck_until"))
+        if key == last.get("input_sha256") and last.get("complete") and not (recheck and now <= recheck):
             return {"state": "same_publications_and_fixtures", "scheduled": len(fixtures), "input_sha256": key}
         request = [{"registered_fixture": f["id"], "league": f["league"], "home": f["home"], "away": f["away"],
                     "kickoff_beijing": f["kickoff"]} for f in fixtures]
@@ -134,18 +138,42 @@ def synchronize(connection, now, *, reader_factory=ListedReader):
                 or set(observations) != {f["id"] for f in fixtures}):
             raise ValueError("approved_calendar_incomplete_fixture_response")
         writes, states = Counter(), Counter()
+        saved_calendars = {}
         retry = False
         for fixture in fixtures:
             doc = document_for(fixture, observations[fixture["id"]], now)
-            writes[publish(connection, fixture, doc)] += 1
+            action = publish(connection, fixture, doc)
+            writes[action] += 1
+            if fixture["league"] in openligadb_model_inputs.LEAGUES and action in {"stored", "same_receipt"}:
+                saved_calendars[fixture["id"]] = (doc if action == "stored" else
+                    _lookup(connection, f"{PREFIX}fixture/{fixture['id']}/{fixture['revision']}"))
             if not doc["sources"]:
                 states[doc["reason"]] += 1
             for name, value in doc["sources"].items():
                 states[f"{name}/{value['state']}"] += 1
                 retry |= bool({"invalid_pinned_calendar", "invalid_source_assessment", "no_pinned_publication_at_cutoff"}
                               .intersection(value["reasons"]))
+        model_fixtures = [f for f in fixtures if f["id"] in saved_calendars]
+        decisions, until = openligadb_model_inputs.evaluate(connection, model_fixtures, saved_calendars, reader, now)
+        model_states = Counter()
+        for fixture in model_fixtures:
+            if fixture["id"] not in decisions:
+                continue
+            result, reason = decisions[fixture["id"]]
+            if result is not None:
+                status = publish(connection, fixture, result, prefix=approved_domestic_model.PREFIX,
+                                 validate=approved_domestic_model.bound_model)
+            else:
+                status = reason
+                tip = f"{approved_domestic_model.PREFIX}fixture/{fixture['id']}/{fixture['revision']}"
+                previous = _lookup(connection, tip)
+                if previous and previous.get("input_sha256") and _time(previous["evaluated_at"]) <= now:
+                    _pointer(connection, tip, {"fixture_id":fixture["id"], "revision":fixture["revision"], "reason":reason,
+                                              "evaluated_at":as_of, "supersedes":previous["sha256"]})
+            model_states[status] += 1
         summary = {"state": "evaluated", "evaluated_at": as_of, "scheduled": len(fixtures), "input_sha256": key,
                    "writes": dict(writes), "source_states": dict(states),
+                   "model_inputs": dict(model_states), "model_input_recheck_until": _iso(until) if until else None,
                    "complete": not retry and not writes["fixture_changed"]}
         _pointer(connection, SYNC_KEY, summary)
         return summary
