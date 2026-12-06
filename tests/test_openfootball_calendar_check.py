@@ -53,6 +53,9 @@ def test_source_punctuation_and_registered_spanish_name():
     assert club_name("Brentford F.C.") == club_name("Brentford FC")
     assert club_name("Real Racing Club de Santander") == club_name("Real Racing Club")
     assert club_name("Racing Club de Lens") != club_name("Real Racing Club")
+    assert club_name("Dortmund") != club_name("Borussia Dortmund")
+    assert club_name("BV Borussia 09 Dortmund") != club_name("Borussia Dortmund")
+    assert club_name("SBV Excelsior") != club_name("Excelsior Rotterdam")
 
 
 def test_enrollment_half_open_distinct_and_exactly_24h():

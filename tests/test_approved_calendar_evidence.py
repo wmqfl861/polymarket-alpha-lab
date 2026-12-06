@@ -196,6 +196,45 @@ def test_eredivisie_native_http_receipt_binds_the_official_route_clock_and_compe
         cal._records(encoded([{**row, "leagueId": 4937}]), anchor)
 
 
+@pytest.mark.parametrize(("league", "league_id", "match_id", "home_name", "home_id",
+                          "away_name", "away_short", "away_id", "market_home", "market_away",
+                          "kickoff", "market_clock", "route"),
+                         [("bun", 4937, 83262, "FC Schalke 04", 9, "Borussia Dortmund", "Dortmund", 7,
+                           "FC Schalke 04", "BV Borussia 09 Dortmund", "2026-12-06T14:30:00Z", "2026-12-06T22:30:00+08:00",
+                           "getmatchdata/bl1/2026"),
+                          ("ere", 6027, 89317, "ADO Den Haag", 8979, "Excelsior Rotterdam", "Excelsior", 1769,
+                           "ADO Den Haag", "SBV Excelsior", "2026-12-06T15:45:00Z", "2026-12-06T23:45:00+08:00",
+                           "getmatchdata/ere/2026")])
+def test_full_season_pair_lookup_binds_the_german_and_dutch_official_fixtures(
+        league, league_id, match_id, home_name, home_id, away_name, away_short, away_id,
+        market_home, market_away, kickoff, market_clock, route):
+    competition = calendar_snapshot.OPENLIGADB_SEASONS[league]
+    assert competition.league_id == league_id
+    original = game(matchID=match_id, leagueId=league_id, leagueSeason=competition.year,
+                    leagueShortcut=competition.shortcut, group={"groupOrderID": 15},
+                    team1={"teamId": home_id, "teamName": home_name, "shortName": home_name},
+                    team2={"teamId": away_id, "teamName": away_name, "shortName": away_short},
+                    matchDateTimeUTC=kickoff)
+    anchor = cal.Anchor("openligadb", league, "season", "current", "a" * 64, "original.json",
+                        "2026-12-05T14:00:00Z")
+    records = cal._records(encoded([original]), anchor)
+    key = cal.club_name(market_home), cal.club_name(market_away)
+    assert len(records[key]) == 1
+    row, fixture_key, round_id, unplayed, _ = records[key][0]
+    assert (row[0], row[1], fixture_key, round_id, unplayed) == (
+        home_name, away_name, ("openligadb", match_id), 15, True)
+    fixture = {"registered_fixture": "gamma:" + league + ":fixture", "league": league,
+               "home": market_home, "away": market_away, "kickoff_beijing": market_clock}
+    receipt = {"http_received_at": "2026-12-05T13:59:00Z",
+               "source_url": "https://api.openligadb.de/" + route, "sha256": "b" * 64}
+    match = cal._match(fixture, (anchor, receipt, records))
+    assert (match["identity"], match["clock"], match["kickoff_utc"], match["fixture_key"]) == (
+        "same_home_away", "exact", kickoff.replace("Z", "+00:00"), ("openligadb", match_id))
+    unrelated = cal._records(encoded([{**original, "matchID": match_id + 1}]), anchor)
+    assert key not in unrelated
+    assert cal._match(fixture, (anchor, receipt, unrelated))["identity"] == "unmatched_pair"
+
+
 def test_observed_change_requires_same_identity_explicit_utc_and_both_raw_http_events(reader):
     a, b = versions(reader, prior=[game(matchDateTimeUTC="2026-12-05T14:30:00Z")])
     assert decision(reader, a, b)["reschedule"] == "changed"

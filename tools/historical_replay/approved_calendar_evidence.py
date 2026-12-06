@@ -26,6 +26,10 @@ from tools.historical_replay.shared_openfootball_consumer import unique_keys
 
 
 SHA = re.compile(r"[0-9a-f]{64}")
+_OPENLIGADB_MARKET_TEAM_NAMES = {
+    ("bun", 83262): {"Borussia Dortmund": "BV Borussia 09 Dortmund"},
+    ("ere", 89317): {"Excelsior Rotterdam": "SBV Excelsior"},
+}
 BASE_PUBLICATIONS = {
     1: "2026-12-01T23:55:28.624857Z",
     9: "2026-12-02T00:06:39.270187Z",
@@ -195,9 +199,16 @@ def _records(body, anchor):
             updated = g.get("lastUpdateDateTime") or g.get("updated_at")
         if not all(isinstance(team, str) and club_name(team) for team in row[:2]):
             raise ValueError("invalid_calendar_team")
-        index[(club_name(row[0]), club_name(row[1]))].append(
-            (row, fixture_key, number, unplayed, updated))
+        pair = tuple(club_name(_market_team_name(anchor, fixture_key, team)) for team in row[:2])
+        index[pair].append((row, fixture_key, number, unplayed, updated))
     return index
+
+
+def _market_team_name(anchor, fixture_key, value):
+    if anchor.source != "openligadb" or fixture_key[0] != "openligadb":
+        return value
+    aliases = _OPENLIGADB_MARKET_TEAM_NAMES.get((anchor.league, fixture_key[1]), {})
+    return aliases.get(value, value)
 
 
 def _materialize(reader, listed, anchors, cutoff):
@@ -521,11 +532,16 @@ def _match(fixture, record):
     pair = club_name(fixture["home"]), club_name(fixture["away"])
     candidates = index.get(pair, []) + index.get(pair[::-1], [])
     try:
-        checked = check_fixture(fixture, [r[0] for r in candidates], ZoneInfo(LEAGUES[anchor.league][0]))
+        checked_rows = [
+            (_market_team_name(anchor, r[1], r[0][0]), _market_team_name(anchor, r[1], r[0][1]), *r[0][2:])
+            for r in candidates
+        ]
+        checked = check_fixture(fixture, checked_rows, ZoneInfo(LEAGUES[anchor.league][0]))
         result.update(checked)
         if checked["identity"] != "same_home_away":
             return result
-        entry, = [r for r in candidates if (club_name(r[0][0]), club_name(r[0][1])) == pair
+        entry, = [r for r in candidates if tuple(club_name(_market_team_name(anchor, r[1], team))
+                                                for team in r[0][:2]) == pair
                   and r[0][2] == checked["source_date"]]
         row, fixture_key, round_id, unplayed, updated = entry
         result.update(fixture_key=fixture_key, round=round_id, unplayed=unplayed, modified_at=updated)
