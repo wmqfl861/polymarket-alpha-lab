@@ -26,7 +26,7 @@ def test_exchange_ack_is_immutable_and_bound_to_an_existing_ready_marker(tmp_pat
     assert deliver(raw.replace(b"12", b"13")).returncode != 0
     assert (tmp_path / "acks" / "v1" / (key + ".json")).read_bytes() == raw
     before = subprocess.check_output([sys.executable, "-c", intake.DIRECTORY, str(tmp_path)])
-    assert json.loads(before) == {"ready": [key], "acks": [key]}
+    assert json.loads(before) == {"ready": [key], "acks": {key: sha256(raw).hexdigest()}}
 
 
 def test_latest_center_anchor_and_previous_route_receipt_can_be_different_batches(monkeypatch):
@@ -62,3 +62,114 @@ def test_optional_intake_leaves_the_calendar_sync_and_original_scan_their_time()
     assert seconds_available(1_000_000, 2) == 185
     assert seconds_available(1_000_000, 400) == 16
     assert seconds_available(1_000_000, 480) == 0
+
+
+@pytest.mark.parametrize('league', ['bun', 'ere'])
+def test_first_route_receipt_reads_only_the_registered_batch_76_body_and_direct_http_receipt(monkeypatch, league):
+    from dataclasses import replace
+    from tools.historical_replay.approved_calendar_evidence import OPENLIGADB_SEASONS, _http_event_id
+
+    anchor, = [a for a in intake.OPENLIGADB_ELEVEN_ANCHORS if a.league == league and '/season-' in a.http_receipt_path]
+    route = OPENLIGADB_SEASONS[league].source_path
+    body = intake.wire([{'matchID': 13}])
+    observed = '2026-12-05T12:50:00Z'
+    receipt = {'receipt_kind': 'producer_direct_http_capture', 'source': 'openligadb', 'source_family': 'openligadb',
+               'method': 'GET', 'state': 'ok', 'http_status': 200, 'source_path': route, 'upstream_revision': None,
+               'source_url': 'https://api.openligadb.de/' + route, 'request_started_at': observed,
+               'source_requested_at': observed, 'headers_received_at': observed, 'publisher_received_at': observed,
+               'sha256': intake.digest(body), 'response_body_bytes': len(body), 'license': 'ODbL-1.0',
+               'attribution': 'OpenLigaDB (www.openligadb.de)'}
+    receipt['publisher_receipt_id'] = _http_event_id(receipt)
+    original = intake.wire(receipt)
+    anchor = replace(anchor, path=f'versions/{intake.digest(body)}/{route}.json',
+                     http_receipt_path=f'receipts/season-{league}/{intake.digest(original)}.json')
+    monkeypatch.setattr(intake, 'OPENLIGADB_ELEVEN_ANCHORS', (anchor,))
+    bodies = {anchor.path: body, anchor.http_receipt_path: original}
+    files = [{'path': p, 'sha256': intake.digest(b), 'bytes': len(b)} for p, b in bodies.items()]
+
+    class Reader:
+        def manifest(self, dataset, version, fingerprint):
+            assert (dataset, version, fingerprint) == anchor.pin
+            return {'files': files}
+
+        def read(self, manifest, selections):
+            return {item['path']: bodies[item['path']] for item in selections if item['path'] in bodies}
+
+    row = dict(zip(('dataset_id', 'version', 'manifest_sha256'), anchor.pin), batch_id=76, published_at=anchor.center_published_at)
+    events = intake.route_events(Reader(), row, route)
+    assert len(events) == 1 and events[0]['publisher_receipt_id'] == receipt['publisher_receipt_id']
+    assert intake.instant(events[0]['publisher_received_at']) == intake.instant(observed)
+    del bodies[anchor.http_receipt_path]
+    with pytest.raises(ValueError, match='legacy_calendar_evidence_incomplete'):
+        intake.route_events(Reader(), row, route)
+
+
+def test_recovered_remote_ack_rechecks_both_ordinary_readers_and_restores_exact_old_bytes(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    key, members = 'c' * 64, {'scores': b'123', 'source': b'abc'}
+    expected = {'files': [{'path': p, 'sha256': intake.digest(b), 'bytes': len(b)} for p, b in members.items()]}
+    fingerprint = intake.digest(intake.wire(expected))
+    marker = {'producer_manifest_sha256': key, 'dataset_id': 'calendar', 'version': 'v1', 'producer': 'polymarket861',
+              'referenced_bytes': 6, 'member_count': 2}
+    center = {'dataset_id': 'calendar', 'version': 'v1', 'batch_id': 78, 'published_at': '2026-01-01T00:01:00Z',
+              'audience': 'shared', 'publisher': 'polymarket861', 'manifest_sha256': fingerprint, 'file_count': 2, 'byte_count': 6}
+    reads = []
+
+    class Reader:
+        def __init__(self, role):
+            self.role = role
+
+        def request(self, op):
+            assert op == 'list'
+            return {'entries': [center]}
+
+        def manifest(self, dataset, version, digest):
+            assert (dataset, version, digest) == ('calendar', 'v1', fingerprint)
+            return expected
+
+        def read(self, manifest, files):
+            assert manifest == expected and files == expected['files']
+            reads.append(self.role)
+            return members
+
+    def put_once(path, raw):
+        if path.exists():
+            assert path.read_bytes() == raw
+        else:
+            path.write_bytes(raw)
+
+    historical = {'alpha': '2026-01-01T00:03:00+00:00', 'shared': '2026-01-01T00:04:00+00:00'}
+    originals = {role: intake.wire({'reader': role, 'batch_id': 78, 'manifest_sha256': fingerprint,
+        'difference_count': 0, 'verified_at_utc': at, 'members': [dict(m) for m in expected['files']]})
+                 for role, at in historical.items()}
+    references = [{'verified_at_utc': historical[role], 'difference_count': 0, 'receipt_sha256': intake.digest(b)}
+                  for role, b in originals.items()]
+    ack = {'dataset_id': 'calendar', 'version': 'v1', 'batch_id': 78, 'published_at': center['published_at'],
+           'manifest_sha256': fingerprint, 'format': 'shared-sports-ack-v1', 'status': 'accepted',
+           'producer_manifest_sha256': key, 'member_count': 2, 'total_bytes': 6, 'ordinary_readbacks': references}
+    remote_bytes = intake.wire(ack)
+    exchange = SimpleNamespace(put_once=put_once, fetch=lambda target, path, limit: remote_bytes)
+
+    def ack_readback(target, adapter, command, job_key, *, payload):
+        assert command == intake.ACK and job_key == key and payload == remote_bytes
+        return intake.digest(payload).encode()
+
+    monkeypatch.setattr(intake, 'remote', ack_readback)
+    readers = {role: Reader(role) for role in intake.ORDINARY}
+    assert intake.accepted(exchange, 'target', marker, tmp_path, expected, members, readers,
+                           remote_digest=intake.digest(remote_bytes)) == ack
+    assert reads == ['alpha', 'shared']
+    assert (tmp_path / 'accepted.json').read_bytes() == remote_bytes
+    for role, original in originals.items():
+        assert (tmp_path / f'ordinary-{role}.json').read_bytes() == original
+    assert intake._local_ack_complete(tmp_path, intake.digest(remote_bytes))
+    (tmp_path / 'ordinary-shared.json').unlink()
+    assert not intake._local_ack_complete(tmp_path, intake.digest(remote_bytes))
+    assert not intake._local_ack_complete(tmp_path, 'd' * 64)
+    (tmp_path / 'accepted.json').unlink()
+    remote_bytes = intake.wire(ack | {'ordinary_readbacks': [references[0], references[1] | {'receipt_sha256': 'b' * 64}]})
+    with pytest.raises(ValueError, match='prior_ordinary_evidence_incomplete'):
+        intake.accepted(exchange, 'target', marker, tmp_path, expected, members, readers,
+                        remote_digest=intake.digest(remote_bytes))
+    assert not (tmp_path / 'accepted.json').exists() and not (tmp_path / 'ordinary-shared.json').exists()

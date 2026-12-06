@@ -13,7 +13,7 @@ import subprocess
 import sys
 from types import SimpleNamespace
 
-from tools.historical_replay.approved_calendar_evidence import _records
+from tools.historical_replay.approved_calendar_evidence import OPENLIGADB_ELEVEN_ANCHORS, _http_receipt, _records
 from tools.historical_replay.calendar_ready import validate_package
 from tools.historical_replay.openfootball_calendar_check import instant
 from tools.historical_replay.shared_history_reader import HistoryReader
@@ -31,7 +31,7 @@ LIMIT = 2 * 1024 * 1024
 ORDINARY = {"alpha": "pm-history-read", "shared": "pm-history-public-read"}
 
 # Fixed paths under the previously registered exchange. Input selects a job by digest only.
-DIRECTORY = """import json,os,re,sys
+DIRECTORY = """import hashlib,json,os,re,sys
 root=os.open(sys.argv[1],os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
 def members(folder):
     parent=root
@@ -40,9 +40,15 @@ def members(folder):
             child=os.open(part,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=parent)
             if parent!=root: os.close(parent)
             parent=child
-        return sorted(name[:-5] for name in os.listdir(parent) if re.fullmatch('[a-f0-9]{64}[.]json',name))
+        keys=sorted(name[:-5] for name in os.listdir(parent) if re.fullmatch('[a-f0-9]{64}[.]json',name))
+        if folder=='ready': return keys
+        result={}
+        for k in keys:
+            with os.fdopen(os.open(k+'.json',os.O_RDONLY|os.O_NOFOLLOW,dir_fd=parent),'rb') as f: raw=f.read(32769)
+            result[k]=hashlib.sha256(raw).hexdigest() if len(raw)<=32768 else None
+        return result
     except FileNotFoundError:
-        return []
+        return [] if folder=='ready' else {}
     finally:
         if parent!=root: os.close(parent)
 print(json.dumps({'ready':members('ready'),'acks':members('acks')}))
@@ -157,6 +163,23 @@ def route_events(reader, row, route):
         for event in load(raw)["events"]:
             if event.get("source_path") == route:
                 events.append(event)
+    for anchor in OPENLIGADB_ELEVEN_ANCHORS:
+        if (anchor.dataset != row["dataset_id"] or anchor.version != row["version"]
+                or not anchor.http_receipt_path.startswith("receipts/season-") or not anchor.path.endswith("/" + route + ".json")):
+            continue
+        check((anchor.manifest_sha256, anchor.batch_id, instant(anchor.center_published_at)) ==
+              (row["manifest_sha256"], row["batch_id"], instant(row["published_at"])), "legacy_calendar_anchor_mismatch")
+        pair = {m["path"]: m for m in manifest["files"] if m["path"] in (anchor.path, anchor.http_receipt_path)}
+        check(len(pair) == 2 and pair[anchor.path]["sha256"] == anchor.path.split("/")[1]
+              and pair[anchor.http_receipt_path]["sha256"] == Path(anchor.http_receipt_path).stem,
+              "legacy_calendar_evidence_incomplete")
+        raw = reader.read(manifest, list(pair.values()))
+        check(set(raw) == set(pair) and all(digest(raw[p]) == m["sha256"] and len(raw[p]) == m["bytes"] for p, m in pair.items()),
+              "legacy_calendar_evidence_incomplete")
+        proof = _http_receipt(raw[anchor.http_receipt_path], anchor, pair[anchor.path], instant(row["published_at"]))
+        check(isinstance(proof.get("http_event_receipt_id"), str), "legacy_calendar_evidence_incomplete")
+        events.append({"source_path": route, "publisher_receipt_id": proof["http_event_receipt_id"],
+                       "publisher_received_at": proof["http_received_at"]})
     return events
 
 
@@ -224,48 +247,97 @@ def stage(exchange, registration, marker, ready_raw, manifest_raw, members, job)
     return row, catalog, center_manifest
 
 
-def accepted(exchange, target, marker, job, expected, members, readers):
+def _ordinary_proof(role, center, fingerprint, members, verified_at):
+    return wire({"reader": role, "batch_id": center["batch_id"], "manifest_sha256": fingerprint,
+                 "difference_count": 0, "verified_at_utc": verified_at,
+                 "members": [{"path": p, "sha256": digest(b), "bytes": len(b)} for p, b in members.items()]})
+
+
+def _local_ack_complete(job, remote_digest):
+    ack_path = job / "accepted.json"
+    if not remote_digest or not ack_path.is_file():
+        return False
+    raw = ack_path.read_bytes()
+    if digest(raw) != remote_digest:
+        return False
+    try:
+        local = load(raw)
+    except (ValueError, UnicodeError):
+        return False
+    refs = local.get("ordinary_readbacks") if isinstance(local, dict) else None
+    if not isinstance(refs, list) or len(refs) != len(ORDINARY):
+        return False
+    for role, ref in zip(ORDINARY, refs):
+        path = job / ("ordinary-" + role + ".json")
+        if not isinstance(ref, dict) or not path.is_file() or digest(path.read_bytes()) != ref.get("receipt_sha256"):
+            return False
+    return True
+
+
+def accepted(exchange, target, marker, job, expected, members, readers, *, remote_digest=None):
     key = marker["producer_manifest_sha256"]
     ack_path = job / "accepted.json"
-    if not ack_path.exists():
-        proofs = []
-        for role, reader in readers.items():
-            rows = [r for r in reader.request("list")["entries"] if r["dataset_id"] == marker["dataset_id"]
-                    and r["version"] == marker["version"]]
-            center, = rows
-            fingerprint = digest(wire(expected))
-            check(center["manifest_sha256"] == fingerprint and center["publisher"] == marker["producer"]
-                  and center["audience"] == "shared" and center["file_count"] == marker["member_count"]
-                  and center["byte_count"] == marker["referenced_bytes"], "ordinary_catalog_mismatch")
-            manifest = reader.manifest(center["dataset_id"], center["version"], fingerprint)
-            check(manifest == expected and reader.read(manifest, manifest["files"]) == members, "ordinary_member_mismatch")
-            proof_path = job / ("ordinary-" + role + ".json")
-            if not proof_path.exists():
-                exchange.put_once(proof_path, wire({"reader": role, "batch_id": center["batch_id"],
-                    "manifest_sha256": fingerprint, "difference_count": 0, "verified_at_utc": datetime.now(UTC).isoformat(),
-                    "members": [{"path": p, "sha256": digest(b), "bytes": len(b)} for p, b in members.items()]}))
-            proof_raw = proof_path.read_bytes()
-            record = load(proof_raw)
-            check(record["batch_id"] == center["batch_id"] and record["manifest_sha256"] == fingerprint, "prior_proof_conflict")
-            proofs.append({"verified_at_utc": record["verified_at_utc"], "difference_count": 0, "receipt_sha256": digest(proof_raw)})
-            if len(proofs) == 1:
-                first = center
-            else:
-                check(first == center, "ordinary_readers_disagree")
-        exchange.put_once(ack_path, wire({**{k: center[k] for k in ("batch_id", "manifest_sha256", "published_at", "dataset_id", "version")},
-                         "format": "shared-sports-ack-v1", "status": "accepted", "producer_manifest_sha256": key,
-                         "member_count": marker["member_count"], "total_bytes": marker["referenced_bytes"], "ordinary_readbacks": proofs}))
-    ack = ack_path.read_bytes()
-    check(remote(target, exchange, ACK, key, payload=ack).decode() == digest(ack), "exchange_ack_mismatch")
-    return load(ack)
+    prior_raw = ack_path.read_bytes() if ack_path.exists() else None
+    if remote_digest is not None:
+        observed = exchange.fetch(target, f"acks/v1/{key}.json", limit=32768)
+        check(digest(observed) == remote_digest and prior_raw in (None, observed), "existing_ack_conflict")
+        prior_raw = observed
+    prior = load(prior_raw) if prior_raw is not None else None
+    if prior is not None:
+        check(isinstance(prior, dict) and isinstance(prior.get("ordinary_readbacks"), list)
+              and len(prior["ordinary_readbacks"]) == len(ORDINARY), "prior_ordinary_evidence_incomplete")
+    fingerprint = digest(wire(expected))
+    proofs = []
+    proof_files = {}
+    first = None
+    for ix, role in enumerate(ORDINARY):
+        reader = readers[role]
+        rows = [r for r in reader.request("list")["entries"] if r["dataset_id"] == marker["dataset_id"]
+                and r["version"] == marker["version"]]
+        check(len(rows) == 1, "ordinary_catalog_mismatch")
+        center, = rows
+        check(center["manifest_sha256"] == fingerprint and center["publisher"] == marker["producer"]
+              and center["audience"] == "shared" and center["file_count"] == marker["member_count"]
+              and center["byte_count"] == marker["referenced_bytes"], "ordinary_catalog_mismatch")
+        manifest = reader.manifest(center["dataset_id"], center["version"], fingerprint)
+        check(manifest == expected and reader.read(manifest, manifest["files"]) == members, "ordinary_member_mismatch")
+        check(first is None or first == center, "ordinary_readers_disagree")
+        first = center
+        path = job / ("ordinary-" + role + ".json")
+        saved = path.read_bytes() if path.is_file() else None
+        historical = prior["ordinary_readbacks"][ix] if prior is not None else None
+        if prior is not None:
+            check(isinstance(historical, dict) and historical.get("difference_count") == 0
+                  and isinstance(historical.get("verified_at_utc"), str), "prior_ordinary_evidence_incomplete")
+            verified = historical["verified_at_utc"]
+        elif saved is not None:
+            verified = load(saved)["verified_at_utc"]
+        else:
+            verified = datetime.now(UTC).isoformat()
+        check(instant(center["published_at"]) <= instant(verified) <= datetime.now(UTC), "invalid_ordinary_proof_clock")
+        proof = _ordinary_proof(role, center, fingerprint, members, verified)
+        ref = {"verified_at_utc": verified, "difference_count": 0, "receipt_sha256": digest(proof)}
+        # Recover only the original bytes committed by the producer-side ACK. A new read cannot supply an old clock.
+        check(historical is None or historical == ref, "prior_ordinary_evidence_incomplete")
+        check(saved is None or saved == proof, "prior_proof_conflict")
+        proof_files[path] = proof
+        proofs.append(ref)
+    ack = {**{k: first[k] for k in ("batch_id", "manifest_sha256", "published_at", "dataset_id", "version")},
+           "format": "shared-sports-ack-v1", "status": "accepted", "producer_manifest_sha256": key,
+           "member_count": marker["member_count"], "total_bytes": marker["referenced_bytes"], "ordinary_readbacks": proofs}
+    check(prior is None or ack == prior, "existing_ack_anchor_mismatch")
+    raw = prior_raw if prior_raw is not None else wire(ack)
+    check(remote(target, exchange, ACK, key, payload=raw).decode() == digest(raw), "exchange_ack_mismatch")
+    for path, proof in proof_files.items():
+        exchange.put_once(path, proof)
+    exchange.put_once(ack_path, raw)
+    return ack
 
 
 def receive():
     os.umask(0o077)
     exchange = exchange_tool()
     target = exchange.peer_target()
-    listing = load(remote(target, exchange, DIRECTORY))
-    check(all(SHA.fullmatch(k) for k in listing["ready"] + listing["acks"]), "invalid_exchange_listing")
     readers = {role: HistoryReader(str(Path.home() / ".local/bin" / name)) for role, name in ORDINARY.items()}
     raw_registration = (CONTROL / "calendar-datasets.json").read_bytes()
     check(digest(raw_registration) == REGISTRATION_SHA256, "dataset_registration_changed")
@@ -275,10 +347,13 @@ def receive():
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             return {"state": "publisher_busy"}
+        listing = load(remote(target, exchange, DIRECTORY))
+        check(isinstance(listing["acks"], dict) and all(SHA.fullmatch(k) for k in (*listing["ready"], *listing["acks"])),
+              "invalid_exchange_listing")
         pending = []
         for key in sorted(set(listing["ready"])):
             job = WORK / key
-            if key in listing["acks"] and (job / "accepted.json").is_file():
+            if _local_ack_complete(job, listing["acks"].get(key)):
                 continue
             pending.append(key)
         if not pending:
@@ -304,7 +379,9 @@ def receive():
             with redirect_stdout(io.StringIO()):
                 gateway = bulk_publish.Gateway(transport, 15, streams=1)
                 bulk_publish.publish(gateway, catalog, row, {}, ROOT / "receipts")
-        receipt = accepted(exchange, target, marker, job, manifest, members, readers)
+        remote_digest = listing["acks"].get(key)
+        check(key not in listing["acks"] or remote_digest is not None, "existing_ack_evidence_incomplete")
+        receipt = accepted(exchange, target, marker, job, manifest, members, readers, remote_digest=remote_digest)
         return {"state": "accepted", "league": marker["league"], "batch_id": receipt["batch_id"],
                 "version": receipt["version"], "manifest_sha256": receipt["manifest_sha256"], "member_count": receipt["member_count"]}
 
