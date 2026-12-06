@@ -30,6 +30,11 @@ REASONS = {
     "epl_score_research_only": "比分研究只供查询，现役 xG 模型仍缺输入",
     "team_history_unverified": "训练期内本队有未核实赛果", "conflicting_scores": "来源比分冲突",
     "final_score_missing": "缺常规时间终场比分", "score_source_unverified": "比分来源或发布时钟无法核实",
+    "calendar_source_paused": "赛历来源已暂停", "expired_source_http_receipt": "来源收件已过期",
+    "unmatched_pair": "双方球队未匹配", "unplayed_unverified": "待开赛状态未核实",
+    "reschedule_not_verified": "改期情况未核实", "no_verified_calendar_source": "该联赛暂无合格备选赛历",
+    "missing_current_revision_evidence": "缺当前赛历版本的依据", "current_revision_evidence_expired": "版本核验已过期",
+    "snapshot_not_received": "尚未收到备选赛历", "snapshot_unverified": "备选赛历未通过核验",
 }
 
 
@@ -41,6 +46,23 @@ def label(value):
     return REASONS.get(value, value or "")
 
 
+def calendar_columns(calendar):
+    primary = calendar.get("primary") or {}
+    state = {"active": "采集开启", "paused": "已暂停", "unavailable": "状态未核实"}.get(primary.get("status"), "")
+    if primary.get("http_status") is not None:
+        state = f"{state}（HTTP {primary['http_status']}）"
+    sources = []
+    for name, source in sorted(calendar.get("sources", {}).items()):
+        title = {"openfootball": "OpenFootball", "openligadb": "OpenLigaDB"}.get(name, name)
+        status = {"fresh": "当期合格", "historical": "仅供历史核对", "unchecked": "未核实"}.get(source.get("state"), "未核实")
+        details = [label(reason) for reason in source.get("reasons", ())]
+        received = (source.get("receipt") or {}).get("http_received_at")
+        if received:
+            details.append("来源实收 " + beijing(received))
+        sources.append(f"{title} {status}" + (f"（{'，'.join(details)}）" if details else ""))
+    return [state, beijing(primary.get("since_utc")), "；".join(sources) or label(calendar.get("reason"))]
+
+
 def export(report, stream):
     writer = csv.writer(stream)
     writer.writerow(["核对时间（北京）", "开赛时间（北京）", "运动", "联赛", "主队", "客队", "范围", "预测依据",
@@ -50,7 +72,8 @@ def export(report, stream):
                      "零元重点方向", "平台回执", "比赛编号", "修订", "完赛状态", "主队终场得分", "客队终场得分",
                      "赛果依据", "赛果取证时间（北京）", "赛果补记时间（北京）", "赛果来源缺项", "研究赛果跟踪",
                      "比分研究发布时间（北京）", "比分研究缺哪场赛果", "联赛代码", "重点盘口", "重点含费十进制赔率",
-                     "重点报价（北京）", "重点报价截止（北京）", "重点报价状态"])
+                     "重点报价（北京）", "重点报价截止（北京）", "重点报价状态",
+                     "主赛历状态", "暂停起始（北京）", "备选赛历核验与实收（北京）"])
     for row in report["fixtures"]:
         forecast, decision = row["forecast"], row["decision"]
         probabilities = forecast["probabilities"]
@@ -100,7 +123,8 @@ def export(report, stream):
                                   for g in score.get("missing", [])), row["league"], watch.get("market_label", ""),
                          f"{watch['decimal_odds_with_fee']:.3f}" if "decimal_odds_with_fee" in watch else "",
                          beijing(watch.get("quoted_at")), beijing(watch.get("valid_until")),
-                         {"current": "有效", "expired": "已过期", "unverified": "时刻未核实"}.get(watch.get("quote_state"), "")])
+                         {"current": "有效", "expired": "已过期", "unverified": "时刻未核实"}.get(watch.get("quote_state"), ""),
+                         *calendar_columns(row.get("approved_calendar") or {})])
 
 
 if __name__ == "__main__":

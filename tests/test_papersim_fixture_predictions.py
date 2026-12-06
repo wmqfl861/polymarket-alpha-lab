@@ -283,6 +283,30 @@ def test_prediction_query_and_csv_show_finals_without_changing_the_pregame_recor
         assert csv_rows["unverified"]["完赛状态"] == "尚无可核终场比分" and csv_rows["unverified"]["主队终场得分"] == ""
 
 
+def test_prediction_csv_shows_original_calendar_clocks_separately_from_the_formal_decision():
+    import csv
+    from io import StringIO
+    from tools.sports_paper_handoff.fixture_predictions.export_csv import export
+
+    time = "2026-12-05T12:39:20+00:00"
+    game = {"fixture_id": "football-a", "sport": "football", "revision": 1, "league": "epl", "scope": "reference",
+            "home": "Home", "away": "Away", "kickoff": "2026-12-06T14:00:00+00:00",
+            "forecast": {"basis": "epl_score_research", "probabilities": {"home": .4}},
+            "decision": {"status": "not_recommended", "reason": "epl_score_research_only"}}
+    archived = {"state": "historical", "reasons": ["expired_source_http_receipt"],
+                "receipt": {"http_received_at": "2026-12-05T11:55:37+00:00",
+                            "center_published_at": "2026-12-06T00:00:00+00:00"}}
+    calendar = {"primary": {"status": "paused", "http_status": 401, "since_utc": time},
+                "sources": {"openligadb": archived}}
+    stream = StringIO()
+    export({"as_of": time, "fixtures": [{**game, "approved_calendar": calendar}, game]}, stream)
+    observed, missing = list(csv.DictReader(StringIO(stream.getvalue())))
+    assert observed["正式结论"] == "不推荐" and observed["主胜%"] == "40.00"
+    assert observed["主赛历状态"] == "已暂停（HTTP 401）" and observed["暂停起始（北京）"] == "2026-12-05 20:39:20"
+    assert observed["备选赛历核验与实收（北京）"] == "OpenLigaDB 仅供历史核对（来源收件已过期，来源实收 2026-12-05 19:55:37）"
+    assert not any(missing[key] for key in ("主赛历状态", "暂停起始（北京）", "备选赛历核验与实收（北京）"))
+
+
 def test_published_model_survives_later_scans_in_as_of_and_postgame_reports(db):
     from tests.test_sports_paper_football_prediction_report import START, TIME, attached
 
