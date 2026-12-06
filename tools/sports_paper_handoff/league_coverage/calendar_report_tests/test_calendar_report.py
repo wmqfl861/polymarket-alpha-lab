@@ -109,6 +109,65 @@ def test_independent_calendar_current_while_primary_paused_and_team_inputs_missi
     assert extra[1]["model_inputs"]["state"] == "archived_team_model" and extra[1]["snapshot_sha256"] == docs['historical']['sha256']
 
 
+def test_verified_domestic_model_counts_as_current_and_never_gets_the_missing_model_warning(monkeypatch):
+    game = entry("verified")
+    game["forecast"] = {"basis": "verified_domestic_team_model", "probabilities": {"home": .51, "away": .49},
+                        "model_version": "verified-domestic-xg", "lineage": {"sha256": "a" * 64}}
+    game["sha256"] = fixture_predictions._digest({k: v for k, v in game.items() if k != "sha256"})
+    output, db = display(monkeypatch, [game], {"verified": document(game)}, OBSERVED)
+    extra = output["fixtures"][0]["approved_calendar"]
+    assert db.batches == 1 and not db.season_reads
+    assert extra["state"] == "fresh" and extra["primary"]["status"] == "paused"
+    assert extra["model_inputs"] == {"state": "current_team_model", "basis": "verified_domestic_team_model"}
+    assert "assessment" not in extra
+
+
+def test_epl_score_only_report_explicitly_keeps_zero_amount_and_missing_current_model(monkeypatch):
+    game = entry("score-only")
+    score = {"status": "score_only_research", "amount_cny": 0, "eligible_for_recommendation": False,
+             "sha256": "b" * 64, "probabilities": {"home": .45, "draw": .30, "away": .25}}
+    game["forecast"] = {"basis": "epl_score_research", "probabilities": score["probabilities"],
+                        "model_version": "epl-opponent-adjusted-scores-v1", "report_only": True,
+                        "team_model_reason": "current_xg_inputs_missing", "score_reference": score}
+    game["sha256"] = fixture_predictions._digest({k: v for k, v in game.items() if k != "sha256"})
+    output, _ = display(monkeypatch, [game], {"score-only": document(game)}, OBSERVED)
+    row = output["fixtures"][0]
+    extra = row["approved_calendar"]
+    assert row["forecast"]["score_reference"]["amount_cny"] == 0
+    assert row["forecast"]["score_reference"]["eligible_for_recommendation"] is False
+    assert extra["model_inputs"] == {"state": "score_only_research", "basis": "epl_score_research",
+                                     "amount_cny": 0, "current_team_model": "unavailable", "report_only": True}
+    assert extra["assessment"] == "verified_calendar_model_inputs_missing"
+
+
+def test_verified_domestic_model_uses_the_field_pinned_calendar_reader(monkeypatch, tmp_path):
+    daily._approved_calendar_module.cache_clear()
+    monkeypatch.setattr(Path, "home", classmethod(lambda cls: tmp_path))
+    try:
+        fallback = daily._approved_calendar_module()
+        assert fallback is not None
+        raw = Path(fallback.__file__).read_bytes()
+        from hashlib import sha256
+        fingerprint = sha256(raw).hexdigest()
+        field = tmp_path / ".local/share/polymarket-alpha-lab/calendar-evidence" / fingerprint / "calendar_snapshot.py"
+        field.parent.mkdir(parents=True)
+        field.write_bytes(raw)
+        daily._approved_calendar_module.cache_clear()
+        assert Path(daily._approved_calendar_module().__file__) == field
+
+        game = entry("field-verified")
+        game["forecast"] = {"basis": "verified_domestic_team_model", "probabilities": {"home": .51, "away": .49},
+                            "model_version": "verified-domestic-xg", "lineage": {"sha256": "a" * 64}}
+        game["sha256"] = fixture_predictions._digest({k: v for k, v in game.items() if k != "sha256"})
+        report, _ = display(monkeypatch, [game], {"field-verified": document(game)}, OBSERVED)
+        extra = report["fixtures"][0]["approved_calendar"]
+        assert extra["model_inputs"] == {"state": "current_team_model", "basis": "verified_domestic_team_model"}
+        assert "assessment" not in extra
+        assert Path(daily._approved_calendar_module().__file__) == field
+    finally:
+        daily._approved_calendar_module.cache_clear()
+
+
 def test_report_reads_bundesliga_only_with_the_registered_competition_and_valid_original_http_clocks(monkeypatch):
     game = dict(entry("german"), league="bun")
     doc = document(game)

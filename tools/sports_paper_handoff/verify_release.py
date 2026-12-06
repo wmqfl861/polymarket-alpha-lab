@@ -36,6 +36,7 @@ STUDY_READER = SPORTS / "football_focus.py"
 COLLEGE_PATCH = HERE / "league_coverage/ncaa-identity.patch"
 COLLEGE_CONTRACT_PATCH = HERE / "league_coverage/ncaa-contract-coverage.patch"
 CALENDAR_REPORT_PATCH = HERE / "league_coverage/approved-calendar-report.patch"
+CALENDAR_MODEL_REPORT_PATCH = HERE / "league_coverage/calendar-report-verified-domestic.patch"
 CALENDAR_FOCUS_PATCH = HERE / "league_coverage/approved-calendar-focus.patch"
 REPORT_CLOCK_PATCH = HERE / "league_coverage/calendar-report-revision-clock.patch"
 FOCUS_CLOCK_PATCH = HERE / "league_coverage/calendar-focus-revision-clock.patch"
@@ -44,7 +45,7 @@ REPORT_COMPETITION_PATCH = HERE / "league_coverage/calendar-report-competitions.
 FOCUS_COMPETITION_PATCH = HERE / "league_coverage/calendar-focus-competitions.patch"
 VERIFIED_MODEL_FOCUS_PATCH = HERE / "league_coverage/verified-model-focus.patch"
 CALENDAR_SNAPSHOT = REPO / "tools/historical_replay/calendar_snapshot.py"
-CALENDAR_READER_SHA = "a66927d834ee64453bf7e2466956294c18cfb48531765b5a76abfeb3d6ff1fd6"
+CALENDAR_READER_SHA = "31da88ebf1401869f1779b5a39c903e8f9e18cefd27d8405c3cf3dd2a016b63f"
 DAILY = SPORTS / "football_daily.py"
 LOCAL_DELIVERY = SPORTS / "local_weixin_delivery.py"
 FORMAL_BOOK_PATCH = HERE / "league_coverage/formal-paired-books.patch"
@@ -60,7 +61,8 @@ PINS = {
             "0bf52ca922bf8370259c6ecd825ecfbf86d9cf80c3b2fa8035caa04050662198",
             "f5bdcc1be47f0c722743d23df7261440c99c4293ceeea5cf718de7746bc1200f",
             "f14a65c1e169452596b57abfefb69c63776a5ea6e95fcac51b9d8e711e3babf8",
-            "e88511329a528a851f6ebfaa9648eed0a74a48051258ad5b1e423361244b8117"),
+            "e88511329a528a851f6ebfaa9648eed0a74a48051258ad5b1e423361244b8117",
+            "126b776abd8933e3f505e51ac3d4cedf571b26da6b97c954dc7cd88076cf39a2"),
     SPORTS / "local_weixin_delivery.py": ("15cc8838990cb7d3324f1f64e061a239b6c37a45d6e109a1b69b567018d5e049",
                                           "f61e1a5b343a71c10c9be17fa611c7409887849acc3f6c7867a82db1bc2b30cb"),
     SPORTS / "basketball_focus.py": ("cac67d9a32291ac6eadef41058fb4d4820fe66bb5f603cdc4b461cbdbe80a3b0",
@@ -141,6 +143,7 @@ def staged_skills(tmp, skills):
     focus_clock = installed[STUDY_READER] in PINS[STUDY_READER][6:]
     report_competitions = installed[DAILY] in PINS[DAILY][5:]
     focus_competitions = installed[STUDY_READER] in PINS[STUDY_READER][7:]
+    report_verified_domestic = installed[DAILY] in PINS[DAILY][6:]
     if calendar_focus and not calendar_report:
         raise ValueError("partial recommendation quality installation: calendar reader missing")
     if focus_clock and not report_clock:
@@ -151,6 +154,7 @@ def staged_skills(tmp, skills):
                         (report_clock, REPORT_CLOCK_PATCH), (focus_clock, FOCUS_CLOCK_PATCH),
                         (installed[DAILY] in PINS[DAILY][4:], REPORT_AGE_PATCH),
                         (report_competitions, REPORT_COMPETITION_PATCH), (focus_competitions, FOCUS_COMPETITION_PATCH),
+                        (report_verified_domestic, CALENDAR_MODEL_REPORT_PATCH),
                         (installed[STUDY_READER] in PINS[STUDY_READER][8:], VERIFIED_MODEL_FOCUS_PATCH))
     versions = {min(PINS[name].index(installed[name]), 3) for name in LEAGUE_FILES}
     if len(versions) != 1:
@@ -259,6 +263,8 @@ def staged_skills(tmp, skills):
         version += "+approved-calendar-focus"
     if report_competitions:
         version += "+calendar-competitions"
+    if report_verified_domestic:
+        version += "+verified-domestic-calendar-report"
     if formal_books_installed:
         version += "+formal-paired-books"
     if wire_focus and not wire_installed[MARKET_ENTRY]:
@@ -469,7 +475,8 @@ def main(argv=None):
                                       for patch in (*LEAGUE_PATCHES, VENUE_PATCH, STUDY_PATCH, COLLEGE_PATCH, COLLEGE_CONTRACT_PATCH,
                                                     FORMAL_BOOK_PATCH, WIRE_PATCH, CALENDAR_REPORT_PATCH, CALENDAR_FOCUS_PATCH,
                                                     REPORT_CLOCK_PATCH, FOCUS_CLOCK_PATCH, REPORT_AGE_PATCH,
-                                                    REPORT_COMPETITION_PATCH, FOCUS_COMPETITION_PATCH, VERIFIED_MODEL_FOCUS_PATCH)}}
+                                                    REPORT_COMPETITION_PATCH, CALENDAR_MODEL_REPORT_PATCH,
+                                                    FOCUS_COMPETITION_PATCH, VERIFIED_MODEL_FOCUS_PATCH)}}
     with TemporaryDirectory(prefix="sports-release-") as directory:
         tmp = Path(directory)
         version, manifest, staged = staged_skills(tmp, skills)

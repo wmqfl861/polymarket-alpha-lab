@@ -237,8 +237,11 @@ def _report_model_inputs(entry, original, seasons, now):
     if basis == "archived_team_model":
         return {"state": "archived_team_model", "basis": basis,
                 "reason": "current_team_model_unavailable", "archive_reason": "verified_at_original_cutoff"}
-    if basis == "attached_team_model" and forecast.get("probabilities"):
+    if basis in {"attached_team_model", "verified_domestic_team_model"} and forecast.get("probabilities"):
         return {"state": "current_team_model", "basis": basis}
+    if basis == "epl_score_research" and forecast.get("probabilities") and forecast.get("report_only") is True:
+        return {"state": "score_only_research", "basis": basis, "amount_cny": 0,
+                "current_team_model": "unavailable", "report_only": True}
     if basis == "archived_european_research_baseline" and forecast.get("probabilities"):
         return {"state": "archived_research_model", "basis": basis, "report_only": True}
     result = {"state": "current_team_model_unavailable", "basis": basis,
