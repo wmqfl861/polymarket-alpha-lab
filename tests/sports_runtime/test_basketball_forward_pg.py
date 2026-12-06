@@ -178,6 +178,33 @@ def _managed_snapshot(connection, registered, league, market, *, phase="forward"
     return (observation["condition_id"], observation["market_id"], kickoff)
 
 
+def test_euro_totals_status_distinguishes_discovery_window_and_contract_from_nba(research_connect, tmp_path, monkeypatch):
+    marker = tmp_path / ".local" / "postgres" / "instance.json"
+    marker.parent.mkdir(parents=True)
+    marker.write_text("{}")
+    monkeypatch.setenv("PAPERSIM_MANAGED_REPO_ROOT", str(tmp_path))
+    with research_connect() as connection:
+        report = forward.status(connection)
+        assert report["state"] == "unregistered"
+        assert report["managed_promotion"]["reason_code"] == "managed_forward_study_unregistered"
+        registered = forward._register(connection)
+        monkeypatch.setattr(store, "db_now", lambda _: registered + timedelta(hours=1))
+        _managed_snapshot(connection, registered, "nba", "501")
+        report = forward.status(connection)
+        assert report["leagues"]["nba"]["forward_windows"] == 1
+        assert report["managed_promotion"]["leagues"] == ["bkbbl", "bkeurocup"]
+        assert report["managed_promotion"]["reason_code"] == "managed_euro_totals_no_market_fixtures"
+        _fixture(connection, "upcoming-bbl", "bkbbl", registered + timedelta(hours=3), registered)
+        report = forward.status(connection)
+        assert report["leagues"]["bkbbl"]["discovered_fixtures"] == 1
+        assert report["managed_promotion"]["reason_code"] == "managed_euro_totals_no_forward_windows"
+        _managed_snapshot(connection, registered, "bkeurocup", "502", settlement_scope="overtime_unverified")
+        report = forward.status(connection)
+        assert report["leagues"]["bkeurocup"]["forward_windows"] == 1
+        assert report["managed_promotion"]["reason_code"] == "managed_euro_totals_forward_binding_unverified"
+        assert report["managed_promotion"]["active_scopes"] == []
+
+
 def test_native_gate_receipt_and_pause_are_required_for_exact_scope(research_connect, tmp_path, monkeypatch):
     from psycopg.rows import tuple_row
 

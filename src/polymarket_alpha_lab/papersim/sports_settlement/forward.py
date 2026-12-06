@@ -312,10 +312,10 @@ def _managed_promotion(connection, now):
     if not (root / ".local" / "postgres" / "instance.json").is_file():
         return {}, "managed_papersim_database_unavailable"
     if not _exists(connection):
-        return {}, "managed_scope_contract_bindings_unavailable"
+        return {}, "managed_forward_study_unregistered"
     bindings, registered = _managed_contracts(connection, now)
     if not bindings:
-        return {}, "managed_scope_contract_bindings_unavailable"
+        return {}, "managed_euro_totals_forward_binding_unverified"
     PostgresError = store_psycopg.driver_error_type()
     try:
         with store_psycopg.connect_managed(root) as native:
@@ -355,17 +355,31 @@ def status(connection):
     """Report research coverage and verified native OD-G scope decisions independently."""
     from ..football_admission.policy import _scope_document
 
-    counts = {league: {"forward_windows": 0, "closing_windows": 0, "paired_quotes": 0, "terminal_results": 0}
+    now = store.db_now(connection)
+    counts = {league: {"discovered_fixtures": 0, "forward_windows": 0, "closing_windows": 0,
+                       "paired_quotes": 0, "terminal_results": 0}
               for league in LEAGUE_SCOPES}
-    decisions, reason = _managed_promotion(connection, store.db_now(connection))
+    decisions, reason = _managed_promotion(connection, now)
     passed = _passed_scopes(decisions)
+    promotion = {"reason_code": reason, "leagues": list(EURO_TOTALS), "market_kind": "total",
+                 "line": "half_point", "settlement_scope": basketball.EXPLICIT_OT,
+                 "active_scopes": [_scope_document(scope) for scope in sorted(passed)],
+                 "assessments": [_scope_document(scope) | decision for scope, decision in sorted(decisions.items())]}
     report = {"study": STUDY, "leagues": counts, "entry_admission": "specific_scopes" if passed else "research_only",
-              "managed_promotion": {"reason_code": reason, "active_scopes": [_scope_document(scope) for scope in sorted(passed)],
-                                    "assessments": [_scope_document(scope) | decision for scope, decision in sorted(decisions.items())]}}
+              "managed_promotion": promotion}
     if not _exists(connection):
         return report | {"state": "unregistered"}
     rows = connection.execute("""
-        WITH attempts AS (
+        WITH registration AS (
+            SELECT registered_at FROM football_notify.basketball_forward_study
+            WHERE study_key = %(study)s AND registered_at <= %(now)s
+        ), fixtures AS (
+            SELECT f.info->>'league' AS league, count(*) AS discovered_fixtures
+            FROM football_notify.fixture f, registration
+            WHERE f.info->>'sport' = 'basketball' AND f.info->>'league' = ANY(%(leagues)s)
+              AND f.first_seen <= %(now)s AND f.kickoff - interval '30 minutes' >= registration.registered_at
+            GROUP BY f.info->>'league'
+        ), attempts AS (
             SELECT league, count(DISTINCT (fixture_key, fixture_revision)) FILTER (WHERE phase = 'forward') AS forward_windows,
                 count(DISTINCT (fixture_key, fixture_revision)) FILTER (WHERE phase = 'closing') AS closing_windows
             FROM football_notify.basketball_forward_snapshot WHERE study_key = %(study)s GROUP BY league
@@ -380,10 +394,19 @@ def status(connection):
         ), results AS (
             SELECT league, count(*) AS terminal_results FROM football_notify.basketball_forward_result
             WHERE study_key = %(study)s GROUP BY league
-        ) SELECT * FROM attempts LEFT JOIN paired USING (league) LEFT JOIN results USING (league)
-    """, {"study": STUDY, "scope": basketball.EXPLICIT_OT}).fetchall()
+        ) SELECT * FROM registration CROSS JOIN unnest(%(leagues)s::text[]) AS registered(league)
+          LEFT JOIN fixtures USING (league) LEFT JOIN attempts USING (league)
+          LEFT JOIN paired USING (league) LEFT JOIN results USING (league)
+    """, {"study": STUDY, "now": now, "leagues": list(LEAGUE_SCOPES), "scope": basketball.EXPLICIT_OT}).fetchall()
+    if not rows:
+        promotion["reason_code"] = "managed_forward_study_unregistered"
+        return report | {"state": "unregistered"}
     for row in rows:
         counts[row["league"]].update({key: row[key] or 0 for key in counts[row["league"]]})
+    if reason == "managed_euro_totals_forward_binding_unverified" and not any(counts[league]["forward_windows"] for league in EURO_TOTALS):
+        promotion["reason_code"] = ("managed_euro_totals_no_forward_windows"
+                                    if any(counts[league]["discovered_fixtures"] for league in EURO_TOTALS)
+                                    else "managed_euro_totals_no_market_fixtures")
     return report | {"state": "registered"}
 
 
