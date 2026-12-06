@@ -5501,3 +5501,7 @@ GitHub 于 14:58:49 UTC 收到登记 `3dd18a91`。两个联赛共有 183 场、3
 12:39:20 UTC 正式七联赛的原赛历请求再获 HTTP 401，实际发出了 1 个请求。新暂停记录为 `361348a7ecb5275cefa699a60fb7b27f55a4c3e9c7f9d6409e1e1c76d1df409c`。球队全场 xG 的获取与既有比分研究的可用性分别核实。[英超比分研究的本轮事前登记](docs/paper-sim/research/recommendation-league-coverage-20261205/epl-score-reference-protocol.md)
 
 12 月 5 日 13:14 UTC 登记机主原话「批准按报告 a6ed19e2 启用」。批准对象是 861 英超 B1 登记报告 `a6ed19e255fbeb5ca3dfec85e9def5be0d3deddb7eea4b5737f7621c3279146c` 对应的候选 `8b911acb99075a14706d0144617be48e750a18c2`。两版对照 2021/22 至 2025/26 共 1,900 场，训练输入和已登记预测均逐项一致。批准范围为既有英超 results 任务在自然发起当年轮次正文请求时留存原件和收件时刻。决定单 SHA-256 为 `d080056671ec55d8a370dfb7e32054cdc8a098e3ba50a0b32b496b1ed3bd394f`。
+
+### 95.14 英超缺 xG 场次的持续研究概率
+
+2026-12-06 00:39 UTC 登记机主原话「授权登记并持续提供研究概率」。这是本项目登记时刻；会话回传未附答复的准确发送时刻。英超现役 xG 不足时，在赛前独立提供比分公式的胜平负和大小 2.5 研究概率，金额 0 元。以本登记实际进入 GitHub main 的时刻为计算起点。[适用场次、截止时间、复用和修订规则](docs/paper-sim/research/epl-score-reference-20261206/protocol.md)
