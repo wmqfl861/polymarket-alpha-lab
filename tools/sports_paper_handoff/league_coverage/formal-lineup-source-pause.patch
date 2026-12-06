@@ -1,0 +1,105 @@
+--- a/scripts/football_feed.py
++++ b/scripts/football_feed.py
+@@ -616,6 +616,60 @@
+     return summary | {"sha256": document_digest(summary)}
+
+
++def _lineup_source_block(connection):
++    try:
++        from polymarket_alpha_lab.papersim.euro_soccer_store import source_status
++        from polymarket_alpha_lab.papersim.football_scan.database import CalendarEvents
++        from polymarket_alpha_lab.papersim.football_scan.calendar_access import CalendarAccess
++        from polymarket_alpha_lab.papersim.source_pauses import CacheEvents, EVIDENCE_PAUSE
++
++        if CalendarAccess(CalendarEvents(connection)).pause is not None:
++            return "lineup_source_paused"
++        if source_status(CacheEvents(connection), EVIDENCE_PAUSE)["state"] != "active":
++            return "lineup_source_paused"
++    except Exception:
++        return "source_state_unavailable"
++    return None
++
++
++def _guarded_fotmob_details(fixture, match_id, clock, deadline):
++    try:
++        import football_store
++        from polymarket_alpha_lab.papersim.football_evidence.clubs import _season
++        from polymarket_alpha_lab.papersim.football_scan.database import CalendarEvents, lock_scan
++        from polymarket_alpha_lab.papersim.football_scan.calendar_access import CalendarAccess
++
++        with football_store.connect() as connection:
++            with connection.transaction():
++                connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
++                blocked = _lineup_source_block(connection)
++                if blocked:
++                    return blocked, None
++            # The scanner holds this same session lock when reading or releasing a refusal.
++            while time.monotonic() < deadline:
++                if lock_scan(connection):
++                    break
++                time.sleep(min(0.1, max(0, deadline - time.monotonic())))
++            else:
++                return "source_state_unavailable", None
++            blocked = _lineup_source_block(connection)
++            if blocked:
++                return blocked, None
++            access = CalendarAccess(CalendarEvents(connection))
++            season = _season(stamp(fixture.get("kickoff")))
++            try:
++                body = fotmob.fetch_match_details(match_id, allow_public_fetch=True, timeout=7,
++                                                  budget=public_budget(deadline, requests=2))
++            except fotmob.FotMobSourceRefusal as error:
++                access.record_refusal(fixture["league"], season, clock(), error)
++                return "lineup_source_paused", None
++            except Exception:
++                return "fotmob_unavailable", None
++            return "verified", body
++    except Exception:
++        return "source_state_unavailable", None
++
++
+ def _fotmob_evidence(fixture, clock, deadline):
+     from football_model import _prematch_identity, details_url
+
+@@ -623,11 +677,9 @@
+     expected = (match_id, fixture.get("fotmob_league_id"), fixture.get("fotmob_home_id"), fixture.get("fotmob_away_id"))
+     if not all(expected):
+         return "independent_fixture_missing", None, None
+-    try:
+-        payload = fotmob.fetch_match_details(match_id, allow_public_fetch=True, timeout=7,
+-                                             budget=public_budget(deadline, requests=2))
+-    except Exception:
+-        return "fotmob_unavailable", None, None
++    state, payload = _guarded_fotmob_details(fixture, match_id, clock, deadline)
++    if state != "verified":
++        return state, None, None
+     fetched = clock()
+     general, status, identity = _prematch_identity(payload)
+     actual = stamp(status.get("utcTime"))
+@@ -1177,6 +1229,8 @@
+
+ _WATCH_REASONS = {
+     "unsupported_league": "该联赛未纳入可用模型", "model_unavailable": "两队xG或上季数据未通过复核",
++    "lineup_source_paused": "FotMob 首发来源已暂停，等机主决定是否恢复",
++    "source_state_unavailable": "无法核实首发来源状态，尚未读取首发",
+     "independent_fixture_missing": "独立赛程当前未匹配", "fotmob_unavailable": "独立赛程或首发数据暂不可用",
+     "independent_fixture_changed": "独立赛程的队伍或时间未通过核对", "news_baseline_missing": "缺少可比的早期首发证据",
+     "lineups_unconfirmed": "最新首发尚未确认", "news_changed": "首发或伤停较早期预期有变化，影响待核",
+--- a/scripts/football_daily.py
++++ b/scripts/football_daily.py
+@@ -857,6 +857,7 @@
+
+ EVIDENCE_GAPS = {
+     "review_unavailable", "invalid_paper_evidence", "collection_unavailable", "assessment_unavailable",
++    "lineup_source_paused", "source_state_unavailable",
+     "legacy_evidence_incomplete", "books_unavailable", "markets_unavailable", "unsupported_league",
+     "model_unavailable", "independent_fixture_missing", "fotmob_unavailable", "independent_fixture_changed",
+     "news_baseline_missing", "lineups_unconfirmed", "direct_contract_unverified",
+@@ -869,6 +870,7 @@
+ }
+ PRICE_RECHECKS = {
+     "thresholds_unmet", "news_changed", "signal_expired", "below_top_five", "review_budget_exhausted",
++    "lineup_source_paused", "source_state_unavailable",
+     "nonpositive_conservative_roi",
+     "review_unavailable", "model_unavailable", "independent_fixture_missing", "fotmob_unavailable",
+     "independent_fixture_changed", "news_baseline_missing", "lineups_unconfirmed", "markets_unavailable",

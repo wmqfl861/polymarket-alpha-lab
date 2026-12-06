@@ -1,0 +1,122 @@
+--- a/scripts/football_focus.py
++++ b/scripts/football_focus.py
+@@ -147,7 +147,19 @@
+                 report.update(status="zero_stake_store_unavailable")
+
+
+-def _approved_calendar(row, now):
++def _attach_pitchapi_calendars(rows, now):
++    if not any(row["info"].get("pitchapi_calendar") for row in rows):
++        return
++    try:
++        from polymarket_alpha_lab.papersim.football_scan.pitchapi_focus import attach_calendars
++    except ModuleNotFoundError as error:
++        if error.name != "polymarket_alpha_lab.papersim.football_scan.pitchapi_focus":
++            raise
++        return
++    attach_calendars(rows, now)
++
++
++def _shared_calendar(row, now):
+     payload = row.get("approved_calendar")
+     if not isinstance(payload, dict):
+         return {}, None
+@@ -172,6 +184,17 @@
+                      "valid_until": feed.utc_iso(valid_until)}
+
+
++def _approved_calendar(row, now):
++    sources, shared = _shared_calendar(row, now)
++    proof = row.get("verified_pitchapi_calendar")
++    if proof and now < feed.stamp(proof["valid_until"]):
++        sources["pitchapi"] = {"state": "fresh", "reasons": [], "kickoff": proof["kickoff"],
++                               "sha256": proof["body_sha256"], "receipt_sha256": proof["receipt_sha256"],
++                               "http_received_at": proof["http_received_at"]}
++        return sources, shared or proof
++    return sources, shared
++
++
+ def _verified_projection(connection, row, now, calendar):
+     if not calendar or calendar["source"] != "openligadb" or row["info"]["league"] not in {"bun", "ere"}:
+         return None
+@@ -195,7 +218,7 @@
+     ready, reports, counts = [], [], Counter()
+     eligible_models = {(key[0], key[4]) for key in active}
+     rows = connection.execute(
+-        """SELECT f.id,f.revision,f.kickoff,f.fixture_state,f.info,f.last_seen,f.missing_scans,
++        """SELECT f.id,f.revision,f.kickoff,f.fixture_state,f.info,f.first_seen,f.last_seen,f.missing_scans,
+                   a.source_id AS registered_source_id, p.payload AS published, calendar.payload AS approved_calendar,
+                   EXISTS (SELECT 1 FROM football_notify.sports_portfolio_position p
+                           WHERE p.fixture_key=f.id AND p.restart_key=%s) AS entered
+@@ -210,6 +233,7 @@
+         (RESTART_KEY, fixture_predictions.PREFIX, now, end),
+     ).fetchall()
+     registered = feed.MODELED_LEAGUES.keys() | research.COMPETITIONS.keys()
++    _attach_pitchapi_calendars(rows, now)
+     calendar = CalendarAccess(CalendarEvents(connection)).status() if any(
+         row["info"].get("league") in feed.MODELED_LEAGUES for row in rows) else {}
+     research_rows = []
+@@ -476,11 +500,13 @@
+
+ def _read_current(connection, entries):
+     rows = connection.execute(
+-        """SELECT f.id,f.revision,f.kickoff,f.fixture_state,f.last_seen,f.missing_scans,f.info,calendar.payload AS approved_calendar,
++        """SELECT f.id,f.revision,f.kickoff,f.fixture_state,f.first_seen,f.last_seen,f.missing_scans,f.info,
++                  a.source_id AS registered_source_id,calendar.payload AS approved_calendar,
+                   EXISTS (SELECT 1 FROM football_notify.sports_portfolio_position p
+                           WHERE p.fixture_key=f.id AND p.restart_key=%s) AS entered
+            FROM football_notify.fixture f LEFT JOIN football_notify.source_cache calendar
+              ON calendar.cache_key='sports/approved-calendar/v1/fixture/' || f.id || '/' || f.revision::text
++           LEFT JOIN football_notify.fixture_alias a ON a.source_id=f.info->>'id' AND a.fixture_key=f.id
+            WHERE f.id=ANY(%s)""",
+         (RESTART_KEY, sorted({entry["fixture_key"] for entry in entries})),
+     ).fetchall()
+@@ -493,6 +519,7 @@
+     latest = _read_current(connection, entries)
+     active = admission.active_scopes(connection)
+     checked = clock()
++    _attach_pitchapi_calendars(latest.values(), checked)
+     chosen, seen = [], set()
+     models = {}
+     ranked = []
+@@ -633,6 +660,7 @@
+     books = preference.read_paired_books(markets, clock, deadline, feed._BATCH_SIZE, diagnostics=book_diagnostics)
+     checked = clock()
+     potential = {}
++    lineup_block = feed._lineup_source_block(connection) if ready else None
+     for fixture in ready:
+         eligible = market_tasks.get(fixture.key, ())
+         if not eligible:
+@@ -652,7 +680,16 @@
+         paired_count = sum(pair is not None for pair in pairs.values())
+         fixture.report.update(paired_books=paired_count, missing_book_pairs=len(pairs) - paired_count,
+                               listing_screen_passes=len(shortlisted), gate_rejections=dict(failure_counts))
+-        if shortlisted:
++        if lineup_block and paired_count and fixture.report.get("qualified_calendar", {}).get("source") == "pitchapi":
++            fixture.report.update(status="price_only", personnel_status=lineup_block, price_observations=[
++                {"market_id": market.id, "market_kind": market.kind, "line": market.line, "side": option.side,
++                 "outcome": option.outcome, "best_ask": paper_pricing.best_ask(pair[option.token_id]["asks"]),
++                 "observed_at": feed.utc_iso(pair[option.token_id]["observed_at"]),
++                 "book_sha256": pair[option.token_id]["sha256"]}
++                for market in {m.id: m for m, _ in eligible}.values() if (pair := pairs[market.id])
++                for option in market.options
++            ])
++        elif shortlisted:
+             potential[fixture.key] = shortlisted
+         elif not any(pairs.values()):
+             fixture.report["status"] = "http_budget_exhausted" if time.monotonic() >= deadline else "paired_book_unavailable"
+@@ -664,9 +701,11 @@
+     if domestic:
+         source_paused = CalendarAccess(CalendarEvents(connection)).status().get("status") == "paused"
+         for fixture in domestic:
+-            if source_paused or fixture.report.get("calendar_source", {}).get("status") == "paused":
+-                fixture.report["status"] = "lineup_source_paused"
+-                fixture.report["research_observation"]["status"] = "price_screen_passed_lineup_source_paused"
++            blocked = ("lineup_source_paused" if source_paused or fixture.report.get("calendar_source", {}).get("status") == "paused"
++                       else lineup_block)
++            if blocked:
++                fixture.report["status"] = blocked
++                fixture.report["research_observation"]["status"] = "price_screen_passed_" + blocked
+                 potential.pop(fixture.key)
+     entries = []
+     with ThreadPoolExecutor(max_workers=WORKERS) as pool:

@@ -1,10 +1,11 @@
 """Football scan and queue from the registered football_daily source."""
 from __future__ import annotations
 
+from collections import Counter
 from . import database as store
 from .calendar_access import CalendarAccess
 from ..sports_paper_portfolio_store import jsonb as Jsonb
-from .public_data import CONFIRMED_BASELINE, CONFIRMED_OPENED_AT, INITIAL_CONFIRMED_LINEUP
+from .public_data import CONFIRMED_BASELINE, CONFIRMED_OPENED_AT, INITIAL_CONFIRMED_LINEUP, MODELED_LEAGUES
 from datetime import UTC, datetime, timedelta
 import json
 import re
@@ -125,14 +126,59 @@ def limited_stats(value, depth=0):
     return text_line(value, 96) if isinstance(value, str) else None
 
 
-def scan_summary(stats, fixtures, rejected):
+def scan_summary(stats, fixtures, rejected, *, modeled_leagues=MODELED_LEAGUES, model_keys=("model",)):
+    acquisition_partial = stats.get("partial") is not False or rejected != 0
+    scheduled_model_fixtures = [
+        item for item, _ in fixtures
+        if item.get("league") in modeled_leagues and item.get("state", "scheduled") == "scheduled"
+    ]
+
+    def has_model(item):
+        return any(isinstance(item.get(key), dict) and bool(item[key]) for key in model_keys)
+
+    modeled_fixtures = sum(has_model(item) for item in scheduled_model_fixtures)
+    required_fixtures = len(scheduled_model_fixtures)
+    missing_fixtures = required_fixtures - modeled_fixtures
+    model_partial = stats.get("model_partial") is True
+    if required_fixtures == 0:
+        model_state = "partial" if model_partial else "not_applicable"
+    elif modeled_fixtures == 0:
+        model_state = "blocked"
+    elif model_partial or missing_fixtures:
+        model_state = "partial"
+    else:
+        model_state = "complete"
+
+    if acquisition_partial:
+        state = "partial"
+    elif model_state == "blocked":
+        state = "blocked"
+    elif model_state == "partial":
+        state = "degraded"
+    else:
+        state = "complete"
+
     return {
-        "partial": stats.get("partial") is not False or rejected != 0,
-        "model_partial": stats.get("model_partial"),
+        "state": state,
+        "partial": acquisition_partial,
+        "acquisition_state": "partial" if acquisition_partial else "complete",
+        "model_partial": model_partial or missing_fixtures > 0,
+        "model_state": model_state,
+        "model_coverage": {
+            "required": required_fixtures,
+            "modeled": modeled_fixtures,
+            "missing": missing_fixtures,
+            "status": model_state,
+        },
+        "research_xg_modeled": sum(bool(item.get("pitchapi_research_model")) for item in scheduled_model_fixtures),
+        "missing_model_reasons": dict(Counter(
+            text_line(item.get("reason_code") or item.get("model_status") or item.get("reason") or "unknown")
+            for item in scheduled_model_fixtures if not has_model(item)
+        )),
         "calendar_source": limited_stats(stats.get("calendar_source")),
         "fixtures": len(fixtures),
         "leagues": len({item.get("league") for item, _ in fixtures}),
-        "modeled": sum(isinstance(item.get("model"), dict) for item, _ in fixtures),
+        "modeled": sum(has_model(item) for item, _ in fixtures),
         "highlighted": sum(item.get("highlight") is True for item, _ in fixtures),
         "matched": sum(bool(item.get("fixture_id")) for item, _ in fixtures),
         "rejected": rejected + (stats.get("rejected") if type(stats.get("rejected")) is int else 0),
@@ -237,6 +283,12 @@ def replace_fixture(connection, info, kickoff, observed, *, old=None):
     identity = old["id"] if old else info["id"]
     revision = old["revision"] + int(not unchanged) if old else 1
     first_seen = old["first_seen"] if unchanged else observed
+    if data.get("fixture_source") == "pitchapi" and isinstance(data.get("pitchapi_calendar"), dict):
+        data["pitchapi_calendar"] = {**data["pitchapi_calendar"], "fixture_revision": revision}
+    if "pitchapi_lineup_observation" in data or (unchanged and "pitchapi_lineup_observation" in old["info"]):
+        from .pitchapi_lineups import bind_revision
+
+        bind_revision(data, old, revision, observed, unchanged=unchanged)
     saved = connection.execute(
         """
         INSERT INTO fixture (id, revision, kickoff, fixture_state, info, watch, highlight, first_seen, last_seen, legacy_id)
@@ -266,7 +318,7 @@ def replace_fixture(connection, info, kickoff, observed, *, old=None):
     return saved
 
 
-def scan(connection, *, preview=False):
+def scan(connection, *, preview=False, pitchapi_connection=None):
     from .public_data import discover
 
     store.binding(connection)
@@ -277,16 +329,20 @@ def scan(connection, *, preview=False):
     try:
         access = CalendarAccess(store.CalendarEvents(connection), preview=preview)
         items, stats = discover(started, hours=SCAN_HOURS, source_cache=store.source_cache(connection),
-                                calendar_access=access)
+                                calendar_access=access, pitchapi_connection=None if preview else pitchapi_connection)
+        if not preview and pitchapi_connection is None:
+            stats["sources"] = {**(stats.get("sources") or {}), "pitchapi_archive": {
+                "state": "error", "reason": "pitchapi_archive_database_unavailable",
+            }}
         observations, rejected = validated_observations(items, started, end)
         summary = scan_summary(stats, observations, rejected)
     except Exception:
         if not preview:
             store.save_scan_state(connection, started, store.db_now(connection), "failed", {"error": "public_discovery_unavailable"})
         raise store.StoreError("public_discovery_unavailable") from None
-    result = "partial" if summary["partial"] else "complete"
+    result = "complete" if summary["state"] == "complete" else "partial"
     if preview:
-        return {"state": result, **summary}
+        return summary
     with connection.transaction():
         store.lock_queue(connection)
         observed = store.db_now(connection)
@@ -303,4 +359,4 @@ def scan(connection, *, preview=False):
             )
         store.save_source_cache(connection, stats.get("source_cache"))
         store.save_scan_state(connection, started, observed, result, summary)
-    return {"state": result, **summary}
+    return summary

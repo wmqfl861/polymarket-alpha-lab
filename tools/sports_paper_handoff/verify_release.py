@@ -44,6 +44,8 @@ REPORT_AGE_PATCH = HERE / "league_coverage/calendar-report-body-age.patch"
 REPORT_COMPETITION_PATCH = HERE / "league_coverage/calendar-report-competitions.patch"
 FOCUS_COMPETITION_PATCH = HERE / "league_coverage/calendar-focus-competitions.patch"
 VERIFIED_MODEL_FOCUS_PATCH = HERE / "league_coverage/verified-model-focus.patch"
+LINEUP_PAUSE_PATCH = HERE / "league_coverage/formal-lineup-source-pause.patch"
+PITCHAPI_FOCUS_PATCH = HERE / "league_coverage/pitchapi-focus-calendar.patch"
 CALENDAR_SNAPSHOT = REPO / "tools/historical_replay/calendar_snapshot.py"
 CALENDAR_READER_SHA = "31da88ebf1401869f1779b5a39c903e8f9e18cefd27d8405c3cf3dd2a016b63f"
 DAILY = SPORTS / "football_daily.py"
@@ -62,7 +64,8 @@ PINS = {
             "f5bdcc1be47f0c722743d23df7261440c99c4293ceeea5cf718de7746bc1200f",
             "f14a65c1e169452596b57abfefb69c63776a5ea6e95fcac51b9d8e711e3babf8",
             "e88511329a528a851f6ebfaa9648eed0a74a48051258ad5b1e423361244b8117",
-            "126b776abd8933e3f505e51ac3d4cedf571b26da6b97c954dc7cd88076cf39a2"),
+            "126b776abd8933e3f505e51ac3d4cedf571b26da6b97c954dc7cd88076cf39a2",
+            "f1e1cb447c3f9fea0e59ba254efbbbe971fef33ee32e5ed4810a1e0794552080"),
     SPORTS / "local_weixin_delivery.py": ("15cc8838990cb7d3324f1f64e061a239b6c37a45d6e109a1b69b567018d5e049",
                                           "f61e1a5b343a71c10c9be17fa611c7409887849acc3f6c7867a82db1bc2b30cb"),
     SPORTS / "basketball_focus.py": ("cac67d9a32291ac6eadef41058fb4d4820fe66bb5f603cdc4b461cbdbe80a3b0",
@@ -80,7 +83,8 @@ PINS = {
                                   "34543e069e4c68e1580138838d6e470c57328e03ff4db411b9d040cb676c5a7f",
                                   "1cd244b8d1aa432e683838aa9fd4a7016fbedd59132cba7231447596e8608915",
                                   "83e0173e9311e10f72933c123f4a74e16779e257dabe422962a88a44e4dfad1a",
-                                  "b7bebf61a04d53f90affb7e3217ad1cd0e898de503445dc3310bc704a3ff5970"),
+                                  "b7bebf61a04d53f90affb7e3217ad1cd0e898de503445dc3310bc704a3ff5970",
+                                  "a6da45ff66b610f47fdcdc51715fbb7c1fe81aab056e4c14548ab07fd0776dba"),
     SPORTS / "focus_preference.py": ("9398b6dc4d17c410b3b4478b4a3c3adb3d56093e2c87d1a552309cdc608056ef",
                                     "812b8fbfa4a16861196e675f8f1fed5887494fbde9b97d6f5e36ff2ef8ab5856",
                                     "f7c5994b104212eee9c91f97eb8832fdc28d9731a9796eced0e34a2d4abec8db",
@@ -91,7 +95,8 @@ PINS = {
                                 "b29c43b526eb943c448b2faf92d707d6335653760aab9aaf548c44075578491e"),
     FOCUS_COMMON: ("d1e6e71c0218e35dd2a6f6703339c5154d147e27cb49ac920566b2679ef177cb",
                    "8578f6c82b66bf2ab63724005e4360e1468f083929cdb5a1c5640276749bc9ec",
-                   "72bdec92d43c59106a92d273afe16a343c89bdcb5e410445a51343d6bd2f04e1"),
+                   "72bdec92d43c59106a92d273afe16a343c89bdcb5e410445a51343d6bd2f04e1",
+                   "78e3260fa934009a7743686762b4eaec5bda8a90e0c38b10cc4a8b41f7c0fcd7"),
     SPORTS / "football_store.py": ("334a55b6129ade18725a9f5c2a0e2956caa76fd936c0e23a3bdf7a623ec5465e",),
     SPORTS / "weixin_delivery.py": ("8edf943951d480520f840b0cf238fdf7dc5eab346268f96104010a4ea1f7ddb9",),
     SENDER / "send_weixin.py": ("b5844fd5f441aaeb232d86c6275b573524f6e6072568d05086c9456a4682f0ba",),
@@ -133,6 +138,9 @@ def staged_skills(tmp, skills):
     markets_installed = installed[MARKET_ENTRY] in PINS[MARKET_ENTRY][1:]
     formal_books_installed = installed[MARKET_ENTRY] in PINS[MARKET_ENTRY][2:]
     wire_installed = {name: installed[name] == PINS[name][-1] for name in WIRE_FILES}
+    wire_installed[FOCUS_COMMON] = installed[FOCUS_COMMON] in PINS[FOCUS_COMMON][2:]
+    lineup_pause = installed[FOCUS_COMMON] == PINS[FOCUS_COMMON][-1]
+    pitchapi_focus = installed[STUDY_READER] == PINS[STUDY_READER][-1]
     venue_installed = installed[VENUE_READER] in PINS[VENUE_READER][4:]
     college_installed = installed[VENUE_READER] in PINS[VENUE_READER][5:]
     college_contracts_installed = installed[VENUE_READER] == PINS[VENUE_READER][-1]
@@ -146,6 +154,8 @@ def staged_skills(tmp, skills):
     report_verified_domestic = installed[DAILY] in PINS[DAILY][6:]
     if calendar_focus and not calendar_report:
         raise ValueError("partial recommendation quality installation: calendar reader missing")
+    if lineup_pause != (installed[DAILY] == PINS[DAILY][-1]) or (pitchapi_focus and not lineup_pause):
+        raise ValueError("partial recommendation quality installation: formal lineup source guard missing")
     if focus_clock and not report_clock:
         raise ValueError("focus calendar expiry requires the matching report reader")
     if focus_competitions and not report_competitions:
@@ -155,7 +165,8 @@ def staged_skills(tmp, skills):
                         (installed[DAILY] in PINS[DAILY][4:], REPORT_AGE_PATCH),
                         (report_competitions, REPORT_COMPETITION_PATCH), (focus_competitions, FOCUS_COMPETITION_PATCH),
                         (report_verified_domestic, CALENDAR_MODEL_REPORT_PATCH),
-                        (installed[STUDY_READER] in PINS[STUDY_READER][8:], VERIFIED_MODEL_FOCUS_PATCH))
+                        (installed[STUDY_READER] in PINS[STUDY_READER][8:], VERIFIED_MODEL_FOCUS_PATCH),
+                        (lineup_pause, LINEUP_PAUSE_PATCH), (pitchapi_focus, PITCHAPI_FOCUS_PATCH))
     versions = {min(PINS[name].index(installed[name]), 3) for name in LEAGUE_FILES}
     if len(versions) != 1:
         raise ValueError("partial recommendation quality installation")
@@ -165,7 +176,7 @@ def staged_skills(tmp, skills):
     wire_focus = wire_installed[FOCUS_COMMON] and wire_installed[PREFERENCE]
     if (wire_installed[FOCUS_COMMON] != wire_installed[PREFERENCE]
             or (wire_focus and focus_version < 2) or (wire_installed[MARKET_ENTRY] and not wire_focus)
-            or installed[FOCUS_COMMON] != PINS[FOCUS_COMMON][int(focus_version >= 2) + int(wire_focus)]
+            or installed[FOCUS_COMMON] != PINS[FOCUS_COMMON][int(focus_version >= 2) + int(wire_focus) + int(lineup_pause)]
             or installed[PREFERENCE] != PINS[PREFERENCE][min(focus_version, 2) + int(wire_focus)]):
         raise ValueError("partial recommendation quality installation")
     changes = ((margin_installed, PATCH, SPORTS.parent), (receipt_installed, RECEIPT_PATCH, SENDER.parent),
@@ -186,7 +197,8 @@ def staged_skills(tmp, skills):
         if not new_readers:
             for applied, patch in reversed(calendar_changes):
                 if applied:
-                    subprocess.run(["git", "apply", "--no-index", "--reverse", patch], cwd=stage / SPORTS.parent,
+                    flags = ["--recount"] if patch == CALENDAR_MODEL_REPORT_PATCH else []
+                    subprocess.run(["git", "apply", "--no-index", *flags, "--reverse", patch], cwd=stage / SPORTS.parent,
                                    check=True, capture_output=True)
         if college_contracts_installed and label in {"baseline", "formal_7411"}:
             subprocess.run(["git", "apply", "--no-index", "--whitespace=nowarn", "--reverse", COLLEGE_CONTRACT_PATCH],
@@ -217,7 +229,8 @@ def staged_skills(tmp, skills):
                     wire_transition(name, True)
             for applied, patch in calendar_changes:
                 if not applied:
-                    subprocess.run(["git", "apply", "--no-index", patch], cwd=stage / SPORTS.parent,
+                    flags = ["--recount"] if patch == CALENDAR_MODEL_REPORT_PATCH else []
+                    subprocess.run(["git", "apply", "--no-index", *flags, patch], cwd=stage / SPORTS.parent,
                                    check=True, capture_output=True)
         for name, hashes in PINS.items():
             target = hashes[-1] if candidate else hashes[0]
@@ -323,14 +336,17 @@ def candidate_groups(staged, skills, tmp, pg, reference):
             "exit_code": next((group["exit_code"] for group in groups if group["exit_code"]), 0)}
 
 
-SCAN_WRAPPER_TEMPLATE = "e5bb4c320c58a8926c0fdc08fccb41105fb98d9526cc6bb3fdb74c9e65fb1676"
+SCAN_WRAPPER_TEMPLATES = {
+    "e5bb4c320c58a8926c0fdc08fccb41105fb98d9526cc6bb3fdb74c9e65fb1676": "legacy",
+    "7ec204f274b872e23f5e83acee7c72174b9fa8123d3b84e90a7143df600a36ed": "acquisition",
+}
 SCAN_IMPORT_PROBE = """
 from contextlib import nullcontext
 from pathlib import Path
 from unittest.mock import patch
 import runpy
 import sys
-checkout, scripts, wrapper = map(Path, sys.argv[1:])
+checkout, scripts, wrapper = map(Path, sys.argv[1:4])
 sys.path[:0] = [str(checkout / 'src'), str(checkout), str(scripts)]
 from polymarket_alpha_lab.papersim.basketball_scan import __main__, league_feed, service
 import basketball_feed, basketball_focus, focus_preference, football_daily, football_feed, football_focus, sports_focus
@@ -355,10 +371,21 @@ if reader is not None and (Path(football_daily.__file__).resolve().parent != scr
 # Rehearse the actual scheduler wrapper and its two dynamic sport imports without opening any reader or transport.
 database = object()
 run_local = runpy.run_path(str(wrapper))['run_local']
-with patch.object(service, 'scan', return_value={'state': 'complete'}), patch.object(sports_focus, 'publish',
-        return_value={'state': 'preview'}) as publish:
-    assert run_local(database)['owner_focus']['state'] == 'preview'
-    publish.assert_called_once_with(database)
+cases = [('complete', 'complete', True), ('partial', 'partial', True), ('public_update_running', None, False)]
+if sys.argv[4] == 'acquisition':
+    cases.extend([('degraded', 'complete', True), ('blocked', 'complete', True)])
+for overall, acquisition, should_publish in cases:
+    scan_result = {'state': overall}
+    if acquisition:
+        scan_result['acquisition_state'] = acquisition
+    with patch.object(service, 'scan', return_value=scan_result), patch.object(sports_focus, 'publish',
+            return_value={'state': 'preview'}) as publish:
+        result = run_local(database)
+        if should_publish:
+            assert result['owner_focus']['state'] == 'preview'
+            publish.assert_called_once_with(database)
+        else:
+            publish.assert_not_called()
 for name, adapter in (('basketball', basketball_focus), ('football', football_focus)):
     with patch.object(sports_focus.store, 'connect', return_value=nullcontext(database)) as connect, patch.object(
             adapter, 'candidates', return_value=[name]) as candidates:
@@ -396,14 +423,16 @@ def scan_binding(exec_start, working_directory, skills):
     wire = wrapper.read_bytes()
     canonical = wire.replace(repr(revision).encode(), b"'@REVISION@'").replace(
         repr(str(checkout)).encode(), b"'@CHECKOUT@'")
-    if sha256(canonical).hexdigest() != SCAN_WRAPPER_TEMPLATE:
+    focus_trigger = SCAN_WRAPPER_TEMPLATES.get(sha256(canonical).hexdigest())
+    if focus_trigger is None:
         raise ValueError("basketball_scan_wrapper_pin_mismatch")
     git(checkout, "diff", "--quiet", revision, "--", "src", "tools", "docs/paper-sim/research", "docs/paper-sim/design/fx-50")
     if git(checkout, "ls-files", "--others", "--exclude-standard", "--", "src", "tools"):
         raise ValueError("basketball_scan_checkout_has_untracked_sources")
     if digest(scripts / "football_store.py") != PINS[SPORTS / "football_store.py"][0]:
         raise ValueError("basketball_scan_connector_pin_mismatch")
-    subprocess.run([str(interpreter), "-I", "-B", "-c", SCAN_IMPORT_PROBE, str(checkout), str(scripts), str(wrapper)], cwd=checkout,
+    subprocess.run([str(interpreter), "-I", "-B", "-c", SCAN_IMPORT_PROBE, str(checkout), str(scripts), str(wrapper),
+                    focus_trigger], cwd=checkout,
                    env={"PATH": "/usr/bin:/bin", "LC_ALL": "C.UTF-8", "TZ": "UTC", "HOME": str(Path.home())},
                    stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15, check=True)
     tree = git(checkout, "rev-parse", "HEAD:src").decode("ascii")
@@ -476,7 +505,8 @@ def main(argv=None):
                                                     FORMAL_BOOK_PATCH, WIRE_PATCH, CALENDAR_REPORT_PATCH, CALENDAR_FOCUS_PATCH,
                                                     REPORT_CLOCK_PATCH, FOCUS_CLOCK_PATCH, REPORT_AGE_PATCH,
                                                     REPORT_COMPETITION_PATCH, CALENDAR_MODEL_REPORT_PATCH,
-                                                    FOCUS_COMPETITION_PATCH, VERIFIED_MODEL_FOCUS_PATCH)}}
+                                                    FOCUS_COMPETITION_PATCH, VERIFIED_MODEL_FOCUS_PATCH,
+                                                    LINEUP_PAUSE_PATCH, PITCHAPI_FOCUS_PATCH)}}
     with TemporaryDirectory(prefix="sports-release-") as directory:
         tmp = Path(directory)
         version, manifest, staged = staged_skills(tmp, skills)

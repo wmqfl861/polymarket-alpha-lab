@@ -141,7 +141,23 @@ def run(master, name, entry, feed, promotion, original):
             step[0] = i
             report = visit()
             state = snapshot(master, name)
-            assert report["state"] == ("partial" if i == 2 else "complete") and report["fixtures"] == 1
+            last_db_digest = digest(state)
+            acquisition = "partial" if i == 2 else "complete"
+            # The reference recorded market discovery alone. These fixtures require one NBA model and supply none.
+            expected_stages = {
+                "acquisition_state": acquisition, "state": "partial" if i == 2 else "blocked",
+                "model_state": "blocked", "model_partial": True,
+                "model_coverage": {"required": 1, "modeled": 0, "missing": 1, "status": "blocked"},
+                "missing_model_reasons": {"unknown": 1},
+            }
+            saved_scan = next(row["payload"] for row in state["source_cache"] if row["cache_key"] == "basketball/scan")
+            for summary in (report, saved_scan):
+                assert summary["fixtures"] == 1 and summary["modeled"] == 0
+                if original:
+                    assert summary["state"] == acquisition and summary["model_partial"] is False
+                    summary.update(expected_stages)
+                else:
+                    assert {key: summary[key] for key in expected_stages} == expected_stages
             by_id = {row["id"]: row for row in state["fixture"]}
             assert by_id["prior-basketball"]["missing_scans"] == min(i + 1, 2)
             assert by_id["prior-football"]["missing_scans"] == 0
@@ -160,7 +176,7 @@ def run(master, name, entry, feed, promotion, original):
             lock = visit()
             assert (
                 lock == {"state": "public_update_running"}
-                and digest(snapshot(master, name)) == captured[-1]["db_sha256"]
+                and digest(snapshot(master, name)) == last_db_digest
             )
         step[0] = 3
         with pytest.raises(ValueError, match="simulated_discovery_failure"):

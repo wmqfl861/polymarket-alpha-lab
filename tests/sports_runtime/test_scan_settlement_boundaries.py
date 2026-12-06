@@ -88,9 +88,12 @@ def test_scan_forwards_only_current_european_total_permission(connect, monkeypat
             return [fixture], {"sources": {}, "partial": False, "source_cache": {"research_report": report}}
 
         monkeypatch.setattr(league_feed, "discover", discover)
-        assert scan.scan(db)["state"] == "complete"
+        first = scan.scan(db)
+        assert first["acquisition_state"] == "complete" and first["state"] == "blocked"
+        assert first["model_coverage"] == {"required": 1, "modeled": 0, "missing": 1, "status": "blocked"}
         current.clear()
-        assert scan.scan(db)["state"] == "complete"
+        second = scan.scan(db)
+        assert second["acquisition_state"] == "complete" and second["state"] == "blocked"
         assert observed_scopes == [frozenset({scope}), frozenset()]
 
 

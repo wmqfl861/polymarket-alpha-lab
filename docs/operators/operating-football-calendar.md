@@ -18,6 +18,22 @@ python -m polymarket_alpha_lab.papersim.football_scan --resume-calendar "$PAUSE_
 
 ## 其他采集来源的暂停与恢复
 
+### PitchAPI
+
+使用足球扫描服务的受管项目根目录和现行运行绑定执行以下命令。第一条只读本项目 PostgreSQL 的原始回执。出现 401、403、429 或明确的 HTML 拦截页时，所有 PitchAPI 端点共用一次暂停。输出列出 `since_utc`、`category`、`http_status` 和该拒绝回执的 `pause_sha256`。
+
+```sh
+python -m polymarket_alpha_lab.papersim.football_scan --pitchapi-status
+```
+
+机主对当前拒绝作出恢复决定后，将状态中的摘要和本次决定的依据交给同一入口。命令与数据请求共用来源锁，在原档中追加绑定该摘要的决定、数据库 UTC 时刻和依据。相同决定可以安全重试；新拒绝需要新的授权和摘要。返回 `active` 后，原有定时扫描在下一次需要数据时取数。FotMob 有自己的暂停与恢复记录。
+
+```sh
+python -m polymarket_alpha_lab.papersim.football_scan --resume-pitchapi "$PAUSE_SHA256" --basis "$OWNER_DECISION"
+```
+
+### 其他来源
+
 在相应采集任务使用的检出和本地运行绑定中，分别查询 `football-evidence`（足球前向证据的 FotMob 详情）、`espn-finals`（两联赛 ESPN 终场）或 `gamma-reference`（Gamma 市场参考价）。每个来源有独立的拒绝和恢复记录。状态中的 `pause` 保留当时的原因、时刻和状态码。
 
 ```sh

@@ -125,5 +125,6 @@ def test_postgres_latest_invalid_sample_recovers_an_earlier_sealed_forecast_for_
         assert coverage.reconcile(connection, TIP + timedelta(days=2))["state"] == "complete"
         saved = connection.execute("SELECT payload FROM football_notify.source_cache WHERE cache_key=%s", (key,)).fetchone()["payload"]
         assert saved["forecast"]["sample_id"] == valid_samples["fixture-nba"]
-        assert saved["decision"]["status"] == "not_recommended"
+        assert saved["decision"]["status"] == "not_evaluated"
+        assert saved["decision"]["reason"] == "no_recorded_pregame_decision"
         assert coverage.reconcile(connection, TIP + timedelta(days=2))["changed"] == 0

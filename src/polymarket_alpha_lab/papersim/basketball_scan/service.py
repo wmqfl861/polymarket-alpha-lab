@@ -35,18 +35,23 @@ def scan(connection):
         observations, rejected = daily.validated_observations(fixtures, start, end)
         if any(info.get("sport") != "basketball" for info, _ in observations):
             raise ValueError("basketball_fixture_namespace_mismatch")
-        summary = daily.scan_summary(stats, observations, rejected)
-        partial = summary["partial"] or bool(rejected)
+        summary = daily.scan_summary(stats, observations, rejected, modeled_leagues=basketball.RESEARCH_LEAGUES,
+                                     model_keys=("model", "nba_ratings_model"))
+        partial = summary["partial"]
         now = store.db_now(connection)
-        report = {"state": "partial" if partial else "complete", "observed_at": now.isoformat(),
+        # last_complete_at is the existing timestamp for a complete market listing.
+        report = {"state": summary["state"], "acquisition_state": summary["acquisition_state"],
+                  "model_state": summary["model_state"], "model_coverage": summary["model_coverage"],
+                  "missing_model_reasons": summary["missing_model_reasons"],
+                  "observed_at": now.isoformat(),
                   "last_complete_at": cached(connection, LATEST_SCAN).get("last_complete_at") if partial else now.isoformat(),
                   "window_start": start.isoformat(), "window_end": end.isoformat(),
                   "fixtures": len(observations), "leagues": dict(Counter(info["league"] for info, _ in observations)),
-                  "modeled": sum(bool(info.get("model") or info.get("nba_ratings_model")) for info, _ in observations),
+                  "modeled": summary["modeled"],
                   "nba_ratings_modeled": stats.get("nba_ratings_modeled", 0),
                   "matched": sum(bool(info.get("basketball_official")) for info, _ in observations),
                   "model_status": dict(Counter(info.get("model_status", "unknown") for info, _ in observations)),
-                  "model_partial": bool(stats.get("model_partial")),
+                  "model_partial": summary["model_partial"],
                   "rejected": summary["rejected"], "sources": summary["sources"]}
         with connection.transaction():
             store.lock_queue(connection)

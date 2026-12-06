@@ -30,7 +30,8 @@ def entry(key, basis="unavailable"):
         forecast = {"basis": basis, "probabilities": {"home": 0.49}, "models": [{"basis": basis}]}
     record = {"fixture_id": key, "revision": 1, "league": "epl", "sport": "football", "home": "West Ham",
               "away": "Chelsea", "kickoff": KICKOFF.isoformat(), "forecast": forecast,
-              "decision": {"status": "not_recommended", "reason": "independent_fixture_missing"}}
+              "decision": {"status": "insufficient_data", "reason": "independent_fixture_missing",
+                           "stage": "fixture_identity", "coverage": "partial_evidence"}}
     return {**record, "sha256": fixture_predictions._digest(record)}
 
 

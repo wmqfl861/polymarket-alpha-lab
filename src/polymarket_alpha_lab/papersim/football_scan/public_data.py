@@ -199,7 +199,8 @@ def _event_fixtures(events, soccer_ids, now, end, registry):
     return sorted(fixtures.values(), key=lambda item: (item["kickoff"], item["id"])), rejected
 
 
-def discover(now: datetime, hours: int = 72, source_cache: dict | None = None, *, calendar_access=None) -> tuple[list[dict], dict]:
+def discover(now: datetime, hours: int = 72, source_cache: dict | None = None, *, calendar_access=None,
+             pitchapi_connection=None) -> tuple[list[dict], dict]:
     """Discover active Polymarket soccer fixtures and refresh point-in-time model inputs."""
     if now.utcoffset() is None or type(hours) is not int or not 1 <= hours <= 168:
         raise ValueError("discovery requires an aware clock and an hourly horizon from 1 to 168")
@@ -240,7 +241,8 @@ def discover(now: datetime, hours: int = 72, source_cache: dict | None = None, *
 
     if calendar_access is None:
         calendar_access = CalendarAccess()
-    modeled, source_cache = refresh_models(fixtures, clock, source_cache, calendar_access=calendar_access)
+    modeled, source_cache = refresh_models(fixtures, clock, source_cache, calendar_access=calendar_access,
+                                           pitchapi_connection=pitchapi_connection)
     stats = {lane: stats for lane, (_, stats) in lanes.items()}
     stats["registry"] = {"rows": len(registry), "error": registry_error}
     return fixtures, {
@@ -253,5 +255,5 @@ def discover(now: datetime, hours: int = 72, source_cache: dict | None = None, *
         "model_partial": any(item["league"] in MODELED_LEAGUES and item["state"] == "scheduled" and "model" not in item
                              for item in fixtures),
         "pages": sum(item.get("pages", 0) for item in stats.values()), "events": len(events), "rejected": rejected,
-        "sources": stats | {"fotmob": modeled}, "source_cache": source_cache,
+        "sources": stats | {"fotmob": modeled, "pitchapi": modeled.get("pitchapi", {})}, "source_cache": source_cache,
     }

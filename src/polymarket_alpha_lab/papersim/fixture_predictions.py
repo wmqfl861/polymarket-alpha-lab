@@ -5,6 +5,8 @@ from collections import Counter
 from datetime import UTC, datetime, timedelta
 import hashlib
 import json
+from math import isclose, isfinite
+from statistics import median
 
 from .euro_soccer_sources import LEAGUES as EURO_STUDY
 from .football_admission.calendar import COMPETITIONS as ACTIVE_FOOTBALL, MODEL_AGE
@@ -16,6 +18,132 @@ from .sports_paper_portfolio_store import jsonb
 
 PREFIX = "sports/prediction-report/v1/"
 HORIZON = 72
+_FAILURE_REASON_MARKERS = ("paused", "refused", "failure", "error", "invalid")
+_SOURCE_FAILURE_REASONS = frozenset(("calendar_unavailable", "pitchapi_unavailable"))
+_GATE_REJECTIONS = frozenset(("thresholds_unmet", "below_gate"))
+_FOOTBALL_OUTCOMES = ("home", "draw", "away", "over_2_5", "under_2_5")
+_FOOTBALL_GROUPS = (("home", "draw", "away"), ("over_2_5", "under_2_5"))
+_EVALUABLE_MODEL_FORECAST_BASES = frozenset((
+    "team_model", "attached_team_model", "verified_domestic_team_model", "archived_team_model",
+    "retained_pregame_model", "retained_forward_model",
+))
+
+
+def _probabilities_are_complete_and_valid(probabilities, required_keys, sum_groups, *, variants=None):
+    if not isinstance(probabilities, dict) or not all(key in probabilities for key in required_keys):
+        return False
+    for value in probabilities.values():
+        if type(value) not in (int, float) or not 0 <= value <= 1 or not isfinite(value):
+            return False
+    if variants is None:
+        return all(isclose(sum(probabilities[key] for key in group), 1.0, rel_tol=0.0, abs_tol=1e-8)
+                   for group in sum_groups)
+    # Each variant is a probability distribution. The median of each outcome can come from a different variant.
+    if not isinstance(variants, dict):
+        return False
+    for key in required_keys:
+        values = variants.get(key)
+        if not isinstance(values, list) or len(values) != 10 or any(
+            type(value) not in (int, float) or not 0 <= value <= 1 for value in values
+        ) or not isclose(probabilities[key], median(values), rel_tol=0.0, abs_tol=1e-8):
+            return False
+    return all(isclose(sum(values), 1.0, rel_tol=0.0, abs_tol=1e-8)
+               for group in sum_groups for values in zip(*(variants[key] for key in group)))
+
+
+def _has_model_evaluation_evidence(
+    row, forecast, now, evaluated_at, required_keys, sum_groups, *, require_evaluated_at=False,
+):
+    if not isinstance(forecast, dict) or forecast.get("basis") not in _EVALUABLE_MODEL_FORECAST_BASES:
+        return False
+    if forecast.get("original_basis") and forecast["original_basis"] not in _EVALUABLE_MODEL_FORECAST_BASES:
+        return False
+    probabilities = forecast.get("probabilities")
+    if not isinstance(probabilities, dict):
+        return False
+    if not isinstance(row, dict) or not isinstance(row.get("info"), dict):
+        return False
+    kickoff = row.get("kickoff")
+    cutoff = _time(evaluated_at) if evaluated_at is not None else None
+    if require_evaluated_at and cutoff is None:
+        return False
+    cutoff = cutoff or now
+    if not isinstance(kickoff, datetime) or not cutoff or cutoff > now or cutoff >= kickoff:
+        return False
+    models = forecast.get("models")
+    if not isinstance(models, list) or not models:
+        return False
+    college = row["info"].get("sport") == "basketball" and row["info"].get("league") in {"cbb", "cwbb"}
+    for model in models:
+        if (not isinstance(model, dict) or not isinstance(model.get("model_version"), str)
+                or not model["model_version"].strip()):
+            continue
+        if model.get("research_only") is True or "research" in str(model.get("basis", "")):
+            continue
+        observed = _time(model.get("observed_at"))
+        if not observed or observed >= kickoff or observed > cutoff:
+            continue
+        valid_until = model.get("valid_until")
+        expiry = _time(valid_until) if valid_until is not None else None
+        if valid_until is not None and (expiry is None or cutoff >= expiry):
+            continue
+        if (row["info"].get("sport", "football") in {"football", "soccer"}
+                and cutoff - observed > MODEL_AGE):
+            continue
+        model_probabilities = model.get("probabilities")
+        if not _probabilities_are_complete_and_valid(model_probabilities, required_keys, sum_groups,
+                                                      variants=model.get("variant_probabilities")):
+            continue
+        if any(type(probabilities.get(key)) not in (int, float)
+               or not isclose(model_probabilities[key], probabilities[key], rel_tol=0.0, abs_tol=1e-12)
+               for key in required_keys):
+            continue
+        has_source_digest = is_hex(model.get("sha256")) or is_hex(model.get("source_sha256"))
+        has_college_identity = (
+            college and isinstance(model.get("official_id"), str) and bool(model["official_id"].strip())
+            and isinstance(model.get("ratings_through"), str) and bool(model["ratings_through"].strip())
+        )
+        if has_source_digest or has_college_identity:
+            return True
+    return False
+
+
+def _has_evaluable_model_forecast(row, forecast, now, *, evaluated_at=None, require_evaluated_at=False):
+    sport = row.get("info", {}).get("sport", "football") if isinstance(row, dict) else None
+    if sport in {"football", "soccer"}:
+        required_keys, sum_groups = _FOOTBALL_OUTCOMES, _FOOTBALL_GROUPS
+    elif sport == "basketball":
+        required_keys = ("home", "away")
+        sum_groups = (("home", "away"),)
+    else:
+        return False
+    return _has_model_evaluation_evidence(
+        row, forecast, now, evaluated_at, required_keys, sum_groups,
+        require_evaluated_at=require_evaluated_at,
+    )
+
+
+def _failure_reason(reason):
+    code = str(reason or "").strip().lower()
+    return (any(marker in code for marker in _FAILURE_REASON_MARKERS)
+            or code in _SOURCE_FAILURE_REASONS
+            or code in {"http_401", "http_403", "http_429", "source_rate_limited", "fotmob_unavailable",
+                        "collection_unavailable", "assessment_unavailable", "review_unavailable", "upstream_unavailable",
+                        "source_state_unavailable"}
+            or code.startswith(("http_401_", "http_403_", "http_429_", "calendar_source_error_",
+                                "calendar_source_refused_", "source_error_", "source_refused_",
+                                "euro_study_http_rejected", "pitchapi_http_rejected")))
+
+
+def _source_failure(info):
+    failure = info.get("source_failure") if isinstance(info, dict) else None
+    if not isinstance(failure, dict) or failure.get("provider") not in {"fotmob", "pitchapi"}:
+        return None
+    reason = failure.get("reason_code")
+    if reason not in _SOURCE_FAILURE_REASONS:
+        return None
+    return {k: failure[k] for k in ("provider", "reason_code", "category", "http_status", "observed_at")
+            if failure.get(k) is not None}
 
 
 def _iso(at):
@@ -36,18 +164,22 @@ def _digest(document):
     return hashlib.sha256(body.encode()).hexdigest()
 
 
-def _published_pregame(connection, fixtures, now, *, team_only=False):
-    """Read each cutoff assessment or the last published pregame team model."""
-    if not fixtures:
+def _published_pregame(connection, fixtures, now, *, team_only=False, review_cutoffs=None):
+    """Read publications as of the report clock, or formal model evidence as of each review."""
+    for_review = review_cutoffs is not None
+    wanted = {(f["id"], f["revision"]): f for f in fixtures
+              if not for_review or (f["id"], f["revision"]) in review_cutoffs}
+    if not wanted:
         return {}
-    wanted = {f["id"]: f for f in fixtures}
-    suffixes = [f"{f['id']}/{f['revision']}/" for f in fixtures]
+    cutoffs = [review_cutoffs[key] if for_review else now for key in wanted]
     # The original content index stores its first publication. The clock index also covers recurrences.
     rows = connection.execute("""
-        SELECT wanted.id, published.payload
-          FROM unnest(%(ids)s::text[], %(suffixes)s::text[], %(kickoffs)s::timestamptz[]) AS wanted(id,suffix,kickoff)
+        SELECT wanted.id, wanted.revision, published.payload
+          FROM unnest(%(ids)s::text[], %(revisions)s::integer[], %(suffixes)s::text[],
+                      %(kickoffs)s::timestamptz[], %(cutoffs)s::timestamptz[]) AS wanted(id,revision,suffix,kickoff,cutoff)
           CROSS JOIN LATERAL (
-            SELECT jsonb_set(h.payload, '{recorded_at}', to_jsonb(e.at)) AS payload
+            SELECT jsonb_set(h.payload, '{recorded_at}', to_jsonb(e.at)) AS payload,
+                   e.at::timestamptz AS publication_time, e.ordinal, h.cache_key
               FROM (
                 SELECT b.payload->>'sha256' AS digest, b.payload->>'recorded_at' AS at, 0 AS ordinal
                   FROM football_notify.source_cache b
@@ -63,18 +195,34 @@ def _published_pregame(connection, fixtures, now, *, team_only=False):
              WHERE h.payload->>'sha256'=e.digest AND e.digest ~ '^[a-f0-9]{64}$'
                AND (NOT %(team_only)s OR (h.payload#>>'{forecast,basis}' NOT IN ('unavailable','market_reference')
                                           AND h.payload#>'{forecast,probabilities}' <> '{}'::jsonb))
+               AND (NOT %(for_review)s OR h.payload#>>'{forecast,basis}' = ANY(%(formal_bases)s::text[]))
                AND CASE WHEN pg_input_is_valid(e.at,'timestamptz') THEN
-                     e.at::timestamptz <= %(now)s AND e.at::timestamptz < wanted.kickoff ELSE false END
-             ORDER BY e.at::timestamptz DESC, e.ordinal DESC, h.cache_key LIMIT 1
+                     e.at::timestamptz <= wanted.cutoff AND e.at::timestamptz < wanted.kickoff
+                     AND (NOT %(for_review)s OR e.at::timestamptz <> wanted.cutoff) ELSE false END
+             ORDER BY publication_time DESC, e.ordinal DESC, h.cache_key
+             LIMIT CASE WHEN %(for_review)s THEN NULL ELSE 1 END
           ) published
-        """, {"ids": list(wanted), "suffixes": suffixes, "kickoffs": [f["kickoff"] for f in fixtures],
-              "history": PREFIX + "history/", "changes": PREFIX + "publication/", "team_only": team_only, "now": now})
+         ORDER BY wanted.id, wanted.revision, published.publication_time DESC, published.ordinal DESC, published.cache_key
+        """, {"ids": [key for key, _ in wanted], "revisions": [rev for _, rev in wanted],
+              "suffixes": [f"{key}/{rev}/" for key, rev in wanted], "kickoffs": [f["kickoff"] for f in wanted.values()],
+              "cutoffs": cutoffs, "for_review": for_review, "formal_bases": sorted(_EVALUABLE_MODEL_FORECAST_BASES),
+              "history": PREFIX + "history/", "changes": PREFIX + "publication/", "team_only": team_only})
     retained = {}
     for item in rows:
-        key, document = item["id"], item["payload"]
-        fixture = wanted[key]
+        key = (item["id"], item["revision"])
+        document = item["payload"]
+        if for_review and key in retained:
+            continue
         content = {k: v for k, v in document.items() if k not in {"sha256", "recorded_at"}}
-        if _bound(fixture, document) and _time(document.get("recorded_at")) and document["sha256"] == _digest(content):
+        if not (_bound(wanted[key], document) and _time(document.get("recorded_at"))
+                and document["sha256"] == _digest(content)):
+            continue
+        if not for_review:
+            retained[key[0]] = document
+            continue
+        cutoff = review_cutoffs[key]
+        if _has_evaluable_model_forecast(wanted[key], document.get("forecast"), now, evaluated_at=cutoff,
+                                         require_evaluated_at=True):
             retained[key] = document
     return retained
 
@@ -84,11 +232,13 @@ def _forecast_at_cutoff(published, now):
     if not published:
         return _empty("fixture_updated_after_cutoff")
     forecast = published["forecast"]
-    if forecast["basis"] in {"verified_domestic_team_model", "epl_score_research"}:
+    if forecast["basis"] in {"verified_domestic_team_model", "epl_score_research", "pitchapi_research_xg"}:
         tip = _time(published.get("kickoff"))
         observed = _time(forecast.get("observed_at"))
         expiry = _time(forecast.get("valid_until"))
         if not (tip and observed and expiry and observed <= now <= expiry and now < tip):
+            return _empty("published_model_expired")
+        if forecast["basis"] == "pitchapi_research_xg" and now >= expiry:
             return _empty("published_model_expired")
         quote = forecast.get("market_reference")
         if quote and not (_time(quote.get("valid_until")) and now < _time(quote["valid_until"])):
@@ -191,10 +341,19 @@ def _decisions(connection, fixtures, now):
         """
         SELECT DISTINCT ON (j.fixture_key, j.revision) j.fixture_key, j.revision, j.stage,
                evidence->>'reason_code' AS reason, evidence->>'coverage' AS coverage,
-               evidence->>'outcome' AS outcome, (evidence->>'recorded_at')::timestamptz AS reviewed
+               evidence->>'outcome' AS outcome, evidence->'reason_codes' AS reason_codes,
+               evidence->'lineup_review'->>'basis' AS lineup_basis, evidence->'coverage_gap' AS coverage_gap,
+               evidence->'partial_coverage' AS partial_coverage, evidence->'partial_books' AS partial_books,
+               (evidence->>'recorded_at')::timestamptz AS reviewed, assessed.at AS assessed_at,
+               (evidence ? 'assessed_at' AND (assessed.at IS NULL OR assessed.at > (evidence->>'recorded_at')::timestamptz))
+                   AS invalid_assessment_time
           FROM football_notify.job j JOIN football_notify.fixture f
             ON f.id=j.fixture_key AND f.revision=j.revision
           CROSS JOIN LATERAL jsonb_array_elements(j.detail->'pregame_review_history') evidence
+          CROSS JOIN LATERAL (
+              SELECT CASE WHEN pg_input_is_valid(evidence->>'assessed_at', 'timestamptz')
+                          THEN (evidence->>'assessed_at')::timestamptz END AS at
+          ) assessed
          WHERE j.fixture_key=ANY(%(keys)s) AND j.stage IN ('t90','t30')
            AND (evidence->>'recorded_at')::timestamptz <= %(now)s
            AND (evidence->>'recorded_at')::timestamptz < f.kickoff
@@ -293,38 +452,108 @@ def _decision(row, forecast, review, official, now):
                 and now < official["valid_until"] and now < row["kickoff"]
                 else "previously_recommended", "reason": "formal_paper_record",
                 "direction": official["direction"], "model_version": official["model_version"],
-                "issued_at": _iso(official["issued_at"]), "valid_until": _iso(official["valid_until"])}
+                "issued_at": _iso(official["issued_at"]), "valid_until": _iso(official["valid_until"]),
+                "stage": "formal_model_decision", "coverage": "evaluated"}
+    source_failure = _source_failure(row["info"])
     if review:
-        return {"status": "not_recommended", "reason": review["reason"] or review["outcome"],
-                "outcome": review["outcome"], "stage": review["stage"], "coverage": review["coverage"],
-                "reviewed_at": _iso(review["reviewed"])}
+        reason = review["reason"] or review["outcome"]
+        coverage = review["coverage"]
+        outcome = review["outcome"]
+        codes = review.get("reason_codes")
+        blockers = [code for code in codes if isinstance(code, str) and code] if isinstance(codes, list) else []
+        if review.get("lineup_basis") == "lineups_unconfirmed" and "lineups_unconfirmed" not in blockers:
+            blockers.append("lineups_unconfirmed")
+        failed = next((code for code in (reason, outcome, *blockers) if _failure_reason(code)), None)
+        if coverage in {"blocked", "failed", "error"} or failed:
+            status, reason, coverage = "blocked", failed or reason, "blocked"
+        elif review.get("coverage_gap") is True or (blockers and outcome in _GATE_REJECTIONS):
+            status, reason, coverage = "insufficient_data", next(iter(blockers), reason), "source_gap"
+        elif review.get("partial_books") is True or review.get("partial_coverage") is True:
+            status, coverage = "partial_evidence", "partial_evidence"
+        elif review.get("invalid_assessment_time"):
+            status, reason, coverage = "blocked", "invalid_assessment_time", "blocked"
+        elif coverage == "evaluated" and outcome in _GATE_REJECTIONS and reason in _GATE_REJECTIONS:
+            if _has_evaluable_model_forecast(
+                row, forecast, now, evaluated_at=review.get("assessed_at") or review["reviewed"], require_evaluated_at=True,
+            ):
+                status = "not_recommended"
+            else:
+                status = "evaluation_incomplete"
+                reason = "model_forecast_missing"
+        elif coverage == "window_not_evaluated" and reason == outcome == "research_only":
+            status = "research_only"
+        elif coverage == "partial_evidence":
+            status = "partial_evidence"
+        elif coverage in {"source_gap", "missing_inputs"}:
+            status = "insufficient_data"
+        elif coverage == "evaluated":
+            status = "awaiting_evaluation"
+        elif coverage in {"not_evaluated", "not_started", "window_not_evaluated", "not_started_window",
+                          None}:
+            status = "awaiting_evaluation"
+        else:
+            status = "evaluation_incomplete"
+        return {"status": status, "reason": reason, "outcome": outcome, "review_stage": review["stage"],
+                "stage": "formal_model_decision" if status == "not_recommended" else review["stage"],
+                "coverage": coverage, "reviewed_at": _iso(review["reviewed"]),
+                **({"assessed_at": _iso(_time(review["assessed_at"]))} if _time(review.get("assessed_at")) else {}),
+                **({"reported_coverage": review["coverage"]} if coverage != review["coverage"] else {}),
+                **({"reason_codes": blockers} if blockers else {})}
     if row["fixture_state"] in {"cancelled", "postponed", "started"}:
-        reason = row["fixture_state"]
+        return {"status": "fixture_unavailable", "reason": row["fixture_state"],
+                "stage": "fixture_status", "coverage": "not_applicable"}
     elif row["kickoff"] <= now:
-        reason = "no_recorded_pregame_decision"
+        return {"status": "not_evaluated", "reason": "no_recorded_pregame_decision",
+                "stage": "formal_review", "coverage": "not_evaluated"}
     elif _scope(row) == "discovery":
-        reason = "outside_registered_models"
+        return {"status": "outside_model_scope", "reason": "outside_registered_models",
+                "stage": "model_scope", "coverage": "out_of_scope"}
+    elif source_failure and not _has_evaluable_model_forecast(row, forecast, now):
+        return {"status": "blocked", "reason": source_failure["reason_code"], "source_failure": source_failure,
+                "stage": "model_input_source", "coverage": "blocked"}
+    elif forecast["basis"] == "pitchapi_research_xg":
+        return {"status": "research_only", "reason": "pitchapi_xg_research_only",
+                "stage": "research_forecast", "coverage": "research_only"}
     elif forecast["basis"] == "epl_score_research":
-        reason = "epl_score_research_only"
+        reason = forecast.get("team_model_reason") or "epl_score_research_only"
+        status = "blocked" if _failure_reason(reason) else "insufficient_data"
+        coverage = "blocked" if status == "blocked" else "missing_inputs"
+        return {"status": status, "reason": reason,
+                "stage": "current_team_model", "coverage": coverage}
     elif row["info"].get("sport", "football") == "football" and row["info"].get("league") in EURO_STUDY:
-        reason = forecast.get("team_model_reason") if forecast["basis"] == "market_reference" else None
-        if not forecast["probabilities"]:
-            reason = forecast.get("reason_code") or forecast.get("reason")
-        reason = reason or "research_only"
+        if not forecast["probabilities"] or forecast.get("basis") == "market_reference" or forecast.get("expired"):
+            reason = (forecast.get("team_model_reason") or forecast.get("reason_code")
+                      or ("european_study_observation_expired" if forecast.get("expired") else forecast.get("reason"))
+                      or "european_study_observation_unavailable")
+            status = "blocked" if _failure_reason(reason) else "insufficient_data"
+            coverage = "blocked" if status == "blocked" else "missing_inputs"
+            return {"status": status, "reason": reason, "stage": "research_forecast", "coverage": coverage}
+        return {"status": "research_only", "reason": "research_only",
+                "stage": "research_forecast", "coverage": "research_only"}
     elif not forecast["probabilities"]:
         reason = forecast.get("reason_code") or forecast["reason"]
+        status = "blocked" if _failure_reason(reason) else "insufficient_data"
+        coverage = "blocked" if status == "blocked" else "missing_inputs"
+        return {"status": status, "reason": reason, "stage": "team_model", "coverage": coverage}
     elif (row["info"].get("sport", "football") == "football" and not row["info"].get("fixture_id")
           and forecast["basis"] != "verified_domestic_team_model"):
-        reason = "independent_fixture_missing"
+        return {"status": "insufficient_data", "reason": "independent_fixture_missing",
+                "stage": "fixture_identity", "coverage": "partial_evidence"}
     elif forecast["basis"] == "market_reference":
-        reason = "market_reference_only"
+        reason = forecast.get("team_model_reason") or "market_reference_only"
+        status = "blocked" if _failure_reason(reason) else "insufficient_data"
+        coverage = "blocked" if status == "blocked" else "missing_inputs"
+        return {"status": status, "reason": reason,
+                "stage": "team_model", "coverage": coverage}
     elif row["info"].get("league") in {"cbb", "cwbb"} or row["info"].get("model_status") == "research_only":
-        reason = "research_only"
+        return {"status": "research_only", "reason": "research_only",
+                "stage": "research_forecast", "coverage": "research_only"}
     elif row["kickoff"] - now > timedelta(minutes=90):
-        reason = "before_formal_review_window"
+        return {"status": "awaiting_evaluation", "reason": "before_formal_review_window",
+                "stage": "formal_review_window", "coverage": "not_started"}
     else:
-        reason = "no_completed_formal_review"
-    return {"status": "not_recommended", "reason": reason}
+        return {"status": "awaiting_evaluation", "reason": "no_completed_formal_review",
+                "stage": "formal_review", "coverage": "not_evaluated"}
 
 
 def _empty(reason):
@@ -335,6 +564,22 @@ def _published_decision(row, published, forecast, review, position, now):
     if review or position:
         return _decision(row, forecast, review, position, now)
     decision = published["decision"]
+    reviewed = _time(decision.get("reviewed_at"))
+    if decision.get("status") == "not_recommended" and reviewed and reviewed <= now and reviewed < row["kickoff"]:
+        evidence = {**decision, "reason": decision.get("reason"), "outcome": decision.get("outcome"),
+                    "coverage": decision.get("coverage"), "reviewed": reviewed,
+                    "stage": decision.get("review_stage") or decision.get("stage") or "formal_review"}
+        return _decision(row, forecast, evidence, None, now)
+    if decision.get("status") == "not_recommended" and _failure_reason(decision.get("reason")):
+        return {
+            "status": "blocked",
+            "reason": decision["reason"],
+            "outcome": decision.get("outcome"),
+            "stage": decision.get("stage") or "source_acquisition",
+            "coverage": "blocked",
+        }
+    if decision.get("status") == "not_recommended":
+        return _decision(row, forecast, None, None, now)
     reason = decision["reason"]
     if reason == "before_formal_review_window" and row["kickoff"] - now <= timedelta(minutes=90):
         reason = "no_completed_formal_review"
@@ -394,6 +639,33 @@ def _bound(row, document):
             and _time(document.get("kickoff")) == row["kickoff"])
 
 
+def _pitchapi_research_forecast(row, now):
+    info = row["info"]
+    model = info.get("pitchapi_research_model")
+    if not isinstance(model, dict):
+        return None
+    observed, expires = _time(model.get("observed_at")), _time(model.get("valid_until"))
+    calendar, shots = _time(model.get("calendar_observed_at")), _time(model.get("latest_xg_received_at"))
+    if (model.get("basis") != "pitchapi_research_xg"
+            or model.get("model_version") != "football-pitchapi-xg-research-v1"
+            or model.get("research_only") is not True or model.get("report_only") is not True
+            or not info.get("fixture_id") or model.get("fixture_id") != info["fixture_id"]
+            or _time(model.get("kickoff")) != row["kickoff"]
+            or any(not info.get(k) or info[k] != model.get(k) for k in ("league", "home", "away"))
+            or not all((observed, expires, calendar, shots)) or max(calendar, shots) > observed
+            or not observed <= now < expires <= min(row["kickoff"], calendar + MODEL_AGE)
+            or not all(is_hex(model.get(k)) for k in ("calendar_sha256", "calendar_receipt_sha256",
+                                                      "xg_provenance_sha256", "input_sha256", "sha256"))
+            or model.get("variant_probabilities") is None
+            or not _probabilities_are_complete_and_valid(model.get("probabilities"), _FOOTBALL_OUTCOMES,
+                                                          _FOOTBALL_GROUPS, variants=model["variant_probabilities"])
+            or _digest({k: v for k, v in model.items() if k != "sha256"}) != model["sha256"]):
+        return None
+    return {"basis": model["basis"], "probabilities": model["probabilities"], "models": [model],
+            "model_version": model["model_version"], "observed_at": model["observed_at"],
+            "valid_until": model["valid_until"], "report_only": True, "reason": "pitchapi_xg_research_only"}
+
+
 def _forecast(row, now, college, seasons, research_cache=None, study=None, *, connection=None):
     info = row["info"]
     if row["kickoff"] <= now:
@@ -418,12 +690,22 @@ def _forecast(row, now, college, seasons, research_cache=None, study=None, *, co
     else:
         from .football_scan.prediction_report import archived_football_prediction, cached_research_prediction, football_predictions
         forecast = football_predictions(info, as_of=now)
+        if forecast.get("reason_code") == "team_model_missing" and info.get("reason_code") in {
+            "calendar_unavailable", "independent_fixture_unmatched", "team_model_history_incomplete",
+            "team_model_computation_error", "pitchapi_research_model_error", "team_model_registered_xg_missing",
+        }:
+            forecast = {**forecast, "reason_code": info["reason_code"], "reason": info.get("reason") or info["reason_code"]}
         if connection is not None and not forecast["probabilities"] and info.get("league") in {"bun", "ere"}:
             from .approved_domestic_model import read_model
             domestic = read_model(connection, row, now)
             if domestic:
                 return domestic
         current_gap = forecast.get("reason_code") or forecast.get("reason")
+        if not forecast["probabilities"] and (research_model := _pitchapi_research_forecast(row, now)):
+            research_model["team_model_reason"] = current_gap
+            if market := _market(row, now):
+                research_model["market_reference"] = market
+            return research_model
         if not forecast["probabilities"] and (seasons or info.get("research")):
             archive = archived_football_prediction(info, as_of=now, seasons=seasons)
             if archive["probabilities"]:
@@ -463,8 +745,16 @@ def _forecast(row, now, college, seasons, research_cache=None, study=None, *, co
 
 def _summarize(entries):
     reference = [item for item in entries if item["scope"] == "reference"]
+    decisions = Counter(item["decision"]["status"] for item in entries)
+    completed = {"not_recommended", "recommended", "previously_recommended"}
     return {
-        "fixtures": len(entries), "with_decision": sum(bool(item["decision"]["status"]) for item in entries),
+        "fixtures": len(entries), "with_decision": sum(decisions[status] for status in completed),
+        "without_completed_decision": len(entries) - sum(decisions[status] for status in completed),
+        "blocked": decisions["blocked"], "insufficient_data": decisions["insufficient_data"],
+        "partial_evidence": decisions["partial_evidence"], "awaiting_evaluation": decisions["awaiting_evaluation"],
+        "research_only": decisions["research_only"], "outside_model_scope": decisions["outside_model_scope"],
+        "evaluation_incomplete": decisions["evaluation_incomplete"], "not_evaluated": decisions["not_evaluated"],
+        "fixture_unavailable": decisions["fixture_unavailable"],
         "reference": len(reference), "reference_with_probabilities": sum(bool(item["forecast"]["probabilities"])
                                                                        for item in reference),
         "reference_market_only": sum(item["forecast"]["basis"] == "market_reference" for item in reference),
@@ -472,10 +762,47 @@ def _summarize(entries):
         "reference_without_probabilities": sum(not item["forecast"]["probabilities"] for item in reference),
         "with_zero_stake_watch": sum("zero_stake_watch" in item for item in entries),
         "discovery_only": len(entries) - len(reference),
-        "decisions": dict(Counter(item["decision"]["status"] for item in entries)),
+        "decisions": dict(decisions),
+        "decision_stages": dict(Counter(item["decision"].get("stage") or "unspecified" for item in entries)),
+        "decision_coverage": dict(Counter(item["decision"].get("coverage") or "unspecified" for item in entries)),
         "forecast_basis": dict(Counter(item["forecast"]["basis"] for item in entries)),
         "pending_persistence": sum(not item["persisted"] for item in entries),
     }
+
+
+def _report_lineup(row, now):
+    info = row["info"]
+    observed = info.get("pitchapi_lineup_observation")
+    if not isinstance(observed, dict) or observed.get("provider") != "pitchapi":
+        return None
+    if (row["last_seen"] > now or observed.get("fixture_revision") != row["revision"]
+            or observed.get("league") != info.get("league")
+            or observed.get("fixture_key") != info.get("id")
+            or any(not info.get(k) or observed.get(k) != info[k] for k in
+                   ("provider_fixture_id", "provider_home_team_id", "provider_away_team_id"))
+            or _time(observed.get("kickoff")) != row["kickoff"]):
+        return None
+    status = observed.get("status")
+    at = _time(observed.get("available_at") or observed.get("attempted_at"))
+    if not at or at > now or at >= row["kickoff"]:
+        return None
+    if status == "source_error":
+        return {k: observed[k] for k in ("provider", "status", "stage", "reason_code", "attempted_at")
+                if k in observed}
+    received = _time(observed.get("observed_at"))
+    if (status not in {"confirmed", "predicted", "partial", "unpublished", "unconfirmed"}
+            or not received or received > at or not is_hex(observed.get("body_sha256"))
+            or not is_hex(observed.get("receipt_sha256"))):
+        return None
+    facts = {k: observed[k] for k in ("provider", "status", "stage", "observed_at", "available_at",
+                                       "body_sha256", "receipt_sha256", "goalkeepers_verified", "absences_available")
+             if k in observed}
+    for side in ("home", "away"):
+        team = observed.get(side)
+        if not isinstance(team, dict):
+            return None
+        facts[side] = {k: team[k] for k in ("confirmed", "starter_count", "lineup_type") if k in team}
+    return facts
 
 
 def _evaluate(connection, now, hours, past_hours, *, catch_up=False, include_results=False):
@@ -551,6 +878,13 @@ def _evaluate(connection, now, hours, past_hours, *, catch_up=False, include_res
                                   original_basis=assessment["forecast"]["basis"],
                                   source_assessment_sha256=assessment["sha256"], published_at=assessment["recorded_at"])
 
+    review_cutoffs = {
+        key: review.get("assessed_at") or review["reviewed"] for key, review in reviews.items()
+        if key not in positions and review.get("coverage") == "evaluated"
+        and not review.get("invalid_assessment_time")
+        and review.get("outcome") in _GATE_REJECTIONS and review.get("reason") in _GATE_REJECTIONS
+    }
+    review_models = _published_pregame(connection, fixtures, now, review_cutoffs=review_cutoffs)
     result = []
     for row in fixtures:
         info, forecast = row["info"], forecasts[row["id"]]
@@ -558,11 +892,24 @@ def _evaluate(connection, now, hours, past_hours, *, catch_up=False, include_res
         previous = published.get(key[0]) or row["saved"] or {}
         if not (_bound(row, previous) and _time(previous.get("recorded_at")) and _time(previous["recorded_at"]) <= now):
             previous = {}
+        decision_forecast = forecast
+        proof = review_models.get(key)
+        if proof:
+            decision_forecast = proof["forecast"]
+        elif key in review_cutoffs:
+            # A later scan or postgame reconstruction cannot establish what the reviewer had.
+            observed = _time(forecast.get("published_at")) or row["last_seen"]
+            if forecast.get("basis") == "retained_forward_model":
+                observed = _time(forecast.get("observed_at"))
+            if row["id"] in published:
+                observed = _time(published[row["id"]]["recorded_at"])
+            if not observed or observed >= review_cutoffs[key]:
+                decision_forecast = _empty("no_model_published_before_review")
         document = {
             "fixture_id": key[0], "revision": key[1], "sport": info.get("sport", "football"),
             "league": info.get("league"), "home": info.get("home"), "away": info.get("away"),
             "kickoff": _iso(row["kickoff"]), "scope": _scope(row), "forecast": forecast,
-            "decision": _decision(row, forecast, reviews.get(key), positions.get(key), now),
+            "decision": _decision(row, decision_forecast, reviews.get(key), positions.get(key), now),
         }
         if key[0] in study:
             reference = study[key[0]]
@@ -571,9 +918,16 @@ def _evaluate(connection, now, hours, past_hours, *, catch_up=False, include_res
         if key[0] in published and row["kickoff"] > now:
             for field in ("sport", "league", "home", "away", "scope"):
                 document[field] = previous[field]
-            document["decision"] = _published_decision(row, previous, forecast, reviews.get(key), positions.get(key), now)
+            document["decision"] = _published_decision(row, previous, decision_forecast, reviews.get(key), positions.get(key), now)
             if "european_research" in previous:
                 document["european_research"] = previous["european_research"]
+            if "lineup_observation" in previous:
+                document["lineup_observation"] = previous["lineup_observation"]
+        elif lineup := _report_lineup(row, now):
+            document["lineup_observation"] = lineup
+        if proof and document["decision"]["status"] == "not_recommended":
+            document["decision"].update(source_assessment_sha256=proof["sha256"],
+                                        source_assessment_published_at=proof["recorded_at"])
         if key in watches:
             document["zero_stake_watch"] = watches[key]
         if row["kickoff"] <= now and document["scope"] == "reference" and forecast["basis"] in ("unavailable", "market_reference"):
@@ -627,17 +981,21 @@ def _evaluate(connection, now, hours, past_hours, *, catch_up=False, include_res
 
 def report(connection, now, *, hours=24, past_hours=0):
     """Read through to source records so a newly discovered game is visible before the next tick."""
+    from .basketball_scan import official_schedule_report
+
     transaction_status = connection.info.transaction_status
     with connection.transaction():
         if transaction_status.name == "IDLE":
             connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
         entries = _evaluate(connection, now, hours, past_hours, include_results=True)
+        basketball_schedule = official_schedule_report.read(connection, now, hours)
     stats = _summarize(entries)
     watches = [entry["zero_stake_watch"] for entry in entries if "zero_stake_watch" in entry]
     stats["with_current_accepted_zero_stake_watch"] = sum(watch.get("quote_state") == "current"
                                                            and watch["platform_state"] == "accepted" for watch in watches)
     stats["final_result_states"] = dict(Counter(entry["final_result"]["state"] for entry in entries))
-    return {"as_of": _iso(now), "stats": stats, "fixtures": entries}
+    return {"as_of": _iso(now), "stats": stats, "fixtures": entries,
+            "basketball_official_calendar": basketball_schedule}
 
 
 def reconcile(connection, now):

@@ -18,6 +18,17 @@ def fixture(key="g1", *, minutes=45, watch=True):
                      "away": "A", "kickoff": tip.isoformat()}, "saved": None}
 
 
+def model_forecast(row, *, probabilities=None, basis="team_model", model_overrides=None):
+    sport = row["info"].get("sport", "football")
+    if probabilities is None:
+        probabilities = ({"home": .44, "draw": .28, "away": .28, "over_2_5": .53, "under_2_5": .47}
+                         if sport == "football" else {"home": .54, "away": .46})
+    model = {"model_version": "synthetic-model-v1", "observed_at": (NOW - timedelta(minutes=5)).isoformat(),
+             "sha256": "a" * 64, "probabilities": dict(probabilities)}
+    model.update(model_overrides or {})
+    return {"basis": basis, "probabilities": dict(probabilities), "models": [model]}
+
+
 @pytest.mark.parametrize("league", ["por", "scop", "bel1", "nor", "tur"])
 def test_european_forward_studies_have_a_decision_even_without_a_sealed_prediction(league):
     row = fixture(watch=False)
@@ -27,9 +38,21 @@ def test_european_forward_studies_have_a_decision_even_without_a_sealed_predicti
     forecast = coverage._forecast(row, NOW, {}, {}, study={row["id"]: {
         "status": status, "reference_forecast": {"basis": "unavailable", "probabilities": {}, "models": []}}})
     assert forecast["probabilities"] == {} and forecast["report_only"]
-    assert coverage._decision(row, forecast, None, None, NOW) == {"status": "not_recommended", "reason": status}
+    decision = coverage._decision(row, forecast, None, None, NOW)
+    assert decision["status"] == "blocked" and decision["reason"] == status
+    assert decision["stage"] == "research_forecast" and decision["coverage"] == "blocked"
     row["info"]["league"] = "unregistered-competition"
     assert coverage._scope(row) == "discovery"
+
+
+def test_only_market_prices_do_not_fill_a_european_study_model_gap():
+    row = fixture()
+    row["info"]["league"] = "scop"
+    market = {"basis": "market_reference", "probabilities": {"home": .51}, "team_model_reason": "calendar_source_paused"}
+    decision = coverage._decision(row, market, None, None, NOW)
+    assert (decision["status"], decision["stage"], decision["reason"]) == (
+        "blocked", "research_forecast", "calendar_source_paused",
+    )
 
 
 def test_european_report_reads_forward_studies_once_and_keeps_model_research_only(db, monkeypatch):
@@ -59,7 +82,8 @@ def test_european_report_reads_forward_studies_once_and_keeps_model_research_onl
         for game in result["fixtures"]:
             assert game["scope"] == "reference"
             assert game["forecast"]["probabilities"] == {"over_2_5": .51}
-            assert game["decision"] == {"status": "not_recommended", "reason": "research_only"}
+            assert game["decision"]["status"] == "research_only"
+            assert game["decision"]["reason"] == "research_only"
             assert game["european_research"]["research_observation"]["amount_cny"] == 0
 
 
@@ -103,23 +127,303 @@ def test_market_reference_keeps_the_football_archive_failure(league):
     assert quoted["archive_reason"] == missing["archive_reason"]
     if league == "uru1":
         assert quoted["research_archive_reason"] == missing["research_archive_reason"]
-    assert coverage._decision(row, quoted, None, None, NOW)["status"] == "not_recommended"
+    decision = coverage._decision(row, quoted, None, None, NOW)
+    assert decision["status"] == "insufficient_data"
+    assert decision["reason"] == "independent_fixture_missing"
+
+
+@pytest.mark.parametrize("basis", ["epl_score_research", "market_reference"])
+@pytest.mark.parametrize(("reason", "expected_status", "expected_coverage"), [
+    ("calendar_source_paused", "blocked", "blocked"),
+    ("pitchapi_http_rejected", "blocked", "blocked"),
+    ("team_model_missing", "insufficient_data", "missing_inputs"),
+])
+def test_unreviewed_model_fallback_distinguishes_source_failures_from_missing_inputs(
+        basis, reason, expected_status, expected_coverage):
+    row = fixture()
+    row["info"]["fixture_id"] = "12345"
+    probabilities = {"home": 0.5} if basis == "market_reference" else {}
+    forecast = {"basis": basis, "probabilities": probabilities, "models": [], "team_model_reason": reason}
+
+    decision = coverage._decision(row, forecast, None, None, NOW)
+
+    assert decision["status"] == expected_status
+    assert decision["reason"] == reason
+    assert decision["coverage"] == expected_coverage
+    assert decision["status"] != "not_recommended"
+
+
+@pytest.mark.parametrize(("provider", "reason"), [
+    ("fotmob", "calendar_unavailable"),
+    ("pitchapi", "pitchapi_unavailable"),
+])
+def test_recorded_calendar_source_failure_blocks_missing_team_model(provider, reason):
+    row = fixture()
+    row["info"]["fixture_id"] = "12345"
+    row["info"]["source_failure"] = {"provider": provider, "reason_code": reason,
+                                      "category": "http_error", "http_status": 401}
+    forecast = {"basis": "market_reference", "probabilities": {"home": 0.5},
+                "team_model_reason": "team_model_missing"}
+
+    decision = coverage._decision(row, forecast, None, None, NOW)
+
+    assert decision["status"] == "blocked"
+    assert decision["reason"] == reason
+    assert decision["stage"] == "model_input_source"
+    assert decision["coverage"] == "blocked"
+
+
+def test_complete_below_gate_assessment_remains_a_model_decision_with_a_source_failure():
+    row = fixture()
+    row["info"]["source_failure"] = {"provider": "fotmob", "reason_code": "calendar_unavailable"}
+    forecast = model_forecast(row)
+    review = {"reason": "thresholds_unmet", "outcome": "below_gate", "stage": "t30",
+              "coverage": "evaluated", "reviewed": NOW}
+
+    decision = coverage._decision(row, forecast, review, None, NOW)
+
+    assert decision["status"] == "not_recommended"
+    assert decision["coverage"] == "evaluated"
 
 
 def test_recommendation_uses_the_official_assessment_and_cannot_be_inferred_from_a_forecast():
     row = fixture()
-    forecast = {"probabilities": {"home": 0.8}, "basis": "team_model"}
+    forecast = model_forecast(row)
     assert coverage._decision(row, forecast, None, None, NOW)["reason"] == "independent_fixture_missing"
     missing_model = {"probabilities": {}, "basis": "unavailable", "reason": "team_model_inputs_missing"}
     assert coverage._decision(row, missing_model, None, None, NOW)["reason"] == "team_model_inputs_missing"
     checked = {"reason": "thresholds_unmet", "outcome": "below_gate", "stage": "t30",
                "coverage": "evaluated", "reviewed": NOW}
-    assert coverage._decision(row, forecast, checked, None, NOW)["reason"] == "thresholds_unmet"
+    rejected = coverage._decision(row, forecast, checked, None, NOW)
+    assert rejected["status"] == "not_recommended" and rejected["reason"] == "thresholds_unmet"
+    assert rejected["coverage"] == "evaluated" and rejected["stage"] == "formal_model_decision"
+    assert rejected["review_stage"] == "t30"
+    missing_evaluated_model = coverage._decision(
+        row, {"basis": "unavailable", "probabilities": {}}, checked, None, NOW)
+    assert missing_evaluated_model["status"] == "evaluation_incomplete"
+    assert missing_evaluated_model["reason"] == "model_forecast_missing"
+    for coverage_value, outcome, expected in (
+        ("source_gap", "not_evaluated", "insufficient_data"),
+        ("missing_inputs", "below_gate", "insufficient_data"),
+        ("partial_evidence", "not_evaluated", "partial_evidence"),
+        ("window_not_evaluated", "not_evaluated", "awaiting_evaluation"),
+        ("evaluated", "qualified", "awaiting_evaluation"),
+        ("unknown_coverage", "below_gate", "evaluation_incomplete"),
+    ):
+        incomplete = {"reason": "review_incomplete", "outcome": outcome, "stage": "t30",
+                      "coverage": coverage_value, "reviewed": NOW}
+        assert coverage._decision(row, forecast, incomplete, None, NOW)["status"] == expected
+    failed_source = {"reason": "http_429", "outcome": "not_evaluated", "stage": "t30",
+                     "coverage": "source_gap", "reviewed": NOW}
+    assert coverage._decision(row, forecast, failed_source, None, NOW)["status"] == "blocked"
+    rejected_source = {"reason": "euro_study_http_rejected", "outcome": "not_evaluated", "stage": "t30",
+                       "coverage": "evaluated", "reviewed": NOW}
+    assert coverage._decision(row, forecast, rejected_source, None, NOW)["status"] == "blocked"
+    contradictory = {"reason": "http_429", "outcome": "below_gate", "stage": "t30",
+                     "coverage": "evaluated", "reviewed": NOW}
+    assert coverage._decision(row, forecast, contradictory, None, NOW)["status"] == "blocked"
     issued = {"direction": "home", "model_version": "v", "issued_at": NOW,
               "valid_until": NOW + timedelta(minutes=2)}
     assert coverage._decision(row, forecast, checked, issued, NOW)["status"] == "recommended"
     assert coverage._decision(row, forecast, checked, issued, row["kickoff"])["status"] == "previously_recommended"
     assert coverage._decision(dict(row, fixture_state="cancelled"), forecast, checked, issued, NOW)["status"] == "previously_recommended"
+
+
+@pytest.mark.parametrize("invalid_kind", ["missing_key", "non_finite", "out_of_range", "invalid_sum"])
+def test_incomplete_or_invalid_model_probabilities_cannot_be_not_recommended(invalid_kind):
+    row = fixture()
+    probabilities = {"home": .44, "draw": .28, "away": .28, "over_2_5": .53, "under_2_5": .47}
+    if invalid_kind == "missing_key":
+        probabilities.pop("draw")
+    elif invalid_kind == "non_finite":
+        probabilities["home"] = float("nan")
+    elif invalid_kind == "out_of_range":
+        probabilities["away"] = 1.01
+    else:
+        probabilities.update(home=.60, draw=.30, away=.20)
+    forecast = model_forecast(row, probabilities=probabilities)
+    review = {"reason": "thresholds_unmet", "outcome": "below_gate", "stage": "t30",
+              "coverage": "evaluated", "reviewed": NOW}
+
+    decision = coverage._decision(row, forecast, review, None, NOW)
+
+    assert decision["status"] == "evaluation_incomplete"
+    assert decision["reason"] == "model_forecast_missing"
+
+
+@pytest.mark.parametrize("evidence", [
+    "missing_model_report", "missing_source_digest", "model_after_review", "model_probabilities_incomplete",
+])
+def test_below_gate_requires_a_matching_pregame_model_evaluation_report(evidence):
+    row = fixture()
+    forecast = model_forecast(row)
+    model = forecast["models"][0]
+    if evidence == "missing_model_report":
+        forecast["models"] = []
+    elif evidence == "missing_source_digest":
+        model["sha256"] = "not-a-digest"
+    elif evidence == "model_after_review":
+        model["observed_at"] = (NOW + timedelta(seconds=1)).isoformat()
+    else:
+        model["probabilities"].pop("under_2_5")
+    review = {"reason": "thresholds_unmet", "outcome": "below_gate", "stage": "t30",
+              "coverage": "evaluated", "reviewed": NOW}
+
+    decision = coverage._decision(row, forecast, review, None, NOW)
+
+    assert decision["status"] == "evaluation_incomplete"
+    assert decision["reason"] == "model_forecast_missing"
+
+
+def test_basketball_model_report_requires_home_away_probabilities_that_sum_to_one():
+    row = fixture()
+    row["info"].update(sport="basketball", league="nba")
+    forecast = model_forecast(row)
+    review = {"reason": "thresholds_unmet", "outcome": "below_gate", "stage": "t30",
+              "coverage": "evaluated", "reviewed": NOW}
+
+    assert coverage._decision(row, forecast, review, None, NOW)["status"] == "not_recommended"
+
+    bad_forecast = model_forecast(row, probabilities={"home": .61, "away": .46})
+    decision = coverage._decision(row, bad_forecast, review, None, NOW)
+    assert decision["status"] == "evaluation_incomplete"
+    assert decision["reason"] == "model_forecast_missing"
+
+
+def test_legacy_unreviewed_refusal_is_reclassified_as_incomplete():
+    row = fixture()
+    forecast = {"basis": "unavailable", "probabilities": {}, "models": [],
+                "reason": "team_model_inputs_missing", "reason_code": "team_model_inputs_missing"}
+    published = {"decision": {"status": "not_recommended", "reason": "team_model_inputs_missing"}}
+    decision = coverage._published_decision(row, published, forecast, None, None, NOW)
+    assert decision["status"] == "insufficient_data"
+    assert decision["stage"] == "team_model" and decision["coverage"] == "missing_inputs"
+
+
+def test_legacy_below_gate_with_source_failure_is_reclassified():
+    row = fixture()
+    forecast = {"basis": "unavailable", "probabilities": {}, "models": [],
+                "reason": "team_model_missing", "reason_code": "team_model_missing"}
+    published = {"decision": {"status": "not_recommended", "reason": "http_429",
+                               "coverage": "evaluated", "outcome": "below_gate"}}
+    decision = coverage._published_decision(row, published, forecast, None, None, NOW)
+    assert decision["status"] == "blocked"
+    assert decision["reason"] == "http_429" and decision["coverage"] == "blocked"
+    assert decision["status"] != "not_recommended"
+
+
+def test_legacy_below_gate_without_review_clock_is_reclassified():
+    row = fixture()
+    forecast = model_forecast(row)
+    published = {"decision": {"status": "not_recommended", "reason": "thresholds_unmet",
+                               "coverage": "evaluated", "outcome": "below_gate"}}
+
+    decision = coverage._published_decision(row, published, forecast, None, None, NOW)
+
+    assert decision["status"] != "not_recommended"
+
+
+def test_unknown_forecast_basis_cannot_be_used_for_not_recommended():
+    row = fixture()
+    review = {"reason": "thresholds_unmet", "outcome": "below_gate", "stage": "t30",
+              "coverage": "evaluated", "reviewed": NOW}
+    forecast = model_forecast(row, basis="future_research_diagnostic")
+
+    decision = coverage._decision(row, forecast, review, None, NOW)
+
+    assert decision["status"] == "evaluation_incomplete"
+    assert decision["reason"] == "model_forecast_missing"
+
+
+@pytest.mark.parametrize("sport", ["football", "basketball"])
+def test_live_threshold_outcome_requires_a_complete_review_and_model(sport):
+    row = fixture()
+    row["info"].update(sport=sport, league="nba" if sport == "basketball" else "epl")
+    forecast = model_forecast(row)
+    review = {"reason": "thresholds_unmet", "outcome": "thresholds_unmet", "stage": "t90",
+              "coverage": "evaluated", "reviewed": NOW}
+    decision = coverage._decision(row, forecast, review, None, NOW)
+    assert decision["status"] == "not_recommended" and decision["stage"] == "formal_model_decision"
+    assert decision["review_stage"] == "t90"
+    for key in ("partial_books", "partial_coverage"):
+        assert coverage._decision(row, forecast, dict(review, **{key: True}), None, NOW)["status"] == "partial_evidence"
+    lineup_gap = dict(review, reason_codes=["lineups_unconfirmed", "news_unknown"], lineup_basis="lineups_unconfirmed")
+    blocked = coverage._decision(row, forecast, lineup_gap, None, NOW)
+    assert (blocked["status"], blocked["reason"], blocked["coverage"]) == (
+        "insufficient_data", "lineups_unconfirmed", "source_gap",
+    )
+    assert blocked["reported_coverage"] == "evaluated"
+    assert blocked["reason_codes"] == lineup_gap["reason_codes"]
+
+
+def test_pitchapi_xg_has_a_reportable_research_forecast_and_cannot_be_a_formal_decision():
+    row = fixture()
+    row["info"].update(fixture_id="m_abcdef", reason_code="team_model_registered_xg_missing")
+    variants = {"home": [.8] * 4 + [.1] * 6, "draw": [.1] * 4 + [.8] * 3 + [.1] * 3,
+                "away": [.1] * 7 + [.8] * 3, "over_2_5": [.55] * 10, "under_2_5": [.45] * 10}
+    observed = NOW - timedelta(minutes=1)
+    model = {"basis": "pitchapi_research_xg", "model_version": "football-pitchapi-xg-research-v1",
+             "report_only": True, "research_only": True, "observed_at": observed.isoformat(),
+             "valid_until": (observed + coverage.MODEL_AGE).isoformat(),
+             "latest_xg_received_at": observed.isoformat(), "calendar_observed_at": observed.isoformat(),
+             "variant_probabilities": variants,
+             "probabilities": {"home": .1, "draw": .1, "away": .1, "over_2_5": .55, "under_2_5": .45},
+             **{key: row["info"][key] for key in ("league", "home", "away", "kickoff", "fixture_id")},
+             **{key: "e" * 64 for key in ("calendar_sha256", "calendar_receipt_sha256",
+                                         "xg_provenance_sha256", "input_sha256")}}
+    model["sha256"] = coverage._digest(model)
+    row["info"]["pitchapi_research_model"] = model
+    forecast = coverage._forecast(row, NOW, {}, {})
+    assert forecast["basis"] == "pitchapi_research_xg" and forecast["probabilities"] == model["probabilities"]
+    assert forecast["team_model_reason"] == "team_model_registered_xg_missing"
+    assert coverage._decision(row, forecast, None, None, NOW)["status"] == "research_only"
+    checked = {"reason": "thresholds_unmet", "outcome": "thresholds_unmet", "stage": "t90",
+               "coverage": "evaluated", "reviewed": NOW}
+    assert coverage._decision(row, forecast, checked, None, NOW)["status"] == "evaluation_incomplete"
+    assert coverage._pitchapi_research_forecast(row, observed + coverage.MODEL_AGE) is None
+    model["away"] = "Different away team"
+    assert coverage._pitchapi_research_forecast(row, NOW) is None
+    model["away"] = row["info"]["away"]
+    model["probabilities"]["home"] = .2
+    model["sha256"] = coverage._digest({k: v for k, v in model.items() if k != "sha256"})
+    assert coverage._pitchapi_research_forecast(row, NOW) is None
+
+
+def test_lineup_observation_binds_the_sides_and_uses_its_actual_receipt_clock():
+    row = fixture()
+    row["info"].update(provider_fixture_id="m_abcdef", provider_home_team_id="t_111111",
+                       provider_away_team_id="t_222222")
+    observed = {"fixture_key": row["id"], "fixture_revision": row["revision"], "league": "epl",
+                "provider": "pitchapi", "kickoff": row["info"]["kickoff"],
+                "provider_fixture_id": "m_abcdef", "provider_home_team_id": "t_111111",
+                "provider_away_team_id": "t_222222", "stage": "t90", "status": "predicted",
+                "home": {"starter_count": 11, "confirmed": False, "lineup_type": "predicted"},
+                "away": {"starter_count": 11, "confirmed": False, "lineup_type": "predicted"},
+                "observed_at": row["last_seen"].isoformat(), "available_at": NOW.isoformat(),
+                "body_sha256": "a" * 64, "receipt_sha256": "b" * 64, "goalkeepers_verified": False,
+                "absences_available": False}
+    row["info"]["pitchapi_lineup_observation"] = observed
+    assert coverage._report_lineup(row, NOW)["status"] == "predicted"
+    assert coverage._report_lineup(row, NOW - timedelta(microseconds=1)) is None
+    row["info"]["provider_away_team_id"] = "t_333333"
+    assert coverage._report_lineup(row, NOW) is None
+    row["info"]["provider_away_team_id"] = "t_222222"
+    observed["kickoff"] = (row["kickoff"] + timedelta(minutes=30)).isoformat()
+    assert coverage._report_lineup(row, NOW) is None
+
+
+def test_summary_counts_only_actual_decisions_as_completed():
+    def item(status):
+        return {"scope": "reference", "decision": {"status": status, "stage": "model", "coverage": "missing_inputs"},
+                "forecast": {"basis": "unavailable", "probabilities": {}}, "persisted": True}
+
+    summary = coverage._summarize([item("not_recommended"), item("blocked"), item("insufficient_data"),
+                                   item("evaluation_incomplete")])
+    assert summary["with_decision"] == 1
+    assert summary["without_completed_decision"] == 3
+    assert summary["blocked"] == 1 and summary["insufficient_data"] == 1
+    assert summary["evaluation_incomplete"] == 1
+    assert summary["decision_stages"] == {"model": 4}
 
 
 def test_accepted_focus_quote_expires_at_its_own_deadline_and_keeps_original_fee_odds():
@@ -157,7 +461,9 @@ def test_score_research_preserves_independent_market_and_formal_status(monkeypat
     assert result["probabilities"] == probabilities and result["basis"] == "epl_score_research"
     assert result["market_reference"] == row["market_reference"]
     assert result["team_model_reason"] == "team_model_missing" and result["report_only"]
-    assert coverage._decision(row, result, None, None, NOW) == {"status":"not_recommended", "reason":"epl_score_research_only"}
+    decision = coverage._decision(row, result, None, None, NOW)
+    assert decision["status"] == "insufficient_data"
+    assert decision["reason"] == "team_model_missing"
     publication = {"forecast":result, "kickoff":row["kickoff"].isoformat(), "recorded_at":NOW.isoformat()}
     later = coverage._forecast_at_cutoff(publication, NOW + timedelta(minutes=5))
     assert "market_reference" not in later and later["probabilities"] == probabilities
@@ -215,7 +521,10 @@ def test_every_fixture_has_a_decision_and_missing_or_expired_results_are_repaire
                 VALUES (%(id)s,%(revision)s,%(kickoff)s,%(fixture_state)s,%(info)s,%(watch)s,false,
                         %(first_seen)s,%(last_seen)s)""", dict(row, info=jsonb(row["info"])))
         pending = coverage.report(conn, NOW)
-        assert pending["stats"]["fixtures"] == pending["stats"]["with_decision"] == 2
+        assert pending["stats"]["fixtures"] == 2
+        assert pending["stats"]["with_decision"] == 0
+        assert pending["stats"]["without_completed_decision"] == 2
+        assert pending["stats"]["insufficient_data"] == 2
         assert pending["stats"]["pending_persistence"] == 2
         assert coverage.reconcile(conn, NOW)["changed"] == 2
         assert coverage.reconcile(conn, NOW)["changed"] == 0
@@ -226,7 +535,7 @@ def test_every_fixture_has_a_decision_and_missing_or_expired_results_are_repaire
         assert coverage.reconcile(conn, NOW)["changed"] == 1
         repaired = coverage.report(conn, NOW)["fixtures"][0]
         assert repaired["forecast"]["probabilities"] == market(rows[0])["probabilities"]
-        assert repaired["decision"]["status"] == "not_recommended"
+        assert repaired["decision"]["status"] == "insufficient_data"
         later = NOW + timedelta(minutes=6)
         assert coverage.reconcile(conn, later)["changed"] == 1
         expired = coverage.report(conn, later)["fixtures"][0]
@@ -281,6 +590,9 @@ def test_prediction_query_and_csv_show_finals_without_changing_the_pregame_recor
         assert csv_rows["finished"]["主队终场得分"] == "0" and csv_rows["finished"]["客队终场得分"] == "2"
         assert csv_rows["finished"]["赛果补记时间（北京）"] == "2026-12-02 18:00:00"
         assert csv_rows["unverified"]["完赛状态"] == "尚无可核终场比分" and csv_rows["unverified"]["主队终场得分"] == ""
+        assert csv_rows["future"]["正式结论"] == "数据不足"
+        assert csv_rows["future"]["决策阶段"] == "球队模型输入"
+        assert csv_rows["future"]["评估覆盖"] == "输入缺失"
 
 
 def test_prediction_csv_shows_original_calendar_clocks_separately_from_the_formal_decision():
@@ -292,7 +604,8 @@ def test_prediction_csv_shows_original_calendar_clocks_separately_from_the_forma
     game = {"fixture_id": "football-a", "sport": "football", "revision": 1, "league": "epl", "scope": "reference",
             "home": "Home", "away": "Away", "kickoff": "2026-12-06T14:00:00+00:00",
             "forecast": {"basis": "epl_score_research", "probabilities": {"home": .4}},
-            "decision": {"status": "not_recommended", "reason": "epl_score_research_only"}}
+            "decision": {"status": "insufficient_data", "reason": "team_model_missing",
+                         "stage": "current_team_model", "coverage": "missing_inputs"}}
     archived = {"state": "historical", "reasons": ["expired_source_http_receipt"],
                 "receipt": {"http_received_at": "2026-12-05T11:55:37+00:00",
                             "center_published_at": "2026-12-06T00:00:00+00:00"}}
@@ -301,10 +614,32 @@ def test_prediction_csv_shows_original_calendar_clocks_separately_from_the_forma
     stream = StringIO()
     export({"as_of": time, "fixtures": [{**game, "approved_calendar": calendar}, game]}, stream)
     observed, missing = list(csv.DictReader(StringIO(stream.getvalue())))
-    assert observed["正式结论"] == "不推荐" and observed["主胜%"] == "40.00"
+    assert observed["正式结论"] == "数据不足" and observed["主胜%"] == "40.00"
+    assert observed["决策阶段"] == "现役球队模型输入" and observed["评估覆盖"] == "输入缺失"
     assert observed["主赛历状态"] == "已暂停（HTTP 401）" and observed["暂停起始（北京）"] == "2026-12-05 20:39:20"
     assert observed["备选赛历核验与实收（北京）"] == "OpenLigaDB 仅供历史核对（来源收件已过期，来源实收 2026-12-05 19:55:37）"
     assert not any(missing[key] for key in ("主赛历状态", "暂停起始（北京）", "备选赛历核验与实收（北京）"))
+
+
+def test_prediction_csv_labels_source_refusal_as_blocked():
+    import csv
+    from io import StringIO
+    from tools.sports_paper_handoff.fixture_predictions.export_csv import export
+
+    game = {"fixture_id": "football-refused", "sport": "football", "revision": 1, "league": "epl",
+            "scope": "reference", "home": "Home", "away": "Away", "kickoff": "2026-12-06T14:00:00+00:00",
+            "forecast": {"basis": "unavailable", "probabilities": {}, "reason": "calendar_source_paused"},
+            "decision": {"status": "blocked", "reason": "calendar_source_paused",
+                         "stage": "team_model", "coverage": "blocked"}}
+    stream = StringIO()
+
+    export({"as_of": "2026-12-06T12:00:00+00:00", "fixtures": [game]}, stream)
+
+    row, = csv.DictReader(StringIO(stream.getvalue()))
+    assert row["正式结论"] == "流程阻塞"
+    assert row["决策阶段"] == "球队模型输入"
+    assert row["评估覆盖"] == "阻塞"
+    assert row["正式原因"] == "赛历来源已暂停"
 
 
 def test_published_model_survives_later_scans_in_as_of_and_postgame_reports(db):
@@ -349,7 +684,8 @@ def test_published_model_survives_later_scans_in_as_of_and_postgame_reports(db):
         assert forecast["published_at"] == original["recorded_at"]
         assert forecast["models"] == original["forecast"]["models"]
         assert forecast["probabilities"] == original["forecast"]["probabilities"]
-        assert result["decision"]["status"] == "not_recommended"
+        assert result["decision"]["status"] == "not_evaluated"
+        assert result["decision"]["reason"] == "no_recorded_pregame_decision"
         connection.execute("UPDATE football_notify.fixture SET revision=2 WHERE id=%s", (key,))
         revised, = coverage.report(connection, after, hours=0, past_hours=1)["fixtures"]
         assert not revised["forecast"]["probabilities"]
