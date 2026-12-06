@@ -1,4 +1,8 @@
 from datetime import timedelta
+from hashlib import sha256
+import json
+
+import pytest
 
 from polymarket_alpha_lab.papersim import epl_score_reference as reference
 from polymarket_alpha_lab.papersim.sports_paper_portfolio_store import jsonb
@@ -117,3 +121,56 @@ def test_bad_fixture_cannot_stop_an_adjacent_forecast_or_expose_an_old_result(db
             assert reference.read_forecast(conn, {**FIXTURE, "info": {**FIXTURE, **updates}},
                                            NOW + timedelta(seconds=1)) is None
         assert reference.read_forecast(conn, FIXTURE, NOW + timedelta(seconds=1)) == publication
+
+
+def test_private_current_csv_needs_bound_receipt_exact_kickoff_and_real_center_publication():
+    sources = sync.sources
+    kickoff = reference.utc("2026-12-03T20:00:00Z")
+    received = "2026-12-05T23:45:00+00:00"
+    clubs = sync.pair("Tottenham", "Fulham")
+    pairs = {clubs: 86658}
+    fixture = {"kickoff": kickoff, "scores": set(), "issues": set(), "evidence": set(), "finished": False}
+    fixtures = {86658: fixture}
+    raw = b"Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,FTR\nE0,03/12/2026,20:00,Tottenham,Fulham,1,1,D\n"
+    body_sha = sha256(raw).hexdigest()
+    wire = json.dumps({"url": sources.FOOTBALL_DATA_URL, "method": "GET", "status": 200, "content_type": "text/csv",
+                       "requested_at": "2026-12-05T23:44:59Z", "received_at": received,
+                       "http_last_modified": "Fri, 04 Dec 2026 12:33:59 GMT", "bytes": len(raw),
+                       "body_sha256": body_sha}).encode()
+    receipt_sha = sha256(wire).hexdigest()
+    body_path = sources.FOOTBALL_DATA_PATH + "/" + receipt_sha + ".csv"
+    receipt_path = "receipts/" + receipt_sha + ".json"
+    body = {"path": body_path, "sha256": body_sha, "receipt_id": "research/" + receipt_sha, "bytes": len(raw),
+            "publisher_received_at": received, "source_published_at": "2026-12-04T12:33:59Z"}
+    envelope = {"path": receipt_path, "sha256": receipt_sha, "receipt_id": "research/receipt/" + receipt_sha,
+                "bytes": len(wire), "publisher_received_at": received, "source_published_at": None}
+    manifest = {"files": [body, envelope]}
+    listing = {"dataset_id": sources.epl_scores.CENTER_DATASET, "version": "epl-2627-example", "manifest_sha256": "a"*64,
+               "source": "Football-Data historical CSV", "publisher": "polymarket-alpha-lab", "audience": "alpha",
+               "batch_id": 80, "published_at": NOW.isoformat()}
+
+    class Reader:
+        def manifest(self, *args, as_of):
+            return manifest
+
+        def read(self, release, entries, *, as_of):
+            return {m["path"]: {body_path: raw, receipt_path: wire}[m["path"]] for m in entries}
+
+    reader = Reader()
+    with pytest.raises(ValueError, match="publication outside"):
+        sources._football_data_scores(reader, [listing], NOW - timedelta(microseconds=1), pairs, fixtures, [])
+    assert not fixture["scores"]
+    sources._football_data_scores(reader, [listing], NOW, pairs, fixtures, [])
+    assert fixture["scores"] == {(1, 1)} and fixture["evidence"] == {body_sha}
+    fixture["scores"].add((2, 2))
+    sources._football_data_scores(reader, [listing], NOW, pairs, fixtures, [])
+    assert fixture["scores"] == {(1, 1), (2, 2)}
+    fixture.update(kickoff=kickoff + timedelta(minutes=1), scores=set())
+    sources._football_data_scores(reader, [listing], NOW, pairs, fixtures, [])
+    assert not fixture["scores"] and fixture["issues"] == {"football_data_kickoff_conflict"}
+    envelope["receipt_id"] = "unrelated"
+    with pytest.raises(ValueError, match="unverified_football_data_receipt"):
+        sources._football_data_scores(reader, [listing], NOW, pairs, fixtures, [])
+    manifest["files"].remove(envelope)
+    with pytest.raises(ValueError, match="missing_football_data_source_receipt"):
+        sources._football_data_scores(reader, [listing], NOW, pairs, fixtures, [])

@@ -41,13 +41,15 @@ def closing_probabilities(row):
     return result
 
 
-def season_games(code, body):
+def regulation_games(code, body, *, with_closing=False):
     reader = csv.DictReader(StringIO(body.decode("utf-8-sig")))
-    required = {"Div", "Date", "Time", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "FTR",
-                *FIELDS["over_2_5"], *FIELDS["winner"]}
+    required = {"Div", "Date", "Time", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "FTR"}
+    if with_closing:
+        required.update(*FIELDS.values())
     if not required.issubset(reader.fieldnames or ()):
         raise ValueError(f"Missing registered fields in {code}")
-    games = []
+    if len(reader.fieldnames) != len(set(reader.fieldnames)):
+        raise ValueError(f"Duplicate CSV columns in {code}")
     for row in reader:
         local = datetime.strptime(f"{row['Date']} {row['Time']}", "%d/%m/%Y %H:%M").replace(tzinfo=LONDON)
         home, away = row["HomeTeam"].strip(), row["AwayTeam"].strip()
@@ -56,8 +58,14 @@ def season_games(code, body):
         if (row["Div"] != "E0" or year != 2000 + int(code[:2]) or min(h, a) < 0 or not home or not away
                 or row["FTR"] != ("H" if h > a else "D" if h == a else "A")):
             raise ValueError(f"Invalid fixture in {code}: {home} vs {away}")
-        games.append({"season": code, "kickoff": local.astimezone(UTC).isoformat(), "home": home, "away": away,
-                      "score": [h, a], "close": closing_probabilities(row)})
+        game = {"season": code, "kickoff": local.astimezone(UTC).isoformat(), "home": home, "away": away, "score": [h, a]}
+        if with_closing:
+            game["close"] = closing_probabilities(row)
+        yield game
+
+
+def season_games(code, body):
+    games = list(regulation_games(code, body, with_closing=True))
     pairs = {(g["home"], g["away"]) for g in games}
     teams = {club for pair in pairs for club in pair}
     if len(games) != 380 or len(teams) != 20 or pairs != set(permutations(teams, 2)):

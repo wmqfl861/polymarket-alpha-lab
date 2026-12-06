@@ -2,11 +2,76 @@
 
 from collections import Counter
 from datetime import datetime
+from email.utils import parsedate_to_datetime
 import json
+import re
 
 from polymarket_alpha_lab.papersim.epl_score_reference import digest, utc
 from tools.historical_replay import approved_calendar_evidence, epl_score_reference_dec05 as original
 from tools.historical_replay import epl_scores
+
+
+FOOTBALL_DATA_PATH = "mmz4281/2627/E0.csv"
+FOOTBALL_DATA_URL = "https://football-data.co.uk/" + FOOTBALL_DATA_PATH
+
+
+def _apply_current_csv(raw, member, pairs, fixtures, received, cutoff):
+    seen = set()
+    for row in epl_scores.regulation_games("2627", raw):
+        clubs = original.pair(row["home"], row["away"])
+        if clubs not in pairs or clubs in seen:
+            raise ValueError("unbound_or_duplicate_football_data_fixture")
+        seen.add(clubs)
+        match = fixtures[pairs[clubs]]
+        kickoff = utc(row["kickoff"])
+        if kickoff != match["kickoff"]:
+            match["issues"].add("football_data_kickoff_conflict")
+            continue
+        original.add_dated_score(fixtures, pairs, clubs, kickoff.astimezone(epl_scores.LONDON).date().isoformat(),
+                                 row["score"], member["sha256"], last_training=cutoff - epl_scores.RESULT_LAG,
+                                 received=received)
+    if not seen:
+        raise ValueError("empty_football_data_score_archive")
+
+
+def _football_data_scores(reader, catalog, cutoff, pairs, fixtures, inventory):
+    for listing in catalog:
+        if listing["dataset_id"] != epl_scores.CENTER_DATASET or listing["version"] == epl_scores.CENTER_VERSION:
+            continue
+        if (listing["source"], listing["audience"], listing["publisher"]) != (
+                "Football-Data historical CSV", "alpha", "polymarket-alpha-lab"):
+            raise ValueError("unverified_football_data_center_registration")
+        pin = listing["dataset_id"], listing["version"], listing["manifest_sha256"]
+        manifest = reader.manifest(*pin, as_of=cutoff.isoformat())
+        receipts = {}
+        for member in manifest["files"]:
+            match = re.fullmatch(re.escape(FOOTBALL_DATA_PATH) + r"/([0-9a-f]{64})\.csv", member["path"])
+            if match:
+                receipts[member["path"]] = "receipts/" + match[1] + ".json"
+        if not receipts:
+            continue
+        paths = set(receipts) | set(receipts.values())
+        parts = {m["path"]: (m, raw) for m, raw in original.publication(
+            reader, catalog, pin, inventory, lambda e: e["path"] in paths, cutoff=cutoff)}
+        if set(parts) != paths:
+            raise ValueError("missing_football_data_source_receipt")
+        for body_path, receipt_path in receipts.items():
+            member, raw = parts[body_path]
+            proof, wire = parts[receipt_path]
+            receipt = json.loads(wire)
+            received = utc(receipt["received_at"])
+            modified = utc(parsedate_to_datetime(receipt["http_last_modified"]))
+            if ((receipt["url"], receipt["method"], receipt["status"], receipt["content_type"]) !=
+                    (FOOTBALL_DATA_URL, "GET", 200, "text/csv")
+                    or proof["path"] != "receipts/" + proof["sha256"] + ".json"
+                    or proof["receipt_id"] != "research/receipt/" + proof["sha256"]
+                    or member["receipt_id"] != "research/" + proof["sha256"]
+                    or (member["bytes"], member["sha256"]) != (receipt["bytes"], receipt["body_sha256"])
+                    or utc(member["publisher_received_at"]) != received or utc(proof["publisher_received_at"]) != received
+                    or utc(member["source_published_at"]) != modified
+                    or not modified <= utc(receipt["requested_at"]) <= received <= utc(listing["published_at"]) <= cutoff):
+                raise ValueError("unverified_football_data_receipt_or_publication")
+            _apply_current_csv(raw, member, pairs, fixtures, received, cutoff)
 
 
 def _additional_calendars(reader, catalog, fixtures, cutoff, inventory):
@@ -71,6 +136,7 @@ def load(reader, targets, cutoff):
     pairs, fixtures, attribution, corrections = original.current_season(
         reader, catalog, inventory, cutoff=cutoff, extra_liga=extra["openligadb"], extra_openfootball=extra["openfootball"])
     _additional_scores(reader, catalog, cutoff, fixtures, pairs, inventory)
+    _football_data_scores(reader, catalog, cutoff, pairs, fixtures, inventory)
 
     unresolved, current = [], []
     for item in fixtures.values():
