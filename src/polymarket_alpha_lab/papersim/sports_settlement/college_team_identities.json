@@ -132,6 +132,39 @@
     ]
   },
   {
+    "league": "cbb",
+    "gamma_id": "181847",
+    "gamma_name": "North Carolina State Wolfpack",
+    "espn_id": "152",
+    "espn_name": "NC State Wolfpack",
+    "fixtures": [
+      {
+        "gamma_event": "1407111",
+        "gamma_opponent": "182081",
+        "espn_event": "401918962",
+        "espn_opponent": "2579",
+        "kickoff": "2026-12-02T00:00:00+00:00",
+        "received_through": "2026-12-01T23:59:11.137831+00:00",
+        "gamma_body": "0eb703fb5318f5b0d2491f643dc99503616b86613ed6e1a7bb35fd05783ccd3f",
+        "gamma_receipt": "f296b111dd4bb1bd1ab5959f803afb4136db2f8347307da1fc89312ab1d81d4a",
+        "espn_body": "65fc771b0930188c956eb1d500ca2f8705b7bd8e86f643e00c96cb4ed500d25e",
+        "espn_receipt": "077fecb5df6df514c6c0d8db729067261524ad85bbfcf0240aa258a5ba9c9ecf"
+      },
+      {
+        "gamma_event": "1384432",
+        "gamma_opponent": "181944",
+        "espn_event": "401918961",
+        "espn_opponent": "2210",
+        "kickoff": "2026-11-28T17:00:00+00:00",
+        "received_through": "2026-11-28T16:57:18.964250+00:00",
+        "gamma_body": "1f8a281150d9982cfa5ce1f65c2c670df29cedb1aa50fb88bc6ab07e83777ef4",
+        "gamma_receipt": "1d037ff6c011fd96da385953285fe669af62386d23e4fd59350c708c994a32e6",
+        "espn_body": "fcb3ae80d8d63d03a870d774a4598dc242776feec923cf7a3d732ab96a9c8e21",
+        "espn_receipt": "a42e7d819011eed42b2205a38db995745fea02d81cde9565f1767db346a1d1d1"
+      }
+    ]
+  },
+  {
     "league": "cwbb",
     "gamma_id": "180925",
     "gamma_name": "Detroit Titans",
