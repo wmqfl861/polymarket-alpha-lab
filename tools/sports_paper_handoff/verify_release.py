@@ -331,6 +331,11 @@ import basketball_feed, basketball_focus, focus_preference, football_daily, foot
 core = checkout / 'src'
 if not all(Path(module.__file__).resolve().is_relative_to(core) for module in (__main__, league_feed, service)):
     raise SystemExit(1)
+if hasattr(football_focus, '_verified_projection'):
+    from polymarket_alpha_lab.papersim import approved_domestic_model
+    if (not Path(approved_domestic_model.__file__).resolve().is_relative_to(core)
+            or not callable(approved_domestic_model.read_projection)):
+        raise SystemExit(1)
 adapters = (basketball_feed, basketball_focus, focus_preference, football_feed, football_focus, sports_focus)
 if not all(Path(module.__file__).resolve().parent == scripts for module in adapters):
     raise SystemExit(1)
