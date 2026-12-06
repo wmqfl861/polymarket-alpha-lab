@@ -60,9 +60,13 @@ def _store(connection, fixture, cutoff, prepared, proof, calculation=None):
     effective = reference.digest({"fixture": fixture, "assessment": prepared})
     if prior and prior["effective_sha256"] == effective:
         return "reused"
+    assessment = prepared
     if calculation and calculated > reference.utc(fixture["kickoff"]) - reference.LEAD:
-        reason = "inputs_changed_inside_final_hour" if prior and prior.get("training_sha256") else "first_calculation_window_closed"
-        prepared = _missing(reason)
+        reason = prior.get("reason") if prior else None
+        if reason not in ("inputs_changed_inside_final_hour", "first_calculation_window_closed", "calculation_missed_registered_lead"):
+            reason = ("inputs_changed_inside_final_hour" if prior and prior.get("training_sha256")
+                      else "first_calculation_window_closed")
+        prepared = _missing(reason, **assessment)
         calculation = None
         effective = reference.digest({"fixture": fixture, "assessment": prepared})
         if prior and prior["effective_sha256"] == effective:
@@ -84,7 +88,7 @@ def _store(connection, fixture, cutoff, prepared, proof, calculation=None):
         proof_sha = None
     published = _db_now(connection)
     if calculation and published > reference.utc(fixture["kickoff"]) - reference.LEAD:
-        prepared = _missing("calculation_missed_registered_lead")
+        prepared = _missing("calculation_missed_registered_lead", **assessment)
         effective = reference.digest({"fixture": fixture, "assessment": prepared})
     document = {"fixture": fixture, "model_version": reference.MODEL, "registration": reference.REGISTRATION,
                 "registered_at": reference.REGISTERED_AT.isoformat(), "as_of": cutoff.isoformat(),

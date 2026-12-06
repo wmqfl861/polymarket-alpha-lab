@@ -71,10 +71,34 @@ def test_late_first_publication_and_current_xg_never_publish_new_score_probabili
         assert sync.synchronize(conn, tick)["decisions"] == {"unavailable": 1}
         cold = reference.read_forecast(conn, FIXTURE, tick)
         assert cold["reason"] == "first_calculation_window_closed" and not cold["probabilities"]
+        assert sync.synchronize(conn, tick)["decisions"] == {"reused": 1}
         monkeypatch.setattr(sync.sources, "load", lambda *args: (_ for _ in ()).throw(AssertionError("source queried")))
         tick += timedelta(seconds=5)
         sync.synchronize(conn, tick, current_model_reader=lambda *args: {"probabilities": {"home": .5}})
         assert reference.read_forecast(conn, FIXTURE, tick)["reason"] == "current_xg_model_available"
+
+
+def test_late_input_change_preserves_its_first_withdrawal_time_and_source(db, monkeypatch):
+    connect, _ = db
+    tick = NOW
+    data = packet(FIXTURE, NOW)
+    monkeypatch.setattr(sync, "_db_now", lambda conn: tick)
+    monkeypatch.setattr(sync.sources, "load", lambda reader, fixtures, at: data)
+    with connect() as conn:
+        register(conn)
+        assert sync.synchronize(conn, tick)["decisions"] == {"score_only_research": 1}
+        first = reference.read_forecast(conn, FIXTURE, tick)
+        data[2][0]["score"] = [3, 0]
+        data[3]["training_sha256"] = reference.digest(data[2])
+        tick = TIP - timedelta(minutes=49)
+        assert sync.synchronize(conn, tick)["decisions"] == {"unavailable": 1}
+        revised = reference.read_forecast(conn, FIXTURE, tick)
+        assert revised["reason"] == "inputs_changed_inside_final_hour" and not revised["probabilities"]
+        assert revised["training_sha256"] == reference.digest(data[2])
+        tick += timedelta(minutes=3)
+        assert sync.synchronize(conn, tick)["decisions"] == {"reused": 1}
+        assert reference.read_forecast(conn, FIXTURE, tick) == revised
+        assert reference.read_forecast(conn, FIXTURE, NOW) == first
 
 
 def test_target_requires_unique_order_exact_time_and_unfinished_source():
