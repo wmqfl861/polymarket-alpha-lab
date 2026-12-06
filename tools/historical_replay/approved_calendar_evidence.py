@@ -424,6 +424,8 @@ def _direct_events(reader, listing, records, catalog, cutoff, leagues):
                     raise ValueError("changed_fixed_calendar_release")
         datetime.strptime(version[1], "%Y%m%d")
         manifest = reader.manifest(*pin, as_of=cutoff)
+        if openligadb_followups.is_ready_release(manifest):
+            return
         for member in manifest["files"]:
             matched = DIRECT_MEMBER.fullmatch(member["path"])
             if matched:
