@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 from ..basketball_study.public_data import _SLUG, _clock, _gamma_state, _public, clean_label, document_digest, number, numeric_id, public_budget, record, rows, stamp, utc_iso
+from ..euro_soccer_sources import LEAGUES as EUROPEAN_RESEARCH
 from ..football_admission.inputs import team_key
+from ..football_admission.registry import COMPETITIONS as SCORE_RESEARCH
 from ..football_evidence.public_data import CONFIRMED_BASELINE, CONFIRMED_LINEUPS, INITIAL_CONFIRMED_LINEUP, MODELED_LEAGUES, _gamma_teams, _same_gamma_team, same_team
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -28,7 +30,21 @@ LEAGUE_NAMES = MODELED_LEAGUES | {
     "tur": "土超", "bel1": "比甲", "sco": "苏超", "jpn": "日职联", "kor": "韩K联",
 }
 HIGHLIGHT_LEAGUES = frozenset({"ucl", "uwcl", "uel", "fifwc", "wc", "wwc", "cwc"})
+RESEARCH_LEAGUES = EUROPEAN_RESEARCH.keys() | SCORE_RESEARCH.keys()
+_UNREGISTERED = "联赛未纳入模型，仅观察"
+_UNREGISTERED_HIGHLIGHT = "重点比赛，联赛未纳入模型"
 _FIXTURE_SLUG = re.compile(r"^([a-z0-9]+(?:-[a-z0-9]+)*-\d{4}-\d{2}-\d{2})(?:-|$)")
+
+
+def discovery_reason(league, highlight, previous=None):
+    """Describe the model register, retaining more specific evidence attached by a later stage."""
+    if previous and previous not in (_UNREGISTERED, _UNREGISTERED_HIGHLIGHT):
+        return previous
+    if league in MODELED_LEAGUES:
+        return "联赛模型复核"
+    if league in RESEARCH_LEAGUES:
+        return "联赛已登记研究模型"
+    return previous or (_UNREGISTERED_HIGHLIGHT if highlight else _UNREGISTERED)
 
 
 def _gamma_page(lane, tag, lower, upper, deadline, clock):
@@ -181,7 +197,7 @@ def _event_fixtures(events, soccer_ids, now, end, registry):
             "home_alias": clean_label(home.get("alias")), "away_alias": clean_label(away.get("alias")),
             "league": league, "league_name": LEAGUE_NAMES.get(league, primary["league_name"] or league),
             "watch": state == "scheduled" and (highlight or supported), "highlight": highlight,
-            "reason": "联赛模型复核" if supported else "重点比赛，联赛未纳入模型" if highlight else "联赛未纳入模型，仅观察",
+            "reason": discovery_reason(league, highlight),
             "state": state, "base_slug": base, "game_id": game_id, "root_event_id": root_id,
             "events": [{"id": row["id"], "slug": row["slug"]} for row in related],
         }

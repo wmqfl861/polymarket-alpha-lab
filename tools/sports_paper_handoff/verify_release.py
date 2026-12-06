@@ -45,6 +45,7 @@ REPORT_COMPETITION_PATCH = HERE / "league_coverage/calendar-report-competitions.
 FOCUS_COMPETITION_PATCH = HERE / "league_coverage/calendar-focus-competitions.patch"
 VERIFIED_MODEL_FOCUS_PATCH = HERE / "league_coverage/verified-model-focus.patch"
 LINEUP_PAUSE_PATCH = HERE / "league_coverage/formal-lineup-source-pause.patch"
+RESEARCH_DISCOVERY_PATCH = HERE / "league_coverage/research-discovery-reason.patch"
 PITCHAPI_FOCUS_PATCH = HERE / "league_coverage/pitchapi-focus-calendar.patch"
 CALENDAR_SNAPSHOT = REPO / "tools/historical_replay/calendar_snapshot.py"
 CALENDAR_READER_SHA = "31da88ebf1401869f1779b5a39c903e8f9e18cefd27d8405c3cf3dd2a016b63f"
@@ -96,7 +97,8 @@ PINS = {
     FOCUS_COMMON: ("d1e6e71c0218e35dd2a6f6703339c5154d147e27cb49ac920566b2679ef177cb",
                    "8578f6c82b66bf2ab63724005e4360e1468f083929cdb5a1c5640276749bc9ec",
                    "72bdec92d43c59106a92d273afe16a343c89bdcb5e410445a51343d6bd2f04e1",
-                   "78e3260fa934009a7743686762b4eaec5bda8a90e0c38b10cc4a8b41f7c0fcd7"),
+                   "78e3260fa934009a7743686762b4eaec5bda8a90e0c38b10cc4a8b41f7c0fcd7",
+                   "e706b44747ea5f8fc3e321f8fb94a139137715f83dca6208afc96060a96a6ecc"),
     SPORTS / "football_store.py": ("334a55b6129ade18725a9f5c2a0e2956caa76fd936c0e23a3bdf7a623ec5465e",),
     SPORTS / "weixin_delivery.py": ("8edf943951d480520f840b0cf238fdf7dc5eab346268f96104010a4ea1f7ddb9",),
     SENDER / "send_weixin.py": ("b5844fd5f441aaeb232d86c6275b573524f6e6072568d05086c9456a4682f0ba",),
@@ -139,7 +141,8 @@ def staged_skills(tmp, skills):
     formal_books_installed = installed[MARKET_ENTRY] in PINS[MARKET_ENTRY][2:]
     wire_installed = {name: installed[name] == PINS[name][-1] for name in WIRE_FILES}
     wire_installed[FOCUS_COMMON] = installed[FOCUS_COMMON] in PINS[FOCUS_COMMON][2:]
-    lineup_pause = installed[FOCUS_COMMON] == PINS[FOCUS_COMMON][-1]
+    lineup_pause = installed[FOCUS_COMMON] in PINS[FOCUS_COMMON][3:]
+    research_discovery = installed[FOCUS_COMMON] == PINS[FOCUS_COMMON][-1]
     pitchapi_focus = installed[STUDY_READER] == PINS[STUDY_READER][-1]
     venue_installed = installed[VENUE_READER] in PINS[VENUE_READER][4:]
     college_installed = installed[VENUE_READER] in PINS[VENUE_READER][5:]
@@ -166,7 +169,8 @@ def staged_skills(tmp, skills):
                         (report_competitions, REPORT_COMPETITION_PATCH), (focus_competitions, FOCUS_COMPETITION_PATCH),
                         (report_verified_domestic, CALENDAR_MODEL_REPORT_PATCH),
                         (installed[STUDY_READER] in PINS[STUDY_READER][8:], VERIFIED_MODEL_FOCUS_PATCH),
-                        (lineup_pause, LINEUP_PAUSE_PATCH), (pitchapi_focus, PITCHAPI_FOCUS_PATCH))
+                        (lineup_pause, LINEUP_PAUSE_PATCH), (pitchapi_focus, PITCHAPI_FOCUS_PATCH),
+                        (research_discovery, RESEARCH_DISCOVERY_PATCH))
     versions = {min(PINS[name].index(installed[name]), 3) for name in LEAGUE_FILES}
     if len(versions) != 1:
         raise ValueError("partial recommendation quality installation")
@@ -176,7 +180,8 @@ def staged_skills(tmp, skills):
     wire_focus = wire_installed[FOCUS_COMMON] and wire_installed[PREFERENCE]
     if (wire_installed[FOCUS_COMMON] != wire_installed[PREFERENCE]
             or (wire_focus and focus_version < 2) or (wire_installed[MARKET_ENTRY] and not wire_focus)
-            or installed[FOCUS_COMMON] != PINS[FOCUS_COMMON][int(focus_version >= 2) + int(wire_focus) + int(lineup_pause)]
+            or installed[FOCUS_COMMON] != PINS[FOCUS_COMMON][int(focus_version >= 2) + int(wire_focus)
+                                                          + int(lineup_pause) + int(research_discovery)]
             or installed[PREFERENCE] != PINS[PREFERENCE][min(focus_version, 2) + int(wire_focus)]):
         raise ValueError("partial recommendation quality installation")
     changes = ((margin_installed, PATCH, SPORTS.parent), (receipt_installed, RECEIPT_PATCH, SENDER.parent),
@@ -506,7 +511,7 @@ def main(argv=None):
                                                     REPORT_CLOCK_PATCH, FOCUS_CLOCK_PATCH, REPORT_AGE_PATCH,
                                                     REPORT_COMPETITION_PATCH, CALENDAR_MODEL_REPORT_PATCH,
                                                     FOCUS_COMPETITION_PATCH, VERIFIED_MODEL_FOCUS_PATCH,
-                                                    LINEUP_PAUSE_PATCH, PITCHAPI_FOCUS_PATCH)}}
+                                                    LINEUP_PAUSE_PATCH, PITCHAPI_FOCUS_PATCH, RESEARCH_DISCOVERY_PATCH)}}
     with TemporaryDirectory(prefix="sports-release-") as directory:
         tmp = Path(directory)
         version, manifest, staged = staged_skills(tmp, skills)

@@ -12,6 +12,7 @@ from .euro_soccer_sources import LEAGUES as EURO_STUDY
 from .football_admission.calendar import COMPETITIONS as ACTIVE_FOOTBALL, MODEL_AGE
 from .football_evidence.database import is_hex
 from .football_evidence.research import COMPETITIONS as RESEARCH_FOOTBALL, FORECAST_AGE
+from .football_scan.public_data import RESEARCH_LEAGUES, discovery_reason
 from .sports_settlement.basketball import RESEARCH_LEAGUES as RESEARCH_BASKETBALL
 from .sports_paper_portfolio_store import jsonb
 
@@ -431,7 +432,7 @@ def _scope(row):
     if info.get("sport") == "basketball":
         registered = league in RESEARCH_BASKETBALL or league in {"cbb", "cwbb"}
     else:
-        registered = league in ACTIVE_FOOTBALL or league in RESEARCH_FOOTBALL or league in EURO_STUDY
+        registered = league in ACTIVE_FOOTBALL or league in RESEARCH_LEAGUES
     if registered or row["watch"] or info.get("highlight") or info.get("model") or info.get("research"):
         return "reference"
     return "discovery"
@@ -925,6 +926,14 @@ def _evaluate(connection, now, hours, past_hours, *, catch_up=False, include_res
                 document["lineup_observation"] = previous["lineup_observation"]
         elif lineup := _report_lineup(row, now):
             document["lineup_observation"] = lineup
+        # A legacy formal review used this code whenever it had no eligible attached model.
+        # The separate research registration still applies to this league.
+        decision = document["decision"]
+        if (info.get("sport", "football") == "football" and info.get("league") in RESEARCH_LEAGUES
+                and decision.get("reason") == "unsupported_league"):
+            document["decision"] = {**decision, "reason": "formal_model_unavailable"}
+            if decision.get("status") not in {"blocked", "partial_evidence"}:
+                document["decision"].update(status="insufficient_data", coverage="source_gap")
         if proof and document["decision"]["status"] == "not_recommended":
             document["decision"].update(source_assessment_sha256=proof["sha256"],
                                         source_assessment_published_at=proof["recorded_at"])
@@ -965,6 +974,9 @@ def _evaluate(connection, now, hours, past_hours, *, catch_up=False, include_res
             key = (row["id"], row["revision"])
             if row["last_seen"] <= now and row["info"].get("league_name"):
                 document["league_name"] = row["info"]["league_name"]
+            info = row["info"]
+            if row["last_seen"] <= now and info.get("sport", "football") == "football" and info.get("reason"):
+                document["discovery_reason"] = discovery_reason(info.get("league"), info.get("highlight"), info["reason"])
             if watch := document.get("zero_stake_watch"):
                 document["zero_stake_watch"] = dict(watch, quote_state=_watch_quote_state(watch, row, now))
             if row["id"] in inactive:

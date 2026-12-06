@@ -43,6 +43,7 @@ REASONS = {
     "pitchapi_unavailable": "PitchAPI 取证未完成", "independent_fixture_unmatched": "独立赛历未匹配",
     "team_model_computation_error": "球队模型计算出错", "pitchapi_research_model_error": "研究模型计算出错",
     "lineup_source_paused": "正式人员数据来源已暂停", "source_state_unavailable": "无法核实来源当前状态",
+    "formal_model_unavailable": "本次正式复核缺可用球队模型",
 }
 DECISIONS = {
     "recommended": "正式模拟推荐", "previously_recommended": "此前有正式模拟推荐",
@@ -108,7 +109,7 @@ def export(report, stream):
                      "比分研究发布时间（北京）", "比分研究缺哪场赛果", "联赛代码", "重点盘口", "重点含费十进制赔率",
                      "重点报价（北京）", "重点报价截止（北京）", "重点报价状态",
                      "主赛历状态", "暂停起始（北京）", "备选赛历核验与实收（北京）",
-                     "备选来源首发状态", "主队首发人数", "客队首发人数", "阵容收件（北京）"])
+                     "备选来源首发状态", "主队首发人数", "客队首发人数", "阵容收件（北京）", "发现或采集说明"])
     for row in report["fixtures"]:
         forecast, decision = row["forecast"], row["decision"]
         probabilities = forecast["probabilities"]
@@ -171,7 +172,7 @@ def export(report, stream):
                          {"current": "有效", "expired": "已过期", "unverified": "时刻未核实"}.get(watch.get("quote_state"), ""),
                          *calendar_columns(row.get("approved_calendar") or {}), lineup_label.get(lineup.get("status"), ""),
                          lineup.get("home", {}).get("starter_count", ""), lineup.get("away", {}).get("starter_count", ""),
-                         beijing(lineup.get("observed_at"))])
+                         beijing(lineup.get("observed_at")), row.get("discovery_reason", "")])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,51 @@
+--- a/scripts/football_feed.py
++++ b/scripts/football_feed.py
+@@ -21,6 +21,8 @@
+ import sports_paper_pricing as paper_pricing
+ from polymarket_alpha_lab.papersim import fees, fotmob, gates, soccer_model
+ from polymarket_alpha_lab.papersim.adapters import polymarket as pm
++from polymarket_alpha_lab.papersim.euro_soccer_sources import LEAGUES as EUROPEAN_RESEARCH
++from polymarket_alpha_lab.papersim.football_admission.registry import COMPETITIONS as SCORE_RESEARCH
+ from polymarket_alpha_lab.papersim.pipeline import MODEL_VERSION_SOCCER
+
+
+@@ -49,6 +51,8 @@
+     "es2": "西乙", "fr2": "法乙", "bl2": "德乙", "itsb": "意乙", "pt1": "葡超",
+     "tur": "土超", "bel1": "比甲", "sco": "苏超", "jpn": "日职联", "kor": "韩K联",
+ }
++RESEARCH_LEAGUES = EUROPEAN_RESEARCH.keys() | SCORE_RESEARCH.keys()
++RESEARCH_DISCOVERY = "联赛已登记研究模型"
+ HIGHLIGHT_LEAGUES = frozenset({"ucl", "uwcl", "uel", "fifwc", "wc", "wwc", "cwc"})
+ _FIXTURE_SLUG = re.compile(r"^([a-z0-9]+(?:-[a-z0-9]+)*-\d{4}-\d{2}-\d{2})(?:-|$)")
+ _SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+@@ -343,6 +347,8 @@
+             "state": state, "base_slug": base, "game_id": game_id, "root_event_id": root_id,
+             "events": [{"id": row["id"], "slug": row["slug"]} for row in related],
+         }
++        if league in RESEARCH_LEAGUES:
++            fixture["reason"] = RESEARCH_DISCOVERY
+         existing = fixtures.get(identity)
+         if existing and (fixture["home_id"], fixture["away_id"]) != (existing["home_id"], existing["away_id"]):
+             rejected += 1
+@@ -1228,6 +1234,7 @@
+
+
+ _WATCH_REASONS = {
++    "formal_model_unavailable": "本次正式复核缺可用球队模型", "research_only": "本次复核仅作研究",
+     "unsupported_league": "该联赛未纳入可用模型", "model_unavailable": "两队xG或上季数据未通过复核",
+     "lineup_source_paused": "FotMob 首发来源已暂停，等机主决定是否恢复",
+     "source_state_unavailable": "无法核实首发来源状态，尚未读取首发",
+@@ -1259,7 +1266,13 @@
+         details = [f"{option.label}参考价 {option.reference * 100:.1f}¢" for _, option, _ in quotes if option.reference][:2]
+         if details:
+             details.insert(0, "Gamma挂牌")
++    registered_research = fixture.get("league") in RESEARCH_LEAGUES
++    if registered_research and reason == "unsupported_league":
++        reason = "formal_model_unavailable"
++        updates["coverage_gap"] = True
+     explanation = _WATCH_REASONS.get(reason, fixture.get("reason", "继续观察"))
++    if registered_research and explanation in ("联赛未纳入模型，仅观察", "重点比赛，联赛未纳入模型"):
++        explanation = RESEARCH_DISCOVERY
+     text = f"{_match_text(fixture, kickoff)}。仅观察，{explanation}。"
+     if details:
+         text += "，".join(details) + "。"

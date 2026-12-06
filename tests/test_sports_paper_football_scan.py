@@ -10,6 +10,25 @@ from polymarket_alpha_lab.papersim.football_scan import clubs, database, public_
 from tests.test_sports_paper_runtime_adoption import db as db, native as native
 
 
+@pytest.mark.parametrize("league", ["por", "scop", "bel1", "nor", "tur", "bra", "uru1", "uzb1", "col2", "aseanc",
+                                     "bel2", "epl"])
+@pytest.mark.parametrize("highlight", [False, True])
+def test_discovery_distinguishes_registered_research_without_changing_watch(league, highlight):
+    now = datetime(2026, 12, 6, tzinfo=UTC)
+    event = {"id": "12", "gameId": "34", "slug": f"{league}-home-away-2026-12-06", "featured": highlight,
+             "startTime": (now + timedelta(hours=2)).isoformat(), "title": "Home vs. Away"}
+    fixtures, rejected = public_data._event_fixtures({"12": event}, {"12"}, now, now + timedelta(days=1), {})
+    game, = fixtures
+    assert rejected == 0
+    if league == "epl":
+        assert game["reason"] == "联赛模型复核"
+    elif league == "bel2":
+        assert game["reason"] == ("重点比赛，联赛未纳入模型" if highlight else "联赛未纳入模型，仅观察")
+    else:
+        assert game["reason"] == "联赛已登记研究模型"
+    assert game["watch"] == (highlight or league == "epl")
+
+
 def test_discover_uses_public_event_and_reports_unavailable_domestic_input(monkeypatch, tmp_path):
     now = datetime(2026, 11, 29, 8, tzinfo=UTC)
     event = {

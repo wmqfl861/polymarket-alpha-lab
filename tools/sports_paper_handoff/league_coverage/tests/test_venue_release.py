@@ -10,7 +10,7 @@ def test_withdrawn_coverage_installation_upgrades_and_rolls_back_without_mixing_
     skills = Path(os.environ.get("SPORTS_HANDOFF_TEST_SKILLS", Path.home() / ".codex/skills"))
     _, _, stages = release.staged_skills(tmp_path / "initial", skills)
     withdrawn = stages["candidate"]
-    for patch in (release.PITCHAPI_FOCUS_PATCH, release.LINEUP_PAUSE_PATCH,
+    for patch in (release.RESEARCH_DISCOVERY_PATCH, release.PITCHAPI_FOCUS_PATCH, release.LINEUP_PAUSE_PATCH,
                   release.VERIFIED_MODEL_FOCUS_PATCH, release.CALENDAR_MODEL_REPORT_PATCH,
                   release.FOCUS_COMPETITION_PATCH, release.REPORT_COMPETITION_PATCH,
                   release.REPORT_AGE_PATCH, release.FOCUS_CLOCK_PATCH, release.REPORT_CLOCK_PATCH,
@@ -37,7 +37,7 @@ def test_production_baed_and_withdrawn_7411_upgrade_and_rollback_to_exact_bytes(
     for name in release.WIRE_FILES:
         assert release.digest(old / name) == release.PINS[name][release.FORMAL_7411_REVISIONS[name]]
     before_verified_model = copytree(stages["candidate"], tmp_path / "competition_release")
-    for patch in (release.PITCHAPI_FOCUS_PATCH, release.LINEUP_PAUSE_PATCH,
+    for patch in (release.RESEARCH_DISCOVERY_PATCH, release.PITCHAPI_FOCUS_PATCH, release.LINEUP_PAUSE_PATCH,
                   release.VERIFIED_MODEL_FOCUS_PATCH, release.CALENDAR_MODEL_REPORT_PATCH):
         flags = ["--recount"] if patch == release.CALENDAR_MODEL_REPORT_PATCH else []
         subprocess.run(["git", "apply", "--no-index", *flags, "--reverse", patch],

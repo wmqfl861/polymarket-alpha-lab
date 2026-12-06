@@ -642,6 +642,44 @@ def test_prediction_csv_labels_source_refusal_as_blocked():
     assert row["正式原因"] == "赛历来源已暂停"
 
 
+def test_report_and_csv_correct_legacy_research_discovery_without_changing_stored_evidence(db, monkeypatch):
+    import csv
+    from io import StringIO
+
+    from polymarket_alpha_lab.papersim import euro_soccer_prediction_reference as study
+    from tools.sports_paper_handoff.fixture_predictions.export_csv import export
+
+    leagues = ("por", "scop", "bel1", "nor", "tur", "bra", "uru1", "uzb1", "col2", "aseanc")
+    monkeypatch.setattr(study, "read_references", lambda *_: {"by_fixture": {}})
+    legacy_review = {"reason": "unsupported_league", "outcome": "unsupported_league", "stage": "t30",
+                     "coverage": "source_gap", "reviewed": NOW - timedelta(minutes=1)}
+    monkeypatch.setattr(coverage, "_decisions", lambda *_: ({("uru1", 1): legacy_review}, {}))
+    connect, _ = db
+    with connect() as connection:
+        for code in (*leagues, "bel2"):
+            item = fixture(code, watch=False)
+            item["info"].update(league=code, reason="重点比赛，联赛未纳入模型" if code == "uru1" else "联赛未纳入模型，仅观察")
+            connection.execute("""INSERT INTO football_notify.fixture
+                (id,revision,kickoff,fixture_state,info,watch,highlight,first_seen,last_seen)
+                VALUES (%(id)s,1,%(kickoff)s,'scheduled',%(info)s,false,false,%(first_seen)s,%(last_seen)s)""",
+                               {**item, "info": jsonb(item["info"])})
+        report = coverage.report(connection, NOW)
+        snapshots = connection.execute("SELECT DISTINCT info->>'reason' AS reason FROM football_notify.fixture").fetchall()
+    assert {r["reason"] for r in snapshots} == {"重点比赛，联赛未纳入模型", "联赛未纳入模型，仅观察"}
+    stream = StringIO()
+    export(report, stream)
+    exported = {row["比赛编号"]: row for row in csv.DictReader(StringIO(stream.getvalue()))}
+    games = {game["fixture_id"]: game for game in report["fixtures"]}
+    for code in leagues:
+        assert games[code]["discovery_reason"] == exported[code]["发现或采集说明"] == "联赛已登记研究模型"
+        assert games[code]["scope"] == "reference" and exported[code]["正式结论"] in {"数据不足", "流程阻塞"}
+    assert games["uru1"]["decision"]["reason"] == "formal_model_unavailable"
+    assert exported["uru1"]["正式原因"] == "本次正式复核缺可用球队模型"
+    assert games["bel2"]["scope"] == "discovery"
+    assert exported["bel2"]["发现或采集说明"] == "联赛未纳入模型，仅观察"
+    assert exported["bel2"]["正式原因"] == "仅发现赛程，尚无登记模型"
+
+
 def test_published_model_survives_later_scans_in_as_of_and_postgame_reports(db):
     from tests.test_sports_paper_football_prediction_report import START, TIME, attached
 
