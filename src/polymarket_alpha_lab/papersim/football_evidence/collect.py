@@ -4,6 +4,8 @@ from __future__ import annotations
 from . import clubs as model
 from . import database as store
 from . import public_data as feed
+from . import retained_lineups
+from .clubs import prematch as _prematch
 from ..football_admission.windows import FORECAST_END, FORECAST_OPEN
 from ..sports_paper_portfolio_store import jsonb as Jsonb
 from ..euro_soccer_store import source_state, source_status
@@ -111,16 +113,6 @@ class MatchDetails:
                         "http_status": error.http_status, "failed_utc": store.db_now(control).isoformat(),
                     })
                 raise
-
-
-def _prematch(match, kickoff):
-    if match is None:
-        return False
-    payload, general, status, observed = match
-    return (observed < kickoff and feed.stamp(general.get("matchTimeUTCDate")) == kickoff
-            and feed.stamp(status.get("utcTime")) == kickoff and payload.get("ongoing") is False
-            and all(status.get(flag) is False for flag in ("started", "finished", "cancelled"))
-            and status.get("postponed") is not True and status.get("awarded") is not True)
 
 
 def _market_url(market_id):
@@ -427,7 +419,8 @@ def _capture(fixture, now, cache, active, domestic_registration=None, *, get_mat
     matchweek = int(round_id) if round_id and 1 <= int(round_id) <= 60 else None
     context = feed._lineup_evidence(match[0], info, match[3], model.details_url(identity[0])) if match else None
     lineup_audit = {}
-    news, news_reason = feed._news(info, context, kickoff - FORECAST_OPEN, clock, audit=lineup_audit)
+    news, news_reason = retained_lineups.forward_review(
+        info, match, context, kickoff - FORECAST_OPEN, clock, lineup_audit)
     tokens = list(dict.fromkeys(option.token_id for market in markets for option in market.options))
     with ThreadPoolExecutor(max_workers=8) as pool:
         direct = {market.id: pool.submit(_market_data, market.id, clock, deadline) for market in markets}

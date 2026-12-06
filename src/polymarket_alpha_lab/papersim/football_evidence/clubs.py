@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from ..football_admission.calendar import COMPETITIONS, MODEL_AGE, details_url
-from .public_data import numeric_id, record
+from .public_data import numeric_id, record, stamp
 import re
 
 
@@ -27,3 +27,13 @@ def _prematch_identity(payload):
         numeric_id(record(general.get("homeTeam")).get("id")),
         numeric_id(record(general.get("awayTeam")).get("id")),
     )
+
+
+def prematch(match, kickoff):
+    if match is None:
+        return False
+    payload, general, status, observed = match
+    return (observed < kickoff and stamp(general.get("matchTimeUTCDate")) == kickoff
+            and stamp(status.get("utcTime")) == kickoff and payload.get("ongoing") is False
+            and all(status.get(flag) is False for flag in ("started", "finished", "cancelled"))
+            and status.get("postponed") is not True and status.get("awarded") is not True)
