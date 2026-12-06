@@ -272,6 +272,19 @@ class StudyStore:
     def _register(self, content, kind, source, fetched_at):
         return snapshots.register_snapshot(self.conn, snapshots.SnapshotRegistration(content, kind, source, fetched_at))
 
+    def _seal_response(self, request, raw, requested_at, received_at):
+        """Archive a validated public request and its exact response bytes atomically."""
+        source = _NAMESPACE + "/requests/" + sha256(_encode(request)).hexdigest()
+        with self.conn.transaction():
+            digest = self._register(raw, _RAW, source, received_at)["content_sha256"]
+            receipt = {"namespace": _NAMESPACE, "request_key": source, "receipt_id": str(uuid4()),
+                       "request": request, "requested_at": requested_at.isoformat(),
+                       "received_at": received_at.isoformat(), "body_sha256": digest}
+            registered = self._register(_encode(receipt), _RECEIPT, source, received_at)
+            if registered["kind"] != _RECEIPT or registered["source"] != source:
+                raise ValueError("euro_study_receipt_binding_invalid")
+        return digest, registered["content_sha256"]
+
     def _cached(self, source, now, max_age):
         with self.conn.transaction():
             row = self.conn.execute(
@@ -305,15 +318,7 @@ class StudyStore:
             received_at = _utc_now()
             if decode_calendar is not None:
                 payload = decode_calendar(raw, received_at)
-            with self.conn.transaction():
-                digest = self._register(raw, _RAW, source, received_at)["content_sha256"]
-                receipt = {"namespace": _NAMESPACE, "request_key": source, "receipt_id": str(uuid4()),
-                           "request": request, "requested_at": requested_at.isoformat(),
-                           "received_at": received_at.isoformat(), "body_sha256": digest}
-                registered = self._register(_encode(receipt), _RECEIPT, source, received_at)
-                if registered["kind"] != _RECEIPT or registered["source"] != source:
-                    raise ValueError("euro_study_receipt_binding_invalid")
-            receipt_digest = registered["content_sha256"]
+            digest, receipt_digest = self._seal_response(request, raw, requested_at, received_at)
             if received_at < requested_at:
                 raise ValueError("euro_study_receipt_time_invalid")
         else:

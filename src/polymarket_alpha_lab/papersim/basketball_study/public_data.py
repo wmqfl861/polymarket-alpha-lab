@@ -1,5 +1,6 @@
 """Daily basketball research routines from the registered football_feed source."""
 from __future__ import annotations
+from contextvars import ContextVar
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 import hashlib
@@ -9,6 +10,8 @@ import re
 import time
 from . import book_archive as paper_book_archive
 from polymarket_alpha_lab.papersim.adapters import polymarket as pm
+
+response_observer = ContextVar("basketball_public_response_observer", default=None)
 
 _SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 _TEAM_TITLE = re.compile(r"\s+vs?\.?\s+", re.I)
@@ -77,7 +80,11 @@ def public_budget(deadline, requests=1, limit=4 * 1024**2, total=None):
 
 
 def _public(url, budget, clock, opener=None):
+    observe = response_observer.get()
+    requested = clock() if observe is not None else None
     raw, fetched = pm._fetch_bytes(url, opener=opener or pm.BoundedPublicOpener(), budget=budget, now_utc=clock)
+    if observe is not None:
+        observe(url, raw, requested, fetched)
     if url == pm.CLOB_BASE_URL + "/books" or url.startswith(pm.CLOB_BOOK_URL + "?"):
         return paper_book_archive.retain(raw, fetched, pm._decode_json), fetched
     return pm._decode_json(raw), fetched

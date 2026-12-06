@@ -2,7 +2,7 @@
 from __future__ import annotations
 import json
 import time
-from . import basketball, college as model, database as store, public_data as feed
+from . import basketball, college as model, college_scoreboard_receipts, database as store, public_data as feed
 from ..basketball_study.cache import cached
 from ..sports_paper_portfolio_store import jsonb as Jsonb
 from collections import Counter
@@ -13,9 +13,7 @@ from importlib.resources import files
 
 
 def board(league, day, clock, deadline):
-    gender, _, _ = model.LEAGUES[league]
-    slug = gender + "-college-basketball"
-    url = f"{basketball.ESPN}/{slug}/scoreboard?dates={day:%Y%m%d}&groups=50&limit=200"
+    url = college_scoreboard_receipts.board_url(league, day)
     payload, at = basketball._get_safe(url, deadline, clock)
     return parse_scoreboard(league, day, url, payload, at, limit=200)
 
@@ -379,6 +377,9 @@ def collect(connection, *, now=None, window_only=False):
     requested = {(row["info"]["league"], model.season_day(row["kickoff"])) for row in fixtures
                  if not row["predicted"] or (not row["priced"] and
                      row["kickoff"] - timedelta(minutes=30) <= now < row["kickoff"] - timedelta(minutes=20))}
+    pregame_days = {(row["info"]["league"], model.season_day(row["kickoff"])) for row in fixtures
+                    if not window_only and not row["predicted"] and row["kickoff"] <= now + timedelta(hours=24)}
+    capture_keys = pregame_days | {(league, day - timedelta(days=1)) for league, day in pregame_days}
     # A long outage fills in history in order on successive scans. Keep
     # forecast coverage explicit while any required day is missing.
     for league in model.LEAGUES:
@@ -401,8 +402,8 @@ def collect(connection, *, now=None, window_only=False):
         requested.update(result_days)
     deadline = time.monotonic() + 36
     keys = sorted(requested | {(league, day - timedelta(days=1)) for league, day in requested})
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        boards = dict(zip(keys, pool.map(lambda key: board(*key, clock, deadline), keys)))
+    boards, schedule_receipts = college_scoreboard_receipts.read_boards(
+        board, keys, capture_keys, clock, deadline, root=college_scoreboard_receipts.configured_root())
     event_days = {key: _event_day(boards, *key) for key in requested}
     reconciled, terminal_gaps = _reconcile(pending, event_days, clock)
     with connection.transaction():
@@ -495,6 +496,7 @@ def collect(connection, *, now=None, window_only=False):
     return {"state": "complete" if all(boards.values()) else "partial", "observed_at": feed.utc_iso(clock()),
             "registered_at": registry["registered_at"], "model_version": model.VERSION, "fixtures": len(fixtures),
             **({"forecast_gaps": forecast_gaps} if forecast_gaps else {}),
+            **({"scoreboard_receipts": schedule_receipts} if schedule_receipts is not None else {}),
             "forecast_by_league": dict(placed), "new_forecasts": newly, "gaps": dict(reasons), "verified_finals": resolved,
             "corrected_finals": corrections, "verified_market_payouts": market_states["verified"], "void_markets": market_states["void"],
             "terminal_market_gaps": dict(terminal_gaps),
