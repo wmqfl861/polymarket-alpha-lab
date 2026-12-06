@@ -27,16 +27,26 @@ def utc(value):
 
 
 def identity(fixture):
+    if not isinstance(fixture, dict):
+        return None
     info = fixture.get("info", fixture)
-    if info.get("league") != "epl" or info.get("sport", "football") != "football":
+    if not isinstance(info, dict) or info.get("league") != "epl" or info.get("sport", "football") != "football":
+        return None
+    if any(row[key] != "scheduled" for row in (fixture, info) for key in ("state", "fixture_state") if key in row):
         return None
     ident = fixture.get("id", fixture.get("fixture_id"))
     rev, home, away = fixture.get("revision"), info.get("home"), info.get("away")
     if (not all(isinstance(v, str) and v for v in (ident, home, away)) or home == away
             or type(rev) is not int or rev < 1):
         return None
+    try:
+        kickoff = utc(fixture.get("kickoff"))
+        if "kickoff" in info and utc(info["kickoff"]) != kickoff:
+            return None
+    except (OverflowError, TypeError, ValueError):
+        return None
     return {"id": ident, "revision": rev, "league": "epl", "home": home, "away": away,
-            "kickoff": utc(fixture["kickoff"]).isoformat()}
+            "kickoff": kickoff.isoformat()}
 
 
 def key_prefix(binding):
@@ -59,7 +69,7 @@ def read_forecast(connection, fixture, now):
     """Read the last published decision for this exact fixture revision at the requested instant."""
     now = utc(now)
     binding = identity(fixture)
-    if not binding or now < REGISTERED_AT or fixture.get("fixture_state") in ("cancelled", "postponed"):
+    if not binding or now < REGISTERED_AT:
         return None
     prefix = key_prefix(binding)
     row = connection.execute("""

@@ -110,7 +110,7 @@ def synchronize(connection, now, *, reader_factory=HistoryReader, current_model_
         if not locked:
             return {"state": "already_running"}
         rows = connection.execute("""
-            SELECT id, revision, kickoff, info, last_seen FROM football_notify.fixture
+            SELECT id, revision, kickoff, info, last_seen, fixture_state FROM football_notify.fixture
              WHERE fixture_state='scheduled' AND first_seen<=%s AND last_seen<=%s AND kickoff>%s AND kickoff<=%s
                AND coalesce(info->>'sport','football')='football' AND info->>'league'='epl' ORDER BY id
         """, (cutoff, cutoff, cutoff, cutoff + timedelta(hours=24))).fetchall()

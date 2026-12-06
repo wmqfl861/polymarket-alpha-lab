@@ -80,3 +80,40 @@ def test_target_requires_unique_order_exact_time_and_unfinished_source():
         assert prepared["status"] == "unavailable" and fit is None
     data[1][4]["finished"] = True
     assert sync._assessment(FIXTURE, data)[0]["reason"] == "source_fixture_changed_or_finished"
+
+
+def test_nested_fixture_status_and_clocks_must_agree_with_the_registered_revision():
+    info = {**FIXTURE, "state": "scheduled", "kickoff": TIP.isoformat().replace("+00:00", "Z")}
+    row = {**FIXTURE, "fixture_state": "scheduled", "info": info}
+    assert reference.identity(row) == FIXTURE
+    for updates in ({"state": "finished"}, {"state": None}, {"fixture_state": "postponed"},
+                    {"kickoff": (TIP + timedelta(seconds=1)).isoformat()},
+                    {"kickoff": None}, {"kickoff": "invalid"}, {"kickoff": TIP.replace(tzinfo=None)}):
+        assert reference.identity({**row, "info": {**info, **updates}}) is None
+    for updates in ({"fixture_state": "cancelled"}, {"kickoff": None}, {"kickoff": "invalid"}, {"info": None}):
+        assert reference.identity({**row, **updates}) is None
+
+
+def test_bad_fixture_cannot_stop_an_adjacent_forecast_or_expose_an_old_result(db, monkeypatch):
+    connect, _ = db
+    seen = []
+
+    def load(reader, fixtures, cutoff):
+        seen.extend(f["id"] for f in fixtures)
+        return packet(FIXTURE, cutoff)
+
+    monkeypatch.setattr(sync.sources, "load", load)
+    monkeypatch.setattr(sync, "_db_now", lambda conn: NOW + timedelta(seconds=1))
+    with connect() as conn:
+        register(conn)
+        bad = {**FIXTURE, "kickoff": "invalid", "state": "scheduled"}
+        conn.execute("""INSERT INTO football_notify.fixture(id,revision,kickoff,fixture_state,info,watch,highlight,
+            first_seen,last_seen) VALUES('bad-row',1,%s,'scheduled',%s,false,false,%s,%s)""",
+                     (TIP, jsonb(bad), NOW, NOW))
+        assert sync.synchronize(conn, NOW)["decisions"] == {"fixture_identity_unverified": 1, "score_only_research": 1}
+        assert seen == [FIXTURE["id"]]
+        publication = reference.read_forecast(conn, FIXTURE, NOW + timedelta(seconds=1))
+        for updates in ({"state": "finished"}, {"kickoff": bad["kickoff"]}):
+            assert reference.read_forecast(conn, {**FIXTURE, "info": {**FIXTURE, **updates}},
+                                           NOW + timedelta(seconds=1)) is None
+        assert reference.read_forecast(conn, FIXTURE, NOW + timedelta(seconds=1)) == publication
