@@ -466,13 +466,21 @@ def _match_fixture(fixture, calendar, *, pitchapi_block=None):
         if pitchapi_block is not None:
             if same_team(fixture.get(side), row.get(side)):
                 return True
-            team_ids = record(pitchapi_block.get("fotmob_team_ids"))
-            if (not numeric_id(record(pitchapi_block.get("fotmob_match_ids")).get(mid))
-                    or not all(numeric_id(team_ids.get(row[k])) for k in ("home_id", "away_id"))):
-                return False
             crosswalk = PITCHAPI_TEAM_NAMES.get((fixture.get("league"), team_key(fixture.get(side))))
+            if crosswalk is None:
+                return False
+            provider_name, pitchapi_team_id, fotmob_team_id = crosswalk
             vendor_id = row[side + "_id"]
-            return crosswalk == (team_key(row[side]), vendor_id, team_ids[vendor_id])
+            if (provider_name != team_key(row[side]) or pitchapi_team_id != vendor_id):
+                return False
+            if pitchapi_block.get("provider") == "pitchapi":
+                return True
+            team_ids = record(pitchapi_block.get("fotmob_team_ids"))
+            return (
+                numeric_id(record(pitchapi_block.get("fotmob_match_ids")).get(mid))
+                and all(numeric_id(team_ids.get(row[k])) for k in ("home_id", "away_id"))
+                and team_ids[vendor_id] == fotmob_team_id
+            )
         return any(same_team(fixture.get(name), row.get(fotmob_name))
                    for name in (side, f"{side}_alias") for fotmob_name in (side, f"{side}_short"))
 

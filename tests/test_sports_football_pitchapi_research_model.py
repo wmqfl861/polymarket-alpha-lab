@@ -165,6 +165,29 @@ def test_provider_name_crosswalk_requires_same_kickoff_opponent_and_two_independ
     assert clubs._match_fixture(f, calendar, pitchapi_block={**block, "fotmob_match_ids": {}}) is None
 
 
+@pytest.mark.parametrize("league,listed,provider,vendor_id", [
+    ("bun", "BV Borussia 09 Dortmund", "Borussia Dortmund", "t_386iz1"),
+    ("sea", "SS Lazio", "Lazio", "t_0KBH0z"),
+    ("ere", "SBV Excelsior", "Excelsior", "t_0YKcf0"),
+])
+def test_pitchapi_calendar_crosswalk_matches_without_fotmob_identifiers(league, listed, provider, vendor_id):
+    fixture = dict(league=league, home=listed, away="Opponent", kickoff=KICK.isoformat())
+    row = dict(home=provider, away="Opponent", home_id=vendor_id, away_id="t_other1",
+               kickoff=KICK.isoformat())
+    calendar = {"m_match1": row}
+    block = {"provider": "pitchapi"}
+
+    assert clubs._match_fixture(fixture, calendar, pitchapi_block=block) == ("m_match1", row)
+    assert clubs._match_fixture({**fixture, "kickoff": AT.isoformat()}, calendar,
+                                pitchapi_block=block) is None
+    assert clubs._match_fixture({**fixture, "away": "Other opponent"}, calendar,
+                                pitchapi_block=block) is None
+    assert clubs._match_fixture({**fixture, "league": "another"}, calendar,
+                                pitchapi_block=block) is None
+    assert clubs._match_fixture(fixture, {"m_other": {**row, "home_id": "t_wrong"}},
+                                pitchapi_block=block) is None
+
+
 @pytest.mark.parametrize("case", ["matched_gaps", "ready", "no_listings", "unmatched", "already_started"])
 def test_pitchapi_only_requests_current_team_gaps_and_needed_full_prior(monkeypatch, case):
     fixture, cache, official, target, sample, access = fixture_and_cache(monkeypatch)
