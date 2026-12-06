@@ -42,28 +42,31 @@ def score(home, away):
     return home, away
 
 
-def publication(reader, catalog, pin, inventory, select):
+def publication(reader, catalog, pin, inventory, select, *, cutoff=CUTOFF):
     dataset, version, digest = pin
     record, = [r for r in catalog if (r["dataset_id"], r["version"], r["manifest_sha256"]) == pin]
     published = instant(record["published_at"])
-    require(published <= CUTOFF, "publication outside the registered cutoff")
-    options = {"as_of": CUTOFF.isoformat()}
+    require(published <= cutoff, "publication outside the registered cutoff")
+    options = {"as_of": cutoff.isoformat()}
     manifest = reader.manifest(dataset, version, digest, **options)
     members = [e for e in manifest["files"] if select(e)]
     bodies = reader.read(manifest, members, **options)
     for entry in members:
-        if entry["publisher_received_at"]:
-            require(instant(entry["publisher_received_at"]) <= published, "source receipt after publication")
+        received = instant(entry["publisher_received_at"]) if entry["publisher_received_at"] else None
+        if received:
+            require(received <= published, "source receipt after publication")
+        if entry["source_published_at"]:
+            require(instant(entry["source_published_at"]) <= (received or published), "source publication clock invalid")
     inventory.append({"dataset": dataset, "version": version, "manifest_sha256": digest, "batch": record["batch_id"],
                       "center_published_at": published.isoformat(), "members": members})
     return [(e, bodies[e["path"]]) for e in members]
 
 
-def past_seasons(reader, catalog, inventory):
+def past_seasons(reader, catalog, inventory, *, cutoff=CUTOFF):
     sources = json.loads((epl_scores.RESEARCH / "sources.json").read_bytes())
     pins = {"research/" + sources[c]["receipt_sha256"]: c for c in ("2425", "2526")}
     selected = publication(reader, catalog, (epl_scores.CENTER_DATASET, epl_scores.CENTER_VERSION, epl_scores.CENTER_MANIFEST),
-                           inventory, lambda e: e["receipt_id"] in pins)
+                           inventory, lambda e: e["receipt_id"] in pins, cutoff=cutoff)
     require(len(selected) == 2, "both registered warm-up seasons required")
     history = []
     for entry, body in selected:
@@ -79,16 +82,19 @@ def past_seasons(reader, catalog, inventory):
     return history
 
 
-def season_calendar(parts):
+def season_calendar(parts, *, last_training=LAST_TRAINING):
     full, = [body for e, body in parts if e["path"] == EPL_UTC_PATH]
     by_pair, fixtures = {}, {}
     for g in json.loads(full):
         ident = g["matchID"]
         clubs = pair(g["team1"]["teamName"], g["team2"]["teamName"])
-        require(type(ident) is int and ident not in fixtures and clubs not in by_pair, "ambiguous season fixture")
+        require(type(ident) is int and ident > 0 and ident not in fixtures and clubs not in by_pair
+                and all(clubs) and clubs[0] != clubs[1], "ambiguous season fixture")
         by_pair[clubs] = ident
-        fixtures[ident] = {"id": ident, "clubs": clubs, "kickoff": instant(g["matchDateTimeUTC"]),
-                           "scores": set(), "issues": set(), "evidence": set()}
+        ids = (g["team1"]["teamId"], g["team2"]["teamId"])
+        require(all(type(club_id) is int and club_id > 0 for club_id in ids) and ids[0] != ids[1], "ambiguous club IDs")
+        fixtures[ident] = {"id": ident, "clubs": clubs, "team_ids": ids, "kickoff": instant(g["matchDateTimeUTC"]),
+                           "scores": set(), "issues": set(), "evidence": set(), "finished": False}
     teams = {name for clubs in by_pair for name in clubs}
     require(len(teams) == 20 and set(by_pair) == set(permutations(teams, 2)), "incomplete league identity")
     for e, body in sorted(parts, key=lambda item: instant(item[0]["publisher_received_at"])):
@@ -99,9 +105,13 @@ def season_calendar(parts):
             item = fixtures[g["matchID"]]
             clubs = pair(g["team1"]["teamName"], g["team2"]["teamName"])
             kickoff = instant(g["matchDateTimeUTC"])
-            if clubs != item["clubs"] or kickoff != item["kickoff"]:
+            ids = g["team1"]["teamId"], g["team2"]["teamId"]
+            if clubs != item["clubs"] or ids != item["team_ids"] or kickoff != item["kickoff"]:
                 item["issues"].add("calendar_pair_or_kickoff_conflict")
-            if item["kickoff"] > LAST_TRAINING or g["matchIsFinished"] is not True:
+            require(type(g["matchIsFinished"]) is bool, "source match status unverified")
+            if g["matchIsFinished"]:
+                item["finished"] = True
+            if item["kickoff"] > last_training or not g["matchIsFinished"]:
                 continue
             require(received > kickoff, "premature final score observation")
             finals = [r for r in g["matchResults"] if r["resultTypeKind"] == "After90Minutes"]
@@ -111,10 +121,15 @@ def season_calendar(parts):
     return by_pair, fixtures
 
 
-def add_dated_score(fixtures, by_pair, clubs, day, result, digest):
+def add_dated_score(fixtures, by_pair, clubs, day, result, digest, *, last_training=LAST_TRAINING, received=None):
     item = fixtures[by_pair[clubs]]
     london_day = item["kickoff"].astimezone(epl_scores.LONDON).date().isoformat()
-    if item["kickoff"] <= LAST_TRAINING:
+    if received is not None:
+        item["finished"] = True
+        if received <= item["kickoff"]:
+            item["issues"].add("score_received_before_kickoff")
+            return
+    if item["kickoff"] <= last_training:
         if day != london_day:
             item["issues"].add("dated_score_does_not_match_fixture")
         else:
@@ -122,15 +137,19 @@ def add_dated_score(fixtures, by_pair, clubs, day, result, digest):
             item["evidence"].add(digest)
 
 
-def current_season(reader, catalog, inventory):
-    parts = publication(reader, catalog, OPENLIGADB, inventory, lambda e: "/getmatchdata/pl/2026" in e["path"])
-    by_pair, fixtures = season_calendar(parts)
-    (entry, body), = publication(reader, catalog, OPENFOOTBALL, inventory, lambda e: e["path"] == "2026-27/en.1.json")
-    for g in json.loads(body)["matches"]:
-        final = g.get("score")
-        if isinstance(final, dict) and "ft" in final:
-            add_dated_score(fixtures, by_pair, pair(g["team1"], g["team2"]), g["date"], final["ft"], entry["sha256"])
-    (entry, body), = publication(reader, catalog, SCORE_BATCH, inventory, lambda e: e["path"] == SCORE_PATH)
+def current_season(reader, catalog, inventory, *, cutoff=CUTOFF, extra_liga=(), extra_openfootball=()):
+    limit = cutoff - epl_scores.RESULT_LAG
+    parts = publication(reader, catalog, OPENLIGADB, inventory,
+                        lambda e: "/getmatchdata/pl/2026" in e["path"], cutoff=cutoff)
+    by_pair, fixtures = season_calendar([*parts, *extra_liga], last_training=limit)
+    original = publication(reader, catalog, OPENFOOTBALL, inventory, lambda e: e["path"] == "2026-27/en.1.json", cutoff=cutoff)
+    for entry, body in (*original, *extra_openfootball):
+        for g in json.loads(body)["matches"]:
+            final = g.get("score")
+            if isinstance(final, dict) and "ft" in final:
+                add_dated_score(fixtures, by_pair, pair(g["team1"], g["team2"]), g["date"], final["ft"], entry["sha256"],
+                                last_training=limit, received=instant(entry["publisher_received_at"]))
+    (entry, body), = publication(reader, catalog, SCORE_BATCH, inventory, lambda e: e["path"] == SCORE_PATH, cutoff=cutoff)
     delta = json.loads(body)
     require((delta["league"], delta["season"]) == ("en", SEASON), "wrong score delta")
     for g in delta["rows"]:
@@ -138,9 +157,10 @@ def current_season(reader, catalog, inventory):
         require(g["league"] == "en" and g["season"] == SEASON and g["stage"] == "regular" and
                 instant(attribution["publisher_received_at"]) <= instant(inventory[-1]["center_published_at"]),
                 "score supplied outside its registered season or receipt")
-        add_dated_score(fixtures, by_pair, pair(g["home"], g["away"]), g["date"], (g["h90"], g["a90"]), entry["sha256"])
+        add_dated_score(fixtures, by_pair, pair(g["home"], g["away"]), g["date"], (g["h90"], g["a90"]), entry["sha256"],
+                        last_training=limit, received=instant(attribution["publisher_received_at"]))
     # This fixed correction batch covers Belgium, Denmark and France. A future change must be examined explicitly.
-    manifest = reader.manifest(*CORRECTIONS, as_of=CUTOFF.isoformat())
+    manifest = reader.manifest(*CORRECTIONS, as_of=cutoff.isoformat())
     require(not any(e["path"].startswith("football/en/") for e in manifest["files"]), "EPL score correction requires review")
     corrections = {"manifest_sha256": CORRECTIONS[2], "paths_checked": [e["path"] for e in manifest["files"]]}
     return by_pair, fixtures, delta["attribution"], corrections
