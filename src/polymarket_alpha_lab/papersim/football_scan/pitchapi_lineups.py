@@ -6,7 +6,7 @@ from datetime import timedelta
 
 from ..football_admission.calendar import MODEL_AGE
 from ..football_evidence.public_data import CONFIRMED_BASELINE, published_lineup_time
-from ..store_psycopg import driver_error_type
+from ..store_psycopg import optional_driver_errors
 from . import pitchapi
 from .public_data import document_digest, record, stamp, utc_iso
 from .service import historical_owner, stage_windows
@@ -83,7 +83,7 @@ def _read(requests, mid, opening):
     try:
         url = pitchapi.lineups_url(mid)
         return requests.cached(url, opening) or requests.fetch(url)
-    except driver_error_type():
+    except optional_driver_errors():
         raise pitchapi.PitchAPIError("pitchapi_archive_read_failed") from None
 
 

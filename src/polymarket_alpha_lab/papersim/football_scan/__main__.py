@@ -7,12 +7,13 @@ import os
 from pathlib import Path
 from subprocess import TimeoutExpired
 
+from polymarket_alpha_lab.project_postgres.files import ProjectDatabaseError
 from . import database, pitchapi, service
 from ..euro_soccer_store import calendar_status, recover_calendar
 from ..sports_paper_portfolio_store import StoreError, require_relations
 from ..store_psycopg import connect_managed
 from ..store_psycopg import connect_sports_paper_peer as connect
-from ..store_psycopg import driver_error_type
+from ..store_psycopg import optional_driver_errors
 
 
 def _pitchapi_archive():
@@ -22,13 +23,13 @@ def _pitchapi_archive():
         if not root.is_absolute():
             return nullcontext()
         return connect_managed(root)
-    except Exception as error:
+    except ModuleNotFoundError as error:
+        if error.name != "psycopg":
+            raise
+        return nullcontext()
+    except (OSError, ValueError, KeyError, TypeError, ProjectDatabaseError, *optional_driver_errors()):
         # Discovery can still use its other sources. The scan records this archive failure.
-        if isinstance(error, (OSError, ValueError, KeyError, TypeError, RuntimeError)) or isinstance(
-            error, driver_error_type()
-        ):
-            return nullcontext()
-        raise
+        return nullcontext()
 
 
 def preflight(connection):
@@ -100,9 +101,7 @@ def main(argv=None):
         result = {"state": "error", "reason": str(error)}
     except (OSError, TimeoutExpired):
         result = {"state": "error", "reason": "notification_operation_unavailable"}
-    except Exception as error:
-        if not isinstance(error, driver_error_type()):
-            raise
+    except optional_driver_errors():
         reason = ("pitchapi_archive_database_unavailable" if args.pitchapi_status or args.resume_pitchapi is not None
                   else "notification_postgres_unavailable_or_query_failed")
         result = {"state": "error", "reason": reason}

@@ -7,7 +7,7 @@ import re
 
 from ..football_admission.calendar import COMPETITIONS, MODEL_AGE
 from ..football_evidence.clubs import _season
-from ..store_psycopg import driver_error_type
+from ..store_psycopg import optional_driver_errors
 from . import clubs, pitchapi
 from .public_data import document_digest, record, stamp, utc_iso
 
@@ -114,5 +114,5 @@ def attach_calendars(rows, now):
         for row in candidates:
             if row["id"] in verified:
                 row["verified_pitchapi_calendar"] = verified[row["id"]]
-    except (pitchapi.PitchAPIError, driver_error_type()):
+    except (pitchapi.PitchAPIError, *optional_driver_errors()):
         return

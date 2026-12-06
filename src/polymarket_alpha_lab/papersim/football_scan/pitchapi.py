@@ -20,7 +20,7 @@ from uuid import uuid4
 
 from .. import snapshots
 from ..store import PapersimStoreError
-from ..store_psycopg import driver_error_type
+from ..store_psycopg import optional_driver_errors
 
 
 BASE_URL = "https://api.pitchapi.dev/v1"
@@ -278,9 +278,7 @@ class PitchAPIClient:
                 yield
         except PitchAPIError:
             raise
-        except PapersimStoreError:
-            raise PitchAPIError(failure) from None
-        except driver_error_type():
+        except (PapersimStoreError, *optional_driver_errors()):
             raise PitchAPIError(failure) from None
 
     def _source_lock(self):
@@ -510,10 +508,8 @@ class PitchAPIClient:
                     raise PitchAPIError("pitchapi_receipt_snapshot_conflict", status)
         except PitchAPIError:
             raise
-        except Exception as error:
-            if isinstance(error, PapersimStoreError) or isinstance(error, driver_error_type()):
-                raise PitchAPIError("pitchapi_archive_write_failed", status) from None
-            raise
+        except (PapersimStoreError, *optional_driver_errors()):
+            raise PitchAPIError("pitchapi_archive_write_failed", status) from None
 
         if refusal:
             raise PitchAPIError(refusal, status, pause_sha256=receipt_digest)

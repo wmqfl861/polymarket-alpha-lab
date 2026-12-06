@@ -6,6 +6,7 @@ from datetime import UTC, datetime, timedelta
 from hashlib import sha256
 import json
 from pathlib import Path
+import sys
 from unittest.mock import Mock, MagicMock
 
 import pytest
@@ -14,6 +15,7 @@ from polymarket_alpha_lab.papersim import snapshots, store_psycopg
 from polymarket_alpha_lab.papersim.store import PapersimStoreError
 from polymarket_alpha_lab.papersim.football_scan import __main__ as cli
 from polymarket_alpha_lab.papersim.football_scan import database, pitchapi, public_data
+from polymarket_alpha_lab.papersim.football_scan import pitchapi_lineups, pitchapi_focus
 from tests.test_papersim_capture_marks_native import _D1_NATIVE, d1_capture_project as d1_capture_project
 
 
@@ -139,7 +141,7 @@ def test_archive_error_is_classified_separately_and_retains_source_status(monkey
 ])
 def test_archive_lock_or_read_failure_reports_dependency_before_any_transport(method, reason, monkeypatch):
     archive = MagicMock()
-    monkeypatch.setattr(pitchapi, "driver_error_type", lambda: RuntimeError)
+    monkeypatch.setattr(store_psycopg, "driver_error_type", lambda: RuntimeError)
     archive.execute.side_effect = RuntimeError("private driver details")
     transport = Mock(side_effect=AssertionError("unexpected request"))
     client = pitchapi.PitchAPIClient(archive, transport=transport)
@@ -147,6 +149,48 @@ def test_archive_lock_or_read_failure_reports_dependency_before_any_transport(me
         getattr(client, method)(pitchapi.league_catalog_url())
     assert str(error.value) == reason
     transport.assert_not_called()
+
+
+def test_no_driver_preserves_lineup_refusal_and_unrelated_archive_errors(monkeypatch):
+    monkeypatch.setitem(sys.modules, "psycopg", None)
+    request = Mock()
+    refusal = pitchapi.PitchAPIError("pitchapi_http_refused", 403, pause_sha256="a" * 64)
+    request.cached.side_effect = refusal
+    with pytest.raises(pitchapi.PitchAPIError) as failed:
+        pitchapi_lineups._read(request, "m_abc123", datetime.now(UTC))
+    assert failed.value is refusal
+    request.fetch.assert_not_called()
+
+    fault = RuntimeError("unexpected programming error")
+    archive = MagicMock()
+    archive.execute.side_effect = fault
+    transport = Mock()
+    client = pitchapi.PitchAPIClient(archive, transport=transport)
+    with pytest.raises(RuntimeError) as failed:
+        client.read_archived(pitchapi.league_catalog_url())
+    assert failed.value is fault
+    transport.assert_not_called()
+
+
+def test_no_driver_focus_and_cli_preserve_domain_and_programming_failures(monkeypatch, capsys):
+    from tests.test_sports_football_pitchapi_focus import fixture, NOW
+
+    monkeypatch.setitem(sys.modules, "psycopg", None)
+    row = fixture()
+    dependency = Mock(side_effect=ModuleNotFoundError(name="psycopg"))
+    monkeypatch.setattr(cli, "connect_managed", dependency)
+    assert cli.main(["--pitchapi-status"]) == 1
+    assert json.loads(capsys.readouterr().out)["reason"] == "pitchapi_archive_database_unavailable"
+    fault = RuntimeError("unexpected programming error")
+    dependency.side_effect = fault
+    for action in (lambda: cli.main(["--pitchapi-status"]), lambda: pitchapi_focus.attach_calendars([row], NOW)):
+        with pytest.raises(RuntimeError) as failed:
+            action()
+        assert failed.value is fault
+    dependency.side_effect = ModuleNotFoundError(name="an_unrelated_component")
+    with pytest.raises(ModuleNotFoundError) as failed:
+        cli.main(["--pitchapi-status"])
+    assert failed.value.name == "an_unrelated_component"
 
 
 @_D1_NATIVE

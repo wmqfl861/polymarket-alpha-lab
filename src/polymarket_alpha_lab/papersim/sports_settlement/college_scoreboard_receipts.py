@@ -62,7 +62,11 @@ def read_boards(read, keys, capture_keys, clock, deadline, *, root):
                     body_sha, receipt_sha = store._seal_response(request, raw, requested, received)
                     references[f"{league}/{day}"] = {"source": url, "sha256": body_sha, "receipt_sha256": receipt_sha,
                                                       "received_at": public_data.utc_iso(received)}
-        except (OSError, RuntimeError, ValueError, store_psycopg.driver_error_type()):
+        except (OSError, RuntimeError, ValueError, *store_psycopg.optional_driver_errors()):
+            counts["archive_unavailable"] = len(captured) - len(references)
+        except ModuleNotFoundError as error:
+            if error.name != 'psycopg':
+                raise
             counts["archive_unavailable"] = len(captured) - len(references)
     return boards, {"state": "complete" if len(references) == len(capture_keys) else "partial",
                     "expected": len(capture_keys), "references": references, "gaps": dict(+counts)}

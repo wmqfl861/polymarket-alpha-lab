@@ -54,6 +54,27 @@ def test_archive_failure_leaves_parsed_games_available_and_does_not_retry_http(t
     assert public_data.response_observer.get() is None
 
 
+@pytest.mark.parametrize('module_name', ['psycopg', 'unrelated_module'])
+def test_missing_archive_driver_only_marks_the_receipt_gap(module_name, tmp_path, monkeypatch):
+    calls = fake_transport(monkeypatch)
+    instance = tmp_path / '.local/postgres/instance.json'
+    instance.parent.mkdir(parents=True)
+    instance.write_text('{}')
+
+    def unavailable(root):
+        raise ModuleNotFoundError(name=module_name)
+
+    monkeypatch.setattr(store_psycopg, 'connect_managed', unavailable)
+    if module_name == 'psycopg':
+        boards, receipt = load(tmp_path)
+        assert boards[KEY]['games'] == {} and receipt['gaps'] == {'archive_unavailable': 1}
+    else:
+        with pytest.raises(ModuleNotFoundError) as failure:
+            load(tmp_path)
+        assert failure.value.name == module_name
+    assert calls == [receipts.board_url(*KEY)]
+
+
 @pytest.mark.skipif(os.environ.get("POLYMARKET_ALPHA_LAB_RUN_NATIVE_PROJECT_POSTGRES") != "1",
                     reason="native managed and research databases are opt-in")
 def test_natural_scan_archives_only_its_existing_target_slates_and_price_window_preserves_forecast(
