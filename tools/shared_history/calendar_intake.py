@@ -106,6 +106,23 @@ def exchange_tool():
     return receive_peer
 
 
+def exchange_target():
+    route = CONTROL / "calendar-exchange-route.sha256"
+    check(route.is_file(), "exchange_route_unregistered")
+    expected = route.read_text(encoding="ascii").strip()
+    check(SHA.fullmatch(expected), "invalid_exchange_route_registration")
+    result = subprocess.run(["hc", "machine", "ls", "--json"], stdin=subprocess.DEVNULL,
+                            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=10)
+    check(result.returncode == 0, "registered_exchange_machine_unavailable")
+    matches = []
+    for machine in load(result.stdout)["machines"]:
+        name = machine.get("name")
+        if machine.get("temporary") is False and isinstance(name, str) and digest(name.encode()) == expected:
+            matches.append(name)
+    check(len(matches) == 1, "registered_exchange_machine_unavailable")
+    return matches[0]
+
+
 def remote(target, exchange, program, *args, payload=None):
     cmd = ["hc", "exec", "--on", target, "--timeout", "20"]
     if payload is not None:
@@ -159,10 +176,14 @@ def route_events(reader, row, route):
     manifest = reader.manifest(row["dataset_id"], row["version"], row["manifest_sha256"])
     observations = [m for m in manifest["files"] if m["path"].startswith("observations/openligadb/")]
     events = []
-    for raw in reader.read(manifest, observations).values() if observations else ():
-        for event in load(raw)["events"]:
+    originals = reader.read(manifest, observations) if observations else {}
+    for member in observations:
+        for event in load(originals[member["path"]])["events"]:
             if event.get("source_path") == route:
-                events.append(event)
+                direct = [m for m in manifest["files"] if m.get("receipt_id") == event.get("publisher_receipt_id")]
+                check(len(direct) <= 1, "ambiguous_center_source_receipt")
+                parent = direct[0] if direct else member
+                events.append({**event, "center_receipt_id": parent.get("receipt_id"), "center_source": row.get("source")})
     for anchor in OPENLIGADB_ELEVEN_ANCHORS:
         if (anchor.dataset != row["dataset_id"] or anchor.version != row["version"]
                 or not anchor.http_receipt_path.startswith("receipts/season-") or not anchor.path.endswith("/" + route + ".json")):
@@ -179,7 +200,8 @@ def route_events(reader, row, route):
         proof = _http_receipt(raw[anchor.http_receipt_path], anchor, pair[anchor.path], instant(row["published_at"]))
         check(isinstance(proof.get("http_event_receipt_id"), str), "legacy_calendar_evidence_incomplete")
         events.append({"source_path": route, "publisher_receipt_id": proof["http_event_receipt_id"],
-                       "publisher_received_at": proof["http_received_at"]})
+                       "publisher_received_at": proof["http_received_at"], "center_receipt_id": pair[anchor.path].get("receipt_id"),
+                       "center_source": row.get("source")})
     return events
 
 
@@ -217,21 +239,34 @@ def verify_sources(reader, catalog, marker, members):
           and len({g["matchID"] for g in games}) == len(games), "invalid_calendar_original")
     if marker["league"] in {"bun", "ere"}:
         check(len(games) == 306, "incomplete_2026_season")
+    return latest
 
 
-def stage(exchange, registration, marker, ready_raw, manifest_raw, members, job):
+def stage(exchange, registration, marker, ready_raw, manifest_raw, members, job, *, previous=None, published=None):
     key, dataset, version = (marker[k] for k in ("producer_manifest_sha256", "dataset_id", "version"))
     registration = registration[dataset]
     check(registration["audience"] == "shared" and registration["publisher"] == "polymarket861", "wrong_registration")
+    existing = {m["path"]: m for m in published["files"]} if published is not None else {}
     files = []
     for item in load(manifest_raw)["items"]:
         path, h = item["source_path"], item["sha256"]
         raw = members[path]
         exchange.put_once(job / "blobs" / h, raw)
         receipt = item.get("publisher_receipt_id") or "exchange-item/v1/" + digest(wire([marker["producer"], key, path, h]))
+        # The source's preceding HTTP observation may live in a historical center index member.
+        # Published versions always keep their original bytes, including their original metadata.
+        supersedes = None
+        if published is not None:
+            supersedes = existing[path]["supersedes_receipt_id"]
+        elif item.get("supersedes_receipt_id") is not None:
+            check(previous and previous["publisher_receipt_id"] == item["supersedes_receipt_id"]
+                  and previous.get("center_source") == registration["source"]
+                  and isinstance(previous.get("center_receipt_id"), str) and previous["center_receipt_id"],
+                  "center_predecessor_evidence_incomplete")
+            supersedes = previous["center_receipt_id"]
         files.append({"path": path, "bytes": len(raw), "sha256": h, "receipt_id": receipt,
                       "publisher_received_at": item["publisher_received_at"], "source_published_at": item["source_published_at"],
-                      "supersedes_receipt_id": None})
+                      "supersedes_receipt_id": supersedes})
     center_manifest = {"format": "shared-history-v1", "dataset_id": dataset, "version": version,
                        "producer_manifest_sha256": key, "producer_manifest_b64": b64encode(manifest_raw).decode(),
                        "producer_ready_sha256": digest(ready_raw), "producer_ready_b64": b64encode(ready_raw).decode(),
@@ -337,7 +372,7 @@ def accepted(exchange, target, marker, job, expected, members, readers, *, remot
 def receive():
     os.umask(0o077)
     exchange = exchange_tool()
-    target = exchange.peer_target()
+    target = exchange_target()
     readers = {role: HistoryReader(str(Path.home() / ".local/bin" / name)) for role, name in ORDINARY.items()}
     raw_registration = (CONTROL / "calendar-datasets.json").read_bytes()
     check(digest(raw_registration) == REGISTRATION_SHA256, "dataset_registration_changed")
@@ -367,14 +402,17 @@ def receive():
         job.mkdir(mode=0o700, parents=True, exist_ok=True)
         (job / "attempt").touch()
         marker, ready_raw, manifest_raw, members = read_package(exchange, target, key)
-        row, catalog, manifest = stage(exchange, registration, marker, ready_raw, manifest_raw, members, job)
         reader = readers["shared"]
         listed = reader.request("list")["entries"]
-        existing = [r for r in listed if r["dataset_id"] == row["dataset_id"] and r["version"] == row["version"]]
+        existing = [r for r in listed if r["dataset_id"] == marker["dataset_id"] and r["version"] == marker["version"]]
         if existing:
-            check(len(existing) == 1 and existing[0]["manifest_sha256"] == row["manifest_sha256"], "conflicting_version")
+            check(len(existing) == 1, "conflicting_version")
+            saved = reader.manifest(marker["dataset_id"], marker["version"], existing[0]["manifest_sha256"])
+            row, _, manifest = stage(exchange, registration, marker, ready_raw, manifest_raw, members, job, published=saved)
+            check(existing[0]["manifest_sha256"] == row["manifest_sha256"], "conflicting_version")
         else:
-            verify_sources(reader, listed, marker, members)
+            previous = verify_sources(reader, listed, marker, members)
+            row, catalog, manifest = stage(exchange, registration, marker, ready_raw, manifest_raw, members, job, previous=previous)
             import transport
             with redirect_stdout(io.StringIO()):
                 gateway = bulk_publish.Gateway(transport, 15, streams=1)

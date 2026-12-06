@@ -173,3 +173,77 @@ def test_recovered_remote_ack_rechecks_both_ordinary_readers_and_restores_exact_
         intake.accepted(exchange, 'target', marker, tmp_path, expected, members, readers,
                         remote_digest=intake.digest(remote_bytes))
     assert not (tmp_path / 'accepted.json').exists() and not (tmp_path / 'ordinary-shared.json').exists()
+
+
+def test_exchange_uses_registered_machine_without_a_project_terminal(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+
+    machine = 'fixture-exchange'
+    calls = []
+    machines = [{'name': machine, 'temporary': False}, {'name': 'other', 'temporary': False}]
+
+    def run(argv, **kwargs):
+        calls.append(argv)
+        assert argv == ['hc', 'machine', 'ls', '--json']
+        return SimpleNamespace(returncode=0, stdout=intake.wire({'machines': machines}))
+
+    monkeypatch.setattr(intake, 'CONTROL', tmp_path)
+    monkeypatch.setattr(intake.subprocess, 'run', run)
+    with pytest.raises(ValueError, match='exchange_route_unregistered'):
+        intake.exchange_target()
+    (tmp_path / 'calendar-exchange-route.sha256').write_text(intake.digest(machine.encode()) + '\n')
+    assert intake.exchange_target() == machine
+    assert calls == [['hc', 'machine', 'ls', '--json']]
+    machines[0]['temporary'] = True
+    with pytest.raises(ValueError, match='registered_exchange_machine_unavailable'):
+        intake.exchange_target()
+    machines[0]['temporary'] = False
+    machines.append(dict(machines[0]))
+    with pytest.raises(ValueError, match='registered_exchange_machine_unavailable'):
+        intake.exchange_target()
+
+
+def test_new_source_body_can_supersede_the_previous_observation_in_a_published_index(tmp_path):
+    from types import SimpleNamespace
+
+    source_id = 'pm861-http-observation-v1:' + 'b' * 64
+    route = 'getmatchdata/bl1/2026'
+    index_path = 'observations/openligadb/bun/previous.json'
+    index = intake.wire({'events': [{'source_path': route, 'publisher_receipt_id': source_id,
+                                    'publisher_received_at': '2026-01-01T00:00:00Z'}]})
+    prior_center_id = 'exchange-item/v1/' + 'a' * 64
+    prior_file = {'path': index_path, 'receipt_id': prior_center_id, 'bytes': len(index), 'sha256': intake.digest(index)}
+    manifest = {'files': [prior_file]}
+    row = {'dataset_id': 'calendar', 'version': 'old', 'manifest_sha256': 'c' * 64, 'source': 'source-public'}
+    reader = SimpleNamespace(manifest=lambda *args: manifest, read=lambda m, items: {index_path: index})
+    previous, = intake.route_events(reader, row, route)
+    assert previous['publisher_receipt_id'] == source_id and previous['center_receipt_id'] == prior_center_id
+
+    def put(path, raw):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if path.exists():
+            assert path.read_bytes() == raw
+        else:
+            path.write_bytes(raw)
+
+    new_index, body = 'observations/openligadb/bun/today.json', 'versions/new/getmatchdata/bl1/2026.json'
+    members = {new_index: b'index', body: b'body'}
+    clock = '2026-01-01T00:03:00Z'
+    items = [{'source_path': p, 'sha256': intake.digest(b), 'publisher_received_at': None if p == new_index else clock,
+              'source_published_at': None, 'publisher_receipt_id': None if p == new_index else 'new-observation',
+              'supersedes_receipt_id': None if p == new_index else source_id} for p, b in members.items()]
+    arguments = (SimpleNamespace(put_once=put), {'calendar': {'audience': 'shared', 'publisher': 'polymarket861',
+                 'source': 'source-public'}}, {'producer_manifest_sha256': 'd' * 64, 'producer': 'polymarket861',
+                 'dataset_id': 'calendar', 'version': 'one'}, b'marker', intake.wire({'items': items}), members)
+    row, _, created = intake.stage(*arguments, tmp_path / 'new', previous=previous)
+    assert [f['supersedes_receipt_id'] for f in created['files']] == [None, prior_center_id]
+    assert created['files'][1]['publisher_received_at'] == clock
+    with pytest.raises(ValueError, match='center_predecessor_evidence_incomplete'):
+        intake.stage(*arguments, tmp_path / 'missing', previous=None)
+    with pytest.raises(ValueError, match='center_predecessor_evidence_incomplete'):
+        intake.stage(*arguments, tmp_path / 'other-source', previous={**previous, 'center_source': 'elsewhere'})
+    historical = json.loads(intake.wire(created))
+    historical['files'][1]['supersedes_receipt_id'] = None
+    old, _, recovered = intake.stage(*arguments, tmp_path / 'legacy', published=historical)
+    assert recovered == historical and old['manifest_sha256'] == intake.digest(intake.wire(historical))
+    assert old['manifest_sha256'] != row['manifest_sha256']
