@@ -146,6 +146,49 @@ def test_remapping_rejects_ambiguous_source_matches_and_score_changes(monkeypatc
     assert mid not in target["results"]
 
 
+@pytest.mark.parametrize("league,listed,provider,provider_id,fotmob_id", [
+    ("bun", "BV Borussia 09 Dortmund", "Borussia Dortmund", "t_386iz1", "9789"),
+    ("sea", "SS Lazio", "Lazio", "t_0KBH0z", "8543"),
+    ("ere", "SBV Excelsior", "Excelsior", "t_0YKcf0", "10218"),
+])
+def test_cached_results_remap_across_verified_pitchapi_team_aliases(
+    league, listed, provider, provider_id, fotmob_id,
+):
+    kickoff = KICK.isoformat()
+    previous = {
+        "provider": "fotmob",
+        "calendar": {
+            "7001": {
+                "kickoff": kickoff, "home": listed, "away": "Other Club",
+                "home_id": fotmob_id, "away_id": "88", "state": "finished", "score": [2, 1],
+            },
+        },
+        "results": {"7001": [2.1, 0.7, 2, 1]},
+    }
+    fetched = {
+        "provider": "pitchapi", "competition_code": league,
+        "calendar": {
+            "m_7001": {
+                "kickoff": kickoff, "home": provider, "away": "Other Club",
+                "home_id": provider_id, "away_id": "t_88", "state": "finished", "score": [2, 1],
+            },
+        },
+    }
+
+    clubs._remap_cached_results(previous, fetched)
+
+    assert fetched["results"]["m_7001"] == previous["results"]["7001"]
+    assert fetched["fotmob_match_ids"]["m_7001"] == "7001"
+    assert fetched["fotmob_team_ids"][provider_id] == fotmob_id
+    assert fetched["fotmob_team_ids"]["t_88"] == "88"
+
+    wrong_id = deepcopy(fetched)
+    wrong_id["calendar"]["m_7001"]["home_id"] = "t_unverified"
+    clubs._remap_cached_results(previous, wrong_id)
+    assert wrong_id["results"] == {}
+    assert wrong_id["fotmob_team_ids"] == {}
+
+
 @pytest.mark.parametrize(("league", "listed", "provider", "vendor_id", "official"), [
     ("bun", "BV Borussia 09 Dortmund", "Borussia Dortmund", "t_386iz1", "9789"),
     ("sea", "SS Lazio", "Lazio", "t_0KBH0z", "8543"),

@@ -116,14 +116,31 @@ def _pitchapi_calendar(code, year, competition, leagues, cached_catalog, fetch):
         "calendar": calendar, "calendar_at": utc_iso(response.received_at),
         "calendar_sha256": response.body_sha256, "calendar_receipt_sha256": response.receipt_sha256,
         "source": url, "provider": "pitchapi", "provider_league_id": league_id,
+        "competition_code": code,
         "provider_league_name": next(league.name for league in leagues if league.league_id == league_id),
         "catalog_sha256": catalog["sha256"], "catalog_receipt_sha256": catalog["receipt_sha256"],
     }
 
 
-def _match_key(row):
+def _match_team_key(row, side, provider, competition_code):
+    name = team_key(row.get(side))
+    team_id = row.get(f"{side}_id")
+    for (league, fotmob_name), (pitchapi_name, pitchapi_id, fotmob_id) in PITCHAPI_TEAM_NAMES.items():
+        if league != competition_code:
+            continue
+        if provider == "pitchapi":
+            matches = name == pitchapi_name and team_id == pitchapi_id
+        else:
+            matches = name == fotmob_name and numeric_id(team_id) == fotmob_id
+        if matches:
+            return ("known-team", league, fotmob_name)
+    return name
+
+
+def _match_key(row, provider="fotmob", competition_code=None):
     at = stamp(row.get("kickoff"))
-    home, away = team_key(row.get("home")), team_key(row.get("away"))
+    home = _match_team_key(row, "home", provider, competition_code)
+    away = _match_team_key(row, "away", provider, competition_code)
     return (at, home, away) if at and home and away and home != away else None
 
 
@@ -152,16 +169,19 @@ def _remap_cached_results(previous, fetched):
     old_retries = record(previous.get("retry"))
     by_identity = defaultdict(list)
     old_counts = defaultdict(int)
+    competition_code = fetched.get("competition_code") or previous.get("competition_code")
+    previous_provider = previous.get("provider", "fotmob")
+    fetched_provider = fetched.get("provider", "fotmob")
     for mid, match in calendar.items():
-        by_identity[_match_key(match)].append(mid)
+        by_identity[_match_key(match, fetched_provider, competition_code)].append(mid)
     for match in old_calendar.values():
-        old_counts[_match_key(match)] += 1
+        old_counts[_match_key(match, previous_provider, competition_code)] += 1
     match_ids, team_ids, reverse_ids = {}, defaultdict(set), defaultdict(set)
     old_match_ids = record(previous.get("fotmob_match_ids"))
     old_team_ids = record(previous.get("fotmob_team_ids"))
-    same_provider = fetched.get("provider", "fotmob") == previous.get("provider", "fotmob")
+    same_provider = fetched_provider == previous_provider
     for old_id, old_match in old_calendar.items():
-        identity = _match_key(old_match)
+        identity = _match_key(old_match, previous_provider, competition_code)
         candidates = by_identity[identity]
         if not identity or len(candidates) != 1 or old_counts[identity] != 1:
             continue
