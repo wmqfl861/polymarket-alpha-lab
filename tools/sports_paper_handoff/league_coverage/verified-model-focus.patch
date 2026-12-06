@@ -1,0 +1,133 @@
+--- a/scripts/football_focus.py
++++ b/scripts/football_focus.py
+@@ -172,6 +172,25 @@
+                      "valid_until": feed.utc_iso(valid_until)}
+
+
++def _verified_projection(connection, row, now, calendar):
++    if not calendar or calendar["source"] != "openligadb" or row["info"]["league"] not in {"bun", "ere"}:
++        return None
++    from polymarket_alpha_lab.papersim.approved_domestic_model import read_projection
++
++    pair = read_projection(connection, row, now)
++    if pair is None:
++        return None
++    forecast, projection = pair
++    if forecast["lineage"]["calendar_sha256"] != calendar["snapshot_sha256"]:
++        return None
++    identity = {"fixture_id": forecast["fotmob_match_id"],
++                **{key: forecast[key] for key in ("fotmob_home_id", "fotmob_away_id", "fotmob_league_id")}}
++    if any(row["info"].get(key) is not None and feed.numeric_id(row["info"][key]) != value
++           for key, value in identity.items()):
++        return None
++    return {**row, "info": {**row["info"], **identity}}, forecast, projection
++
++
+ def _inventory(connection, now, end, active):
+     ready, reports, counts = [], [], Counter()
+     eligible_models = {(key[0], key[4]) for key in active}
+@@ -241,6 +260,13 @@
+                 report["status"] = observation["status"] = "calendar_source_paused"
+                 continue
+             report["qualified_calendar"] = calendar_replacement
++        verified = None if projections else _verified_projection(connection, row, now, calendar_replacement)
++        if verified is not None:
++            row, current, projection = verified
++            info = row["info"]
++            projections = (projection,)
++            report["qualified_calendar"] = calendar_replacement
++            report["domestic_model_receipt"] = current["lineage"]["model_receipt_sha256"]
+         if not projections:
+             report["status"] = "verified_calendar_model_inputs_missing" if calendar_replacement else "model_unavailable"
+             counts["no_model"] += 1
+@@ -250,7 +276,8 @@
+             continue
+         counts["fresh_model"] += 1
+         report["model_versions"] = [_version(p) for p in projections]
+-        current = football_predictions(info, as_of=now)
++        if verified is None:
++            current = football_predictions(info, as_of=now)
+         if current.get("probabilities"):
+             report["reference_forecast"] = {"basis": current["basis"], "probabilities": current["probabilities"],
+                                             "models": [{k:m[k] for k in ("model_version", "observed_at", "sha256")}
+@@ -259,6 +286,8 @@
+             observation["status"] = "independent_fixture_missing"
+         elif not current.get("probabilities"):
+             observation["status"] = current.get("reason_code") or "current_model_unverified"
++        elif verified is not None:
++            observation["status"] = "verified_model_for_price_screen"
+         else:
+             observation["status"] = "awaiting_registered_winner_books"
+             research_rows.append(row)
+@@ -402,9 +431,11 @@
+     paired_at = min(book["observed_at"] for book in pair.values())
+     lineup_at = feed.stamp(context["observed_at"])
+     model_at = feed.stamp(model_data.get("observed_at"))
++    calendar = fixture.report.get("qualified_calendar")
++    model_until = (feed.stamp(calendar["valid_until"]) if "domestic_model_receipt" in fixture.report
++                   else model_at + model.MODEL_AGE)
+     valid = min(fixture.kickoff, paired_at + feed.BOOK_AGE, lineup_at + feed.BOOK_AGE,
+-                model_at + model.MODEL_AGE, fixture.row["last_seen"] + store.FIXTURE_FRESHNESS)
+-    calendar = fixture.report.get("qualified_calendar")
++                model_until, fixture.row["last_seen"] + store.FIXTURE_FRESHNESS)
+     if calendar:
+         valid = min(valid, feed.stamp(calendar["valid_until"]))
+     if checked >= valid:
+@@ -419,6 +450,8 @@
+         "league_code": matched["league"], "fixture_key": fixture.key, "revision": fixture.row["revision"],
+         "independent_identity": forward._foot_id(matched),
+         **({"approved_calendar": calendar} if calendar else {}),
++        **({"domestic_model_receipt": fixture.report["domestic_model_receipt"]}
++           if "domestic_model_receipt" in fixture.report else {}),
+         "kickoff": fixture.kickoff, "home": matched["home"], "away": matched["away"], **display,
+         "direction": direction, "market_kind": market.kind, "market_label": MARKET_LABELS[market.kind],
+         "line": market.line, "team_side": market.team_side, "side": option.side, "outcome": option.outcome,
+@@ -487,12 +520,21 @@
+         if (not row or row["revision"] != entry["revision"] or row["kickoff"] != entry["kickoff"]
+                 or row["fixture_state"] != "scheduled" or row["entered"] or row["missing_scans"] >= 2
+                 or not timedelta(0) <= checked - row["last_seen"] <= store.FIXTURE_FRESHNESS
+-                or checked >= entry["valid_until"] or scope not in active
+-                or forward._foot_id(row["info"]) != entry["independent_identity"]):
++                or checked >= entry["valid_until"] or scope not in active):
+             reports[key]["status"] = "expired_or_changed_on_recheck"
+             continue
+         if entry.get("approved_calendar") and _approved_calendar(row, checked)[1] != entry["approved_calendar"]:
+             reports[key]["status"] = "calendar_changed_on_recheck"
++            continue
++        if "domestic_model_receipt" in entry:
++            verified = _verified_projection(connection, row, checked, entry.get("approved_calendar"))
++            if verified is None or verified[1]["lineage"]["model_receipt_sha256"] != entry["domestic_model_receipt"]:
++                reports[key]["status"] = "model_changed_on_recheck"
++                continue
++            row, _, projection = verified
++            models[key] = {(_version(projection), _projection_data(projection)["sha256"])}
++        if forward._foot_id(row["info"]) != entry["independent_identity"]:
++            reports[key]["status"] = "expired_or_changed_on_recheck"
+             continue
+         if key not in models:
+             models[key] = {(_version(projection), _projection_data(projection)["sha256"])
+@@ -532,6 +574,8 @@
+         if forecast.get("probabilities"):
+             if forecast["basis"] == "market_reference":
+                 item["market_references"] += 1
++            elif forecast["basis"] == "epl_score_research":
++                item["score_research_forecasts"] = item.get("score_research_forecasts", 0) + 1
+             elif forecast.get("report_only"):
+                 item["archived_team_models"] += 1
+             else:
+@@ -615,6 +659,15 @@
+         else:
+             fixture.report["status"] = "numeric_gates_failed" if paired_count == len(pairs) else "partial_paired_books"
+
++    # Calendar permission covers only the schedule. A price pass can still require a held lineup source.
++    domestic = [fixture for fixture in ready if fixture.key in potential and "calendar_source" in fixture.report]
++    if domestic:
++        source_paused = CalendarAccess(CalendarEvents(connection)).status().get("status") == "paused"
++        for fixture in domestic:
++            if source_paused or fixture.report.get("calendar_source", {}).get("status") == "paused":
++                fixture.report["status"] = "lineup_source_paused"
++                fixture.report["research_observation"]["status"] = "price_screen_passed_lineup_source_paused"
++                potential.pop(fixture.key)
+     entries = []
+     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+         identities = {fixture.key: pool.submit(players.read_match, forward._foot_id(fixture.info), clock, deadline)

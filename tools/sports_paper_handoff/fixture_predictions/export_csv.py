@@ -14,6 +14,7 @@ BASIS = {
     "retained_pregame_model": "留存赛前球队预测", "retained_forward_model": "留存前向模型",
     "sealed_pregame_research": "赛后整理的赛前零元研究预测",
     "market_reference": "市场隐含概率", "unavailable": "暂无可核概率",
+    "epl_score_research": "英超比分研究概率（0 元）", "verified_domestic_team_model": "经独立赛历核实的现役球队模型",
 }
 REASONS = {
     "independent_fixture_missing": "缺可核对的独立比赛或球队标识",
@@ -26,6 +27,9 @@ REASONS = {
     "registered_model_current_ratings": "按最新已封存赛果重算", "gamma_full_game_bid_ask_midpoints": "同批全场买卖中点",
     "formal_paper_record": "有正式模拟记录", "fixture_not_pregame": "比赛已不在赛前状态",
     "team_model_missing": "缺当场球队模型输入", "research_forecast_missing": "缺当场登记研究模型输入",
+    "epl_score_research_only": "比分研究只供查询，现役 xG 模型仍缺输入",
+    "team_history_unverified": "训练期内本队有未核实赛果", "conflicting_scores": "来源比分冲突",
+    "final_score_missing": "缺常规时间终场比分", "score_source_unverified": "比分来源或发布时钟无法核实",
 }
 
 
@@ -44,7 +48,8 @@ def export(report, stream):
                      "市场参考有效至（北京）", "正式结论", "正式原因", "预测缺项或来源说明", "最近一次市场核查",
                      "最近已过期概率",
                      "零元重点方向", "平台回执", "比赛编号", "修订", "完赛状态", "主队终场得分", "客队终场得分",
-                     "赛果依据", "赛果取证时间（北京）", "赛果补记时间（北京）", "赛果来源缺项", "研究赛果跟踪"])
+                     "赛果依据", "赛果取证时间（北京）", "赛果补记时间（北京）", "赛果来源缺项", "研究赛果跟踪",
+                     "比分研究发布时间（北京）", "比分研究缺哪场赛果"])
     for row in report["fixtures"]:
         forecast, decision = row["forecast"], row["decision"]
         probabilities = forecast["probabilities"]
@@ -59,6 +64,7 @@ def export(report, stream):
         watch_state = {"accepted": "平台已受理", "unconfirmed": "平台受理未确认",
                        "no_submission_at_cutoff": "截至本次核对尚无交寄"}.get(watch.get("platform_state"), "")
         final = row.get("final_result", {})
+        score = forecast.get("score_reference") or {}
         tracking = row.get("research_result_tracking", {})
         result_state = {"not_started": "尚未开赛", "no_verified_final": "尚无可核终场比分",
                         "final": "已核实终场", "conflict": "终场比分来源冲突",
@@ -67,14 +73,17 @@ def export(report, stream):
                         "no_binding": "缺赛前比赛或双方身份绑定", "source_failure": "赛果来源不可用",
                         "cancelled": "已取消", "postponed": "已延期"}.get(final.get("state"), "")
         causes = dict.fromkeys(label(c) for c in [forecast.get("team_model_reason"), forecast.get("reason"),
+                               score.get("reason"),
                                forecast.get("research_archive_reason"), forecast.get("archive_reason")] if c)
         writer.writerow([beijing(report["as_of"]), beijing(row["kickoff"]), {"football": "足球", "basketball": "篮球"}[row["sport"]],
                          row["league"], row["home"], row["away"], "参考或建模" if row["scope"] == "reference" else "仅发现赛程",
                          BASIS.get(forecast["basis"], forecast["basis"]) + ("（仅部分方向）" if forecast.get("partial") else ""),
                          *(f"{100 * probabilities[k]:.2f}" if k in probabilities else ""
                            for k in ("home", "draw", "away", "over_2_5", "under_2_5")),
-                         " / ".join(m["model_version"] for m in models if m.get("model_version")), beijing(at),
-                         beijing(forecast.get("valid_until")), outcome, label(decision["reason"]), "；".join(causes),
+                         " / ".join(m["model_version"] for m in models if m.get("model_version")) or forecast.get("model_version", ""),
+                         beijing(at), beijing((forecast.get("market_reference") or {}).get("valid_until")
+                                               if forecast["basis"] == "epl_score_research" else forecast.get("valid_until")),
+                         outcome, label(decision["reason"]), "；".join(causes),
                          row.get("market_check", {}).get("reason", ""),
                          json.dumps({"observed_at": previous.get("quoted_at") or previous.get("observed_at"),
                                      "probabilities": previous_values}, ensure_ascii=False) if previous_values else "",
@@ -85,7 +94,9 @@ def export(report, stream):
                          beijing(final.get("observed_at")), beijing(final.get("recorded_at")),
                          " / ".join(dict.fromkeys(reason for reason in
                              [final.get("reason"), *(issue["reason"] for issue in final.get("source_issues", []))]
-                             if reason)), tracking.get("description", "")])
+                             if reason)), tracking.get("description", ""), beijing(score.get("published_at")),
+                         "；".join(f"{g['home']} – {g['away']}（{'、'.join(label(r) for r in g['reasons'])}）"
+                                  for g in score.get("missing", []))])
 
 
 if __name__ == "__main__":

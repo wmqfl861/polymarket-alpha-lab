@@ -42,6 +42,7 @@ FOCUS_CLOCK_PATCH = HERE / "league_coverage/calendar-focus-revision-clock.patch"
 REPORT_AGE_PATCH = HERE / "league_coverage/calendar-report-body-age.patch"
 REPORT_COMPETITION_PATCH = HERE / "league_coverage/calendar-report-competitions.patch"
 FOCUS_COMPETITION_PATCH = HERE / "league_coverage/calendar-focus-competitions.patch"
+VERIFIED_MODEL_FOCUS_PATCH = HERE / "league_coverage/verified-model-focus.patch"
 CALENDAR_SNAPSHOT = REPO / "tools/historical_replay/calendar_snapshot.py"
 CALENDAR_READER_SHA = "a66927d834ee64453bf7e2466956294c18cfb48531765b5a76abfeb3d6ff1fd6"
 DAILY = SPORTS / "football_daily.py"
@@ -76,7 +77,8 @@ PINS = {
                                   "4d5d8e0e8855268b7b26b3136e132f60e916b7b9ab7671bad7db26ed16f652e9",
                                   "34543e069e4c68e1580138838d6e470c57328e03ff4db411b9d040cb676c5a7f",
                                   "1cd244b8d1aa432e683838aa9fd4a7016fbedd59132cba7231447596e8608915",
-                                  "83e0173e9311e10f72933c123f4a74e16779e257dabe422962a88a44e4dfad1a"),
+                                  "83e0173e9311e10f72933c123f4a74e16779e257dabe422962a88a44e4dfad1a",
+                                  "b7bebf61a04d53f90affb7e3217ad1cd0e898de503445dc3310bc704a3ff5970"),
     SPORTS / "focus_preference.py": ("9398b6dc4d17c410b3b4478b4a3c3adb3d56093e2c87d1a552309cdc608056ef",
                                     "812b8fbfa4a16861196e675f8f1fed5887494fbde9b97d6f5e36ff2ef8ab5856",
                                     "f7c5994b104212eee9c91f97eb8832fdc28d9731a9796eced0e34a2d4abec8db",
@@ -148,7 +150,8 @@ def staged_skills(tmp, skills):
     calendar_changes = ((calendar_report, CALENDAR_REPORT_PATCH), (calendar_focus, CALENDAR_FOCUS_PATCH),
                         (report_clock, REPORT_CLOCK_PATCH), (focus_clock, FOCUS_CLOCK_PATCH),
                         (installed[DAILY] in PINS[DAILY][4:], REPORT_AGE_PATCH),
-                        (report_competitions, REPORT_COMPETITION_PATCH), (focus_competitions, FOCUS_COMPETITION_PATCH))
+                        (report_competitions, REPORT_COMPETITION_PATCH), (focus_competitions, FOCUS_COMPETITION_PATCH),
+                        (installed[STUDY_READER] in PINS[STUDY_READER][8:], VERIFIED_MODEL_FOCUS_PATCH))
     versions = {min(PINS[name].index(installed[name]), 3) for name in LEAGUE_FILES}
     if len(versions) != 1:
         raise ValueError("partial recommendation quality installation")
@@ -461,7 +464,7 @@ def main(argv=None):
                                       for patch in (*LEAGUE_PATCHES, VENUE_PATCH, STUDY_PATCH, COLLEGE_PATCH, COLLEGE_CONTRACT_PATCH,
                                                     FORMAL_BOOK_PATCH, WIRE_PATCH, CALENDAR_REPORT_PATCH, CALENDAR_FOCUS_PATCH,
                                                     REPORT_CLOCK_PATCH, FOCUS_CLOCK_PATCH, REPORT_AGE_PATCH,
-                                                    REPORT_COMPETITION_PATCH, FOCUS_COMPETITION_PATCH)}}
+                                                    REPORT_COMPETITION_PATCH, FOCUS_COMPETITION_PATCH, VERIFIED_MODEL_FOCUS_PATCH)}}
     with TemporaryDirectory(prefix="sports-release-") as directory:
         tmp = Path(directory)
         version, manifest, staged = staged_skills(tmp, skills)

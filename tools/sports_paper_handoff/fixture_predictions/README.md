@@ -14,6 +14,10 @@
 
 当前结果和每次变化的快照按比赛编号及修订分别存入本机 PostgreSQL。查询可见刚发现、尚待写入的比赛，`stats.pending_persistence` 给出待补数。每分钟对账也会分批补齐较早的遗漏。大学篮球的逐场缺项用既有登记模型和已封存的官方赛历复核，复核结果带有查证时刻。
 
+英超现役 xG 缺项时，字段 `forecast.score_reference` 给出独立的比分研究、发布时间、联赛基线和输入摘要。查询与 CSV 展示主胜、平、客胜、大 2.5 和小 2.5。赛果有冲突或未获终场时，可以查到涉及的历史对阵。当时仍有效的盘口报价单列在 `market_reference`。这项研究金额为 0 元，只供查询和复盘。[英超持续研究登记](../../../docs/paper-sim/research/epl-score-reference-20261206/protocol.md)
+
+德甲、荷甲的 `verified_domestic_team_model` 表示独立赛历与已留存的 xG 能共同复现现役十变体。其 `lineage` 记录赛历原件、xG 输入和此前发布的摘要。重点筛选使用它重算原有盘口价格门槛；数值通过后如果人员来源仍暂停，逐场状态为 `lineup_source_paused`。赛历过期或修订后重新核验。
+
 ## 部署与核对
 
 [部署补丁](daily-coverage.patch) 适用于本地安装的通知技能。在它的根目录，使用 `git apply --check` 核对补丁后再安装。安装前运行脚本的 SHA-256 为 `e628e212d3da3235c6defeb17eec4ba58630b05a6f37adc4f5d4cc204b685566`，安装后为 `995295bba44e7306d88358eaa8a4061e45cc9f90ae97fc79005b252f159d60e2`。运行时 Python 环境须已能导入本版项目包。

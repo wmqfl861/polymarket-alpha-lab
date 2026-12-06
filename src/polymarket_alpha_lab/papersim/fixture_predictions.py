@@ -84,6 +84,16 @@ def _forecast_at_cutoff(published, now):
     if not published:
         return _empty("fixture_updated_after_cutoff")
     forecast = published["forecast"]
+    if forecast["basis"] in {"verified_domestic_team_model", "epl_score_research"}:
+        tip = _time(published.get("kickoff"))
+        observed = _time(forecast.get("observed_at"))
+        expiry = _time(forecast.get("valid_until"))
+        if not (tip and observed and expiry and observed <= now <= expiry and now < tip):
+            return _empty("published_model_expired")
+        quote = forecast.get("market_reference")
+        if quote and not (_time(quote.get("valid_until")) and now < _time(quote["valid_until"])):
+            return {k: v for k, v in forecast.items() if k != "market_reference"}
+        return forecast
     if forecast.get("basis") == "archived_european_research_baseline":
         from .euro_soccer_markets import capture_slot
 
@@ -270,6 +280,8 @@ def _decision(row, forecast, review, official, now):
         reason = "no_recorded_pregame_decision"
     elif _scope(row) == "discovery":
         reason = "outside_registered_models"
+    elif forecast["basis"] == "epl_score_research":
+        reason = "epl_score_research_only"
     elif row["info"].get("sport", "football") == "football" and row["info"].get("league") in EURO_STUDY:
         reason = forecast.get("team_model_reason") if forecast["basis"] == "market_reference" else None
         if not forecast["probabilities"]:
@@ -277,7 +289,8 @@ def _decision(row, forecast, review, official, now):
         reason = reason or "research_only"
     elif not forecast["probabilities"]:
         reason = forecast.get("reason_code") or forecast["reason"]
-    elif row["info"].get("sport", "football") == "football" and not row["info"].get("fixture_id"):
+    elif (row["info"].get("sport", "football") == "football" and not row["info"].get("fixture_id")
+          and forecast["basis"] != "verified_domestic_team_model"):
         reason = "independent_fixture_missing"
     elif forecast["basis"] == "market_reference":
         reason = "market_reference_only"
@@ -302,7 +315,7 @@ def _published_decision(row, published, forecast, review, position, now):
     if reason == "before_formal_review_window" and row["kickoff"] - now <= timedelta(minutes=90):
         reason = "no_completed_formal_review"
     if not forecast["probabilities"] and published["forecast"]["probabilities"] and reason in {
-        "market_reference_only", "research_only", "before_formal_review_window", "no_completed_formal_review"
+        "market_reference_only", "research_only", "epl_score_research_only", "before_formal_review_window", "no_completed_formal_review"
     }:
         reason = forecast.get("reason_code") or forecast["reason"]
     return dict(decision, reason=reason)
@@ -357,7 +370,7 @@ def _bound(row, document):
             and _time(document.get("kickoff")) == row["kickoff"])
 
 
-def _forecast(row, now, college, seasons, research_cache=None, study=None):
+def _forecast(row, now, college, seasons, research_cache=None, study=None, *, connection=None):
     info = row["info"]
     if row["kickoff"] <= now:
         return _retained_forecast(row, college, now)
@@ -381,6 +394,12 @@ def _forecast(row, now, college, seasons, research_cache=None, study=None):
     else:
         from .football_scan.prediction_report import archived_football_prediction, cached_research_prediction, football_predictions
         forecast = football_predictions(info, as_of=now)
+        if connection is not None and not forecast["probabilities"] and info.get("league") in {"bun", "ere"}:
+            from .approved_domestic_model import read_model
+            domestic = read_model(connection, row, now)
+            if domestic:
+                return domestic
+        current_gap = forecast.get("reason_code") or forecast.get("reason")
         if not forecast["probabilities"] and (seasons or info.get("research")):
             archive = archived_football_prediction(info, as_of=now, seasons=seasons)
             if archive["probabilities"]:
@@ -393,9 +412,27 @@ def _forecast(row, now, college, seasons, research_cache=None, study=None):
                 forecast = rebuilt
             else:
                 forecast = dict(forecast, research_archive_reason=rebuilt["reason"])
+        if connection is not None and current_gap and info.get("league") == "epl":
+            from .epl_score_reference import read_forecast
+            score = read_forecast(connection, row, now)
+            if score and score["status"] == "score_only_research":
+                result = {"basis": "epl_score_research", "probabilities": score["probabilities"], "models": [],
+                          "model_version": score["model_version"], "observed_at": score["as_of"],
+                          "valid_until": _iso(row["kickoff"]), "report_only": True, "reason": "epl_score_research_only",
+                          "team_model_reason": current_gap, "score_reference": score}
+                if forecast["probabilities"]:
+                    result["archived_reference"] = forecast
+                elif forecast.get("archive_reason"):
+                    result["archive_reason"] = forecast["archive_reason"]
+                if market := _market(row, now):
+                    result["market_reference"] = market
+                return result
+            if score:
+                forecast = dict(forecast, score_reference=score)
     if not forecast["probabilities"] and (market := _market(row, now)):
         # The market has its own provenance. Keep the separate evidence for the missing team forecast.
-        archive_reasons = {key: forecast[key] for key in ("archive_reason", "research_archive_reason") if key in forecast}
+        archive_reasons = {key: forecast[key] for key in ("archive_reason", "research_archive_reason", "score_reference")
+                           if key in forecast}
         return {**market, "team_model_reason": forecast.get("reason_code") or forecast["reason"], **archive_reasons}
     return {"basis": "team_model" if forecast["probabilities"] else "unavailable", **forecast}
 
@@ -471,7 +508,7 @@ def _evaluate(connection, now, hours, past_hours, *, catch_up=False, include_res
             if row["kickoff"] > now and (row["last_seen"] > now or row["id"] in published):
                 forecast = _forecast_at_cutoff(published.get(row["id"]), now)
             else:
-                forecast = _forecast(row, now, college, seasons, research_cache, study)
+                forecast = _forecast(row, now, college, seasons, research_cache, study, connection=connection)
         except (ValueError, TypeError, KeyError, ArithmeticError) as error:
             # One malformed packet must remain visible without starving the other games.
             forecast = _empty("invalid_model_evidence")

@@ -122,6 +122,47 @@ def test_recommendation_uses_the_official_assessment_and_cannot_be_inferred_from
     assert coverage._decision(dict(row, fixture_state="cancelled"), forecast, checked, issued, NOW)["status"] == "previously_recommended"
 
 
+def test_score_research_preserves_independent_market_and_formal_status(monkeypatch):
+    from polymarket_alpha_lab.papersim import epl_score_reference
+
+    row = fixture(minutes=100)
+    row["market_reference"] = market(row)
+    row["market_wire_sha256"] = row["market_reference"]["sha256"]
+    probabilities = {"home": .45, "draw": .29, "away": .26, "over_2_5": .53, "under_2_5": .47}
+    issued = {"status": "score_only_research", "as_of": NOW.isoformat(), "model_version": "score-research",
+              "probabilities": probabilities, "published_at": NOW.isoformat()}
+    monkeypatch.setattr(epl_score_reference, "read_forecast", lambda *_: issued)
+    result = coverage._forecast(row, NOW, {}, {}, connection=object())
+    assert result["probabilities"] == probabilities and result["basis"] == "epl_score_research"
+    assert result["market_reference"] == row["market_reference"]
+    assert result["team_model_reason"] == "team_model_missing" and result["report_only"]
+    assert coverage._decision(row, result, None, None, NOW) == {"status":"not_recommended", "reason":"epl_score_research_only"}
+    publication = {"forecast":result, "kickoff":row["kickoff"].isoformat(), "recorded_at":NOW.isoformat()}
+    later = coverage._forecast_at_cutoff(publication, NOW + timedelta(minutes=5))
+    assert "market_reference" not in later and later["probabilities"] == probabilities
+    assert not coverage._forecast_at_cutoff(publication, row["kickoff"])["probabilities"]
+    monkeypatch.setattr(epl_score_reference, "read_forecast", lambda *_: {"status":"unavailable","reason":"team_history_unverified"})
+    blocked = coverage._forecast(row, NOW, {}, {}, connection=object())
+    assert blocked["basis"] == "market_reference" and blocked["score_reference"]["reason"] == "team_history_unverified"
+
+
+def test_domestic_model_precedes_old_inputs_and_expires_at_its_own_source_clock(monkeypatch):
+    from polymarket_alpha_lab.papersim import approved_domestic_model
+
+    row = fixture(minutes=80)
+    row["info"]["league"] = "bun"
+    until = NOW + timedelta(minutes=2)
+    model = {"basis":"verified_domestic_team_model","probabilities":{"home":.48}, "models":[],
+             "observed_at":NOW.isoformat(), "valid_until":until.isoformat(), "report_only":True}
+    monkeypatch.setattr(approved_domestic_model, "read_model", lambda *_: model)
+    result = coverage._forecast(row, NOW, {}, {"a":{}}, connection=object())
+    assert result == model
+    assert coverage._decision(row, result, None, None, NOW)["reason"] == "no_completed_formal_review"
+    published = {"forecast":result,"kickoff":row["kickoff"].isoformat(),"recorded_at":NOW.isoformat()}
+    assert coverage._forecast_at_cutoff(published, until)["probabilities"] == model["probabilities"]
+    assert not coverage._forecast_at_cutoff(published, until + timedelta(microseconds=1))["probabilities"]
+
+
 def test_postgame_and_missing_sources_remain_distinguishable_from_a_prediction():
     row = fixture(minutes=-15)
     assert coverage._forecast(row, NOW, {}, {})["probabilities"] == {}
