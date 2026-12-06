@@ -1,7 +1,9 @@
 """The original scan and settlement assertions on the seven project entry points."""
 
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
+
+import pytest
 
 from polymarket_alpha_lab.papersim import sports_paper_portfolio as portfolio
 from polymarket_alpha_lab.papersim.basketball_scan import forward, league_feed, service as scan
@@ -108,17 +110,20 @@ def test_confirmed_football_scan_cannot_age_basketball(connect, monkeypatch):
         assert [(row["id"], row["missing_scans"]) for row in rows] == [("basketball-1", 0), ("football-2", 1)]
 
 
-def test_saved_basketball_contract_settles_with_espn_overtime_and_gamma(account, monkeypatch):
+@pytest.mark.parametrize("separate_root", [False, True], ids=["explicit_root", "separately_registered_root"])
+def test_saved_basketball_contract_settles_with_espn_overtime_and_gamma(account, monkeypatch, separate_root):
     connection, account_key = account
     connection.execute("SET search_path = football_notify,pg_catalog")
     observed = add_fixtures(connection, ["basketball"])
     original = connection.execute("SELECT * FROM fixture").fetchone()
     kickoff = original["kickoff"]
     info = dict(original["info"], home="Boston Celtics", away="Los Angeles Lakers", home_abbr="BOS", away_abbr="LAL")
+    event, = info["events"]
+    if separate_root:
+        info = dict(info, root_event_id=event["id"], events=[{"id": "4999", "slug": info["base_slug"] + "-exact-margin"}])
     official = info["basketball_official"]
     official.update(home_id="2", away_id="13")
     fixture = fixtures.replace_fixture(connection, info, kickoff, observed, old=original)
-    event, = info["events"]
     raw = {
         "id": "1001", "conditionId": f"0x{1:064x}", "slug": info["base_slug"] + "-total-228pt5",
         "active": True, "closed": False, "acceptingOrders": True, "enableOrderBook": True,
@@ -129,8 +134,15 @@ def test_saved_basketball_contract_settles_with_espn_overtime_and_gamma(account,
                         'If the combined total is less than 229, this market will resolve to "Under".\n'
                         'Official total includes overtime.'),
     }
-    contract = basketball._contract(fixture["info"], raw, event["id"], event["slug"])
-    assert contract is not None and contract.scope == basketball.EXPLICIT_OT
+    def registered_market(url, _, clock):
+        assert url == basketball.GAMMA + "/events/" + event["id"]
+        return event | {"gameId": info["game_id"], "startTime": info["kickoff"], "active": True, "closed": False,
+                        "teams": [{"name": info[side], "id": info[side + "_id"], "ordering": side} for side in ("home", "away")],
+                        "markets": [raw]}, clock()
+
+    monkeypatch.setattr(basketball, "_get_safe", registered_market)
+    state, _, (contract,), partial = basketball._fixture_markets(fixture["info"], lambda: observed, float("inf"))
+    assert (state, partial, contract.scope) == ("scheduled", False, basketball.EXPLICIT_OT)
     signal = contract.document() | {
         "model_version": "nba-mock-v2", "outcome": "Over", "side": "over", "token_id": "2001",
         "fixture_key": info["id"], "event_id": event["id"], "event_slug": event["slug"],
@@ -168,6 +180,18 @@ def test_saved_basketball_contract_settles_with_espn_overtime_and_gamma(account,
     resolved = settle.basketball_result(position, now)
     assert resolved["result"] == "win"
     assert resolved["evidence"]["official_overtime"] is True and resolved["evidence"]["final_total"] == 231
+    legacy_ref = {"id": "4170", "slug": info["base_slug"] + "-more-markets"}
+    legacy = dict(info, events=[legacy_ref], root_event_id=None)
+    legacy_signal = signal | {"event_id": legacy_ref["id"], "event_slug": legacy_ref["slug"]}
+    assert basketball._fixture_markets(legacy, lambda: observed, float("inf"))[0] == "independent_fixture_missing"
+    assert basketball.result(legacy, legacy_signal, now)["result"] == "win"
+    for changed in ({"event_slug": "another-event"}, {"event_id": "4999"}, {"token_id": "2999"},
+                    {"condition_id": "0x" + "e" * 64}, {"market_id": "1002"}):
+        assert basketball.result(info, signal | changed, now) is None
+    old_team_id = competitors[0]["id"]
+    competitors[0]["team"]["id"] = competitors[0]["id"] = "777"
+    assert settle.basketball_result(position, now) is None
+    competitors[0]["team"]["id"] = competitors[0]["id"] = old_team_id
     competition["date"] = basketball.utc_iso(kickoff + timedelta(minutes=5))
     assert settle.basketball_result(position, now) is None
     competition["date"] = info["kickoff"]
@@ -178,6 +202,30 @@ def test_saved_basketball_contract_settles_with_espn_overtime_and_gamma(account,
     settled = portfolio.status(connection, restart_key=account_key)
     assert settled["by_sport"]["basketball"]["realized_pnl_fen"] == 14_268
     assert settled["available_cash_fen"] == 1_014_268
+
+
+@pytest.mark.parametrize(("root_id", "events", "event_id"), [
+    (None, [("103", "base-exact-margin")], "101"),
+    ("101", [("104", "base")], "101"),
+    ("101", [("101", "base-more-markets")], "101"),
+    (None, [("101", "base"), ("101", "base")], "101"),
+    (None, [("101", "base"), ("101", "base-more-markets")], "101"),
+    ("101", [("102", "base-more-markets"), ("104", "base-more-markets")], "102"),
+    ("101", [("103", "base-exact-margin")], "103"),
+])
+def test_settlement_refuses_missing_or_conflicting_frozen_market_registration(monkeypatch, root_id, events, event_id):
+    kickoff = datetime(2026, 11, 1, tzinfo=UTC)
+    info = {"kickoff": kickoff.isoformat(), "base_slug": "base", "root_event_id": root_id,
+            "events": [{"id": identity, "slug": slug} for identity, slug in events]}
+    signal = {"market_id": "500", "settlement_scope": basketball.EXPLICIT_OT, "event_id": event_id,
+              "independent_fixture": {"id": "201"}}
+
+    def unexpected_source_call(*_):
+        pytest.fail("unverified fixture reached an external result request")
+
+    monkeypatch.setattr(basketball, "_market_direct", unexpected_source_call)
+    monkeypatch.setattr(basketball, "_official_summary", unexpected_source_call)
+    assert basketball.result(info, signal, kickoff + timedelta(hours=3)) is None
 
 
 def test_baseline_survives_scan_and_ignores_wrong_fixture_revision(connect):

@@ -820,8 +820,19 @@ def result(info: dict, signal: dict, now: datetime) -> dict | None:
             or submitted.get("fixture_key") not in {None, info.get("id")}):
         return None
     event_id = numeric_id(submitted.get("event_id"))
-    references = [ref for ref in rows(info.get("events")) if ref.get("id") == event_id]
-    if len(references) != 1:
+    try:
+        registered = basketball_market_references(info)
+    except ValueError:
+        return None
+    explicit = [ref for ref in rows(info.get("events")) if numeric_id(ref.get("id")) == event_id]
+    if len(explicit) > 1:
+        return None
+    # Older scans could enter a uniquely listed supplementary event before a parent was required for new quotes.
+    base = info.get("base_slug")
+    if not registered and isinstance(base, str) and explicit and explicit[0].get("slug") == base + "-more-markets":
+        registered = explicit
+    reference = next((ref for ref in registered if ref["id"] == event_id), None)
+    if reference is None or submitted.get("event_slug", reference["slug"]) != reference["slug"]:
         return None
     clock = common._clock(now.astimezone(UTC))
     deadline = time.monotonic() + 12
@@ -838,8 +849,8 @@ def result(info: dict, signal: dict, now: datetime) -> dict | None:
     revised = dict(info, kickoff=utc_iso(market_tip))
     if _match(revised, [official]) is None:
         return None
-    market = _contract(revised, raw, event_id, references[0]["slug"], terminal=True, frozen_kickoff=info["kickoff"])
-    if (market is None or market.scope != EXPLICIT_OT or submitted.get("contract_digest") != market.terms
+    market = _contract(revised, raw, event_id, reference["slug"], terminal=True, frozen_kickoff=info["kickoff"])
+    if (market is None or market.id != market_id or market.scope != EXPLICIT_OT or submitted.get("contract_digest") != market.terms
             or submitted.get("condition_id") != market.condition_id or submitted.get("market_kind") != market.kind
             or submitted.get("line") != market.line or submitted.get("team_side") != market.team_side):
         return None
